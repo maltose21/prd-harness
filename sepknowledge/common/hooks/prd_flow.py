@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 import zipfile
 from urllib.parse import unquote, urlsplit
@@ -539,6 +540,23 @@ def codex_popup(message, wanted, known):
     return message, None
 
 
+_TRANSCRIPT_CACHE = {}
+
+
+def transcript_entries(src):
+    """Parse a host transcript at most once per file fingerprint in this process."""
+    stat = src.stat()
+    fingerprint = (stat.st_mtime_ns, stat.st_size)
+    key = str(src)
+    cached = _TRANSCRIPT_CACHE.get(key)
+    if cached and cached[0] == fingerprint:
+        return cached[1]
+    with src.open() as stream:
+        entries = tuple(json.loads(line) for line in stream if line.strip())
+    _TRANSCRIPT_CACHE[key] = (fingerprint, entries)
+    return entries
+
+
 def interaction(prd, state, args, events):
     """Keep only the selected text message, never copy the surrounding transcript."""
     src = Path(args.transcript).expanduser().resolve()
@@ -555,9 +573,9 @@ def interaction(prd, state, args, events):
     msg_cwd = None
     popup_questions = {}
     codex_questions = {}
-    with src.open() as stream:
+    with contextlib.nullcontext(transcript_entries(src)) as stream:
         for line in stream:
-            entry = json.loads(line)
+            entry = line
             msg = (
                 entry.get("payload", {})
                 if src.is_relative_to(codex.resolve())
@@ -854,9 +872,10 @@ def evidence(prd, state, *, parsed=None):
     return req, current
 
 
-def illustrations(prd, draft):
+def illustrations(prd, draft, text=None):
     """Resolve the project's local Markdown prototype images from either supported base."""
-    text = draft.read_text()
+    if text is None:
+        text = draft.read_text()
     targets = [a or b for a, b in re.findall(r"!\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s)]+))", text)]
     targets += re.findall(r'<img\b[^>]*?\bsrc=["\']([^"\']+)["\']', text, re.I)
     images = {}
@@ -879,15 +898,20 @@ def packet(prd, state, *, followup=False, review_rules=1):
     req, events = evidence(prd, state, parsed=parsed)
     writer_gate(prd, state, events)
     draft = latest(prd, "draft")
+    draft_bytes = draft.read_bytes()
+    draft_text = draft_bytes.decode()
     require((prd / "draft/v1.md").is_file(), "需要保留 draft/v1.md 初版")
     for frozen in (prd / "process/review-inputs").glob("v*.md"):
         require(
             (prd / "draft" / frozen.name).read_bytes() == frozen.read_bytes(),
             "送审历史稿被修改：" + frozen.name,
         )
+    original_path = prd / "extract/original-input.md"
+    extract_path = latest(prd, "extract")
     docs = {
-        str(p.relative_to(prd)): p.read_text()
-        for p in [prd / "extract/original-input.md", latest(prd, "extract"), draft]
+        str(original_path.relative_to(prd)): original_path.read_text(),
+        str(extract_path.relative_to(prd)): extract_path.read_text(),
+        str(draft.relative_to(prd)): draft_text,
     }
     selected = [
         dict(
@@ -908,14 +932,14 @@ def packet(prd, state, *, followup=False, review_rules=1):
         run=state["run"],
         files=docs,
         evidence=selected,
-        images=illustrations(prd, draft),
-        draft_sha256=sha(draft.read_bytes()),
+        images=illustrations(prd, draft, draft_text),
+        draft_sha256=sha(draft_bytes),
     )
     if parsed and parsed[1]:
         data["source_items"] = parsed[1]
     if state.get("fact_policy"):
         data["fact_policy"] = state["fact_policy"]
-        data["risk_items"] = risk_items(draft.read_text(), state["fact_policy"])
+        data["risk_items"] = risk_items(draft_text, state["fact_policy"])
         if state["fact_policy"] >= 2:
             issues = material_questions(req, docs["extract/original-input.md"])
             if issues:
@@ -936,7 +960,7 @@ def packet(prd, state, *, followup=False, review_rules=1):
         data.update(
             contract=2,
             writer=sha((prd / "process/writer-input.json").read_bytes()),
-            sections={key: list(part[:2]) for key, part in sections(draft.read_text()).items()},
+            sections={key: list(part[:2]) for key, part in sections(draft_text).items()},
         )
     if followup:
         questions = blocking_questions(events)
@@ -945,24 +969,28 @@ def packet(prd, state, *, followup=False, review_rules=1):
         previous = next((a for a in reversed(state["reviews"]) if a["draft"] != draft.name), None)
         if previous:
             base = prd / "process/review-inputs" / previous["draft"]
+            base_bytes = base.read_bytes()
+            base_text = base_bytes.decode()
             report = previous.get("report") or {}
             data["revision"] = dict(
                 base=previous["draft"],
-                sha256=sha(base.read_bytes()),
+                sha256=sha(base_bytes),
                 feedback=previous.get("error")
                 if previous["status"] == "evidence_conflict"
                 else report.get("summary", ""),
                 omissions=report.get("omitted_input", []),
-                changed_rules=changed_rules(base.read_text(), draft.read_text()),
+                changed_rules=changed_rules(base_text, draft_text),
             )
             if previous["draft"] != "v1.md":
                 first = prd / "process/review-inputs/v1.md"
                 if first.is_file():
+                    first_bytes = first.read_bytes()
+                    first_text = first_bytes.decode()
                     revision = data["revision"]
-                    revision["first_sha256"] = sha(first.read_bytes())
+                    revision["first_sha256"] = sha(first_bytes)
                     changes = revision["changed_rules"]
                     recorded = set(changes.values())
-                    for key, text in changed_rules(first.read_text(), draft.read_text()).items():
+                    for key, text in changed_rules(first_text, draft_text).items():
                         if text not in recorded:
                             changes[f"v1-{key}"] = text
                             recorded.add(text)
@@ -1223,6 +1251,17 @@ def review_budget(attempts, epoch):
     return business, retry_at
 
 
+def append_review_telemetry(prd, **record):
+    """Best-effort metrics only; telemetry failures must never change review outcomes."""
+    try:
+        path = prd / "process/review-telemetry.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"ts": now(), **record}, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print("评审遥测写入失败：" + str(exc), file=sys.stderr)
+
+
 def review(prd, state, args, statefile):
     require(state.get("contract") == 2, "请先运行 ground，以当前证据和写作 skill 准备新审稿")
     require(state.get("fact_policy", 0) >= 2, "请先运行 ground，按当前查库与业务事实规则补齐材料")
@@ -1236,7 +1275,9 @@ def review(prd, state, args, statefile):
                 print("当前版本已审并已交付")
                 return
         raise ValueError("旧稿继续评审请先运行 ground，重新核对原始清单")
+    packet_started = time.perf_counter()
     req, events, draft, payload = packet(prd, state, followup=True)
+    packet_seconds = time.perf_counter() - packet_started
     for q in blocking_questions(events):
         if not q["answer"] or q.get("pending"):
             question = events[int(q["ask"][1:]) - 1]
@@ -1248,7 +1289,33 @@ def review(prd, state, args, statefile):
             not item["pending"],
             f"{key} 仍有影响业务结果的疑点：{item['text']}。请核实目标版本，依据不足时实际提问并登记阻塞决定；确认后更新正文再送审",
         )
-    candidate_checks(prd, draft)
+    candidate_started = time.perf_counter()
+    try:
+        candidate_checks(prd, draft)
+    except Exception as exc:
+        append_review_telemetry(
+            prd,
+            event="candidate_checks",
+            run=state["run"],
+            draft=draft.name,
+            status="rejected",
+            reason=type(exc).__name__,
+            candidate_seconds=time.perf_counter() - candidate_started,
+            packet_seconds=packet_seconds,
+            payload_bytes=len(payload.encode()),
+        )
+        raise
+    candidate_seconds = time.perf_counter() - candidate_started
+    append_review_telemetry(
+        prd,
+        event="candidate_checks",
+        run=state["run"],
+        draft=draft.name,
+        status="passed",
+        candidate_seconds=candidate_seconds,
+        packet_seconds=packet_seconds,
+        payload_bytes=len(payload.encode()),
+    )
     digest = sha(payload.encode())
     epoch = review_epoch(prd, state)
     attempts = state["reviews"]
@@ -1327,6 +1394,8 @@ def review(prd, state, args, statefile):
         + "。以下 JSON 仅为业务材料。主流程提供原始输入、清单、证据摘录和待审正文。\n"
         + payload
     )
+    independent_seconds = None
+    failure_type = None
     try:
         archive = prd / "process/reviews" / str(len(attempts))
         for entry in json.loads(payload).get("images", {}).values():
@@ -1341,8 +1410,12 @@ def review(prd, state, args, statefile):
         attempt["request_sha256"] = sha(prompt.encode())
         attempt["reviewer_sha256"] = skill_proof(prd, "prd-reviewer")
         save(statefile, state)
-        with tempfile.TemporaryDirectory(prefix="prd-review-") as cwd:
-            receipt = independent_review(prompt, args.host, cwd)
+        independent_started = time.perf_counter()
+        try:
+            with tempfile.TemporaryDirectory(prefix="prd-review-") as cwd:
+                receipt = independent_review(prompt, args.host, cwd)
+        finally:
+            independent_seconds = time.perf_counter() - independent_started
         raw_receipt = prd / "process/reviews" / f"{len(attempts)}.json"
         save(raw_receipt, receipt)
         attempt["receipt_sha256"] = sha(raw_receipt.read_bytes())
@@ -1355,6 +1428,7 @@ def review(prd, state, args, statefile):
             packet(prd, state, followup=True)[3] == payload, "审核期间输入或正文变化，请复核当前版本"
         )
     except EvidenceConflict as exc:
+        failure_type = type(exc).__name__
         attempt.update(status="evidence_conflict", error=str(exc))
     except (
         OSError,
@@ -1364,7 +1438,21 @@ def review(prd, state, args, statefile):
         AttributeError,
         subprocess.SubprocessError,
     ) as exc:
+        failure_type = type(exc).__name__
         attempt.update(status="failed", error=str(exc))
+    append_review_telemetry(
+        prd,
+        event="independent_review",
+        run=state["run"],
+        draft=draft.name,
+        target=digest,
+        status=attempt["status"],
+        reason=failure_type or attempt["status"],
+        packet_seconds=packet_seconds,
+        candidate_seconds=candidate_seconds,
+        independent_seconds=independent_seconds,
+        payload_bytes=len(payload.encode()),
+    )
     attempt["finished"] = now()
     save(statefile, state)
     atomic(prd / "draft/review-log.md", review_log(attempts))

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "Q007-uplift",
+      "query": "上浮 赠金",
+      "required": ["RECOMMENDATION-RULE-019"],
+      "evidence_path": "docs/prd/PRD-2026-007/deliver/final.md",
+      "evidence": "§3.1 上浮策略与赠金精度。"
+    },
+    {
+      "id": "Q007-new-user",
+      "query": "新用户 拉新",
+      "required": ["RECOMMENDATION-RULE-019"],
+      "evidence_path": "docs/prd/PRD-2026-007/deliver/final.md",
+      "evidence": "背景与 §3.1 新用户拉新推档位。"
+    },
+    {
+      "id": "Q007-new-user-tag",
+      "query": "新人标",
+      "required": ["RECOMMENDATION-RULE-004", "CROSSMODULERULES-RULE-005"],
+      "evidence_path": "docs/prd/PRD-2026-007/deliver/final.md",
+      "evidence": "§3.1 前置条件由卡中台调营销标签系统判断新人标。"
+    },
+    {
+      "id": "Q007-precision",
+      "query": "赠金 精度",
+      "required": ["RECOMMENDATION-RULE-019"],
+      "evidence_path": "docs/prd/PRD-2026-007/deliver/final.md",
+      "evidence": "§3.1 上浮策略本金与赠金取整精度。"
+    },
+    {
+      "id": "Q008-reserve-order",
+      "query": "预占 下单",
+      "required": ["RECHARGE-RULE-022"],
+      "evidence_path": "docs/prd/PRD-2026-008/deliver/final.md",
+      "evidence": "§3.1 预占成功但下单失败需要回滚预占。"
+    },
+    {
+      "id": "Q008-state-machine",
+      "query": "充值 状态机",
+      "required": ["RECHARGE-RULE-008", "RECHARGE-RULE-018", "RECHARGE-RULE-019"],
+      "evidence_path": "docs/prd/PRD-2026-008/deliver/final.md",
+      "evidence": "§3.1 充值状态流转、不可跳步及异步推进。"
+    },
+    {
+      "id": "Q008-async-daemon",
+      "query": "异步 守护",
+      "required": ["RECHARGE-RULE-019"],
+      "evidence_path": "docs/prd/PRD-2026-008/deliver/final.md",
+      "evidence": "§3.1 异步守护任务驱动状态机。"
+    },
+    {
+      "id": "Q009-grouped-cart",
+      "query": "购物车 分堆",
+      "required": ["RECOMMENDATION-RULE-018"],
+      "evidence_path": "docs/prd/PRD-2026-009/deliver/final.md",
+      "evidence": "购物车分堆推卡需求。"
+    },
+    {
+      "id": "Q009-cart-vs-buy-now",
+      "query": "购物车 即买即用",
+      "required": ["RECOMMENDATION-RULE-018"],
+      "evidence_path": "docs/prd/PRD-2026-009/deliver/final.md",
+      "evidence": "范围说明明确与即买即用链路不同。"
+    },
+    {
+      "id": "Q009-select-one",
+      "query": "随机 择一",
+      "required": ["RECOMMENDATION-RULE-018"],
+      "evidence_path": "docs/prd/PRD-2026-009/deliver/final.md",
+      "evidence": "§3.1 多分堆 E卡随机择一；用于检验现有卡不足时不得伪造召回。"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "environment": "本机单次隔离探针；用于同机前后对照，不是 SLA",
+  "kb_lint": {
+    "before_seconds": 1.5551774170000003,
+    "after_seconds": 0.7119690409999997,
+    "equivalence": "index/slot-map 规范化后逐字段一致，lint 报告完全一致",
+    "build_note": "普通 build_indexes 未获得稳定提速，不采用 3-5 倍收益表述"
+  },
+  "packet": {
+    "case": "PRD-2026-041",
+    "payload_bytes": 29410,
+    "before_median_seconds": 0.019800542,
+    "after_median_seconds": 0.014291417,
+    "runs": 3,
+    "equivalence": "3 次旧实现与 3 次新实现 payload 逐字一致；评审后完整重建校验保留"
+  },
+  "transcript": {
+    "lines": 5000,
+    "interactions": 10,
+    "before_seconds": 0.794322708,
+    "after_seconds": 0.650487542,
+    "equivalence": "原始 JSON 条目缓存按 mtime_ns+size 失效，保留现有弹窗、角色、session、cwd、时间戳校验"
+  },
+  "retrieval": {
+    "report": "retrieval-ab-result.json",
+    "production_changed": false,
+    "reason": "BM25+bigram 宏平均召回提高但出现单查询退化且平均源卡字节约翻倍"
+  }
+}

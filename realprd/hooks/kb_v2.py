@@ -208,8 +208,9 @@ def render_card(meta: dict, sections: dict[str, str]) -> str:
     return "\n\n".join(chunks).rstrip() + "\n"
 
 
-def parse_card(path: Path) -> tuple[dict, dict[str, str], str]:
-    text = path.read_text(encoding="utf-8")
+def parse_card(path: Path, text: str | None = None) -> tuple[dict, dict[str, str], str]:
+    if text is None:
+        text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         raise ValueError("missing frontmatter")
     end = text.find("\n---\n", 4)
@@ -422,6 +423,22 @@ def card_files(kb_root: Path) -> list[Path]:
     return sorted((kb_root / "cards").rglob("*.md"))
 
 
+def scan_cards(kb_root: Path) -> list[dict]:
+    """Read and parse each card once; records are reusable only within this process."""
+    records = []
+    for path in card_files(kb_root):
+        record = {"path": path, "text": "", "bytes": 0, "error": None}
+        try:
+            record["text"] = path.read_text(encoding="utf-8")
+            record["bytes"] = len(record["text"].encode("utf-8"))
+            meta, sections, body = parse_card(path, record["text"])
+            record.update(meta=meta, sections=sections, body=body)
+        except Exception as exc:
+            record["error"] = str(exc)
+        records.append(record)
+    return records
+
+
 def atomic_json(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
@@ -434,18 +451,23 @@ def atomic_json(path: Path, data: object) -> None:
             os.unlink(tmp)
 
 
-def build_indexes(kb_root: Path) -> tuple[dict, dict, list[str]]:
+def build_indexes(kb_root: Path, scanned: list[dict] | None = None) -> tuple[dict, dict, list[str]]:
     entries = []
     slots: defaultdict[str, list[dict]] = defaultdict(list)
     errors: list[str] = []
-    for path in card_files(kb_root):
+    records = scan_cards(kb_root) if scanned is None else scanned
+    for record in records:
+        path = record["path"]
+        if record["error"]:
+            errors.append(f"{path}: {record['error']}")
+            continue
         try:
-            meta, sections, _ = parse_card(path)
+            meta, sections = record["meta"], record["sections"]
             rel = path.relative_to(kb_root).as_posix()
             entry = {key: meta.get(key) for key in ["id", "type", "title", "domain", "tags", "summary", "confidence", "owner", "last_verified", "version", "related"]}
-            entry.update({"sections": list(sections), "path": rel, "bytes": path.stat().st_size})
+            entry.update({"sections": list(sections), "path": rel, "bytes": record["bytes"]})
             entries.append(entry)
-            for slot, text in sections.items():
+            for slot in sections:
                 slots[f"{meta.get('type')}:{slot}"].append({"id": meta.get("id"), "path": rel})
         except Exception as exc:
             errors.append(f"{path}: {exc}")
@@ -455,13 +477,14 @@ def build_indexes(kb_root: Path) -> tuple[dict, dict, list[str]]:
     return index, slot_map, errors
 
 
-def rebuild(kb_root: Path) -> None:
-    index, slot_map, errors = build_indexes(kb_root)
+def rebuild(kb_root: Path, scanned: list[dict] | None = None, *, aggregate: bool = True) -> None:
+    index, slot_map, errors = build_indexes(kb_root, scanned)
     if errors:
         raise ValueError("refusing to rebuild from invalid cards: " + "; ".join(errors[:10]))
     atomic_json(kb_root / "index.json", index)
     atomic_json(kb_root / "slot-map.json", slot_map)
-    aggregate_usage(kb_root)
+    if aggregate:
+        aggregate_usage(kb_root)
 
 
 def aggregate_usage(kb_root: Path) -> dict:
@@ -505,20 +528,14 @@ def normalized_index(index: dict) -> dict:
     return value
 
 
-def lint(kb_root: Path, scope: str | None = None) -> dict:
+def lint(kb_root: Path, scope: str | None = None, scanned: list[dict] | None = None) -> dict:
     checks = []
     warnings: list[str] = []
-    files = card_files(kb_root)
-    if scope:
-        files = [p for p in files if p.stem == scope]
-    parsed = []
-    parse_errors = []
-    for path in files:
-        try:
-            meta, sections, body = parse_card(path)
-            parsed.append((path, meta, sections, body))
-        except Exception as exc:
-            parse_errors.append(f"{path}: {exc}")
+    records = scan_cards(kb_root) if scanned is None else scanned
+    selected = [r for r in records if not scope or r["path"].stem == scope]
+    files = [r["path"] for r in selected]
+    parse_errors = [f"{r['path']}: {r['error']}" for r in selected if r["error"]]
+    parsed = [(r["path"], r["meta"], r["sections"], r["body"]) for r in selected if not r["error"]]
     checks.append({"id": 1, "name": "卡片文件可发现", "pass": not parse_errors and (bool(files) if scope else True), "count": len(files), "errors": parse_errors})
     errors = []
     ids = []
@@ -597,7 +614,7 @@ def lint(kb_root: Path, scope: str | None = None) -> dict:
                 chunks += 1
     checks.append({"id": 4, "name": "summary/title/非空节", "pass": not errors, "errors": errors})
     # Related references are validated against the full library even for scoped lint.
-    known = {p.stem for p in card_files(kb_root)}
+    known = {r["path"].stem for r in records}
     errors = []
     for path, meta, sections, body in parsed:
         for related in meta.get("related") or []:
@@ -607,14 +624,14 @@ def lint(kb_root: Path, scope: str | None = None) -> dict:
     grep_results = []
     fixture = kb_root / "grep-fixtures.json"
     if fixture.exists() and not scope:
-        texts = {p.stem: p.read_text(encoding="utf-8") for p in files}
+        texts = {r["path"].stem: r["text"] for r in selected}
         for probe in json.loads(fixture.read_text(encoding="utf-8")).get("probes", []):
             actual = sorted(card_id for card_id, text in texts.items() if probe["query"] in text)
             expected = sorted(probe.get("expected") or [])
             grep_results.append({"query": probe["query"], "expected": expected, "actual": actual, "pass": actual == expected})
     checks.append({"id": 6, "name": "grep精确集合", "pass": all(x["pass"] for x in grep_results), "results": grep_results})
     checks.append({"id": 7, "name": "H2切块非空", "pass": chunks > 0 and not any("empty" in e for c in checks[3]["errors"] for e in [c]), "chunks": chunks})
-    expected_index, expected_slots, index_errors = build_indexes(kb_root)
+    expected_index, expected_slots, index_errors = build_indexes(kb_root, records)
     errors = list(index_errors)
     if not scope:
         try:
@@ -756,8 +773,9 @@ def write_card(args: argparse.Namespace) -> int:
             raise ValueError(f"candidate invalid: fields={missing}, slots={required_missing}")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(new_text, encoding="utf-8")
-    rebuild(kb_root)
-    result = lint(kb_root, scope=args.id)
+    scanned = scan_cards(kb_root)
+    rebuild(kb_root, scanned, aggregate=False)
+    result = lint(kb_root, scope=args.id, scanned=scanned)
     if not result["ok"]:
         target.write_text(old_text, encoding="utf-8") if old_text else target.unlink()
         rebuild(kb_root)

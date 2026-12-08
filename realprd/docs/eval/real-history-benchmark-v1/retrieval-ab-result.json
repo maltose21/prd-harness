@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "case_count": 10,
+  "baseline": {
+    "top5_recall": 0.7,
+    "mrr": 0.5333333333333334,
+    "mean_source_bytes": 10437.9,
+    "cases": [
+      {
+        "id": "Q007-uplift",
+        "query": "上浮 赠金",
+        "returned": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 8095
+      },
+      {
+        "id": "Q007-new-user",
+        "query": "新用户 拉新",
+        "returned": [],
+        "required": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "recall": 0.0,
+        "first_rank": null,
+        "reciprocal_rank": 0,
+        "source_bytes": 0
+      },
+      {
+        "id": "Q007-new-user-tag",
+        "query": "新人标",
+        "returned": [
+          "CROSSMODULERULES-RULE-005",
+          "RECOMMENDATION-RULE-004",
+          "RECOMMENDATION-RULE-013"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-004",
+          "CROSSMODULERULES-RULE-005"
+        ],
+        "recall": 1.0,
+        "first_rank": 2,
+        "reciprocal_rank": 0.5,
+        "source_bytes": 19235
+      },
+      {
+        "id": "Q007-precision",
+        "query": "赠金 精度",
+        "returned": [
+          "RECOMMENDATION-RULE-019",
+          "THINKINGFACTORS-RULE-015"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 12495
+      },
+      {
+        "id": "Q008-reserve-order",
+        "query": "预占 下单",
+        "returned": [
+          "BUSINESSRULES-RULE-007",
+          "GLOBAL-RULE-011",
+          "GLOBAL-RULE-014",
+          "MYCARDS-RULE-013",
+          "MYCARDS-RULE-014"
+        ],
+        "required": [
+          "RECHARGE-RULE-022"
+        ],
+        "recall": 0.0,
+        "first_rank": null,
+        "reciprocal_rank": 0,
+        "source_bytes": 16315
+      },
+      {
+        "id": "Q008-state-machine",
+        "query": "充值 状态机",
+        "returned": [
+          "BUSINESSRULES-RULE-007",
+          "MYCARDS-RULE-006",
+          "RECHARGE-RULE-008",
+          "RECHARGE-RULE-018",
+          "RECHARGE-RULE-019"
+        ],
+        "required": [
+          "RECHARGE-RULE-008",
+          "RECHARGE-RULE-018",
+          "RECHARGE-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 3,
+        "reciprocal_rank": 0.3333333333333333,
+        "source_bytes": 19914
+      },
+      {
+        "id": "Q008-async-daemon",
+        "query": "异步 守护",
+        "returned": [
+          "BUSINESSRULES-RULE-010",
+          "RECHARGE-RULE-019"
+        ],
+        "required": [
+          "RECHARGE-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 2,
+        "reciprocal_rank": 0.5,
+        "source_bytes": 7178
+      },
+      {
+        "id": "Q009-grouped-cart",
+        "query": "购物车 分堆",
+        "returned": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 8634
+      },
+      {
+        "id": "Q009-cart-vs-buy-now",
+        "query": "购物车 即买即用",
+        "returned": [
+          "RECOMMENDATION-RULE-018",
+          "RECOMMENDATION-RULE-020"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 12513
+      },
+      {
+        "id": "Q009-select-one",
+        "query": "随机 择一",
+        "returned": [],
+        "required": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "recall": 0.0,
+        "first_rank": null,
+        "reciprocal_rank": 0,
+        "source_bytes": 0
+      }
+    ]
+  },
+  "weighted_bm25_bigram": {
+    "top5_recall": 0.8333333333333333,
+    "mrr": 0.7,
+    "mean_source_bytes": 21769.3,
+    "cases": [
+      {
+        "id": "Q007-uplift",
+        "query": "上浮 赠金",
+        "returned": [
+          "RECOMMENDATION-RULE-019",
+          "SETTLEMENT-RULE-009",
+          "SETTLEMENT-RULE-017",
+          "RECOMMENDATION-RULE-015",
+          "BUSINESSRULES-RULE-005"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 23704
+      },
+      {
+        "id": "Q007-new-user",
+        "query": "新用户 拉新",
+        "returned": [
+          "THINKINGFACTORS-RULE-005",
+          "RECOMMENDATION-RULE-019",
+          "MYCARDS-RULE-011",
+          "MEALCARD-RULE-015",
+          "CLAIMFUND-RULE-017"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 2,
+        "reciprocal_rank": 0.5,
+        "source_bytes": 22877
+      },
+      {
+        "id": "Q007-new-user-tag",
+        "query": "新人标",
+        "returned": [
+          "RECOMMENDATION-RULE-004",
+          "CROSSMODULERULES-RULE-005",
+          "RECOMMENDATION-RULE-013",
+          "THINKINGFACTORS-RULE-005",
+          "THINKINGFACTORS-RULE-007"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-004",
+          "CROSSMODULERULES-RULE-005"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 29050
+      },
+      {
+        "id": "Q007-precision",
+        "query": "赠金 精度",
+        "returned": [
+          "RECOMMENDATION-RULE-019",
+          "SETTLEMENT-RULE-009",
+          "SETTLEMENT-RULE-017",
+          "RECOMMENDATION-RULE-015",
+          "THINKINGFACTORS-RULE-015"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 24755
+      },
+      {
+        "id": "Q008-reserve-order",
+        "query": "预占 下单",
+        "returned": [
+          "RECHARGE-RULE-005",
+          "RECHARGE-RULE-022",
+          "RECHARGE-RULE-003",
+          "RECHARGE-RULE-018",
+          "RECHARGE-INT-002"
+        ],
+        "required": [
+          "RECHARGE-RULE-022"
+        ],
+        "recall": 1.0,
+        "first_rank": 2,
+        "reciprocal_rank": 0.5,
+        "source_bytes": 18453
+      },
+      {
+        "id": "Q008-state-machine",
+        "query": "充值 状态机",
+        "returned": [
+          "RECHARGE-RULE-008",
+          "THINKINGFACTORS-RULE-012",
+          "TRANSFERGIFT-RULE-006",
+          "CLAIMFUND-RULE-004",
+          "MYCARDS-RULE-006"
+        ],
+        "required": [
+          "RECHARGE-RULE-008",
+          "RECHARGE-RULE-018",
+          "RECHARGE-RULE-019"
+        ],
+        "recall": 0.3333333333333333,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 26491
+      },
+      {
+        "id": "Q008-async-daemon",
+        "query": "异步 守护",
+        "returned": [
+          "RECHARGE-RULE-011",
+          "RECHARGE-RULE-019",
+          "BUSINESSRULES-RULE-010",
+          "CLAIMFUND-INT-001",
+          "MEALCARD-RULE-008"
+        ],
+        "required": [
+          "RECHARGE-RULE-019"
+        ],
+        "recall": 1.0,
+        "first_rank": 2,
+        "reciprocal_rank": 0.5,
+        "source_bytes": 19069
+      },
+      {
+        "id": "Q009-grouped-cart",
+        "query": "购物车 分堆",
+        "returned": [
+          "RECOMMENDATION-RULE-018",
+          "CROSSMODULERULES-RULE-006",
+          "RECOMMENDATION-RULE-002",
+          "RECOMMENDATION-RULE-007",
+          "MYCARDS-RULE-003"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "recall": 1.0,
+        "first_rank": 1,
+        "reciprocal_rank": 1.0,
+        "source_bytes": 28352
+      },
+      {
+        "id": "Q009-cart-vs-buy-now",
+        "query": "购物车 即买即用",
+        "returned": [
+          "MEALCARD-RULE-017",
+          "RECOMMENDATION-RULE-018",
+          "RECOMMENDATION-INT-002",
+          "RECOMMENDATION-RULE-020",
+          "CROSSMODULERULES-RULE-006"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "recall": 1.0,
+        "first_rank": 2,
+        "reciprocal_rank": 0.5,
+        "source_bytes": 21814
+      },
+      {
+        "id": "Q009-select-one",
+        "query": "随机 择一",
+        "returned": [
+          "GLOBAL-RULE-015"
+        ],
+        "required": [
+          "RECOMMENDATION-RULE-018"
+        ],
+        "recall": 0.0,
+        "first_rank": null,
+        "reciprocal_rank": 0,
+        "source_bytes": 3128
+      }
+    ]
+  },
+  "adopt_production_change": false,
+  "decision_boundary": "仅在 Top-5 召回提高且平均源卡字节不增加时采用；本脚本不执行写库或语义质量评审。"
+}

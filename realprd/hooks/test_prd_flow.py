@@ -1,6 +1,7 @@
 """Exercise the supported CLI on an isolated project. Model transport uses a receipt fixture."""
 
 import base64
+import argparse
 import contextlib
 import io
 import json
@@ -431,6 +432,21 @@ class LocalFlow(unittest.TestCase):
         with self.assertRaises(OSError):
             self.command("review")
 
+    def test_review_emits_metrics_without_prompt_or_payload_content(self):
+        self.read()
+        self.review()
+        path = self.prd / "process/review-telemetry.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        candidate = next(row for row in rows if row["event"] == "candidate_checks")
+        independent = next(row for row in rows if row["event"] == "independent_review")
+        self.assertEqual(candidate["status"], "passed")
+        self.assertEqual(independent["status"], "pass")
+        self.assertGreaterEqual(candidate["candidate_seconds"], 0)
+        self.assertGreaterEqual(independent["independent_seconds"], 0)
+        self.assertGreater(independent["payload_bytes"], 0)
+        forbidden = {"prompt", "payload", "draft_text", "error"}
+        self.assertTrue(all(forbidden.isdisjoint(row) for row in rows))
+
     def test_unchanged_rejected_draft_does_not_spend_second_review(self):
         self.read()
         self.command("ground")
@@ -724,6 +740,43 @@ class LocalFlow(unittest.TestCase):
         payload["tool_input"] = {"file_path": str(self.prd / "deliver/final.md")}
         with self.assertRaisesRegex(ValueError, "deliver"):
             hook("pre")
+
+    def test_transcript_cache_reuses_parse_and_detects_file_growth(self):
+        transcript = self.root / "claude/projects/project/cache.jsonl"
+        transcript.parent.mkdir(parents=True)
+        patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(self.root / "claude")}).start()
+        entry = dict(
+            type="assistant",
+            uuid="question",
+            timestamp=flow.now(),
+            cwd=str(self.root),
+            sessionId="writer-session",
+            message={
+                "role": "assistant",
+                "content": [{"type": "text", "text": "重复退分返回哪一笔？"}],
+            },
+        )
+        transcript.write_text(json.dumps(entry) + "\n")
+        args = argparse.Namespace(
+            action="ask",
+            rid="R1",
+            transcript=str(transcript),
+            event="question",
+            quote="重复退分返回哪一笔？",
+            nonblocking=False,
+        )
+        state = {"writer_session": "writer-session", "started": "2020-01-01T00:00:00+00:00"}
+        first = flow.interaction(self.prd, state, args, [])
+        with patch.object(flow.json, "loads", wraps=json.loads) as loads:
+            second = flow.interaction(self.prd, state, args, [])
+            self.assertEqual(loads.call_count, 0)
+        self.assertEqual(first, second)
+        extra = dict(entry, uuid="later", timestamp=flow.now())
+        with transcript.open("a") as handle:
+            handle.write(json.dumps(extra) + "\n")
+        with patch.object(flow.json, "loads", wraps=json.loads) as loads:
+            flow.interaction(self.prd, state, args, [])
+            self.assertEqual(loads.call_count, 2)
 
     def test_ask_requires_actual_host_role_time_and_answer(self):
         transcript = self.root / "codex/sessions/sample.jsonl"
