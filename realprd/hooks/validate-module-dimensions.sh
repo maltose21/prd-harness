@@ -10,22 +10,27 @@ REPO_ROOT="${REALPRD_ROOT:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 . "$SCRIPT_DIR/lib-hook-input.sh"
 
 if [ "$#" -gt 0 ]; then
-  TARGET="$1"
+  TARGETS=("$@")
 else
   payload="$(hook_read_stdin)"
-  HOOK_PATH="${CLAUDE_FILE_PATH:-}"
-  HOOK_PATH="$(hook_extract_file_path "$payload" "$HOOK_PATH")"
-  if [ -n "$HOOK_PATH" ]; then
+  TARGETS=()
+  while IFS= read -r HOOK_PATH; do
+    [ -n "$HOOK_PATH" ] || continue
     case "$HOOK_PATH" in
-      knowledge/modules/*.md|*/knowledge/modules/*.md|knowledge/product-facts/*.md|*/knowledge/product-facts/*.md) TARGET="$(hook_resolve_file_path "$HOOK_PATH")" ;;
-      *) exit 0 ;;
+      knowledge/modules/*.md|*/knowledge/modules/*.md|knowledge/product-facts/*.md|*/knowledge/product-facts/*.md)
+        TARGETS+=("$(hook_resolve_file_path "$HOOK_PATH")")
+        ;;
     esac
-  else
-    TARGET="$REPO_ROOT/knowledge/product-facts"
+  done < <(hook_extract_file_paths "$payload" "${CLAUDE_FILE_PATH:-}")
+  if [ "${#TARGETS[@]}" -eq 0 ]; then
+    if [ -n "${CLAUDE_FILE_PATH:-}" ] || [ -n "$payload" ]; then
+      exit 0
+    fi
+    TARGETS=("$REPO_ROOT/knowledge/product-facts")
   fi
 fi
 
-python3 - "$REPO_ROOT" "$TARGET" <<'PY'
+python3 - "$REPO_ROOT" "${TARGETS[@]}" <<'PY'
 from __future__ import annotations
 
 import re
@@ -34,14 +39,16 @@ import unicodedata
 from pathlib import Path
 
 repo = Path(sys.argv[1])
-target = Path(sys.argv[2])
-if not target.is_absolute():
-    target = repo / target
-
-if target.is_file():
-    files = [target]
-else:
-    files = sorted((target).glob("*.md"))
+files = []
+for value in sys.argv[2:]:
+    target = Path(value)
+    if not target.is_absolute():
+        target = repo / target
+    if target.is_file():
+        files.append(target)
+    else:
+        files.extend(sorted(target.glob("*.md")))
+files = list(dict.fromkeys(files))
 
 module_files = [path for path in files if path.name != "global.md"]
 errors: list[str] = []

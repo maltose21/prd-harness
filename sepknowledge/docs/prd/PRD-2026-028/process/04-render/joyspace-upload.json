@@ -1,0 +1,34 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "a0beecf076dc4822a37356bf8204ec53",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-06",
+  "started_at": "2026-11-06T18:03:26.636453+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-028 生成过程复盘",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/process/process-report.html",
+  "md_sha256": "1fcf1def0cc637f7fcffd2eb5d9bc56b5eed910a3445f661ae5235c8d8d6b486",
+  "html_sha256": "07dbcc3d2a1c1a278d4ae92c6f92b83333a6408182a62497f12b7c9c72695867",
+  "updated_at": "2026-11-06T18:03:29.160894+08:00",
+  "folder": {
+    "id": "7WqARMTwC6dS2OjiaGiI",
+    "name": "2026.11.02-2026.11.08"
+  },
+  "ignored_folder_names": [
+    "2026.11.09-2026.15"
+  ],
+  "attachment": {
+    "fileId": "pXJaLlQ6aEc7IvsrSAkU",
+    "fileName": "process-report.html",
+    "size": 37126,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "3k2ZUi0PmMy4spJPntng",
+  "body_sha256": "cfae6f1ad778d0e3c6ee1de4ec2caa9bdbc1dd3b47db528636246189fdc1ed75",
+  "page_id": "uHLDQYYGKYsORuMRY7rM",
+  "url": "https://joyspace.jd.com/pages/uHLDQYYGKYsORuMRY7rM",
+  "scratch_removed": true
+}

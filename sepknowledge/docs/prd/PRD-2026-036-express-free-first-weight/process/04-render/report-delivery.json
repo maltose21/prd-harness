@@ -1,0 +1,16 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-process-analyzer",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-036-express-free-first-weight/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-036-express-free-first-weight/process/process-report.html",
+  "policy": {
+    "mode": "local",
+    "reason": "explicit_local_only"
+  },
+  "md_sha256": "b0add1723384aa3663d760055ca5f224eb065d78efc9d0316bf58f1bd5ec4d02",
+  "html_sha256": "2bd9b49bdebba2769be1c580604c685292f38b513b690023c9a9d3c7f62ad059",
+  "publish_status": "skipped",
+  "publisher_invoked": false,
+  "reason": "explicit_local_only",
+  "delivery_complete": true
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-eval",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/eval-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.claude/skills/prd-eval/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "67680154158a3256e79c85e26780e2ccbc87e168c9a7a66a6a0ac934b7dda7b4",
+  "html_sha256": "e7d7e02a1208ad881450089c4da4e1fab16abc7a8227ca094d657dfff0229ba1",
+  "publish_status": "success",
+  "publisher_invoked": true,
+  "publication": {
+    "schema": "prd-process-analyzer/joyspace-upload/v1",
+    "run_id": "7cc8bc02ed48475aa9fec55eedd28591",
+    "status": "success",
+    "phase": "verified",
+    "report_date": "2026-12-07",
+    "started_at": "2026-12-07T14:18:58.634862+08:00",
+    "erp": "cuizhaoming1",
+    "creator_id": "5ny7e8ExKWrGpJhEIlft",
+    "title": "PRD-2026-041 生成质量评估",
+    "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/eval-report.md",
+    "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/eval-report.html",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "md_sha256": "67680154158a3256e79c85e26780e2ccbc87e168c9a7a66a6a0ac934b7dda7b4",
+    "html_sha256": "e7d7e02a1208ad881450089c4da4e1fab16abc7a8227ca094d657dfff0229ba1",
+    "updated_at": "2026-12-07T14:19:01.290764+08:00",
+    "folder": {
+      "id": "B6JCkTsF1eMYtnDcZcg4",
+      "name": "2026.12.07-2026.12.13"
+    },
+    "ignored_folder_names": [],
+    "attachment": {
+      "fileId": "Sj7BtTkjT5te7oADn57H",
+      "fileName": "eval-report.html",
+      "size": 32946,
+      "mimeType": "text/html"
+    },
+    "scratch_title": "PRD Markdown 转换 7cc8bc02ed48475aa9fec55eedd28591",
+    "scratch_id": "pWO0NVvTgKn1WLHvXMMO",
+    "body_sha256": "27defb39cfea476355a1fc525550f5e78b3fd7f2493b0ce2f3482a0543500557",
+    "page_id": "71667u3FvZYZkEf0fJlM",
+    "url": "https://joyspace.jd.com/pages/71667u3FvZYZkEf0fJlM",
+    "scratch_removed": true
+  },
+  "url": "https://joyspace.jd.com/pages/71667u3FvZYZkEf0fJlM",
+  "delivery_complete": true
+}

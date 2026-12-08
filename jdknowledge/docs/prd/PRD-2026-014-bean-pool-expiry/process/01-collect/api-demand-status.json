@@ -1,0 +1,169 @@
+{
+  "ok": true,
+  "cli_exit": 0,
+  "summary": {
+    "status": "success",
+    "userMessageCount": 3,
+    "conversationCount": 1,
+    "topConversationTitles": [
+      "豆池查询接口支持发豆有效期"
+    ],
+    "issues": []
+  },
+  "code": null,
+  "query_scope": "date-and-exact-demand-keywords",
+  "conversations": [
+    {
+      "sessionId": "0bf67bb8-dc1c-41a8-906d-246055ce78f7",
+      "title": "豆池查询接口支持发豆有效期",
+      "message_role_counts": {
+        "user": 3,
+        "assistant": 23
+      },
+      "assistant_metadata": [
+        {
+          "id": "5d73b7a7-b21f-448d-a47b-76ccbc4950ac",
+          "role": "assistant",
+          "timestamp": 1793106329725,
+          "sequence": 2
+        },
+        {
+          "id": "a73638ab-2b97-4766-a0a7-a169b6c963af",
+          "role": "assistant",
+          "timestamp": 1793106418596,
+          "sequence": 14
+        },
+        {
+          "id": "e90ceea5-531c-4a61-98c2-27180da03ba7",
+          "role": "assistant",
+          "timestamp": 1793106634043,
+          "sequence": 40
+        },
+        {
+          "id": "5acc1c62-9502-4248-b9d2-16a309f2e63f",
+          "role": "assistant",
+          "timestamp": 1793108973532,
+          "sequence": 42
+        },
+        {
+          "id": "db348c1d-89f4-4586-9fc9-ad4a6c421aaa",
+          "role": "assistant",
+          "timestamp": 1793109088644,
+          "sequence": 67
+        },
+        {
+          "id": "7a2cb954-4bdd-4df0-ac68-55bfc8e1863f",
+          "role": "assistant",
+          "timestamp": 1793109203536,
+          "sequence": 89
+        },
+        {
+          "id": "ca4cf1fb-94e2-4df3-bc3c-2bf97fe1afd4",
+          "role": "assistant",
+          "timestamp": 1793109313462,
+          "sequence": 123
+        },
+        {
+          "id": "e0831d7d-a4f4-4c93-b120-ef33d0d3052d",
+          "role": "assistant",
+          "timestamp": 1793109879216,
+          "sequence": 194
+        },
+        {
+          "id": "8130b92a-2016-4f78-87f5-d12295a30ee9",
+          "role": "assistant",
+          "timestamp": 1793109917858,
+          "sequence": 209
+        },
+        {
+          "id": "9567b1bb-ae74-488a-8d59-a4e8616a1e69",
+          "role": "assistant",
+          "timestamp": 1793110015386,
+          "sequence": 274
+        },
+        {
+          "id": "a7f17a42-9b40-4d09-ab29-1e5d668cb2bd",
+          "role": "assistant",
+          "timestamp": 1793110152802,
+          "sequence": 323
+        },
+        {
+          "id": "6c833e75-ed5e-4cc2-94d1-280c74484580",
+          "role": "assistant",
+          "timestamp": 1793110173604,
+          "sequence": 328
+        },
+        {
+          "id": "01178b83-42ca-4ed5-8a57-ac646c1fda3e",
+          "role": "assistant",
+          "timestamp": 1793110191627,
+          "sequence": 330
+        },
+        {
+          "id": "aff26de4-d94c-4a7e-89ec-d9066acc381a",
+          "role": "assistant",
+          "timestamp": 1793110264218,
+          "sequence": 334
+        },
+        {
+          "id": "13da545f-38f9-43e3-9f47-8d8911074113",
+          "role": "assistant",
+          "timestamp": 1793110469734,
+          "sequence": 361
+        },
+        {
+          "id": "f5b81166-abef-44df-8203-6dccbbf92466",
+          "role": "assistant",
+          "timestamp": 1793110476398,
+          "sequence": 378
+        },
+        {
+          "id": "d2d8e21f-8d53-407a-a683-7268698377f3",
+          "role": "assistant",
+          "timestamp": 1793110528777,
+          "sequence": 411
+        },
+        {
+          "id": "388ec42c-7d33-4872-b2a8-a31668f6234d",
+          "role": "assistant",
+          "timestamp": 1793110646676,
+          "sequence": 439
+        },
+        {
+          "id": "4a9b7701-1182-458b-8565-86ed17913552",
+          "role": "assistant",
+          "timestamp": 1793110740050,
+          "sequence": 452
+        },
+        {
+          "id": "f85cea13-5e53-4563-a042-4eccaa1fe22a",
+          "role": "assistant",
+          "timestamp": 1793110755322,
+          "sequence": 455
+        },
+        {
+          "id": "2f14b003-a147-4d7c-8e5e-1cec8a01119d",
+          "role": "assistant",
+          "timestamp": 1793110788906,
+          "sequence": 466
+        },
+        {
+          "id": "f4a648d6-7c00-4ace-aeba-18476fd0aa78",
+          "role": "assistant",
+          "timestamp": 1793110795773,
+          "sequence": 467
+        },
+        {
+          "id": "bb934236-2415-407d-948c-9c1cfec7b92b",
+          "role": "assistant",
+          "timestamp": 1793110997131,
+          "sequence": 491
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "truncated": false,
+    "truncationReasons": []
+  }
+}

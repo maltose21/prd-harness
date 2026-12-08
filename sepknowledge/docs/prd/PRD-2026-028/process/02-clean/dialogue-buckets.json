@@ -1,0 +1,173 @@
+{
+ "prd_id": "PRD-2026-028",
+ "rounds": [
+  {
+   "round": 2,
+   "bucket": "other",
+   "summary": "真人指示先出方案再走 extract，属流程放行，非纠偏也非答疑",
+   "evidence": "a7a6f013 L205「你先出方案吧，然后走extract」"
+  },
+  {
+   "round": 6,
+   "bucket": "other",
+   "summary": "真人一句「继续」放行下一阶段(solution-design)，无新信息",
+   "evidence": "a7a6f013 L896"
+  },
+  {
+   "round": 9,
+   "bucket": "other",
+   "summary": "真人「下一步」放行，无新约束",
+   "evidence": "a7a6f013 L1180"
+  },
+  {
+   "round": 11,
+   "bucket": "other",
+   "summary": "真人指定用 sepknowledge 生成两篇 PRD，属工具/流程指定",
+   "evidence": "b786c64f L89「这两个需求要生成 prd，你可以使用 sepknowledge」"
+  },
+  {
+   "round": 12,
+   "bucket": "correction",
+   "summary": "纠偏:上一轮未按 SEP 完整流程执行，真人要求完整跑一遍",
+   "evidence": "b786c64f L339「使用sepknowledge 完整跑一下」"
+  },
+  {
+   "round": 15,
+   "bucket": "other",
+   "summary": "真人追问独立审核失败是否子助手问题，属阻塞原因讨论",
+   "evidence": "b786c64f L745「独立审核 是 subagent 的问题吗」"
+  },
+  {
+   "round": 16,
+   "bucket": "other",
+   "summary": "真人拍板重试 10 次，属放行",
+   "evidence": "b786c64f L756「重试吧，重试个 10 次」"
+  },
+  {
+   "round": 17,
+   "bucket": "other",
+   "summary": "本可避免:上一次授权后实际未发起重试，真人需重申同一指令",
+   "evidence": "b786c64f L794「重试吧，重试个 10 次」"
+  },
+  {
+   "round": 19,
+   "bucket": "other",
+   "summary": "真人要求先交付最终 PRD，属阶段放行",
+   "evidence": "b786c64f L1261「那先给我最终的prd」"
+  },
+  {
+   "round": 21,
+   "bucket": "correction",
+   "summary": "纠偏:028 被混入 027 正文造成干扰，真人界定两篇边界，通下卡单/异常处置归 028 独立描述",
+   "evidence": "b786c64f L1391「PRD-2026-028 这个是啥，不要收这个干扰…如果通下卡单那就另一个 prd 描述」"
+  },
+  {
+   "round": 22,
+   "bucket": "correction",
+   "summary": "纠偏:028 当前稿质量不达标，真人要求按 027 暴露的问题彻底优化",
+   "evidence": "b786c64f L2116「根据 027 生成遇到的问题优化后，重新看看 028 有没有要改的，进行彻底优化。」"
+  },
+  {
+   "round": 24,
+   "bucket": "other",
+   "summary": "本可避免:上一轮因上下文耗尽未交付，真人重发同一优化诉求",
+   "evidence": "b786c64f L2350 与 L2116 同句重发"
+  },
+  {
+   "round": 25,
+   "bucket": "correction",
+   "summary": "纠偏:v1.2 正文啰嗦，真人要求压缩",
+   "evidence": "b786c64f L2645「有点太啰嗦了」"
+  }
+ ],
+ "excluded": [
+  {
+   "round": 1,
+   "reason": "首条需求(028 原始输入「通下异常…要知道实际的提单状态」, a7a6f013 L5)"
+  },
+  {
+   "round": 3,
+   "reason": "非真人消息:子助手回传报告(a7a6f013 L696)"
+  },
+  {
+   "round": 4,
+   "reason": "非真人消息:子助手回传报告(a7a6f013 L769)"
+  },
+  {
+   "round": 5,
+   "reason": "非真人消息:子助手回传报告(a7a6f013 L844)"
+  },
+  {
+   "round": 7,
+   "reason": "非真人消息:skill 重调用系统注入(a7a6f013 L919)"
+  },
+  {
+   "round": 8,
+   "reason": "非真人消息:子助手回传报告(a7a6f013 L1097)"
+  },
+  {
+   "round": 10,
+   "reason": "首条需求(027/028 两需求合并输入, b786c64f L3)"
+  },
+  {
+   "round": 13,
+   "reason": "非真人消息:另一会话 agent-message(b786c64f L427)"
+  },
+  {
+   "round": 14,
+   "reason": "非真人消息:上下文耗尽续聊摘要(b786c64f L501)"
+  },
+  {
+   "round": 18,
+   "reason": "非真人消息:上下文耗尽续聊摘要(b786c64f L1056)"
+  },
+  {
+   "round": 20,
+   "reason": "跨任务:027 专属纠正(字段传参表述、章节编号、是否多SKU)，不涉及 028 内容(b786c64f L1292)"
+  },
+  {
+   "round": 23,
+   "reason": "非真人消息:上下文耗尽续聊摘要(b786c64f L2174)"
+  },
+  {
+   "round": 26,
+   "reason": "非真人消息:上下文耗尽续聊摘要(b786c64f L2771)"
+  },
+  {
+   "round": 27,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L2911)"
+  },
+  {
+   "round": 28,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3166)"
+  },
+  {
+   "round": 29,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3307)"
+  },
+  {
+   "round": 30,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3462)"
+  },
+  {
+   "round": 31,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3645)"
+  },
+  {
+   "round": 32,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3734)"
+  },
+  {
+   "round": 33,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3800)"
+  },
+  {
+   "round": 34,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3889)"
+  },
+  {
+   "round": 35,
+   "reason": "无业务内容:自动重试逻辑触发的「继续」(b786c64f L3980)"
+  }
+ ]
+}

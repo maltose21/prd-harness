@@ -1,0 +1,26 @@
+[
+  {
+    "path": "common/skills/sep-extract-pipeline/SKILL.md",
+    "sha256": "7c3ca4f5e199a2303f4ad0d0a5e1b87dbf06ce2ba78e535960cd591a7b7eaf7c",
+    "mode": "local_file",
+    "at": "2026-12-02T08:36:24.488801+00:00"
+  },
+  {
+    "path": "common/skills/sep-knowledge-loader/SKILL.md",
+    "sha256": "24dfc36236fa25d22075a657251ecbff61b3ea575bf683d1635ced5d2c7d9e5c",
+    "mode": "local_file",
+    "at": "2026-12-02T08:36:24.493405+00:00"
+  },
+  {
+    "path": "common/skills/sep-prd-writer/SKILL.md",
+    "sha256": "8da6d8bbf330620f5c8186cc5fc7ea918306f476758932667c682df2e331a9c5",
+    "mode": "local_file",
+    "at": "2026-12-02T08:37:21.324521+00:00"
+  },
+  {
+    "path": "domains/finance/skills/sep-prd-reviewer/SKILL.md",
+    "sha256": "755cd52e86c168417d2dc2d5702a1f5927720d9917c5e491f9f5fa4da20c811d",
+    "mode": "local_file",
+    "at": "2026-12-02T08:38:58.633385+00:00"
+  }
+]

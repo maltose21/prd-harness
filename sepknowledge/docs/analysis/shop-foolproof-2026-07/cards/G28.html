@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 编辑收货地址弹窗（G28 收货手机号）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+</style>
+<style>
+  /* 弹窗语义示意（G28 为弹窗，无整页真图，用 CSS 还原表单片段） */
+  .mock-note { font-size:11px; color:#d48806; background:#fff7e6; border:1px dashed #ffcf7a; border-radius:4px; padding:3px 8px; margin-bottom:10px; display:inline-block; }
+  .dlg { background:#fff; border:1px solid #e4e7ed; border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.1); overflow:hidden; }
+  .dlg-head { padding:12px 18px; border-bottom:1px solid #eef0f3; font-size:15px; font-weight:600; color:#1f2329; }
+  .dlg-body { padding:18px; }
+  .frm-item { display:flex; align-items:center; margin-bottom:16px; }
+  .frm-item .lbl { width:90px; text-align:right; padding-right:12px; font-size:13px; color:#606266; flex:none; }
+  .frm-item .lbl .req { color:#f56c6c; margin-right:2px; }
+  .frm-item .inp { flex:1; height:34px; border:1px solid #dcdfe6; border-radius:4px; padding:0 11px; display:flex; align-items:center; color:#c0c4cc; font-size:13px; background:#fff; }
+  .frm-item .inp.filled { color:#1f2329; }
+  .frm-item.bad .inp { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .dlg-foot { padding:12px 18px; border-top:1px solid #eef0f3; text-align:right; }
+  .dlg-foot .btn { display:inline-block; padding:7px 18px; border-radius:4px; font-size:13px; margin-left:10px; }
+  .dlg-foot .btn.cancel { border:1px solid #dcdfe6; color:#606266; }
+  .dlg-foot .btn.ok { background:#409eff; color:#fff; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G28</span>
+    <h1>编辑收货地址弹窗 — 收货手机号 无格式校验</h1>
+    <span class="route">edit-address-dialog.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：弹窗语义示意（非整页真图） -->
+    <div class="proto">
+      <div class="proto-label">页面原型（弹窗语义示意）</div>
+      <span class="mock-note">⚠️ 此为弹窗示意，非整页真图</span>
+      <div class="proto-wrap">
+        <div class="dlg">
+          <div class="dlg-head">编辑收货地址</div>
+          <div class="dlg-body">
+            <div class="frm-item">
+              <div class="lbl"><span class="req">*</span>收货姓名</div>
+              <div class="inp filled">张三</div>
+            </div>
+            <div class="frm-item bad" style="position:relative;">
+              <div class="lbl"><span class="req">*</span>联系方式</div>
+              <div class="inp filled">1380013800abc</div>
+              <div class="hot" style="left:90px; top:0; right:0; height:34px;">
+                <span class="tag">G28 手机号：可填字母/非法号，无格式校验</span>
+              </div>
+            </div>
+            <div class="frm-item">
+              <div class="lbl"><span class="req">*</span>送货地址</div>
+              <div class="inp">请选择</div>
+            </div>
+          </div>
+          <div class="dlg-foot">
+            <span class="btn cancel">取消</span>
+            <span class="btn ok">确定</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p><strong>收货手机号 <code>userPhone</code></strong>：只加了 <code>:maxlength="20"</code>，rules 里仅 <code>required:true</code>——<strong>没有正则过滤、没有格式 validator</strong>。字母、符号、非法号段、11 位以外的任意串全部放行。<span class="loc">edit-address-dialog.vue:25-31, 123-127</span></p>
+        <ul>
+          <li>手机号是发货履约的关键字段，填错直接导致<strong>快递联系不上、包裹退回</strong>。</li>
+          <li><code>maxlength=20</code> 反而更糟：给了远超真实手机号（11 位）的输入空间，掩盖了"位数不对"这个最容易发现的错误。</li>
+        </ul>
+        <span class="impact">想填 13800138000 手滑填成 1380013800abc，直接保存成功 → 发货联系不上</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>输入侧即时过滤非数字 + 提交侧格式 validator 双保险。手机号是格式类字段（非数值范围），用正则而非 <code>el-input-number</code>。</p>
+        <div class="fix-box">
+          <div class="std">✓ 即时过滤 + 格式校验</div>
+<pre><span class="c">&lt;!-- 输入即过滤：只留数字，超 11 位截断 --&gt;</span>
+<span class="k">&lt;el-input</span> v-model=<span class="v">"logisticsForm.userPhone"</span>
+  <span class="k">:maxlength</span>=<span class="v">"11"</span>
+  <span class="k">@input</span>=<span class="v">"v =&gt; logisticsForm.userPhone = v.replace(/\D/g,'')"</span> <span class="k">/&gt;</span>
+<span class="c">// rules 加真正的格式 validator</span>
+userPhone: [{ <span class="k">required</span>:<span class="v">true</span>, message:<span class="v">'联系方式不可为空'</span> },
+  { <span class="k">pattern</span>: <span class="v">/^1[3-9]\d{9}$/</span>, message:<span class="v">'请填写正确的11位手机号'</span>, trigger:<span class="v">'blur'</span> }]</pre>
+        </div>
+        <p style="margin-top:12px;">关键两点：① <code>@input</code> 正则实时剔除非数字，用户根本敲不进字母；② <code>pattern</code> validator 在提交前卡住号段/位数错误，把"20 字随便填"收敛成"合法手机号"。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

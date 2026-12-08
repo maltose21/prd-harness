@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD-2026-028 生成质量评估</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#1a1d24; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --accent-soft:#eff4ff;
+    --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --card:#171a21; --ink:#e6e8ec; --muted:#9aa2af;
+      --line:#2a2e37; --accent:#60a5fa; --accent-soft:#1e293b;
+      --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:16px; }
+  .wrap { max-width:860px; margin:0 auto; padding:36px 22px 80px; }
+  header.rpt { background:linear-gradient(135deg,var(--accent-soft),var(--card));
+    border:1px solid var(--line); border-radius:14px; padding:26px 30px; margin-bottom:10px; }
+  header.rpt h1 { margin:0 0 8px; font-size:23px; }
+  header.rpt .sub { color:var(--muted); font-size:14px; }
+  .tldr { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:0 12px 12px 0; padding:20px 24px; margin:22px 0 8px; font-size:16.5px; }
+  .tldr b { color:var(--accent); }
+  .tldr ul { margin:8px 0 0; padding-left:20px; }
+  .tldr li { margin:6px 0; }
+  h2 { font-size:19px; margin:38px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  h2 .idx { color:var(--muted); font-weight:400; font-size:15px; margin-right:6px; }
+  h3 { font-size:16px; margin:22px 0 8px; }
+  p { margin:12px 0; }
+  .stat-score { display:inline-block; font-size:40px; font-weight:800; color:var(--accent); line-height:1; }
+  .stat-score.na { font-size:24px; color:var(--warn); }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 20px; margin:14px 0; }
+  .item .why { color:var(--muted); font-size:14.5px; }
+  .chip { display:inline-block; font-size:12.5px; font-weight:700; padding:2px 10px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+  .c-input { background:#eff6ff; color:#2563eb; }
+  .c-me { background:#fce7f3; color:#db2777; }
+  .c-minor { background:#f1f5f9; color:#64748b; }
+  @media (prefers-color-scheme: dark) {
+    .c-input{background:#1e293b;color:#60a5fa;} .c-me{background:#3f1f2f;color:#f472b6;} .c-minor{background:#1c2027;color:#94a3b8;}
+  }
+  .hl { background:linear-gradient(transparent 62%, #fde68a 62%); font-weight:700; }
+  @media (prefers-color-scheme: dark){ .hl{ background:linear-gradient(transparent 62%, #78591c 62%);} }
+  html { scroll-behavior:smooth; }
+  h2 { scroll-margin-top:20px; }
+  nav.toc { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+  nav.toc a { font-size:13px; color:var(--muted); text-decoration:none; padding:5px 12px;
+    border:1px solid var(--line); border-radius:20px; background:var(--card); transition:all .15s; }
+  nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+  .scroll { overflow-x:auto; margin:12px 0; border-radius:12px; border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; background:var(--card); font-size:14px; min-width:520px; }
+  th,td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--accent-soft); font-weight:600; white-space:nowrap; position:sticky; top:0; z-index:1; }
+  tbody tr:nth-child(even) td { background:color-mix(in srgb, var(--card) 96%, var(--muted)); }
+  tbody tr:last-child td { border-bottom:none; }
+  td:first-child { font-weight:500; }
+  code { background:color-mix(in srgb,var(--card) 90%,var(--muted)); padding:1.5px 6px; border-radius:5px;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; word-break:break-all; }
+  .src { color:var(--muted); font-size:13px; margin-top:24px; }
+  .note { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:14px 20px; color:var(--muted); font-size:14px; }
+  .degrade { background:var(--card); border:1px solid var(--warn); border-left:4px solid var(--warn); border-radius:0 12px 12px 0; padding:14px 20px; margin:14px 0; }
+  .degrade b { color:var(--warn); }
+  ol.fix { padding-left:0; list-style:none; counter-reset:f; }
+  ol.fix li { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 20px 14px 52px; margin:12px 0; position:relative; }
+  ol.fix li::before { counter-increment:f; content:counter(f); position:absolute; left:16px; top:14px;
+    width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  footer.rpt { margin-top:44px; color:var(--muted); font-size:13px; text-align:center; }
+  @media print { body{background:#fff;font-size:12px;} nav.toc{display:none;} .item,.tldr,header.rpt,.scroll{break-inside:avoid;} h2{break-after:avoid;} }
+  @media (max-width:600px) { .wrap{padding:24px 14px 60px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rpt">
+    <h1>PRD-2026-028 生成质量评估</h1>
+    <div class="sub">图书卡/健康卡即买即用动态化充值档位 · 合成于 2026-09-20 · 由 prd-eval 总入口合成:改造点评分来自 ③prd-changepoint-scorer,生成过程来自 ②prd-process-analyzer。入口只搬不改,总评分=③算的分。</div>
+  </header>
+
+  <nav class="toc">
+    <a href="#tldr">总评</a>
+    <a href="#s1">一、改造点评分</a>
+    <a href="#s2">二、生成过程</a>
+  </nav>
+
+  <div class="tldr" id="tldr">
+    <span class="stat-score na">未评</span> <span style="font-size:15px;color:var(--muted);">改造点质量分（③降级·028 无终版,score.py 拒绝空清单）</span>
+    <ul>
+      <li>本次 PRD 只走到 extract 提取阶段就停下等 PM 答 Q1~Q6,<b>没有终版 PRD</b>;③从终版提改造点,无终版则无法评分。这不是失败,是正确的刹车:需求有 6 处硬伤,硬写只会把矛盾传给研发。</li>
+      <li><b>过程概览</b>:弹窗提问 0 次 / 正文追问收敛 6 个、真人主动互动 1 次、纠错/补充 0 次;最大的价值不在生成了什么,在<span class="hl">挡下一个大坑</span>——需求文档说"卡中台负责所有档位计算",查代码发现卡中台现状不自己算金额,只把下游算好的档位取整返回。</li>
+      <li><b>还需人核</b>:③本次无评分,不产生 needs_human;②数据天花板——subagent 未自报读取清单、memory 无显式点名(不等于没生效)、分步耗时/token 无计量。</li>
+    </ul>
+  </div>
+
+  <h2 id="s1"><span class="idx">一、</span>改造点评分（产物对不对）</h2>
+  <p class="note">全搬 ③ changepoint-score.md。评分口径:<b>只看改造点对/错/漏/多余,不含任何文本采纳率</b>。判定和扣分均可人工改后重算(改 changepoints.json 重跑 score.py)。</p>
+
+  <div class="degrade">
+    <b>【③改造点评分未产出:028 只到 extract 阶段、无终版 PRD,③无法从终版提改造点】</b>
+    <p class="why" style="margin-bottom:0;">
+      · <b>降级原因</b>:③的设计是"只读终版 PRD 的功能需求/规则设计章节提改造点"。028 本次生成停在 extract(v1 提取版),撰写/交付未开始,<code>docs/prd/PRD-2026-028/</code> 下无 deliver/终版文件。<br>
+      · <b>硬证据</b>:真跑 <code>score.py</code> 喂空 changepoints,脚本拒绝打分并报"changepoints 必须是非空列表——一篇 PRD 至少能提出改造点,提不出应停下报实情,而非交空清单"。这是③三道止损之一,不硬凑分。<br>
+      · <b>有的是什么</b>:extract/v1.md 里有初版"改动点表"(CP-1..CP-8c,带三档定性/证据/归属),但那是<b>提取阶段的初版改动点</b>,不是终版改造点。③明确"只评终版",拿初版改动点冒充终版评分会违背③设计,故不搬进来当分。<br>
+      · <b>下一步</b>:待 PM 答 Q1~Q6、PRD 走到终版后,重跑③即可出正常评分与依据表。届时本块自动填满(总分表 + 依据表 + needs_human)。
+    </p>
+  </div>
+
+  <h3>总分表</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td><b>改造点质量分</b></td><td><b>未评(③降级)</b></td></tr>
+      <tr><td>AI 被扣总分</td><td>—</td></tr>
+      <tr><td>评估模式</td><td>无终版,③无法提改造点(非 final_only,是无产物)</td></tr>
+      <tr><td>大改造点数</td><td>—</td></tr>
+      <tr><td>依据表总行数</td><td>—</td></tr>
+      <tr><td>需人工核</td><td>—</td></tr>
+      <tr><td>输入不足(不扣AI)</td><td>—</td></tr>
+      <tr><td>复核状态</td><td>③未产出,无可复核项</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>依据表（逐条,可改后重算）</h3>
+  <div class="item"><p class="why"><b>【无终版,③未产出依据表。待 PRD 定稿后重跑③生成。】</b></p></div>
+
+  <h3>需人工核（AI 判不了,未计入扣分）</h3>
+  <div class="item"><p class="why"><b>【③未产出,无 needs_human 项。】</b></p></div>
+
+  <h3>输入不足（不扣AI）</h3>
+  <div class="item"><p class="why"><b>【③未产出,无 input_gap 项。】</b>注:extract 阶段②已识别 6 个必问(Q1~Q6)源于 BRD 硬伤,属输入侧问题,但改造点层面的 input_gap 需终版评分时才能定。</p></div>
+
+  <h2 id="s2"><span class="idx">二、</span>生成过程（过程好不好）</h2>
+  <p class="note">全搬 ② process-report.md 核心章节。数据源:本次生成 session transcript + docs/prd/PRD-2026-028/ 落盘产物,复盘于生成当时。</p>
+
+  <h3>数字一眼看</h3>
+  <p><b>一句话</b>:近乎"零来回"——我没弹窗打断你一次,你也没纠正我一次。我把需求拆完、把 6 个必须你拍板的问题攒成清单写进文档、等你一次性答。最大的价值不在"生成了什么",在<span class="hl">挡下一个大坑</span>——需求文档说"卡中台负责所有档位计算",我查代码发现卡中台现状不自己算金额,只把下游算好的档位取整返回。走了 1 步就停下等你:<b>需求提取</b>;撰写/交付没开始——提取阶段发现需求本身有硬伤,得先等你和业务方定口径。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>指标</th><th>数</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>我弹窗打断你</td><td>0</td><td>一次没弹;6个问题写进文档等你答</td></tr>
+      <tr><td>我攒下的必问问题</td><td>6</td><td>全写在提取文档里,都是只有你/业务能定的</td></tr>
+      <tr><td>你主动追问/补充</td><td>1</td><td>开场那句需求,之后没插话</td></tr>
+      <tr><td>你纠正/补规则</td><td>0</td><td>这轮零纠错</td></tr>
+      <tr><td>最初需求说清比例</td><td>约 3/9</td><td>策略表给了,但"卡中台算不算/取整口径/边界归属"等关键点要么矛盾要么缺</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>我问了什么 / 你纠正了什么</h3>
+  <p><b>提问(6 个问题,每个为什么非问不可)</b>:AI 弹窗提问 0 次,能自查的先查,只有真需要你拍板的才问,且攒成一套不逐个弹。这次攒出 6 个,都写在提取文档里。<b>提问价值判定:6 个全是"必问加分",0 个多余、0 个漏问。</b></p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>问题</th><th>为什么非问不可</th><th>我查过什么才敢问</th><th>你回答后落到方案哪</th></tr></thead>
+    <tbody>
+      <tr><td>Q1 卡中台收到成品档位还是原始系数(总闸) <span class="chip c-input">该问</span></td><td>文档说"卡中台负责计算",代码却是"只取整下游成品",两者冲突,只有产研能定</td><td>读了推荐域知识+下钻计算代码+判断卡</td><td>定了它,乘法上浮/取整/多段路由这几项"算不算卡中台"全跟着明确</td></tr>
+      <tr><td>Q2 图书<40元哪套策略 <span class="chip c-input">该问</span></td><td>文档三处写法打架,没法替你选</td><td>逐段验算三处</td><td>图书<40元段的档位和赠金</td></tr>
+      <tr><td>Q3 边界值算哪档 <span class="chip c-input">该问</span></td><td>举例里档号/区间/系数三个全错</td><td>验算发现三字段矛盾</td><td>临界实付金额推哪档的规则</td></tr>
+      <tr><td>Q4 图书1档赠金送1还送2 <span class="chip c-input">该问</span></td><td>公式算出送2、举例写送1,赠金基数和取整方向不定</td><td>对照2/3档验算,唯1档破</td><td>1档所有用户的赠金算法</td></tr>
+      <tr><td>Q5 健康赠金取整哪种 <span class="chip c-input">该问</span></td><td>正文"向下0.5取整"、问题3"四舍五入到元"两处打架</td><td>按"粒度×方向"拆全候选</td><td>健康卡赠金精度+财务对账口径</td></tr>
+      <tr><td>Q6 图书是否区分新老用户 <span class="chip c-input">该问</span></td><td>健康卡写了"仅新用户",图书卡整份没提</td><td>查到代码图书卡有新老区分能力但没说用不用</td><td>图书卡要不要走新老分支</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why"><b>为什么没有"本可避免"的多余问题</b>:有 4 个问题我本可能问你,但查完知识库/代码自己定了、没甩给你——新人标谁传(卡中台自查)、固定档怎么选(代码固化)、AB怎么稳定分流(现成)、价格含不含税(卡中台不关注)。这些写进了文档的自决区。</p>
+  <p><b>纠错(0 次)</b>:这一轮你零纠错、零补充,不硬凑。你从给需求到说"好的"中间没打断。一个没惊动你的<b>内部自纠</b>:查代码的子助手纠正了我一个记错的代码路径(我以为在A目录、实际在B目录),结论没受影响。</p>
+
+  <h3>生成流程重建（用了哪些 skill、走没走流程）</h3>
+  <p>只走了<b>提取一个阶段</b>就停下等你。真正用 skill 工具触发 2 个,另派 2 个子助手做独立验证,全部成功、无返工。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>步骤</th><th>阶段</th><th>用了什么</th><th>成功率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>提取</td><td>提取流水线 skill</td><td>100%</td><td>加载知识、拆需求</td></tr>
+      <tr><td>2</td><td>提取·逻辑闸门</td><td>BRD逻辑审查 skill</td><td>100%</td><td>查需求文档内部矛盾</td></tr>
+      <tr><td>3</td><td>提取·逻辑闸门</td><td>子助手</td><td>100%</td><td>独立验算6处硬伤</td></tr>
+      <tr><td>4</td><td>提取·事实闸门</td><td>子助手</td><td>100%</td><td>下钻代码判"卡中台算不算"</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why"><b>两个子助手是刻意的"对抗隔离"</b>:一个只看文档挑逻辑矛盾、一个只查代码判现状,互不看对方结论,我最后做辞护复核。逻辑那个提12条、砍到6条(驳回率50%,说明隔离在防过度挑刺)。</p>
+  <p class="why"><b>和理想流程的偏差</b>:理想链路是"提取→撰写→交付",这次只做提取就停。<b>这不是缺陷,是正确的刹车</b>——需求有6处硬伤,硬往下写只会把矛盾传给研发。等你答完再继续才对。</p>
+
+  <h3>查了哪些知识库</h3>
+  <p class="why">双层知识库(代码事实层+产品验证层)都用上了,还下钻真实代码复核。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>文件全名</th><th>怎么找到</th><th>查到什么</th><th>采纳</th></tr></thead>
+    <tbody>
+      <tr><td><code>core/global.md + modules/global.md</code></td><td>流程必读:提取流水线要求每次加载全局双层</td><td>卡中台职责边界、"不做什么"</td><td>✅</td></tr>
+      <tr><td><code>core/recommendation.md + modules/recommendation.md</code></td><td>按关键词(推荐/即买即用/档位)加载对应模块双层</td><td>推档位机制、贴边档公式、新老区分</td><td>✅ 核心依据</td></tr>
+      <tr><td><code>judgment-cards/recommendation-recharge-tiers.md</code></td><td>顺判断卡索引跳转</td><td>"乘法上浮=真新增、赠金比例=复用、取整精度=真新增"直接定性</td><td>✅ 定性总依据</td></tr>
+      <tr><td><code>process/reality-grounding.md</code></td><td>流程必读:提取两道闸门</td><td>三档定性法、深查铁律、对抗隔离</td><td>✅ 指导两子助手</td></tr>
+      <tr><td><code>process/requirement-type-spines.md</code></td><td>流程必读:判需求类型</td><td>判定=决策类+策略变更</td><td>✅</td></tr>
+      <tr><td><code>domain/learned-rules.md</code></td><td>流程必读</td><td>数值追问拆"粒度×方向"、举例交叉验证</td><td>✅ 用于设计取整追问</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why"><b>代码文件(子助手下钻)</b>:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>查什么</th><th>查了哪些代码</th><th>查到什么</th><th>采纳</th></tr></thead>
+    <tbody>
+      <tr><td>有没有"乘法上浮"</td><td><code>RechargeInfoCalculateMethodHelper.java</code></td><td>只有加法留余量,无×(1+系数)</td><td>✅ 坐实真新增</td></tr>
+      <tr><td>取整精度现状</td><td><code>BigDecimalUtils.java</code></td><td>只有"四舍五入到元",无向上/向十/0.5</td><td>✅ 坐实真新增</td></tr>
+      <tr><td>新老区分现状</td><td><code>RechargeHelper.java、CommonRechargeInfoServiceImpl.java</code></td><td>判定现成;卡中台只拿布尔,取不到具体标签</td><td>✅ 定位标签归营销系统</td></tr>
+      <tr><td>贴边档是不是卡中台现算</td><td><code>RechargeHelper.java (getAlgorithmPrice)</code></td><td><b>是下游下发成品</b>,卡中台只取整+校验+返回</td><td>✅ 归属判断总闸</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="item" style="border-left:4px solid var(--warn);"><p class="why"><b>⚠️ 知识库健康度</b>:这次基本够用,判断卡几乎直接给出定性。一个可补的点:判断卡里"贴边档=下游下发成品"这条还没写进去(靠现查代码确认),建议本 PRD 上线后 /harvest 补进去。</p></div>
+
+  <h3>hooks 与 memory</h3>
+  <div class="item"><p class="why">
+    · <b>hooks</b>:全程 0 真拦截、0 拒绝。有业务含义的是"说人话"硬规则每轮注入 4 次。6 次非阻断错误是辅助脚本环境小问题,不算拦截。<br>
+    · <b>memory</b>:没扫到显式点名的记忆条目,但不等于没起作用(项目行为规则很可能静默影响),标"下限"。
+  </p></div>
+
+  <h3>数据天花板</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>项</th><th>能否取到</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>弹窗提问</td><td>✅ 准</td><td>0次</td></tr>
+      <tr><td>AI文字追问</td><td>✅ 准</td><td>收敛后6个</td></tr>
+      <tr><td>你主动互动</td><td>✅ 准</td><td>1次</td></tr>
+      <tr><td>token/耗时</td><td>✅ 准</td><td>有硬记录</td></tr>
+      <tr><td>skill/子助手调用</td><td>✅ 准</td><td>4次全成功</td></tr>
+      <tr><td>hooks生效</td><td>✅ 准</td><td>0拦截</td></tr>
+      <tr><td>memory显式提及</td><td>❌ 缺</td><td>无点名≠没生效</td></tr>
+      <tr><td>子助手自报读取清单</td><td>❌ 缺</td><td>知识库盘点靠还原+子助手回传深查记录</td></tr>
+      <tr><td>知识库文件命中</td><td>✅ 下限</td><td>提及下限</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why">耗时与消耗:时间跨度约 17.5 小时(不等于工时,中间隔夜等回话);累计输入 token 约 1354 万(含缓存)、输出约 24 万;两子助手耗时逻辑≈230秒、事实≈553秒;分步单独 token 拿不到,不编。</p>
+
+  <h3>下次怎么少走弯路</h3>
+  <ol class="fix">
+    <li><b>需求文档的"归属"要在源头写清。</b> 最大的坑是文档说"卡中台负责计算"、实际卡中台不算。建议给需求方模板要求:涉及多系统的计算需求,明确"每个系统收到的是成品还是原料"。省掉后续最贵的返工。</li>
+    <li><b>需求方内部先对齐再提。</b> 图书卡三处策略打架、边界举例三字段全错——是需求方自己没对平就提了。建议 PM 收到 BRD 先让提起人自查价格带表自洽性。</li>
+    <li><b>把"贴边档=下游下发成品"补进判断卡。</b> 这次靠现查代码才确认,是本类需求的归属总闸,值得沉淀。等本 PRD 上线后 /harvest。</li>
+    <li><b>[建议] 补 subagent 自报读取清单</b> — 缺记忆显式提及、子助手自报读取清单两项,下次把读取清单约定加到会派子助手的 skill 里。</li>
+  </ol>
+
+  <p class="src">数据来源:改造点评分 = ③未产出(028 无终版,score.py 拒绝空清单);生成过程 = <code>process/process-report.md</code>(transcript+产物双源)。入口只搬不改,待 PRD 定稿后重跑③即可补齐改造点评分块。</p>
+
+  <footer class="rpt">PRD-2026-028 生成质量评估 · prd-eval 总入口合成 · 2026-09</footer>
+
+</div>
+</body>
+</html>

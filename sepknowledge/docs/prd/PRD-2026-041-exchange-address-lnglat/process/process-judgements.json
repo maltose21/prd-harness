@@ -1,0 +1,115 @@
+{
+  "prd_id": "PRD-2026-041-exchange-address-lnglat",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/extract/original-input.md",
+      "sha256": "9921fcf7f4bb8c97c33de9190aa265baeaa8fb6b134375ab990260c85a803cb8",
+      "encoding": "utf-8"
+    },
+    {
+      "id": "S2",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/draft/v1.md",
+      "sha256": "94bdedc78e944bb6cf5ce058b8a0b3d68cf7236ebf3250b6e9c1ab2e4508cbf8",
+      "encoding": "utf-8"
+    },
+    {
+      "id": "S3",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/draft/v4.md",
+      "sha256": "a91c2c8fad74422d032adbdb0b4cd8735525a224adaafbb2fb36d423a9a6ef98",
+      "encoding": "utf-8"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "quote": "- R1：积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML。当前订单 XML 只写省市区县 + 详细地址，没有经纬度。"
+    },
+    {
+      "id": "E2",
+      "source_id": "S2",
+      "locator": {
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "quote": "- 所有积分商城兑换订单提单时写入收货地址经纬度，**不只 PLUS 兑换**（提单页是积分通用能力，全量覆盖）。"
+    },
+    {
+      "id": "E3",
+      "source_id": "S3",
+      "locator": {
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "quote": "- 命中「店铺-skuid」配置的积分商城兑换订单，提单时写入收货地址经纬度。仅对含收货地址（快递配送）的订单生效（仅快递配送需要收货地址，其余配送方式本无收货地址可写）。"
+    }
+  ],
+  "judgements": [
+    {
+      "id": "J1",
+      "kind": "wrong_decision",
+      "prior_state": "incorrect",
+      "evidence": "E1",
+      "evidence_refs": [
+        "E1"
+      ],
+      "before_evidence_refs": [
+        "E1"
+      ],
+      "after_evidence_refs": [
+        "E1"
+      ],
+      "note": "域归属判错：先按 jdknowledge 做，用户纠正为 sepknowledge。原始输入满篇兑换语言，根因=输入有答案没接住",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文支持该判定",
+        "binding": "707d93e5f71dadf8b041fccc12a5bf2daf2ad67a997109d173fe61358dd080ea"
+      }
+    },
+    {
+      "id": "J2",
+      "kind": "missed_ask",
+      "evidence": "E2",
+      "evidence_refs": [
+        "E2"
+      ],
+      "before_evidence_refs": [
+        "E2"
+      ],
+      "after_evidence_refs": [
+        "E3"
+      ],
+      "note": "范围写全量覆盖，漏 R051 仅快递配送需要地址边界。知识库有但写作未接住",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文支持该判定",
+        "binding": "b47b637ea08a686a6f30032f72e257893a0b239fa2a34cb45a449839eb7dca71"
+      }
+    },
+    {
+      "id": "J3",
+      "kind": "env_failure",
+      "evidence": "E2",
+      "evidence_refs": [
+        "E2"
+      ],
+      "note": "评审子进程硬编码300秒超时，本机模型要480秒+，review 多次超时",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文支持该判定",
+        "binding": "63089946848192ed1ae2a96a9e3af5a85694d1d741af58c67ff0f9897f8716e3"
+      }
+    }
+  ]
+}

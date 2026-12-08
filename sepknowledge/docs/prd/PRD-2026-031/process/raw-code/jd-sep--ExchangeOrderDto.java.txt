@@ -1,0 +1,650 @@
+package com.jd.sep.client.domain.dto.response;
+
+import java.io.Serializable;
+import java.util.Date;
+import java.util.Map;
+
+public class ExchangeOrderDto implements Serializable{
+    private static final long serialVersionUID = -6756949019506099598L;
+    //业务类型
+    private Integer businessType;
+    //品牌名称
+    private String brandName;
+    //兑换订单id
+    private Long exchangeId;
+    //商品展示名称
+    private String wareShowName;
+    //兑换商品类型: 1-实物，2-优惠券
+    private Integer exchangeWareType;
+    //商品业务ID,实物是skuId,券是batchID
+    private String wareBusinessId;
+    //状态 1 代发货 2已完成
+    private Integer status;
+    //商品主图
+    private String wareMainImg;
+    //兑换数量
+    private Integer quantity;
+    //兑换积分
+    private Integer exchangeScore;
+    //兑换下单时间
+    private Date exchangeTime;
+    //物流公司编码
+    private String logisticsCompanyCode;
+    //物流公司名称
+    private String logisticsCompanyName;
+    //物流单号
+    private String logisticsOrderNum;
+    //用户pin
+    private String userPin;
+    //用户姓名
+    private String userName;
+    //用户手机号
+    private String userPhone;
+    //用户地址
+    private String userAddress;
+    //物品寄出后，最新物流信息
+    private String logisticsInfo;
+    //物流实时时间节点
+    private Date logisticsTime;
+    //用户备注
+    private String remark;
+    //配送方式
+    private Integer deliveryMode;
+    /**
+     * 扩展字段，用于存放各兑换商品类型的个性化字段
+     */
+    private Map<String, Object> wareExtMap;
+    /**
+     * 发货返回状态原因码Code
+     */
+    private String statusCauseCode;
+    /**
+     * 发货返回状态原因描述desc
+     */
+    private String statusCauseDesc;
+
+    /**
+     * 业务组:1-宠物小程序；2-品牌卡包；3-万家精挑好货；4-物流免费抢券；5-店铺会员
+     *
+     */
+    private Integer businessGroup;
+    /**
+     * 使用提醒
+     */
+    private String useReminderDesc;
+
+    /**
+     * 是否可以修改地址  - 默认不可以
+     */
+    private Boolean enableModifyAddress = false;
+
+    /**
+     * 业务订单id
+     */
+    private String businessOrderId;
+
+    //用户类型
+    private Integer userType;
+    /**
+     * 支付类型:1-积分支付，2-混合支付，默认1
+     */
+    private Integer payType;
+
+    /**
+     * 支付渠道：1-京东、2-微信
+     */
+    private Integer payChannel;
+
+    /**
+     * 商户提供的唯一交易流水号（字母和数字）
+     */
+    private String payMerchantOrderId;
+
+    /**
+     * 京东支付交易订单号
+     */
+    private String payOrderId;
+
+    /**
+     * 金额 单位：分 数据库存储值
+     */
+    private Long payAmount;
+
+    /**
+     * 金额 单位：元  前端传参，展示使用该字段
+     */
+    private String payAmountStr;
+    /**
+     * 订单状态，"0":"建立";"1","处理中";"2","成功";"3","关闭";"4","失败"
+     */
+    private Integer payOrderStatus;
+
+    /**
+     * 订单创建时间
+     */
+    private Date payCreatedDate;
+
+    /**
+     * 订单支付时间
+     */
+    private Date payOrderDate;
+
+    /**
+     * 支付过期时间
+     */
+    private Date payExpireDate;
+
+    /**
+     * 撤销标识：0-不可撤销；1-可撤销
+     */
+    private Integer revokeFlag;
+
+    /**
+     * 需要跳转的收银台地址
+     */
+    private String payReturnUrl;
+
+    /**
+     * 核销状态 1:待核销  2:已核销  3:已过期
+     */
+    private Integer writeOffStatus;
+
+    /**
+     * 核销时间
+     */
+    private Date writeOffTime;
+
+    /**
+     * 核销截止时间
+     */
+    private Date writeOffEndTime;
+
+    /**
+     * 兑换单类型   2：核销单
+     */
+    private Integer exchangeOrderType;
+
+    /**
+     * 核销门店ID
+     */
+    private String writeOffCounterCode;
+
+    /**
+     * 核销门店名称
+     */
+    private String writeOffCounterName;
+
+    /**
+     * 自提地址 ，如果是自提的时候的自提地址，注意，门店核销的话也用这个字段
+     */
+    private String selfMentionAddress;
+
+    /**
+     * 自提门店联系电话
+     */
+    private String writeOffCounterPhone;
+
+    /**
+     * 兑换活动规则
+     */
+    private String activityRuleDesc;
+
+    /**
+     * 是否可以取消订单  - 默认不可以
+     */
+    private Boolean enableCancel = false;
+
+    /**
+     * 更新时间
+     */
+    private Date modified;
+    /**
+     * 修改人
+     */
+    private String modifiedBy;
+
+    /**
+     * 是否需要操作积分
+     */
+    private Boolean needOptScore = true;
+
+    public Integer getBusinessType() {
+        return businessType;
+    }
+
+    public void setBusinessType(Integer businessType) {
+        this.businessType = businessType;
+    }
+
+    public String getBrandName() {
+        return brandName;
+    }
+
+    public void setBrandName(String brandName) {
+        this.brandName = brandName;
+    }
+
+    public Long getExchangeId() {
+        return exchangeId;
+    }
+
+    public void setExchangeId(Long exchangeId) {
+        this.exchangeId = exchangeId;
+    }
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    public String getWareMainImg() {
+        return wareMainImg;
+    }
+
+    public void setWareMainImg(String wareMainImg) {
+        this.wareMainImg = wareMainImg;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public Integer getExchangeScore() {
+        return exchangeScore;
+    }
+
+    public void setExchangeScore(Integer exchangeScore) {
+        this.exchangeScore = exchangeScore;
+    }
+
+    public Date getExchangeTime() {
+        return exchangeTime;
+    }
+
+    public void setExchangeTime(Date exchangeTime) {
+        this.exchangeTime = exchangeTime;
+    }
+
+    public String getLogisticsCompanyCode() {
+        return logisticsCompanyCode;
+    }
+
+    public void setLogisticsCompanyCode(String logisticsCompanyCode) {
+        this.logisticsCompanyCode = logisticsCompanyCode;
+    }
+
+    public String getLogisticsOrderNum() {
+        return logisticsOrderNum;
+    }
+
+    public void setLogisticsOrderNum(String logisticsOrderNum) {
+        this.logisticsOrderNum = logisticsOrderNum;
+    }
+
+    public String getUserPin() {
+        return userPin;
+    }
+
+    public void setUserPin(String userPin) {
+        this.userPin = userPin;
+    }
+
+    public String getBusinessOrderId() {
+        return businessOrderId;
+    }
+
+    public void setBusinessOrderId(String businessOrderId) {
+        this.businessOrderId = businessOrderId;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public String getUserPhone() {
+        return userPhone;
+    }
+
+    public void setUserPhone(String userPhone) {
+        this.userPhone = userPhone;
+    }
+
+    public String getUserAddress() {
+        return userAddress;
+    }
+
+    public void setUserAddress(String userAddress) {
+        this.userAddress = userAddress;
+    }
+
+    public String getLogisticsInfo() {
+        return logisticsInfo;
+    }
+
+    public void setLogisticsInfo(String logisticsInfo) {
+        this.logisticsInfo = logisticsInfo;
+    }
+
+    public Date getLogisticsTime() {
+        return logisticsTime;
+    }
+
+    public void setLogisticsTime(Date logisticsTime) {
+        this.logisticsTime = logisticsTime;
+    }
+
+    public String getRemark() {
+        return remark;
+    }
+
+    public void setRemark(String remark) {
+        this.remark = remark;
+    }
+
+    public String getLogisticsCompanyName() {
+        return logisticsCompanyName;
+    }
+
+    public void setLogisticsCompanyName(String logisticsCompanyName) {
+        this.logisticsCompanyName = logisticsCompanyName;
+    }
+
+    public String getWareShowName() {
+        return wareShowName;
+    }
+
+    public void setWareShowName(String wareShowName) {
+        this.wareShowName = wareShowName;
+    }
+
+    public Integer getExchangeWareType() {
+        return exchangeWareType;
+    }
+
+    public void setExchangeWareType(Integer exchangeWareType) {
+        this.exchangeWareType = exchangeWareType;
+    }
+
+    public String getWareBusinessId() {
+        return wareBusinessId;
+    }
+
+    public void setWareBusinessId(String wareBusinessId) {
+        this.wareBusinessId = wareBusinessId;
+    }
+
+    public Integer getDeliveryMode() {
+        return deliveryMode;
+    }
+
+    public void setDeliveryMode(Integer deliveryMode) {
+        this.deliveryMode = deliveryMode;
+    }
+
+    public Map<String, Object> getWareExtMap() {
+        return wareExtMap;
+    }
+
+    public void setWareExtMap(Map<String, Object> wareExtMap) {
+        this.wareExtMap = wareExtMap;
+    }
+
+    public String getStatusCauseCode() {
+        return statusCauseCode;
+    }
+
+    public void setStatusCauseCode(String statusCauseCode) {
+        this.statusCauseCode = statusCauseCode;
+    }
+
+    public String getStatusCauseDesc() {
+        return statusCauseDesc;
+    }
+
+    public void setStatusCauseDesc(String statusCauseDesc) {
+        this.statusCauseDesc = statusCauseDesc;
+    }
+
+    public Integer getBusinessGroup() {
+        return businessGroup;
+    }
+
+    public void setBusinessGroup(Integer businessGroup) {
+        this.businessGroup = businessGroup;
+    }
+
+    public String getUseReminderDesc() {
+        return useReminderDesc;
+    }
+
+    public void setUseReminderDesc(String useReminderDesc) {
+        this.useReminderDesc = useReminderDesc;
+    }
+
+    public Boolean getEnableModifyAddress() {
+        return enableModifyAddress;
+    }
+
+    public void setEnableModifyAddress(Boolean enableModifyAddress) {
+        this.enableModifyAddress = enableModifyAddress;
+    }
+
+    public Integer getUserType() {
+        return userType;
+    }
+
+    public void setUserType(Integer userType) {
+        this.userType = userType;
+    }
+
+    public Integer getPayType() {
+        return payType;
+    }
+
+    public void setPayType(Integer payType) {
+        this.payType = payType;
+    }
+
+    public Integer getPayChannel() {
+        return payChannel;
+    }
+
+    public void setPayChannel(Integer payChannel) {
+        this.payChannel = payChannel;
+    }
+
+    public String getPayMerchantOrderId() {
+        return payMerchantOrderId;
+    }
+
+    public void setPayMerchantOrderId(String payMerchantOrderId) {
+        this.payMerchantOrderId = payMerchantOrderId;
+    }
+
+    public String getPayOrderId() {
+        return payOrderId;
+    }
+
+    public void setPayOrderId(String payOrderId) {
+        this.payOrderId = payOrderId;
+    }
+
+    public Long getPayAmount() {
+        return payAmount;
+    }
+
+    public void setPayAmount(Long payAmount) {
+        this.payAmount = payAmount;
+    }
+
+    public String getPayAmountStr() {
+        return payAmountStr;
+    }
+
+    public void setPayAmountStr(String payAmountStr) {
+        this.payAmountStr = payAmountStr;
+    }
+
+    public Integer getPayOrderStatus() {
+        return payOrderStatus;
+    }
+
+    public void setPayOrderStatus(Integer payOrderStatus) {
+        this.payOrderStatus = payOrderStatus;
+    }
+
+    public Date getPayCreatedDate() {
+        return payCreatedDate;
+    }
+
+    public void setPayCreatedDate(Date payCreatedDate) {
+        this.payCreatedDate = payCreatedDate;
+    }
+
+    public Date getPayOrderDate() {
+        return payOrderDate;
+    }
+
+    public void setPayOrderDate(Date payOrderDate) {
+        this.payOrderDate = payOrderDate;
+    }
+
+    public Date getPayExpireDate() {
+        return payExpireDate;
+    }
+
+    public void setPayExpireDate(Date payExpireDate) {
+        this.payExpireDate = payExpireDate;
+    }
+
+    public Integer getRevokeFlag() {
+        return revokeFlag;
+    }
+
+    public void setRevokeFlag(Integer revokeFlag) {
+        this.revokeFlag = revokeFlag;
+    }
+
+    public String getPayReturnUrl() {
+        return payReturnUrl;
+    }
+
+    public void setPayReturnUrl(String payReturnUrl) {
+        this.payReturnUrl = payReturnUrl;
+    }
+
+    public Integer getWriteOffStatus() {
+        return writeOffStatus;
+    }
+
+    public void setWriteOffStatus(Integer writeOffStatus) {
+        this.writeOffStatus = writeOffStatus;
+    }
+
+    public Date getWriteOffTime() {
+        return writeOffTime;
+    }
+
+    public void setWriteOffTime(Date writeOffTime) {
+        this.writeOffTime = writeOffTime;
+    }
+
+    public Date getWriteOffEndTime() {
+        return writeOffEndTime;
+    }
+
+    public void setWriteOffEndTime(Date writeOffEndTime) {
+        this.writeOffEndTime = writeOffEndTime;
+    }
+
+    public Integer getExchangeOrderType() {
+        return exchangeOrderType;
+    }
+
+    public void setExchangeOrderType(Integer exchangeOrderType) {
+        this.exchangeOrderType = exchangeOrderType;
+    }
+
+    public String getWriteOffCounterCode() {
+        return writeOffCounterCode;
+    }
+
+    public void setWriteOffCounterCode(String writeOffCounterCode) {
+        this.writeOffCounterCode = writeOffCounterCode;
+    }
+
+    public String getWriteOffCounterName() {
+        return writeOffCounterName;
+    }
+
+    public void setWriteOffCounterName(String writeOffCounterName) {
+        this.writeOffCounterName = writeOffCounterName;
+    }
+
+    public String getSelfMentionAddress() {
+        return selfMentionAddress;
+    }
+
+    public void setSelfMentionAddress(String selfMentionAddress) {
+        this.selfMentionAddress = selfMentionAddress;
+    }
+
+    public String getWriteOffCounterPhone() {
+        return writeOffCounterPhone;
+    }
+
+    public void setWriteOffCounterPhone(String writeOffCounterPhone) {
+        this.writeOffCounterPhone = writeOffCounterPhone;
+    }
+
+    public String getActivityRuleDesc() {
+        return activityRuleDesc;
+    }
+
+    public void setActivityRuleDesc(String activityRuleDesc) {
+        this.activityRuleDesc = activityRuleDesc;
+    }
+
+    public Boolean getEnableCancel() {
+        return enableCancel;
+    }
+
+    public void setEnableCancel(Boolean enableCancel) {
+        this.enableCancel = enableCancel;
+    }
+
+    public Date getModified() {
+        return modified;
+    }
+
+    public void setModified(Date modified) {
+        this.modified = modified;
+    }
+
+    public String getModifiedBy() {
+        return modifiedBy;
+    }
+
+    public void setModifiedBy(String modifiedBy) {
+        this.modifiedBy = modifiedBy;
+    }
+
+    public Boolean getNeedOptScore() {
+        return needOptScore;
+    }
+
+    public void setNeedOptScore(Boolean needOptScore) {
+        this.needOptScore = needOptScore;
+    }
+}

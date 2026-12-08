@@ -1,0 +1,339 @@
+{
+  "domain": "sep",
+  "domain_pack_version": "2026-09-15",
+  "domain_pack_status": "valid",
+  "golden_count": 5,
+  "formula_versions": {
+    "scoring_rubric": "references/_fallback/scoring-rubric.md@2026-09-10",
+    "impact_radius_standard": "references/_fallback/impact-radius-standard.md@2026-09-10",
+    "quality_check_matrix": "references/_fallback/quality-check-matrix.md@2026-09-10",
+    "complexity_rules": "references/_fallback/complexity-rules.md@2026-09-10",
+    "script": "score.py:p1-p22-deterministic"
+  },
+  "degradation_label": "降级（缺过程数据/反推）",
+  "confidence": "low",
+  "confidence_flags": [
+    "reverse_inferred"
+  ],
+  "comparable": false,
+  "score_policy": "low_confidence_degraded_scored_not_comparable",
+  "score_policy_text": "过程数据/画像缺失，缺失部分保守估值反推后出低置信分；只作诊断，不可比较、不可排名或趋势",
+  "score_available": true,
+  "overall_score": 47.0,
+  "grade": "D",
+  "base_grade": "D",
+  "grade_rules_applied": [],
+  "grade_signals": [
+    {
+      "id": "ISSUE-001",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "major",
+      "reason": "交付稿缺验收标准、待确认事项、§3A交互页面等核心章节"
+    },
+    {
+      "id": "ISSUE-002",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "major",
+      "reason": "决策型必检流程图缺失"
+    },
+    {
+      "id": "ISSUE-003",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "normal",
+      "reason": "店铺id区分Cplus/Bplus的判定规则被压缩，决策逻辑不完整"
+    },
+    {
+      "id": "ISSUE-004",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "minor",
+      "reason": "命中文案环节残留研发/接口口径"
+    },
+    {
+      "id": "ISSUE-005",
+      "layer": "result",
+      "severity": "green",
+      "impact_radius": "minor",
+      "reason": "PRD正文内嵌约50万字符base64图片，可读性与可维护性受损"
+    }
+  ],
+  "layer_scores": {
+    "input": null,
+    "decision": null,
+    "result": 27.5
+  },
+  "raw_layer_scores_ignored": {},
+  "layer_status": {
+    "input": "not_evaluable",
+    "decision": "not_evaluable",
+    "result": "evaluable"
+  },
+  "grounding_rate": 0.3684,
+  "score_breakdown": {
+    "input": {},
+    "decision": {},
+    "result": {
+      "base_score": 100,
+      "total_deduct": 72.5
+    }
+  },
+  "profile": {
+    "complexity": "complex",
+    "prd_type": "decision",
+    "collaboration_mode": "ai_led",
+    "source": "scoring_signals.profile"
+  },
+  "activated_checks": {
+    "prd_type": "decision",
+    "required": [
+      "范围准确、无遗漏",
+      "字段定义清晰",
+      "流程图",
+      "三流/风控",
+      "决策逻辑",
+      "过度设计",
+      "知识接地（没编造事实）",
+      "术语统一",
+      "来源标注",
+      "按模板输出",
+      "没出现研发内容"
+    ],
+    "optional": [],
+    "skipped_policy": "未激活项不进入扣分"
+  },
+  "result_deductions": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_type": "缺核心内容",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "major",
+      "impact_radius_input": "major",
+      "impact_weight": 2.0,
+      "base_deduct": 20.0,
+      "actual_deduct": 40.0,
+      "domain_overrides_applied": [],
+      "title": "交付稿缺验收标准、待确认事项、§3A交互页面等核心章节"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_type": "部分缺失",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "major",
+      "impact_radius_input": "normal",
+      "impact_weight": 2.0,
+      "base_deduct": 10.0,
+      "actual_deduct": 20.0,
+      "domain_overrides_applied": [
+        "force_major:状态流转"
+      ],
+      "title": "决策型必检流程图缺失"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_type": "部分缺失",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "normal",
+      "impact_radius_input": "normal",
+      "impact_weight": 1.0,
+      "base_deduct": 10.0,
+      "actual_deduct": 10.0,
+      "domain_overrides_applied": [],
+      "title": "店铺id区分Cplus/Bplus的判定规则被压缩，决策逻辑不完整"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_type": "表述问题",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "minor",
+      "impact_radius_input": "minor",
+      "impact_weight": 0.5,
+      "base_deduct": 3.0,
+      "actual_deduct": 1.5,
+      "domain_overrides_applied": [],
+      "title": "命中文案环节残留研发/接口口径"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_type": "格式问题",
+      "issue_type_source": "judge_signal",
+      "severity": "green",
+      "severity_input": "green",
+      "impact_radius": "minor",
+      "impact_radius_input": "minor",
+      "impact_weight": 0.5,
+      "base_deduct": 2.0,
+      "actual_deduct": 1.0,
+      "domain_overrides_applied": [],
+      "title": "PRD正文内嵌约50万字符base64图片，可读性与可维护性受损"
+    }
+  ],
+  "impact_distribution": {
+    "critical": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "major": {
+      "count": 2,
+      "percentage": 40.0
+    },
+    "normal": {
+      "count": 1,
+      "percentage": 20.0
+    },
+    "minor": {
+      "count": 2,
+      "percentage": 40.0
+    }
+  },
+  "top_critical_issues": [],
+  "improvement_priority": "major",
+  "correction_cost": {
+    "correction_count": 0,
+    "directional_correction_count": 0,
+    "critical_issue_count": 0,
+    "average_clarification_rounds": null,
+    "level": "low"
+  },
+  "issues": [
+    {
+      "id": "ISSUE-001",
+      "severity": "yellow",
+      "issue_type": "缺核心内容",
+      "title": "交付稿缺验收标准、待确认事项、§3A交互页面等核心章节",
+      "description": "sep 域按模板输出要求交付版必须含背景/用户故事/功能需求/验收/待确认核心章节，交互相关需求须含§3A。本交付稿精简后只剩背景/用户故事/功能需求/降级异常/命中文案，删掉了独立验收标准章节（含上线核实降级开关关闭、风控实际生效率监控等防偷懒达标验收点）、待确认事项章节（大促降级口径fail-open/fail-closed、接入方式A/B、生活服务包类型码防逃逸等待研发/产研项）、以及命中文案的§3A展示形态说明。下游据此验收与联调缺抓手。",
+      "impact_radius": "major",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "output.md",
+          "anchor": "全文章节（止于§3命中文案+接口，无§4验收/§6待确认/§3A）",
+          "quote": "## 3. 功能需求 ... #### 降级与异常（涉资损，重点）... **风控命中拦截文案** ... **接口：**<https://joyspace.jd.com/pages/mG4t2gmlojUyiGJ4758Z>",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-002",
+      "severity": "yellow",
+      "issue_type": "部分缺失",
+      "title": "决策型必检流程图缺失",
+      "description": "sep 域决策型需求必检流程图（状态流转/决策分支必须有图）。本 PRD 核心是风控命中/放行的决策判定，正文用文字与降级异常描述，未提供决策分支流程图（放行条件A-E→调风控→命中拦截/未命中放行/降级放行的分支走向）。缺图后读者需自行拼装分支，易漏降级/静默放行路径。",
+      "impact_radius": "normal",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "output.md",
+          "anchor": "§3.1 兑换提交前风控校验与命中拦截",
+          "quote": "在新链路提交前置校验链中，对 PLUS 异业权益（类型码 29）兑换在扣积分 / 扣库存 / 发放之前增加一道风控校验；则携带 pin + 店铺 id + 业务组 + 风控场景参数调外部风控系统，命中风险拦截、否则放行。",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-003",
+      "severity": "yellow",
+      "issue_type": "部分缺失",
+      "title": "店铺id区分Cplus/Bplus的判定规则被压缩，决策逻辑不完整",
+      "description": "原始输入明确要求新增必传店铺id、按店铺id区分个人版Cplus与企业版Bplus分别管控。sep 域决策型必检决策逻辑清晰可落地。交付稿把该功能点压缩进§3.1入参一句“店铺 id（区分 C/B）；风控的一些参数”，判定C/B的具体规则、店铺id为积分侧非主站店铺、Cplus/Bplus取值清单待业务方提供等要点均缺失，下游对“怎么按店铺id区分C/B并分别管控”无可执行说明。且“风控的一些参数”表述含糊。",
+      "impact_radius": "normal",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "output.md",
+          "anchor": "§3.1 入参",
+          "quote": "店铺 id（区分 C/B）；风控的一些参数",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-004",
+      "severity": "yellow",
+      "issue_type": "表述问题",
+      "title": "命中文案环节残留研发/接口口径",
+      "description": "sep 域要求交付版用业务语言、不出现研发内容。命中文案处写“依赖接口是否下发对应的 message，如果没下发，需要积分商城根据错误码自己映射一个”，出现 message、错误码这类接口/研发口径；且正文末尾直接贴 joyspace 接口云文档链接作为“接口：”一节，属研发联调材料，不宜进交付版正文。业务语言应为“若风控未返回提示文案，则由积分商城按风险类型映射统一文案”。",
+      "impact_radius": "minor",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "output.md",
+          "anchor": "§3 命中文案 + 接口",
+          "quote": "文案：依赖接口是否下发对应的 message，如果没下发，需要积分商城根据错误码自己映射一个 / **接口：**<https://joyspace.jd.com/pages/mG4t2gmlojUyiGJ4758Z>",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-005",
+      "severity": "green",
+      "issue_type": "格式问题",
+      "title": "PRD正文内嵌约50万字符base64图片，可读性与可维护性受损",
+      "description": "交付版把一张原型图以约497369字符的base64直接内联进markdown正文，编辑器打开呈现大片乱码，影响正文阅读与版本diff。建议改为外链png引用（Word导出照样嵌图）。不影响业务内容正确性，仅格式层面。",
+      "impact_radius": "minor",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "docs/prd/PRD-2026-023/deliver/final.md",
+          "anchor": "内嵌图片行",
+          "quote": "data:image/...(约497369字符base64，本次评估已从output.md剥离以免撑爆评委上下文)",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "unknowns": [
+    {
+      "item": "输入层：追问覆盖率、追问有效性、平均追问轮次",
+      "reason": "本次生成过程未落盘 transcript（对话 jsonl）与执行日志，体检判 input 层 not_evaluable。按铁律不从 PRD 正文或事后合并的决策记录反推追问。实际过程有多轮 codegraph 取证与一次向 PM 的当场追问（风控覆盖范围），但无对话流水佐证。",
+      "bypass": "input 层交给 score.py 保守反推（reverse_inferred），标低置信；补 transcript 后重评可升高置信。"
+    },
+    {
+      "item": "决策层：AI 代拍数量、PM 纠正次数与方向性纠正",
+      "reason": "缺 transcript + 执行日志（decision-record 有合并版，但工具要求过程三件套齐备才评决策层），体检判 decision 层 not_evaluable。按铁律不从 PRD 正文反推代拍/纠正。实际有约8项代拍决策与1次PM范围确认（全异业），但无对话流水独立佐证。",
+      "bypass": "decision 层交给 score.py 保守反推（reverse_inferred），标低置信、不可比。"
+    },
+    {
+      "item": "issues 归因（attribution）保守标 unknown",
+      "reason": "本交付稿被产品 owner 手工精简改写（用户明确说明手动改了定稿）。生成版draft/v2.md本含独立§4验收/§6待确认/§3A交互，最终稿的章节精简与研发口径残留无法确定是AI生成缺陷还是人工改写取向，故不甩锅 writer_behavior。",
+      "bypass": "对比 draft/v2.md 与 deliver/final.md diff + owner 确认改写意图，可区分生成缺陷与人工取向。"
+    },
+    {
+      "item": "大促降级口径 fail-open vs fail-closed、接入方式A/B、生活服务包类型码防逃逸",
+      "reason": "均为待产研/待研发结论项，生成版列在§6待确认，最终稿精简后未保留；属流转中的开放项，非PRD正文本身缺陷。",
+      "bypass": "作为已知开放项随PRD流转，产研/风控方确认后回填。"
+    }
+  ],
+  "anti_cheat_flags": [
+    "force_complex_applied:状态流转"
+  ],
+  "contract_errors": [],
+  "validation_errors": [],
+  "validation_warnings": [],
+  "comparison_policy": "not_comparable",
+  "comparison_policy_text": "不可比较",
+  "next_actions": [
+    "补齐可观测性缺失记录；缺失层保持 not_evaluable"
+  ]
+}

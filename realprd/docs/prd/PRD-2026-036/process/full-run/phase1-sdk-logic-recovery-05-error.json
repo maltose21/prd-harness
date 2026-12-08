@@ -1,0 +1,64 @@
+{
+  "prd_id": "PRD-2026-036",
+  "attempt_label_from_coordinator": 5,
+  "status": "blocked",
+  "phase1_complete": false,
+  "observed_error_at_utc": "2026-10-28T08:10:17.912Z",
+  "checkpoint": "Independent card-brd-logic-critic SDK context failed on its first model-request attempt, before any Skill invocation or document Read by that context.",
+  "error": {
+    "type": "authentication_failed",
+    "http_status": 403,
+    "message": "Failed to authenticate. API Error: 403 个人本月预算总额已用尽",
+    "request_id": null,
+    "request_id_note": "The captured SDK events did not provide a requestId; session_id and assistant message id are not substituted for it.",
+    "sdk_session_id": "e08281f2-3162-4c63-ae6f-609d9a0ff02e",
+    "assistant_message_id": "8346f8a9-bd52-4c4e-909b-2ef3d914b7b4"
+  },
+  "model_and_effort": {
+    "requested_model_override": null,
+    "inherited_anthropic_model": "gpt-6.1-sol",
+    "sdk_init_reported_model": "GLM-5.3-joybuilder[1m]",
+    "actual_api_model_verified": false,
+    "requested_effort": "max",
+    "applied_effort_verified": false,
+    "note": "No model option was supplied. SDK initialization reported an unexpected model, and stderr reported unrecognized_model. This is not an authorized model switch or a valid completed gate. Runtime selection cause was not investigated after failure."
+  },
+  "retry": {
+    "inherited_max_retries": "0",
+    "sdk_queries_started_in_this_attempt": 1,
+    "automatic_or_manual_retry_after_error": false,
+    "stopped_on_error": true,
+    "next_attempt_budget_owner": "parent conversation"
+  },
+  "actual_skill_calls_in_main_context": ["card-extract-pipeline", "card-knowledge-loader"],
+  "independent_logic_skill_calls": [],
+  "independent_logic_read_manifest": [],
+  "independent_logic_report_generated": false,
+  "remaining": [
+    "Module requirement-dimension slices were located but not Read; do not re-read already loaded knowledge.",
+    "Independent card-brd-logic-critic actual Skill execution and report.",
+    "Independent card-reality-gap-checker actual Skill execution, capability diff and report.",
+    "card-question-router actual execution.",
+    "Independent card-scope-filter actual Skill execution and report.",
+    "Only after all independent gates pass and product blockers are zero, create extract/v2.md or next unoccupied version."
+  ],
+  "new_files": [
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/phase1-reads-recovery-05.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/phase1-sdk-logic-recovery-05.jsonl",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/phase1-sdk-logic-recovery-05-error.json"
+  ],
+  "preservation_check": {
+    "nine_existing_input_meta_version_answer_metric_manifest_review_files_match_baseline": true,
+    "parent_logs_written_by_this_executor": false,
+    "parent_logs_matching_baseline": ["parent-attempts.md", "skill-calls.md", "status.json"],
+    "parent_log_changed_during_execution": "retry-batch-2026-10-28.md",
+    "changed_log_current_sha256": "c3273107ae979f632d6f38fee19d4592c8cf5887c668a30120ed706a5f46fb1e",
+    "note": "A parent log hash changed during the interval; this executor did not write it and cannot independently attribute the change."
+  },
+  "extract_v2_exists": false,
+  "design_draft_deliver_started": false,
+  "native_zero_child_session_created": false,
+  "neat_freak_invoked": false,
+  "explicit_memory_write_harvest_commit_push_external_delivery_flush": false,
+  "business_gate_conclusion": "Not evaluated to completion. The runtime failure is not evidence of a BRD contradiction or business-scope blocker."
+}

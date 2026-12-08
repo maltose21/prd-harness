@@ -1,0 +1,25 @@
+{
+  "prd_id": "PRD-2026-039",
+  "judgements": [
+    {
+      "id": "J01",
+      "kind": "wrong_decision",
+      "evidence": "对话分桶 round 11「对接方不是积分商城，这是你编的吧」；deliver/final.md 初版对接方表写「C 端业务（积分商城等）」",
+      "note": "AI 在需求原文（只说 c 端用的验资接口）未指明调用方的情况下，把「积分商城」写成对接方，属无依据编造。根因②档：输入无、知识库有（代码 pop-bean 实际调用方是 pop-bean-man 运营后台，可查但没查）。",
+      "root_cause": "tier2_kb_has_unchecked"
+    },
+    {
+      "id": "J02",
+      "kind": "wrong_decision",
+      "evidence": "对话分桶 round 9「使用 sepknowledge 的 skill 和知识库了吗」；AI 第一版只读 CLAUDE.md/接线契约手搓，未执行 sep-* skill 本体",
+      "note": "AI 未按项目流水线执行 skill（sep-extract-pipeline/draft/deliver），却宣称『知识库用了』。根因①档「输入有答案没接住」：用户原始输入『使用 skill 和知识库』已明确要求使用 skill，AI 没接住。",
+      "root_cause": "tier1_input_unheeded"
+    },
+    {
+      "id": "J03",
+      "kind": "env_failure",
+      "evidence": "task-notification：gap 判定对抗 subagent 与 sep-prd-reviewer fork 两次均因 API 429 rate_limit 失败",
+      "note": "两个独立审子代理因 API 限流失败，非 AI 可控，轻扣。独立审未完成，主流程自检兜底并如实标注 review-failed。"
+    }
+  ]
+}

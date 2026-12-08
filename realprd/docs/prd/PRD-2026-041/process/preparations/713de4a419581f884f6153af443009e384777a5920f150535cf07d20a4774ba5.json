@@ -1,0 +1,88 @@
+{
+  "checklist_path": "extract/v1.md",
+  "checklist_text": "# 需求提取 — 港澳地址下单禁用福粒（卡中台）\n\n## 一、范围与需求点\n\n用户要求\"生成卡中台部分 PRD\"。本次只写卡中台模块（对接崔兆明）。结算页、礼品卡系统（礼品卡控品判断）、锦礼（锦礼控品判断）、支付决策/统一支付、税务/关务等作为上下游依赖，不展开其内部改造。\n\n- R1：结算下单时，按结算-卡中台-礼品卡链路下传收货地址（不区分渠道和终端），卡中台在福粒查询/试算链路中将该地址透传给下游。[from:BRD 3.2 需求描述]\n- R2：对礼品卡控品的福粒（内部福粒：司龄福粒、员工卡积分、京东集团饭卡；卡券福粒），识别港澳地址后由下游返回福粒不可用，卡中台将不可用结果透传回结算/前台。[from:BRD 3.2 需求描述第1点]\n- R3：对锦礼控品的福粒（锦礼福粒），卡中台调锦礼查询时下传地址，锦礼返回是否可用，卡中台透传该结果。[from:BRD 3.2 需求描述第2点]\n\n三条需求合为一次改动：核心是\"福粒查询/试算链路下传收货地址 + 透传下游返回的不可用结果\"。卡中台不自行判断港澳地址、不做福粒屏蔽逻辑，判断与屏蔽在下游（礼品卡系统/锦礼）完成。\n\n## 二、现状与改动点\n\n| 项目 | 三档定性 | 取证结论 |\n|---|---|---|\n| 福粒查询链路 | 现状存在 | 福粒统一走 `MyHongBaoQueryService.getUsableHongBaoList`，结果 key=`fuli`（brandType=7），链路已存在 [core:AbstractGiftCardStrategy/QueryGiftCardStrategy] |\n| 福粒查询入参是否含地址 | **缺失（本次新增）** | `buildHongBaoQueryParam` 只传 pin+organization+channel+information，informationParam 全部填默认值，无地址字段 [core:AbstractGiftCardStrategy.buildInformationParam L716] |\n| 地址下传通道 | 复用 | 卡中台入参已有 `BusinessEnvDTO.locateAddress`、`OrderProductInfoDTO.deliveryAddress/storeAddress`，`QueryAllCardsBySkusStrategy.convertAddressInfoDto` 已在构建地址 DTO，通道存在但福粒链路未使用 [core:BusinessEnvDTO.java L36; OrderProductInfoDTO.java L65/69] |\n| 锦礼福粒查询 | 复用 | 锦礼通过 `selectedMemberIdsForActivity`（mid 列表）映射锦礼场域活动，锦礼据 mid 查 OU 主体，链路已存在 [core:VirtualCardSelectParam.java L104-107] |\n| 卡中台自行判断港澳/屏蔽福粒 | **不做** | BRD 明确\"礼品卡直接返回不可用\"\"礼品卡调锦礼传地址\"，判断与屏蔽在下游，卡中台透传 |\n\n## 三、边界与依赖\n\n| 事项 | 判定 | 依据 |\n|---|---|---|\n| 屏蔽对象 | 仅福粒（锦礼福粒+员工福粒），不影响 E卡/购物卡/领货码等其他资产 | BRD 3.2 用户场景\"不可使用福粒\" |\n| 福粒控品分类 | 礼品卡控品（司龄福粒35360/员工卡积分35402/饭卡45325 + 卡券福粒）vs 锦礼控品（锦礼福粒） | BRD 3.2 需求描述 |\n| 判断归谁 | 礼品卡控品→礼品卡系统判断；锦礼控品→锦礼判断；卡中台只透传 | BRD 3.2\"礼品卡直接返回不可用\"\"锦礼告知是否可以用卡\" |\n| 不区分渠道和终端 | 所有渠道、所有终端统一下传地址 | BRD 3.2 原文 |\n| 上游依赖 | 结算需先下传收货地址给卡中台 | 用户消息\"各方下传地址\" |\n\n## 四、已确定口径与研发侧备注\n\n| 事项 | 口径 | 来源 |\n|---|---|---|\n| 生效环节 | 结算页查询/试算环节。用户改地址后结算会重新调卡中台查福粒，拿到的即最新地址，港澳则下游判不可用、卡中台不返回福粒，自然覆盖\"先勾后改\" | BRD 3.2\"进入结算页时…不可使用\"；产品推断 |\n| 出参形态 | 港澳地址时卡中台**直接不返回该福粒**（不是灰显标记不可用） | PM 确认 2026-12-04 |\n| 地址传递 | 卡中台只透传收货地址给下游，不自行判断港澳、不做屏蔽 | PM 确认 2026-12-04\"透传礼品卡\" |\n| 具体地址字段/核销兜底 | 归研发 TRD：用哪个地址字段、是否需在核销链路再加兜底拦截，由研发按联调与风控评估 | 研发侧，产品不定 |\n\n无卡中台侧未决阻塞问题。\n",
+  "selected_evidence": [
+    {
+      "at": "2026-12-04T02:59:33.772667+00:00",
+      "end": 725,
+      "fact_excerpt": "    protected ChannelParam buildChannelParam() {\n        ChannelParam channelParam = new ChannelParam();\n        channelParam.setAppId(appId);\n        channelParam.setAppToken(appToken);\n        channelParam.setPlatformId(platFormId);\n        channelParam.setPlatformToken(platFormToken);\n        return channelParam;\n     * 构建我的红包风控模型\n     * 我的并不会利用这些信息做什么，只是做了非空校验而已\n     * 供查卡、勾选卡共用\n     * @return 风控模型\n    protected InformationParam buildInformationParam() {\n        InformationParam informationParam = new InformationParam();\n        // 所属平台\n        informationParam.setPlatform(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);\n        // 体系\n        informationParam.setOrgType(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);\n        // 国家简写\n        informationParam.setCountry(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);\n        // 语言\n        informationParam.setLanguage(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);",
+      "kind": "read",
+      "quote": "    protected ChannelParam buildChannelParam() {\n        ChannelParam channelParam = new ChannelParam();\n        channelParam.setAppId(appId);\n        channelParam.setAppToken(appToken);\n        channelParam.setPlatformId(platFormId);\n        channelParam.setPlatformToken(platFormToken);\n        return channelParam;\n    }\n\n    /**\n     * 构建我的红包风控模型\n     * 我的并不会利用这些信息做什么，只是做了非空校验而已\n     * 供查卡、勾选卡共用\n     *\n     * @return 风控模型\n     */\n    protected InformationParam buildInformationParam() {\n        InformationParam informationParam = new InformationParam();\n        // 所属平台\n        informationParam.setPlatform(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);\n        // 体系\n        informationParam.setOrgType(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);\n        // 国家简写\n        informationParam.setCountry(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);\n        // 语言\n        informationParam.setLanguage(MY_HONG_BAO_INFORMATION_DEFAULT_VALUE);",
+      "ref": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/AbstractGiftCardStrategy.java",
+      "requirement": "结算下单时，按结算-卡中台-礼品卡链路下传收货地址（不区分渠道和终端），卡中台在福粒查询/试算链路中将该地址透传给下游。[from:BRD 3.2 需求描述]",
+      "rid": "R1",
+      "run": "39feacb8-89ed-49f9-bef3-49adc8c4fb44",
+      "start": 700,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-04T02:59:50.518493+00:00",
+      "end": 110,
+      "fact_excerpt": "        return queryType;\n     * 选中mid列表-映射的是锦礼的场域活动\n     * 作用是作为锦礼查询积分信息的输入参数，锦礼侧会根据mid去获取OU主体信息\n    private List<String> selectedMemberIdsForActivity;\n    public void setQueryType(Integer queryType) {\n        this.queryType = queryType;",
+      "kind": "read",
+      "quote": "        return queryType;\n    }\n\n    /**\n     * 选中mid列表-映射的是锦礼的场域活动\n     * 作用是作为锦礼查询积分信息的输入参数，锦礼侧会根据mid去获取OU主体信息\n     */\n    private List<String> selectedMemberIdsForActivity;\n\n    public void setQueryType(Integer queryType) {\n        this.queryType = queryType;",
+      "ref": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/param/VirtualCardSelectParam.java",
+      "requirement": "对锦礼控品的福粒（锦礼福粒），卡中台调锦礼查询时下传地址，锦礼返回是否可用，卡中台透传该结果。[from:BRD 3.2 需求描述第2点]",
+      "rid": "R3",
+      "run": "39feacb8-89ed-49f9-bef3-49adc8c4fb44",
+      "start": 100,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-04T03:00:13.703306+00:00",
+      "end": 70,
+      "fact_excerpt": "    private String storeCategoryLevel1Id;\n     * 订单配送地址信息\n    private AddressInfoDto deliveryAddress;\n     * 店铺的地址信息\n    private AddressInfoDto storeAddress;",
+      "kind": "read",
+      "quote": "     */\n    private String storeCategoryLevel1Id;\n    /**\n     * 订单配送地址信息\n     */\n    private AddressInfoDto deliveryAddress;\n    /**\n     * 店铺的地址信息\n     */\n    private AddressInfoDto storeAddress;\n}",
+      "ref": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/giftcard/OrderProductInfoDTO.java",
+      "requirement": "结算下单时，按结算-卡中台-礼品卡链路下传收货地址（不区分渠道和终端），卡中台在福粒查询/试算链路中将该地址透传给下游。[from:BRD 3.2 需求描述]",
+      "rid": "R1",
+      "run": "39feacb8-89ed-49f9-bef3-49adc8c4fb44",
+      "start": 60,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-04T03:00:26.993759+00:00",
+      "end": 100,
+      "fact_excerpt": "| 3 | 4 | 6 | 图书购物卡 | 1087 | **是** |\n| 3 | 4 | 7 | 健康品牌购物卡 | 1088 | **是** |\n| 3 | 4 | 8 | 品牌饭卡 | 1089 | **是**（含代我充/月卡） |\n| 3 | 4 | 9 | 跨境卡 | — | 否 |\n| 3 | 4 | 10 | 京东员工饭卡 | 1090 | 否 |\n| 3 | 4 | 11 | 企业B饭卡 | 1091 | 否 |\n| 3 | 3 | 0-3 | 领货码系列 | — | 否 |\n| 3 | 5 | 0 | 时珍卡 | — | 否 |\n| 3 | 6 | 0/1 | E券系列 | — | 否 |\n| 3 | 7 | 0/1/2 | 福粒系列 | — | 否 |\n| 3 | 8 | 0 | 超市卡册 | — | 否 |\n**卡中台推档位关注范围**：E卡(brandType=0) + brandType=4中的部分卡种（品牌储值卡、跨境卡、员工饭卡、企业B饭卡不参与推档位）[来源:代码分析 + PM确认 2026-06-12]",
+      "kind": "read",
+      "quote": "| 3 | 4 | 6 | 图书购物卡 | 1087 | **是** |\n| 3 | 4 | 7 | 健康品牌购物卡 | 1088 | **是** |\n| 3 | 4 | 8 | 品牌饭卡 | 1089 | **是**（含代我充/月卡） |\n| 3 | 4 | 9 | 跨境卡 | — | 否 |\n| 3 | 4 | 10 | 京东员工饭卡 | 1090 | 否 |\n| 3 | 4 | 11 | 企业B饭卡 | 1091 | 否 |\n| 3 | 3 | 0-3 | 领货码系列 | — | 否 |\n| 3 | 5 | 0 | 时珍卡 | — | 否 |\n| 3 | 6 | 0/1 | E券系列 | — | 否 |\n| 3 | 7 | 0/1/2 | 福粒系列 | — | 否 |\n| 3 | 8 | 0 | 超市卡册 | — | 否 |\n\n**卡中台推档位关注范围**：E卡(brandType=0) + brandType=4中的部分卡种（品牌储值卡、跨境卡、员工饭卡、企业B饭卡不参与推档位）[来源:代码分析 + PM确认 2026-06-12]\n\n---\n",
+      "ref": "knowledge/core/global.md",
+      "requirement": "对礼品卡控品的福粒（内部福粒：司龄福粒、员工卡积分、京东集团饭卡；卡券福粒），识别港澳地址后由下游返回福粒不可用，卡中台将不可用结果透传回结算/前台。[from:BRD 3.2 需求描述第1点]",
+      "rid": "R2",
+      "run": "39feacb8-89ed-49f9-bef3-49adc8c4fb44",
+      "start": 85,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-04T03:00:38.254514+00:00",
+      "end": 330,
+      "fact_excerpt": "[core:代码分析 QueryVirtualCardService.java doBusiness/56-94]\n> E 卡与购物卡是两条不同路径，本接口走 E 卡侧（含沃尔玛品牌卡）。\n- 入参校验：page(pageIndex/pageSize)、originId、businessEnv.pin、products、queryCount、queryType 必填；queryType 为 3 或 10000（含沃尔玛卡）时 cardListPageFirstTime（进结算页次数）必填 [core:代码分析 QueryVirtualCardService.java checkParam/34-53]\n- 按 `QueryTypeEnum.getAdapters()` 决定要执行的查询策略集合，逐个执行后合并 [core:代码分析 QueryVirtualCardService.java doBusiness/64-93]\n- **E 卡+沃尔玛合并为 E_WALMART，沃尔玛卡展示在前**：先追加沃尔玛结果再追加 E 卡结果；沃尔玛的全局可用/不可用 SKU 不并入 E 卡 [core:代码分析 QueryVirtualCardService.java mergeEcardAndWalmartResult/179-208, appendVirtualCardResult/218-245]\n- 领货码(COLLAR)、福粒(FULI) 结果各自映射到独立计数/金额字段\n[core:代码分析 QueryTypeEnum.java 14-40]\n| 0 | 所有卡分页（E 卡+领货码） | GIFT_CARD |\n| 1 / -1 | 可用 / 不可用 E 卡分页 | GIFT_CARD |\n| 2 / -2 | 可用 / 不可用领货码分页 | GIFT_CARD |\n| 3 / -3 | 可用/不可用 E 卡+沃尔玛卡分页 | GIFT_CARD + BRAND_CARD |\n| 4 / -4 | 可用 / 不可用福粒卡分页 | GIFT_CARD |\n| 5 / -5 | 可用 / 不可用购物卡分页 | GIFT_CARD |\n| 6 / -6 | 可用 / 不可用外卖卡分页 | GIFT_CARD |\n| 7 / -7 | 可用 / 不可用品牌饭卡分页 | GIFT_CARD |\n| 8 | 品牌饭卡月卡代我充分页 | GIFT_CARD |\n| 9 / -9 | 可用 / 不可用大促卡分页（大促 E 卡） | GIFT_CARD |\n| 10000 | 所有卡分页（礼品卡+福粒+沃尔玛卡） | GIFT_CARD + BRAND_CARD |\nqueryType=9/-9（2026-11 新增）：QueryTypeEnum 新增 9（available=1，\"所有可用大促卡分页\"）与 -9（available=0，\"所有不可用大促卡分页\"），仍走 E 卡侧 GIFT_CARD 适配器（不新增 adapter）。执行链 QueryGiftCardStrategy 将 9/-9 映射到新增结果枚举 VirtualCardResultEnum.XCARD（\"xcard\"，\"大促 E 卡\"），并映射到 GiftQueryTypeEnum 9/-9（\"所有可用/不可用大促 E 卡\"）传礼品卡侧。BRD 若要\"大促卡/E卡分页展示\"，现状此前无此 queryType，属真新增能力。[core:代码分析 2026-11] [core:代码分析 QueryTypeEnum.java 38-41; VirtualCardResultEnum.java 20; GiftQueryTypeEnum.java 28-30; QueryGiftCardStrategy.java 375-376,872-875]",
+      "kind": "read",
+      "quote": "[core:代码分析 QueryVirtualCardService.java doBusiness/56-94]\n> E 卡与购物卡是两条不同路径，本接口走 E 卡侧（含沃尔玛品牌卡）。\n- 入参校验：page(pageIndex/pageSize)、originId、businessEnv.pin、products、queryCount、queryType 必填；queryType 为 3 或 10000（含沃尔玛卡）时 cardListPageFirstTime（进结算页次数）必填 [core:代码分析 QueryVirtualCardService.java checkParam/34-53]\n- 按 `QueryTypeEnum.getAdapters()` 决定要执行的查询策略集合，逐个执行后合并 [core:代码分析 QueryVirtualCardService.java doBusiness/64-93]\n- **E 卡+沃尔玛合并为 E_WALMART，沃尔玛卡展示在前**：先追加沃尔玛结果再追加 E 卡结果；沃尔玛的全局可用/不可用 SKU 不并入 E 卡 [core:代码分析 QueryVirtualCardService.java mergeEcardAndWalmartResult/179-208, appendVirtualCardResult/218-245]\n- 领货码(COLLAR)、福粒(FULI) 结果各自映射到独立计数/金额字段\n\n### QueryTypeEnum（分页查询类型，可用维度 available：1 可用 / 0 不可用 / -1 全部）\n[core:代码分析 QueryTypeEnum.java 14-40]\n\n| code | 含义 | adapters |\n|------|------|---------|\n| 0 | 所有卡分页（E 卡+领货码） | GIFT_CARD |\n| 1 / -1 | 可用 / 不可用 E 卡分页 | GIFT_CARD |\n| 2 / -2 | 可用 / 不可用领货码分页 | GIFT_CARD |\n| 3 / -3 | 可用/不可用 E 卡+沃尔玛卡分页 | GIFT_CARD + BRAND_CARD |\n| 4 / -4 | 可用 / 不可用福粒卡分页 | GIFT_CARD |\n| 5 / -5 | 可用 / 不可用购物卡分页 | GIFT_CARD |\n| 6 / -6 | 可用 / 不可用外卖卡分页 | GIFT_CARD |\n| 7 / -7 | 可用 / 不可用品牌饭卡分页 | GIFT_CARD |\n| 8 | 品牌饭卡月卡代我充分页 | GIFT_CARD |\n| 9 / -9 | 可用 / 不可用大促卡分页（大促 E 卡） | GIFT_CARD |\n| 10000 | 所有卡分页（礼品卡+福粒+沃尔玛卡） | GIFT_CARD + BRAND_CARD |\n\nqueryType=9/-9（2026-11 新增）：QueryTypeEnum 新增 9（available=1，\"所有可用大促卡分页\"）与 -9（available=0，\"所有不可用大促卡分页\"），仍走 E 卡侧 GIFT_CARD 适配器（不新增 adapter）。执行链 QueryGiftCardStrategy 将 9/-9 映射到新增结果枚举 VirtualCardResultEnum.XCARD（\"xcard\"，\"大促 E 卡\"），并映射到 GiftQueryTypeEnum 9/-9（\"所有可用/不可用大促 E 卡\"）传礼品卡侧。BRD 若要\"大促卡/E卡分页展示\"，现状此前无此 queryType，属真新增能力。[core:代码分析 2026-11] [core:代码分析 QueryTypeEnum.java 38-41; VirtualCardResultEnum.java 20; GiftQueryTypeEnum.java 28-30; QueryGiftCardStrategy.java 375-376,872-875]\n",
+      "ref": "knowledge/core/shop-display.md",
+      "requirement": "结算下单时，按结算-卡中台-礼品卡链路下传收货地址（不区分渠道和终端），卡中台在福粒查询/试算链路中将该地址透传给下游。[from:BRD 3.2 需求描述]",
+      "rid": "R1",
+      "run": "39feacb8-89ed-49f9-bef3-49adc8c4fb44",
+      "start": 305,
+      "use": "business"
+    }
+  ],
+  "writer": {
+    "input": {
+      "checklist": "ef0abc79581e90904781e919fc6ab6da6afda95e3e1371c11d2fc4f275a560fd",
+      "evidence": "f5c06090acba2df1a5dd172adfc89f2ce7d83653286c01b9ddfa335ecdf87f83",
+      "original": "6d5543810e5768e68e31a4ec35297e75ee7f963259f7475e6edf1352ba01fab0",
+      "run": "39feacb8-89ed-49f9-bef3-49adc8c4fb44"
+    },
+    "skills": {
+      "extract-pipeline": "afe0a9ac8362caf5b6f9c0d6d51931567e55fd9fcdd58f2ee1abff0dbfac9e1e",
+      "knowledge-loader": "16ae6f8807de19c41f16457b2e55ddd963c1fe9bfb6e10d69f3792b347533a74",
+      "prd-writer": "0e83c0fae67208fe09e176edfbb844dc1b5b6c398a151c2205b37ee4b5ebaa75"
+    },
+    "template": {
+      "path": "knowledge/templates/prd-by-type.md",
+      "sha256": "c359c789134ecee19d6dfb076c9f7b0b68bf9ae64c685104d15924e05a54588a"
+    }
+  }
+}

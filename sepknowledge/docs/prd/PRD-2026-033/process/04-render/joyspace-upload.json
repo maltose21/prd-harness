@@ -1,0 +1,32 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "38538ef32ed34551984df31a3814531e",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-27",
+  "started_at": "2026-11-27T16:13:11.856350+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "这次「洗衣兑换 TOP5 地址限制」子 PRD 是怎么做出来的",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-033/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-033/process/process-report.html",
+  "md_sha256": "32dd705782b259ae837a1a147cf28b54ba5795358c5abedb13bb052301b852bc",
+  "html_sha256": "a8590bb5572790d703da31885ccb4a7860fbd5f7c9e9140b1a0df8897b21e399",
+  "updated_at": "2026-11-27T16:13:17.459280+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "Gx9MFl9yZ30Syt7XCmxF",
+    "fileName": "process-report.html",
+    "size": 39953,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "eT1GT2k0VcEnI3yIshtd",
+  "body_sha256": "27c27cc5bc26bb6a9196aeac6ab3e57f0e8854da0b88eca478daa28f8a86356e",
+  "page_id": "y4bjewq8diqAhSaSPUF5",
+  "url": "https://joyspace.jd.com/pages/y4bjewq8diqAhSaSPUF5",
+  "scratch_removed": true
+}

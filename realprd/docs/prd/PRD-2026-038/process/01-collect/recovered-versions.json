@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/initial-full-prd.md",
+    "original_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/v1.md",
+    "source_line": 456,
+    "timestamp": "2026-10-29T03:39:33.814Z",
+    "characters": 2853,
+    "sha256": "d3faf04697a2a0d66544b103a444b1f338defd0c732a3dc964f9ea4e88d69294"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/initial-readable-prd.md",
+    "original_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/PRD-卡中台-简洁初稿.md",
+    "source_line": 463,
+    "timestamp": "2026-10-29T03:39:34.073Z",
+    "characters": 1240,
+    "sha256": "7978d8e40e1ec12e37ff001686f1c9215622c29762a087cecb5b34744a631dad"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/analysis-revised-v1.md",
+    "original_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/v1.md",
+    "source_line": 589,
+    "timestamp": "2026-10-29T03:50:59.019Z",
+    "characters": 4236,
+    "sha256": "cf91a7b1f7fb2d9752ee16089d1396448837257e2d2227fe118d6d9a0fb87b38"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/readable-v0.2.md",
+    "original_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/PRD-卡中台-简洁初稿.md",
+    "source_line": 763,
+    "timestamp": "2026-10-29T07:19:41.821Z",
+    "characters": 1099,
+    "sha256": "daa6dcb95ed1e047557510889ae74fdbdb385fac6d4451ce92b67283940fb8bb"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/readable-v0.3.md",
+    "original_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/PRD-卡中台-简洁初稿.md",
+    "source_line": 922,
+    "timestamp": "2026-10-30T03:07:19.407Z",
+    "characters": 830,
+    "sha256": "0ab00e2cb418b477af742f7563dacb85fe51b8a3d47d066f6fe003b626bf5986"
+  }
+]

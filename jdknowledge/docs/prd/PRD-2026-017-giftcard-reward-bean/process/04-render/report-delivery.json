@@ -1,0 +1,16 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-eval",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/process/eval-report.html",
+  "policy": {
+    "mode": "local",
+    "reason": "explicit_local_only"
+  },
+  "md_sha256": "06ecde4cf885c0566cdb3c6a662ed3841ff4948b74e4a61ede58271aa4339ba0",
+  "html_sha256": "038c92d24476008e1beb0e94006c3c4b3226b0cef87d7dde2e142448f5e7f2e8",
+  "publish_status": "skipped",
+  "publisher_invoked": false,
+  "reason": "explicit_local_only",
+  "delivery_complete": true
+}

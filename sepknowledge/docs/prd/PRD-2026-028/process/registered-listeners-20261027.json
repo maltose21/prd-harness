@@ -1,0 +1,130 @@
+{
+  "jd-sep": [
+    {
+      "topic": "${sep.binLake.topic}",
+      "listener": "mqBinLakeHandler"
+    },
+    {
+      "topic": "${sep.binLake.wareChange}",
+      "listener": "syncCommonWareHandler"
+    },
+    {
+      "topic": "${sep.binLake.syncCache}",
+      "listener": "syncCacheHandler"
+    },
+    {
+      "topic": "${sep.drc.syncCache}",
+      "listener": "syncCacheConsumeHandler"
+    },
+    {
+      "topic": "${sep.user.center.consume}",
+      "listener": "userBehaviorConsumeHandler"
+    },
+    {
+      "topic": "${sep.order.complete.consume}",
+      "listener": "erpOrderCompleteConsumeHandler"
+    },
+    {
+      "topic": "${sep.order.cancel.consume}",
+      "listener": "erpOrderCancelConsumeHandler"
+    },
+    {
+      "topic": "${sep.order.popOutStorage.consume}",
+      "listener": "erpOrderPopOutStorageConsumeHandler"
+    },
+    {
+      "topic": "${sep.order.refund.consume}",
+      "listener": "erpOrderRefundConsumeHandler"
+    },
+    {
+      "topic": "${sep.opromotion.sku.change.consume}",
+      "listener": "promotionSkuChangeConsumeHandler"
+    },
+    {
+      "topic": "${sep.jmq.consume.saveExchangeTopic}",
+      "listener": "jdGreenOrderHandler"
+    },
+    {
+      "listener": "vscProduceCertHandler",
+      "topic": "${sep.vsc.make.cert.consume}"
+    },
+    {
+      "listener": "exchangeEsSyncHandler",
+      "topic": "${table.change.exchange}"
+    },
+    {
+      "listener": "logoutUserConsumeHandler",
+      "topic": "${sep.logout.user.consume}"
+    },
+    {
+      "topic": "${sep.datawallet.score.consume}",
+      "listener": "dataWalletConsumeHandler"
+    },
+    {
+      "topic": "${sep.datawallet.score.expire.consume}",
+      "listener": "dataWalletExpireConsumeHandler"
+    },
+    {
+      "topic": "${sep.promotion.approval.consume.topic}",
+      "listener": "promotionApprovalConsumeHandler"
+    },
+    {
+      "topic": "${sep.order.selfMarket.OutStorage.consume}",
+      "listener": "erpOrderSelfMarketOutStorageConsumeHandler"
+    },
+    {
+      "topic": "${sep.order.reconciliation.consume}",
+      "listener": "erpOrderReconciliationConsumeHandler"
+    },
+    {
+      "topic": "${sep.parkade.change.consume}",
+      "listener": "parkadeChangeConsumeHandler"
+    },
+    {
+      "topic": "${sep.right.expire.consume}",
+      "listener": "rightExpireConsumeHandler"
+    },
+    {
+      "topic": "${table.change.activityWare}",
+      "listener": "activityWareEsSyncHandler"
+    }
+  ],
+  "fin-point-mall": [
+    {
+      "topic": "${syncData.topic}",
+      "listener": "sepDataSyncListener"
+    },
+    {
+      "topic": "${syncEs.topic}",
+      "listener": "finExchangeEsSyncListener"
+    },
+    {
+      "topic": "${order.complete.topic}",
+      "listener": "erpOrderCompleteListener"
+    },
+    {
+      "topic": "${order.cancel.topic}",
+      "listener": "erpOrderCancelListener"
+    },
+    {
+      "topic": "${order.popOutStorage.topic}",
+      "listener": "erpOrderPopOutStorageListener"
+    },
+    {
+      "topic": "${order.selfMarket.OutStorage.topic}",
+      "listener": "erpOrderSelfMarketOutStorageListener"
+    },
+    {
+      "topic": "${order.reconciliation.topic}",
+      "listener": "erpOrderReconciliationListener"
+    },
+    {
+      "topic": "${order.refund.topic}",
+      "listener": "erpOrderRefundListener"
+    },
+    {
+      "topic": "${order.right.expire.topic}",
+      "listener": "rightExpireListener"
+    }
+  ]
+}

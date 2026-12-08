@@ -1,0 +1,10 @@
+prd_id: PRD-2026-009
+title: 活动商品「定时追加库存任务」批量化——批量创建/批量管理撤销/执行结果可见
+created: 2026-07-28
+phase: deliver
+status: delivered
+pipeline: extract(v1,clist-review) → design(4点+对抗) → draft(v1,reviewer L1) → prototype(8真图) → deliver(final.md+docx)
+requirement_source: PM 一句话需求 + 三点诉求（批量创建 / 批量管理含撤销 / 执行结果可见），现状基线：单条版在 jd-sep 商家后台已完整存在
+requirement_side: 运营 / 商家（商家后台 PC 操作）
+architecture: jd-sep（老架构商家后台，现状单条版所在层）
+note: 冷启动全新任务——仅以代码事实 + 系统架构为地基，不复用历史 PRD 结论与结构

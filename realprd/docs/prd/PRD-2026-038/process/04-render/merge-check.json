@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "process_report_sha256": "bef84c445a7f4fc89d6d57485873896e3ed8bd20160e24ddd5a17b689239c819",
+    "product_score": 85,
+    "process_deduction": 14.0
+  },
+  "net_reference": 71.0,
+  "cp_rows": 8,
+  "knowledge_rows": 20,
+  "process_categories": 3,
+  "line_bytes_max": 192,
+  "recommendations_copied_from_process_report": true,
+  "external_publication": false
+}

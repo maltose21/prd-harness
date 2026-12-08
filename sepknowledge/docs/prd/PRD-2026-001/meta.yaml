@@ -1,0 +1,13 @@
+prd_id: PRD-2026-001
+title: 风控码识别 — 拆分独立风控错误码
+phase: extract
+created: 2026-06-23
+repo:
+  - fin-point-mall   # PM 确认：仅新架构落地
+requirement_types:
+  - 状态流转类(失败路由细化)
+primary_factors:
+  - E8   # 错误码语义白名单（★产品级裁决★）
+  - E1   # 失败返回什么码
+  - SM4  # 失败非对称路由
+status: extracting

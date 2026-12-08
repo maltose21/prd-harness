@@ -1,0 +1,20 @@
+{
+  "prd_id": "PRD-2026-040-order-receiver-pin-masking",
+  "judgements": [
+    {
+      "id": "J1",
+      "kind": "structure_wrong",
+      "evidence": "transcript line 504 用户纠「标题不对」+ line 511「序号」：开工未先核对 docs/prd/ 现有目录，误用已被 PRD-2026-037-toc-bizorder-query 占用的序号，且把编号前缀塞进标题，与项目标题规范不符。根因：知识库（docs/prd 目录）有现成答案，没查。"
+    },
+    {
+      "id": "J2",
+      "kind": "wrong_decision",
+      "evidence": "transcript line 927 用户纠「按照脱敏展示后两位吧」：原始需求「隐藏收件人 pin」，我拍成「移除用户 ID 整列」；代码现状（encryptUserPin=****+后2位）已知，仍选了最激进方案，且未考虑搜索与展示是同一链路。方向反了。"
+    },
+    {
+      "id": "J3",
+      "kind": "wrong_decision",
+      "evidence": "transcript line 927 用户纠「真实导出也要这么处理」：需求「导出需增加限制只能导出兑换中」，我理解成「改导出弹窗文案」；把写操作范围收窄（消费写）降格成展示改动，漏了后端过滤与空结果边界。方向反了。"
+    }
+  ]
+}

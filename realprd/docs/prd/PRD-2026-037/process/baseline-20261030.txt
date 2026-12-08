@@ -1,0 +1,14 @@
+ M docs/prd/PRD-2026-036/process/full-run/parent-attempts.md
+ M docs/prd/PRD-2026-036/process/full-run/skill-calls.md
+ M docs/prd/PRD-2026-036/process/full-run/status.json
+ M docs/prd/PRD-2026-037/extract/_input.md
+?? docs/prd/PRD-2026-036/draft/reading-v1.md
+?? docs/prd/PRD-2026-036/process/full-run/phase1-reads-recovery-05.md
+?? docs/prd/PRD-2026-036/process/full-run/phase1-sdk-logic-recovery-05-error.json
+?? docs/prd/PRD-2026-036/process/full-run/phase1-sdk-logic-recovery-05.jsonl
+?? docs/prd/PRD-2026-036/process/full-run/retry-batch-2026-10-28.md
+?? docs/prd/PRD-2026-036/process/reading-regeneration-2026-10-29.md
+?? docs/prd/PRD-2026-037/materials/2026-10-30/
+?? docs/prd/PRD-2026-037/process/
+?? docs/prd/PRD-2026-038/
+?? knowledge.zip

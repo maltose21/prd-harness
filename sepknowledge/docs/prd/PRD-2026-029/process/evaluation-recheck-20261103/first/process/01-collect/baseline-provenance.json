@@ -1,0 +1,11 @@
+{
+  "initial_write_source": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop/accde234-09e6-44ae-ab4e-160c843924e7/subagents/agent-a9df46bc6299ee1fe.jsonl:26",
+  "first_user_delivery_line": 994,
+  "last_delivery_line": 1931,
+  "generation_end_line": 1933,
+  "excluded_tail": "1934—1937为交付后的自动收尾等待；1938为评估请求",
+  "initial_sha256": "feba85f0803283503f71eb4b20ebf32f4ab34adc57dcb22df654817bf75dac43",
+  "final_sha256": "23f6a13ff0d5498cfefd4d49cec12382bac0919be9f3b4831ddc08b1002f14bd",
+  "final_is_explicitly_accepted": false,
+  "warning": "最终比较对象是最后交付的待审核稿；没有取得明确内容接受消息，不把1938评估请求当作接受。"
+}

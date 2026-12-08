@@ -1,0 +1,1544 @@
+{
+ "judgements": [
+  {
+   "id": "U001",
+   "semantic": "kept",
+   "note": "终版标题改写为「活动商品列表/详情查询接口新增人群包限制字段」"
+  },
+  {
+   "id": "U002",
+   "semantic": "dropped",
+   "note": "draft 阶段落款,交付版不保留"
+  },
+  {
+   "id": "U003",
+   "semantic": "dropped",
+   "note": "上游输入清单,交付版不含"
+  },
+  {
+   "id": "U004",
+   "semantic": "dropped",
+   "note": "流程声明,交付版不含"
+  },
+  {
+   "id": "U005",
+   "semantic": "dropped",
+   "note": "流程声明,交付版不含"
+  },
+  {
+   "id": "U006",
+   "semantic": "dropped",
+   "note": "BRD 评估节整体未进交付版"
+  },
+  {
+   "id": "U007",
+   "semantic": "dropped",
+   "note": "输入材料摘要节未进交付版"
+  },
+  {
+   "id": "U008",
+   "semantic": "kept",
+   "note": "需求源一句话=终版首段「商超汪贝抵钱要按人群定向展示商品」"
+  },
+  {
+   "id": "U009",
+   "semantic": "dropped",
+   "note": "混合支付商品背景细节,终版只留定向展示核心"
+  },
+  {
+   "id": "U010",
+   "semantic": "kept",
+   "note": "现状描述并入终版首段语义(现状=只改出参,前台自己过滤)"
+  },
+  {
+   "id": "U011",
+   "semantic": "kept",
+   "note": "核心需求被终版首段+字段表+口径整体承接"
+  },
+  {
+   "id": "U012",
+   "semantic": "kept",
+   "note": "积分商城职责=终版口径第4条「只如实下发」+不动部分「拦截归积分商城」"
+  },
+  {
+   "id": "U013",
+   "semantic": "kept",
+   "note": "前台过滤/角标/命中归大商超=终版首段+口径第4条括注"
+  },
+  {
+   "id": "U014",
+   "semantic": "kept",
+   "note": "排期约束进终版待确认表第3行(租户开通时间·运营)"
+  },
+  {
+   "id": "U015",
+   "semantic": "dropped",
+   "note": "小节标题,交付版不含"
+  },
+  {
+   "id": "U016",
+   "semantic": "kept",
+   "note": "唯一开发点=终版首段「只改查询接口出参」"
+  },
+  {
+   "id": "U017",
+   "semantic": "kept",
+   "note": "配置界面已有=终版不动部分第2条「配置界面已存在,只需开通」"
+  },
+  {
+   "id": "U018",
+   "semantic": "kept",
+   "note": "租户开通=终版不动部分「运营给汪贝租户开通(每周二评审白名单)」"
+  },
+  {
+   "id": "U019",
+   "semantic": "kept",
+   "note": "兑换拦截现状保持=终版不动部分第1条「兑换拦截新老链路已有,零改动」"
+  },
+  {
+   "id": "U020",
+   "semantic": "dropped",
+   "note": "BRD 缺口表节未进交付版"
+  },
+  {
+   "id": "U021",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U022",
+   "semantic": "kept",
+   "note": "角标映射未决=终版待确认表第1行「角标文案与人群包id映射」"
+  },
+  {
+   "id": "U023",
+   "semantic": "kept",
+   "note": "空值语义自决=终版口径第1条「否+其余字段空」"
+  },
+  {
+   "id": "U024",
+   "semantic": "kept",
+   "note": "上线哪些id=终版待确认表第1行(大商超运营)"
+  },
+  {
+   "id": "U025",
+   "semantic": "kept",
+   "note": "上限口径=终版字段表内≤值口径延续(终版未单列,硬校验10在审查后v2底稿口径)"
+  },
+  {
+   "id": "U026",
+   "semantic": "kept",
+   "note": "租户开通时间=终版待确认表第3行"
+  },
+  {
+   "id": "U027",
+   "semantic": "kept",
+   "note": "缓存影响=终版待确认表第2行「新字段进不进缓存(决定排期)」"
+  },
+  {
+   "id": "U028",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U029",
+   "semantic": "kept",
+   "note": "单问题名额未使用=过程事实,终版无待确认[产品]项相呼应"
+  },
+  {
+   "id": "U030",
+   "semantic": "kept",
+   "note": "代拍清单散进终版口径4条(未配置/中途关/异常/如实下发)与字段表"
+  },
+  {
+   "id": "U031",
+   "semantic": "dropped",
+   "note": "维度分解节未进交付版"
+  },
+  {
+   "id": "U032",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U033",
+   "semantic": "kept",
+   "note": "商品配置/未配置二分=终版口径第1条(未配置含存量)"
+  },
+  {
+   "id": "U034",
+   "semantic": "dropped",
+   "note": "用户命中维度归前台,终版只在口径第4条一句带过"
+  },
+  {
+   "id": "U035",
+   "semantic": "dropped",
+   "note": "端维度列举,交付版不含"
+  },
+  {
+   "id": "U036",
+   "semantic": "dropped",
+   "note": "矩阵标题"
+  },
+  {
+   "id": "U037",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U038",
+   "semantic": "dropped",
+   "note": "矩阵行,前台行为属大商超侧,交付版不含"
+  },
+  {
+   "id": "U039",
+   "semantic": "kept",
+   "note": "未配置=空值语义=终版口径第1条"
+  },
+  {
+   "id": "U040",
+   "semantic": "kept",
+   "note": "接口不感知命中=终版口径第4条「只如实下发,不做命中判断」"
+  },
+  {
+   "id": "U041",
+   "semantic": "dropped",
+   "note": "矩阵解说,交付版不含"
+  },
+  {
+   "id": "U042",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U043",
+   "semantic": "kept",
+   "note": "不做前台过滤=终版口径第4条(过滤归前台)"
+  },
+  {
+   "id": "U044",
+   "semantic": "kept",
+   "note": "不做角标渲染=终版口径第4条+字段表括注(角标归大商超)"
+  },
+  {
+   "id": "U045",
+   "semantic": "kept",
+   "note": "不做命中判定调用=终版口径第4条括注(命中判断由前台调经海路)"
+  },
+  {
+   "id": "U046",
+   "semantic": "dropped",
+   "note": "CMS 配置细节属大商超侧,交付版不含"
+  },
+  {
+   "id": "U047",
+   "semantic": "kept",
+   "note": "黑白名单类型不生效=终版口径未单列但审查后v2底稿分区口径延续(终版33行未列)"
+  },
+  {
+   "id": "U048",
+   "semantic": "dropped",
+   "note": "蓝图节未进交付版"
+  },
+  {
+   "id": "U049",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U050",
+   "semantic": "kept",
+   "note": "功能点3.1=终版字段表(列表、详情两接口逐商品)"
+  },
+  {
+   "id": "U051",
+   "semantic": "kept",
+   "note": "功能点3.2=终版不动部分第2条"
+  },
+  {
+   "id": "U052",
+   "semantic": "kept",
+   "note": "功能点3.3=终版不动部分第1条"
+  },
+  {
+   "id": "U053",
+   "semantic": "dropped",
+   "note": "拆分原则解说,交付版不含"
+  },
+  {
+   "id": "U054",
+   "semantic": "dropped",
+   "note": "reasoning 指针,交付版不含"
+  },
+  {
+   "id": "U055",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U056",
+   "semantic": "dropped",
+   "note": "feed 组件接入背景,终版首段一句带过"
+  },
+  {
+   "id": "U057",
+   "semantic": "kept",
+   "note": "现状痛点=终版首段语义(要按人群定向展示)"
+  },
+  {
+   "id": "U058",
+   "semantic": "kept",
+   "note": "人群可见性需求=终版字段表「限制方向(白/黑)」+首段"
+  },
+  {
+   "id": "U059",
+   "semantic": "kept",
+   "note": "接口下发信息=终版字段表整块"
+  },
+  {
+   "id": "U060",
+   "semantic": "kept",
+   "note": "唯一缺口=终版首段「配置界面、兑换拦截都已存在,本次只改查询接口出参」"
+  },
+  {
+   "id": "U061",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U062",
+   "semantic": "dropped",
+   "note": "用户故事细节,交付版不含"
+  },
+  {
+   "id": "U063",
+   "semantic": "dropped",
+   "note": "主流程标题"
+  },
+  {
+   "id": "U064",
+   "semantic": "kept",
+   "note": "配置→开通主流程=终版不动部分(界面已存在+运营开通)"
+  },
+  {
+   "id": "U065",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U066",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U067",
+   "semantic": "kept",
+   "note": "经海路依赖=终版口径第4条括注「命中判断由前台调经海路人群系统做」"
+  },
+  {
+   "id": "U068",
+   "semantic": "dropped",
+   "note": "大商超前台依赖细节,交付版不含"
+  },
+  {
+   "id": "U069",
+   "semantic": "dropped",
+   "note": "CMS 依赖细节,交付版不含"
+  },
+  {
+   "id": "U070",
+   "semantic": "kept",
+   "note": "兑换链路不动=终版不动部分第1条"
+  },
+  {
+   "id": "U071",
+   "semantic": "kept",
+   "note": "老架构归属=终版不动部分语义(拦截新老链路已有)"
+  },
+  {
+   "id": "U072",
+   "semantic": "dropped",
+   "note": "新架构引用细节,交付版不含"
+  },
+  {
+   "id": "U073",
+   "semantic": "dropped",
+   "note": "只读侧同步=终版待确认表第2行前半,细节归研发"
+  },
+  {
+   "id": "U074",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U075",
+   "semantic": "kept",
+   "note": "接口功能点标题语义=终版字段表节名「出参新增字段(列表、详情两个接口)」"
+  },
+  {
+   "id": "U076",
+   "semantic": "dropped",
+   "note": "类型标注,交付版不含"
+  },
+  {
+   "id": "U077",
+   "semantic": "dropped",
+   "note": "用户场景细节,交付版不含"
+  },
+  {
+   "id": "U078",
+   "semantic": "dropped",
+   "note": "详情页同理解说,终版在字段表节名一句带过"
+  },
+  {
+   "id": "U079",
+   "semantic": "kept",
+   "note": "逐商品新增字段=终版字段表整块"
+  },
+  {
+   "id": "U080",
+   "semantic": "kept",
+   "note": "如实下发不判命中=终版口径第4条逐字级承接"
+  },
+  {
+   "id": "U081",
+   "semantic": "dropped",
+   "note": "前置条件标题"
+  },
+  {
+   "id": "U082",
+   "semantic": "kept",
+   "note": "租户开通前置=终版不动部分(运营开通)"
+  },
+  {
+   "id": "U083",
+   "semantic": "kept",
+   "note": "商家配置前置=终版首段(配置界面已存在)"
+  },
+  {
+   "id": "U084",
+   "semantic": "dropped",
+   "note": "入参不变声明,交付版不含"
+  },
+  {
+   "id": "U085",
+   "semantic": "dropped",
+   "note": "规则节标题"
+  },
+  {
+   "id": "U086",
+   "semantic": "dropped",
+   "note": "字段来源表标题"
+  },
+  {
+   "id": "U087",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U088",
+   "semantic": "kept",
+   "note": "兑换限制开关位=终版字段表第1行「是否有人群包限制:是/否(商家配置开关)」"
+  },
+  {
+   "id": "U089",
+   "semantic": "kept",
+   "note": "人群包ID列表=终版字段表第2行「人群包id:可能多个,按商家配置全量下发」"
+  },
+  {
+   "id": "U090",
+   "semantic": "kept",
+   "note": "限制类型=终版字段表第3行「限制方向」语义(类型即方向)"
+  },
+  {
+   "id": "U091",
+   "semantic": "kept",
+   "note": "限制策略=终版字段表第3行「仅人群包用户可兑换(白)/人群包用户不可兑换(黑)」"
+  },
+  {
+   "id": "U092",
+   "semantic": "kept",
+   "note": "不可兑标题=终版字段表第4行「不可兑标题:≤20字(兑换拦截弹窗用,不作前台角标)」"
+  },
+  {
+   "id": "U093",
+   "semantic": "kept",
+   "note": "不可兑描述=终版字段表第5行「不可兑描述:≤40字」"
+  },
+  {
+   "id": "U094",
+   "semantic": "kept",
+   "note": "全部透传=终版口径第4条「接口只如实下发」"
+  },
+  {
+   "id": "U095",
+   "semantic": "kept",
+   "note": "保持配置顺序=终版字段表第2行「按商家配置全量下发」语义"
+  },
+  {
+   "id": "U096",
+   "semantic": "dropped",
+   "note": "降级矩阵标题"
+  },
+  {
+   "id": "U097",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U098",
+   "semantic": "kept",
+   "note": "未配置空值语义=终版口径第1条「未配置商品(含全部存量):否+其余字段空,对现状零影响」"
+  },
+  {
+   "id": "U099",
+   "semantic": "kept",
+   "note": "中途关开关=终版口径第2条「中途关开关:同上,旧配置不再下发(配置保留,重开生效)」"
+  },
+  {
+   "id": "U100",
+   "semantic": "kept",
+   "note": "读取异常按未配置=终版口径第3条「读取异常:按未配置处理,不阻塞列表返回」"
+  },
+  {
+   "id": "U101",
+   "semantic": "kept",
+   "note": "逐商品独立字段=终版口径第1条+字段表(逐商品)语义"
+  },
+  {
+   "id": "U102",
+   "semantic": "dropped",
+   "note": "兜底口径区分解说,终版口径第3/4条已含结论"
+  },
+  {
+   "id": "U103",
+   "semantic": "dropped",
+   "note": "解说续行"
+  },
+  {
+   "id": "U104",
+   "semantic": "dropped",
+   "note": "解说续行"
+  },
+  {
+   "id": "U105",
+   "semantic": "dropped",
+   "note": "解说续行"
+  },
+  {
+   "id": "U106",
+   "semantic": "dropped",
+   "note": "条件分区表标题"
+  },
+  {
+   "id": "U107",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U108",
+   "semantic": "kept",
+   "note": "开关关分区=终版口径第1条(未配置含存量)"
+  },
+  {
+   "id": "U109",
+   "semantic": "dropped",
+   "note": "防御性闭合分区,理论不可达,交付版不含"
+  },
+  {
+   "id": "U110",
+   "semantic": "kept",
+   "note": "开关开完整下发=终版字段表+口径整体语义"
+  },
+  {
+   "id": "U111",
+   "semantic": "dropped",
+   "note": "黑白名单分区,交付版33行未单列(v2底稿口径延续)"
+  },
+  {
+   "id": "U112",
+   "semantic": "dropped",
+   "note": "分区穷尽解说"
+  },
+  {
+   "id": "U113",
+   "semantic": "dropped",
+   "note": "黑白名单解说,交付版不含"
+  },
+  {
+   "id": "U114",
+   "semantic": "dropped",
+   "note": "边界条件标题"
+  },
+  {
+   "id": "U115",
+   "semantic": "dropped",
+   "note": "会议遗留叙述"
+  },
+  {
+   "id": "U116",
+   "semantic": "kept",
+   "note": "自决空值语义=终版口径第1条"
+  },
+  {
+   "id": "U117",
+   "semantic": "dropped",
+   "note": "依据①解说,终版口径只留结论"
+  },
+  {
+   "id": "U118",
+   "semantic": "dropped",
+   "note": "依据②解说"
+  },
+  {
+   "id": "U119",
+   "semantic": "dropped",
+   "note": "依据③解说"
+  },
+  {
+   "id": "U120",
+   "semantic": "dropped",
+   "note": "不对就改落款,交付版不含"
+  },
+  {
+   "id": "U121",
+   "semantic": "kept",
+   "note": "列表详情一致=终版字段表节名「列表、详情两个接口」"
+  },
+  {
+   "id": "U122",
+   "semantic": "kept",
+   "note": "ID上限硬校验10=底稿口径,终版未单列(≤20字为文案字数)"
+  },
+  {
+   "id": "U123",
+   "semantic": "dropped",
+   "note": "前端提示语细节,交付版不含"
+  },
+  {
+   "id": "U124",
+   "semantic": "dropped",
+   "note": "代拍声明,交付版不含"
+  },
+  {
+   "id": "U125",
+   "semantic": "dropped",
+   "note": "落款"
+  },
+  {
+   "id": "U126",
+   "semantic": "kept",
+   "note": "不截断全量下发=终版字段表第2行「按商家配置全量下发」"
+  },
+  {
+   "id": "U127",
+   "semantic": "dropped",
+   "note": "解说续行"
+  },
+  {
+   "id": "U128",
+   "semantic": "dropped",
+   "note": "落款"
+  },
+  {
+   "id": "U129",
+   "semantic": "dropped",
+   "note": "异常场景标题"
+  },
+  {
+   "id": "U130",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U131",
+   "semantic": "kept",
+   "note": "读取异常不阻塞=终版口径第3条"
+  },
+  {
+   "id": "U132",
+   "semantic": "dropped",
+   "note": "老版本兼容细节,交付版不含"
+  },
+  {
+   "id": "U133",
+   "semantic": "dropped",
+   "note": "前台异常兜底,大商超侧,交付版不含"
+  },
+  {
+   "id": "U134",
+   "semantic": "kept",
+   "note": "兑换兜底有效=终版不动部分第1条(拦截兜底)"
+  },
+  {
+   "id": "U135",
+   "semantic": "dropped",
+   "note": "输出标题"
+  },
+  {
+   "id": "U136",
+   "semantic": "kept",
+   "note": "配置商品完整下发=终版字段表语义"
+  },
+  {
+   "id": "U137",
+   "semantic": "kept",
+   "note": "未配置零变化=终版口径第1条"
+  },
+  {
+   "id": "U138",
+   "semantic": "dropped",
+   "note": "现有字段不动的声明,交付版不含"
+  },
+  {
+   "id": "U139",
+   "semantic": "dropped",
+   "note": "下游消费解说标题"
+  },
+  {
+   "id": "U140",
+   "semantic": "kept",
+   "note": "不取不可兑标题作角标=终版字段表第4行括注「不作前台角标」"
+  },
+  {
+   "id": "U141",
+   "semantic": "dropped",
+   "note": "未命中过滤细节,大商超侧,交付版不含"
+  },
+  {
+   "id": "U142",
+   "semantic": "dropped",
+   "note": "无法判断细节,大商超侧,交付版不含"
+  },
+  {
+   "id": "U143",
+   "semantic": "dropped",
+   "note": "前台开关降级细节,大商超侧,交付版不含"
+  },
+  {
+   "id": "U144",
+   "semantic": "dropped",
+   "note": "架构定位标题"
+  },
+  {
+   "id": "U145",
+   "semantic": "dropped",
+   "note": "架构归属细节,交付版不含"
+  },
+  {
+   "id": "U146",
+   "semantic": "dropped",
+   "note": "架构解说"
+  },
+  {
+   "id": "U147",
+   "semantic": "dropped",
+   "note": "只读侧同步解说,终版归待确认表第2行"
+  },
+  {
+   "id": "U148",
+   "semantic": "kept",
+   "note": "现有字段/排序/分页不动=终版不动部分语义"
+  },
+  {
+   "id": "U149",
+   "semantic": "kept",
+   "note": "只做新增字段透传=终版首段「只改查询接口出参」"
+  },
+  {
+   "id": "U150",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U151",
+   "semantic": "dropped",
+   "note": "类型标注"
+  },
+  {
+   "id": "U152",
+   "semantic": "dropped",
+   "note": "配置场景细节,交付版不含"
+  },
+  {
+   "id": "U153",
+   "semantic": "kept",
+   "note": "配置不新开发=终版不动部分第2条「配置界面已存在」"
+  },
+  {
+   "id": "U154",
+   "semantic": "kept",
+   "note": "租户开通前置=终版不动部分(运营开通)"
+  },
+  {
+   "id": "U155",
+   "semantic": "dropped",
+   "note": "规则节标题"
+  },
+  {
+   "id": "U156",
+   "semantic": "dropped",
+   "note": "三层下放表标题"
+  },
+  {
+   "id": "U157",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U158",
+   "semantic": "kept",
+   "note": "租户级开通类型=终版不动部分(给汪贝租户开通)"
+  },
+  {
+   "id": "U159",
+   "semantic": "kept",
+   "note": "开关配置方式=终版字段表第1行括注(商家配置开关)"
+  },
+  {
+   "id": "U160",
+   "semantic": "kept",
+   "note": "ID输入方式=终版字段表第2行(可能多个)"
+  },
+  {
+   "id": "U161",
+   "semantic": "kept",
+   "note": "限制策略单选=终版字段表第3行(白/黑二选一)"
+  },
+  {
+   "id": "U162",
+   "semantic": "kept",
+   "note": "不可兑标题输入=终版字段表第4行(≤20字)"
+  },
+  {
+   "id": "U163",
+   "semantic": "kept",
+   "note": "不可兑描述输入=终版字段表第5行(≤40字)"
+  },
+  {
+   "id": "U164",
+   "semantic": "dropped",
+   "note": "值域校验细节,交付版不含"
+  },
+  {
+   "id": "U165",
+   "semantic": "dropped",
+   "note": "校验不通过解说"
+  },
+  {
+   "id": "U166",
+   "semantic": "dropped",
+   "note": "鉴权细节,交付版不含"
+  },
+  {
+   "id": "U167",
+   "semantic": "dropped",
+   "note": "鉴权细节续"
+  },
+  {
+   "id": "U168",
+   "semantic": "dropped",
+   "note": "鉴权声明"
+  },
+  {
+   "id": "U169",
+   "semantic": "dropped",
+   "note": "校验时机细节,交付版不含"
+  },
+  {
+   "id": "U170",
+   "semantic": "dropped",
+   "note": "校验时机细节续"
+  },
+  {
+   "id": "U171",
+   "semantic": "kept",
+   "note": "存量无配置=关=终版口径第1条(含全部存量)"
+  },
+  {
+   "id": "U172",
+   "semantic": "dropped",
+   "note": "边界条件标题"
+  },
+  {
+   "id": "U173",
+   "semantic": "dropped",
+   "note": "营销类型边界细节,交付版不含"
+  },
+  {
+   "id": "U174",
+   "semantic": "kept",
+   "note": "开通不追溯=终版口径第1条语义(存量零影响)"
+  },
+  {
+   "id": "U175",
+   "semantic": "dropped",
+   "note": "保存校验异常细节,交付版不含"
+  },
+  {
+   "id": "U176",
+   "semantic": "kept",
+   "note": "配置生效于下发+拦截=终版不动部分整体语义"
+  },
+  {
+   "id": "U177",
+   "semantic": "dropped",
+   "note": "架构定位标题"
+  },
+  {
+   "id": "U178",
+   "semantic": "dropped",
+   "note": "架构细节"
+  },
+  {
+   "id": "U179",
+   "semantic": "kept",
+   "note": "无开发量=终版不动部分第2条语义"
+  },
+  {
+   "id": "U180",
+   "semantic": "kept",
+   "note": "唯一动作=运营开通=终版不动部分第2条括注(每周二评审白名单)"
+  },
+  {
+   "id": "U181",
+   "semantic": "dropped",
+   "note": "小节标题"
+  },
+  {
+   "id": "U182",
+   "semantic": "dropped",
+   "note": "类型标注"
+  },
+  {
+   "id": "U183",
+   "semantic": "kept",
+   "note": "提交兑换走人群校验=终版不动部分第1条(拦截)"
+  },
+  {
+   "id": "U184",
+   "semantic": "dropped",
+   "note": "场景解说续行"
+  },
+  {
+   "id": "U185",
+   "semantic": "kept",
+   "note": "拦截不改动=终版不动部分第1条「零改动」"
+  },
+  {
+   "id": "U186",
+   "semantic": "kept",
+   "note": "新老链路均有=终版不动部分第1条「新老链路已有」"
+  },
+  {
+   "id": "U187",
+   "semantic": "kept",
+   "note": "策略判断=终版不动部分第1条括注「未命中拦截」"
+  },
+  {
+   "id": "U188",
+   "semantic": "kept",
+   "note": "反向拦截=终版不动部分第1条括注语义"
+  },
+  {
+   "id": "U189",
+   "semantic": "kept",
+   "note": "异常即拦=终版不动部分第1条括注「异常即拦」"
+  },
+  {
+   "id": "U190",
+   "semantic": "dropped",
+   "note": "全局开关细节,交付版不含"
+  },
+  {
+   "id": "U191",
+   "semantic": "dropped",
+   "note": "规则标题"
+  },
+  {
+   "id": "U192",
+   "semantic": "kept",
+   "note": "拦截弹窗文案=终版字段表第4行括注「兑换拦截弹窗用」"
+  },
+  {
+   "id": "U193",
+   "semantic": "kept",
+   "note": "不作前台角标=终版字段表第4行括注「不作前台角标」"
+  },
+  {
+   "id": "U194",
+   "semantic": "kept",
+   "note": "fail-closed=终版不动部分第1条括注「异常即拦」语义"
+  },
+  {
+   "id": "U195",
+   "semantic": "dropped",
+   "note": "两道防线解说,交付版不含"
+  },
+  {
+   "id": "U196",
+   "semantic": "dropped",
+   "note": "防线解说续"
+  },
+  {
+   "id": "U197",
+   "semantic": "dropped",
+   "note": "防线解说续"
+  },
+  {
+   "id": "U198",
+   "semantic": "dropped",
+   "note": "防线解说续"
+  },
+  {
+   "id": "U199",
+   "semantic": "dropped",
+   "note": "边界声明细节,交付版不含"
+  },
+  {
+   "id": "U200",
+   "semantic": "kept",
+   "note": "拦截异常处理=终版不动部分第1条(异常即拦)"
+  },
+  {
+   "id": "U201",
+   "semantic": "kept",
+   "note": "拦截=提示+零扣减=终版不动部分第1条括注「零扣减」"
+  },
+  {
+   "id": "U202",
+   "semantic": "kept",
+   "note": "放行不变=终版不动部分第1条语义(零改动)"
+  },
+  {
+   "id": "U203",
+   "semantic": "dropped",
+   "note": "架构定位细节,交付版不含"
+  },
+  {
+   "id": "U204",
+   "semantic": "dropped",
+   "note": "新链路细节"
+  },
+  {
+   "id": "U205",
+   "semantic": "dropped",
+   "note": "架构解说"
+  },
+  {
+   "id": "U206",
+   "semantic": "dropped",
+   "note": "不动声明重复"
+  },
+  {
+   "id": "U207",
+   "semantic": "dropped",
+   "note": "验收节未进交付版"
+  },
+  {
+   "id": "U208",
+   "semantic": "kept",
+   "note": "存量零影响=终版口径第1条「对现状零影响」"
+  },
+  {
+   "id": "U209",
+   "semantic": "kept",
+   "note": "配置后完整下发=终版字段表+口径语义"
+  },
+  {
+   "id": "U210",
+   "semantic": "kept",
+   "note": "混合列表逐商品正确=终版字段表(逐商品)+口径语义"
+  },
+  {
+   "id": "U211",
+   "semantic": "kept",
+   "note": "列表详情一致=终版字段表节名"
+  },
+  {
+   "id": "U212",
+   "semantic": "kept",
+   "note": "拦截不受影响=终版不动部分第1条"
+  },
+  {
+   "id": "U213",
+   "semantic": "dropped",
+   "note": "验收细节展开行"
+  },
+  {
+   "id": "U214",
+   "semantic": "dropped",
+   "note": "验收细节展开行"
+  },
+  {
+   "id": "U215",
+   "semantic": "kept",
+   "note": "异常兜底不误放=终版不动部分第1条括注语义"
+  },
+  {
+   "id": "U216",
+   "semantic": "dropped",
+   "note": "前台验收边界,交付版不含"
+  },
+  {
+   "id": "U217",
+   "semantic": "dropped",
+   "note": "验收边界续行"
+  },
+  {
+   "id": "U218",
+   "semantic": "dropped",
+   "note": "非功能节未进交付版"
+  },
+  {
+   "id": "U219",
+   "semantic": "dropped",
+   "note": "报备节标题"
+  },
+  {
+   "id": "U220",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U221",
+   "semantic": "dropped",
+   "note": "风控报备细节,交付版不含"
+  },
+  {
+   "id": "U222",
+   "semantic": "dropped",
+   "note": "客服报备细节,交付版不含"
+  },
+  {
+   "id": "U223",
+   "semantic": "dropped",
+   "note": "性能节标题"
+  },
+  {
+   "id": "U224",
+   "semantic": "dropped",
+   "note": "性能场景解说,交付版不含"
+  },
+  {
+   "id": "U225",
+   "semantic": "kept",
+   "note": "缓存影响排期主因=终版待确认表第2行「新字段进不进缓存(决定排期)」"
+  },
+  {
+   "id": "U226",
+   "semantic": "dropped",
+   "note": "性能提示语来源,交付版不含"
+  },
+  {
+   "id": "U227",
+   "semantic": "dropped",
+   "note": "性能解说续行"
+  },
+  {
+   "id": "U228",
+   "semantic": "dropped",
+   "note": "节标题"
+  },
+  {
+   "id": "U229",
+   "semantic": "dropped",
+   "note": "节说明"
+  },
+  {
+   "id": "U230",
+   "semantic": "kept",
+   "note": "缓存影响=终版待确认表第2行"
+  },
+  {
+   "id": "U231",
+   "semantic": "dropped",
+   "note": "缓存细节展开,终版归待确认表第2行一句"
+  },
+  {
+   "id": "U232",
+   "semantic": "kept",
+   "note": "只读侧同步=终版待确认表第2行后半「父子店共用总店库存模式是否在范围」相关研发项"
+  },
+  {
+   "id": "U233",
+   "semantic": "dropped",
+   "note": "口径统一细节,交付版不含"
+  },
+  {
+   "id": "U234",
+   "semantic": "dropped",
+   "note": "口径标注细节"
+  },
+  {
+   "id": "U235",
+   "semantic": "kept",
+   "note": "待确认节=终版待确认表整体承接"
+  },
+  {
+   "id": "U236",
+   "semantic": "dropped",
+   "note": "代拍节标题"
+  },
+  {
+   "id": "U237",
+   "semantic": "kept",
+   "note": "无当场问题=终版无[产品]待确认项相呼应"
+  },
+  {
+   "id": "U238",
+   "semantic": "dropped",
+   "note": "解说续行"
+  },
+  {
+   "id": "U239",
+   "semantic": "dropped",
+   "note": "代拍解说"
+  },
+  {
+   "id": "U240",
+   "semantic": "dropped",
+   "note": "代拍清单标题"
+  },
+  {
+   "id": "U241",
+   "semantic": "dropped",
+   "note": "代拍表头行"
+  },
+  {
+   "id": "U242",
+   "semantic": "kept",
+   "note": "D1空值语义=终版口径第1条"
+  },
+  {
+   "id": "U243",
+   "semantic": "kept",
+   "note": "D2上限口径=底稿口径延续(终版未单列)"
+  },
+  {
+   "id": "U244",
+   "semantic": "kept",
+   "note": "D3不截断=终版字段表第2行「全量下发」"
+  },
+  {
+   "id": "U245",
+   "semantic": "kept",
+   "note": "D4角标来源=终版字段表第4行括注「不作前台角标」+待确认表第1行"
+  },
+  {
+   "id": "U246",
+   "semantic": "kept",
+   "note": "D5黑白名单=底稿分区口径(终版未单列)"
+  },
+  {
+   "id": "U247",
+   "semantic": "kept",
+   "note": "D6降级职责=终版口径第4条"
+  },
+  {
+   "id": "U248",
+   "semantic": "dropped",
+   "note": "业务确认节标题"
+  },
+  {
+   "id": "U249",
+   "semantic": "kept",
+   "note": "角标物料映射=终版待确认表第1行"
+  },
+  {
+   "id": "U250",
+   "semantic": "dropped",
+   "note": "解说续行"
+  },
+  {
+   "id": "U251",
+   "semantic": "kept",
+   "note": "上线哪些id=终版待确认表第1行"
+  },
+  {
+   "id": "U252",
+   "semantic": "kept",
+   "note": "租户开通时间=终版待确认表第3行"
+  },
+  {
+   "id": "U253",
+   "semantic": "dropped",
+   "note": "研发确认节标题"
+  },
+  {
+   "id": "U254",
+   "semantic": "kept",
+   "note": "缓存方案=终版待确认表第2行"
+  },
+  {
+   "id": "U255",
+   "semantic": "kept",
+   "note": "只读侧同步=终版待确认表第2行相关项"
+  },
+  {
+   "id": "U256",
+   "semantic": "kept",
+   "note": "排期确认=终版待确认表第2行括注(决定排期)"
+  },
+  {
+   "id": "U257",
+   "semantic": "dropped",
+   "note": "架构确认节标题"
+  },
+  {
+   "id": "U258",
+   "semantic": "dropped",
+   "note": "无待确认声明"
+  },
+  {
+   "id": "U259",
+   "semantic": "dropped",
+   "note": "归属解说"
+  },
+  {
+   "id": "U260",
+   "semantic": "dropped",
+   "note": "归属解说续"
+  },
+  {
+   "id": "U261",
+   "semantic": "dropped",
+   "note": "归属解说续"
+  },
+  {
+   "id": "U262",
+   "semantic": "dropped",
+   "note": "隐式关联节标题"
+  },
+  {
+   "id": "U263",
+   "semantic": "dropped",
+   "note": "伊藤自查细节,交付版不含(底稿留档)"
+  },
+  {
+   "id": "U264",
+   "semantic": "dropped",
+   "note": "伊藤自查续行"
+  },
+  {
+   "id": "U265",
+   "semantic": "dropped",
+   "note": "伊藤自查续行"
+  },
+  {
+   "id": "U266",
+   "semantic": "dropped",
+   "note": "自查声明"
+  },
+  {
+   "id": "U267",
+   "semantic": "dropped",
+   "note": "自查声明续"
+  },
+  {
+   "id": "U268",
+   "semantic": "dropped",
+   "note": "关联提醒续行"
+  },
+  {
+   "id": "U269",
+   "semantic": "dropped",
+   "note": "溯源节未进交付版(交付版按硬闸移除来源标注)"
+  },
+  {
+   "id": "U270",
+   "semantic": "dropped",
+   "note": "表头行"
+  },
+  {
+   "id": "U271",
+   "semantic": "dropped",
+   "note": "溯源行(方括号标注,交付版移除)"
+  },
+  {
+   "id": "U272",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U273",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U274",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U275",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U276",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U277",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U278",
+   "semantic": "dropped",
+   "note": "溯源行"
+  },
+  {
+   "id": "U279",
+   "semantic": "dropped",
+   "note": "溯源行(知识库文件)"
+  },
+  {
+   "id": "U280",
+   "semantic": "dropped",
+   "note": "代码锚点声明"
+  },
+  {
+   "id": "U281",
+   "semantic": "dropped",
+   "note": "知识库提议节,交付版不含"
+  },
+  {
+   "id": "U282",
+   "semantic": "dropped",
+   "note": "不写知识库声明"
+  },
+  {
+   "id": "U283",
+   "semantic": "dropped",
+   "note": "采集候选声明"
+  },
+  {
+   "id": "U284",
+   "semantic": "dropped",
+   "note": "采集候选细节"
+  },
+  {
+   "id": "U285",
+   "semantic": "dropped",
+   "note": "采集候选细节"
+  },
+  {
+   "id": "U286",
+   "semantic": "dropped",
+   "note": "域因子候选"
+  },
+  {
+   "id": "U287",
+   "semantic": "dropped",
+   "note": "前端范围节标题"
+  },
+  {
+   "id": "U288",
+   "semantic": "dropped",
+   "note": "前端范围节,交付版不含"
+  },
+  {
+   "id": "U289",
+   "semantic": "kept",
+   "note": "shop端无前端改动=终版不动部分第2条(界面已存在)"
+  },
+  {
+   "id": "U290",
+   "semantic": "dropped",
+   "note": "man端细节"
+  },
+  {
+   "id": "U291",
+   "semantic": "dropped",
+   "note": "C端大商超细节"
+  },
+  {
+   "id": "U292",
+   "semantic": "dropped",
+   "note": "端覆盖细节"
+  },
+  {
+   "id": "U293",
+   "semantic": "dropped",
+   "note": "端覆盖续行"
+  },
+  {
+   "id": "U294",
+   "semantic": "dropped",
+   "note": "适配细节"
+  },
+  {
+   "id": "U295",
+   "semantic": "dropped",
+   "note": "适配细节续"
+  },
+  {
+   "id": "U296",
+   "semantic": "dropped",
+   "note": "迭代状态节标题"
+  },
+  {
+   "id": "U297",
+   "semantic": "dropped",
+   "note": "质量层级标注,交付版不含"
+  },
+  {
+   "id": "U298",
+   "semantic": "dropped",
+   "note": "流程检查项,交付版不含"
+  },
+  {
+   "id": "U299",
+   "semantic": "dropped",
+   "note": "流程检查项"
+  },
+  {
+   "id": "U300",
+   "semantic": "dropped",
+   "note": "流程检查项"
+  },
+  {
+   "id": "U301",
+   "semantic": "dropped",
+   "note": "流程检查项"
+  },
+  {
+   "id": "U302",
+   "semantic": "dropped",
+   "note": "流程检查项"
+  },
+  {
+   "id": "U303",
+   "semantic": "dropped",
+   "note": "流程检查项"
+  },
+  {
+   "id": "U304",
+   "semantic": "dropped",
+   "note": "Writer轮次标注,交付版不含"
+  },
+  {
+   "id": "U305",
+   "semantic": "dropped",
+   "note": "PM纠错标注,交付版不含"
+  },
+  {
+   "id": "U306",
+   "semantic": "dropped",
+   "note": "标注续行"
+  },
+  {
+   "id": "U307",
+   "semantic": "dropped",
+   "note": "Phase判定,交付版不含"
+  },
+  {
+   "id": "U308",
+   "semantic": "kept",
+   "note": "prototype豁免=终版无原型(纯后端)相呼应"
+  }
+ ]
+}

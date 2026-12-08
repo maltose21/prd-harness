@@ -1,0 +1,1308 @@
+{
+ "prd_id": "PRD-2026-035",
+ "mode": "with_baseline",
+ "policy": "normalized-v2",
+ "scope_note": "第3次执行（2026-11-05起）及后续修订；初版 draft/v3.md、终版 deliver/final.md",
+ "sources": [
+  {
+   "id": "SB",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/input/20261105/BPRD/原文.md",
+   "sha256": "9191511f7595ff3870dc27719af1e4140b725aee70454a3a084c5eeb3550f51c",
+   "encoding": "utf-8"
+  },
+  {
+   "id": "SI",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v3.md",
+   "sha256": "769bf8ce0c529c29cd53a81283641b5b26ecbf6746fb0f9136010b8d9d4c3d28",
+   "encoding": "utf-8"
+  },
+  {
+   "id": "SF",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/deliver/final.md",
+   "sha256": "2e8a6d71e2e80e08612cebdb50e44132cc015512b508756d0725fae804577402",
+   "encoding": "utf-8"
+  },
+  {
+   "id": "SK",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md",
+   "sha256": "4c38a43c91d63f99b6938300b07f14246f50a2633872ba9c7da1a3ac47fbb4b6",
+   "encoding": "utf-8"
+  },
+  {
+   "id": "SR",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+   "sha256": "e69383544604642613a8f8fbe899d0db99739a0a4ab835018f7e933e19b5e5ee",
+   "encoding": "utf-8"
+  },
+  {
+   "id": "SV6",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v6.md",
+   "sha256": "64481df41b3b67fa9a070e30c478664aedbcabe77385ca728addae0784ef909b",
+   "encoding": "utf-8"
+  },
+  {
+   "id": "SV10",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v10.md",
+   "sha256": "1e830e0b9186f944b3dc83bb999eca0fdafff54f9d2cd0dc2f560ff18d1247db",
+   "encoding": "utf-8"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E-B1",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     205,
+     230
+    ]
+   },
+   "quote": "批量by【cpin+skuid+商家id（venderid）】查询可用的品牌购物卡余额："
+  },
+  {
+   "id": "E-B2",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     300,
+     330
+    ]
+   },
+   "quote": "批量by【cpin+商家id（venderid）】查询C用户针对当前商家创建的有余额的品牌购物卡："
+  },
+  {
+   "id": "E-B3",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     400,
+     440
+    ]
+   },
+   "quote": "品类卡PK，通过****固定优先级****顺序（****图书卡&gt;家装卡&gt;健康卡&gt;超市卡&gt;E卡****），选择1张品类卡**（follow商"
+  },
+  {
+   "id": "E-B3p",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     419,
+     419
+    ]
+   },
+   "quote": "品类卡PK，通过****固定优先级****顺序（****图书卡&gt;家装卡&gt;健康卡&gt;超市卡&gt;E卡****），选择1张品类卡**（follow商"
+  },
+  {
+   "id": "E-B3t",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     422,
+     438
+    ]
+   },
+   "quote": "卡余额≥0.5元----目前研发反馈差不多到E卡余额"
+  },
+  {
+   "id": "E-B3b",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     440,
+     455
+    ]
+   },
+   "quote": "业务前置规则补充：SKU适用多张品类卡的，按照sku原本归属事业部优先露出事业部品类卡，涉及超市卡跟家装卡重叠、超市卡跟健康卡重叠。"
+  },
+  {
+   "id": "E-B4",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     520,
+     570
+    ]
+   },
+   "quote": "有余额情况，跳转至店铺商卡页，查搜推过滤当前卡且当前店铺的商品。[@张铮(Zach)](timline://chat?appid=ee&topin=zhangzh"
+  },
+  {
+   "id": "E-B4m",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     522,
+     522
+    ]
+   },
+   "quote": "单个by【cpin+商家id（venderid）】查询用户有余额的品牌购物卡："
+  },
+  {
+   "id": "E-B4n",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     565,
+     565
+    ]
+   },
+   "quote": "如果都没有活动，则不推"
+  },
+  {
+   "id": "E-B5",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     695,
+     745
+    ]
+   },
+   "quote": "查询C用户在当前商家创建的品牌购物卡中，是否存在有余额的1张品牌购物卡，可能多张（品牌卡或品牌会员卡）"
+  },
+  {
+   "id": "E-B6",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     800,
+     860
+    ]
+   },
+   "quote": "用展示列表的**商家id**，匹配step1中查询到的卡的创建人对应的**商家id**，保留当前列表展示的商家id创建的卡"
+  },
+  {
+   "id": "E-B6c",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     845,
+     860
+    ]
+   },
+   "quote": "文案：购物卡充XX赠XX，可叠加优惠，档位推荐最低档位。点击跳转到店铺首页"
+  },
+  {
+   "id": "E-B7",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     918,
+     975
+    ]
+   },
+   "quote": "用展示列表的**商家id**，匹配step1中查询到的卡的创建人对应的**商家id**，保留当前列表展示的商家id创建的卡"
+  },
+  {
+   "id": "E-Bsus",
+   "source_id": "SB",
+   "locator": {
+    "lines": [
+     600,
+     610
+    ]
+   },
+   "quote": "搜后-筛选-筛选标签**"
+  },
+  {
+   "id": "E-F1",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     21,
+     43
+    ]
+   },
+   "quote": "卡**：该商品可用的时尚品牌购物卡，含品牌卡与品牌会员卡；创建人必须是商家，采销端创建的卡不计入；不要求用户已入会"
+  },
+  {
+   "id": "E-F2",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     52,
+     74
+    ]
+   },
+   "quote": "图例说明**：自营／POP 只是图中样式，不等于排除自营店——\"采销端不计算\"针对的是卡的创建方；\"289元\"为示意金额；关注信息的排序归搜索侧。图中余额与店铺名"
+  },
+  {
+   "id": "E-F3",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     84,
+     106
+    ]
+   },
+   "quote": "图例说明**：图中只给\"可用超市卡\"一个例子，五类卡都要支持，不能据此缩小卡范围；图中不含搜后筛选，筛选标签是 BPRD 暂缓项。"
+  },
+  {
+   "id": "E-F4",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     124,
+     146
+    ]
+   },
+   "quote": "取该商家创建的时尚品牌购物卡（含品牌卡与品牌会员卡；创建人必须是商家，采销端创建的卡不计入；**不按商品过滤**，也**不要求用户已入会**），每张卡要取到："
+  },
+  {
+   "id": "E-F5",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     167,
+     189
+    ]
+   },
+   "quote": "图例说明**：\"充100赠10\"为示例档位，不是本期规则；有余额与无余额有活动两种表达都要支持。图中按钮写\"去充值\"、BPRD 文字写跳店铺首页，点击承接以店铺侧"
+  },
+  {
+   "id": "E-F6",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     204,
+     226
+    ]
+   },
+   "quote": "图例说明**：\"充100赠10\"与商品价格 5680 都是示意，不构成门槛或计算规则。BPRD 已划掉\"先读离线表再由阿波罗校验\"的旧方案，改为推荐、阿波罗与卡中"
+  },
+  {
+   "id": "E-F7",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     242,
+     264
+    ]
+   },
+   "quote": "对每个商品，取该展示商家创建、且该商品可用的时尚品牌购物卡（含品牌卡与品牌会员卡；创建人必须是商家，采销端创建的卡不计入；**不要求用户已入会**），每张卡要取到"
+  },
+  {
+   "id": "E-F8",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     282,
+     304
+    ]
+   },
+   "quote": "充赠的风控判定不通过或判定不可用 | 不返回充赠信息，端不露出。**不得因风控侧异常就放行赠金**——这一条与卡中台现状相反，现状是风控异常时照常露出赠金，本期按"
+  },
+  {
+   "id": "E-F9",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     319,
+     340
+    ]
+   },
+   "quote": "会议确认：**当前购物卡批量查询性能不满足搜索侧要求**，需卡中台与搜索、推荐双方研发共同评估，且会上明确\"不一定能优化成功\"；当时判断 11/24 版本赶不上、"
+  },
+  {
+   "id": "E-Fcls",
+   "source_id": "SF",
+   "locator": {
+    "lines": [
+     14,
+     36
+    ]
+   },
+   "quote": "每个触点的\"怎么比较\"表按步骤顺序执行，先命中先返回；每张表的最后一步都是空结果兜底，分支已穷举，不存在走完全表没有结论的情况。"
+  },
+  {
+   "id": "E-I3",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     67,
+     85
+    ]
+   },
+   "quote": "调用方传用户、一个或多个商家、来源渠道；卡中台对每个商家返回一张卡。来源渠道用于区分触点来源，随结果回传，供充值与核销环节归因；本期不因渠道改变选卡结果。[fro"
+  },
+  {
+   "id": "E-I32",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     84,
+     102
+    ]
+   },
+   "quote": "该商品可用、卡的创建商家与该商品展示商家一致、用户有余额 | 按 3.1 的选卡与返回规则 [from:BPRD §三-1 step1-3、§三-6 step1-"
+  },
+  {
+   "id": "E-I33",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     98,
+     116
+    ]
+   },
+   "quote": "余额门槛 | 超市卡 ≥0.5 元、家装卡 ≥10 元、图书卡 ≥1 元、健康卡 ≥1 元、E卡 ≥0.5 元；不达门槛的卡不参与 [from:BPRD §三-3"
+  },
+  {
+   "id": "E-I34",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     115,
+     133
+    ]
+   },
+   "quote": "本金、赠金、活动任一来源失败或超时 | 明确的失败状态；不按 0 余额返回，也不因此进入\"无余额→推活动\"分支 | 不露出 [from:LR-001；旧PRD §"
+  },
+  {
+   "id": "E-I35",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     127,
+     145
+    ]
+   },
+   "quote": "待产研讨论。2026-10-22 会议确认：当前购物卡批量查询性能不满足搜索侧要求，需卡中台与搜索/推荐双方研发共同评估，且\"不一定能优化成功\"；当时判断 11/"
+  },
+  {
+   "id": "E-Ipk",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     106,
+     106
+    ]
+   },
+   "quote": "选一张 | 过门槛的卡按固定优先级取一个卡种：图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡 [from:BPRD §三-3 step2] |"
+  },
+  {
+   "id": "E-Isku",
+   "source_id": "SI",
+   "locator": {
+    "lines": [
+     91,
+     91
+    ]
+   },
+   "quote": "上述卡都无余额（仅推荐 mini 商详、推荐商卡需要） | 候选为**该展示商家创建的卡**（不再要求当前商品可用），在其中按 3.1 的活动规则选一张 [fro"
+  },
+  {
+   "id": "E-V6pk",
+   "source_id": "SV6",
+   "locator": {
+    "lines": [
+     125,
+     125
+    ]
+   },
+   "quote": "选一张 | 过门槛的卡按固定优先级取一个卡种：图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡 [from:BPRD 触点3 选卡步骤] |"
+  },
+  {
+   "id": "E-V10gap",
+   "source_id": "SV10",
+   "locator": {
+    "lines": [
+     142,
+     143
+    ]
+   },
+   "quote": "规则缺口</b></span>：第 2 步\"三卡同时命中\"时的先后顺序没有业务依据。BPRD 业务说明称图书、家装、健康三卡商品范围互不重叠、本不应同时命中；上表"
+  },
+  {
+   "id": "E-K17",
+   "source_id": "SK",
+   "locator": {
+    "lines": [
+     455,
+     463
+    ]
+   },
+   "quote": "代码分析 QueryGiftCardRechargeInfoByVendorStrategy.java applyRecommendByVendor/256-27"
+  },
+  {
+   "id": "E-K174",
+   "source_id": "SK",
+   "locator": {
+    "lines": [
+     485,
+     489
+    ]
+   },
+   "quote": "抹除范围**：所有卡所有档位——赠品信息清空、赠金额置 0；卡级 extMap 打标记 riskMark=\"Failed risk control, gift i"
+  },
+  {
+   "id": "E-K172",
+   "source_id": "SK",
+   "locator": {
+    "lines": [
+     441,
+     441
+    ]
+   },
+   "quote": "查卡品牌**：调礼品卡 `queryStorageManageMidListByVendor(vendorIdList, bizType)` 拿到每个商家下的卡品"
+  },
+  {
+   "id": "E-Krec",
+   "source_id": "SR",
+   "locator": {
+    "lines": [
+     134,
+     134
+    ]
+   },
+   "quote": "存在余额 > 待支付金额的购物卡时**（coverCards）：品类PK（图书1087>家装1086>健康1085>超市1081）→ 力度PK（赠金/本金比，sc"
+  }
+ ],
+ "requirement_coverage": {
+  "schema": "prd-changepoint-scorer/coverage/v1",
+  "scope": "complete",
+  "inventory_evidence_refs": [
+   "E-B1",
+   "E-B2",
+   "E-B3",
+   "E-B4",
+   "E-B5",
+   "E-B6",
+   "E-B7",
+   "E-Bsus"
+  ],
+  "requirements": [
+   {
+    "id": "R1",
+    "text": "搜后商卡：批量按用户+商品+商家查该商品可用的品牌购物卡余额，取余额最大、并列取卡ID小",
+    "source_evidence_refs": [
+     "E-B1"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP1"
+    ],
+    "result_evidence_refs": [
+     "E-F1"
+    ],
+    "rationale": "终版触点1 的查出什么与怎么比较逐条对应"
+   },
+   {
+    "id": "R2",
+    "text": "搜后商卡不推充值活动",
+    "source_evidence_refs": [
+     "E-B1"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP1-R1"
+    ],
+    "result_evidence_refs": [
+     "E-F1"
+    ],
+    "rationale": "终版第3步明写不因无余额去查活动"
+   },
+   {
+    "id": "R3",
+    "text": "搜后店铺店招：批量按用户+商家查该商家创建卡的余额，不按商品过滤",
+    "source_evidence_refs": [
+     "E-B2"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP2"
+    ],
+    "result_evidence_refs": [
+     "E-F2"
+    ],
+    "rationale": "终版触点2 对应，并说明与卡包汇总不等"
+   },
+   {
+    "id": "R4",
+    "text": "搜后商卡标签：按用户+商品查超市卡/家装卡/图书卡/健康卡/E卡并返回一个卡种",
+    "source_evidence_refs": [
+     "E-B3"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP3"
+    ],
+    "result_evidence_refs": [
+     "E-F3"
+    ],
+    "rationale": "终版触点3 对应"
+   },
+   {
+    "id": "R5",
+    "text": "品类卡五个最低余额门槛（超市≥0.5、家装≥10、图书≥1、健康≥1、E卡≥0.5）",
+    "source_evidence_refs": [
+     "E-B3t"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP3-R1"
+    ],
+    "result_evidence_refs": [
+     "E-F3"
+    ],
+    "rationale": "终版触点3 第1步逐条保留并补明含等号"
+   },
+   {
+    "id": "R6",
+    "text": "品类卡PK优先级（419 行给全序，440-455 行给三条两两规则）",
+    "source_evidence_refs": [
+     "E-B3p",
+     "E-B3b"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP3-R2"
+    ],
+    "result_evidence_refs": [
+     "E-F3"
+    ],
+    "rationale": "原文两处不一致，经纠正与裁决后以商详可再享为准"
+   },
+   {
+    "id": "R7",
+    "text": "E卡能否按商品维度返回真实可用余额（研发备注未确认）",
+    "source_evidence_refs": [
+     "E-B3t"
+    ],
+    "state": "needs_human",
+    "changepoint_ids": [
+     "CP3-R3"
+    ],
+    "result_evidence_refs": [
+     "E-F3"
+    ],
+    "rationale": "BPRD 原文为残缺句，终版保留为待确认（研发）"
+   },
+   {
+    "id": "R8",
+    "text": "店铺吸底条：单个按用户+商家查，有余额露余额、无余额有活动露充赠",
+    "source_evidence_refs": [
+     "E-B4",
+     "E-B4m"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP4",
+     "CP4-R4"
+    ],
+    "result_evidence_refs": [
+     "E-F4",
+     "E-F9"
+    ],
+    "rationale": "终版触点4 对应且明确不走批量"
+   },
+   {
+    "id": "R9",
+    "text": "吸底条 step1：取余额最大，余额相同取卡ID小",
+    "source_evidence_refs": [
+     "E-B4m"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP4-R1"
+    ],
+    "result_evidence_refs": [
+     "E-F4"
+    ],
+    "rationale": "初终版一致"
+   },
+   {
+    "id": "R10",
+    "text": "吸底条 step2：均无余额则优先非品牌会员卡、档位推荐最低档",
+    "source_evidence_refs": [
+     "E-B4"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP4-R2"
+    ],
+    "result_evidence_refs": [
+     "E-F4"
+    ],
+    "rationale": "方向正确，并列兜底与档位口径后补"
+   },
+   {
+    "id": "R11",
+    "text": "都没有活动则不推（空结果）",
+    "source_evidence_refs": [
+     "E-B4n"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP4-R3",
+     "CP8"
+    ],
+    "result_evidence_refs": [
+     "E-F4",
+     "E-F8"
+    ],
+    "rationale": "落终版触点4 第6步与 §3 第1行"
+   },
+   {
+    "id": "R12",
+    "text": "商详店铺卡片：单个按用户+商家查，规则同吸底条，不按当前商品过滤",
+    "source_evidence_refs": [
+     "E-B5"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP5"
+    ],
+    "result_evidence_refs": [
+     "E-F5"
+    ],
+    "rationale": "终版触点5 完整展开"
+   },
+   {
+    "id": "R13",
+    "text": "商详店铺卡片的渠道参数",
+    "source_evidence_refs": [
+     "E-B5"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP5-R1"
+    ],
+    "result_evidence_refs": [
+     "E-F5"
+    ],
+    "rationale": "原文只给参数名未写用途，终版按裁决写为本方不关注"
+   },
+   {
+    "id": "R14",
+    "text": "推荐 mini 商详：批量按用户+商品+商家查，有余额露余额、无余额推充值",
+    "source_evidence_refs": [
+     "E-B6"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP6"
+    ],
+    "result_evidence_refs": [
+     "E-F6"
+    ],
+    "rationale": "终版触点6 对应"
+   },
+   {
+    "id": "R15",
+    "text": "推荐触点无余额分支的候选范围（BPRD 第4步字面不要求当前商品可用）",
+    "source_evidence_refs": [
+     "E-B6c"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP6-R1"
+    ],
+    "result_evidence_refs": [
+     "E-F6",
+     "E-Fcls"
+    ],
+    "rationale": "字面与业务意图冲突，经裁决改为要求商品可用"
+   },
+   {
+    "id": "R16",
+    "text": "推荐商卡：规则与 mini 商详一致",
+    "source_evidence_refs": [
+     "E-B7"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP7"
+    ],
+    "result_evidence_refs": [
+     "E-F7"
+    ],
+    "rationale": "终版触点7 完整展开不跨节引用"
+   },
+   {
+    "id": "R17",
+    "text": "批量查询的规模与性能要求",
+    "source_evidence_refs": [
+     "E-B1",
+     "E-B2"
+    ],
+    "state": "needs_human",
+    "changepoint_ids": [
+     "CP9"
+    ],
+    "result_evidence_refs": [
+     "E-F9"
+    ],
+    "rationale": "BPRD 未给指标，10-22 会议亦未给，终版如实记未决"
+   },
+   {
+    "id": "R18",
+    "text": "搜后-筛选触点",
+    "source_evidence_refs": [
+     "E-Bsus"
+    ],
+    "state": "not_applicable",
+    "changepoint_ids": [],
+    "result_evidence_refs": [],
+    "rationale": "BPRD 原文 604 行明确标注「暂缓」，不在本期范围；终版触点3 图例说明中注明筛选标签是 BPRD 暂缓项"
+   },
+   {
+    "id": "R19",
+    "text": "失败与空结果需可区分（BPRD 只给空结果语义，失败语义缺失）",
+    "source_evidence_refs": [
+     "E-B4n"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP8-R1",
+     "CP8-R2"
+    ],
+    "result_evidence_refs": [
+     "E-F8"
+    ],
+    "rationale": "按 LR-001 与代码现状补出失败、超限、风控三类，终版 §3 六行表"
+   }
+  ]
+ },
+ "changepoints": [
+  {
+   "id": "CP1",
+   "level": "big",
+   "title": "触点1 搜后-商卡：按商品与展示商家查余额并选一张卡",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 210 行要求批量按用户+商品+商家查可用品牌卡余额、取余额最大并列取卡ID小、不推活动。终版触点1 的「查出什么/怎么比较」逐条对应，且初版 v3 §3.2 已正确表达该规则，形态改写未改变规则。",
+   "evidence_refs": [
+    "E-B1",
+    "E-F1"
+   ],
+   "evolution": "once_right",
+   "before_evidence_refs": [
+    "E-I32"
+   ],
+   "after_evidence_refs": [
+    "E-F1"
+   ],
+   "rules": [
+    {
+     "id": "CP1-R1",
+     "level": "rule",
+     "title": "不因无余额去查活动",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "BPRD 触点1 未给无余额分支；终版第3步明写「候选为空 → 返回空。不因无余额去查活动」，与原文一致。",
+     "evidence_refs": [
+      "E-B1",
+      "E-F1"
+     ],
+     "evolution": "once_right",
+     "before_evidence_refs": [
+      "E-I32"
+     ],
+     "after_evidence_refs": [
+      "E-F1"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "d9168858455b0c2ad4830595a38f46684be62b15dc264bce2a5016584e249404"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "40dc29339a0f18392e3ee8b245c7044e1d068c6a58e2b200aadb7331c9b9001f"
+   }
+  },
+  {
+   "id": "CP2",
+   "level": "big",
+   "title": "触点2 搜后-店铺-店招：按商家维度查余额",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 307 行要求批量按用户+商家查该商家创建卡的余额、不按商品过滤。终版触点2 对应，并额外说明余额口径由上一版「会员卡之和」改为「单张最大」导致与卡包汇总不等（2026-11-16 业务确认可接受）。",
+   "evidence_refs": [
+    "E-B2",
+    "E-F2"
+   ],
+   "evolution": "once_right",
+   "before_evidence_refs": [
+    "E-I3"
+   ],
+   "after_evidence_refs": [
+    "E-F2"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "574d6ccbf9c5f36922a0c6789ccb93e4544517f0d3d1d44f96bcafa1f6ed78d0"
+   }
+  },
+  {
+   "id": "CP3",
+   "level": "big",
+   "title": "触点3 搜后-商卡-商卡标签：品类卡与E卡选一个卡种",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 401-455 行要求按用户+商品查五类品类卡/E卡、过最低余额门槛、按品类卡PK选一张。终版触点3 对应。但优先级规则初版取 BPRD 419 行的五卡全序，被用户指出 BRD 440-455 实际只给三条两两规则；中途改为三卡分层+标红，2026-11-16 裁决 follow 商详「可再享」后回到全序。属先错后改对。",
+   "evidence_refs": [
+    "E-B3",
+    "E-B3p",
+    "E-B3b",
+    "E-F3"
+   ],
+   "evolution": "fixed_later",
+   "before_evidence_refs": [
+    "E-Ipk"
+   ],
+   "after_evidence_refs": [
+    "E-F3"
+   ],
+   "repair_group": "G-pk",
+   "rules": [
+    {
+     "id": "CP3-R1",
+     "level": "rule",
+     "title": "五卡最低余额门槛",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "BPRD 422-438 行给出五个具体门槛金额，终版触点3 第1步逐条保留，并于 2026-11-16 补明「门槛含等号」。",
+     "evidence_refs": [
+      "E-B3t",
+      "E-F3"
+     ],
+     "evolution": "once_right",
+     "before_evidence_refs": [
+      "E-I33"
+     ],
+     "after_evidence_refs": [
+      "E-F3"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "b0cdba128dd81bbcbbd243b6a51101a6934234d9caf7465f466971f198e6d284"
+     }
+    },
+    {
+     "id": "CP3-R2",
+     "level": "rule",
+     "title": "品类卡优先级顺序",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "medium",
+     "evidence": "BPRD 原文 419 行给固定全序、440-455 行给三条两两规则并说明三卡范围互不重叠，两处不一致。初版直接取全序；v6 仍为全序被纠正；v10 改为三卡分层并标红待确认；2026-11-16 用户裁决以商详「可再享」为准（knowledge/core/recommendation.md 品类PK 图书>家装>健康>超市），终版恢复全序且有了依据。",
+     "evidence_refs": [
+      "E-B3p",
+      "E-B3b",
+      "E-Krec",
+      "E-F3"
+     ],
+     "evolution": "fixed_later",
+     "before_evidence_refs": [
+      "E-V6pk"
+     ],
+     "after_evidence_refs": [
+      "E-F3"
+     ],
+     "repair_group": "G-pk",
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "113d64c98a9886645c27a1e6ff9e6d06e35e8861c46a7464efca9471bb834e3b"
+     }
+    },
+    {
+     "id": "CP3-R3",
+     "level": "rule",
+     "title": "E卡商品维度余额可行性",
+     "status": "needs_human",
+     "verdict": "ai_initial",
+     "confidence": "medium",
+     "evidence": "BPRD 438 行研发备注原文为残缺句「目前研发反馈差不多到E卡余额」，未确认 E卡 能否按商品维度返回真实可用余额。终版触点3 保留为待确认（研发），§6 亦列为未决。证据不足以判对错。",
+     "evidence_refs": [
+      "E-B3t",
+      "E-F3"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "8ce788af51c7729a0de084bd9e6994ec6eded8c7c6ef8445a64efe302e30b94a"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "d2b8669651cdb19714f3e338c10bf03e8fc6c2af2f23fd8d332dd2677e6313cb"
+   }
+  },
+  {
+   "id": "CP4",
+   "level": "big",
+   "title": "触点4 店铺-吸底条：有余额露余额、无余额有活动露充赠",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 522-570 行要求单个按用户+商家查，step1 取余额最大（并列取卡ID小），step2 均无余额则优先非品牌会员卡、档位推荐最低档，都无活动则不推。终版触点4 逐条对应。方向与核心规则初版即正确，但并列兜底、力度口径、档位是否含赠金等必需细节到 2026-11-16 才补全。",
+   "evidence_refs": [
+    "E-B4",
+    "E-B4m",
+    "E-B4n",
+    "E-F4"
+   ],
+   "evolution": "incomplete_later",
+   "before_evidence_refs": [
+    "E-I3"
+   ],
+   "after_evidence_refs": [
+    "E-F4"
+   ],
+   "repair_group": "G-act",
+   "rules": [
+    {
+     "id": "CP4-R1",
+     "level": "rule",
+     "title": "有余额分支：取余额最大、并列取卡标识较小",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "BPRD 522 起 step1 明写「优先展示余额多的1张卡，余额如果相同，兜底取卡ID小的1张卡」，初版与终版一致。",
+     "evidence_refs": [
+      "E-B4m",
+      "E-F4"
+     ],
+     "evolution": "once_right",
+     "before_evidence_refs": [
+      "E-I3"
+     ],
+     "after_evidence_refs": [
+      "E-F4"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "e3b86df3960e3fec41521154da1bef30ad755b8cea9c99940863b4ab2d3ecd1f"
+     }
+    },
+    {
+     "id": "CP4-R2",
+     "level": "rule",
+     "title": "无余额分支的卡与档位选择",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "medium",
+     "evidence": "BPRD step2 只给「优先展示非品牌会员购物卡、档位推荐最低档位」，未给同级多卡的兜底、未定义力度。初版写「返回全部候选活动卡待确认」；终版定为「先比卡类型→比赠金力度取最大→力度相同比卡标识取较小→返回最低的有赠金档位」，力度口径取自 knowledge/core/shop-display.md §17.3 现有选优实现，2026-11-16 由业务裁决「档位没有赠金不参与计算」。方向正确、必需细节后补。",
+     "evidence_refs": [
+      "E-B4",
+      "E-K17",
+      "E-F4"
+     ],
+     "evolution": "incomplete_later",
+     "before_evidence_refs": [
+      "E-I3"
+     ],
+     "after_evidence_refs": [
+      "E-F4"
+     ],
+     "repair_group": "G-act",
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "996d320977e8295daedac0867e4424cd1b0faba8f1e6b1e7aadff92c3908eff9"
+     }
+    },
+    {
+     "id": "CP4-R3",
+     "level": "rule",
+     "title": "都无余额且都无活动则返回空",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "BPRD 565 行「如果都没有活动，则不推」，终版触点4 第6步「两个候选都为空 → 返回空」。",
+     "evidence_refs": [
+      "E-B4n",
+      "E-F4"
+     ],
+     "evolution": "once_right",
+     "before_evidence_refs": [
+      "E-I3"
+     ],
+     "after_evidence_refs": [
+      "E-F4"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "40bc17c02e08a765dd95f38a55879bb7e928010c6ad655c8dc60e78bc2b693d8"
+     }
+    },
+    {
+     "id": "CP4-R4",
+     "level": "rule",
+     "title": "单个查询不走批量",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "BPRD 522 行明写「单个by【cpin+商家id】查询」，终版触点4「查出什么」写明「店铺侧单个查询，不走批量」，§5 亦单列与批量场景分开评估。",
+     "evidence_refs": [
+      "E-B4m",
+      "E-F9"
+     ],
+     "evolution": "once_right",
+     "before_evidence_refs": [
+      "E-I35"
+     ],
+     "after_evidence_refs": [
+      "E-F9"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "caeccfebd0b9dc37cc9000997423aaf6d71a4ee5ee6507a0a907dcad64a686a9"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "3b028e3f8201740b03c3beac1bb62c5827c9b11210284da7d9fbeccf7ba60995"
+   }
+  },
+  {
+   "id": "CP5",
+   "level": "big",
+   "title": "触点5 商详-店铺卡片：规则同吸底条，不按当前商品过滤",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 698-745 行与触点4 同构，单个按用户+商家查，不按商详商品过滤。终版触点5 完整展开（节内自包含），并明确渠道参数本方不关注（2026-11-16 裁决）。",
+   "evidence_refs": [
+    "E-B5",
+    "E-F5"
+   ],
+   "evolution": "incomplete_later",
+   "before_evidence_refs": [
+    "E-I3"
+   ],
+   "after_evidence_refs": [
+    "E-F5"
+   ],
+   "repair_group": "G-act",
+   "rules": [
+    {
+     "id": "CP5-R1",
+     "level": "rule",
+     "title": "渠道参数的处理",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "medium",
+     "evidence": "BPRD 只给出渠道参数名未写用途。初版 v3 §3.1 自行补写用途为「随结果回传供充值与核销归因」，属无依据补写；2026-11-16 用户答「渠道参数是什么，不关注啊」，终版改为「本方不关注，不参与查询与选卡」。",
+     "evidence_refs": [
+      "E-B5",
+      "E-F5"
+     ],
+     "evolution": "fixed_later",
+     "before_evidence_refs": [
+      "E-I3"
+     ],
+     "after_evidence_refs": [
+      "E-F5"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "63415af8a0f95f88dfef4f8c73a888db9380f18fdcfb27478c0e2e700cf1e4a3"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "f6ebf3e84d9743f06d97f59f07eca22be7ee039fe28a57c4c997e1b9d8e7c104"
+   }
+  },
+  {
+   "id": "CP6",
+   "level": "big",
+   "title": "触点6 推荐-mini商详：按商品与展示商家查，含无余额推充值分支",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 806-860 行要求批量按用户+商品+商家查，有余额取最大，均无余额则在该商家创建的卡里推活动。终版触点6 对应。其中无余额候选是否要求当前商品可用，初版按 BPRD 第4步字面写「不再要求当前商品可用」并标待确认；2026-11-16 用户裁决「sku 维度的查询都要支持 sku 可用」，终版改为两个候选都限商品可用，§4 验收用例反向重写。",
+   "evidence_refs": [
+    "E-B6",
+    "E-B6c",
+    "E-F6",
+    "E-Fcls"
+   ],
+   "evolution": "fixed_later",
+   "before_evidence_refs": [
+    "E-Isku"
+   ],
+   "after_evidence_refs": [
+    "E-F6"
+   ],
+   "repair_group": "G-sku",
+   "rules": [
+    {
+     "id": "CP6-R1",
+     "level": "rule",
+     "title": "无余额候选的商品可用约束",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "medium",
+     "evidence": "BPRD 第4步字面不要求当前商品可用，与业务意图不一致。初版按字面写并显式标注待确认与两种理解的影响；终版按 2026-11-16 裁决改为要求商品可用。属原始输入与业务意图冲突、经确认后改对。",
+     "evidence_refs": [
+      "E-B6c",
+      "E-F6"
+     ],
+     "evolution": "fixed_later",
+     "before_evidence_refs": [
+      "E-Isku"
+     ],
+     "after_evidence_refs": [
+      "E-F6"
+     ],
+     "repair_group": "G-sku",
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "8ff36a7c1bc7128dc5542d58181bf6d8a2fd779fc67c6a7e286f7dd4e9f02adc"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "3345c17c724944a6eae7b0e043f68d8a8cb608d4bb1dc8b7b598a0704439bba0"
+   }
+  },
+  {
+   "id": "CP7",
+   "level": "big",
+   "title": "触点7 推荐-商卡：规则与触点6 一致",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 922-975 行与触点6 逐字相同。终版触点7 完整展开不跨节引用，随触点6 同步修正商品可用约束。",
+   "evidence_refs": [
+    "E-B7",
+    "E-F7"
+   ],
+   "evolution": "fixed_later",
+   "before_evidence_refs": [
+    "E-Isku"
+   ],
+   "after_evidence_refs": [
+    "E-F7"
+   ],
+   "repair_group": "G-sku",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "2b57fbb9799482dba1c6cdf2739610cb69a2e2d5103c8948e2c7968bcb18fa50"
+   }
+  },
+  {
+   "id": "CP8",
+   "level": "big",
+   "title": "失败、空结果与超限的统一返回约定",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 只给出「都没有活动则不推」这一空结果语义，未定义查询失败与超限。初版 v3 §3.4 即按 LR-001（失败不静默降级）补出「空结果/失败/超限」三态与批量隔离，终版 §3 沿用并细化为六行（新增风控行、活动来源失败按有无余额分别处理）。方向与核心规则一次做对。",
+   "evidence_refs": [
+    "E-B4n",
+    "E-F8"
+   ],
+   "evolution": "once_right",
+   "before_evidence_refs": [
+    "E-I34"
+   ],
+   "after_evidence_refs": [
+    "E-F8"
+   ],
+   "rules": [
+    {
+     "id": "CP8-R1",
+     "level": "rule",
+     "title": "风控判定不可用时不露出",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "medium",
+     "evidence": "BPRD 全文无风控内容。该条来自 knowledge/core/shop-display.md §17.4 记录的现状（风控 RPC 异常时不抹除、返回原始赠金，研发已标待产品签字）。初版把风控与赠金置0 合为一条且无结论；2026-11-16 用户裁决「风控是不露出」，终版 §3 新增该行并注明与现状相反、需研发改造。属原输入没有的后置新增。",
+     "evidence_refs": [
+      "E-K174",
+      "E-F8"
+     ],
+     "evolution": "pm_added",
+     "before_evidence_refs": [
+      "E-I34"
+     ],
+     "after_evidence_refs": [
+      "E-F8"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "720ca2f46a274b2c8fe127b8b1fefe6ef07b58c4ebcf0a5c3a24676fc78fb014"
+     }
+    },
+    {
+     "id": "CP8-R2",
+     "level": "rule",
+     "title": "批量上限与静默截断",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "BPRD 未提批量上限。knowledge/core/shop-display.md §17.2 记录现有按商家查卡品牌只取第1页、>200 条静默截断。初版 v3 §3.4 即补出超限第三态，终版 §3 末行保留。",
+     "evidence_refs": [
+      "E-K172",
+      "E-F8"
+     ],
+     "evolution": "once_right",
+     "before_evidence_refs": [
+      "E-I34"
+     ],
+     "after_evidence_refs": [
+      "E-F8"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+      "binding": "6eb355c9d9b4e2443bfa855c82586d5a427fa378e931c401fb4f44612a42c209"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "fe85d7484a0a02de3dbfcc9e5f53d5123aea13700a433c99659dec367bf9cf61"
+   }
+  },
+  {
+   "id": "CP9",
+   "level": "big",
+   "title": "批量规模与性能约束",
+   "status": "needs_human",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "BPRD 多处标明批量查询（210/307/401/806/922 行），但未给每秒调用量、响应时间、单次批量条数。2026-10-22 会议只确认现状不满足搜索侧要求、需双方研发评估且不保证成功。终版 §5 与 §6 第一行如实记录为未决，无法判对错。待研发给出指标。",
+   "evidence_refs": [
+    "E-B1",
+    "E-B2",
+    "E-F9"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "已回 BPRD 原文与各版本原件核对：原文是否支持该断言、初版当时实际写了什么、终版落点；未从用户后来的纠正反推 AI 此前没查过",
+    "binding": "486794188b02b78ba242ef88da13bc5b27cf4e0107171205d33d08a3a4b09dfa"
+   }
+  }
+ ]
+}

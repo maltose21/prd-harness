@@ -1,0 +1,33 @@
+{
+  "old_time": {
+    "calendar_span_hours": 65.38,
+    "active_hours": 4.13,
+    "active_blocks": 7,
+    "active_gap_minutes": 30,
+    "message_count": 1503
+  },
+  "new_time": {
+    "calendar_span_hours": 65.38,
+    "active_hours": 4.13,
+    "active_blocks": 7,
+    "active_gap_minutes": 30,
+    "message_count": 1503
+  },
+  "old_usage": "unavailable",
+  "new_usage": "unavailable",
+  "old_dialogue": {
+    "对话总次数": 9,
+    "纠偏次数": 2,
+    "澄清次数": 0,
+    "其他对话次数": 7
+  },
+  "new_dialogue": {
+    "对话总次数": 9,
+    "纠偏次数": 2,
+    "澄清次数": 0,
+    "其他对话次数": 7
+  },
+  "old_deduction": 59.0,
+  "new_deduction": 59.0,
+  "official_adoption_rates": "both_not_calculable_no_official_final"
+}

@@ -1,0 +1,26 @@
+{
+  "prd_id": "PRD-2026-038-exchange-billno-unify",
+  "version": 1,
+  "职责四分类": [
+    {
+      "需求项": "统一兑换正逆向积分流水的「业务单号1」为兑换单号",
+      "负责方": "本方（积分商城 jd-sep）",
+      "归属依据": "业务单号1 由积分商城各链路在调积分接口（京豆账本）时自己传入；赋值点全部位于 jd-sep 仓",
+      "分类": "本方新增（改造现有传值逻辑）",
+      "授权来源": "PM 原话：'兑换正逆向产生的流水，业务单号1 发放和扣减不统一、扣减自己也有多套，需要改成一致的，都是 exchangeid'",
+      "待核现状": "已核——jd-sep 5 处 + fin-point-mall 扣减/回滚 2 处取值不统一（exchangeId_ 前缀 / scorePlanId_ 前缀 / 裸数字 / 回滚不传），详见 gap-evidence-v1.md 入口穷举表"
+    },
+    {
+      "需求项": "「用户积分流水」页面展示业务单号1",
+      "负责方": "外部（积分中台 jpos 后台）",
+      "归属依据": "流水展示页归积分中台（newadmin.jpos），只读展示京豆交易明细字段",
+      "分类": "外部依赖（只读展示，值由本方写入）",
+      "授权来源": "—",
+      "待核现状": "已核——newadmin.jpos TransactionDetailsVo / bean_list_detail_table.vm 展示 businessBill1"
+    }
+  ],
+  "架构归属": {
+    "改造点": "jd-sep（老架构积分适配/青绿/发京豆各 supplier 链路）+ fin-point-mall（新架构积分扣减/回滚）",
+    "fin-point-mall": "纳入改造范围——ScoreParamConverter 扣减已传 exchangeId_ 前缀兑换单号，但回滚 businessBill1 赋值被注释、不传，需一并修复为「正逆向都传兑换单号」"
+  }
+}

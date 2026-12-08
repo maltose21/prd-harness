@@ -1,0 +1,58 @@
+prd_id: PRD-2026-023
+title: 购物车品牌购物卡动态档位露出 — 试金石AB三组选档
+created: 2026-08-17
+owner_pm: 崔兆明（卡中台主产品）
+modules:
+  - recommendation   # 推荐域：购物车推档位链路，按试金石组叠加不同档位选取规则
+requirement_type:
+  primary: 决策类-选取型   # 从品牌购物卡固定档位中按规则选一档（组3是选取退化=不选）
+  overlay: 策略变更        # 试金石 AB 三组切量共存，非完全替代现状
+involved_systems:
+  - 卡中台(owner，购物车推档位链路按试金石命中组选档；组2向下取档为真新增选取方向)
+  - 购物车中台(上游调用方+下游渲染，传入已勾选金额、渲染「充xxx送yy」/「充购物卡」文案)
+  - 激励系统(下游数据源，品牌购物卡充值档位配置：金额+赠金)
+  - 试金石(切量基础设施，AB实验分流：组1/2/3命中判定)
+involved_cards:
+  - 品牌购物卡(时尚购物卡；一期仅此一卡种)
+  - 排除：E卡/其他品类卡/其他品牌卡(走礼品卡系统查档位，不同路径，待后续迁移)
+source_type: BRD(PDF)
+source_desc: "【BRD】购物车场景购物卡露出策略优化.pdf — 购物车品牌购物卡入口从静态「充购物卡」升级为勾选后动态露出档位「充xxx送yy」，试金石AB三组选档(组1最接近档/组2向下取最高档/组3不选档)"
+scope_note: >
+  只产出卡中台部分。文案渲染/入口样式归购物车中台(Constitution#1 中台不裁剪)；
+  档位金额/赠金配置归激励系统；AB切量/流量分配/成功指标判定归试金石+业务方；
+  已勾选金额聚合口径(店铺小计vs整车合计)归购物车中台(PQ-1 越界，留边界声明)。
+  卡中台仅负责"按试金石命中的组，用对应规则从品牌购物卡档位里选出一档(或不选)返回给购物车中台"。
+key_findings:
+  - 现状接地：购物车推档位场景/入口/前置校验均已存在 → 复用不新建(代码验证+extract CH-4)
+  - 真gap：组2「向下取档(≤已勾选金额取最大档)」是真新增——现状20个档位计算版本(0–10,12–18,101,102,无11)全部向上取≥当单，V17是clamp非向下、V18按力度非方向，grep向下取零命中；技术实现归研发(🔧 PD-1)
+  - 致命阻塞：组1方向 BRD自相矛盾——名称"已达门槛"指向向下、举例"勾选900→充1000"指向绝对值最近(BQ-1)；且若采"已达门槛"口径会与组2坍缩成同一组致AB失效(BQ-2)。留占位不填死，须业务方拍板
+  - 口径待确认：组1/组2比价口径本金 vs 本金+赠金(PQ-2)，须统一否则AB混入口径噪声
+  - 现状是否分新老：未写死"替代新老差异化"，作为 RQ-1 待研发核实(购物车可能走轻量策略本就不分新老、切量可能是新增)
+stages:
+  extract: v1（skill card-extract-pipeline + brd-logic-critic/reality-gap-checker/question-router/scope-filter 全链；采集已命中）
+  draft: v2（skill card-prd-writer 产出 v1 → card-prd-reviewer 判 L1 通过，4条提醒polish收敛为 v2）
+  deliver: 未开始（业务阻塞未清，不能进）
+status: phase2_draft_done
+generation_mode: skill驱动（card-extract-pipeline→card-draft-pipeline/writer→reviewer；此前手动版已废弃归档 PRD-2026-023_manual-draft-deprecated/）
+pending_pm:
+  - PQ-2(阻塞) 组2(及组1)比价口径：本金 or 本金+赠金，须统一到组1/组2
+pending_business:
+  - BQ-1(致命,阻塞定稿) 组1"已达门槛最接近档"确切方向：绝对值最近 or 已达门槛里取最近(若确认①"已达到门槛"四字需从BRD删)
+  - BQ-2(致命,阻塞定稿) 组1采"已达门槛"会与组2坍缩致AB失效，组1是否必须放弃该口径
+  - BQ-3(中等) 组2超档边界(已勾选<最低档)：不露/回默认文案/露最低档
+  - BQ-4(中等) 组1"最接近"等距时取高档还是低档
+  - BQ-5(仅登记) AB成功判定口径，归试金石+业务方，非卡中台职责
+pending_dev:
+  - RQ-1 购物车推档位现走哪个策略/是否已分新老/切量挂载在外层版本还是策略内分流
+  - PD-1 组2向下取档改造范围(新增计算版本 or 选取分支)
+  - PD-2 幂等一致性(同请求重复触发返回一致档位)
+excluded:
+  - PQ-1 已勾选金额聚合口径(店铺小计/整车合计) → 越界归购物车中台，留边界声明
+skill_findings:
+  - extract闸门1(brd-logic-critic)挖出组1方向 BRD名称与举例矛盾(BQ-1)及组1/组2坍缩风险(BQ-2)
+  - extract闸门2(reality-gap-checker)三档定性+深查铁律确认组2向下取档=真新增(现状全向上取,零命中)
+  - draft reviewer 6重点核验全对，4条提醒polish：溯源误引Constitution#8→改LR-001、19→20档位版本数、组2③并列补LR-011多值择一、上浮额并入PQ-2
+note: >
+  冷启动独立 session。不引用不覆盖历史 session 已确认结论(feedback:no-prior-session-bleed)。
+  不进 deliver：BQ-1/BQ-2 为致命阻塞，须业务方确认后才能定稿，v2 作为评审稿交出。
+  编号 023 与并行 session 的 024(余额搜推露出)不同 BRD，互不引用。

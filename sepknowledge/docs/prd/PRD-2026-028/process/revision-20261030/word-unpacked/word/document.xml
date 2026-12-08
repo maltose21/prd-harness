@@ -1,0 +1,1285 @@
+<?xml version="1.0" encoding="ascii"?>
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" mc:Ignorable="w14 w15 wp14">
+  <w:body>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Title"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">PRD-2026-028&#65372;&#36890;&#29992;&#19979;&#21333;&#24322;&#24120;&#21518;&#30340;&#25552;&#21333;&#32467;&#26524;&#30830;&#35748;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29256;&#26412;&#65306;v1.1&#65372;&#26085;&#26399;&#65306;2026-10-29&#65372;&#29366;&#24577;&#65306;&#24453;&#35780;&#23457;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">1. &#32972;&#26223;&#19982;&#30446;&#26631;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36890;&#29992;&#19979;&#21333;&#21457;&#29983;&#36229;&#26102;&#25110;&#36890;&#20449;&#24322;&#24120;&#26102;&#65292;&#31215;&#20998;&#21830;&#22478;&#26080;&#27861;&#21028;&#26029;&#20140;&#19996;&#35746;&#21333;&#26159;&#21542;&#24050;&#21019;&#24314;&#65292;&#23481;&#26131;&#20986;&#29616;&#35823;&#21028;&#22833;&#36133;&#12289;&#36864;&#22238;&#31215;&#20998;&#21518;&#35746;&#21333;&#20173;&#25104;&#21151;&#65292;&#25110;&#20817;&#25442;&#21333;&#38271;&#26399;&#27809;&#26377;&#32467;&#26524;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#26399;&#25509;&#20837;&#19979;&#21333;&#25104;&#21151;&#28040;&#24687;&#65292;&#34917;&#20805;&#20027;&#21160;&#30830;&#35748;&#36890;&#36947;&#65307;&#20445;&#30041;&#26082;&#26377;&#26597;&#21333;&#33021;&#21147;&#65292;&#19981;&#31561;&#24453;&#36890;&#29992;&#19979;&#21333;&#26368;&#32456;&#22833;&#36133;&#28040;&#24687;&#25913;&#36896;&#12290;&#28040;&#36153;&#19982;&#22788;&#32622;&#35206;&#30422;&#32769;&#38142;&#36335;&#65288;jd-sep&#65289;&#21450;&#26032;&#38142;&#36335;&#65288;fin-point-mall&#65289;&#65292;&#19981;&#20462;&#25913;&#36890;&#29992;&#19979;&#21333;&#20391;&#30340;&#28040;&#24687;&#29983;&#20135;&#36923;&#36753;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2. &#21151;&#33021;&#38656;&#27714;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.1 &#25509;&#20837;&#26102;&#26426;&#19982;&#35746;&#21333;&#20851;&#32852;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#26399;&#38543;&#24322;&#24120;&#22788;&#32622;&#25913;&#36896;&#19968;&#24182;&#19978;&#32447;&#65292;&#25345;&#32493;&#25509;&#25910;&#19979;&#21333;&#25104;&#21151;&#28040;&#24687;&#65292;&#19981;&#22312;&#20986;&#29616;&#24322;&#24120;&#21518;&#20020;&#26102;&#35746;&#38405;&#65292;&#20063;&#19981;&#35201;&#27714;&#21516;&#27493;&#25104;&#21151;&#35746;&#21333;&#31561;&#24453;&#28040;&#24687;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21521;&#36890;&#29992;&#19979;&#21333;&#25552;&#20132;&#21069;&#65292;&#35760;&#24405;&#26412;&#27425;&#35831;&#27714;&#21807;&#19968;&#26631;&#35782;&#19982;&#20817;&#25442;&#21333;&#30340;&#23545;&#24212;&#20851;&#31995;&#65307;&#28040;&#24687;&#21487;&#33021;&#26089;&#20110;&#25509;&#21475;&#36820;&#22238;&#65292;&#39035;&#33021;&#34987;&#27491;&#30830;&#20851;&#32852;&#21644;&#20445;&#30041;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21482;&#22788;&#29702;&#31215;&#20998;&#21830;&#22478;&#26412;&#26041;&#12289;&#26412;&#38142;&#36335;&#30340;&#20817;&#25442;&#21333;&#12290;&#25353;&#19979;&#21333;&#26469;&#28304;&#25110;&#21452;&#26041;&#30830;&#35748;&#30340;&#20851;&#32852;&#20449;&#24687;&#31579;&#36873;&#65292;&#19981;&#24433;&#21709;&#20854;&#20182;&#26469;&#28304;&#35746;&#21333;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25509;&#25910;&#19982;&#20851;&#32852;&#25152;&#38656;&#19994;&#21153;&#20449;&#24687;&#22914;&#19979;&#65307;&#21487;&#30001;&#28040;&#24687;&#25552;&#20379;&#65292;&#25110;&#36890;&#36807;&#35831;&#27714;&#21807;&#19968;&#26631;&#35782;&#20174;&#25105;&#26041;&#35760;&#24405;&#21462;&#24471;&#65292;&#19981;&#39044;&#35774;&#25104;&#21151;&#28040;&#24687;&#24050;&#32463;&#21253;&#21547;&#20840;&#37096;&#23383;&#27573;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:type="dxa" w:w="9706"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:color="auto" w:sz="4"/>
+          <w:left w:val="single" w:color="auto" w:sz="4"/>
+          <w:bottom w:val="single" w:color="auto" w:sz="4"/>
+          <w:right w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideH w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideV w:val="single" w:color="auto" w:sz="4"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:type="dxa" w:w="100"/>
+          <w:left w:type="dxa" w:w="130"/>
+          <w:bottom w:type="dxa" w:w="100"/>
+          <w:right w:type="dxa" w:w="130"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="3200"/>
+        <w:gridCol w:w="6506"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19994;&#21153;&#20449;&#24687;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#29992;&#36884;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35831;&#27714;&#21807;&#19968;&#26631;&#35782;&#65288;guid&#65289;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23545;&#24212;&#26412;&#27425;&#20817;&#25442;&#35831;&#27714;&#65292;&#23450;&#20301;&#20817;&#25442;&#21333;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#29992;&#25143;&#26631;&#35782;&#65288;pin&#65289;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26657;&#39564;&#35746;&#21333;&#24402;&#23646;&#65292;&#19981;&#33021;&#21333;&#29420;&#29992;&#26469;&#23450;&#20301;&#20817;&#25442;&#21333;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19979;&#21333;&#26469;&#28304;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;&#35748;&#26159;&#21542;&#23646;&#20110;&#31215;&#20998;&#21830;&#22478;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20140;&#19996;&#35746;&#21333;&#21495;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#34917;&#40784;&#24050;&#25104;&#21151;&#21019;&#24314;&#30340;&#35746;&#21333;&#20449;&#24687;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:pPr>
+        <w:spacing w:after="80"/>
+      </w:pPr>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.2 &#36890;&#19979;&#24322;&#24120;&#21518;&#30340;&#31561;&#24453;&#19982;&#26597;&#21333;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36229;&#26102;&#12289;&#36830;&#25509;&#24322;&#24120;&#12289;&#26080;&#26377;&#25928;&#32467;&#26524;&#31561;&#19981;&#33021;&#30830;&#23450;&#26159;&#21542;&#25104;&#21333;&#30340;&#24773;&#20917;&#65292;&#32479;&#19968;&#26631;&#35760;&#20026;&#8220;&#25552;&#21333;&#24453;&#30830;&#35748;&#8221;&#65292;&#19981;&#25353;&#25552;&#21333;&#22833;&#36133;&#22788;&#32622;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22797;&#29992;&#29616;&#26377;&#20817;&#25442;&#29366;&#24577;&#65292;&#19981;&#26032;&#22686;&#20817;&#25442;&#29366;&#24577;&#20540;&#65306;&#26080;&#29616;&#37329;&#24453;&#25903;&#20184;&#30340;&#21333;&#20445;&#30041;&#8220;&#20817;&#25442;&#20013;&#8221;&#65292;&#21547;&#29616;&#37329;&#24453;&#25903;&#20184;&#30340;&#21333;&#20445;&#30041;&#8220;&#24453;&#25903;&#20184;&#8221;&#65307;&#36890;&#36807;&#24453;&#30830;&#35748;&#26631;&#35782;&#21306;&#20998;&#24322;&#24120;&#21333;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24453;&#30830;&#35748;&#26399;&#38388;&#65292;&#19981;&#22240;&#24322;&#24120;&#37325;&#22797;&#25552;&#21333;&#12289;&#37325;&#22797;&#25187;&#20943;&#65292;&#20063;&#19981;&#20973;&#8220;&#27809;&#25910;&#21040;&#28040;&#24687;&#8221;&#8220;&#26597;&#19981;&#21040;&#35746;&#21333;&#21495;&#8221;&#25110;&#8220;&#37325;&#35797;&#27425;&#25968;&#29992;&#23613;&#8221;&#33258;&#21160;&#36864;&#22238;&#24050;&#25187;&#31215;&#20998;&#12289;&#24211;&#23384;&#21450;&#38480;&#36141;&#27425;&#25968;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26082;&#26377;&#26597;&#21333;&#20219;&#21153;&#19982;&#25104;&#21151;&#28040;&#24687;&#21516;&#26102;&#21442;&#19982;&#30830;&#35748;&#65292;&#19981;&#24517;&#31561;&#28040;&#24687;&#36229;&#26102;&#21518;&#25165;&#26597;&#21333;&#12290;&#26597;&#21040;&#20140;&#19996;&#35746;&#21333;&#21518;&#25353;&#19979;&#34920;&#25104;&#21151;&#35268;&#21017;&#22788;&#29702;&#65307;&#21482;&#26377;&#21462;&#24471;&#30830;&#23450;&#30340;&#26368;&#32456;&#22833;&#36133;&#32467;&#26524;&#65292;&#25165;&#36827;&#20837;&#29616;&#26377;&#22833;&#36133;&#19982;&#34917;&#20607;&#27969;&#31243;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20174;&#26412;&#27425;&#25552;&#21333;&#24320;&#22987;&#28385; 24 &#23567;&#26102;&#20173;&#26410;&#30830;&#35748;&#30340;&#65292;&#21578;&#35686;&#24182;&#36716;&#20154;&#24037;&#26680;&#23545;&#65292;&#35206;&#30422;&#8220;&#20817;&#25442;&#20013;&#8221;&#21644;&#8220;&#24453;&#25903;&#20184;&#8221;&#20004;&#31867;&#21333;&#12290;24 &#23567;&#26102;&#26159;&#20154;&#24037;&#21319;&#32423;&#26102;&#38480;&#65292;&#19981;&#26159;&#33258;&#21160;&#21028;&#36133;&#26102;&#38480;&#65292;&#20063;&#19981;&#25913;&#21464;&#29616;&#37329;&#25903;&#20184;&#26082;&#26377;&#30340;&#21040;&#26399;&#21462;&#28040;&#35268;&#21017;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.3 &#25910;&#21040;&#25104;&#21151;&#28040;&#24687;&#21518;&#30340;&#22788;&#32622;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19979;&#21333;&#25104;&#21151;&#21482;&#20195;&#34920;&#20140;&#19996;&#35746;&#21333;&#24050;&#21019;&#24314;&#65292;&#19981;&#31561;&#20110;&#29616;&#37329;&#25903;&#20184;&#23436;&#25104;&#65292;&#20063;&#19981;&#31561;&#20110;&#21830;&#21697;&#24050;&#32463;&#23653;&#32422;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:type="dxa" w:w="9706"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:color="auto" w:sz="4"/>
+          <w:left w:val="single" w:color="auto" w:sz="4"/>
+          <w:bottom w:val="single" w:color="auto" w:sz="4"/>
+          <w:right w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideH w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideV w:val="single" w:color="auto" w:sz="4"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:type="dxa" w:w="100"/>
+          <w:left w:type="dxa" w:w="130"/>
+          <w:bottom w:type="dxa" w:w="100"/>
+          <w:right w:type="dxa" w:w="130"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="3200"/>
+        <w:gridCol w:w="6506"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26412;&#22320;&#20817;&#25442;&#21333;&#24773;&#20917;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#22788;&#29702;&#32467;&#26524;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25552;&#20132;&#20013;&#25110;&#25552;&#21333;&#24453;&#30830;&#35748;&#65292;&#19988;&#26080;&#29616;&#37329;&#24453;&#25903;&#20184;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#34917;&#35760;&#20140;&#19996;&#35746;&#21333;&#21495;&#12289;&#28165;&#38500;&#24453;&#30830;&#35748;&#26631;&#35782;&#65292;&#25353;&#29616;&#26377;&#35268;&#21017;&#23436;&#25104;&#20817;&#25442;&#25104;&#21151;&#22788;&#29702;&#65307;&#24050;&#23436;&#25104;&#30340;&#31215;&#20998;&#12289;&#24211;&#23384;&#31561;&#27493;&#39588;&#19981;&#37325;&#22797;&#25191;&#34892;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25552;&#20132;&#20013;&#25110;&#25552;&#21333;&#24453;&#30830;&#35748;&#65292;&#19988;&#29616;&#37329;&#23578;&#26410;&#25903;&#20184;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#34917;&#35760;&#35746;&#21333;&#21495;&#12289;&#28165;&#38500;&#24453;&#30830;&#35748;&#26631;&#35782;&#65292;&#20445;&#25345;&#8220;&#24453;&#25903;&#20184;&#8221;&#65292;&#24674;&#22797;&#26082;&#26377;&#25903;&#20184;&#22788;&#29702;&#65307;&#19981;&#33021;&#30452;&#25509;&#32622;&#20026;&#20817;&#25442;&#25104;&#21151;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24050;&#30830;&#35748;&#25104;&#21333;&#65292;&#22788;&#20110;&#24453;&#25903;&#20184;&#12289;&#20817;&#25442;&#25104;&#21151;&#25110;&#24050;&#21457;&#36135;&#31561;&#27491;&#24120;&#29366;&#24577;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#37325;&#22797;&#28040;&#24687;&#19981;&#20135;&#29983;&#21103;&#20316;&#29992;&#65292;&#19981;&#25226;&#35746;&#21333;&#29366;&#24577;&#21521;&#21069;&#22238;&#36864;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24050;&#22833;&#36133;&#12289;&#24050;&#22238;&#28378;&#12289;&#21462;&#28040;&#20013;&#25110;&#24050;&#21462;&#28040;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26680;&#23545;&#20140;&#19996;&#35746;&#21333;&#23454;&#38469;&#29366;&#24577;&#65307;&#23454;&#38469;&#24050;&#21462;&#28040;&#30340;&#20445;&#25345;&#29616;&#29366;&#65292;&#20173;&#26377;&#25928;&#25110;&#24050;&#23653;&#32422;&#30340;&#31435;&#21363;&#21578;&#35686;&#24182;&#36827;&#20837;&#20154;&#24037;&#24322;&#24120;&#22788;&#32622;&#65292;&#19981;&#33021;&#20165;&#35760;&#24405;&#24573;&#30053;&#65292;&#20063;&#19981;&#33021;&#33258;&#21160;&#20108;&#27425;&#25187;&#20998;&#25110;&#37325;&#24314;&#35746;&#21333;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;&#35748;&#19981;&#23646;&#20110;&#26412;&#26041;&#25110;&#26412;&#38142;&#36335;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19981;&#26356;&#26032;&#20817;&#25442;&#21333;&#65307;&#30097;&#20284;&#26412;&#26041;&#28040;&#24687;&#20294;&#26242;&#26102;&#26080;&#27861;&#20851;&#32852;&#30340;&#65292;&#20445;&#30041;&#37325;&#35797;&#21644;&#21578;&#35686;&#65292;&#19981;&#24403;&#20316;&#22806;&#37096;&#35746;&#21333;&#30452;&#25509;&#20002;&#24323;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:pPr>
+        <w:spacing w:after="80"/>
+      </w:pPr>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#19968;&#20817;&#25442;&#35831;&#27714;&#30340;&#25104;&#21151;&#30830;&#35748;&#21644;&#21518;&#32493;&#22788;&#29702;&#21482;&#29983;&#25928;&#19968;&#27425;&#65292;&#35206;&#30422;&#37325;&#22797;&#28040;&#24687;&#12289;&#28040;&#24687;&#19982;&#21516;&#27493;&#36820;&#22238;&#12289;&#28040;&#24687;&#19982;&#26597;&#21333;&#20219;&#21153;&#21516;&#26102;&#21040;&#36798;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;&#21151;&#28040;&#24687;&#20808;&#21040;&#65292;&#21518;&#32493;&#25509;&#21475;&#24322;&#24120;&#25110;&#26597;&#21333;&#22833;&#36133;&#19981;&#24471;&#35206;&#30422;&#24050;&#30830;&#35748;&#32467;&#26524;&#65307;&#20219;&#21153;&#22788;&#29702;&#21069;&#39035;&#37325;&#26032;&#26680;&#23545;&#35746;&#21333;&#24403;&#21069;&#24773;&#20917;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;&#22788;&#29702;&#22833;&#36133;&#26102;&#20445;&#30041;&#37325;&#35797;&#33021;&#21147;&#65292;&#37325;&#35797;&#19981;&#33021;&#37325;&#22797;&#25191;&#34892;&#24050;&#32463;&#23436;&#25104;&#30340;&#19994;&#21153;&#27493;&#39588;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26082;&#26377;&#25903;&#20184;&#12289;&#21462;&#28040;&#12289;&#20986;&#24211;&#21450;&#35746;&#21333;&#23436;&#25104;&#28040;&#24687;&#32487;&#32493;&#25353;&#23454;&#38469;&#19994;&#21153;&#32467;&#26524;&#25512;&#36827;&#65307;&#19981;&#24471;&#32469;&#36807;&#24453;&#30830;&#35748;&#22788;&#29702;&#65292;&#20063;&#19981;&#24471;&#23558;&#29616;&#37329;&#24453;&#25903;&#20184;&#21333;&#35823;&#32622;&#25104;&#21151;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.4 &#29992;&#25143;&#19982;&#20154;&#24037;&#22788;&#32622;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22797;&#29992;&#29616;&#26377;&#20817;&#25442;&#35760;&#24405;&#12289;&#35814;&#24773;&#21450;&#22788;&#29702;&#20013;&#30340;&#23637;&#31034;&#65292;&#19981;&#25913;&#21464;&#39029;&#38754;&#32467;&#26500;&#12289;&#25511;&#20214;&#21644;&#20837;&#21475;&#12290;&#25552;&#21333;&#32467;&#26524;&#26410;&#30830;&#35748;&#26102;&#65292;&#19981;&#21521;&#29992;&#25143;&#36820;&#22238;&#30830;&#23450;&#30340;&#20817;&#25442;&#22833;&#36133;&#25110;&#31215;&#20998;&#24050;&#36864;&#22238;&#32467;&#26524;&#65307;&#24050;&#30830;&#35748;&#25104;&#21333;&#21518;&#65292;&#24674;&#22797;&#23545;&#24212;&#30340;&#25104;&#21151;&#25110;&#24453;&#25903;&#20184;&#20307;&#39564;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20154;&#24037;&#26680;&#23545;&#20817;&#25442;&#35831;&#27714;&#12289;&#20140;&#19996;&#35746;&#21333;&#12289;&#25903;&#20184;&#12289;&#23653;&#32422;&#21644;&#31215;&#20998;&#35760;&#24405;&#65292;&#22788;&#29702;&#23436;&#25104;&#21518;&#35760;&#24405;&#26368;&#32456;&#32467;&#26524;&#65307;&#28041;&#21450;&#29616;&#37329;&#36864;&#27454;&#12289;&#21462;&#28040;&#20140;&#19996;&#35746;&#21333;&#25110;&#29289;&#27969;&#22788;&#29702;&#30340;&#65292;&#20132;&#30001;&#25903;&#20184;&#21450;&#35746;&#21333;&#23653;&#32422;&#20391;&#25215;&#25509;&#65292;&#31215;&#20998;&#21830;&#22478;&#19981;&#26032;&#22686;&#36825;&#20123;&#33021;&#21147;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#26399;&#19981;&#25509;&#26368;&#32456;&#22833;&#36133;&#28040;&#24687;&#65292;&#19981;&#26032;&#22686;&#33258;&#21160;&#20914;&#27491;&#25187;&#20998;&#33021;&#21147;&#12290;&#23384;&#37327;&#24748;&#25346;&#25110;&#38169;&#24577;&#35746;&#21333;&#19981;&#25209;&#37327;&#33258;&#21160;&#32763;&#29366;&#24577;&#65292;&#25353;&#26082;&#26377;&#26597;&#21333;&#21450;&#20154;&#24037;&#22788;&#29702;&#27969;&#31243;&#26680;&#23545;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20234;&#34276;&#31561;&#19981;&#32463;&#36807;&#36890;&#29992;&#19979;&#21333;&#30340;&#20817;&#25442;&#38142;&#36335;&#19981;&#21463;&#26412;&#27425;&#25913;&#36896;&#24433;&#21709;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">3. &#39564;&#25910;&#26631;&#20934;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#19968;&#29992;&#25143;&#36830;&#32493;&#25552;&#20132;&#20004;&#31508;&#30456;&#21516;&#21830;&#21697;&#20817;&#25442;&#65292;&#28040;&#24687;&#20081;&#24207;&#21040;&#36798;&#65292;&#20173;&#33021;&#25353;&#35831;&#27714;&#21807;&#19968;&#26631;&#35782;&#20998;&#21035;&#20851;&#32852;&#65292;&#19981;&#33021;&#25353;&#29992;&#25143;&#25110;&#21830;&#21697;&#20018;&#21333;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#23545;&#21516;&#19968;&#31508;&#21333;&#37325;&#22797;&#25237;&#36882;&#25104;&#21151;&#28040;&#24687;&#65292;&#24182;&#19982;&#21516;&#27493;&#36820;&#22238;&#12289;&#26597;&#21333;&#20219;&#21153;&#24182;&#21457;&#65292;&#35746;&#21333;&#21482;&#23436;&#25104;&#19968;&#27425;&#30830;&#35748;&#65292;&#26080;&#37325;&#22797;&#25187;&#20998;&#12289;&#25187;&#24211;&#23384;&#25110;&#37325;&#22797;&#25552;&#21333;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20998;&#21035;&#39564;&#35777;&#38646;&#29616;&#37329;&#21333;&#21644;&#21547;&#29616;&#37329;&#24453;&#25903;&#20184;&#21333;&#65306;&#21069;&#32773;&#25353;&#26082;&#26377;&#35268;&#21017;&#25104;&#21151;&#65292;&#21518;&#32773;&#20165;&#34917;&#40784;&#35746;&#21333;&#20449;&#24687;&#24182;&#20445;&#25345;&#24453;&#25903;&#20184;&#65307;&#28040;&#24687;&#20808;&#21040;&#12289;&#25509;&#21475;&#24322;&#24120;&#21518;&#21040;&#26102;&#32467;&#26524;&#19981;&#20498;&#36864;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#39564;&#35777;&#36229;&#26102;&#19982;&#38750;&#36229;&#26102;&#36890;&#20449;&#24322;&#24120;&#12289;&#26597;&#21333;&#26080;&#32467;&#26524;&#21450;&#37325;&#35797;&#29992;&#23613;&#65306;&#22343;&#19981;&#24471;&#25454;&#27492;&#33258;&#21160;&#21028;&#36133;&#36864;&#20998;&#12290;&#28385; 24 &#23567;&#26102;&#26410;&#30830;&#35748;&#30340;&#20004;&#31867;&#35746;&#21333;&#22343;&#33021;&#36827;&#20837;&#21578;&#35686;&#21450;&#20154;&#24037;&#26680;&#23545;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#39564;&#35777;&#24050;&#22238;&#28378;&#21518;&#25165;&#25910;&#21040;&#25104;&#21151;&#28040;&#24687;&#12289;&#21462;&#28040;&#19982;&#25104;&#21151;&#28040;&#24687;&#20132;&#38169;&#12289;&#30097;&#20284;&#26412;&#26041;&#28040;&#24687;&#26242;&#26102;&#25214;&#19981;&#21040;&#20817;&#25442;&#21333;&#21450;&#28040;&#24687;&#22788;&#29702;&#22833;&#36133;&#22330;&#26223;&#65292;&#22343;&#26377;&#26126;&#30830;&#22788;&#29702;&#20986;&#21475;&#65292;&#19981;&#38745;&#40664;&#20002;&#22833;&#25110;&#37325;&#22797;&#25191;&#34892;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">4. &#32852;&#35843;&#19982;&#19978;&#32447;&#20107;&#39033;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;&#25552;&#20379;&#26041;&#30830;&#35748;&#25104;&#21151;&#28040;&#24687;&#30340;&#21457;&#36865;&#26102;&#26426;&#12289;guid &#23545;&#24212;&#20851;&#31995;&#12289;&#35746;&#21333;&#21495;&#19982;&#26469;&#28304;&#30340;&#21462;&#24471;&#26041;&#24335;&#65292;&#20197;&#21450;&#28040;&#24687;&#24310;&#36831;&#12289;&#37325;&#22797;&#25237;&#36882;&#21644;&#34917;&#21457;&#33021;&#21147;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20135;&#30740;&#30830;&#35748;&#26082;&#26377;&#26597;&#21333;&#32467;&#26524;&#20013;&#65292;&#21738;&#20123;&#20449;&#24687;&#33021;&#35777;&#26126;&#26368;&#32456;&#22833;&#36133;&#65307;&#8220;&#26597;&#26080;&#21333;&#8221;&#19981;&#33021;&#30452;&#25509;&#20316;&#20026;&#26368;&#32456;&#22833;&#36133;&#20381;&#25454;&#12290;&#26087;&#20219;&#21153;&#21450;&#20854;&#20182;&#35746;&#21333;&#28040;&#24687;&#39035;&#36981;&#23432;&#26412; PRD &#30340;&#24453;&#30830;&#35748;&#35268;&#21017;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26032;&#32769;&#38142;&#36335;&#21516;&#26102;&#35206;&#30422;&#65292;&#39564;&#35777;&#26469;&#28304;&#36807;&#28388;&#21518;&#30340;&#28040;&#36153;&#23481;&#37327;&#21450;&#22833;&#36133;&#37325;&#35797;&#65307;&#19978;&#32447;&#21069;&#33853;&#23454;&#24322;&#24120;&#21578;&#35686;&#25215;&#25509;&#20154;&#12289;&#20154;&#24037;&#26680;&#23545;&#20837;&#21475;&#21644;&#32467;&#26524;&#22238;&#35760;&#26041;&#24335;&#65292;&#21542;&#21017;&#19981;&#33021;&#24418;&#25104;&#24322;&#24120;&#21333;&#38381;&#29615;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:sectPr>
+      <w:footerReference w:type="default" r:id="rId6"/>
+      <w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>
+      <w:pgMar w:top="1100" w:right="1100" w:bottom="1100" w:left="1100" w:header="708" w:footer="708" w:gutter="0"/>
+      <w:pgNumType/>
+      <w:docGrid w:linePitch="360"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

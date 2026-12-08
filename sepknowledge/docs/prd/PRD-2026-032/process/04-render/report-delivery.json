@@ -1,0 +1,23 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-process-analyzer",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/process/process-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.agents/skills/prd-process-analyzer/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "b5b87cd1fc675ea83bce2fbd0ecddf4430c4606b4ae2ef10f2666289f02eba3b",
+  "html_sha256": "3b8e86a934a12abe363df0edb3d4b484e4a05b37f63ff92dc055e1c7e7f3d485",
+  "publish_status": "failed",
+  "publisher_invoked": true,
+  "error": "{\"status\": \"failed\", \"error\": \"远程正文与 Markdown 转换结果不一致\", \"state_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/process/04-render/joyspace-upload.json\", \"error_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/process/04-render/joyspace-upload-error.json\", \"local_report_preserved\": true, \"updated_at\": \"2026-11-27T11:35:56.274799+08:00\"}",
+  "delivery_complete": false
+}

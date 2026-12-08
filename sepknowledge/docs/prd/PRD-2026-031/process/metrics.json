@@ -1,0 +1,82 @@
+{
+  "schema": "sep-flow-metrics/v1",
+  "prd_id": "PRD-2026-031",
+  "human_interactions": null,
+  "human_categories": null,
+  "automatic_events": 0,
+  "review_failures": 0,
+  "internal_corrections": 2,
+  "elapsed_seconds": 4307.461417,
+  "content_acceptance": false,
+  "prod_review": "not-recorded",
+  "reviews": {
+    "extract": {
+      "valid": true,
+      "passed": true,
+      "level": "L1",
+      "unreviewed": [],
+      "reason": null,
+      "target_sha256": "88b19fe59abb657defa70369bcaf69d06ecde6e243a1338443d4e810089b9604",
+      "reviewer_call_id": "call_8qBFQHkNEjPJe2qddHwt4UgZ"
+    },
+    "draft": {
+      "valid": true,
+      "passed": true,
+      "level": "L1",
+      "unreviewed": [],
+      "reason": null,
+      "target_sha256": "9c4325e090a69bdaee75c8e3a62c3b1b16fc2d99da409645b80515eccd4cb87f",
+      "reviewer_call_id": "call_W8X9yK7Eqb6NqIDtOHK00tqB"
+    },
+    "deliver": {
+      "valid": true,
+      "passed": true,
+      "level": "L1",
+      "unreviewed": [],
+      "reason": null,
+      "target_sha256": "a1e03457f6c9ad3f40d88155c7c9ec9b3da45800f94c35aa8b8648b82ba30651",
+      "reviewer_call_id": "call_q0ez4fb6I8uGaf1IVAIBohEE+call_zKHdxaWBJQG2noSZvmEawAf4"
+    }
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "cache_read": null,
+    "cache_creation": null
+  },
+  "usage_coverage": {
+    "usage_rows": 0,
+    "duplicates": 0,
+    "unique_responses": 0,
+    "unidentified_rows": 0,
+    "conflicting_snapshots": 0,
+    "dedup_complete": false
+  },
+  "artifacts": [
+    {
+      "source": "draft/v1.md",
+      "role": "base",
+      "sha256": "9c4325e090a69bdaee75c8e3a62c3b1b16fc2d99da409645b80515eccd4cb87f",
+      "snapshot": "process/snapshots/1317eb8091cecb12799a.md"
+    },
+    {
+      "source": "deliver/final.md",
+      "role": "first-delivery",
+      "sha256": "a1e03457f6c9ad3f40d88155c7c9ec9b3da45800f94c35aa8b8648b82ba30651",
+      "snapshot": "process/snapshots/7d34d863407d25532d5f.md"
+    }
+  ],
+  "adoption": {
+    "text": null,
+    "semantic": null,
+    "rule_version": "units-2026-10-24",
+    "skipped": "缺首次交付或真人接受稿"
+  },
+  "measurement_note": "文本/语义采纳率不是准确率或实测省时；语义含AI逐单元判定。",
+  "human_coverage": "missing-original-human-start",
+  "token_scope": {
+    "file": null,
+    "from_line": 1,
+    "until_line": null
+  }
+}

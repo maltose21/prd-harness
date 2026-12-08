@@ -1,0 +1,132 @@
+{
+  "checked": 18,
+  "passed": true,
+  "references": [
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 20,
+      "end": 20,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 202,
+      "end": 206,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 3012,
+      "end": 3012,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 174,
+      "end": 174,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 3001,
+      "end": 3012,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 186,
+      "end": 194,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 3004,
+      "end": 3004,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 37,
+      "end": 37,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 190,
+      "end": 190,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 153,
+      "end": 165,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 280,
+      "end": 283,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 3012,
+      "end": 3012,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 4,
+      "end": 4,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 174,
+      "end": 190,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/main-prd.md",
+      "start": 2990,
+      "end": 3012,
+      "lines": 4289,
+      "valid": true
+    },
+    {
+      "source": "applications/admin.shoppingbeans.jd.local/system_facts/responsibilities.md",
+      "start": 24,
+      "end": 36,
+      "lines": 37,
+      "valid": true
+    },
+    {
+      "source": "applications/admin.shoppingbeans.jd.local/system_facts/responsibilities.md",
+      "start": 24,
+      "end": 25,
+      "lines": 37,
+      "valid": true
+    },
+    {
+      "source": "docs/prd/PRD-2026-015-miaosong-xml-jdbean/source/xml-upgrade-example.md",
+      "start": 5,
+      "end": 5,
+      "lines": 311,
+      "valid": true
+    }
+  ]
+}

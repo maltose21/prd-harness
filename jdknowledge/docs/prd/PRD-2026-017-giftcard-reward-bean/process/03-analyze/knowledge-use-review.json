@@ -1,0 +1,6 @@
+{
+  "schema": "prd-process-analyzer/knowledge-use-review/v1",
+  "prd_id": "PRD-2026-017",
+  "items": [],
+  "note": "知识检索通过 prd_flow.py 脚本内部 read/search 完成，knowledge_trace 识别为标准检索调用 0 次，无独立用途复核条目。实际查证见 read-ledger.jsonl。"
+}

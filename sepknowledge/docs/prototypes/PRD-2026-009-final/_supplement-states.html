@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PRD-2026-009-final 补充状态原型（手写高保真·非真实渲染）</title>
+<style>
+  /* 视觉基座：design-tokens 真实色值，对齐 PM 手写稿 00-04 观感 */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#333; background:#F0F2F5; font-size:14px; }
+  .shot { background:#e9ebef; padding:40px; margin-bottom:8px; }
+  /* 弹窗 */
+  .dialog { background:#fff; border-radius:6px; box-shadow:0 4px 24px rgba(0,0,0,.12); max-width:1080px; margin:0 auto; }
+  .dlg-head { display:flex; justify-content:space-between; align-items:center; padding:20px 28px; border-bottom:1px solid #EBEEF5; }
+  .dlg-head h3 { font-size:18px; font-weight:600; color:#1f2d3d; }
+  .dlg-head .close { color:#909399; font-size:20px; cursor:pointer; }
+  .dlg-body { padding:24px 28px; }
+  .dlg-foot { display:flex; justify-content:flex-end; gap:12px; padding:16px 28px 24px; }
+  /* 按钮 */
+  .btn { padding:9px 20px; border-radius:4px; font-size:14px; cursor:pointer; border:1px solid #DCDFE6; background:#fff; color:#606266; }
+  .btn-primary { background:#35a7ff; border-color:#35a7ff; color:#fff; }
+  .btn-text { border:none; background:none; color:#35a7ff; padding:0; }
+  .btn-danger-text { border:none; background:none; color:#F0250B; padding:0; cursor:pointer; }
+  .btn:disabled,.btn.disabled { background:#a0cfff; border-color:#a0cfff; color:#fff; cursor:not-allowed; }
+  /* 表格 */
+  table { width:100%; border-collapse:collapse; }
+  thead th { background:#F2F4F9; color:#7C8394; font-size:12px; font-weight:400; padding:12px 10px; text-align:center; border-bottom:1px solid #DBDEE7; }
+  tbody td { padding:14px 10px; text-align:center; border-bottom:1px solid #EBEEF5; font-size:14px; }
+  tbody tr:hover { background:#F5F7FA; }
+  /* 状态标签 */
+  .tag { display:inline-block; padding:2px 10px; border-radius:3px; font-size:12px; }
+  .tag-wait { background:#F4F4F5; color:#909399; }
+  .tag-ok { background:#f0f9e8; color:#5FAF02; }
+  .tag-fail { background:#fef0f0; color:#F0250B; }
+  /* 成功轻提示 */
+  .toast { display:inline-flex; align-items:center; gap:8px; background:#f0f9e8; border:1px solid #c2e7b0; color:#5FAF02; padding:10px 16px; border-radius:4px; font-size:14px; }
+  .toast .ic { font-weight:bold; }
+  /* 校验红字 */
+  .err { color:#F0250B; font-size:12px; margin-top:4px; }
+  .field-err input { border-color:#F0250B !important; }
+  input[type=text],input[type=number],input[type=date],input[type=time] { border:1px solid #DCDFE6; border-radius:4px; padding:8px 10px; font-size:14px; width:100%; }
+  .cap { max-width:1080px; margin:0 auto 4px; color:#909399; font-size:13px; }
+  .muted { color:#c0c4cc; }
+  /* 二次确认小弹窗 */
+  .confirm-box { max-width:420px; }
+  .confirm-box .dlg-body { padding:28px; line-height:1.7; }
+  .confirm-icon { color:#E6A23C; margin-right:8px; font-size:18px; }
+  /* 空态 */
+  .empty { text-align:center; padding:60px 0; color:#909399; }
+  .empty .ei { font-size:48px; color:#dcdfe6; margin-bottom:12px; }
+  .selbar { display:flex; gap:24px; padding:10px 0; font-size:14px; color:#606266; }
+</style>
+</head>
+<body>
+
+<!-- ========== A. 批量设置-提交成功反馈（对应 §3A.1）========== -->
+<div class="shot" id="shot-a">
+  <div class="dialog">
+    <div class="dlg-head"><h3>批量设置库存任务</h3><span class="close">×</span></div>
+    <div class="dlg-body">
+      <div style="text-align:center; padding:20px 0 8px;">
+        <div class="toast"><span class="ic">✓</span> 创建成功：成功建 28 条 / 跳过 2 条</div>
+      </div>
+      <div style="background:#fdf6ec; border:1px solid #f5dab1; border-radius:4px; padding:14px 18px; margin-top:16px; color:#E6A23C; font-size:13px; line-height:1.8;">
+        跳过明细：<br>
+        · 京东快递月卡 @2026-08-02 10:00 —— 该时刻晚于活动结束时间<br>
+        · 喜马拉雅月卡 @2026-07-29 10:00 —— 该时刻已过当前时间
+      </div>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-primary">知道了</button></div>
+  </div>
+</div>
+
+<!-- ========== B. 批量设置-异常态（对应 §3A.1）========== -->
+<div class="shot" id="shot-b">
+  <div class="dialog">
+    <div class="dlg-head"><h3>批量设置库存任务</h3><span class="close">×</span></div>
+    <div class="dlg-body">
+      <div style="display:flex; gap:24px; align-items:flex-start; margin-bottom:8px; background:#F2F4F9; border-radius:4px; padding:16px 20px;">
+        <div style="flex:1;">
+          <div style="color:#606266; margin-bottom:6px;"><span style="color:#F0250B;">*</span> 日期范围</div>
+          <div class="field-err" style="display:flex; align-items:center; gap:8px;">
+            <input type="date" value="2026-08-05" style="width:160px;">
+            <span>至</span>
+            <input type="date" value="2026-08-01" style="width:160px;">
+          </div>
+          <div class="err">✗ 结束日期不得早于开始日期</div>
+        </div>
+        <div style="flex:1;">
+          <div style="color:#606266; margin-bottom:6px;"><span style="color:#F0250B;">*</span> 每日时刻</div>
+          <input type="time" value="10:00" style="width:160px;">
+        </div>
+      </div>
+      <table style="margin-top:18px;">
+        <thead><tr><th>SKUID</th><th>商品名称</th><th>当前剩余库存</th><th>可追加库存</th><th><span style="color:#F0250B;">*</span> 可设置数量(件)</th></tr></thead>
+        <tbody>
+          <tr><td>641906</td><td>首重免费寄快递</td><td>40000000</td><td style="color:#35a7ff;">59918624</td><td><input type="text" value="100" style="width:120px;"></td></tr>
+          <tr class="field-err"><td>100232786069</td><td>京东快递月卡</td><td>20000000</td><td style="color:#35a7ff;">20000001</td><td><input type="text" value="99999999999" style="width:120px;"><div class="err">超过可追加上限</div></td></tr>
+          <tr class="field-err"><td>100273908195</td><td>中国电信尊享会员</td><td>4</td><td style="color:#35a7ff;">96</td><td><input type="text" value="" placeholder="输入数量" style="width:120px;"><div class="err">请为所有商品设置追加数量</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dlg-foot"><button class="btn">取消</button><button class="btn btn-primary">确定批量添加</button></div>
+  </div>
+</div>
+
+<!-- ========== C. 终止二次确认（对应 §3A.2）========== -->
+<div class="shot" id="shot-c">
+  <div class="dialog confirm-box">
+    <div class="dlg-head"><h3>提示</h3><span class="close">×</span></div>
+    <div class="dlg-body">
+      <div><span class="confirm-icon">⚠</span>确定要终止该批量计划吗？</div>
+      <div style="color:#909399; font-size:13px; margin-top:12px; padding-left:26px; line-height:1.7;">
+        终止后计划不可见；仅作废<b>未执行</b>任务，已执行任务保留历史、不回退已追加库存。
+      </div>
+    </div>
+    <div class="dlg-foot"><button class="btn">取消</button><button class="btn btn-primary">确定终止</button></div>
+  </div>
+</div>
+
+<!-- ========== D. 执行结果可见-计划详情内明细（对应 §3A.3）========== -->
+<div class="shot" id="shot-d">
+  <div class="cap">入口：查看活动商品 → 批量任务管理 → 计划「详情」→ 计划详情弹窗任务明细（增列执行结果）</div>
+  <div class="dialog">
+    <div class="dlg-head">
+      <div><h3 style="display:inline;">计划详情 - P20260701001</h3></div>
+      <span class="close">×</span>
+    </div>
+    <div class="dlg-body">
+      <table>
+        <thead><tr><th>活动商品</th><th>补充时间</th><th>计划追加量</th><th>实际追加量</th><th>执行状态</th><th>失败原因</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>首重免费寄快递</td><td>2026-07-29 10:00</td><td>100</td><td>100</td><td><span class="tag tag-ok">成功</span></td><td class="muted">—</td><td class="muted">—</td></tr>
+          <tr><td>京东快递月卡</td><td>2026-07-29 10:00</td><td>100</td><td>30</td><td><span class="tag tag-ok">成功</span></td><td>可用库存不足，按剩余追加</td><td class="muted">—</td></tr>
+          <tr><td>中国电信尊享会员</td><td>2026-07-30 10:00</td><td>80</td><td>0</td><td><span class="tag tag-fail">失败</span></td><td>可用库存为 0，不可追加</td><td class="muted">—</td></tr>
+          <tr><td>首重免费寄快递</td><td>2026-07-31 10:00</td><td>100</td><td class="muted">—</td><td><span class="tag tag-wait">待执行</span></td><td class="muted">—</td><td><span class="btn-text">删除</span></td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right; color:#909399; font-size:13px; margin-top:14px;">共 30 条 · 10 条/页 · 1/3 页</div>
+    </div>
+    <div class="dlg-foot"><button class="btn">关闭</button></div>
+  </div>
+</div>
+
+<!-- ========== E. 执行结果-空态（对应 §3A.3）========== -->
+<div class="shot" id="shot-e">
+  <div class="dialog">
+    <div class="dlg-head">
+      <div><h3 style="display:inline;">计划详情 - P20260701002</h3></div>
+      <span class="close">×</span>
+    </div>
+    <div class="dlg-body">
+      <table>
+        <thead><tr><th>活动商品</th><th>补充时间</th><th>计划追加量</th><th>实际追加量</th><th>执行状态</th><th>失败原因</th><th>操作</th></tr></thead>
+      </table>
+      <div class="empty"><div class="ei">▤</div><div>暂无任务</div></div>
+    </div>
+    <div class="dlg-foot"><button class="btn">关闭</button></div>
+  </div>
+</div>
+
+</body>
+</html>

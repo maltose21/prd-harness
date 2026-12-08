@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "metrics_same_order": true,
+  "score_source_consistent": true,
+  "cp_rows": 22,
+  "pending_rules": 1,
+  "folds": [
+    "证据备查 · 22 条(点击展开)",
+    "公式全文(点击展开)"
+  ],
+  "desktop_width": 1440,
+  "narrow_width": 500,
+  "whole_page_horizontal_overflow": false,
+  "md_line_byte_limit": 200,
+  "print_css_checked": true,
+  "paper_pagination_verified": false,
+  "current_prd": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v2.md",
+  "current_prd_sha256": "d31e5f0569b9c55cf050324b78ee9cae6fc400c952f0f3912fa6a83f056b6562",
+  "html_has_no_script_or_remote_assets": true,
+  "knowledge_or_code_changed": false,
+  "recommendation_containers": 7,
+  "root_cause_recommendations": 6,
+  "extra_recommendation_container": "正常认可无需增加确认步骤的说明"
+}

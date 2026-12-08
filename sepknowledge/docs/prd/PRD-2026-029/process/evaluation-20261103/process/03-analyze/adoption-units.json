@@ -1,0 +1,192 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v3.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+  "unit_count": 29,
+  "excluded_non_content_count": 3,
+  "comparison_scale": {
+    "initial_units": 29,
+    "final_units": 39,
+    "initial_bytes": 6342,
+    "final_bytes": 3839,
+    "unit_count_ratio": 1.3448,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 汪贝抵钱：商品查询下发人群信息",
+      "verbatim": true,
+      "final_location": "终版第1行"
+    },
+    {
+      "id": "U002",
+      "snippet": "PRD-2026-029｜v3｜2026-11-03｜待评审",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "## 1. 背景与本期改动",
+      "verbatim": true,
+      "final_location": "终版第5行"
+    },
+    {
+      "id": "U004",
+      "snippet": "商超需要获取活动商品的人群配置信息。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "本期由积分中台补齐商品查询返回内容，供商超使用；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "不新增角标配置、人群匹配或前台展示功能。",
+      "verbatim": true,
+      "final_location": "终版第7行"
+    },
+    {
+      "id": "U007",
+      "snippet": "## 3. 字段与返回规则",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "### 3.1 随活动商品下发人群信息",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "| 编号 | 字段或规则 | 业务含义及来源 | 返回条件、结果与边界 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "| R01 | 商品关联 | 使用查询已有的商户、活动、活动商品关联信息。[from:jd-sep代码推断·C4] [ref:…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "| F1 | 人群限制启用状态 | 取该活动商品的独立人群限制开关。[from:jd-sep代码·C1] | 明确返回开启或关…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "| F2 | 人群包ID集合 | 取该活动商品已保存的包ID，多包用英文逗号分隔。[from:jd-sep代码·C1/C2] …",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "| F3 | 兑换限制类型 | 取已配置的限制类型。[from:jd-sep代码·C1] | 本期只下发人群包限制，不开放预留…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "| F4 | 人群限制方向 | 取已配置的“仅人群包可兑换”或“人群包用户不可兑换”。[from:jd-sep代码·C1；fi…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "| F5 | 不可兑标题 | 取该活动商品既有的不可兑标题。[from:jd-sep代码·C1] [ref:慧记13:23—1…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "| F6 | 不可兑描述 | 取该活动商品既有的不可兑描述。[from:jd-sep代码·C1] [ref:慧记13:23—1…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "| R02 | 共同状态与空值 | 启用状态与五项配置分别读取；原兑换检查关闭时跳过人群限制。[from:jd-sep代码·C…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "| R03 | 启用但配置异常 | 原配置校验可识别缺失、不完整或不可识别内容；它不证明商品查询的失败形式。[from:jd-…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "| R04 | 配置联调前置 | 会议曾提出汪贝需要使用既有人群配置能力，不代表当前已就绪。[ref:慧记24:41—25:3…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "| R05 | 配置更新后的返回时效 | 已取得的商品读取代码存在缓存与回源路径，但尚未取得商超实际查询入口。[from:jd…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "| R06 | 兼容与不变范围 | 本期为返回内容增量，原兑换继续复用既有检查。[from:用户职责纠偏；本期scope-v2…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "## 4. 可执行验收",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "| 编号/对应规则 | 测试条件与动作 | 可观察结果 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "| AC1｜F1—F6、R04 | 准备已成功保存的开启配置：六个不同且合法的人群包ID，标题“标题甲”、描述“描述乙”；从双…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "| AC2｜R01、F4—F6 | 同SKU绑定两个不同活动：甲为“仅人群包可兑换”，乙为“人群包用户不可兑换”，使用不同包I…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "| AC3｜F1、R02 | 分别查询“关闭且残留旧包/文案”和“关闭且无包”的活动商品；空值表示已由双方核定。 | 两者均可…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "| AC4｜R03 | 构造开启但缺失配置的测试数据，再逐项缺失五项之一；一次查询同时包含合法商品与异常商品，按双方已核定失败…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "| AC5｜R06 | 原调用方忽略新增信息，对同一批商品比较改动前后查询；共享活动商品路径覆盖伊藤，并回归原配置保存与兑换检…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "| AC6｜R05 | 双方先确定更新时效、起算点及观察方式；修改包ID、方向、标题和描述后，从核定入口持续查询并记录保存/返…",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

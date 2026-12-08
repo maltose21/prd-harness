@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 购物返积分（G40 删名单批量不可逆无确认）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G40</span>
+    <h1>购物返积分 — 删除名单批量不可逆，无二次确认、不显影响行数</h1>
+    <span class="route">购物返积分 · ActionDialog/index.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：操作语义示意（纯 CSS，非整页真图） -->
+    <div class="proto">
+      <div class="proto-label">页面原型（操作示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 删除名单操作示意，非整页真图 · 聚焦「批量删除」</span>
+        <div class="mock-title">购物返积分 · 名单管理</div>
+        <div class="mock-fld">
+          <label>已勾选 3 条名单</label>
+          <div class="fld" style="padding:0;">
+            <div style="padding:6px 9px; border-bottom:1px solid #eef0f3;">☑ 商品名单 A · 8901234567</div>
+            <div style="padding:6px 9px; border-bottom:1px solid #eef0f3;">☑ 商品名单 B · 8901234568</div>
+            <div style="padding:6px 9px;">☑ 商品名单 C · 8901234569</div>
+          </div>
+        </div>
+        <span class="mock-cta" style="background:#f56c6c;">批量删除</span>
+        <div class="mock-hint">← 点删除直接批量删，无二次确认、不显「将删除 N 条」，删除不可恢复</div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p>真图是本模块的“操作日志”页。实际删名单在本模块弹窗 <code>ActionDialog</code> 里操作：点确定后 <code>handleOk</code> <strong>直接调 <code>delWareList</code> 批量删除</strong>，没有二次确认。<span class="loc">ActionDialog/index.vue:163-186</span></p>
+        <ul>
+          <li><strong>不可逆</strong>：名单删了就没了，不像草稿能撤回。</li>
+          <li><strong>不显影响行数</strong>：点确定前不告诉你“这一下要删多少条”，用户对删除范围毫无感知。</li>
+        </ul>
+        <span class="impact">想删几条，手滑全选点了确定 → 一整批名单瞬间清空、无法恢复，事前连“要删 N 条”都没提示</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>批量不可逆删除必须加 <code>$confirm</code> 二次确认，且<strong>回显“将删除 N 条名单”</strong>，让用户提交前看清删除范围。</p>
+        <div class="fix-box">
+          <div class="std">✓ 建议写法（$confirm 二次确认 + 回显影响行数）</div>
+<pre><span class="c">// 删名单：先弹二次确认并回显条数，再执行</span>
+<span class="k">handleOk</span>() {
+  <span class="k">const</span> n = <span class="k">this</span>.selectedList.length   <span class="c">// 本次要删的条数</span>
+  <span class="k">this</span>.$confirm(
+    <span class="v">`将删除 ${n} 条名单，删除后不可恢复，确认？`</span>,
+    <span class="v">'删除确认'</span>,
+    { <span class="k">type</span>:<span class="v">'warning'</span>, <span class="k">confirmButtonText</span>:<span class="v">'确认删除'</span> })
+    .then(() =&gt; {
+      <span class="k">this</span>.delWareList()          <span class="c">// 确认后才真正调删除</span>
+    })
+    .catch(() =&gt; {})                <span class="c">// 取消则什么都不做</span>
+}</pre>
+        </div>
+        <p style="margin-top:12px;">两点：① 不可逆的批量删除，必须有 <code>$confirm</code> 拦一道，避免手滑即删；② 确认文案带上 <code>${n}</code> 条，把“删多少”摆到用户眼前，这是删名单类操作的通用防呆范式。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

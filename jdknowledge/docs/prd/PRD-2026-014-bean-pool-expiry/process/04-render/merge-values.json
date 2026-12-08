@@ -1,0 +1,16 @@
+{
+  "prd_id": "PRD-2026-014-bean-pool-expiry",
+  "product_net": 100,
+  "process_deduction": 6.0,
+  "net_efficiency_reference": 94.0,
+  "big_evolution_counts": {
+    "once_right": 3
+  },
+  "rows_count": 14,
+  "source_files": [
+    "process-report.md",
+    "process-scored.json",
+    "changepoint-score/scored.json"
+  ],
+  "original_score_inputs_unchanged": true
+}

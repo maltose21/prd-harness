@@ -1,0 +1,92 @@
+[
+  {
+    "rel": "deliver/final.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+    "exists": true,
+    "bytes": 3839,
+    "sha256": "723f8c49444ebe3169d3602df922ec49a6b2810227e4827f3c38ad95f2704f08"
+  },
+  {
+    "rel": "deliver/final.docx",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.docx",
+    "exists": true,
+    "bytes": 13030,
+    "sha256": "2a24b08a62874068db1a2ef64f819878e2cf3a816067fb79d80a5c63c1b7974b"
+  },
+  {
+    "rel": "draft/v3.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v3.md",
+    "exists": true,
+    "bytes": 6342,
+    "sha256": "b165b41bc5723007a87ff6e6acdd56b072653450803d795128a6a4512f5c019e"
+  },
+  {
+    "rel": "draft/v4.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v4.md",
+    "exists": true,
+    "bytes": 6872,
+    "sha256": "4b7f2b67388aace4f64223b1dabf6adc03b9c2f41a5fd858d90edaf30bbd2871"
+  },
+  {
+    "rel": "extract/v2.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/extract/v2.md",
+    "exists": true,
+    "bytes": 4479,
+    "sha256": "dbc366f3b984b205fac861d42a3aa31b0a6a5b7a53d831e901890201676f305f"
+  },
+  {
+    "rel": "process/events.jsonl",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/events.jsonl",
+    "exists": true,
+    "bytes": 11510,
+    "sha256": "474b9a81abd7b922c08cb534d065b20dfa19aac1f9eb417c6d9bcad59974bdcc"
+  },
+  {
+    "rel": "process/knowledge-reads.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/knowledge-reads.md",
+    "exists": false
+  },
+  {
+    "rel": "process/revision-20261103/knowledge-load.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/revision-20261103/knowledge-load.md",
+    "exists": false
+  },
+  {
+    "rel": "draft/review-report-v3.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/review-report-v3.md",
+    "exists": true,
+    "bytes": 32207,
+    "sha256": "ac665c52e096933d3aa0e0371902d863ff53663ad9957e9daee9ce38817a5a0e"
+  },
+  {
+    "rel": "draft/review-report-v4.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/review-report-v4.md",
+    "exists": true,
+    "bytes": 905,
+    "sha256": "49bfb081c0b734a7bfccb2ad9de48a163a516a43e9595efbb6cc3a6648a88768"
+  },
+  {
+    "rel": "deliver/validation-report.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/validation-report.md",
+    "exists": true,
+    "bytes": 3494,
+    "sha256": "791e9a165f80f31bd7a79cf958bcf943bccc3e709b1fe2b71a397493e0e5f9ba"
+  },
+  {
+    "rel": "process/revision-20261103/numbering-fix/verification.json",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/revision-20261103/numbering-fix/verification.json",
+    "exists": true,
+    "bytes": 310,
+    "sha256": "a1997190f3fb42e8954c7766e00d26808ed7121968173c9eb38d81f3628f0a48"
+  },
+  {
+    "rel": "../../../../AGENTS.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/AGENTS.md",
+    "exists": false
+  },
+  {
+    "rel": "../../../../CLAUDE.md",
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/CLAUDE.md",
+    "exists": false
+  }
+]

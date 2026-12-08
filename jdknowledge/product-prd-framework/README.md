@@ -16,7 +16,7 @@
 | 域知识包 | `03_domain_packs/` | 仅建模板和空壳 | P3 填内容本体 |
 | 决策树 | `04_decision_trees/` | 已建骨架 | P3/P4 按域填充 |
 | Golden Case | `05_golden_cases/` | 已建标准 | P4 形成样例 |
-| PRD 模板 | `06_prd_templates/` | 已补 `Claim Ledger` 可溯源结论表 | P3 域化增强、后续 writer 自动填表 |
+| PRD 模板 | `06_prd_templates/` | 现行正文使用 `prd-by-type.md`，证据留在 `process/` | P3 域化增强 |
 | Reviewer | `07_reviewers/` | 已建契约 | P4 填审查规则 |
 | 回归测试 | `08_regression_tests/` | 已建骨架 | P4 接样例与坏例 |
 | 反馈回写 | `09_feedback_loop/` | 已建表头 | 评审后持续维护 |

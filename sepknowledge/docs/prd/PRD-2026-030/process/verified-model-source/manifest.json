@@ -1,0 +1,28 @@
+{
+  "repository": "fin-point-mall",
+  "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+  "date": "2026-10-28",
+  "purpose": "主流程复核成功模型段关键事实；不是完整独立报告或全量语义审核",
+  "files": [
+    {
+      "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/checkhandler/submit/impl/ParamCheckHandler.java",
+      "sha256": "56b7016f3a18f2f11de84b5bdbe2a28198b259db1f61bc2d2b1b90ffa9d12035",
+      "bytes": 8048
+    },
+    {
+      "path": "fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/rights/erp/dataobject/JingBeanCostDetailDTO.java",
+      "sha256": "58cecc898485fb2cbccf24510d1008993ae0231105b8e2e2368eef91c152032e",
+      "bytes": 343
+    },
+    {
+      "path": "fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/rights/erp/dataobject/PromoCostDetailDTO.java",
+      "sha256": "f983acbb6d569be445933629ee302385761bbb32e67c877ff5cb22b03e246b8f",
+      "bytes": 336
+    },
+    {
+      "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "sha256": "663ea55807ef9a40cddc4bea16c562110f6393f613d1b16b82fb7307cc849c5b",
+      "bytes": 47052
+    }
+  ]
+}

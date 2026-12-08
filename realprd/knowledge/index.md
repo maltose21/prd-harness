@@ -12,8 +12,8 @@
 | 跨模块联动规则 | Product | 9 条（XM-1~9） | 2026-06-23 | — | ✅ 有效 |
 | 需求思考因子项 | Product | 67 项 / 17 类 | 2026-06-23 | — | ✅ 有效 |
 | 流程规则库 | Process | 10 文件（维度/类型骨架/质量标准/现状接地等） | 2026-08-18 | 不过期 | ✅ 有效 |
-| PRD 模板 | Process | 5 文件（feature-list/draft/deliver/来源标注/卡片） | 2026-08-20 | 不过期 | ✅ 有效 |
-| 知识元数据 | Meta | 8 文件（图谱/新鲜度/来源注册/冲突/缺口等） | 2026-12-08 | 随知识变更 | ✅ 有效 |
+| PRD 模板 | Process | 8 文件（feature-list/draft/deliver/来源标注/卡片/类型/集成/查找记录） | 2026-08-20 | 不过期 | ✅ 有效 |
+| 知识元数据 | Meta | 9 文件（图谱/新鲜度/来源注册/冲突/缺口/V2迁移记录等） | 2026-12-08 | 随知识变更 | ✅ 有效 |
 | 判断卡 | Judgment | 3 卡 + README | 2026-12-08 | 30天或代码快照变化 | ⚠️ 3/3 仍可能过时（本次补充复核边界，见各卡 frontmatter 与警告） |
 | 业务宪法(Constitution) | Product | 1 份（卡中台，4 类原则） | 2026-06-17 | 不过期 | ✅ 有效 |
 | 术语表 | Product | 58 条 | 2026-07-10 | 不过期 | ✅ 有效 |
@@ -74,6 +74,9 @@
 | Feature List模板 | knowledge/templates/feature-list-template.md | Process | ✅ 已填充 |
 | 溯源标注规范 | knowledge/templates/source-annotations.md | Process | ✅ 已填充 |
 | 知识卡片模板 | knowledge/templates/card-template.md | Process | ✅ 已填充 |
+| 集成模板 | knowledge/templates/integration-template.md | Process | ✅ 已填充 |
+| 按类型PRD模板 | knowledge/templates/prd-by-type.md | Process | ✅ 已填充 |
+| 查找记录模板 | knowledge/templates/source-lookup-record-template.md | Process | ✅ 已填充 |
 | 判断卡索引 | knowledge/judgment-cards/README.md | Judgment | ✅ 已填充 |
 | 判断卡-推档位上浮与赠金 | knowledge/judgment-cards/recommendation-recharge-tiers.md | Judgment | ✅ 已填充 |
 | 判断卡-月卡多单元聚合与次数分配 | knowledge/judgment-cards/monthly-card-multi-unit.md | Judgment | ✅ 已填充 |
@@ -86,6 +89,7 @@
 | 关系类型 | knowledge/_meta/relation-types.yaml | Meta | ✅ 已填充 |
 | Scope过滤日志 | knowledge/_meta/scope-filter-log.md | Meta | ✅ 已填充 |
 | 来源注册表 | knowledge/_meta/source-registry.yaml | Meta | ✅ 已填充 |
+| V2迁移记录 | knowledge/_meta/v2-migration-report.md | Meta | ✅ 已填充 |
 | 代码知识索引 | knowledge/code-context/index.md | Core | ✅ 已填充 |
 | 研发技术文档 | knowledge/code-context/dev-docs/ (10文件) | Core | ✅ 已填充 |
 

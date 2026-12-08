@@ -1,0 +1,15 @@
+{
+  "prd_id": "PRD-2026-029",
+  "date": "2026-11-03",
+  "stage": "current-code-verified-final-reading-exported-review-incomplete",
+  "authorization_source": "extract/original-input.md：用户职责纠偏及重生成请求",
+  "items": [
+    {"requirement": "随活动商品查询返回启用状态、人群包ID、限制类型、限制方向、既有标题和描述", "owner": "积分中台商品查询", "classification": "本方新增", "basis": "用户明确只负责返回人群包ID及对应类型、文案；职责认可不等于业务细则批准", "status": "当前release已核配置源及旧仓soa公开查询转换链；六项下发仍为本期新增规划，未验证线上实现"},
+    {"requirement": "活动商品人群配置及已有兑换资格检查", "owner": "积分中台", "classification": "本方复用", "basis": "本期只补查询返回，不新增配置或兑换逻辑", "status": "已用当前双仓origin/release核字段、枚举、原检查；本期不重设计配置或交易校验"},
+    {"requirement": "商户、活动、活动商品关联与原查询兼容", "owner": "积分中台商品查询", "classification": "本方新增", "basis": "下发内容须与查询商品对应，保留原调用方", "status": "标识与查询入口待核，不仅用SKU关联"},
+    {"requirement": "商超确定接入商品查询入口并使用返回信息", "owner": "商超调用方与积分中台研发", "classification": "外部依赖", "basis": "双方联调输入，未授权设计商超内部实现", "status": "仅保留接入、异常承接和返回时效依赖"},
+    {"requirement": "人群匹配、商品筛选、角标、前台分页及展示回退", "owner": "商超", "classification": "外部依赖", "basis": "用户明确排除角标，本方仅返回人群信息", "status": "不拆为本方功能，不扩写外部规则"}
+  ],
+  "no_changes": ["人群配置", "兑换资格检查", "库存", "积分支付", "业务知识库", "项目技能与模板"],
+  "review_status": "extract/v2.md组合报告已有效L1（见extract-review-check.json）；draft/v3独审未通过，v4复审连接中断；阅读版已按用户要求导出，交付两维启动失败，不认定全流程通过"
+}

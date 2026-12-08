@@ -1,0 +1,44 @@
+[
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/impl/PointGatewayImpl.java",
+    "lines": 215,
+    "sha256": "6475cd6dacd088b418558155e64d683cfca84dc5eef3714685853d197414e7d4"
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/converter/JPeasRequestConverter.java",
+    "lines": 127,
+    "sha256": "5e53ec2aecf3ee4055f33f37f9aa02285ef7bc9d80172f1293d19eb4c6c6ce82"
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/score/gateway/PointGateway.java",
+    "lines": 30,
+    "sha256": "5c59d73145699038f89a60f7376d2c46b4bd5eb5c51211bd2bc40861c163272b"
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/score/dataobject/PointBO.java",
+    "lines": 151,
+    "sha256": "5dd3af1b349d6f8250de9e45bc422553b3998c8c84b9a5ae2a321763cdc5afcc"
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+    "lines": 929,
+    "sha256": "663ea55807ef9a40cddc4bea16c562110f6393f613d1b16b82fb7307cc849c5b"
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/common/ErpOrderHandler.java",
+    "lines": 555,
+    "sha256": "d672ab1b7d079af9faaddf9cc951d39d2448651eafb0c4835399cefdc85ba6f2"
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/po/Exchange.java",
+    "lines": 539,
+    "sha256": "30ef25f17964fb4aee3fd0294de3e126186c9ccbbe2d953f4796375435068ddd"
+  }
+]

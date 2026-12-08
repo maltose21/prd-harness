@@ -1,0 +1,411 @@
+<!-- 真实渲染 · 命中风控后兑换失败结果弹窗(JDDialog) · 文案"请求次数过多，请稍后再试" · type-29真实失败展示位 -->
+<!doctype html>
+<html><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Expires" content="Wed, 26 Feb 1997 09:21:57 GMT">
+    <meta http-equiv="Last-Modified" content="Wed, 26 Feb 1997 09:21:57 GMT">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate,max-age=0,post-check=0, pre-check=0,false">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta name="author" content="m.jd.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1, shrink-to-fit=no">
+    <title>兑换商品详情</title>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="icon" href="data:;base64,=">
+    
+    
+    
+
+    
+    <style>
+      html, body {
+        height: 100%;
+        width: 100%;
+      }
+      body {
+        font-family: "SimHei","Helvetica Neue",Arial,"Droid Sans",sans-serif;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        margin: 0 auto !important;
+        max-width: 750px;
+        overflow: hidden;
+        overflow-y: auto;
+      }
+      * {
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+        -ms-tap-highlight-color: rgba(0, 0, 0, 0);
+        -moz-tap-highlight-color: rgba(0, 0, 0, 0);
+        tap-highlight-color: rgba(0, 0, 0, 0);
+        outline: none;
+      }
+      .loadings-container {
+        display: block;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+      }
+      .loadings-container::after {
+        content: "";
+        display: inline-block;
+        height: 100%;
+        width: 0;
+        vertical-align: middle;
+      }
+      .loading-in{
+        position: relative;
+        text-align: center;
+        z-index: 999;
+        line-height: 1;
+        font-size: 0;
+        display: inline-block;
+
+      }
+      .loading-in-hd{
+        position: relative;
+        display: inline-block;
+        width: .88rem;
+        height: .88rem;
+      }
+      .load-circel{
+        width: .88rem;
+        height: .88rem;
+        display: block;
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsBAMAAADsqkcyAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAASUExURQAAAJmZmZmZmZmZmZmZmZmZmftNTfUAAAAGdFJOUwAd1kJpi0iiYQ8AAAD+SURBVCjPlZLLmoMgDIWT0u617QOMmXYvXvZecD915P1fZUCtCkkXw8IP/u9wOIkBWBbWRMCWIhLwmejZpzFFote6wwPuqNkl2+5C2UGzeY2PwHET58FLq7z7jgIkS4wmCjbLT884b+rlRcbK8Jh5AKa+G7xDDl8eAk7gmnHszIsvAWvoGhGPuYgp4RjKjxj+hWWTUcBYygHLT+UUP8KMaTgJrVI5nIXG3nJQluPKpbMsCvbuU7/Y/LZ+qCbm4e9j7KLMXHj9G+J7u1iFcjTrcQjkVf82s+3Rebtb7zbK7BIcrF7LNubQfzXYXieYVgGd9dZOdjLxv7oZB/X79AeNZB7NdvTHegAAAABJRU5ErkJggg==);
+        background-repeat: no-repeat;
+        background-size: contain;
+        -webkit-animation: roll 0.8s linear infinite;
+        animation: roll 0.8s linear infinite;
+      }
+      .load-logo{
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin-left: -.21rem;
+        margin-top: -.14rem;
+        z-index: 10;
+        display: block;
+        width: .42rem;
+        height: .28rem;
+        background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAOBAMAAAAyKEr9AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAAVUExURQAAAJmZmZmZmZmZmZmZmZmZmZmZmdpm/XsAAAAGdFJOUwBVyoShFMxfo8EAAABbSURBVAjXY2AwSzNgSUtLcmQAAkE3A5YUY6M0VRBHzIAlkYEhKAnBZlATQLDFFBBstgTs7LAErOpZwea4CYDYQskMDMpGSQEsSUpqaQZAK9JcGZiVlFRMGVAAAEKtEXYEpHiNAAAAAElFTkSuQmCC);
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+      .load-text{
+        color: #838689;
+        font-size: .44rem;
+        display: block;
+        padding-top: .4rem;
+      }
+      @-webkit-keyframes roll {
+        0% {
+          -webkit-transform: rotate(0deg);
+        }
+
+        100% {
+          -webkit-transform: rotate(360deg);
+        }
+      }
+      @keyframes roll {
+        0% {
+          transform: rotate(0deg);
+        }
+
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading-more{
+        position: relative;
+        text-align: center;
+        padding: .2rem 0 .4rem;
+        line-height: 1;
+        font-size: 0;
+      }
+      .loading-ani{
+        position: relative;
+      }
+      .loading-no{
+        font-size: .44rem;
+        color: #838689;
+        line-height: .54rem;
+      }
+      .loading-more-l{
+        position: relative;
+        display: inline-block;
+        width: .88rem;
+        height: .88rem;
+      }
+      .loading-more .load-text{
+        display: inline-block;
+        padding-top: 0;
+        vertical-align: .2rem;
+        margin-left: .32rem;
+      }
+      .loading-page{
+        position: fixed;
+        left: 50%;
+        bottom: 4.2rem;
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+        transform: translateX(-50%);
+        text-align: center;
+        line-height: 1;
+        font-size: 0;
+        z-index: 10;
+      }
+      .loading-minipage{
+        position: fixed;
+        left: 50%;
+        bottom: .4rem;
+        -webkit-transform: translateX(-50%);
+        -moz-transform: translateX(-50%);
+        transform: translateX(-50%);
+        text-align: center;
+        line-height: 1;
+        font-size: 0;
+        z-index: 10;
+      }
+      .loading-page-box{
+        height: .8rem;
+        line-height: .8rem;
+        color: #fff;
+        background-color: rgba(0,0,0,.8);
+        font-size: .52rem;
+        padding: 0 .4rem;
+        border-radius: .4rem;
+        font-family: Arial;
+      }
+      .loading-page-box em{
+        margin: 0 2px;
+      }
+    </style>
+    <style>
+      #m_common_content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .product-detail img {
+        width: 100%;
+      }
+    </style>
+    
+
+    
+  <style></style><style>.hide-horizontal-indicator{
+    -webkit-overflow-scrolling: touch;
+    /*padding-bottom: 20px;*/
+}
+.hide-vertical-indicator{
+    -webkit-overflow-scrolling: touch;
+}</style><style>.react-view {
+    position: relative;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    box-sizing: border-box;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-flex-shrink: 0;
+        -ms-flex-negative: 0;
+            flex-shrink: 0;
+    min-width: 0;
+    min-height: 0;
+}
+</style><style>.jd-toast {
+  position: fixed;
+  bottom: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, 50%);
+          transform: translate(-50%, 50%);
+  background-color: rgba(0,0,0,0.5);
+  color: #FFF;
+  text-align: center;
+  border-radius: 4px;
+  padding: 15px 8px;
+  z-index: 1000;
+}
+
+.jd-toast-icon {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+.jd-toast-message {
+  bottom: 20%;
+}
+</style><style>
+  html {
+    font-size: 50px!important;
+  }
+  body {
+    font-size: 14px;
+    margin: 0;
+  }
+  .react-root {
+    position: relative;
+    
+  box-sizing: border-box;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  
+  }
+  .react-root .react-view {
+    position: relative;
+    
+  box-sizing: border-box;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  </style><style>.jdreact-dialog {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+      -ms-flex-align: center;
+          align-items: center;
+  z-index: 999;
+}
+
+.jdreact-dialog-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.jdreact-dialog-body {
+  width: 80%;
+  background-color: #FFF;
+  border: 1px solid #848689;
+  border-radius: 8px;
+}
+.jdreact-dialog-body-scroll {
+  margin-bottom: 200px;
+}</style><style>.jdreact-pop-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, .5);
+  display: none;
+}
+.jdreact-popup-overlay-show {
+  display: block;
+}
+
+@-webkit-keyframes jdreactPopup {
+  from {
+    -webkit-transform: translateY(100%);
+            transform: translateY(100%);
+  }
+  to {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+}
+
+@keyframes jdreactPopup {
+  from {
+    -webkit-transform: translateY(100%);
+            transform: translateY(100%);
+  }
+  to {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+}
+.jdreact-popup-content {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
+  display: none;
+}
+.jdreact-popup-content-show {
+  display: block;
+  -webkit-animation: jdreactPopup 200ms;
+          animation: jdreactPopup 200ms;
+  -webkit-animation-fill-mode: forwards;
+          animation-fill-mode: forwards;
+}
+</style></head>
+
+<body>
+
+  <div id="m_common_header" style="display: none;"></div>
+  <div id="m_common_content" style="height: 812px;"><div id="hello" class="react-view react-root" style="width: 100%; height: 100%;"><div class="react-view" style="flex: 1 1 0%;"><div class="react-view jdrouter-root" style="width: 100%; height: 100%; display: flex;"><div class="react-view" style="flex: 1 1 0%; margin-bottom: 34px; background-color: rgb(246, 246, 246);"><div class="react-view" style="flex: 1 1 0%;"><div class="react-view" style="flex: 1 1 0%;"><div class="react-view scroll-view hide-vertical-indicator" style="overflow: hidden scroll; flex: 1 1 0%; z-index: 0;"><div class="react-view scroll-content-container" style="width: 100%;"><div class="react-view" style="width: 375px;"><div class="react-view" style="width: 375px;"><div class="react-view" style="overflow: hidden; width: 375px; max-width: 450px; height: 375px; max-height: 450px; margin-right: auto; margin-left: auto;"><div class="react-view" style="width: 375px; flex: 1 1 0%; flex-direction: row; transform: translateX(0px);"><div class="react-view" style="background-color: transparent; width: 375px; max-width: 450px; height: 375px; max-height: 450px;"><div class="react-view"><div class="react-view"><img source="[object Object]" placeholder="[object Object]" src="https://storage.360buyimg.com/sep-fe/sep-c/bg-img/deafult-imgs_msk.jpg" style="width: 375px; max-width: 450px; height: 375px; max-height: 450px; position: absolute; top: 0px; left: 0px;"><img source="[object Object]" placeholder="[object Object]" src="https://img10.360buyimg.com/n1/s375x375_//img13.360buyimg.com/imagetools/jfs/t1/79606/35/15229/7050/5dca20caE584fba3b/501a1a8a954e0bd4.png" style="width: 375px; max-width: 450px; height: 375px; max-height: 450px;"></div></div></div></div></div></div><div class="react-view" style="flex-direction: column; flex: 1 1 0%; width: 375px; background-color: rgb(255, 255, 255);"><div class="react-view" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start; padding: 18px 15px 13px; border-style: solid; border-width: 0px 0px 1px; border-color: black black rgba(0, 0, 0, 0.1);"><span numberoflines="2" type="Bold" style="display: inline-block; margin: 0px; padding: 0px; text-align: left; line-height: 20px; font-size: 15px; color: rgb(51, 51, 51); font-weight: bold; overflow: hidden;">PLUS 生活服务权益包·视频会员季卡</span></div><div class="react-view" style="padding: 14px 15px 9px; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;"><div class="react-view" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-end;"><span type="Regular" style="display: inline-block; margin: 0px; padding: 0px; font-size: 26px; color: rgb(240, 37, 15); line-height: 28px;">2999</span><span type="Normal" style="display: inline-block; margin: 0px 0px 2px 4px; padding: 0px; color: rgb(53, 52, 52); font-size: 12px; line-height: 16px;">京豆</span></div></div><div class="react-view" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; font-size: 12px; line-height: 14px; padding-right: 15px; padding-left: 15px; padding-bottom: 18px; color: rgb(132, 132, 132);"><div class="react-view" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center;"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; font-size: 12px; line-height: 14px; color: rgb(132, 132, 132);">距本场结束</span><div class="react-view" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center;"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; font-size: 12px; line-height: 14px; color: rgb(240, 37, 15);">7</span><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; font-size: 12px; line-height: 14px; color: rgb(132, 132, 132);">天</span></div></div></div></div><div class="react-view" style="display: flex; flex-direction: column; width: 375px; padding: 15px; margin-top: 10px; background-color: rgb(255, 255, 255);"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; font-size: 12px; color: rgb(146, 146, 146); line-height: 14px;">活动规则</span><div class="react-view" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start; margin-top: 10px;"><span numberoflines="10" type="Normal" style="display: -webkit-box; margin: 0px; padding: 0px; width: 100%; text-align: left; line-height: 14px; font-size: 12px; color: rgb(46, 45, 45); overflow: hidden; text-overflow: ellipsis; overflow-wrap: break-word; -webkit-line-clamp: 10; -webkit-box-orient: vertical; max-height: 140px; white-space: normal;">1. 本权益为 PLUS 会员专享；2. 每人限兑 1 次；3. 兑换后不支持退换。</span></div></div></div></div></div><div class="react-view" style="flex-shrink: 0; background-color: rgb(255, 255, 255);"><div class="react-view"><div class="react-view" style="width: 340px; height: 40px; margin-bottom: 5px; margin-right: auto; margin-left: auto; border-radius: 20px; background-color: rgb(240, 37, 15); justify-content: center; align-items: center;"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; color: rgb(255, 255, 255); font-size: 16px; line-height: 19.2px;">立即兑换</span></div></div></div><div class="react-view"><div class="react-view modal jdreact-dialog"><div class="jdreact-dialog-overlay"></div><div class="react-view jdreact-dialog-body" style="border-width: 0.333333px;"><div class="react-view" style="align-items: center; justify-content: center; padding: 20px 10px;"><div class="react-view"><img source="[object Object]" placeholder="[object Object]" src="https://img13.360buyimg.com/imagetools/jfs/t1/79606/35/15229/7050/5dca20caE584fba3b/501a1a8a954e0bd4.png" style="width: 40px; height: 40px; margin-bottom: 15px;"></div><span type="regular" style="display: inline-block; margin: 0px; padding: 0px; font-size: 16px; color: rgb(0, 0, 0); line-height: 19.2px;">提交兑换失败</span><div class="react-view" style="flex-direction: row; margin-top: 20px;"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px 20px; font-size: 14px; color: rgb(134, 134, 134); line-height: 16.8px;">请求次数过多，请稍后再试</span></div><div class="react-view" style="flex-direction: row; margin-top: 25px;"><div class="react-view"><div class="react-view" style="width: 150px; height: 45px; border-style: solid; border-width: 1px; border-color: rgb(171, 171, 171); border-radius: 1000px; align-items: center; justify-content: center;"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; font-size: 14px; color: rgb(46, 45, 45); line-height: 16.8px;">查看其它兑换商品</span></div></div></div></div></div></div></div><div class="jdreact-popup-window"><div class="jdreact-pop-overlay"></div><div class="jdreact-popup-content" style="max-height: 550px;"><div class="react-view" style="height: 550px; border-top-left-radius: 10px; border-top-right-radius: 10px; background-color: rgb(255, 255, 255); padding-right: 10px; padding-left: 10px;"><div class="react-view" style="width: 100%; height: 494px;"><div class="react-view" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 500; padding-bottom: 20px; padding-top: 20px; padding-left: 10px;"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; line-height: 19.2px;">可核销地点</span><div class="react-view"><div class="react-view"><img source="[object Object]" placeholder="[object Object]" src="https://m.360buyimg.com/mobilecal/jfs/t1/11024/18/9302/599/5c77504cE2813f72d/719fd17b64d4fd31.png" style="width: 12px; height: 12px; padding: 7.5px 18px;"></div></div></div><div class="react-view" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding-bottom: 10px; padding-right: 10px; padding-left: 10px;"><div class="react-view" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: center; width: calc(100% - 60px); background-color: rgb(246, 246, 246); border-radius: 15px;"><img source="https://storage.360buyimg.com/sep-fe/sep-c/icons/search.png" placeholder="[object Object]" src="https://storage.360buyimg.com/sep-fe/sep-c/icons/search.png" style="width: 15px; height: 15px; padding-right: 15px; padding-left: 15px;"><input placeholder="门店名称或地址" type="text" value="" style="appearance: none; background-color: transparent; border-color: black; border-width: 0px; box-sizing: border-box; color: inherit; font: inherit; padding: 0px; height: 30px; width: 100%; text-align: left;"></div><div class="react-view"><span type="Normal" style="display: inline-block; margin: 0px; padding: 0px; width: 60px; height: 30px; line-height: 30px; text-align: center;">搜索</span></div></div><div class="react-view" style="height: 380px; overflow-y: scroll; padding-right: 10px; padding-left: 10px;"></div></div></div></div></div></div></div></div></div></div></div></div>
+  <div id="m_common_bottom"></div>
+
+
+  
+
+  
+
+  
+  
+  
+  
+  <!-- 烛龙监控 -->
+  <!-- 新 jssdk 的 注册code：a6ce6079-f04e-4cfe-8b76-a6f4cfe723e2   -->
+  
+  
+  <!-- 烛龙监控 end -->
+  <!-- 白屏监控 -->
+  
+  
+  <!-- 白屏监控 end -->
+  <!-- PLUS订单详情地址存至oss方便改链接- PLUS兑换成功跳转他们自己的成功页，不使用我们这里了 -->
+  <!-- <script src="https://storage.360buyimg.com/sep-fe/sep-c/js/PlusOrderDetailUrl.js"></script> -->
+
+
+
+<div data-proto-note="1" style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 2147483647; background: rgb(17, 17, 17); color: rgb(153, 255, 238); font: 11px / 1.5 -apple-system, PingFangSC, sans-serif; padding: 4px 8px; opacity: 0.92;">真实渲染 · 命中风控后兑换失败结果弹窗(JDDialog) · 文案"请求次数过多，请稍后再试" · type-29真实失败展示位</div></body></html>

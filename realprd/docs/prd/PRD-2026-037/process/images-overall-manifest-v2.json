@@ -1,0 +1,46 @@
+[
+  {
+    "file_id": "41N4m82LTYbXcoPXClfC",
+    "node_id": "o7t9ea",
+    "url_from_current_node": "https://apijoyspace.jd.com/v1/files/41N4m82LTYbXcoPXClfC/link",
+    "local_path": "materials/images-2026-11-04/41N4m82LTYbXcoPXClfC/original.png",
+    "size": [
+      3418,
+      1876
+    ],
+    "sha256": "13fa945f01c32324bad2819ffdb6d94f7e295c0d185b3b0e935a4cc40e2ea4eb"
+  },
+  {
+    "file_id": "47N61iJ0fl49C8TGFNy6",
+    "node_id": "5Waa7U",
+    "url_from_current_node": "https://apijoyspace.jd.com/v1/files/47N61iJ0fl49C8TGFNy6/link",
+    "local_path": "materials/images-2026-11-04/47N61iJ0fl49C8TGFNy6/original.png",
+    "size": [
+      6547,
+      2045
+    ],
+    "sha256": "d8702c22448d6c5592a3ea1cd34bd114957e174aa22ffca62f461bf6a66ea42f"
+  },
+  {
+    "file_id": "deHrbGFJj6nrtxfFSgJJ",
+    "node_id": "dwvGQE",
+    "url_from_current_node": "https://apijoyspace.jd.com/v1/files/deHrbGFJj6nrtxfFSgJJ/link",
+    "local_path": "materials/images-2026-11-04/deHrbGFJj6nrtxfFSgJJ/original.png",
+    "size": [
+      2066,
+      360
+    ],
+    "sha256": "5ce7f9daa21897830c57a755879b7401492107b73b9c6b2fc0bfff4402f85708"
+  },
+  {
+    "file_id": "dqav7LyU7WiT15gUnJWz",
+    "node_id": "CKKbBb",
+    "url_from_current_node": "https://apijoyspace.jd.com/v1/files/dqav7LyU7WiT15gUnJWz/link",
+    "local_path": "materials/images-2026-11-04/dqav7LyU7WiT15gUnJWz/original.png",
+    "size": [
+      1242,
+      2688
+    ],
+    "sha256": "1a066cd797fe888df44b53be33cc48b7682c732b28aebdcf456ad2eefa106901"
+  }
+]

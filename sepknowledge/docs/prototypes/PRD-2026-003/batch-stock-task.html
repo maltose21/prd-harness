@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!--
+  PRD-2026-003 原型 · 活动商品追加库存任务批量设置
+  真图对照 docs/prototypes/real-shop/06-活动管理(旧).png（视觉标尺）
+  样式取自真实 design-tokens（主蓝 #35a7ff / 苹方 / 表头 #7C8394 / 品牌红 #F0250B）
+  字段来源：活动商品表格列 + 现状"设置库存任务"弹窗字段（均代码核实，见 PRD §3A）
+  数据为示例。⚠️[推断] 标注的为原型演示补充、非代码确认。
+-->
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>追加库存任务批量设置·原型</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFangSC-Regular,"PingFang SC",Helvetica,Arial,sans-serif;background:rgba(248,248,248,1);color:#333;font-size:14px}
+.app{display:flex;min-height:100vh}
+.nav{width:150px;background:#fff;border-right:1px solid #e3e3e3;flex-shrink:0}
+.nav .logo{padding:16px;font-size:15px;font-weight:bold;color:#F0250B}
+.nav .item{padding:12px 16px;color:#464c5b;cursor:pointer;font-size:14px}
+.nav .item.active{color:#35a7ff;background:#ecf5ff}
+.main{flex:1}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#f5f7fa;font-size:18px;font-weight:bold;color:#464c5b}
+.header .u{font-size:13px;font-weight:normal}.header .u b{color:#333;font-weight:normal}.header .u span{color:#35a7ff;cursor:pointer}
+.content{padding:24px 30px}
+.title{font-size:18px;font-weight:600;color:#231818;border-left:4px solid #35a7ff;padding-left:10px;margin-bottom:20px;line-height:20px}
+.crumb{font-size:13px;color:#909399;margin-bottom:16px}.crumb b{color:#35a7ff;cursor:pointer;font-weight:normal}
+.card{background:#fff;border-radius:2px;padding:20px 20px 4px;margin-bottom:16px}
+.query-form{display:flex;flex-wrap:wrap}
+.field{display:flex;align-items:center;margin-right:24px;margin-bottom:18px}
+.field>label{width:90px;text-align:right;padding-right:12px;font-size:12px;color:#333;flex-shrink:0}
+.inp,.sel{width:224px;height:32px;padding:0 12px;border:1px solid #DCDFE6;border-radius:4px;font-size:13px;color:#333;background:#fff;outline:none}
+.inp.sm{width:150px}.inp.xs{width:90px}
+.inp:focus,.sel:focus{border-color:#35a7ff}
+.row-center{display:flex;justify-content:center;gap:12px;padding-bottom:16px;background:#fff}
+.btn{height:32px;padding:0 16px;border-radius:4px;font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:4px}
+.btn.primary{background:#35a7ff;color:#fff}.btn.primary:hover{background:#5cb6ff}
+.btn.plain{background:#fff;color:#606266;border-color:#DCDFE6}.btn.plain:hover{color:#35a7ff;border-color:#c6e2ff}
+.btn.disabled{background:#a0cfff;color:#fff;cursor:not-allowed}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+.toolbar{display:flex;gap:12px;margin:16px 0;align-items:center}
+.toolbar .sel-tip{font-size:12px;color:#909399;margin-left:4px}
+.table-wrap{background:#fff;border-radius:2px}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:12px;color:#7C8394;background:#F2F4F9;border-top:1px solid #DBDEE7;border-bottom:1px solid #DBDEE7;padding:9px 6px;text-align:center;font-weight:normal;white-space:nowrap}
+tbody td{font-size:12px;color:#272831;border-bottom:1px solid #f0f2f5;padding:12px 6px;text-align:center}
+tbody tr:hover{background:#f5faff}
+.link{color:#35a7ff;cursor:pointer;margin:0 4px}.link.red{color:#F0250B}.link.gray{color:#c0c4cc;cursor:not-allowed}
+.gear{display:inline-flex;align-items:center;gap:3px;color:#35a7ff;cursor:pointer}
+.stock-cell{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.q{display:inline-flex;width:13px;height:13px;border:1px solid #c0c4cc;border-radius:50%;color:#c0c4cc;font-size:10px;align-items:center;justify-content:center;cursor:help;margin-left:2px}
+.st-wait{color:#E6A23C}.st-done{color:#5FAF02}.st-fail{color:#F0250B}.st-void{color:#909399;text-decoration:line-through}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
+.badge.b1{background:#fdf6ec;color:#E6A23C}.badge.b2{background:#f0f9eb;color:#5FAF02}.badge.b3{background:#fef0f0;color:#F0250B}.badge.b4{background:#f4f4f5;color:#909399}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:16px;font-size:13px;color:#606266}
+.pg{min-width:28px;height:28px;padding:0 8px;border:none;border-radius:4px;background:#f4f4f5;color:#606266;cursor:pointer}
+.pg.active{background:#35a7ff;color:#fff}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:99}
+.mask.show{display:flex}
+.dialog{background:#fff;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.15);max-height:86vh;overflow:auto}
+.dialog.w420{width:420px}.dialog.w560{width:560px}.dialog.w720{width:760px}
+.dialog .dh{padding:16px 20px;font-size:16px;color:#303133;font-weight:600;border-bottom:1px solid #f0f2f5;display:flex;justify-content:space-between}
+.dialog .dh .sub{font-size:12px;color:#909399;font-weight:normal}
+.dialog .db{padding:20px;font-size:14px;color:#606266;line-height:1.7}
+.dialog .df{padding:12px 20px 20px;text-align:right}
+.form-row{display:flex;align-items:center;margin-bottom:18px}
+.form-row>label{width:110px;text-align:right;padding-right:12px;font-size:13px;color:#333;flex-shrink:0}
+.form-row>label i{color:#F0250B;font-style:normal;margin-right:2px}
+.sel-goods-box{border:1px solid #ebeef5;border-radius:4px;padding:10px;background:#fafafa;max-height:120px;overflow:auto}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#ecf5ff;color:#35a7ff;border:1px solid #d9ecff;border-radius:4px;padding:2px 8px;margin:3px;font-size:12px}
+.chip x{cursor:pointer;font-style:normal;color:#8cc5ff}.chip x:hover{color:#F0250B}
+.est{font-size:13px;color:#5FAF02;margin-left:110px;margin-bottom:14px}.est.over{color:#F0250B}
+.result-sum{font-size:14px;margin-bottom:14px}.result-sum b{color:#5FAF02;font-size:18px}
+.result-sum .fail{color:#F0250B}
+.tips{background:#f4f4f5;border-radius:4px;padding:10px 14px;font-size:12px;color:#909399;line-height:1.6;margin-top:8px}
+.filter-bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.batch-row{background:#f9fcff}
+</style></head>
+<body>
+<div class="app">
+  <nav class="nav">
+    <div class="logo">积分商城·商家</div>
+    <div class="item">商品管理</div>
+    <div class="item">数据中心</div>
+    <div class="item active">活动管理</div>
+    <div class="item">订单管理</div>
+    <div class="item">商家管理</div>
+  </nav>
+  <div class="main">
+    <div class="header"><span>活动管理</span><span class="u"><b>京东健康</b> <span>切换</span></span></div>
+    <div class="content">
+
+      <!-- ============ 页面①：活动商品表格（批量入口所在） ============ -->
+      <div id="page-goods">
+        <div class="crumb"><b>活动管理</b> / 活动 8801 · 查看活动商品</div>
+        <div class="title">活动商品 — 追加库存任务批量设置</div>
+
+        <div class="toolbar">
+          <button class="btn primary" id="batchBtn" onclick="openBatch()">批量设置库存任务</button>
+          <button class="btn plain" onclick="alert('演示：单个入口＝点某行「活动库存」列的齿轮，弹现状「设置库存任务」窗')">查看某商品任务</button>
+          <span class="sel-tip" id="selTip">未选择商品</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:40px"><input type="checkbox" id="checkAll" onclick="toggleAll(this)"></th>
+              <th>ID</th><th>SKUID</th><th>商品名称</th><th>活动ID</th><th>兑换积分</th>
+              <th>已兑数量</th><th>活动库存<span class="q">?</span></th><th>兑换状态</th><th>操作</th>
+            </tr></thead>
+            <tbody id="goodsBody">
+              <!-- 行由 JS 渲染 -->
+            </tbody>
+          </table>
+          <div class="pager"><span>共 36 条</span><button class="pg">‹</button><button class="pg active">1</button><button class="pg">2</button><button class="pg">3</button><button class="pg">›</button></div>
+        </div>
+
+        <div class="tips">
+          说明：本表来自现状「查看活动商品」弹窗内的活动商品表格（真实列：ID/SKUID/商品名称/活动ID/兑换积分/活动金额/已兑数量/活动库存/兑换状态/权重）。
+          现状每行「活动库存」列的齿轮按钮进入单条「设置库存任务」弹窗；本需求在表格工具栏新增【批量设置库存任务】，复用已有的多选能力。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ 弹窗②：批量设置库存任务（批量创建） ============ -->
+<div class="mask" id="batchDialog">
+  <div class="dialog w560">
+    <div class="dh"><span>批量设置库存任务</span><span class="sub">为选中的多个活动商品，按日期范围×每日时刻批量创建追加库存任务</span></div>
+    <div class="db">
+      <div class="form-row" style="align-items:flex-start">
+        <label>已选商品</label>
+        <div style="flex:1">
+          <div class="sel-goods-box" id="chipBox"></div>
+          <div style="font-size:12px;color:#909399;margin-top:4px">共 <b id="chipCount">0</b> 个商品；可点 × 移除</div>
+        </div>
+      </div>
+      <div class="form-row"><label><i>*</i>日期范围</label>
+        <input class="inp sm" type="date" id="dStart" onchange="calcEst()"> <span style="margin:0 8px;color:#999">至</span> <input class="inp sm" type="date" id="dEnd" onchange="calcEst()">
+      </div>
+      <div class="form-row"><label><i>*</i>每日时刻</label><input class="inp sm" type="time" value="10:00"></div>
+      <div class="form-row"><label><i>*</i>每日追加量</label><input class="inp xs" type="number" value="50" min="1" onchange="calcEst()"> <span style="margin-left:8px;color:#606266">件</span></div>
+      <div class="est" id="estLine">请选择日期范围以预估任务数</div>
+      <div class="tips">
+        · 起始日不早于<b>次日</b>（当日不可选）；当日紧急补货请用单个商品的设置入口。<br>
+        · 每个商品按各自「活动可兑时间窗」截断日期，窗外日期不建任务。<br>
+        · 部分商品不合格（已下架/活动结束/该时刻已有任务）时，合格的照常创建，不合格的进失败清单。<br>
+        · 单次展开总条数上限 2000 条（= 天数 × 商品数），超出请收窄。
+      </div>
+    </div>
+    <div class="df"><button class="btn plain" onclick="closeMask('batchDialog')">取消</button> <button class="btn primary" onclick="submitBatch()">提交</button></div>
+  </div>
+</div>
+
+<!-- ============ 弹窗③：提交结果反馈 ============ -->
+<div class="mask" id="resultDialog">
+  <div class="dialog w560">
+    <div class="dh"><span>批量创建结果</span></div>
+    <div class="db">
+      <div class="result-sum">成功创建 <b id="okCount">0</b> 条任务；<span class="fail">失败 <b id="failCount">0</b> 个商品</span></div>
+      <div style="font-size:13px;color:#606266;margin-bottom:6px">失败清单：</div>
+      <div class="table-wrap" style="border:1px solid #f0f2f5">
+        <table><thead><tr><th>商品</th><th>跳过原因</th></tr></thead><tbody id="failBody"></tbody></table>
+      </div>
+      <div class="tips">已成功创建的任务相互独立，不因失败项回滚。可在下方「库存任务列表」按批次查看与撤销。</div>
+    </div>
+    <div class="df"><button class="btn plain" onclick="closeMask('resultDialog')">关闭</button> <button class="btn primary" onclick="closeMask('resultDialog');openTaskList()">查看任务列表</button></div>
+  </div>
+</div>
+
+<!-- ============ 弹窗④：库存任务列表（批次管理 + 执行日志 合并） ============ -->
+<div class="mask" id="taskDialog">
+  <div class="dialog w720">
+    <div class="dh"><span>库存任务列表</span><span class="sub">批次管理 + 执行结果，合并在一个视图</span></div>
+    <div class="db">
+      <div class="filter-bar">
+        <select class="sel" style="width:180px"><option>全部批次</option><option>批次 B20260722-01（本次）</option><option>单条任务（无批次）</option></select>
+        <select class="sel" style="width:140px" id="stFilter" onchange="renderTasks()"><option value="">全部状态</option><option value="wait">待执行</option><option value="done">已执行</option><option value="fail">执行失败</option><option value="void">已作废</option></select>
+        <button class="btn plain sm" onclick="alert('演示：可筛「执行失败/待执行」快速发现漏补的任务')">筛异常</button>
+        <span style="flex:1"></span>
+        <button class="btn plain sm" onclick="voidBatch()">撤销本批次</button>
+      </div>
+      <div class="table-wrap" style="border:1px solid #f0f2f5">
+        <table>
+          <thead><tr>
+            <th>批次</th><th>商品</th><th>计划时刻</th><th>计划量</th><th>实际补入</th><th>状态</th><th>失败/截断原因</th><th>操作</th>
+          </tr></thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+      </div>
+      <div class="tips">
+        · <b>实际补入</b>可能小于计划量：到点按「当时可分配库存额度」截断（如设定 100、可用 60 则补 60）。<br>
+        · <b>撤销</b>仅停止未来执行、<b>不回滚</b>已补入的库存；已执行任务撤销后已加库存保留。<br>
+        · ⚠️ 到点时刻已过仍为「待执行/失败」的任务需关注（可能漏补），建议配合监控告警。
+      </div>
+    </div>
+    <div class="df"><button class="btn primary" onclick="closeMask('taskDialog')">关闭</button></div>
+  </div>
+</div>
+
+<!-- 通用二次确认 -->
+<div class="mask" id="confirmDialog">
+  <div class="dialog w420">
+    <div class="dh"><span>提示</span></div>
+    <div class="db" id="confirmText"></div>
+    <div class="df"><button class="btn plain" onclick="closeMask('confirmDialog')">取消</button> <button class="btn primary" onclick="doConfirm()">确定</button></div>
+  </div>
+</div>
+
+<script>
+// ===== 活动商品示例数据（列来自真实 GoodTable） =====
+var GOODS=[
+  {id:'2201',sku:'100012043210',name:'京东健康 维C泡腾片家庭装',act:'8801',pt:'1200',sold:320,stock:180,st:'兑换中',stStatus:'on',win:'活动至 2026-06-30'},
+  {id:'2202',sku:'100008374512',name:'京东健康 血压计臂式',act:'8801',pt:'8800',sold:96,stock:24,st:'兑换中',stStatus:'on',win:'活动至 2026-07-31'},
+  {id:'2203',sku:'—',name:'100京豆兑换券',act:'8801',pt:'100',sold:8650,stock:99999,st:'兑换中',stStatus:'on',win:'活动至 2026-08-31'},
+  {id:'2204',sku:'100019283746',name:'健康礼盒 中秋限定',act:'8801',pt:'5000',sold:412,stock:0,st:'已下架',stStatus:'off',win:'已下架'},
+  {id:'2205',sku:'CObiz-7781',name:'满200减20 健康品类券',act:'8801',pt:'200',sold:233,stock:760,st:'兑换中',stStatus:'on',win:'活动至 2026-06-25'}
+];
+var selected={};
+function renderGoods(){
+  var h='';
+  GOODS.forEach(function(g){
+    h+='<tr><td><input type="checkbox" data-id="'+g.id+'" '+(selected[g.id]?'checked':'')+' onclick="pick(\''+g.id+'\',this)"></td>'
+      +'<td>'+g.id+'</td><td>'+g.sku+'</td><td style="text-align:left;padding-left:12px">'+g.name+'</td><td>'+g.act+'</td><td>'+g.pt+'</td><td>'+g.sold+'</td>'
+      +'<td><span class="stock-cell">'+g.stock+' <span class="gear" title="设置库存任务" onclick="alert(\'演示：现状单条入口——弹「设置库存任务」窗\')">⚙</span></span></td>'
+      +'<td class="'+(g.stStatus=='on'?'st-done':'st-void')+'">'+g.st+'</td>'
+      +'<td><a class="link">编辑</a><a class="link">权重</a></td></tr>';
+  });
+  document.getElementById('goodsBody').innerHTML=h;
+}
+function pick(id,el){ if(el.checked)selected[id]=1; else delete selected[id]; refreshSel(); }
+function toggleAll(el){ GOODS.forEach(function(g){ if(el.checked)selected[g.id]=1; else delete selected[g.id]; }); renderGoods(); refreshSel(); }
+function refreshSel(){
+  var n=Object.keys(selected).length;
+  document.getElementById('selTip').innerText = n? ('已选 '+n+' 个商品') : '未选择商品';
+  var b=document.getElementById('batchBtn'); if(n)b.classList.remove('disabled'); else b.classList.add('disabled');
+}
+// ===== 批量弹窗 =====
+function openBatch(){
+  var ids=Object.keys(selected);
+  if(!ids.length){ alert('请先在表格里勾选至少一个活动商品'); return; }
+  var box='';
+  ids.forEach(function(id){ var g=GOODS.find(x=>x.id==id); box+='<span class="chip">'+g.name+' <x onclick="unchip(\''+id+'\')">×</x></span>'; });
+  document.getElementById('chipBox').innerHTML=box;
+  document.getElementById('chipCount').innerText=ids.length;
+  // 默认次日
+  var t=new Date(); t.setDate(t.getDate()+1); var iso=t.toISOString().slice(0,10);
+  document.getElementById('dStart').value=iso; document.getElementById('dStart').min=iso;
+  var e=new Date(); e.setDate(e.getDate()+5); document.getElementById('dEnd').value=e.toISOString().slice(0,10);
+  calcEst();
+  document.getElementById('batchDialog').classList.add('show');
+}
+function unchip(id){ delete selected[id]; renderGoods(); refreshSel(); openBatch(); }
+function calcEst(){
+  var s=document.getElementById('dStart').value, e=document.getElementById('dEnd').value;
+  var n=Object.keys(selected).length;
+  var line=document.getElementById('estLine');
+  if(!s||!e||n==0){ line.className='est'; line.innerText='请选择日期范围以预估任务数'; return; }
+  var days=Math.floor((new Date(e)-new Date(s))/86400000)+1;
+  if(days<=0){ line.className='est over'; line.innerText='结束日不能早于起始日'; return; }
+  var total=days*n;
+  if(total>2000){ line.className='est over'; line.innerText='预估生成 '+total+' 条，超过上限 2000 条，请收窄日期范围或减少商品'; }
+  else{ line.className='est'; line.innerText='预估生成约 '+total+' 条任务（'+days+' 天 × '+n+' 商品）'; }
+}
+// ===== 提交 → 结果（示例逻辑：下架/已过窗的商品进失败清单） =====
+function submitBatch(){
+  var ids=Object.keys(selected); var ok=0, fails=[];
+  var days=Math.floor((new Date(document.getElementById('dEnd').value)-new Date(document.getElementById('dStart').value))/86400000)+1;
+  ids.forEach(function(id){
+    var g=GOODS.find(x=>x.id==id);
+    if(g.stStatus=='off'){ fails.push([g.name,'商品已下架']); }
+    else if(g.id=='2205'){ fails.push([g.name,'活动可兑时间窗与所选日期无交集（活动至 6/25）']); }
+    else if(g.id=='2202'){ ok+=Math.max(1,days-1); } // 截断示意
+    else { ok+=days; }
+  });
+  document.getElementById('okCount').innerText=ok;
+  document.getElementById('failCount').innerText=fails.length;
+  document.getElementById('failBody').innerHTML = fails.length? fails.map(f=>'<tr><td>'+f[0]+'</td><td style="color:#F0250B">'+f[1]+'</td></tr>').join('') : '<tr><td colspan="2" style="color:#909399">无失败项</td></tr>';
+  closeMask('batchDialog');
+  document.getElementById('resultDialog').classList.add('show');
+}
+// ===== 任务列表（批次+执行日志） =====
+var TASKS=[
+  {b:'B20260722-01',g:'京东健康 维C泡腾片家庭装',t:'2026-07-22 10:00',plan:50,real:50,st:'done'},
+  {b:'B20260722-01',g:'京东健康 维C泡腾片家庭装',t:'2026-07-23 10:00',plan:50,real:30,st:'done',reason:'实际补入 30，设定 50，受可用额度限制'},
+  {b:'B20260722-01',g:'京东健康 维C泡腾片家庭装',t:'2026-07-24 10:00',plan:50,real:'—',st:'wait'},
+  {b:'B20260722-01',g:'京东健康 血压计臂式',t:'2026-07-22 10:00',plan:50,real:0,st:'fail',reason:'可用库存为 0，未补入'},
+  {b:'B20260722-01',g:'100京豆兑换券',t:'2026-07-22 10:00',plan:50,real:50,st:'done'}
+];
+var ST_MAP={wait:['待执行','badge b1'],done:['已执行','badge b2'],fail:['执行失败','badge b3'],void:['已作废','badge b4']};
+function renderTasks(){
+  var f=document.getElementById('stFilter').value;
+  var h='';
+  TASKS.forEach(function(t,i){
+    if(f&&t.st!=f) return;
+    var canVoid = t.st=='wait';
+    h+='<tr class="batch-row"><td>'+t.b+'</td><td style="text-align:left;padding-left:12px">'+t.g+'</td><td>'+t.t+'</td><td>'+t.plan+'</td>'
+      +'<td>'+(t.real===''?'—':t.real)+'</td>'
+      +'<td><span class="'+ST_MAP[t.st][1]+'">'+ST_MAP[t.st][0]+'</span></td>'
+      +'<td style="color:#F0250B;text-align:left;padding-left:8px;font-size:11px">'+(t.reason||'')+'</td>'
+      +'<td>'+(canVoid?'<a class="link red" onclick="voidOne('+i+')">撤销</a>':'<a class="link gray" title="仅未执行任务可撤销">撤销</a>')+'</td></tr>';
+  });
+  document.getElementById('taskBody').innerHTML=h||'<tr><td colspan="8" style="color:#909399;padding:20px">暂无库存任务</td></tr>';
+}
+function openTaskList(){ renderTasks(); document.getElementById('taskDialog').classList.add('show'); }
+function voidOne(i){ askConfirm('确定撤销该条待执行任务吗？撤销仅停止未来执行，不影响已补入的库存。', function(){ TASKS[i].st='void'; renderTasks(); }); }
+function voidBatch(){ askConfirm('确定撤销本批次全部「待执行」任务吗？<br>撤销仅停止未来执行，<b>已补入的库存不会扣回</b>。', function(){ TASKS.forEach(t=>{ if(t.st=='wait')t.st='void'; }); renderTasks(); }); }
+// ===== 通用 =====
+var _cb=null;
+function askConfirm(html,cb){ document.getElementById('confirmText').innerHTML=html; _cb=cb; document.getElementById('confirmDialog').classList.add('show'); }
+function doConfirm(){ closeMask('confirmDialog'); if(_cb)_cb(); _cb=null; }
+function closeMask(id){ document.getElementById(id).classList.remove('show'); }
+// init
+renderGoods(); refreshSel();
+</script>
+</body></html>

@@ -1,0 +1,667 @@
+{
+  "checks": {
+    "五条规则连续编号且顺序正确": true,
+    "主结构无余额分组": true,
+    "余额仅在各条命中条件内": true,
+    "流程图无余额主分叉": true,
+    "七张图六处红字及本地引用存在": true,
+    "暂缓项不参与查询": true,
+    "接口暂定和真实冲突仍保留": true,
+    "不把缺口写成已解决": true,
+    "既有明确命中结果的重排等价": true
+  },
+  "stats": {
+    "checks_passed": 9,
+    "checks_total": 9,
+    "equivalent_cases": 64,
+    "case_total": 64,
+    "md_lines": 84,
+    "md_bytes": 8189,
+    "md_sha256": "0200cfc02eaa813bad8271739f5700ac0d53128c77ddfdb513d3dae476097281",
+    "html_bytes": 15011,
+    "html_sha256": "c7db797cf9aabff9e8d26ea66d5c72e28b894057241f5f6acc0f991222099154"
+  },
+  "equivalence_scope": "在资产提醒命中和普通活动可用布尔结果已明确的前提下验证表达重排；不是生产代码测试，不解决时间／金额／资格／异常的未定口径",
+  "cases": [
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "无权益",
+      "v6": "无权益",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "普通充赠",
+      "v6": "普通充赠",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "无权益",
+      "v6": "无权益",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "普通充赠",
+      "v6": "普通充赠",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "无权益",
+      "v6": "无权益",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "普通充赠",
+      "v6": "普通充赠",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "无权益",
+      "v6": "无权益",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "普通充赠",
+      "v6": "普通充赠",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "余额待使用",
+      "v6": "余额待使用",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "余额待使用",
+      "v6": "余额待使用",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "新到账",
+      "v6": "新到账",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "新到账",
+      "v6": "新到账",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 0.5,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "余额待使用",
+      "v6": "余额待使用",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "余额待使用",
+      "v6": "余额待使用",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "新到账",
+      "v6": "新到账",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "新到账",
+      "v6": "新到账",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 1,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "余额待使用",
+      "v6": "余额待使用",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "余额待使用",
+      "v6": "余额待使用",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "新到账",
+      "v6": "新到账",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "新到账",
+      "v6": "新到账",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": false,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "限时充",
+      "v6": "限时充",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": false,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": false,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": false,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    },
+    {
+      "balance": 100,
+      "expiry_hit": true,
+      "limited_hit": true,
+      "new_hit": true,
+      "ordinary_available": true,
+      "v5": "临期赠金",
+      "v6": "临期赠金",
+      "equal": true
+    }
+  ]
+}

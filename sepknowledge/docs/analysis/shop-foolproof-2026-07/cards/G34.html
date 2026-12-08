@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 活动商品选品（旧版）（G34 活动商品库存超卖）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G34</span>
+    <h1>活动商品选品（旧版）— 活动商品库存 可超卖</h1>
+    <span class="route">/activityShopManage · activityShopManage/index.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：纯 CSS 表单示意 -->
+    <div class="proto">
+      <div class="proto-label">页面原型（表单示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 活动商品选品子页·新增/编辑弹窗 表单示意，非整页真图 · 聚焦「活动商品库存」</span>
+        <div class="mock-title">活动商品选品（旧版）· 设置库存</div>
+        <div class="mock-fld">
+          <label><span class="req">*</span>活动商品库存</label>
+          <input class="fld bad" value="99999999" readonly>
+          <div class="mock-hint">← 可用库存只有 50，却能填 99999999 → 直接超卖。rules min:1/max:8 是字符长度，负数/小数/科学计数(1e5)全放行</div>
+        </div>
+        <div class="mock-fld" style="margin-bottom:0;">
+          <label style="color:#c0341d;">可设置最大库存为 50</label>
+          <div class="mock-hint" style="color:#8a9099;">↑ 只是 span 显示，代码从不拿 availableStock 做 stock≤availableStock 的比对</div>
+        </div>
+        <span class="mock-cta">确认</span>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p><strong>活动商品库存 <code>stock</code></strong>：裸 <code>&lt;el-input type="number"&gt;</code>，无过滤、无 <code>max</code>、无 <code>precision</code>。<span class="loc">activityShopManage/index.vue:663-667, 849-857</span></p>
+        <ul>
+          <li><strong>【重点 P2】min/max 是字符长度，不是数值范围</strong>：rules 写 <code>min:1, max:8</code>，消息却是"最高支持8个数字"——这是 8 <strong>位</strong>字符，上限 <code>99999999</code>，负数、小数、科学计数法（如 <code>1e5</code>）全放行。</li>
+          <li><strong>【重点 P2】从不校验 <code>stock ≤ availableStock</code></strong>：页面有个 span 显示"可设置最大库存为 {{ availableStock }}"，但<strong>代码从不拿这个值做比对</strong> → 直接超卖。</li>
+        </ul>
+        <span class="impact">可用库存只有 50，填 99999999 照样提交成功 → 超卖，兑出去的货发不出</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>改用 <code>el-input-number</code> + rules 加 <code>type:'number'</code>。<strong>标杆就在同模块</strong> <code>StockTaskSetting.vue:252-264</code>（活动旧版自己的补库存数量），直接照抄，连风格都不用改。</p>
+        <div class="fix-box">
+          <div class="std">✓ 标杆写法（同模块已存在，直接复用）</div>
+<pre><span class="c">&lt;!-- 活动库存：正整数，硬卡可用库存上限 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"addActivityGoodsForm.stock"</span>
+  <span class="k">:min</span>=<span class="v">"1"</span> <span class="k">:max</span>=<span class="v">"availableStock"</span> <span class="k">:precision</span>=<span class="v">"0"</span>
+  <span class="k">:step</span>=<span class="v">"1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+<span class="c">&lt;!-- rules 加 type:number，min/max 才按数值校验 --&gt;</span>
+stock: [{ <span class="k">required</span>:<span class="v">true</span>, <span class="k">type</span>:<span class="v">'number'</span>, <span class="k">min</span>:<span class="v">1</span>,
+  <span class="k">max</span>:<span class="v">availableStock</span>, message:<span class="v">'库存须为不超过可用库存的正整数'</span> }]</pre>
+        </div>
+        <p style="margin-top:12px;">关键三点：① <code>type="number"</code> 让 <code>min/max</code> 从"字符位数"变回"数值范围"；② <code>:max="availableStock"</code> 把那句只显示不校验的 span，变成真正拦超卖的硬约束；③ <code>:precision="0"</code> 禁小数与科学计数。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

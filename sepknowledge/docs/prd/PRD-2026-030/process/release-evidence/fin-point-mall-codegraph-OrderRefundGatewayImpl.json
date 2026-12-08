@@ -1,0 +1,222 @@
+[
+  {
+    "node": {
+      "id": "class:663b6ea184f85ccbfa9edab4f4b388e9",
+      "kind": "class",
+      "name": "OrderRefundGatewayImpl",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 32,
+      "endLine": 109,
+      "startColumn": 0,
+      "endColumn": 1,
+      "docstring": "@Author: ext.huwei51\n@Version: V1.0\n@Date: 2025/10/31 10:04\n@FileEffect[功能描述]:",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 170.66669279650858
+  },
+  {
+    "node": {
+      "id": "file:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "kind": "file",
+      "name": "OrderRefundGatewayImpl.java",
+      "qualifiedName": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 1,
+      "endLine": 110,
+      "startColumn": 0,
+      "endColumn": 0,
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 116.40849509503299
+  },
+  {
+    "node": {
+      "id": "method:e7209568cc96a02ebdaec8869d568c42",
+      "kind": "method",
+      "name": "doOrderRefund",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::doOrderRefund",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 52,
+      "endLine": 82,
+      "startColumn": 4,
+      "endColumn": 5,
+      "signature": "void (OrderMsgBO orderMsg)",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 90.87380759053028
+  },
+  {
+    "node": {
+      "id": "method:852844ff7b59ffdd3e0ef45b2f98c132",
+      "kind": "method",
+      "name": "queryExchangeOrder",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::queryExchangeOrder",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 84,
+      "endLine": 93,
+      "startColumn": 4,
+      "endColumn": 5,
+      "signature": "ExchangeOrderBO (OrderMsgBO orderMsgBo)",
+      "visibility": "private",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 90.87380759053028
+  },
+  {
+    "node": {
+      "id": "method:fe255dc4f5b83378bd055ca6edeba897",
+      "kind": "method",
+      "name": "orderRefundCore",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::orderRefundCore",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 95,
+      "endLine": 108,
+      "startColumn": 4,
+      "endColumn": 5,
+      "signature": "void (ExchangeOrderBO exchangeOrderBo, String userPin)",
+      "visibility": "private",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 90.67094175227354
+  },
+  {
+    "node": {
+      "id": "field:84310983ce5c6875b95018be029015b9",
+      "kind": "field",
+      "name": "LOGGER",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::LOGGER",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 35,
+      "endLine": 35,
+      "startColumn": 36,
+      "endColumn": 95,
+      "signature": "DongLogger LOGGER",
+      "visibility": "private",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": true,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 83.97751516172073
+  },
+  {
+    "node": {
+      "id": "field:681365dea2ef90f6b77dec7ec294b6a9",
+      "kind": "field",
+      "name": "exchangeOrderRepository",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::exchangeOrderRepository",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 38,
+      "endLine": 38,
+      "startColumn": 36,
+      "endColumn": 59,
+      "signature": "ExchangeOrderRepository exchangeOrderRepository",
+      "visibility": "private",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 83.97751516172073
+  },
+  {
+    "node": {
+      "id": "field:64c8fad9f992a13c13d0103ae44ebb14",
+      "kind": "field",
+      "name": "exchangeOrderDomainService",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::exchangeOrderDomainService",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 41,
+      "endLine": 41,
+      "startColumn": 39,
+      "endColumn": 65,
+      "signature": "ExchangeOrderDomainService exchangeOrderDomainService",
+      "visibility": "private",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 83.97751516172073
+  },
+  {
+    "node": {
+      "id": "field:2d696384c66ac1c5b9edcf3874f79435",
+      "kind": "field",
+      "name": "duccGateway",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::duccGateway",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 44,
+      "endLine": 44,
+      "startColumn": 24,
+      "endColumn": 35,
+      "signature": "DuccGateway duccGateway",
+      "visibility": "private",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 83.97751516172073
+  },
+  {
+    "node": {
+      "id": "field:a13be106b7831218ae3b4a25ee5638a3",
+      "kind": "field",
+      "name": "EXCHANGE_ID_LENGTH",
+      "qualifiedName": "com.jd.fin.pointmall.infra.mq.impl::OrderRefundGatewayImpl::EXCHANGE_ID_LENGTH",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+      "language": "java",
+      "startLine": 49,
+      "endLine": 49,
+      "startColumn": 32,
+      "endColumn": 55,
+      "docstring": "兑换单ID长度，新积分商城中的长度",
+      "signature": "Integer EXCHANGE_ID_LENGTH",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": true,
+      "isAbstract": false,
+      "updatedAt": 1781158483596
+    },
+    "score": 83.18881734815973
+  }
+]

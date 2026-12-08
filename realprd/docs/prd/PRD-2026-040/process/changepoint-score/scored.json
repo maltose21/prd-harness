@@ -1,0 +1,375 @@
+{
+  "schema": "prd-changepoint-scorer/scored/v2",
+  "scoring_policy": "normalized-v2",
+  "coverage_receipt": {
+    "status": "declared_coverage_consistent",
+    "scope": "complete",
+    "requirements": 5,
+    "counts": {
+      "covered": 5,
+      "missed": 0,
+      "needs_human": 0,
+      "not_applicable": 0
+    },
+    "unmapped_items": [],
+    "limits": "Only source/target declarations checked; original inventory completeness and semantics require review"
+  },
+  "resolved_weights": {
+    "schema": "prd-changepoint-scorer/weights/v2",
+    "full_score": 100,
+    "deductions": {
+      "big": {
+        "wrong": 30,
+        "missed": 40,
+        "redundant": 10
+      },
+      "rule": {
+        "wrong": 10,
+        "missed": 10,
+        "redundant": 5
+      },
+      "minor": {
+        "wrong": 5,
+        "missed": 5,
+        "redundant": 5
+      }
+    },
+    "evolution_deductions": {
+      "big": 10,
+      "rule": 5
+    },
+    "notes": "normalized-v2为新默认启发式账本，固定每大改造点预算，细规则共享预算；同因救援费按父/子组max并跨大组max一次。所有系数可调且非实测工时，不能和legacy-v1横比。deductions/evolution_deductions仅为显式legacy-v1历史复算保留。原始需求正推覆盖账和证据核验独立于算术。",
+    "scoring_policy": "normalized-v2",
+    "normalized": {
+      "root_fraction": 0.5,
+      "earn": {
+        "once_right": 1,
+        "incomplete_later": 0.8,
+        "fixed_later": 0.5,
+        "pm_added": 0
+      },
+      "repair": {
+        "once_right": 0,
+        "incomplete_later": 0.02,
+        "fixed_later": 0.1,
+        "pm_added": 0
+      },
+      "defect": {
+        "wrong": 1,
+        "missed": 1,
+        "redundant": 0.25
+      }
+    }
+  },
+  "weights_sha256": "4ec32d0ce6cf2df2865ae688c0c84ce60c03738225de8a97ec431e4bd376ef46",
+  "scoring_limits": "版本化启发式账本，不是工时/费用/准确率测量；不同policy不横比",
+  "final_score_scope": "仅已判缺陷的扣分参考，不证明待核项正确或需求完整",
+  "prd_id": "PRD-2026-040",
+  "mode": "with_baseline",
+  "full_score": 100.0,
+  "total_deduction_ai": 0.0,
+  "score": 100.0,
+  "independent_gross": 74,
+  "net_detail": {
+    "earn": 76.666667,
+    "rescue": 2.333333,
+    "defect": 0.0,
+    "net": 74,
+    "components": [
+      {
+        "id": "CP1",
+        "parent_id": null,
+        "budget": 16.666666666666668,
+        "status": "correct",
+        "evolution": "once_right",
+        "earn": 16.666666666666668,
+        "rescue_nominal": 0.0,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP1"
+      },
+      {
+        "id": "CP1-R1",
+        "parent_id": "CP1",
+        "budget": 5.555555555555556,
+        "status": "correct",
+        "evolution": "once_right",
+        "earn": 5.555555555555556,
+        "rescue_nominal": 0.0,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP1"
+      },
+      {
+        "id": "CP1-R2",
+        "parent_id": "CP1",
+        "budget": 5.555555555555556,
+        "status": "correct",
+        "evolution": "once_right",
+        "earn": 5.555555555555556,
+        "rescue_nominal": 0.0,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP1"
+      },
+      {
+        "id": "CP1-R3",
+        "parent_id": "CP1",
+        "budget": 5.555555555555556,
+        "status": "correct",
+        "evolution": "once_right",
+        "earn": 5.555555555555556,
+        "rescue_nominal": 0.0,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP1"
+      },
+      {
+        "id": "CP2",
+        "parent_id": null,
+        "budget": 33.333333333333336,
+        "status": "correct",
+        "evolution": "incomplete_later",
+        "earn": 26.66666666666667,
+        "rescue_nominal": 0.6666666666666667,
+        "rescue_charged": 0.6666666666666667,
+        "defect": 0.0,
+        "repair_group": "CP2"
+      },
+      {
+        "id": "CP3",
+        "parent_id": null,
+        "budget": 16.666666666666668,
+        "status": "correct",
+        "evolution": "fixed_later",
+        "earn": 8.333333333333334,
+        "rescue_nominal": 1.666666666666667,
+        "rescue_charged": 1.666666666666667,
+        "defect": 0.0,
+        "repair_group": "CP3"
+      },
+      {
+        "id": "CP3-R1",
+        "parent_id": "CP3",
+        "budget": 16.666666666666668,
+        "status": "correct",
+        "evolution": "fixed_later",
+        "earn": 8.333333333333334,
+        "rescue_nominal": 1.666666666666667,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP3"
+      }
+    ],
+    "repair_charges": [
+      {
+        "repair_group": "CP2",
+        "member_ids": [
+          "CP2"
+        ],
+        "charged_id": "CP2",
+        "amount": 0.6666666666666667,
+        "rule": "max across big groups; each big candidate=max(parent, sum(child shares))"
+      },
+      {
+        "repair_group": "CP3",
+        "member_ids": [
+          "CP3",
+          "CP3-R1"
+        ],
+        "charged_id": "CP3",
+        "amount": 1.666666666666667,
+        "rule": "max across big groups; each big candidate=max(parent, sum(child shares))"
+      }
+    ],
+    "unknown_evolution_ids": [],
+    "configuration": {
+      "root_fraction": 0.5,
+      "earn": {
+        "once_right": 1,
+        "incomplete_later": 0.8,
+        "fixed_later": 0.5,
+        "pm_added": 0
+      },
+      "repair": {
+        "once_right": 0,
+        "incomplete_later": 0.02,
+        "fixed_later": 0.1,
+        "pm_added": 0
+      },
+      "defect": {
+        "wrong": 1,
+        "missed": 1,
+        "redundant": 0.25
+      }
+    },
+    "limits": "Versioned heuristic accounting; not measured time, cost, quality certification or comparable to legacy-v1"
+  },
+  "all_human_reviewed": false,
+  "counts": {
+    "big_total": 3,
+    "rows_total": 7,
+    "needs_human": 0,
+    "input_gap": 0
+  },
+  "rows": [
+    {
+      "parent": null,
+      "id": "CP1",
+      "title": "透传 PLUS 身份",
+      "level": "big",
+      "status": "correct",
+      "evolution": "once_right",
+      "attribution": null,
+      "evidence": "终稿 v3 功能需求「透传 PLUS 身份」段完整落地；初稿 v1 已透传 PLUS 身份，判断/试算/身份归属均正确。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 16.666666666666668,
+      "earn": 16.666666666666668,
+      "rescue_nominal": 0.0,
+      "rescue_charged": 0.0,
+      "repair_group": "CP1"
+    },
+    {
+      "parent": "透传 PLUS 身份",
+      "id": "CP1-R1",
+      "title": "能推月卡时透传 PLUS 身份（可转签/可领取）",
+      "level": "rule",
+      "status": "correct",
+      "evolution": "once_right",
+      "attribution": null,
+      "evidence": "终稿 L21 完整落地；初稿 L21 已正确。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 5.555555555555556,
+      "earn": 5.555555555555556,
+      "rescue_nominal": 0.0,
+      "rescue_charged": 0.0,
+      "repair_group": "CP1"
+    },
+    {
+      "parent": "透传 PLUS 身份",
+      "id": "CP1-R2",
+      "title": "判断能否推月卡、月卡试算口径不变",
+      "level": "rule",
+      "status": "correct",
+      "evolution": "once_right",
+      "attribution": null,
+      "evidence": "终稿 L10、L21 明确口径不变；初稿 L7 已写逻辑不变。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 5.555555555555556,
+      "earn": 5.555555555555556,
+      "rescue_nominal": 0.0,
+      "rescue_charged": 0.0,
+      "repair_group": "CP1"
+    },
+    {
+      "parent": "透传 PLUS 身份",
+      "id": "CP1-R3",
+      "title": "身份判断归月卡系统，卡中台不自行调 PLUS",
+      "level": "rule",
+      "status": "correct",
+      "evolution": "once_right",
+      "attribution": null,
+      "evidence": "终稿 L21「身份判断由月卡系统调 PLUS 完成，卡中台不自行判断」；初稿 L7 已写「不自行调 PLUS」。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 5.555555555555556,
+      "earn": 5.555555555555556,
+      "rescue_nominal": 0.0,
+      "rescue_charged": 0.0,
+      "repair_group": "CP1"
+    },
+    {
+      "parent": null,
+      "id": "CP2",
+      "title": "门店折扣复用现有试算",
+      "level": "big",
+      "status": "correct",
+      "evolution": "incomplete_later",
+      "attribution": null,
+      "evidence": "终稿 L10「门店折扣就是现有试算出的本单可减金额，零新增」；初稿 v1 未单独列此条（门详小购 2.1 的「本单再减X元」被并入透传功能表），v2 补 R3 后明确复用。",
+      "confidence": "medium",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 33.333333333333336,
+      "earn": 26.66666666666667,
+      "rescue_nominal": 0.6666666666666667,
+      "rescue_charged": 0.6666666666666667,
+      "repair_group": "CP2"
+    },
+    {
+      "parent": null,
+      "id": "CP3",
+      "title": "小购即买即用不做默认选中",
+      "level": "big",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "attribution": null,
+      "evidence": "终稿 v3 新增「小购即买即用不做默认选中」一节；初稿 v1 完全漏了这条（断言「只做一件事」）。这是被康杙截图纠正后补上的。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 16.666666666666668,
+      "earn": 8.333333333333334,
+      "rescue_nominal": 1.666666666666667,
+      "rescue_charged": 1.666666666666667,
+      "repair_group": "CP3"
+    },
+    {
+      "parent": "小购即买即用不做默认选中",
+      "id": "CP3-R1",
+      "title": "下发可转签/可领取时不做默认选中，未下发则维持现状",
+      "level": "rule",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "attribution": null,
+      "evidence": "终稿 L27-28 两行完整落地；初稿缺失。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 16.666666666666668,
+      "earn": 8.333333333333334,
+      "rescue_nominal": 1.666666666666667,
+      "rescue_charged": 0.0,
+      "repair_group": "CP3"
+    }
+  ],
+  "input_gap_items": [],
+  "needs_human_items": [],
+  "warnings": [],
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 3,
+    "evidence_count": 10,
+    "bindings": {
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/extract/original-input.md": "3b85fe401bfe866a5c3b396d212206376d53c2966bf9a557cca83b25eb135bb4",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/draft/v1.md": "21877bc30a00c0085e1533869e6dd457fbf37f121a8acdad78c6f3e5464f8cba",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/draft/v3.md": "8b79d80a27f7a4d933ccf7c1ce8313456facfec472c9e2b645c1ff607952f042"
+    },
+    "reviewed_findings": [
+      "CP1",
+      "CP1-R1",
+      "CP1-R2",
+      "CP1-R3",
+      "CP2",
+      "CP3",
+      "CP3-R1"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  },
+  "input_sha256": "2a655892daf0097cc36f902774a09fae6ea141d8f377cc8b25f9dcf6282c5617"
+}

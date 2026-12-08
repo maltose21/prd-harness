@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "id": "R1",
+      "requirement": "订单管理 tab 列表隐藏收件人 pin",
+      "owner": "本方（jd-sep shop 端）",
+      "category": "本方改造",
+      "basis": "页面与列表接口均归 jd-sep shop 端，需求成立（premise-v1.json）",
+      "auth_source": "PM 口述需求",
+      "gap": "配置/展示",
+      "evidence": "GE-1-1"
+    },
+    {
+      "id": "R2",
+      "requirement": "兑换优惠价订单 tab 列表隐藏收件人 pin",
+      "owner": "本方（jd-sep shop 端）",
+      "category": "本方改造",
+      "basis": "同上",
+      "auth_source": "PM 口述需求",
+      "gap": "配置/展示",
+      "evidence": "GE-1-1"
+    },
+    {
+      "id": "R3",
+      "requirement": "兑换优惠价订单详情增加小眼睛，点击可看真实 pin",
+      "owner": "本方（jd-sep shop 端）",
+      "category": "本方改造",
+      "basis": "详情页归 shop 端，复用现有 datasec 明文切换机制",
+      "auth_source": "PM 口述需求",
+      "gap": "配置/展示",
+      "evidence": "GE-1-2, GE-1-3"
+    },
+    {
+      "id": "R4",
+      "requirement": "订单管理 tab 导出仅限导出兑换中订单",
+      "owner": "本方（jd-sep shop 端）",
+      "category": "本方改造",
+      "basis": "导出接口归 jd-sep shop 端",
+      "auth_source": "PM 口述需求",
+      "gap": "配置/展示",
+      "evidence": "GE-1-4, GE-1-5"
+    }
+  ],
+  "note": "无「本方不做/外部依赖」项；无越界（不涉积分扣减、库存、退款物流）"
+}

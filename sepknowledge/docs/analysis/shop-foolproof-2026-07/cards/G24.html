@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 发放/扣除积分（G24 数值裸输入 + 两步确认不回显）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 弹窗语义示意（非整页真图） */
+  .mock-note { font-size:12px; color:#e6883a; background:#fff7e6; border:1px dashed #ffcf85; border-radius:5px; padding:5px 10px; margin-bottom:12px; }
+  .mock { background:#fff; border:1px solid #e4e7eb; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.06); margin-bottom:14px; overflow:hidden; }
+  .mock-h { background:#f5f7fa; border-bottom:1px solid #e4e7eb; padding:9px 14px; font-size:13px; font-weight:600; color:#1f2329; }
+  .mock-b { padding:14px 16px; }
+  .mrow { display:flex; align-items:center; margin-bottom:11px; }
+  .mrow:last-child { margin-bottom:0; }
+  .mrow label { width:78px; font-size:12.5px; color:#606266; text-align:right; padding-right:10px; flex-shrink:0; }
+  .minput { flex:1; border:1px solid #dcdfe6; border-radius:4px; padding:6px 10px; font-size:13px; color:#1f2329; background:#fff; }
+  .minput.bad { border-color:#f56c6c; background:rgba(245,108,108,.05); }
+  .mrel { position:relative; flex:1; }
+  .mrel .minput { width:100%; }
+  .mtag { position:absolute; right:-8px; top:-9px; background:#f56c6c; color:#fff; font-size:10.5px; font-weight:600; padding:1px 7px; border-radius:3px; white-space:nowrap; }
+  .mconfirm { text-align:center; padding:18px 12px 6px; font-size:15px; color:#1f2329; }
+  .mfoot { text-align:right; padding:10px 16px 14px; }
+  .mbtn { display:inline-block; font-size:12.5px; padding:5px 16px; border-radius:4px; margin-left:8px; }
+  .mbtn.p { background:#f56c6c; color:#fff; }
+  .mbtn.d { background:#fff; border:1px solid #dcdfe6; color:#606266; }
+  .arrow { text-align:center; color:#c0341d; font-size:12px; font-weight:600; margin:2px 0 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G24</span>
+    <h1>发放/扣除积分 — 数值裸输入 + 两步确认，可确认弹窗不回显金额/pin/条数</h1>
+    <span class="route">积分系统管理/用户记录 · distributionModal.vue（弹窗）</span>
+  </div>
+  <div class="body">
+    <!-- 左：弹窗语义示意（两步：输入 → 无效确认） -->
+    <div class="proto">
+      <div class="proto-label">弹窗语义示意（非整页真图）</div>
+      <div class="mock-note">⚠️ 此为发放/扣除弹窗的两步流程示意，非整页真图。真图 20-积分发放为列表页，弹窗从用户记录处打开。</div>
+
+      <!-- 第一步：输入 -->
+      <div class="mock">
+        <div class="mock-h">第 ① 步 · 手动发放/扣除积分</div>
+        <div class="mock-b">
+          <div class="mrow">
+            <label>用户pin</label>
+            <input class="minput" value="zhangsan_888" readonly>
+          </div>
+          <div class="mrow">
+            <label>积分数值</label>
+            <div class="mrel">
+              <input class="minput bad" value="999999999" readonly>
+              <span class="mtag">裸输入 maxLength=9 → 仅限9位字符</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow">↓ 点"确定"进入第②步确认</div>
+
+      <!-- 第二步：确认（不回显） -->
+      <div class="mock">
+        <div class="mock-h">第 ② 步 · 二次确认</div>
+        <div class="mconfirm">是否确认发放</div>
+        <div class="mfoot">
+          <span class="mbtn d">取 消</span>
+          <span class="mbtn p">确 定</span>
+        </div>
+        <div style="padding:0 16px 12px;">
+          <span class="mtag" style="position:static; display:inline-block;">只说"是否确认发放"，不显示发多少/给谁/几个人</span>
+        </div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p><strong>积分数值 <code>changeScoreNum</code></strong>：裸 <code>&lt;el-input :maxLength="9"&gt;</code>，<code>maxLength</code> 限的是<strong>字符数不是数值</strong>——9 位字符即单次可发/扣到 <strong>9.99 亿</strong>，无 <code>:max</code>、无 precision。<span class="loc">distributionModal.vue:113-119</span></p>
+        <ul>
+          <li><strong>两步确认形同虚设（P3）：</strong>第②步确认弹窗代码写死一句 <code>是否确认{{isGive===2?'发放':'扣除'}}</code>，<strong>不回显发多少积分、发给哪个 pin、批量几个用户</strong>。<span class="loc">distributionModal.vue:146-148</span></li>
+          <li>用户在确认页看不到自己填了什么，"再确认一次"根本拦不住填错。</li>
+        </ul>
+        <span class="impact">想发 100 积分手滑填 999999999 → 第二步只问"是否确认发放"看不出异常 → 点确定即给用户发出 9.99 亿积分</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>① 数值改 <code>el-input-number</code> 带 <code>:max</code>（整数）；② <strong>重点是把第②步确认从"是否确认发放"改成回显完整信息</strong>——发/扣多少、给谁、批量条数一并显示。数值范式照抄 <code>StockTaskSetting.vue:254-263</code>。</p>
+        <div class="fix-box">
+          <div class="std">✓ 标杆写法（本仓已存在，直接复用）</div>
+<pre><span class="c">&lt;!-- 积分数值：正整数，带上限 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"manualForm.changeScoreNum"</span>
+  <span class="k">:min</span>=<span class="v">"1"</span> <span class="k">:max</span>=<span class="v">"99999999"</span> <span class="k">:precision</span>=<span class="v">"0"</span>
+  <span class="k">:step</span>=<span class="v">"1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+
+<span class="c">&lt;!-- 第②步确认：回显完整信息，不再是空洞的"是否确认" --&gt;</span>
+&lt;div v-else&gt;
+  将给 &lt;b&gt;{{ manualForm.userPin }}&lt;/b&gt;
+  {{ isGive===2 ? '发放' : '扣除' }}
+  &lt;b&gt;{{ manualForm.changeScoreNum }}&lt;/b&gt; 积分
+  &lt;span v-if="batchCount&gt;1"&gt;，共 &lt;b&gt;{{ batchCount }}&lt;/b&gt; 个用户&lt;/span&gt;，确认？
+&lt;/div&gt;</pre>
+        </div>
+        <p style="margin-top:12px;">关键：二次确认的价值全在"回显"。只问"是否确认"等于没确认——用户点确定时脑子里没有数字，发现不了 100 填成 9.99 亿。把 pin/数值/条数摆到确认页，才是真防呆。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

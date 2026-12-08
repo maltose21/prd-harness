@@ -1,0 +1,72 @@
+{
+  "domain": "sep",
+  "domain_pack_version": "2026-09-16",
+  "degradation_label": "仅结果层（缺过程数据）",
+  "layer_scores": {},
+  "scoring_signals": {
+    "profile": {
+      "complexity": "complex",
+      "prd_type": "decision",
+      "collaboration_mode": "ai_led"
+    }
+  },
+  "issues": [
+    {
+      "id": "ISSUE-001",
+      "severity": "yellow",
+      "issue_type": "过度设计",
+      "title": "生成正文过度详细，owner 需大幅精简才可交付（375行→48行）",
+      "description": "评的是 AI 生成离 owner 终稿的差距。AI 原稿把过程分析层（BRD评估/维度分解/功能点蓝图/溯源/迭代状态）与正文分析（放行条件A-E表、二值处置表、接入方式A-B表、多段⚠️注解、涉及系统依赖表、架构归属注解）全部铺进 PRD，owner 终稿据此砍掉约87%内容才用。核心问题：同一事实反复陈述（如降级依据在三处重复），§2用户故事被写成研发调用链路+依赖表而非用户视角一句话。内容本身正确、方向无误，但生成默认“铺满完整模板”，与 owner“PRD精简、同一事只讲一次”的取向差距大，一次生成不能直接用。",
+      "impact_radius": "normal",
+      "attribution": "writer_behavior",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "output.md",
+          "anchor": "§2 用户故事 + §3.1",
+          "quote": "**交互流程（完整调用链路）**：> 用户在 C 端发起...→ 积分商城枢纽（[arch:jd-sep]）按灰度白名单分流...**涉及系统（上下游依赖表）**：| 依赖系统 | 强/弱 |...（owner终稿把整段砍为“用户发起兑换→增加风控验证→命中拦截/未命中放行”三行）",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-002",
+      "severity": "green",
+      "issue_type": "表述问题",
+      "title": "同一降级依据在正文多处重复陈述",
+      "description": "风控不可用时放行的设计依据（前置校验、放行无中间状态残留、单笔漏拦有界、大促硬阻断影响可用性），在 §3.1 处置表脚注、§3.1 降级与异常、§6 待产研讨论三处重复出现。owner 精简取向下应合并为一处。属表述冗余，不影响正确性。",
+      "impact_radius": "minor",
+      "attribution": "writer_behavior",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "output.md",
+          "anchor": "§3.1 降级与异常 + §6",
+          "quote": "依据：风控是提交前置校验，在扣积分/库存/发放之前执行——放行只是正常兑换继续、无中间状态残留、单笔漏拦风险有界...（§6再次复述同一权衡）",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "unknowns": [
+    {
+      "item": "输入层：追问覆盖率、追问有效性、平均追问轮次",
+      "reason": "本次生成过程未落盘 transcript 与执行日志，体检判 input 层 not_evaluable。按铁律不从 PRD 正文反推追问。实际有多轮 codegraph 取证与一次向 PM 的当场追问（风控覆盖范围=全异业），但无对话流水佐证。",
+      "bypass": "input 层交给 score.py 保守反推，标低置信；补 transcript 后可升高置信。"
+    },
+    {
+      "item": "决策层：AI 代拍数量、PM 纠正次数与方向性纠正",
+      "reason": "缺 transcript + 执行日志，体检判 decision 层 not_evaluable。按铁律不从 PRD 正文反推代拍/纠正。实际有约8项代拍决策与1次PM范围确认，但无对话流水独立佐证。",
+      "bypass": "decision 层交给 score.py 保守反推，标低置信、不可比。"
+    },
+    {
+      "item": "内容正确性/方向/范围：均未发现缺陷（不扣分记录）",
+      "reason": "owner 对 §1背景/§2核心流程/§3.1功能简述/入参/降级逻辑/依据基本原样保留，未改需求方向、未补 AI 漏掉的核心点，说明生成的核心内容、范围判断、方向均正确；owner 的编辑主要是‘删啰嗦’而非‘纠错误’。按新标准，缺验收/§3A/流程图、产品未知的技术字段含糊、与研发沟通的接口链接均不作缺陷，故不计入 issues。",
+      "bypass": "无需绕过；此为正向记录，说明生成质量的内容维度过关，差距集中在‘篇幅/精简’。"
+    }
+  ],
+  "anti_cheat_flags": []
+}

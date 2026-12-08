@@ -1,0 +1,14 @@
+prd_id: PRD-2026-019
+title: 活动商品定时追加库存任务——批量创建/批量管理撤销/执行结果可见
+created: 2026-08-24
+phase: deliver-done
+status: delivered_awaiting_harvest
+requirement_source: PM 口述需求（三点诉求：批量创建 日期范围×每日时刻×多商品×每日量 / 批量管理含撤销 / 执行结果可见）
+requirement_side: 运营 / 商家（商家后台操作）
+note: >-
+  按"全新任务"处理（PM 明确"历史上做过这个需求,本次当做新任务来做"）——
+  不复用历史 PRD（PRD-2026-003/005）的结论与结构,仅以实时代码事实(release 分支)+系统架构为地基。
+  ⚠️ 本 PRD 的代码取证已在 2026-08-21 会话跑完（见 process/gap-evidence-v1.md），
+  但该会话中途需求被切换到限购(误产出 018)、批量库存 extract 未启动。
+  新会话续做起点见 HANDOFF.md：从已落盘的取证证据直接进 extract Step1。
+  历史同需求做过两次：PRD-2026-003（extract→draft→deliver+原型）、PRD-2026-005（全流程+design，PM 砍撤销逆向）。

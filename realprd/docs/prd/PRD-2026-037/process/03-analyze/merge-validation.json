@@ -1,0 +1,13 @@
+{
+  "byte_line_limit": 200,
+  "max_line_bytes": 197,
+  "process_source": "process-report.md",
+  "artifact_source": "changepoint-score/scored.json",
+  "source_rows": 38,
+  "knowledge_rows": 66,
+  "net_reference_score": 31.0,
+  "artifact_net": 70,
+  "process_deduction": 39.0,
+  "no_final_quality_score_in_merge": true,
+  "publication": "not_attempted_unconfirmed_authorization"
+}

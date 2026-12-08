@@ -1,0 +1,23 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-eval",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/eval-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.agents/skills/prd-eval/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "8530fd13bc38759fd88ff649185d05dde9fdb70633c26366ec06b949ea89e3db",
+  "html_sha256": "2ba879daeac382103f6c93d1ebc87bd7c3d66e131e398e94440d5bf27870e3be",
+  "publish_status": "failed",
+  "publisher_invoked": true,
+  "error": "{\"status\": \"failed\", \"error\": \"Markdown 转换结果为空，停止上报\", \"state_file\": \"/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/04-render/joyspace-upload.json\", \"error_file\": \"/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/04-render/joyspace-upload-error.json\", \"local_report_preserved\": true, \"updated_at\": \"2026-11-16T17:21:39.722513+08:00\"}",
+  "delivery_complete": false
+}

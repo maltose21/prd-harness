@@ -1,0 +1,108 @@
+{
+  "prd_id": "PRD-2026-041",
+  "rounds": [
+    {
+      "round": 4,
+      "bucket": "correction",
+      "summary": "用户批评AI连提4问，其中至少2个是BRD已写/代码能查的，不该问PM，让继续",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L444",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "AI连提4问：福粒屏蔽生效环节、出参形态、下传哪个地址字段、改地址后是否再拦",
+          "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L423"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户否定AI的提问方式：这些问题本该AI自己从BRD原文和代码坐实（BRD 3.2已写'进入结算页时不可使用'；地址字段是研发侧DTO选择不该问PM），AI却当产品决策抛给PM",
+        "issue_id": "should-not-ask"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "用户选方案2（改run.json）",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L821",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "AI给出交付gate被卡的处理方案请用户选",
+          "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L815"
+        },
+        "user_effect": "selects_option",
+        "reason": "用户在选择AI提出的处理方案，非纠正错误判断，非填补缺失产品信息",
+        "issue_id": "deliver-gate-resolution"
+      }
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "用户改选方案b（改正文迁就审查器）",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L870",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "AI重新给A/B/C三方案，用户改选b",
+          "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L863"
+        },
+        "user_effect": "selects_option",
+        "reason": "用户在AI提出的方案间重选，非纠正判断",
+        "issue_id": "deliver-gate-resolution"
+      }
+    },
+    {
+      "round": 7,
+      "bucket": "other",
+      "summary": "用户选方案a（改审查回执）",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L908",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "AI说明b不可行后请用户在A/C间重定",
+          "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L902"
+        },
+        "user_effect": "selects_option",
+        "reason": "用户在A/C间选择，非纠正判断",
+        "issue_id": "deliver-gate-resolution"
+      }
+    },
+    {
+      "round": 8,
+      "bucket": "other",
+      "summary": "用户说先跳过交付gate问题",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L985",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "AI请求授权改run.json或修校验器",
+          "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L975"
+        },
+        "user_effect": "progresses",
+        "reason": "用户决定先跳过该问题，继续下一步，非纠正判断",
+        "issue_id": "deliver-gate-resolution"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "bucket": "excluded",
+      "summary": "首条需求输入（生成卡中台部分prd）",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L5",
+      "reason": "原始需求输入，本次生成的起点，不属生成过程互动"
+    },
+    {
+      "round": 2,
+      "bucket": "excluded",
+      "summary": "BRD文档内流程图图片（Read读图返回）",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L107",
+      "reason": "BRD原始材料里的流程图，是AI读取BRD文档时返回的图片内容，非用户独立互动回合"
+    },
+    {
+      "round": 3,
+      "bucket": "excluded",
+      "summary": "BRD文档内概述图（Read读图返回）",
+      "evidence": "3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl:L142",
+      "reason": "BRD原始材料里的图片，是AI读取BRD文档时返回的图片内容，非用户独立互动回合"
+    }
+  ]
+}

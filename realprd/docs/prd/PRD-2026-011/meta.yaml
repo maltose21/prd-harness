@@ -1,0 +1,9 @@
+prd_id: PRD-2026-011
+title: 月卡停活动后禁用（无视余额）
+source: 聊天对话（杨宜陇 Elon 提需 + 单晓瑞 研发确认）
+source_type: 对话纪要
+brd_author: 杨宜陇(Elon)
+created: 2026-06-30
+phase: extract
+modules: [meal-card, recommendation]
+expected_online: 待定

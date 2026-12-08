@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-28",
+  "scope": ["PRD-2026-027/extract/v2.md", "PRD-2026-028/extract/v3.md"],
+  "input_checkpoint_utc": "2026-10-28T07:44:05Z",
+  "input_sha256": {
+    "PRD-2026-027/extract/v2.md": "0aecc30184da0742366cc777dacee7d792432d4a35556cd848fc7ec4041d9a27",
+    "PRD-2026-028/extract/v3.md": "52c92809e33f68a703e9f2398d97a7378991cbbbf9b7aa49e4350dba338f8608"
+  },
+  "input_rechecked_before_attempt_10": true,
+  "retry_limit": 10,
+  "attempts_started": 10,
+  "attempts_completed": 10,
+  "new_agent_launch_calls": 9,
+  "resume_calls": 1,
+  "valid_complete_reviews": 0,
+  "status": "retry_budget_exhausted",
+  "active_review_agents": 0,
+  "automatic_retry_allowed": false,
+  "actual_launch_configuration_attempts_1_to_9": {"model_alias": "opus", "isolation": "worktree", "effort": "max"},
+  "actual_api_model_when_reported": "gpt-6.1-sol",
+  "actual_attempt_10_configuration": {"tool": "SendMessage", "resume_agent_id": "a0cf71c31b2526ced", "isolation": "inherited worktree", "model_override": null, "effort_override": null},
+  "configuration_note": "预定去除worktree隔离未实现；1至9的实际启动均带isolation=worktree。第10次恢复原上下文，不声称隔离已移除。第5次之后不再要求重复被拒绝的外仓git，只能按技能允许的code-context降级且诚实标证据不足。未改模型、权限或全局配置。",
+  "attempts": [
+    {"attempt":1,"tool_use_id":"call_KLkSwRIxtQlkrM5oXtb2wm6f","transcript_result_line":829,"agent_id":"a97d41188599be408","outcome":"failed_incomplete_review","primary_failure":"isolation","error":"worktree-isolated git access denied","request_id":null,"reported_tokens":16738,"reported_duration_ms":118308,"reported_tool_uses":4,"coverage":"三阶段未完成；D1-D5未审；返回两份失败报告不是审核通过"},
+    {"attempt":2,"tool_use_id":"call_59ks6WtzZkf1LU5i3YuRzIeG","transcript_result_line":837,"agent_id":"af572e7c6d8abeb29","outcome":"failed","primary_failure":"429","error":"429 tokens limit for minute","request_id":"1793173660766f98047d71eca42cdb04acc112a1a249f","reported_tokens":5500,"reported_duration_ms":6867,"reported_tool_uses":1,"coverage":"仅部分返回cwd/worktree状态；无完整报告"},
+    {"attempt":3,"tool_use_id":"call_MHDSIccQUAW9Qx5TYLBhOHKy","transcript_result_line":839,"agent_id":"a7d2fe7b1cbb50c4c","outcome":"failed","primary_failure":"429","secondary_failure":"isolation","error":"429 tokens limit for minute; isolated external git denied","request_id":"179317379195470ca878d13f34c4694dbdf10f1b6b3c1","reported_tokens":21484,"reported_duration_ms":61440,"reported_tool_uses":11,"coverage":"报告开始按摘要降级；未完整返回三阶段报告"},
+    {"attempt":4,"tool_use_id":"call_tpjJBsOQun58hdnvsh6gMNyV","transcript_result_line":841,"agent_id":null,"outcome":"failed","primary_failure":"429","error":"429 tokens limit for minute","request_id":"1793173847435f25d66b9bb284137896e116ea7fed36a","reported_tokens":null,"reported_duration_ms":null,"reported_tool_uses":null,"coverage":"无完整输出"},
+    {"attempt":5,"tool_use_id":"call_NB6fKx7MORXakflXVBxKVbsm","transcript_result_line":846,"agent_id":null,"outcome":"failed","primary_failure":"stream_ended","error":"Stream ended without receiving any events","request_id":null,"reported_tokens":null,"reported_duration_ms":null,"reported_tool_uses":null,"coverage":"无事件或完整报告返回"},
+    {"attempt":6,"tool_use_id":"call_oNLucUo5jQv7FHq0ecbSMZNO","transcript_result_line":875,"agent_id":null,"outcome":"failed","primary_failure":"stream_ended","error":"Stream ended without receiving any events","request_id":null,"reported_tokens":null,"reported_duration_ms":null,"reported_tool_uses":null,"coverage":"无事件或完整报告返回"},
+    {"attempt":7,"tool_use_id":"call_gzmMcTmx4y1kgLCnB94wJWXG","transcript_result_line":910,"agent_id":"ac44ddcedbf47ee19","outcome":"failed","primary_failure":"429","error":"429 tokens limit for minute","request_id":"17931745156985a2eec8f01e4427fb1e09fe28a9499c7","reported_tokens":67070,"reported_duration_ms":97899,"reported_tool_uses":17,"coverage":"部分返回cwd/worktree状态；无完整报告"},
+    {"attempt":8,"tool_use_id":"call_EcfM9A9f0HTNOtuAgOzoonGN","transcript_result_line":914,"agent_id":"a838a237ad97c4976","outcome":"failed","primary_failure":"429","error":"429 tokens limit for minute","request_id":"1793174692993cce16149a7e843ddae29da399a740ddc","reported_tokens":11770,"reported_duration_ms":29229,"reported_tool_uses":3,"coverage":"部分返回cwd/worktree状态；无完整报告"},
+    {"attempt":9,"tool_use_id":"call_oTPeITseVTVZgbAgJNg6SrtQ","transcript_result_line":918,"agent_id":"a0cf71c31b2526ced","outcome":"failed_partial_review","primary_failure":"429","error":"429 tokens limit for minute","request_id":"179317537641034cc751513fa4282bbbd0e4d243b9d6f","reported_tokens":206660,"reported_duration_ms":534321,"reported_tool_uses":74,"coverage":"取得原始阶段2表；未返回完整阶段1表、阶段3、最终Findings/Summary/Verdict或读取清单","partial_report":"independent-review-partial-attempt9-20261028.md"},
+    {"attempt":10,"tool_use_id":"call_13rYjFZ5tRT8f92JFmsyRXzC","evidence_type":"task-notification","agent_id":"a0cf71c31b2526ced","mode":"SendMessage resume","outcome":"failed_partial_review","primary_failure":"stream_ended","error":"API Error: Stream ended without receiving any events (error type unknown)","request_id":null,"reported_tokens":null,"reported_duration_ms":null,"reported_tool_uses":null,"coverage":"恢复返回原阶段1/2完整表；仍无阶段3上游闭环、最终Findings/Summary/Verdict、完整读取清单和sep-review元数据","partial_report":"independent-review-partial-attempt10-20261028.md"}
+  ],
+  "completed_backoffs": [
+    {"after_attempt":5,"seconds":65,"start_utc":"2026-10-28T07:54:52Z","end_utc":"2026-10-28T07:55:57Z"},
+    {"after_attempt":6,"seconds":65,"start_utc":"2026-10-28T07:58:49Z","end_utc":"2026-10-28T07:59:54Z"},
+    {"after_attempt":7,"seconds":65,"start_utc":"2026-10-28T08:03:07Z","end_utc":"2026-10-28T08:04:12Z"},
+    {"after_attempt":8,"seconds":65,"start_utc":"2026-10-28T08:05:40Z","end_utc":"2026-10-28T08:06:45Z"},
+    {"after_attempt":9,"seconds":65,"start_utc":"2026-10-28T08:42:32Z","end_utc":"2026-10-28T08:43:37Z"}
+  ],
+  "interrupted_backoff": {"after_attempt":9,"task_id":"b4rux013u","start_utc":"2026-10-28T08:41:33Z","end_utc":null,"completed":false,"evidence":"后台输出仅有开始时间及[killed]；不计为完成65秒"},
+  "primary_failure_counts": {"429":6,"stream_ended":3,"isolation":1},
+  "reported_usage_observation_sum": {"tokens":329222,"duration_ms":848064,"tool_uses":110,"attempts_with_usage":[1,2,3,7,8,9],"attempts_without_usage":[4,5,6,10],"complete_cost":false,"native_response_usage_deduplication_verified":false},
+  "final_checkpoint": {"stage1_and_stage2_tables_returned":true,"stage3_complete":false,"final_verdict_returned":false,"complete_reading_list_returned":false,"sep_review_metadata_returned":false,"passed":null,"new_draft_created":false,"new_deliver_created":false,"canonical_final_docx_created":false},
+  "unchanged_artifacts": {"PRD-2026-027/deliver/final.md":"51b74902c41ead278be44612f841893863bf5216f28f7a40f47cbbd6819b4107","PRD-2026-028/deliver/final.md":"5550027c1ae9799eea12fec44e45d473f9e29a776d2d33037803365e12262067","original_named_docx":"本轮未写入或重建"},
+  "source_transcript": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop/b786c64f-7aca-4eb3-8fcb-c25fab35ed75.jsonl",
+  "data_limits": "空值表示未提供或未判定，不等于0。usage为工具返回观测值合计，非完整或原生去重后的全流程成本。未取得有效审核，不放行后续流程；部分表不是内容通过或不通过的最终判定。停止执行故障重试，不将其洗成内容回修三轮降级。不自动harvest、不记录人工accept/complete、不写知识库、不提交。"
+}

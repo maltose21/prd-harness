@@ -1,0 +1,12 @@
+{
+  "prd_id": "PRD-2026-038-exchange-billno-unify",
+  "shape": "feature",
+  "profile": {
+    "modules": ["exchange"],
+    "design_required": false,
+    "prototype_required": false
+  },
+  "design_required_reason": "需求点判定为「配置/字段级可解决」（统一 businessBill1 字段取值口径），不新增数据模型/接口/新服务，不触发 /design",
+  "prototype_required_reason": "纯后端传值口径统一，无页面变更，豁免 /prototype",
+  "唯一产品问题": "无够格问题，全自决（详见 extract/v1.md 问题清单）"
+}

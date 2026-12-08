@@ -1,0 +1,300 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "docs/prd/PRD-2026-037-toc-bizorder-query/draft/v1.md",
+  "final": "docs/prd/PRD-2026-037-toc-bizorder-query/deliver/final.md",
+  "unit_count": 47,
+  "excluded_non_content_count": 5,
+  "comparison_scale": {
+    "initial_units": 47,
+    "final_units": 29,
+    "initial_bytes": 4305,
+    "final_bytes": 2894,
+    "unit_count_ratio": 0.617,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 增加 to c 接口：业务订单 id 查询兑换信息 — 产品版 PRD",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U002",
+      "snippet": "> PRD ID：PRD-2026-037-toc-bizorder-query",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "> 阶段：Phase 2 draft v1",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "> 形态：feature（本方新增对外接口层，底层能力复用）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "## 1. 背景与本期改动",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "调用方手里只有「业务订单 id」（如某笔兑换关联的外部业务单号），没有兑换单 id，无法用现有兑换单查询入口反查这笔兑换对应的…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "本期新增一个 to c 查询接口：凭「业务订单 id + 用户身份」查回对应的兑换单信息。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "本期改动范围：仅新增对外查询接口层。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "兑换单数据模型、状态流转、计费口径均不改动；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "底层「凭用户+业务订单号查兑换单」的数据能力已存在，本次复用 [from:代码]（process/gap-evidence-v…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "## 3. 功能需求",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "### 3.1 新增 to c 查询接口：凭业务订单 id 查询兑换信息",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "调用方以「业务订单 id」为入参发起查询，接口返回该业务订单对应的兑换单信息。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "| 条件/动作 | 业务处理与结果 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "| 入参含业务订单 id + 用户身份，且能查到唯一一笔对应兑换单 | 返回该笔兑换单信息（兑换单详情，与现有兑换单详情查询返…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "| 入参含业务订单 id，但查不到对应兑换单 | 返回「无兑换记录」提示，不报系统错误（对齐现有兑换单查询「查无订单」的处理）…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "| 入参缺业务订单 id 或用户身份 | 校验拦截，返回入参不完整提示 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "| 查询鉴权 | 仅允许查发起人本人名下的兑换单（业务订单 id 与用户身份两者都匹配才返回），防跨用户越权查询 [from:…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "> 业务订单 id 说明：每笔兑换在创建/履约时记录了关联的业务侧单号，其具体取值随兑换商品类型不同而不同（如实物类为物流/订…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "调用方传入的是哪种口径、能否唯一命中一笔兑换单，由研发联调时与调用方对齐，本期不写死解析规则。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "## 4. 验收标准（业务语言）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "| 测试条件 | 可观察结果 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "| 用一笔真实兑换的业务订单 id 查询 | 返回该笔兑换的兑换单信息，且兑换单与业务订单 id 对应正确 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "| 用一笔不存在的业务订单 id 查询 | 返回「无兑换记录」，不返回系统错误 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "| 用本人业务订单 id 查询 | 正常返回 |",
+      "verbatim": true,
+      "final_location": "终版第26行"
+    },
+    {
+      "id": "U026",
+      "snippet": "| 用他人业务订单 id 查询 | 查不到/被拒（不返回他人兑换单信息） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "| 缺业务订单 id 或缺用户身份 | 返回入参不完整提示 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "## 6. 待产研讨论",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "| 编号 | 事项 | 说明 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "| RD-1 | 业务订单 id 的口径 | 同一字段在不同商品类型下取值不同，调用方传入口径与唯一命中规则需研发对齐 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "| RD-2 | 覆盖范围 | 新链路兑换单底层可查；老链路（jd-sep）兑换单是否同口径可查需研发确认 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "| RD-3 | 接口鉴权与防越权 | 调用方身份、鉴权方式、防跨用户越权的实现 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "| RD-4 | 查询性能 | 若高频调用，性能与缓存策略需评估 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "## 7. 待确认事项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "### 代拍决策（产品已定，不对就改）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "| 决策 | 默认值 | 依据 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "| 「兑换信息」指什么 | 返回兑换单详情（与现有兑换单详情查询返回一致） | 需求词「兑换信息」最自然指兑换单详情；无独立页面 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "| 查询范围 | 仅查发起人本人兑换单 | 现有兑换单查询入口均带用户身份校验，底层查询本身是「用户+业务订单号」双条件 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "### [研发] 项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "RD-1~RD-4 见 §6，不阻塞，研发联调阶段对齐。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "## 8. 溯源记录",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "| 结论 | 来源 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "| 底层「凭用户+业务订单号查兑换单」能力已存在且在用 | process/gap-evidence-v1.md GE-1-1 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "| 现有对外查询接口入参无业务订单 id | process/gap-evidence-v1.md GE-1-2 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "| 业务订单 id 多义（不同商品类型取值不同） | process/gap-evidence-v1.md GE-1-3 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "| 兑换单权威源迁移中、架构跨 jd-sep/fin-point-mall | domains/finance/knowled…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "| 业务订单 id ≠ 兑换单 id | docs/prd/PRD-2026-031/draft/v1.md |",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

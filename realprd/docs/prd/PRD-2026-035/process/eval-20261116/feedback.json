@@ -1,0 +1,811 @@
+{
+ "schema_version": "1.1",
+ "scope": {
+  "topic": "PRD-2026-035 购物卡搜索/店铺/商详推荐触点拓展 卡中台子PRD 第3次执行的生成过程回流",
+  "coverage": "partial",
+  "gaps": [
+   "2026-10-27 第1次执行的纠偏证据不在本次冻结快照范围内",
+   "6 场会议慧记未取得，其结论无法纳入判定",
+   "110 条 assistant 记录 usage 无效、6 次子 Agent 用量未回传，提效数值为已观测范围",
+   "v8~v12 五个版本未经独立复验，采纳率判定为单人判定"
+  ]
+ },
+ "sources": [
+  {
+   "id": "S-T",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/transcript-snapshot-5903fab2-L1-2627.jsonl",
+   "sha256": "db98d4cb9a9837b69b82c2d45eae6fae07a2fc0324a55cf610716c7b7183d8e2",
+   "kind": "transcript",
+   "scope": "第1~2627行冻结快照，截断点为本次复盘触发行"
+  },
+  {
+   "id": "S-B",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/input/20261105/BPRD/原文.md",
+   "sha256": "9191511f7595ff3870dc27719af1e4140b725aee70454a3a084c5eeb3550f51c",
+   "kind": "artifact",
+   "scope": "BPRD 原文快照（只读证据）"
+  },
+  {
+   "id": "S-F",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/deliver/final.md",
+   "sha256": "2e8a6d71e2e80e08612cebdb50e44132cc015512b508756d0725fae804577402",
+   "kind": "artifact",
+   "scope": "交付版全文"
+  },
+  {
+   "id": "S-I",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v3.md",
+   "sha256": "769bf8ce0c529c29cd53a81283641b5b26ecbf6746fb0f9136010b8d9d4c3d28",
+   "kind": "artifact",
+   "scope": "初版 draft/v3.md"
+  },
+  {
+   "id": "S-K",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md",
+   "sha256": "4c38a43c91d63f99b6938300b07f14246f50a2633872ba9c7da1a3ac47fbb4b6",
+   "kind": "knowledge",
+   "scope": "§17 按商家查能力、选优与风控现状"
+  },
+  {
+   "id": "S-R",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+   "sha256": "e69383544604642613a8f8fbe899d0db99739a0a4ab835018f7e933e19b5e5ee",
+   "kind": "knowledge",
+   "scope": "商详混合推荐策略与可再享楼层选卡规则"
+  },
+  {
+   "id": "S-C",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+   "sha256": "4610274bc41426542608167f95ff9190c7c2b6fbf27864d6302506847322950c",
+   "kind": "knowledge",
+   "scope": "卡中台宪法条目"
+  },
+  {
+   "id": "S-W",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/prd-writing-contract.md",
+   "sha256": "e666e6cf66842545fe1e8371495ec4e31a15d2c9cca1592d5fe141d2e87482f4",
+   "kind": "project_rule",
+   "scope": "PRD 聚焦写作约定全文"
+  },
+  {
+   "id": "S-KB",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/03-analyze/kb-inventory.md",
+   "sha256": "91404f5284328cff6e87313467c693d343db7f02d612d8933ff8fd2b589baf1c",
+   "kind": "summary",
+   "scope": "本次 16 行知识库检索明细"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E-T8",
+   "source_id": "S-T",
+   "locator": {
+    "lines": [
+     1263,
+     1263
+    ]
+   },
+   "quote": "你按照每个触点 一个功能需求的方式写。然后去掉啰嗦的、不涉及本需求的、你自己臆造的东西。"
+  },
+  {
+   "id": "E-T9",
+   "source_id": "S-T",
+   "locator": {
+    "lines": [
+     1595,
+     1595
+    ]
+   },
+   "quote": "这一章不对，不要这么写，每个触点单独写：触点 1：xxxx 规则+图例说明。 你这么写没法开发"
+  },
+  {
+   "id": "E-T16",
+   "source_id": "S-T",
+   "locator": {
+    "lines": [
+     2128,
+     2128
+    ]
+   },
+   "quote": "brd 中，搜后-商卡-商卡标签：规则是：超市卡 VS 图书卡，推图书卡；"
+  },
+  {
+   "id": "E-T25",
+   "source_id": "S-T",
+   "locator": {
+    "lines": [
+     2353,
+     2353
+    ]
+   },
+   "quote": "3456 章有些啰嗦了，没必要硬写或者必须参考 prd 模板，只保留必要的内容。 另外你看一下这些规则是否可以穷举了，是否会出现没有穷举决策的情况。如果有标红显示在对应的点位规则下。大概率应该是都有兜底的比如不返或 id 小之类的。"
+  },
+  {
+   "id": "E-T27",
+   "source_id": "S-T",
+   "locator": {
+    "lines": [
+     2496,
+     2496
+    ]
+   },
+   "quote": "6. 依赖与未决 有些看不到太懂。 我可以回答已知的，其余的你看看是否真的涉及我们。三：批量的时候失败的就失败，成功的返回，单个不影响全部结果。四、档位没有赠金，不参与计算。五，待确认，门槛是≥。六、肯定的啊，确切说，是 sku 维度的查询，都要支持 sku 可用。说白了就两类，一个基于 sku 查，一个基于店铺查。七渠道参数是什么，不关注啊。八待确认，各个点位可能不同。九、风控是不漏出。十、没看懂，按照 brd 来吧。十一，没问题。十二，上线顺序就是需求顺序。 带着以上问题改一版，注意不是要改依赖与决策，而是整体改到文档各处。"
+  },
+  {
+   "id": "E-B419",
+   "source_id": "S-B",
+   "locator": {
+    "lines": [
+     419,
+     419
+    ]
+   },
+   "quote": "品类卡PK，通过****固定优先级****顺序（****图书卡&gt;家装卡&gt;健康卡&gt;超市卡&gt;E卡****），选择1张品类卡**（follow商"
+  },
+  {
+   "id": "E-B440",
+   "source_id": "S-B",
+   "locator": {
+    "lines": [
+     440,
+     455
+    ]
+   },
+   "quote": "业务前置规则补充：SKU适用多张品类卡的，按照sku原本归属事业部优先露出事业部品类卡，涉及超市卡跟家装卡重叠、超市卡跟健康卡重叠。"
+  },
+  {
+   "id": "E-R134",
+   "source_id": "S-R",
+   "locator": {
+    "lines": [
+     127,
+     135
+    ]
+   },
+   "quote": "存在余额 > 待支付金额的购物卡时**（coverCards）：品类PK（图书1087>家装1086>健康1085>超市1081）→ 力度PK（赠金/本金比，sc"
+  },
+  {
+   "id": "E-K171",
+   "source_id": "S-K",
+   "locator": {
+    "lines": [
+     420,
+     435
+    ]
+   },
+   "quote": "展示场景：给定一批商家 ID + pin，批量查该用户在这些商家下的卡余额（能力 A）或充值活动+档位（能力 B）。区别于 §3 按卡 ID 查、§13 资产汇总"
+  },
+  {
+   "id": "E-K174",
+   "source_id": "S-K",
+   "locator": {
+    "lines": [
+     471,
+     492
+    ]
+   },
+   "quote": "充值活动查询完成后触发一次风控判断，命中即抹掉本次返回的所有卡所有档位的赠品信息。**老的购物卡充值查询链路（QueryGiftCardRechargeInfoS"
+  },
+  {
+   "id": "E-C4",
+   "source_id": "S-C",
+   "locator": {
+    "lines": [
+     9,
+     9
+    ]
+   },
+   "quote": "策略模式扩展** — 新增卡类型能力时，遵循现有策略模式（每种卡类型×充值方式=独立活动类型，对应独立处理策略），不另起架构。[来源:代码库分析]"
+  },
+  {
+   "id": "E-F3",
+   "source_id": "S-F",
+   "locator": {
+    "lines": [
+     84,
+     104
+    ]
+   },
+   "quote": "一个例子，五类卡都要支持，不能据此缩小卡范围；图中不含搜后筛选，筛选标签是 BPRD 暂缓项。"
+  },
+  {
+   "id": "E-F4",
+   "source_id": "S-F",
+   "locator": {
+    "lines": [
+     124,
+     149
+    ]
+   },
+   "quote": "取该商家创建的时尚品牌购物卡（含品牌卡与品牌会员卡；创建人必须是商家，采销端创建的卡不计入；**不按商品过滤**，也**不要求用户已入会**），每张卡要取到："
+  },
+  {
+   "id": "E-F6",
+   "source_id": "S-F",
+   "locator": {
+    "lines": [
+     204,
+     224
+    ]
+   },
+   "quote": "对每个商品，取该展示商家创建、且该商品可用的时尚品牌购物卡（含品牌卡与品牌会员卡；创建人必须是商家，采销端创建的卡不计入；**不要求用户已入会**），每张卡要取到"
+  },
+  {
+   "id": "E-F8",
+   "source_id": "S-F",
+   "locator": {
+    "lines": [
+     282,
+     294
+    ]
+   },
+   "quote": "充赠的风控判定不通过或判定不可用 | 不返回充赠信息，端不露出。**不得因风控侧异常就放行赠金**——这一条与卡中台现状相反，现状是风控异常时照常露出赠金，本期按"
+  },
+  {
+   "id": "E-Fcls",
+   "source_id": "S-F",
+   "locator": {
+    "lines": [
+     14,
+     19
+    ]
+   },
+   "quote": "按商品查**（触点 1、3、6、7）：入参带商品，**返回的卡必须是该商品可用的**，有余额和推充值两条分支都一样。"
+  },
+  {
+   "id": "E-W1",
+   "source_id": "S-W",
+   "locator": {
+    "lines": [
+     18,
+     22
+    ]
+   },
+   "quote": "项目已有模板/校验编号时沿用以免断引用；全新文档没有编号契约时，按实际保留章节连续编号（1、2、3……）。下方1/3/4/6仅示意旧项目兼容编号，不是通用固定顺序"
+  },
+  {
+   "id": "E-W2",
+   "source_id": "S-W",
+   "locator": {
+    "lines": [
+     50,
+     56
+    ]
+   },
+   "quote": "脚本只报字面重复候选与位置，退出0不表示语义审核通过；测试结果、不同对象/分支、引用、真实举例不因字面相似被删。不得用相似度或字数直接硬拦。"
+  },
+  {
+   "id": "E-I32",
+   "source_id": "S-I",
+   "locator": {
+    "lines": [
+     84,
+     98
+    ]
+   },
+   "quote": "该商品可用、卡的创建商家与该商品展示商家一致、用户有余额 | 按 3.1 的选卡与返回规则 [from:BPRD §三-1 step1-3、§三-6 step1-"
+  },
+  {
+   "id": "E-KB1",
+   "source_id": "S-KB",
+   "locator": {
+    "lines": [
+     1,
+     12
+    ]
+   },
+   "quote": "数据源：`01-collect/scan.json` 的 `knowledge_accesses`（122 次显式检索动作：Bash keyword_search"
+  },
+  {
+   "id": "E-KB2",
+   "source_id": "S-KB",
+   "locator": {
+    "lines": [
+     12,
+     24
+    ]
+   },
+   "quote": "入参类 | `VendorCardBalanceQueryParam.java`、`QueryAllCardsBySkusStrategy.java` | 按 S"
+  }
+ ],
+ "events": [
+  {
+   "id": "EV1",
+   "kind": "correction",
+   "before": "初版与 v6 按 BPRD 原文 419 行的固定全序写品类卡优先级",
+   "signal": "用户指出 BRD 实际给的是「超市卡 VS 图书/家装/健康」三条两两规则，全序不对",
+   "resolution": "v10 改为三卡分层并标红待确认；2026-11-16 用户裁决 follow 商详「可再享」，终版按 knowledge/core/recommendation.md 的品类PK 恢复全序",
+   "status": "verified",
+   "evidence_ids": [
+    "E-T16",
+    "E-B419",
+    "E-B440"
+   ],
+   "result_evidence_ids": [
+    "E-F3"
+   ],
+   "root_cause": {
+    "label": "BPRD 419 行与 440-455 行自相矛盾，AI 采信了前者而未优先采用带解释的业务补充说明",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E-B419",
+     "E-B440"
+    ]
+   },
+   "disposition": "A1"
+  },
+  {
+   "id": "EV2",
+   "kind": "decision",
+   "before": "初版按 BPRD 第4步字面写「推充值候选不再要求当前商品可用」，并标注待确认",
+   "signal": "2026-11-16 用户给出统一原则「sku 维度的查询都要支持 sku 可用，说白了就两类，一个基于 sku 查，一个基于店铺查」",
+   "resolution": "终版触点6/7 两个候选都限商品可用，§2 新增两类查询导语，§4 验收用例反向重写",
+   "status": "verified",
+   "evidence_ids": [
+    "E-T27",
+    "E-I32"
+   ],
+   "result_evidence_ids": [
+    "E-F6",
+    "E-Fcls"
+   ],
+   "root_cause": {
+    "label": "BPRD 字面表述与业务意图不一致，原始输入与知识库均无答案，只能由业务事后给定",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E-I32"
+    ]
+   },
+   "disposition": "A2"
+  },
+  {
+   "id": "EV3",
+   "kind": "decision",
+   "before": "卡中台现状为风控 RPC 异常时不抹除、返回原始赠金（fail-open），研发已标待产品签字；BPRD 全文无风控内容",
+   "signal": "2026-11-16 用户裁决「风控是不漏出」",
+   "resolution": "终版 §3 新增风控行并注明与现状相反、需研发改造",
+   "status": "verified",
+   "evidence_ids": [
+    "E-T27",
+    "E-K174"
+   ],
+   "result_evidence_ids": [
+    "E-F8"
+   ],
+   "root_cause": {
+    "label": "BPRD 未覆盖风控语义，差异只能从代码现状发现",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E-K174"
+    ]
+   },
+   "disposition": "A3"
+  },
+  {
+   "id": "EV4",
+   "kind": "correction",
+   "before": "design 阶段把 7 个触点按「数据维度 × 余额状态」合并成 3 个功能点，并写明按展示位切会重复复述",
+   "signal": "用户两次否决：先要求按每个触点一个功能需求写，再指出抽共用规则章「你这么写没法开发」",
+   "resolution": "design 重拆为 F1~F7，draft 改为按触点逐节且节内自包含，跨节重复表述有意保留",
+   "status": "verified",
+   "evidence_ids": [
+    "E-T8",
+    "E-T9"
+   ],
+   "result_evidence_ids": [
+    "E-F3",
+    "E-F4"
+   ],
+   "root_cause": {
+    "label": "写作偏好（避免重复）覆盖了真实约束（开发按单触点实施），而 BPRD 本身就按触点逐行组织，输入里有答案没接住",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E-T8"
+    ]
+   },
+   "disposition": "A4"
+  },
+  {
+   "id": "EV5",
+   "kind": "correction",
+   "before": "v5~v10 共写了 7 张决策表，未做过穷举性自检",
+   "signal": "用户要求看规则是否穷举、是否存在没有穷举决策的情况，有缺口要标红显示在对应点位规则下",
+   "resolution": "v10 逐表走决策树，查出 3 处缺口并标红，另修正触点1/2「候选有多张」漏掉恰好 1 张的写法",
+   "status": "verified",
+   "evidence_ids": [
+    "E-T25"
+   ],
+   "result_evidence_ids": [
+    "E-F3",
+    "E-F4"
+   ],
+   "root_cause": {
+    "label": "规则表完整性自检属 PRD 通用质量要求，不依赖外部输入，属该做没做",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E-T25"
+    ]
+   },
+   "disposition": "A5"
+  }
+ ],
+ "actions": [
+  {
+   "id": "A1",
+   "event_ids": [
+    "EV1"
+   ],
+   "category": "business_knowledge",
+   "status": "duplicate",
+   "content": "品类卡优先级以商详「可再享」的现有实现为准：图书1087 > 家装1086 > 健康1085 > 超市1081，E卡 在品类卡之后。BPRD 419 行的全序与 440-455 行的两两规则不一致时以此为准。",
+   "applies_when": "品类卡（超市/家装/图书/健康）与E卡同时命中同一商品时的选卡顺序",
+   "exceptions": "后续评审若推翻以评审结论为准",
+   "target": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+    "section": "可再享楼层（PDP_KEZAIXIANG_FLOOR）选卡规则（代码固化）",
+    "mode": "existing",
+    "rationale": "该节已逐条记录可再享楼层的品类PK 顺序，本次结论与之一致，无需写入"
+   },
+   "comparison": {
+    "state": "duplicate",
+    "evidence_ids": [
+     "E-R134"
+    ],
+    "note": "检索 knowledge/ 全库「品类PK|图书卡|1087」，命中 core/recommendation.md:134 已有同序记录，本次裁决只是让 PRD follow 它"
+   },
+   "evidence_ids": [
+    "E-T16",
+    "E-B419",
+    "E-B440",
+    "E-F3"
+   ],
+   "checks": [
+    {
+     "given": "同一商品同时可用超市卡与健康卡且均过门槛",
+     "expect": "返回健康卡"
+    },
+    {
+     "given": "商品只可用超市卡与E卡且均过门槛",
+     "expect": "返回超市卡"
+    }
+   ],
+   "disposition_reason": "知识库已有同序记录，判为重复，不写入",
+   "knowledge_routing": {
+    "subject": "品类卡与E卡的选卡优先级",
+    "decision": "reuse",
+    "reason": "现有卡片已记录同一顺序，复用即可，不新增不改写",
+    "searches": [
+     {
+      "entry": "knowledge/ 全库 grep",
+      "terms": [
+       "品类PK",
+       "图书卡",
+       "1087",
+       "可再享"
+      ],
+      "evidence_ids": [
+       "E-KB1"
+      ]
+     }
+    ],
+    "candidates": [
+     {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+      "section": "可再享楼层（PDP_KEZAIXIANG_FLOOR）选卡规则（代码固化）",
+      "decision": "selected",
+      "reason": "该节代码固化记录了品类PK 全序，与本次裁决一致",
+      "evidence_ids": [
+       "E-R134"
+      ]
+     },
+     {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+      "section": "多卡选优兜底",
+      "decision": "related",
+      "reason": "宪法的兜底键（活动ID 最大）本次被裁决改为比卡标识取较小，需另案处理",
+      "evidence_ids": [
+       "E-C4"
+      ]
+     }
+    ],
+    "consumer": {
+     "status": "not_run",
+     "entry": "knowledge/index.md",
+     "note": "本次未复跑知识装载校验，复用不改动正文，消费入口不变",
+     "evidence_ids": []
+    }
+   }
+  },
+  {
+   "id": "A2",
+   "event_ids": [
+    "EV2"
+   ],
+   "category": "business_knowledge",
+   "status": "candidate",
+   "content": "卡中台触点查询只有两类：按商品查（入参带商品）时返回的卡必须是该商品可用的，有余额与推充值两条分支都一样；按店铺查（入参只有商家）时不按商品过滤。",
+   "applies_when": "新增或修改任何按 sku／按商家维度的卡查询触点",
+   "exceptions": "需求文档明确写出相反约束且经业务确认时除外",
+   "target": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md",
+    "section": "17.1 两个独立能力入口",
+    "mode": "existing",
+    "rationale": "该节已登记两个独立能力入口，统一约束应直接挂在入口说明上"
+   },
+   "comparison": {
+    "state": "new",
+    "evidence_ids": [
+     "E-K171"
+    ],
+    "note": "检索 knowledge/ 全库「sku 可用|商品可用|按商家查」，现有记录只描述入口与参数，未见这条消费侧统一约束"
+   },
+   "evidence_ids": [
+    "E-T27",
+    "E-I32",
+    "E-Fcls"
+   ],
+   "checks": [
+    {
+     "given": "推荐触点下商品可用的卡无余额，该商家另有活动的卡但当前商品不可用",
+     "expect": "返回空，不返回那张卡的活动信息"
+    },
+    {
+     "given": "商详店铺卡片下用户有余额但当前商品不在该卡可用范围",
+     "expect": "仍返回余额"
+    }
+   ],
+   "disposition_reason": "PRD 未评审，先登记候选，评审通过后再写入",
+   "destination_proof": {
+    "audience": "卡中台产品与研发",
+    "consumer_entry": "realprd 项目 knowledge/ 目录，PRD 生成流程按 knowledge/index.md 索引读取",
+    "reason": "按 sku/按商家查卡的可用性约束属业务规则，归属店铺展示域卡片",
+    "knowledge_kind": "business_rule",
+    "repository_kind": "business_domain",
+    "storage_kind": "local_file",
+    "entry_evidence_ids": [
+     "E-K171"
+    ],
+    "metadata_selection": {
+     "mode": "not_applicable"
+    }
+   },
+   "knowledge_routing": {
+    "subject": "按 sku 查与按店铺查的商品可用性约束",
+    "decision": "merge",
+    "reason": "约束是对现有两个入口的补充，合并进该节比新建卡片更易被检索到",
+    "searches": [
+     {
+      "entry": "knowledge/ 全库 grep",
+      "terms": [
+       "按商家查",
+       "sku 可用",
+       "商品可用",
+       "vendorId"
+      ],
+      "evidence_ids": [
+       "E-KB2"
+      ]
+     }
+    ],
+    "candidates": [
+     {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md",
+      "section": "17.1 两个独立能力入口",
+      "decision": "selected",
+      "reason": "两类查询入口就定义在该节，统一约束与之同主题",
+      "evidence_ids": [
+       "E-K171"
+      ]
+     }
+    ],
+    "proposal": {
+     "before": "### 17.1 两个独立能力入口\n\n| 能力 | JSF 门面方法 | 编排 Service | 执行 Strategy | 出参 |\n|------|------------|-------------|--------------|------|\n| A. 按商家 ID 批量查卡余额 | `MyVirtualCardService.queryCardBalanceByVendor`（+Color 版 `queryCardBalanceByVendorAPI`） | QueryCardBalanceByVendorService | QueryGiftCardBalanceByVendorStrategy | Result\\<List\\<PropertyVO\\>\\> |\n| B. 按商家 ID 批量查充值活动+档位 | `MyVirtualCardService.queryRechargeInfoByVendor`（+Color 版） | QueryRechargeInfoByVendorService | QueryGiftCardRechargeInfoByVendorStrategy | Result\\<List\\<RechargeInfoVo\\>\\> |\n\n> ⚠️ 代码与研发 TRD 的差异（以代码为准）：TRD 设计\"一个 VendorCardQueryService 承载 A+B\"，实际代码拆成**两个独立 Service + 两个独立 Strategy**；TRD 说能力 A 复用 PropertyQueryGroupParam 加字段，实际**新建了独立入参 VendorCardBalanceQueryParam**。\n[core:代码分析 QueryCardBalanceByVendorService.java doBusiness/36-64]\n[core:代码分析 QueryRechargeInfoByVendorService.java doBusiness]\n[core:代码分析 QueryGiftCardBalanceByVendorStrategy.java doBusiness/88-121]",
+     "after": "在该节入口表后补一条：按 sku 维度的入口（含商详、搜索、推荐触点）返回的卡必须是该 sku 可用的，有余额与推充值分支一致；按商家维度的入口不做商品过滤。来源 PRD-2026-035 业务裁决 2026-11-16。"
+    },
+    "consumer": {
+     "status": "not_run",
+     "entry": "knowledge/index.md",
+     "note": "候选未写入，尚未复跑装载校验",
+     "evidence_ids": []
+    }
+   }
+  },
+  {
+   "id": "A3",
+   "event_ids": [
+    "EV3"
+   ],
+   "category": "business_knowledge",
+   "status": "candidate",
+   "content": "充赠的风控判定不通过或风控侧不可用时，不返回充赠信息、端不露出；不得因风控异常放行赠金。此为 PRD-2026-035 的目标态，与当前 fail-open 现状相反，需研发改造。",
+   "applies_when": "充值活动查询链路返回赠金信息前",
+   "exceptions": "改造上线前现状仍为放行，该条上线后才能作为现状描述",
+   "target": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md",
+    "section": "17.4 风控抹赠金机制（RechargeRiskHelper，充值活动查询链路共用）",
+    "mode": "existing",
+    "rationale": "该节记录了现状 fail-open 实现，目标态应作为指针挂在同一节，不覆盖现状正文"
+   },
+   "comparison": {
+    "state": "conflict",
+    "evidence_ids": [
+     "E-K174"
+    ],
+    "note": "与该节记录的现状（风控返回 null 时不抹除、放行赠金）方向相反，属目标态与现状并存"
+   },
+   "evidence_ids": [
+    "E-T27",
+    "E-K174",
+    "E-F8"
+   ],
+   "checks": [
+    {
+     "given": "风控判定不通过",
+     "expect": "不返回充赠信息"
+    },
+    {
+     "given": "风控侧超时不可用",
+     "expect": "不返回充赠信息，不放行赠金"
+    }
+   ],
+   "disposition_reason": "目标态未上线，只登记冲突与指针，不改现状正文",
+   "knowledge_routing": {
+    "subject": "风控不可用时放行还是不露出",
+    "decision": "merge",
+    "reason": "现状与目标态必须同节可见，否则后续读者会按现状继续实现",
+    "searches": [
+     {
+      "entry": "knowledge/ 全库 grep",
+      "terms": [
+       "风控",
+       "抹赠金",
+       "RechargeRiskHelper",
+       "fail-open"
+      ],
+      "evidence_ids": [
+       "E-KB2"
+      ]
+     }
+    ],
+    "candidates": [
+     {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md",
+      "section": "17.4 风控抹赠金机制（RechargeRiskHelper，充值活动查询链路共用）",
+      "decision": "selected",
+      "reason": "该节就是风控抹赠金机制的现状记录",
+      "evidence_ids": [
+       "E-K174"
+      ]
+     }
+    ],
+    "proposal": {
+     "before": "### 17.4 风控抹赠金机制（RechargeRiskHelper，充值活动查询链路共用）\n\n充值活动查询完成后触发一次风控判断，命中即抹掉本次返回的所有卡所有档位的赠品信息。**老的购物卡充值查询链路（QueryGiftCardRechargeInfoStrategy）与新的 vendor 查询链路共用此 helper**（原逻辑从老 Strategy 抽出，避免两份漂移）。\n\n**2026-11 变更——风控并行化（老购物卡链路独有，vendor 链路保持串行）**：RechargeRiskHelper 由单一入口 checkAndEraseGift 重构为 startRiskControl/completeRiskControl/cancelRiskControl 三段编排。请求 extMap 带 \"rechargeInfoParallelRiskControl\"==\"true\" 或全局开关 metaData.isQueryRechargeInfoParallelRiskSwitch()（@LafValue queryRechargeInfoParallelRiskSwitch，默认 false）开启时，风控任务在活动查询前用共享线程池 jsfTaskExecutor 并行提交（此时风控入参故意不设 price/riskScene/sceneTag，不依赖活动结果）；活动查询抛异常时 cancelRiskControl 取消任务。老链路 QueryGiftCardRechargeInfoStrategy 已接入该编排（风控分叉点=开卡查询后、活动查询前）；vendor 两条链路未动，仍走保留的串行兼容入口 checkAndEraseGift（helper 注释明确\"确保 vendor 查询等既有调用方保持活动查询后同步风控的时序\"）。原私有方法 checkAndPromotionRechargeInfoList 已从老 Strategy 删除（语义挪入 helper，非废弃）。[core:代码分析 2026-11] [core:代码分析 RechargeRiskHelper.java 84-160,214-220; ExpKeyConstants.java 113-114; MetaData.java 239-240; QueryGiftCardRechargeInfoStrategy.java 374-391]\n\n**2026-11 变更——riskScene 推导优先级**：buildPromotionRiskParam 现在优先用入参 queryParam.activityType 经 RechargeActivityTypeEnum.getRechargeActivityTypeEnum 推导 riskScene；仅当前置未拿到活动类型（riskScene 仍为 null）才走老路径：活动结果 position+cardType 反向索引 getRechargeActivityTypeEnumByPositionCodeAndCardType。并行模式下 riskScene/price/sceneTag 均不设置。调用方传准 activityType 时风控场景判定更精确；不传时回退老逻辑，兼容。sceneTag ext key 从 helper 私有常量迁到 ExpKeyConstants.SCENE_TAG（挪动非删除）。[core:代码分析 2026-11] [core:代码分析 RechargeRiskHelper.java 250-254,275-294; ExpKeyConstants.java 98]\n\n**短路条件（任一命中即跳过风控，返回原始赠金）**：\n1. 查询结果为空/首张卡无档位",
+     "after": "在该节末补一条待实施指针：2026-11-16 PRD-2026-035 已裁决风控不通过或不可用时一律不露出，与上述现状相反，待研发改造后再更新现状描述。"
+    },
+    "consumer": {
+     "status": "not_run",
+     "entry": "knowledge/index.md",
+     "note": "候选未写入，尚未复跑装载校验",
+     "evidence_ids": []
+    }
+   }
+  },
+  {
+   "id": "A4",
+   "event_ids": [
+    "EV4"
+   ],
+   "category": "writing_rule",
+   "status": "candidate",
+   "content": "PRD 的功能拆分轴默认跟随需求文档自己的章节／表格组织方式；要改轴必须先在 design 产物写明理由并取得确认。判断标准是「开发只读一节能不能做出来」，不是「有没有重复」。多触点场景下跨节重复表述属有意为之，聚焦检查报重复候选时做语义复核并记录保留理由。",
+   "applies_when": "design 阶段确定功能点拆分轴，或聚焦检查报出跨节重复时",
+   "exceptions": "需求文档本身组织混乱、按其组织会导致同一功能点跨多节时可改轴，但须在 design 产物说明",
+   "target": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/prd-writing-contract.md",
+    "section": "默认正文骨架",
+    "mode": "existing",
+    "rationale": "写作约定是生成流程的必读规则文件，正文骨架一节正是讲功能需求怎么分节"
+   },
+   "comparison": {
+    "state": "new",
+    "evidence_ids": [
+     "E-W1"
+    ],
+    "note": "该节现有文本只给了 3.1/3.2 的骨架示例，未规定拆分轴来源与改轴前置条件"
+   },
+   "evidence_ids": [
+    "E-T8",
+    "E-T9"
+   ],
+   "checks": [
+    {
+     "given": "BRD 按 7 个展示位逐行组织",
+     "expect": "feature-list 的一级条目与之一一对应"
+    },
+    {
+     "given": "design 产物改用了其他拆分轴",
+     "expect": "产物中存在改轴理由说明段"
+    }
+   ],
+   "disposition_reason": "方法论规则，待确认后写入",
+   "destination_proof": {
+    "audience": "卡中台产品与研发",
+    "consumer_entry": "realprd 项目 knowledge/ 目录，PRD 生成流程按 knowledge/index.md 索引读取",
+    "reason": "功能拆分轴属 PRD 写作方法论，归 knowledge/process 下的写作约定",
+    "knowledge_kind": "methodology",
+    "repository_kind": "methodology",
+    "storage_kind": "local_file",
+    "entry_evidence_ids": [
+     "E-W1"
+    ],
+    "metadata_selection": {
+     "mode": "not_applicable"
+    }
+   }
+  },
+  {
+   "id": "A5",
+   "event_ids": [
+    "EV5"
+   ],
+   "category": "validation",
+   "status": "candidate",
+   "content": "凡 PRD 含步骤表或决策表，交付前逐表走一遍决策树：①最后一步是兜底 ②每个比较键在并列时有次级判据 ③「有多张」类表述覆盖恰好 1 张 ④无依据的兜底标红并给候选来源，正文给出分支已穷举的显式声明。",
+   "applies_when": "PRD 正文含规则表且进入 deliver 阶段前",
+   "exceptions": "纯描述性表格（术语对照、信息来源）不适用",
+   "target": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/prd-writing-contract.md",
+    "section": "写作与审核动作",
+    "mode": "existing",
+    "rationale": "该节是交付前要执行的动作清单，穷举自检属同类动作"
+   },
+   "comparison": {
+    "state": "new",
+    "evidence_ids": [
+     "E-W2"
+    ],
+    "note": "该节现有动作未包含规则表穷举性自检"
+   },
+   "evidence_ids": [
+    "E-T25"
+   ],
+   "checks": [
+    {
+     "given": "规则表写完进入 deliver",
+     "expect": "正文出现分支已穷举的声明"
+    },
+    {
+     "given": "存在无依据的兜底",
+     "expect": "该条标红且未决表有对应行"
+    }
+   ],
+   "disposition_reason": "方法论规则，待确认后写入",
+   "destination_proof": {
+    "audience": "卡中台产品与研发",
+    "consumer_entry": "realprd 项目 knowledge/ 目录，PRD 生成流程按 knowledge/index.md 索引读取",
+    "reason": "规则表穷举自检属审核动作，归 knowledge/process 下的写作约定",
+    "knowledge_kind": "methodology",
+    "repository_kind": "methodology",
+    "storage_kind": "local_file",
+    "entry_evidence_ids": [
+     "E-W2"
+    ],
+    "metadata_selection": {
+     "mode": "not_applicable"
+    }
+   }
+  }
+ ],
+ "follow_up": [
+  {
+   "gap": "E卡能否按商品维度返回真实可用余额",
+   "need": "卡中台研发给出接口能力确认",
+   "verify": "确认后触点3 的 E卡 分支可去掉待确认标记"
+  },
+  {
+   "gap": "批量规模与性能指标",
+   "need": "卡中台与搜索/推荐研发共同给出调用量、响应时间、单次批量条数",
+   "verify": "指标落地后 §5 与 §6 第一行可闭合"
+  }
+ ]
+}

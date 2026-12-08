@@ -1,0 +1,130 @@
+{
+  "checklist_path": "extract/v1.md",
+  "checklist_text": "# 积分兑换订单提单写入收货地址经纬度 — 需求清单\n\n> 需求编号跨版本稳定。来源 L 行号对应 extract/original-input.md。\n\n- R1：积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML；当前订单 XML 只写省市区县 + 详细地址，无经纬度。〔来源 L5〕\n- R2：提单所用地址来自公司统一地址组件（地址中台，按 pin 查常用地址），需顺带把地址经纬度一起拿过来；经纬度写入后供下游（VTP 卡券发码→家政发码消息反查订单 XML）限制用户只能用兑换时的经纬度地址预约服务并据此获取库存。〔来源 L6〕\n\n## 涉及方\n- 提出方：倪勤华（家政业务）、闫明君（产品）\n- 确认方：董焕强（Walle）、朱长青（积分侧研发）\n- 行云需求：demandId=5088808\n\n## 改动点与判定闸门表\n\n| 改动点 | 定档 | 已核实依据 |\n|---|---|---|\n| A. 兑换提单入口参数增加经纬度字段并透传（新链路 `ExchangeApiParam`→`SubmitExchangeParam`；老链路 `ExchangeWareParam`/`ExchangeInfo`） | 要改底层 | 两条链路入口参数均无经纬度：fin-point-mall `ExchangeApiParam` 仅 userAddress/provinceId/cityId/countyId/townId/addressDetail/addrCode；jd-sep `ExchangeWareParam`/`ExchangeInfo` 同样仅 addressDetail/addrCode |\n| B. 地址中台返回经纬度（`AddressDTO` 映射自地址中台 address4） | 要改底层 | `AddressDTO.java` 全字段无经纬度，仅 addressId/pin/name/fullAddress/addressDetail/areaList/省市区县；地址中台 address4 1.1.0 `AbstractAddressItemDTO` 无经纬度字段 |\n| C. 通下下单地址参数 set 经纬度（`addAddressParam` 里 setGcLng/setGcLat） | 复用 | trade2 `AbstractAddressItemParam` 原生提供 setGcLng(Double)/setGcLat(Double)/setLongitudeString/setLatitudeString；`JdPassSubmitOrderGatewayImpl.addAddressParam` 仅 set addressId/addressType/addressDetail/consigneeName/mobile/areaIdList，未 set 经纬度 |\n\n> 结论：存在「要改底层」改动点 → 本需求需进 /design 出技术方案。\n\n## 缺口与追问清单（三方）\n\n- [研发] Q1 OPEN：地址中台（address4）查询常用地址接口当前能否返回经纬度？本地引用 1.1.0 版 `AbstractAddressItemDTO` 无经纬度字段。需确认用哪个接口/SDK 版本能拿到 gcLng/gcLat。影响：决定 B 是「升级 SDK 取数」还是「新接外部服务」。\n- [研发] Q2 OPEN：通下（trade2）地址参数 setGcLng/setGcLat 后，通下是否把经纬度落到订单 XML？影响：决定订单 XML 经纬度字段最终落点与验收口径。\n\n## 迭代状态\n首轮。已确认边界（全改/存量不回填/查不到照常下单）已写入原始输入「已确认边界」节。Q1/Q2 为研发机制项，待研发评估。\n",
+  "selected_evidence": [
+    {
+      "at": "2026-12-02T08:37:02.793823+00:00",
+      "file_count": 129,
+      "hit_count": 28,
+      "kind": "search",
+      "matches_sha256": "67ade06494539f422a02de812b9b0cd9bcda948f68a0bbb7bec6598391848969",
+      "quote": "检索 domains/finance/knowledge、applications、common/knowledge 中 129 个文件，关键词 经纬度 / 地址，命中 28 个文件。\napplications/exchange/knowledge/responsibilities.md\ncommon/knowledge/thinking-factors-generic.md\ncommon/knowledge/thinking-patterns-framework.md\ndomains/finance/knowledge/_index/cards.json\ndomains/finance/knowledge/architecture/_aggregate/config-and-rules.md\ndomains/finance/knowledge/architecture/capability-graph.yaml\ndomains/finance/knowledge/architecture/code-context/fin-point-mall.md\ndomains/finance/knowledge/architecture/code-context/index.md\ndomains/finance/knowledge/architecture/code-context/jd-sep.md\ndomains/finance/knowledge/architecture/code-context/jingbean-binlake.md\ndomains/finance/knowledge/architecture/code-context/newadmin.jpos.md\ndomains/finance/knowledge/architecture/frontend-context/index.md",
+      "ref": "项目知识检索/经纬度 / 地址",
+      "requirement": "积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML；当前订单 XML 只写省市区县 + 详细地址，无经纬度。",
+      "rid": "R1",
+      "roots": [
+        "domains/finance/knowledge",
+        "applications",
+        "common/knowledge"
+      ],
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "terms": [
+        "经纬度",
+        "地址"
+      ],
+      "unavailable": []
+    },
+    {
+      "at": "2026-12-02T08:37:03.046002+00:00",
+      "end": 103,
+      "kind": "read",
+      "quote": "    private String userPin;\n    /**\n     * 用户收货姓名\n     */\n    private String userName;\n    /**\n     * 用户联系方式\n     */\n    private String userPhone;\n    /**\n     * 用户收货地址\n     */\n    private String userAddress;\n\n    /**\n     * 兑换备注\n     */\n    private String remark;\n    /**\n     * 兑换商品类型：0-全部，1-实物，2-优惠券\n     */\n    private Integer exchangeWareType = 1;\n    /**\n     * 商品业务id，如skuId,优惠券批次等\n     */\n    private String wareBusinessId;\n\n    /**\n     * 一级地址\n     */\n    private Integer provinceId;\n    /**\n     * 二级地址\n     */\n    private Integer cityId;\n    /**\n     * 三级地址\n     */\n    private Integer countyId;\n    /**\n     * 四级地址\n     */\n    private Integer townId;\n    /**\n     * 详细地址\n     */\n    private String addressDetail;\n    /**\n     * 领取方式\n     */\n    private Integer deliveryMode=1;\n\n    /**\n     * 用户IP地址\n     * @return\n     */\n    private String userIp;\n\n    /**\n     * 1-京东系账户；2-非京东系账户\n     */\n    private Integer userType;\n\n    /**\n     * 外部用户地址表id，非京东系账户才有值\n     */\n    private Long addrCode;",
+      "ref": "/Users/cuizhaoming1/jd-repos/fin-point-mall/fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/param/ExchangeApiParam.java",
+      "requirement": "积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML；当前订单 XML 只写省市区县 + 详细地址，无经纬度。",
+      "rid": "R1",
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "start": 37,
+      "use": "code"
+    },
+    {
+      "at": "2026-12-02T08:37:03.273888+00:00",
+      "end": 380,
+      "kind": "read",
+      "quote": "     * @param basket\n     */\n    private void addAddressParam(SubmitPassOrderParam param, List<DomainCollectionParam> domainCollectionParams, Relation relation, BasketRelation basket) {\n        AddressCollectionParam addressCollectionParam = new AddressCollectionParam();\n        String userAddressId = param.getUserAddressId();\n        Assert.notNull(userAddressId, \"user address id mut not null\");\n        // 地址基本信息\n        AbstractAddressItemParam addressItemParam = new DefaultAddressItemParam();\n        // 设置addressId\n        addressItemParam.setAddressId(Long.valueOf(userAddressId));\n        // 选中\n        addressItemParam.setSelectedFlag(true);\n        // 地址基础信息\n        if (duccGateway.isVerticalTagChildEnable()) {\n            addressItemParam.setAddressType(\"1\");// 地址类型，固定传1\n            addressItemParam.setAddressDetail(param.getAddressDetail());\n            addressItemParam.setConsigneeName(param.getUserName());\n            addressItemParam.setMobile(param.getUserPhone());\n            List<Integer> list = new ArrayList<>();\n            list.add(param.getProvinceId());\n            list.add(param.getCityId());\n            list.add(param.getCountyId());\n            list.add(param.getTownId());\n            // list.add(1);\n            // list.add(2810);\n            // list.add(51081);\n            // list.add(0);\n            addressItemParam.setAreaIdList(list);\n        }\n\n        // 添加地址项到地址数据里（相当于地址表插入了一条数据）\n        addressCollectionParam.addChild(addressItemParam);",
+      "ref": "/Users/cuizhaoming1/jd-repos/fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "requirement": "积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML；当前订单 XML 只写省市区县 + 详细地址，无经纬度。",
+      "rid": "R1",
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "start": 349,
+      "use": "code"
+    },
+    {
+      "at": "2026-12-02T08:37:03.769766+00:00",
+      "end": 52,
+      "fact_excerpt": "| R050 | 4种配送方式：快递(1)、自提(2)、系统发放(3)、供应商履约(4) | [from:fin-point-mall代码] DeliveryModeEnum | ✅ 代码验证 |\n| R051 | 仅快递配送方式需要收货地址 | [from:fin-point-mall代码] DeliveryModeEnum.needAddress | ✅ 代码验证 |",
+      "kind": "read",
+      "quote": "| # | 规则 | 来源 | 置信度 |\n|---|------|------|--------|\n| R050 | 4种配送方式：快递(1)、自提(2)、系统发放(3)、供应商履约(4) | [from:fin-point-mall代码] DeliveryModeEnum | ✅ 代码验证 |\n| R051 | 仅快递配送方式需要收货地址 | [from:fin-point-mall代码] DeliveryModeEnum.needAddress | ✅ 代码验证 |\n",
+      "ref": "domains/finance/knowledge/business-rules.md",
+      "requirement": "积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML；当前订单 XML 只写省市区县 + 详细地址，无经纬度。",
+      "rid": "R1",
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "start": 48,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:37:20.844037+00:00",
+      "file_count": 129,
+      "hit_count": 68,
+      "input_quote": "提单所用地址来自公司统一地址组件（地址中台，按 pin 查常用地址），需顺带把地址经纬度一起拿过来；经纬度写入后供下游（VTP 卡券发码→家政发码消息反查订单 XML）限制用户只能用兑换时的经纬度地址预约服务并据此获取库存。",
+      "kind": "search",
+      "matches_sha256": "2382a5e6a36625493a759e12f08bca410b9b03d7a8f1afd54568bf37ff119ed9",
+      "quote": "检索 domains/finance/knowledge、applications、common/knowledge 中 129 个文件，关键词 地址 / 组件，命中 68 个文件。\napplications/exchange/knowledge/responsibilities.md\ncommon/knowledge/prd-standard.md\ncommon/knowledge/thinking-factors-generic.md\ncommon/knowledge/thinking-patterns-framework.md\ndomains/finance/knowledge/_index/cards.json\ndomains/finance/knowledge/architecture/_aggregate/config-and-rules.md\ndomains/finance/knowledge/architecture/capability-graph.yaml\ndomains/finance/knowledge/architecture/code-context/fin-point-mall.md\ndomains/finance/knowledge/architecture/code-context/index.md\ndomains/finance/knowledge/architecture/code-context/jd-sep.md\ndomains/finance/knowledge/architecture/code-context/jingbean-binlake.md\ndomains/finance/knowledge/architecture/code-context/jpos.work.md",
+      "ref": "项目知识检索/地址 / 组件",
+      "requirement": "提单所用地址来自公司统一地址组件（地址中台，按 pin 查常用地址），需顺带把地址经纬度一起拿过来；经纬度写入后供下游（VTP 卡券发码→家政发码消息反查订单 XML）限制用户只能用兑换时的经纬度地址预约服务并据此获取库存。",
+      "rid": "R2",
+      "roots": [
+        "domains/finance/knowledge",
+        "applications",
+        "common/knowledge"
+      ],
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "terms": [
+        "地址",
+        "组件"
+      ],
+      "unavailable": []
+    },
+    {
+      "at": "2026-12-02T08:37:21.055974+00:00",
+      "end": 50,
+      "kind": "read",
+      "quote": "    private Long addressId;\n    private String pin;\n    private String name;    //收货人姓名\n    private String fullAddress; //详细地址（包含四级地址）\n    private String addressDetail;   //详细地址\n    private String postCode;    //邮编\n    private String mobile;      //手机\n    private String phone;       //固话\n    private String email;       //邮箱\n    private String addressName; //地址别名\n    private String areaCode;    //电话区号\n    private String nameCode;    //国家简码\n    private Date updateTime;  //修改时间\n    private String addressType;     //地址类型\n    //private Boolean isDefault;      //是否默认\n    private Boolean addressDefault; //是否默认\n    private List<Long> areaList;    //级联地址列表\n\n    private Long provinceId;\n    private String provinceName;\n    private Long cityId;\n    private String cityName;\n    private Long countyId;\n    private String countyName;\n    private Long townId;\n    private String townName;\n\n    // 标识地址是否为空\n    private boolean isEmptyAddress;\n",
+      "ref": "/Users/cuizhaoming1/jd-repos/fin-point-mall/fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/third/address/dataobject/AddressDTO.java",
+      "requirement": "提单所用地址来自公司统一地址组件（地址中台，按 pin 查常用地址），需顺带把地址经纬度一起拿过来；经纬度写入后供下游（VTP 卡券发码→家政发码消息反查订单 XML）限制用户只能用兑换时的经纬度地址预约服务并据此获取库存。",
+      "rid": "R2",
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "start": 21,
+      "use": "code"
+    },
+    {
+      "at": "2026-12-02T08:37:21.162080+00:00",
+      "end": 126,
+      "fact_excerpt": "| 混合支付 = ERP 订单 | 混合支付（积分 + 现金）兑换属 ERP 订单；现金部分走京东主站收银台结算，**不在积分商城内收银** | `[arch:fin-point-mall]` | R020, [from:代码] |\n| 状态由消息驱动 | 此类订单的状态由 ERP 订单生命周期消息驱动（完成/取消/出库/退款等）| `[arch:both]` | [from:代码] |\n| 积分商城不发起现金退款 | 积分商城**从不发起现金退款**；现金退款由京东支付平台处理 | `[arch:both]` | [from:代码], XM-9 |\n| 退款只做积分回滚 | 发生退款时，积分商城**只监听退款消息**，做对应的积分回滚，不参与资金流与退货物流 | `[arch:both]` | [from:代码], XM-9 |\n> 边界总结：资金退款 = 京东支付平台；退货物流 = ERP / 京东物流；积分商城**只记录状态 + 监听消息做积分回滚**。PRD 涉及退单/退款时须标注此边界（见 `domains/finance/knowledge/cross-module-rules.md` XM-9）。",
+      "kind": "read",
+      "quote": "\n| 规则 | 说明 | 系统归属 | 来源 |\n|------|------|---------|------|\n| 混合支付 = ERP 订单 | 混合支付（积分 + 现金）兑换属 ERP 订单；现金部分走京东主站收银台结算，**不在积分商城内收银** | `[arch:fin-point-mall]` | R020, [from:代码] |\n| 状态由消息驱动 | 此类订单的状态由 ERP 订单生命周期消息驱动（完成/取消/出库/退款等）| `[arch:both]` | [from:代码] |\n| 积分商城不发起现金退款 | 积分商城**从不发起现金退款**；现金退款由京东支付平台处理 | `[arch:both]` | [from:代码], XM-9 |\n| 退款只做积分回滚 | 发生退款时，积分商城**只监听退款消息**，做对应的积分回滚，不参与资金流与退货物流 | `[arch:both]` | [from:代码], XM-9 |\n\n> 边界总结：资金退款 = 京东支付平台；退货物流 = ERP / 京东物流；积分商城**只记录状态 + 监听消息做积分回滚**。PRD 涉及退单/退款时须标注此边界（见 `domains/finance/knowledge/cross-module-rules.md` XM-9）。",
+      "ref": "applications/exchange/knowledge/business-rules.md",
+      "requirement": "提单所用地址来自公司统一地址组件（地址中台，按 pin 查常用地址），需顺带把地址经纬度一起拿过来；经纬度写入后供下游（VTP 卡券发码→家政发码消息反查订单 XML）限制用户只能用兑换时的经纬度地址预约服务并据此获取库存。",
+      "rid": "R2",
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4",
+      "start": 118,
+      "use": "business"
+    }
+  ],
+  "writer": {
+    "input": {
+      "checklist": "d4ab66557b785ac89210eacbbacc7f0bc2f4f1f22f8ec7d8dbb412c8fa81949b",
+      "evidence": "7e48087dd147ea3032cb83b29232e9fb4fafd8aeaa4c316966dec927841da7a2",
+      "original": "9921fcf7f4bb8c97c33de9190aa265baeaa8fb6b134375ab990260c85a803cb8",
+      "run": "4ea2cc1f-bfc9-45f7-870a-c2f658b4a1f4"
+    },
+    "skills": {
+      "extract-pipeline": "7c3ca4f5e199a2303f4ad0d0a5e1b87dbf06ce2ba78e535960cd591a7b7eaf7c",
+      "knowledge-loader": "24dfc36236fa25d22075a657251ecbff61b3ea575bf683d1635ced5d2c7d9e5c",
+      "prd-writer": "8da6d8bbf330620f5c8186cc5fc7ea918306f476758932667c682df2e331a9c5"
+    },
+    "template": {
+      "path": "common/templates/prd-by-type.md",
+      "sha256": "2d2a509e45de33a43a0ffeec5a7a36f83ca7d567c7657176b6307e84ade5daf9"
+    }
+  }
+}

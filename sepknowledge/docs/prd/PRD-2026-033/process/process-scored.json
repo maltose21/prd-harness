@@ -1,0 +1,168 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-033",
+  "pricing": "incremental",
+  "total_deduction": 68.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 4,
+      "raw": 50.0,
+      "applied": 50.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 5,
+      "raw": 45.0,
+      "applied": 9.0,
+      "capped": true
+    },
+    "verbose_after_correction": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 2,
+      "raw": 6.0,
+      "applied": 6.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J01",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "L251 用户质疑没走 sepknowledge skill 和知识库",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J06",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "L1137 常用地址口径我为什么要关心？无脑请求当前地址能不能兑换",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J08",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "L1250 你没有基于我给的核心要求去写（复用就用/不能就切plus）",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J10",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "process/gap-evidence-v3.md 判定档位：v1/v2 判复用/配置，被代码实测推翻3处",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J02",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "L1037 太啰嗦了，翻来覆去就一件事",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "J04",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "L1095 现在家政调的哪个接口？我看不到图",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "J05",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "L1120 你的验收、待确认有多少真的是需要我们做的",
+      "per": 3.0,
+      "nth": 3,
+      "this_deduction": 9.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "J07",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "L1154 你知道吗你就瞎编",
+      "per": 3.0,
+      "nth": 4,
+      "this_deduction": 12.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "J09",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "L1285 你要核对一下原型对不对",
+      "per": 3.0,
+      "nth": 5,
+      "this_deduction": 15.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "J03",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "L1047 还是啰嗦，看不出要做什么，也没图",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "J11",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "L299 Explore ECONNRESET；L661 general-purpose StreamTruncated",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": false
+    },
+    {
+      "id": "J12",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "L1311 模型 claude-opus-5 不可用，会话坏掉",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

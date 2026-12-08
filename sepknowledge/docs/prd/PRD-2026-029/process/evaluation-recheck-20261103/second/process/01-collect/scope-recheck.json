@@ -1,0 +1,16 @@
+{
+  "period": "2026-11-03",
+  "transcript": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop/d45da294-4dd1-4db3-bf77-f3a8e0de633d.jsonl",
+  "lines": [
+    1665,
+    2661
+  ],
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/revision-20261103/numbering-fix/before.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+  "primary_adoption_basis": "首次给用户的阅读稿 → 同周期最后交付/确认稿",
+  "excluded_other_cycles": [
+    "2026-10-12—15 PRD-2026-026",
+    "2026-10-27 PRD-2026-029",
+    "其他周期及当前评估执行"
+  ]
+}

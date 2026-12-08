@@ -1,0 +1,25 @@
+{
+  "prd_id": "PRD-2026-033",
+  "rounds": [
+    {"round": 2, "bucket": "correction", "summary": "用户质疑没走 sepknowledge skill 和知识库", "evidence": "L251 感觉没使用sepknowledge 的 skill 和知识库啊？"},
+    {"round": 3, "bucket": "correction", "summary": "嫌啰嗦，核心是校验调哪个接口", "evidence": "L1037 太啰嗦了…你结合家政来做就好了，核心是这个校验调哪个接口"},
+    {"round": 4, "bucket": "correction", "summary": "仍嫌啰嗦且缺图", "evidence": "L1047 还是啰嗦，而且看不出来要做什么，也没有相关的图"},
+    {"round": 5, "bucket": "correction", "summary": "追问家政调的哪个接口、看不到图（接口未讲清）", "evidence": "L1095 现在家政调的哪个接口？我看不到图"},
+    {"round": 6, "bucket": "correction", "summary": "质疑验收/待确认有多少真需要业务做", "evidence": "L1120 你的验收、待确认有多少真的是需要我们做的？"},
+    {"round": 7, "bucket": "correction", "summary": "纠正不必关心常用地址口径", "evidence": "L1137 常用地址口径我为什么要关心？我不就是无脑请求当前地址能不能兑换吗？"},
+    {"round": 8, "bucket": "correction", "summary": "指 AI 瞎编", "evidence": "L1154 你说为什么呢？你知道吗你就瞎编"},
+    {"round": 9, "bucket": "other", "summary": "拍板两条路线：能复用就用、不能就切 PLUS", "evidence": "L1189 1、如果能复用，那就直接用 2、如果不能用，那就得 plus 包下家政和洗衣"},
+    {"round": 10, "bucket": "other", "summary": "指令做 C 端页面原型", "evidence": "L1190 其余流程不变，另外你把现在的 c 端页面原型做出来"},
+    {"round": 11, "bucket": "other", "summary": "指令重写 PRD 并讲清实现方案带图", "evidence": "L1223 结合我之前说的，重新 prd，要求讲清楚实现方案并带图"},
+    {"round": 12, "bucket": "other", "summary": "要求给 HTML 版", "evidence": "L1239 word版打不开，给我一个 HTML 版"},
+    {"round": 13, "bucket": "other", "summary": "用户对改动点有疑问，AI 反问哪条多余", "evidence": "L1248 关于改动点我有疑问 + L1249 AI 问哪条多余/漏了/不对"},
+    {"round": 14, "bucket": "correction", "summary": "指出没按核心要求写（复用就用/不能就切plus）", "evidence": "L1250 你没有基于我给的核心要求去写：1、如果能复用，那就直接用…"},
+    {"round": 15, "bucket": "other", "summary": "引导讨论复用后改动点是否只是文案", "evidence": "L1251 如果复用了，那改动点是不是文案相关的？"},
+    {"round": 16, "bucket": "correction", "summary": "答复无特殊要求并让核对原型、问路线 b", "evidence": "L1285 没有特殊要求，你要核对一下原型对不对。如果方案路线 b 呢？"},
+    {"round": 17, "bucket": "other", "summary": "拍板复用家政地址接口", "evidence": "L1308 方案定了，复用家政地址接口"},
+    {"round": 18, "bucket": "other", "summary": "继续指令（会话已因模型不可用坏掉）", "evidence": "L1322 继续"}
+  ],
+  "excluded": [
+    {"round": 1, "reason": "首条需求"}
+  ]
+}

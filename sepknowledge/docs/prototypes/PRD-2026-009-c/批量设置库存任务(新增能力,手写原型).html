@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PRD-2026-009-c 批量设置库存任务 原型（新增能力）</title>
+<style>
+  /* design-tokens: shop 端 Element UI 风格。⚠️ 非真实渲染，样式来自 design-tokens.md 源码值（新增批量能力，线上无对应代码可真渲染）*/
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "PingFangSC-Regular","Avenir",Helvetica,Arial,sans-serif; background: rgba(248,248,248,1); color: #333; font-size: 14px; }
+  .wrap { padding: 24px; }
+  .note { background:#fff7e6; border:1px solid #ffe1a8; color:#a86400; padding:8px 14px; border-radius:4px; font-size:12px; margin-bottom:18px; }
+  .screen { background:#fff; border:1px solid #e3e3e3; border-radius:6px; margin-bottom:28px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  .screen__cap { background:#F2F4F9; color:#7C8394; font-size:12px; padding:8px 16px; border-bottom:1px solid #DBDEE7; border-radius:6px 6px 0 0;}
+  .screen__body { padding:20px; }
+
+  /* dialog look */
+  .dlg { max-width:720px; margin:0 auto; border:1px solid #e3e3e3; border-radius:4px; }
+  .dlg__hd { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid #ebeef5; }
+  .dlg__hd .t { font-size:16px; color:#303133; font-weight:600; }
+  .dlg__hd .tip { font-size:12px; color:#999; }
+  .dlg__bd { padding:20px; }
+  .dlg__ft { padding:12px 20px; text-align:right; border-top:1px solid #ebeef5; }
+
+  .frow { display:flex; align-items:flex-start; margin-bottom:16px; }
+  .frow > label { width:120px; text-align:right; padding-right:12px; font-size:12px; color:#333; line-height:32px; flex:none; }
+  .frow .fc { flex:1; }
+  .req::before { content:"*"; color:#F0250B; margin-right:4px; }
+
+  .inp, .sel { height:32px; line-height:32px; border:1px solid #DCDFE6; border-radius:4px; padding:0 10px; font-size:13px; color:#333; background:#fff; }
+  .inp.date { width:180px; }
+  .inp.num { width:150px; }
+  .sel { display:inline-block; min-width:120px; }
+  .muted { color:#999; }
+
+  .chip { display:inline-flex; align-items:center; background:#ecf5ff; color:#35a7ff; border:1px solid #d9ecff; border-radius:4px; padding:2px 8px; margin:0 8px 8px 0; font-size:12px; }
+  .chip .x { margin-left:6px; cursor:pointer; color:#8cc8ff; }
+  .timeadd { display:inline-block; border:1px dashed #35a7ff; color:#35a7ff; border-radius:4px; padding:2px 10px; font-size:12px; cursor:pointer; }
+
+  .btn { height:32px; padding:0 16px; border-radius:4px; font-size:13px; cursor:pointer; border:1px solid transparent; }
+  .btn--pri { background:#35a7ff; color:#fff; }
+  .btn--pln { background:#fff; color:#606266; border-color:#DCDFE6; }
+  .btn--txt { background:none; color:#35a7ff; border:none; padding:0 6px;}
+  .btn--danger { background:#fff; color:#F0250B; border-color:#fbc4c4; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#F2F4F9; color:#7C8394; font-size:12px; font-weight:normal; padding:8px 6px; border:1px solid #DBDEE7; }
+  td { padding:8px 6px; border:1px solid #ebeef5; text-align:center; color:#333; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:3px; font-size:12px; }
+  .tag--wait { background:#f4f4f5; color:#909399; }
+  .tag--run { background:#ecf5ff; color:#35a7ff; }
+  .tag--ok { background:#f0f9eb; color:#5FAF02; }
+  .tag--fail { background:#fef0f0; color:#F0250B; }
+  .tag--cancel { background:#f4f4f5; color:#c0c4cc; }
+
+  .toolbar { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .selbar { background:#ecf5ff; border:1px solid #d9ecff; color:#409eff; padding:8px 12px; border-radius:4px; font-size:13px; margin-bottom:12px; }
+  .empty { text-align:center; color:#909399; padding:40px 0; font-size:13px; }
+  .toast { display:inline-flex; align-items:center; gap:8px; background:#f0f9eb; border:1px solid #e1f3d8; color:#5FAF02; padding:10px 16px; border-radius:4px; font-size:14px;}
+  .toast--warn { background:#fdf6ec; border-color:#faecd8; color:#E6A23C;}
+  .err { color:#F0250B; font-size:12px; margin-top:4px; }
+  .confirm { max-width:420px; margin:0 auto; border:1px solid #e3e3e3; border-radius:4px; }
+  .confirm__hd { padding:14px 20px; font-size:16px; color:#303133; }
+  .confirm__bd { padding:0 20px 16px; color:#606266; font-size:13px; line-height:1.7; }
+  h2.page { font-size:18px; margin-bottom:16px; color:#303133; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note">⚠️ 非真实渲染，样式来自 design-tokens.md 源码值。本文件是"批量设置库存任务"新增能力的原型（线上尚无对应代码，故为手写原型）。现状单条版真图见同目录 <code>00-现状-*.png</code>（真实渲染）。数据为示例。</div>
+
+  <!-- ①入口态：批量创建弹窗-填写 -->
+  <div class="screen" id="s1">
+    <div class="screen__cap">图1 · 批量设置库存任务弹窗（填写态）— 对应 §3.1</div>
+    <div class="screen__body">
+      <div class="dlg">
+        <div class="dlg__hd"><span class="t">批量设置库存任务</span><span class="tip">入口：活动商品管理页 → 工具栏「批量设置库存任务」</span></div>
+        <div class="dlg__bd">
+          <div class="frow"><label class="req">选择活动商品</label><div class="fc">
+            <span class="chip">示例商品A 京东京造保温杯 <span class="x">×</span></span>
+            <span class="chip">示例商品B 无线蓝牙耳机 <span class="x">×</span></span>
+            <span class="chip">示例商品C 便携充电宝 <span class="x">×</span></span>
+            <span class="timeadd">+ 从活动商品中勾选</span>
+            <div class="muted" style="font-size:12px;margin-top:6px;">已选 3 个商品（本活动共 36 个）</div>
+          </div></div>
+          <div class="frow"><label class="req">日期范围</label><div class="fc">
+            <input class="inp date" value="2026-07-29" /> <span class="muted">至</span> <input class="inp date" value="2026-08-02" />
+            <span class="muted" style="font-size:12px;margin-left:8px;">共 5 天（须落在活动可兑时间窗内）</span>
+          </div></div>
+          <div class="frow"><label class="req">每日时刻</label><div class="fc">
+            <span class="chip">10:00 <span class="x">×</span></span>
+            <span class="chip">20:00 <span class="x">×</span></span>
+            <span class="timeadd">+ 添加时刻</span>
+            <div class="muted" style="font-size:12px;margin-top:6px;">日期范围内每天都在这些时刻各追加一次</div>
+          </div></div>
+          <div class="frow"><label class="req">每商品每日追加量</label><div class="fc">
+            <label style="font-size:12px;color:#666;"><input type="radio" checked/> 统一填一个值</label>
+            <input class="inp num" value="50" /> <span class="muted">件（1~99999999）</span>
+            <label style="font-size:12px;color:#666;margin-left:16px;"><input type="radio"/> 逐商品分别填</label>
+          </div></div>
+          <div class="frow"><label></label><div class="fc muted" style="font-size:12px;">
+            将生成 <b style="color:#35a7ff;">3 商品 × 5 天 × 2 时刻 = 30 条</b> 定时追加任务（单批上限：商品100×天90×时刻8，总数5000）
+          </div></div>
+        </div>
+        <div class="dlg__ft"><button class="btn btn--pln">取消</button> <button class="btn btn--pri">确定生成</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ②成功反馈 -->
+  <div class="screen" id="s2">
+    <div class="screen__cap">图2 · 提交结果反馈（成功N/跳过M）— 对应 §3.1</div>
+    <div class="screen__body" style="text-align:center;">
+      <div class="toast">✔ 批量创建成功：生成 28 条任务，跳过 2 条</div>
+      <div class="muted" style="font-size:12px;margin-top:12px;">跳过原因：2 条时刻超出活动可兑时间窗（已自动过滤，不影响其余）</div>
+    </div>
+  </div>
+
+  <!-- ③异常态：校验失败 -->
+  <div class="screen" id="s3">
+    <div class="screen__cap">图3 · 异常态（校验失败 / 超上限）— 对应 §3.1 异常场景</div>
+    <div class="screen__body">
+      <div class="dlg" style="max-width:720px;">
+        <div class="dlg__bd" style="padding-bottom:4px;">
+          <div class="frow"><label class="req">每日时刻</label><div class="fc">
+            <span class="chip">10:00 <span class="x">×</span></span>
+            <span class="timeadd">+ 添加时刻</span>
+            <div class="err">✖ 展开总数 3商品×90天×8时刻=2160，超单批上限？否——但示例：商品120×90×8=86400 &gt; 5000，请调小范围</div>
+          </div></div>
+          <div class="frow"><label class="req">日期范围</label><div class="fc">
+            <input class="inp date" style="border-color:#F0250B;" value="2026-06-01" /> <span class="muted">至</span> <input class="inp date" value="2026-06-30" />
+            <div class="err">✖ 日期范围须落在活动可兑时间窗 [2026-07-01, 2026-08-31] 内</div>
+          </div></div>
+        </div>
+        <div class="dlg__ft"><button class="btn btn--pln">取消</button> <button class="btn btn--pri" style="opacity:.5;">确定生成</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④批量管理列表（批次/状态/实际追加量） -->
+  <div class="screen" id="s4">
+    <div class="screen__cap">图4 · 库存任务列表（批次归组 + 状态 + 实际追加量 + 批量撤销）— 对应 §3.2 / §3.3</div>
+    <div class="screen__body">
+      <div class="dlg" style="max-width:100%;">
+        <div class="dlg__hd"><span class="t">设置库存任务</span><span class="tip">当前可追加库存：120</span></div>
+        <div class="dlg__bd">
+          <div class="toolbar">
+            <button class="btn btn--pri">＋ 批量设置库存任务</button>
+            <span class="sel" style="background:none;border:none;color:#666;font-size:12px;">按批次筛选：</span>
+            <select class="sel"><option>全部批次</option><option>批次 B20260728-001</option></select>
+          </div>
+          <div class="selbar">已选中 <b>1</b> 个批次的 12 条待执行任务 <button class="btn btn--danger" style="height:26px;line-height:24px;margin-left:8px;">批量撤销未执行</button></div>
+          <table>
+            <thead><tr>
+              <th style="width:36px;"><input type="checkbox" checked/></th>
+              <th>批次号</th><th>活动商品</th><th>补充时间</th><th>计划追加量</th><th>执行状态</th><th>实际追加量</th><th>失败原因</th><th>操作</th>
+            </tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"/></td><td>B20260728-001</td><td>示例商品A</td><td>2026-07-29 10:00</td><td>50</td><td><span class="tag tag--ok">已执行(成功)</span></td><td>50</td><td>—</td><td><button class="btn btn--txt" disabled style="color:#c0c4cc;">撤销</button></td></tr>
+              <tr><td><input type="checkbox"/></td><td>B20260728-001</td><td>示例商品B</td><td>2026-07-29 10:00</td><td>80</td><td><span class="tag tag--fail">已执行(失败)</span></td><td>0</td><td>可用库存为0不可添加</td><td><button class="btn btn--txt" disabled style="color:#c0c4cc;">撤销</button></td></tr>
+              <tr><td><input type="checkbox"/></td><td>B20260728-001</td><td>示例商品C</td><td>2026-07-29 10:00</td><td>50</td><td><span class="tag tag--ok">已执行(成功)</span></td><td>30 <span class="muted">(计划50)</span></td><td>可用库存不足，按30追加</td><td><button class="btn btn--txt" disabled style="color:#c0c4cc;">撤销</button></td></tr>
+              <tr><td><input type="checkbox" checked/></td><td>B20260728-001</td><td>示例商品A</td><td>2026-07-29 20:00</td><td>50</td><td><span class="tag tag--run">执行中</span></td><td>—</td><td>—</td><td><button class="btn btn--txt" disabled style="color:#c0c4cc;">撤销</button></td></tr>
+              <tr><td><input type="checkbox" checked/></td><td>B20260728-001</td><td>示例商品A</td><td>2026-07-30 10:00</td><td>50</td><td><span class="tag tag--wait">待执行</span></td><td>—</td><td>—</td><td><button class="btn btn--txt">撤销</button></td></tr>
+              <tr><td><input type="checkbox" checked/></td><td>B20260728-001</td><td>示例商品B</td><td>2026-07-30 10:00</td><td>80</td><td><span class="tag tag--wait">待执行</span></td><td>—</td><td>—</td><td><button class="btn btn--txt">撤销</button></td></tr>
+              <tr><td><input type="checkbox"/></td><td>—(历史单条)</td><td>示例商品C</td><td>2026-07-31 09:00</td><td>80</td><td><span class="tag tag--cancel">已撤销</span></td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="muted" style="font-size:12px;margin-top:10px;text-align:right;">共 30 条 · 每页 10 条 · 1/3 页</div>
+        </div>
+        <div class="dlg__ft"><button class="btn btn--pln">关闭</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤二次确认：批量撤销 -->
+  <div class="screen" id="s5">
+    <div class="screen__cap">图5 · 批量撤销二次确认 — 对应 §3.2</div>
+    <div class="screen__body" style="text-align:center;">
+      <div class="confirm">
+        <div class="confirm__hd">⚠️ 确认批量撤销？</div>
+        <div class="confirm__bd">
+          将撤销所选批次中 <b>12 条待执行</b> 任务，跳过 <b>3 条</b> 执行中/已执行任务。<br>
+          <span style="color:#F0250B;">撤销仅取消未执行的定时任务，不会退回已执行成功追加的库存。</span>
+        </div>
+        <div class="dlg__ft" style="text-align:center;border-top:none;"><button class="btn btn--pln">取消</button> <button class="btn btn--danger">确认撤销</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥空态 -->
+  <div class="screen" id="s6">
+    <div class="screen__cap">图6 · 列表空态 — 对应 §3.3</div>
+    <div class="screen__body">
+      <div class="dlg" style="max-width:100%;">
+        <div class="dlg__hd"><span class="t">设置库存任务</span><span class="tip">当前可追加库存：120</span></div>
+        <div class="dlg__bd">
+          <div class="toolbar"><button class="btn btn--pri">＋ 批量设置库存任务</button></div>
+          <table><thead><tr><th>批次号</th><th>活动商品</th><th>补充时间</th><th>计划追加量</th><th>执行状态</th><th>实际追加量</th><th>操作</th></tr></thead>
+          <tbody><tr><td colspan="7"><div class="empty">暂无任务</div></td></tr></tbody></table>
+        </div>
+        <div class="dlg__ft"><button class="btn btn--pln">关闭</button></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

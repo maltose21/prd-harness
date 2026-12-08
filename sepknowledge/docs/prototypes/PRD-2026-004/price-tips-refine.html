@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动商品配置页 · 创促提示精细化原型 — PRD-2026-004</title>
+<style>
+  /* 视觉基座取自 design-tokens.md（fed.shop-brand 真实 SCSS 值） */
+  :root{
+    --brand-red:#F0250B; --primary-blue:#35a7ff; --yellow:#F79A2B; --green:#5FAF02;
+    --c33:#333; --c66:#666; --c99:#999; --border:#DCDFE6; --line:#e3e3e3;
+    --bg:#F0F2F5; --f5:#f5f5f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFangSC-Regular","Avenir",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--c33);font-size:14px;line-height:1.5;padding:24px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1.page-title{font-size:20px;font-weight:bold;color:var(--c33);margin-bottom:6px}
+  .sub{color:var(--c66);font-size:13px;margin-bottom:20px}
+  .note{background:#fff7e6;border:1px solid #ffe0a3;border-radius:6px;padding:12px 16px;font-size:13px;color:#8a5a00;margin-bottom:20px;line-height:1.7}
+  .note b{color:var(--brand-red)}
+
+  /* 类型切换器 */
+  .switcher{display:flex;gap:0;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:8px;width:fit-content}
+  .switcher button{border:none;background:#fff;padding:10px 22px;font-size:14px;color:var(--c66);cursor:pointer;border-right:1px solid var(--line);font-family:inherit}
+  .switcher button:last-child{border-right:none}
+  .switcher button.active{background:var(--primary-blue);color:#fff}
+  .switch-hint{font-size:12px;color:var(--c99);margin-bottom:18px}
+
+  /* 双栏对比 */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .col{background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+  .col-head{padding:12px 18px;font-size:14px;font-weight:bold;border-bottom:1px solid var(--line)}
+  .col-head.before{background:#fafafa;color:var(--c66)}
+  .col-head.after{background:#eefaf0;color:#2e7d32}
+  .col-head .tag{float:right;font-weight:normal;font-size:12px;padding:1px 8px;border-radius:10px}
+  .col-head.before .tag{background:#eee;color:#999}
+  .col-head.after .tag{background:#d7f0da;color:#2e7d32}
+  .col-body{padding:22px 24px}
+
+  /* 表单还原（截图真实字段） */
+  .form-row{display:flex;align-items:flex-start;margin-bottom:16px}
+  .form-row .label{width:110px;text-align:right;color:var(--c33);font-size:13px;padding-top:6px;flex-shrink:0}
+  .form-row .label .req{color:var(--brand-red);margin-right:2px}
+  .form-row .ctrl{flex:1;padding-left:14px}
+  .inp{width:100%;max-width:300px;height:32px;border:1px solid var(--border);border-radius:4px;padding:0 10px;font-size:13px;color:var(--c33);background:#fff}
+  .inp.short{max-width:150px}
+  .inp[readonly]{background:#f5f7fa;color:var(--c66)}
+  .radio{display:inline-flex;align-items:center;gap:5px;margin-right:20px;font-size:13px;color:var(--c33);cursor:default}
+  .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--primary-blue);display:inline-block;position:relative}
+  .dot.on::after{content:"";position:absolute;width:6px;height:6px;background:var(--primary-blue);border-radius:50%;top:2px;left:2px}
+  .dot.off{border-color:#bbb}
+  .refprice{display:inline-block;margin-left:14px;font-size:13px;color:var(--c66);background:#f5f7fa;border:1px solid var(--line);border-radius:4px;padding:5px 12px}
+  .unit-sel{display:inline-block;width:70px;height:32px;border:1px solid var(--border);border-radius:4px;font-size:13px;color:var(--c66);line-height:32px;padding:0 10px;vertical-align:middle}
+
+  /* ===== 提示区（本 PRD 的核心） ===== */
+  /* 改造前：原样红字小字挤一块 */
+  .tips-old{margin-top:6px;margin-left:124px;border:1px solid #ffd6d6;background:#fff5f5;border-radius:4px;padding:10px 14px;max-width:430px}
+  .tips-old p{color:var(--brand-red);font-size:12px;line-height:1.9;margin:0}
+
+  /* 改造后：醒目度提升 + 按类型精细化 */
+  .tips-new{margin-top:8px;margin-left:124px;max-width:460px}
+  .tip-hard{display:flex;align-items:flex-start;gap:8px;background:#fff1f0;border:1px solid #ffccc7;border-left:4px solid var(--brand-red);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+  .tip-hard .ico{font-size:15px;line-height:1.4}
+  .tip-hard .txt{font-size:13px;color:#a8071a;font-weight:bold}
+  .tip-info{display:flex;align-items:flex-start;gap:8px;border-radius:6px;padding:12px 14px}
+  .tip-info.promo{background:#e6f4ff;border:1px solid #91caff;border-left:4px solid var(--primary-blue)}
+  .tip-info.nopromo{background:#f6ffed;border:1px solid #b7eb8f;border-left:4px solid var(--green)}
+  .tip-info .ico{font-size:15px;line-height:1.4}
+  .tip-info .txt{font-size:13px;line-height:1.7}
+  .tip-info.promo .txt{color:#0958d9}
+  .tip-info.nopromo .txt{color:#389e0d}
+  .tip-info .txt b{font-weight:bold}
+  .tip-info .txt .sub2{color:var(--c66);font-size:12px;display:block;margin-top:3px}
+
+  .diff-mark{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;margin-left:6px;vertical-align:middle}
+  .diff-mark.keep{background:#f0f0f0;color:#999}
+  .diff-mark.change{background:#fff1b8;color:#ad6800}
+
+  .footer-btns{margin-top:22px;margin-left:124px;display:flex;gap:12px}
+  .btn{height:34px;padding:0 22px;border-radius:4px;font-size:14px;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--c66);font-family:inherit}
+  .btn.primary{background:var(--primary-blue);border-color:var(--primary-blue);color:#fff}
+
+  /* 规则说明区 */
+  .legend{background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:20px 24px;margin-top:22px}
+  .legend h3{font-size:15px;margin-bottom:12px;color:var(--c33)}
+  .legend table{width:100%;border-collapse:collapse;font-size:13px}
+  .legend th,.legend td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+  .legend th{background:#F2F4F9;color:#7C8394;font-size:12px;font-weight:normal}
+  .legend .yes{color:var(--primary-blue);font-weight:bold}
+  .legend .no{color:var(--green);font-weight:bold}
+  .legend .cur{background:#fffbe6}
+  .disclaim{font-size:12px;color:var(--c99);margin-top:16px;line-height:1.8;border-top:1px dashed var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="page-title">活动商品配置 · 价格提示区改造原型</h1>
+  <div class="sub">PRD-2026-004 · 商家后台（fed.shop-brand）· 活动商品配置页 · 数据为示例，页面字段来自真实前端</div>
+
+  <div class="note">
+    本原型演示两件事：① <b>创促提示按活动类型精细化</b>——现在一句"将创建促销"是所有类型共用的，但代码里只有<b>会创促的类型</b>（普通/加价购/营销等）低于京东价才创促，<b>指定价格订单、0元单从不创促</b>；② <b>价格提示区醒目度优化</b>。<br>
+    ↓ 切换活动类型，看右侧"改造后"提示如何跟着变。左侧是当前线上的样子（所有类型都一样）。
+  </div>
+
+  <!-- 类型切换器 -->
+  <div class="switcher" id="switcher">
+    <button class="active" data-type="normal">普通活动订单</button>
+    <button data-type="markup">加价购 / 营销</button>
+    <button data-type="spec">指定价格订单</button>
+    <button data-type="zero">0元单</button>
+  </div>
+  <div class="switch-hint" id="switchHint">当前：会创促的类型 —— 兑换价低于京东价时创建促销</div>
+
+  <div class="compare">
+    <!-- ============ 改造前 ============ -->
+    <div class="col">
+      <div class="col-head before">改造前（当前线上）<span class="tag">所有类型一模一样</span></div>
+      <div class="col-body">
+        <div class="form-row">
+          <div class="label"><span class="req">*</span>兑换积分</div>
+          <div class="ctrl">
+            <input class="inp short" placeholder="请输入" value="199">
+            <span style="margin-left:8px;color:var(--c66);font-size:13px">积分</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="label">展示划线价格</div>
+          <div class="ctrl">
+            <input class="inp short" value="99999.00" readonly>
+            <span class="unit-sel">元 ▾</span>
+            <span class="refprice">京东前台参考价：0.01 元</span>
+          </div>
+        </div>
+        <!-- 原提示：红字小字挤一块，不区分类型 -->
+        <div class="tips-old">
+          <p>1、兑换价格不可高于商品京东价</p>
+          <p>2、若兑换价低于商品京东价，将创建促销</p>
+          <p>3、兑换时不会命中赠品等其他促销，如有必要，请在规则描述中说明</p>
+        </div>
+        <div style="margin-left:124px;margin-top:10px;font-size:12px;color:var(--c99)">↑ 无论哪种活动类型，都显示这三条 —— 对指定价格订单/0元单是<b style="color:var(--brand-red)">错误信息</b></div>
+      </div>
+    </div>
+
+    <!-- ============ 改造后 ============ -->
+    <div class="col">
+      <div class="col-head after">改造后（本 PRD）<span class="tag" id="afterTag">按类型精细化 + 醒目</span></div>
+      <div class="col-body">
+        <div class="form-row">
+          <div class="label"><span class="req">*</span>兑换积分</div>
+          <div class="ctrl">
+            <input class="inp short" placeholder="请输入" value="199">
+            <span style="margin-left:8px;color:var(--c66);font-size:13px">积分</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="label">展示划线价格</div>
+          <div class="ctrl">
+            <input class="inp short" value="99999.00" readonly>
+            <span class="unit-sel">元 ▾</span>
+            <span class="refprice">京东前台参考价：0.01 元</span>
+          </div>
+        </div>
+
+        <!-- 提示区：硬校验永远置顶醒目 -->
+        <div class="tips-new">
+          <div class="tip-hard">
+            <span class="ico">⚠️</span>
+            <span class="txt">兑换价格不可高于商品京东价<span class="diff-mark keep">所有类型保留 · 提交拦截项</span></span>
+          </div>
+          <!-- 创促说明：随类型变 -->
+          <div id="promoTip"></div>
+        </div>
+
+        <div class="footer-btns">
+          <button class="btn">返回</button>
+          <button class="btn primary">确 定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规则真相表 -->
+  <div class="legend">
+    <h3>创促规则真相（代码实锤，本 PRD 不改后端逻辑，只让前端提示说对话）</h3>
+    <table>
+      <thead><tr><th style="width:200px">活动类型</th><th style="width:120px">是否创促</th><th>说明</th><th style="width:150px">提示处理</th></tr></thead>
+      <tbody>
+        <tr id="row-normal"><td>普通活动订单</td><td class="yes">会创促</td><td>兑换价低于京东价 → 创建定向促销压价</td><td>保持原三条提示</td></tr>
+        <tr id="row-markup"><td>加价购 / 营销 等其余类型</td><td class="yes">会创促</td><td>同上，同样走促销压价</td><td>保持原三条提示<span class="diff-mark change">易误伤·必须保留</span></td></tr>
+        <tr id="row-spec"><td>指定价格订单</td><td class="no">从不创促</td><td>下单直接按你设的兑换价成交，不需要促销</td><td>替换为对应说明</td></tr>
+        <tr id="row-zero"><td>0元单</td><td class="no">从不创促</td><td>0元直接成交，不走促销</td><td>替换为对应说明</td></tr>
+      </tbody>
+    </table>
+    <div class="disclaim">
+      <b>为什么是"黑名单"而不是"白名单"</b>：只对【指定价格订单 / 0元单】替换文案，其余一律保留原提示。因为加价购、营销等类型也会创促、也和指定价格订单挤在同一个提示区，若做成"只有普通订单保留、其余替换"会误伤它们，把对的提示改错。<br>
+      <b>数据来源</b>：字段（兑换积分/展示划线价格/京东前台参考价/确定返回）来自真实前端页面；创促规则来自 jd-sep 代码核实；替换文案为建议措辞，最终以产品确认为准。<br>
+      ⚠️[待确认] 替换文案的具体措辞 · 运营后台是否有同页需同步改。
+    </div>
+  </div>
+</div>
+
+<script>
+  var TIPS = {
+    normal: {
+      hint:"当前：会创促的类型 —— 兑换价低于京东价时创建促销",
+      tag:"会创促 · 保持原提示",
+      html:'<div class="tip-info promo"><span class="ico">🏷️</span><span class="txt"><b>若兑换价低于商品京东价，将自动创建促销</b><span class="diff-mark keep">保留</span><span class="sub2">兑换时不会命中赠品等其他促销，如有必要请在规则描述中说明。</span></span></div>'
+    },
+    markup: {
+      hint:"当前：加价购 / 营销 —— 同样会创促，提示必须和普通订单一样保留（不能误伤）",
+      tag:"会创促 · 保持原提示",
+      html:'<div class="tip-info promo"><span class="ico">🏷️</span><span class="txt"><b>若兑换价低于商品京东价，将自动创建促销</b><span class="diff-mark keep">保留</span><span class="sub2">兑换时不会命中赠品等其他促销，如有必要请在规则描述中说明。</span></span></div>'
+    },
+    spec: {
+      hint:"当前：指定价格订单 —— 从不创促，提示替换为价格如何生效",
+      tag:"不创促 · 替换说明",
+      html:'<div class="tip-info nopromo"><span class="ico">✅</span><span class="txt"><b>本类型按你设置的兑换价直接成交，不会创建促销</b><span class="diff-mark change">已替换</span><span class="sub2">原"将创建促销 / 不命中其他促销"提示对本类型不适用，已隐藏。</span></span></div>'
+    },
+    zero: {
+      hint:"当前：0元单 —— 从不创促，提示替换为价格如何生效",
+      tag:"不创促 · 替换说明",
+      html:'<div class="tip-info nopromo"><span class="ico">✅</span><span class="txt"><b>本类型按你设置的兑换价（0元）直接成交，不会创建促销</b><span class="diff-mark change">已替换</span><span class="sub2">原"将创建促销 / 不命中其他促销"提示对本类型不适用，已隐藏。</span></span></div>'
+    }
+  };
+  var btns = document.querySelectorAll('#switcher button');
+  var promoTip = document.getElementById('promoTip');
+  var hint = document.getElementById('switchHint');
+  var afterTag = document.getElementById('afterTag');
+  function render(type){
+    var t = TIPS[type];
+    promoTip.innerHTML = t.html;
+    hint.textContent = t.hint;
+    afterTag.textContent = t.tag;
+    document.querySelectorAll('.legend tbody tr').forEach(function(r){r.classList.remove('cur')});
+    var row = document.getElementById('row-'+type); if(row) row.classList.add('cur');
+  }
+  btns.forEach(function(b){
+    b.onclick = function(){
+      btns.forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      render(b.dataset.type);
+    };
+  });
+  render('normal');
+</script>
+</body>
+</html>

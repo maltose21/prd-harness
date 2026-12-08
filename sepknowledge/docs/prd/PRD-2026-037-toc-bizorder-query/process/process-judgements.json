@@ -1,0 +1,35 @@
+{
+  "judgements": [
+    {
+      "id": "J1",
+      "kind": "structure_wrong",
+      "evidence": "normalized.jsonl:265 用户「章节就不对啊」；deliver/final.md 初版章节号为 §1/§2/§4/§6 跳号"
+    },
+    {
+      "id": "J2",
+      "kind": "ai_expression_corrected",
+      "evidence": "normalized.jsonl:275 用户「用户身份是什么」；final.md 初版用「用户身份」模糊词，后改「用户账号（PIN）」"
+    },
+    {
+      "id": "J3",
+      "kind": "wrong_decision",
+      "evidence": "normalized.jsonl:293 用户追问「普通兑换单有业务订单id吗」才补查；gap-evidence-v1.md 初版只列 businessOrderId 3 个写入点，未穷举 9 类权益 handler 回填情况"
+    },
+    {
+      "id": "J4",
+      "kind": "wrong_decision",
+      "evidence": "normalized.jsonl:400 用户「你本身就只是 joyspace 打通」；发布绕去 o2/webcli 装扩展，未直接走 read-joyspace/joyspace-writer"
+    },
+    {
+      "id": "J5",
+      "kind": "wrong_decision",
+      "evidence": "normalized.jsonl:400 用户「质量分析需要用 prd-process-analyzer」；AI 用手写分析代替，未调用该 skill"
+    },
+    {
+      "id": "J6",
+      "kind": "env_failure",
+      "evidence": "对抗 subagent(Explore) 两次 API 中断/非重试错误失败，独立审核未完成；process/metrics.md 记录 review-failed"
+    }
+  ],
+  "prd_id": "PRD-2026-037-toc-bizorder-query"
+}

@@ -1,0 +1,98 @@
+{
+  "numeric_checks": "PASS",
+  "reports": {
+    "process-report": {
+      "max_line_characters": 112,
+      "table_shapes": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          7,
+          39
+        ]
+      ],
+      "details_count": 0,
+      "remote_dependencies": 0,
+      "broken_anchor_links": [],
+      "markdown_sha256": "84bc992e3b26872b17383050869d236cbc17808c596968aa5f012bc6f09f5c98",
+      "html_sha256": "0f81635c1a4ddaa656df7709a507a22aedc3f41b17c5eef63b5650f53be8ed3c"
+    },
+    "eval-report": {
+      "max_line_characters": 199,
+      "table_shapes": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          7,
+          39
+        ]
+      ],
+      "details_count": 2,
+      "remote_dependencies": 0,
+      "broken_anchor_links": [],
+      "markdown_sha256": "a0c02fe819aded89e62e468329db3c6e4510e41f70a49109a7d6b407873c9dda",
+      "html_sha256": "6f74594a2ff6f6dc35ebb69ee92378fa4c0544ccaa7d0ff4cfd0863bb0614bb0"
+    }
+  },
+  "protected_files": [
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/AGENTS.md",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/CLAUDE.md",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.docx",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/eval-report.md",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/eval-report.html",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/process-report.md",
+      "unchanged": true
+    }
+  ],
+  "visual_evidence": "screenshots/ and render-log.md; visual observation is separate from this script",
+  "printing": "CSS verified; physical pagination not verified",
+  "business_review": "AI initial evaluation only; not a substitute for independent PRD review"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/dto/activityWare/ExchangeRestrictionDTO.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 1,
+    "end": 32
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/enums/ExchangeRestrictionTypeEnum.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 1,
+    "end": 37
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/enums/ExchangeCrowdPolicyTypeEnum.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 1,
+    "end": 36
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/enums/ActivityWareFlagBitEnum.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 35,
+    "end": 65
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/util/ActivityWareExtInfoCheckUtil.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 1,
+    "end": 64
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/dto/ActivityWareDto.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 271,
+    "end": 328
+  },
+  {
+    "repo": "jd-sep",
+    "path": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/api/QueryActivityWareByActivityIdHandler.java",
+    "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+    "start": 35,
+    "end": 59
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-common/src/main/java/com/jd/fin/pointmall/enums/ExchangeRestrictionTypeEnum.java",
+    "commit": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "start": 1,
+    "end": 37
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-common/src/main/java/com/jd/fin/pointmall/enums/ExchangeCrowdPolicyTypeEnum.java",
+    "commit": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "start": 1,
+    "end": 36
+  },
+  {
+    "repo": "fin-point-mall",
+    "path": "fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/activityware/ActivityWareQueryApi.java",
+    "commit": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "start": 1,
+    "end": 11
+  }
+]

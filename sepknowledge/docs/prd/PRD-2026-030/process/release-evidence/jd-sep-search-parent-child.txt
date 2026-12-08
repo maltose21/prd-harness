@@ -1,0 +1,469 @@
+origin/release:jd-sep-dao/src/main/java/com/jd/sep/dao/ActivityMapper.java:84:    Integer delActivityByParentId(@Param("parentActivityId")Long parentActivityId,@Param("modifiedBy")String modifiedBy) ;
+origin/release:jd-sep-dao/src/main/java/com/jd/sep/dao/ActivityMapper.java:187:     * @param parentId 父活动ID
+origin/release:jd-sep-dao/src/main/java/com/jd/sep/dao/ActivityMapper.java:190:    List<Long> getChildrenActivityIds(@Param("parentId")Long parentId);
+origin/release:jd-sep-dao/src/main/java/com/jd/sep/dao/ActivityWareMapper.java:91:    ActivityWare getActivityWareByParentId(ActivityWareQuery activityWareQuery);
+origin/release:jd-sep-dao/src/main/resources/mappers/ActivityMapper.xml:714:    <update id="delActivityByParentId">
+origin/release:jd-sep-dao/src/main/resources/mappers/ActivityMapper.xml:951:          and parent_activity_id = #{parentId,jdbcType=BIGINT}
+origin/release:jd-sep-dao/src/main/resources/mappers/ActivityWareMapper.xml:620:    <select id="getActivityWareByParentId" resultMap="activityWareResultMap" parameterType="ActivityWareQuery">
+origin/release:jd-sep-dao/src/main/resources/mappers/CategoryMapper.xml:11:        <result column="parent_id" property="parentId"/>
+origin/release:jd-sep-dao/src/main/resources/mappers/CategoryMapper.xml:42:        <if test="parentId != null">
+origin/release:jd-sep-dao/src/main/resources/mappers/CategoryMapper.xml:43:            AND parent_id = #{parentId}
+origin/release:jd-sep-dao/src/main/resources/mappers/CategoryMapper.xml:141:        VALUES (#{id}, #{businessType}, #{name}, #{level}, #{parentId}, #{type}
+origin/release:jd-sep-dao/src/main/resources/mappers/CategoryMapper.xml:181:                parent_id = #{parentId},
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:8:        <result column="parent_id" property="parentId"/>
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:40:		<if test="parentId != null and parentId !=''">
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:41:			AND parent_id = #{parentId}
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:94:       		 #{parentId},
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:124:		#{systemMenu.parentId},
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:150:			<if test="parentId != null and parentId != ''">
+origin/release:jd-sep-dao/src/main/resources/mappers/SystemMenuMapper.xml:151:				parent_id = #{parentId},
+origin/release:jd-sep-dao/src/main/resources/mappers/TaskMapper.xml:7:        <result column="parent_id" jdbcType="BIGINT" property="parentId"/>
+origin/release:jd-sep-dao/src/main/resources/mappers/TaskMapper.xml:39:        <if test="parentId != null">
+origin/release:jd-sep-dao/src/main/resources/mappers/TaskMapper.xml:40:            and parent_id = #{parentId}
+origin/release:jd-sep-dao/src/main/resources/mappers/TaskMapper.xml:169:        values (#{id}, #{group}, #{parentId},
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/constant/DwSepUmpConstants.java:842:     * SyncFullGiftMainOrderWork
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/constant/DwSepUmpConstants.java:848:     * SyncFullGiftMainOrderWork
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/constant/DwSepUmpConstants.java:854:     * SyncFullGiftMainOrderStatusWork
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/enums/OutProductBaseFieldEnum.java:44:     * 新虚拟组套标识：主品组套类型，区别与老虚拟组套标识isXnzt
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/ActivityWareMerge.java:11: * 活动商品宽表，组合商品、活动、活动商品三中数据结构信息
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Category.java:32:    private Long parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Category.java:102:    public Long getParentId() {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Category.java:103:        return parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Category.java:106:    public void setParentId(Long parentId) {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Category.java:107:        this.parentId = parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/CategoryQuery.java:25:    private Long parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/CategoryQuery.java:70:    public Long getParentId() {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/CategoryQuery.java:71:        return parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/CategoryQuery.java:74:    public void setParentId(Long parentId) {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/CategoryQuery.java:75:        this.parentId = parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/MonitorTaskQuery.java:48://        monitorTaskQuery.setParentId(0L);
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/SystemMenu.java:29:	private Long parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/SystemMenuQuery.java:26:    private Long parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Task.java:14:    private Long parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Task.java:47:    public Long getParentId() {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Task.java:48:        return this.parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Task.java:51:    public void setParentId(Long parentId) {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Task.java:52:        this.parentId = parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Task.java:153:        return "Task{id=" + this.id + ", group='" + this.group + '\'' + ", parentId=" + this.parentId + ", uuid='" + this.uuid + '\'' + ", type=" + this.type + ", rfId=" + this.rfId + ", rfType=" + this.rfType + ", status=" + this.status + ", taskData='" + this.taskData + '\'' + ", failTimes=" + this.failTimes + ", shardingId='" + this.shardingId + '\'' + ", mark='" + this.mark + '\'' + ", created=" + this.created + ", modified=" + this.modified + ", modifiedBy='" + this.modifiedBy + '\'' + '}';
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Ware.java:49:     * 商品的额外属性字段（屏蔽属性功能、虚拟组套功能等字段）
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/BaseWareInfo.java:239:     * 是否虚拟组套
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/anyCall/AnyCallPushMessage.java:41:     * 短信账号（业务方提供和smsContent字段组合使用）
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/anyCall/AnyCallPushMessage.java:49:     * 接收方邮箱地址（和emailContent字段组合使用）
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/UpateExchange.java:19:    private String subOrderStatus;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/UpateExchange.java:62:    public String getSubOrderStatus() {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/UpateExchange.java:63:        return subOrderStatus;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/UpateExchange.java:66:    public void setSubOrderStatus(String subOrderStatus) {
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/UpateExchange.java:67:        this.subOrderStatus = subOrderStatus;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/enums/ChinaMobileResultEnum.java:181:     * 系统不允许将处于当前状态#subOrderStatus#的订单更新成目标状态#subOrderStatus#
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/chinaMobile/enums/ChinaMobileResultEnum.java:183:    S0008_1006("1006", "系统不允许将处于当前状态#subOrderStatus#的订单更新成目标状态#subOrderStatus#"),
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/promo/PromoMqEntity.java:26:     * 促销商品编号[仅单品促销、虚拟组套]
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/vop/WaybillCode.java:22:    private Long parentId;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/vop/message/MessageQuery.java:17:     * 推送类型。支持多个组合，英文逗号间隔。例如1,2,3。
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderRelationServiceImpl.java:39:    private static final String FIELD_PARENT_ORDER_ID = "parentOrderId"; //父级订单id
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderRelationServiceImpl.java:272:        Long parentOrderId = orderQuery.getParentOrderId();
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderRelationServiceImpl.java:273:        if (Objects.nonNull(parentOrderId)) {
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderRelationServiceImpl.java:274:            andQueryMap.put(FIELD_PARENT_ORDER_ID, String.valueOf(parentOrderId));
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderServiceImpl.java:35:    private static final String FIELD_PARENT_ORDER_ID = "parentOrderId"; //父级订单id
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderServiceImpl.java:281:        Long parentOrderId = orderQuery.getParentOrderId();
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderServiceImpl.java:282:        if (Objects.nonNull(parentOrderId)) {
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxFullGiftOrderServiceImpl.java:283:            andQueryMap.put(FIELD_PARENT_ORDER_ID, String.valueOf(parentOrderId));
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:43:    private static final String FIELD_PARENT_ID = "parentId";   //主订单id
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:45:    private static final String FIELD_MAIN_ORDER_STATUS = "mainOrderStatus";  //主订单状态
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:302:        Long parentId = orderQuery.getParentId();
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:303:        if (parentId != null) {
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:304:            andQueryMap.put(FIELD_PARENT_ID, String.valueOf(parentId));
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:319:        Integer mainOrderStatus = orderQuery.getMainOrderStatus();
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:320:        if (mainOrderStatus != null) {
+origin/release:jd-sep-es/src/main/java/com/jd/sep/es/service/dw/impl/EsCxOrderServiceImpl.java:321:            andQueryMap.put(FIELD_MAIN_ORDER_STATUS, String.valueOf(mainOrderStatus));
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/category/impl/CategoryManagerImpl.java:48:        Long parentId = category.getParentId();
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/category/impl/CategoryManagerImpl.java:49:        if (parentId != null) {
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/category/impl/CategoryManagerImpl.java:52:            parentCategory.setId(parentId);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/category/impl/CategoryManagerImpl.java:55:            deleteCache(category.getBusinessType(), parentId);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/category/impl/CategoryManagerImpl.java:56:            logger.info("新增商品类目：已修改父节点的leaf属性，id={}，parentId={}，result={}", category.getId(), parentId, i1);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:6:import com.jd.datawallet.domain.enumtype.MainOrderStatusEnum;
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:127:        cxFullGiftOrderQuery.setMainOrderStatus(MainOrderStatusEnum.UN_RECEIVE.getKey());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:130:            logger.error("积分赠品订单更新主品状态失败，orderId={}，当前订单信息MainOrderStatus!={},",orderId, MainOrderStatusEnum.UN_RECEIVE.getKey());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:140:        if(currentFullGiftOrderRelationList.stream().allMatch(one->one.getMainOrderStatus() == MainOrderStatusEnum.RECEIVED.getKey())){
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:141:            int updateOrderFinishCount = cxFullGiftOrderDao.updateAfterFullGiftOrderFinish(pin, orderId, MainOrderStatusEnum.RECEIVED.getKey(),
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:142:                    MainOrderStatusEnum.UN_RECEIVE.getKey(), mainFinishTime);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/fullgift/impl/CxFullGiftOrderManagerImpl.java:153:        int updateCount = cxFullGiftOrderRelationDao.updateMainOrderStatusByMainOrderId(userPin, mainSkuOrderId, newStatus, updateTime);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/score/impl/DataWalletScoreManagerImpl.java:110:            throw new RuntimeException("freeze updateAfterGetParentId.updateUser.exception，orderId =" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/score/impl/DataWalletScoreManagerImpl.java:114:            throw new RuntimeException("freeze updateAfterGetParentId.insertUserOper.exception，orderId=" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/UserDataInfoManager.java:117:    boolean updateAfterGetParentId(String userPin, UserDataOper userDataOper, CxOrderQuery updateOrder);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/UserDataInfoManager.java:174:    boolean updateAfterGetMainOrders(String userPin, List<CxFullGiftOrderRelation> cxFullGiftOrderRelations, CxFullGiftOrderQuery updaterQuery, UserDataOper userDataOper, Long jfNum);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:402:    public boolean updateAfterGetParentId(@ShardingId String userPin, UserDataOper userDataOper, CxOrderQuery updateOrder) {
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:407:                throw new Exception("updateAfterGetParentId.updateCxOrder.exception，orderId =" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:411:                throw new Exception("updateAfterGetParentId.updateUser.exception，orderId =" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:415:                throw new Exception("updateAfterGetParentId.insertUserOper.exception，orderId=" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:419:            LOGGER.error("updateUserAfterGetParentId.Exception", e);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:447:            /*根据订单id更新cx_order表order_status,mainOrderStatus,finaStatus*/
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:532:    public boolean updateAfterGetMainOrders(@ShardingId String userPin, List<CxFullGiftOrderRelation> cxFullGiftOrderRelations, CxFullGiftOrderQuery updaterQuery, UserDataOper userDataOper, Long jfNum) {
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:536:                throw new Exception("updateAfterGetParentId.updateCxOrder.exception，orderId =" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:552:                throw new Exception("updateAfterGetParentId.updateUser.exception，orderId =" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:556:                throw new Exception("updateAfterGetParentId.insertUserOper.exception，orderId=" + userDataOper.getOperId());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:560:            LOGGER.error("updateAfterGetMainOrders.Exception", e);
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:637:            if (dwUserDataInfoDao.unFreezeData(userDataOperQuery.getUserPin(), UserDataInfo.Status.VALID.getKey(), dataNum, CxOrderMainOrderTypeEnum.SELF.getKey()) != 1) {
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:653:            cxFullGiftOrderRelationQuery.setMainOrderStatus(MainOrderStatusEnum.SELF_FINANCED.getKey());
+origin/release:jd-sep-manager/src/main/java/com/jd/sep/manager/dw/user/impl/UserDataInfoManagerImpl.java:654:            cxFullGiftOrderRelationQuery.setMainOrderStatusName(MainOrderStatusEnum.SELF_FINANCED.getValue());
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/category/impl/TestCategoryManagerImpl.java:48:       categoryData0.setParentId(12L);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/category/impl/TestCategoryManagerImpl.java:76:       categoryData0.setParentId(12L);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:164:       taskData1.setParentId(12L);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:522:       taskData2.setParentId(12L);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:750:       taskData2.setParentId(12L);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1861:       taskData2.setParentId(12L);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/task/TestTaskManagerImpl.java:296:       taskData0.setParentId(12L);
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/activity/ActivityService.java:82:    boolean delActivityByParentId(Long parentActivityId, String modifiedBy) ;
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/activity/ActivityService.java:226:     * @param parentId 父活动ID
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/activity/ActivityService.java:229:    List<Long> getChildrenActivityIds(@Param("parentId") Long parentId);
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/activity/ActivityWareService.java:69:    ActivityWare getActivityWareByParentId(ActivityWareQuery activityWareQuery);
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/statuscause/parser/JdErpOrderStatusCauseParser.java:21: * JdMainOrderStatusCauseBuild
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/AreaService.java:18:     * @param parentId
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/AreaService.java:21:    List<AreaInfo> getAreaListByParentId(Long parentId);
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/AreaService.java:31:     * @param parentId
+origin/release:jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/AreaService.java:34:    List<AreaInfo> sellingGetAreaListByParentId(Long parentId);
+origin/release:jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/user/address/AreaInfoQueryListExtHorzService.java:48:            areaList = areaService.getAreaListByParentId(chinaCountryId);
+origin/release:jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/user/address/AreaInfoQueryListExtHorzService.java:50:          areaList = areaService.getAreaListByParentId(param.getParentAreaId());
+origin/release:jd-sep-paas-vert/jd-sep-paas-vert-saas-selling/src/main/java/com/jd/sep/paas/saas/vert/selling/ext/AreaInfoQueryListExtSaasVertService.java:49:            areaList = areaService.sellingGetAreaListByParentId(chinaCountryId);
+origin/release:jd-sep-paas-vert/jd-sep-paas-vert-saas-selling/src/main/java/com/jd/sep/paas/saas/vert/selling/ext/AreaInfoQueryListExtSaasVertService.java:53:            areaList = areaService.sellingGetAreaListByParentId(param.getParentAreaId());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/ActivityService.java:76:    //boolean delActivityByParentId(Long parentActivityId,String modifiedBy) ;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/ActivityService.java:179:     * @param parentId 父活动ID
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/ActivityService.java:182:    //List<Long> getChildrenActivityIds(@Param("parentId")Long parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/ActivityWareService.java:47://    ActivityWare getActivityWareByParentId(ActivityWareQuery activityWareQuery);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityServiceImpl.java:282:    public boolean delActivityByParentId(Long parentActivityId, String modifiedBy) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityServiceImpl.java:285:            if (activityMapper.delActivityByParentId(parentActivityId, modifiedBy) >= 1) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityServiceImpl.java:289:            log.error("{} Method:delActivityByParentId error! ", getClass().getName(), e);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityServiceImpl.java:1257:     * @param parentId 父活动ID
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityServiceImpl.java:1261:    public List<Long> getChildrenActivityIds(Long parentId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityServiceImpl.java:1262:        return activityMapper.getChildrenActivityIds(parentId) ;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityWareServiceImpl.java:487:    public ActivityWare getActivityWareByParentId(ActivityWareQuery activityWareQuery){
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityWareServiceImpl.java:488:        ActivityWare activityWare = activityWareMapper.getActivityWareByParentId(activityWareQuery);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/configProvider/JsfGenericClient.java:18:import java.util.ResourceBundle;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/configProvider/JsfGenericClient.java:46:        ResourceBundle rb = ResourceBundle.getBundle(JSF_ALIAS) ;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/CxOrderService.java:84:    Map getParentId(long orderId, long mainSku, boolean isSelf);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/CxOrderService.java:109:     * @param parentId
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/CxOrderService.java:115:    int updateAfterOrderFinish(String userPin, long parentId, int newStatus, int oldStatus, Date finishTime);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/CxOrderService.java:120:     * @param mainOrderId
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/CxOrderService.java:121:     * @param newMainOrderStatus
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/CxOrderService.java:124:    int updateMainOrderStatusByParentId(String userPin, Long mainOrderId, Integer newMainOrderStatus, Long mainSkuId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:355:            int mainOrderStatus;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:356:            mainOrderStatus = order.getIsSelf().equals(OrderIsSelfEnum.SELF.getKey()) ?
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:357:                    MainOrderStatusEnum.SELF_FINANCED.getKey() : MainOrderStatusEnum.POP_PRESENTED.getKey();
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:358:            updateOrder.setMainOrderStatus(mainOrderStatus);    //新的主订单状态
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:363:            updateOrder.setMainOrderStatus(MainOrderStatusEnum.AFTER_SALES_SUCCESS.getKey());//新的主订单状态
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:404:    public Map getParentId(long orderId, long mainSku, boolean isSelf) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:415:        return getParentIdAndVendorIdBySkuId(subNodes, mainSku, isSelf);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:423:     * @param mainOrderId
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:424:     * @param newMainOrderStatus
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:428:    public int updateMainOrderStatusByParentId(String userPin, Long mainOrderId, Integer newMainOrderStatus, Long mainSkuId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:429:        return dwCxOrderDao.updateMainOrderStatusByParentId(userPin, mainOrderId, newMainOrderStatus, mainSkuId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:471:    private Map getParentIdAndVendorIdBySkuId(List<PurchaseOrderNode> subNodes, long skuId, boolean isSelf) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:487:                Orderver mainOrder = getOrderver(mainId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:495:                    result.put("parentId", orderId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:503:                        vendorId = resolveXmlToGetShopId(mainOrder, orderDetail.getProductId());    /*用真实sku去匹配*/
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:516:            LOGGER.error("getMainOrderIdBySkuId.exception. ", e);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:518:            LOGGER.info("getMainOrderIdBySkuId.result= " + JSON.toJSONString(result));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:629:        /*虚拟套装满减满赠*/
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:671:     * @param parentId
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:677:    public int updateAfterOrderFinish(String userPin, long parentId, int newStatus, int oldStatus, Date finishTime) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/cx/impl/CxOrderServiceImpl.java:678:        return dwCxOrderDao.updateAfterOrderFinish(userPin, parentId, newStatus, oldStatus, finishTime);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/CxFullGiftOrderService.java:93:    //List<CxFullGiftOrderRelation> queryMainOrders(CxFullGiftOrder cxFullGiftOrder, List<Long> mainSkuIdList);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:185:        Map<String, BigDecimal> ocsMainSkuPriceMap = getOcsMainSkuPrice(cxFullGiftOrder.getParentOrderId());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:196:                    cxFullGiftOrderRelation.setParentOrderId(cxFullGiftOrder.getParentOrderId());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:209:                    cxFullGiftOrderRelation.setMainOrderStatus(MainOrderStatusEnum.UN_RECEIVE.getKey());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:210:                    cxFullGiftOrderRelation.setMainOrderStatusName(MainOrderStatusEnum.UN_RECEIVE.getValue());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:480:     * @param parentOrderId 父订单号
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:485:    public Map<String, BigDecimal> getOcsMainSkuPrice(Long parentOrderId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/fullgift/impl/CxFullGiftOrderServiceImpl.java:489:        String amountAndExpand = orderCalculationQueryServiceJsf.queryOrderSplitAmountAndExpand(parentOrderId, header);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/dw/task/handler/SendWeChatTaskHandler.java:88:            erpOrderId = cxOrder.getParentId();
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/order/UserActionExportServiceWarp.java:19:import com.jd.trade2.base.export.relation.BundleRelation;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/order/UserActionExportServiceWarp.java:172:        BundleRelation newBundle = new BundleRelation("BundleRelation_1011336256378339328");
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/order/UserActionExportServiceWarp.java:173:        relation.putBundleToBasket(basket, newBundle);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/order/UserActionExportServiceWarp.java:175:        relation.putShoppingItemToBundle(newBundle.obtainUUID(), abstractShoppingItemParam.obtainUUID());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/provider/ChinaMobileSupplier.java:131:        upateExchange.setSubOrderStatus(ChinaMobileOrderStatusEnum.WITHDRAW.getName());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/saas/impl/SaasServiceImpl.java:387:        entity.setParentId(0L);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/saas/impl/SaasServiceImpl.java:405:        entity.setParentId(0L);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/tenantConfig/impl/SystemMenuServiceImpl.java:50:        systemMenu.setParentId(systemMenu.getParentId() == null ? 0 : systemMenu.getParentId());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/tenantConfig/impl/SystemMenuServiceImpl.java:148:        List<SystemMenu> collect = allList.stream().filter(menu -> Objects.equals(menu.getParentId(), 0L))
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/tenantConfig/impl/SystemMenuServiceImpl.java:163:        List<SystemMenu> collect = allList.stream().filter(menu -> Objects.equals(menu.getParentId(), root.getId()))
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/AreaService.java:18:     * @param parentId
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/AreaService.java:21:    //List<AreaInfo> getAreaListByParentId(Long parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/AreaService.java:32:     * @param parentId
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/AreaService.java:35:    //List<AreaInfo> sellingGetAreaListByParentId(Long parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:126:    public List<AreaInfo> getAreaListByParentId(Long parentId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:127:        PreAssert.checkArgIsAnyNull(parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:130:            log.info("AreaServiceImpl method.getAreaListByParentId 通过读取配置文件获取信息, parentId:{}", parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:131:            List<AreaInfo> childAreaListMap = getChildAreaListMap(parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:132:            log.info("AreaServiceImpl method.getAreaListByParentId 读取配置文件获取数据成功, parentId:{} childAreaListMapSize:{}", parentId, childAreaListMap.size());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:137:            log.error("AreaServiceImpl method.getAreaListByParentId 由于配置文件addressConfig.json 解析失败, 降级调用远程jsf获取四级地址信息. addressSwitch:{} flag:{}", addressSwitch, flag);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:140:        log.info("AreaServiceImpl method.getAreaListByParentId 通过jsf方式获取四级地址信息, parentId:{}", parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:141:        AreaParam areaParam = getAreaParam(parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:144:            log.info("查询四级地址列表findAreaListByParentId,parentId:{} jsfResult:{}", parentId, JSON.toJSONString(jsfResult));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:151:            log.error("调rpc获取下一级地址列表接口返回为空, parentId:{}", parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:152:            throw new RuntimeException("调rpc获取下一级地址列表接口返回为空, parentId=" + parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:233:    private AreaParam getAreaParam(Long parentId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:237:        areaItem.setAreaId(parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:278:    private List<AreaInfo> getChildAreaListMap(Long parentId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:279:        return this.childAreaListMap.getOrDefault(parentId, new ArrayList<>());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:290:    public List<AreaInfo> sellingGetAreaListByParentId(Long parentId) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:292:        request.setParentId(parentId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:294:        log.info("sellingGetAreaListByParentId call jsf finish, response={}", JSON.toJSONString(response));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:296:            log.error("sellingGetAreaListByParentId error, parentId={}, request={}, response={}",
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:297:                    parentId, JSON.toJSONString(request), JSON.toJSONString(response));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/AreaServiceImpl.java:306:            log.error("sellingGetAreaListByParentId 获取商羚四级地址列表未空，将返回空数据！");
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:32:import com.jd.trade2.base.export.relation.BundleRelation;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:251:        BundleRelation bundle = new BundleRelation();
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:257:        relation.putBundleToBasket(basket, bundle);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:273:        AbstractShoppingItemParam shoppingItemParam = addShoppingListParam(exchange, domainCollectionParams, relation, bundle);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:290://        addVenderParam(exchange, domainCollectionParams, relation, bundle);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:427:    private AbstractShoppingItemParam addShoppingListParam(Exchange exchange, List<DomainCollectionParam> domainCollectionParams, Relation relation, BundleRelation bundle) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:431:        // 清单类型，1:单品；13:赠品；4：虚拟组套虚品
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:434:        relation.putShoppingItemToBundle(bundle, shoppingItemParam);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:577:     * @param bundle
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:579:    private void addVenderParam(Exchange exchange, List<DomainCollectionParam> domainCollectionParams, Relation relation, BundleRelation bundle) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:592:        relation.bindToBundle(venderItemParam, bundle);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:690:        String orderSubOrder = activity.getOrderSubType();
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:692:            orderSubOrder = OrderSubTypeEnum.getCodeByStoreType(business.getStoreType());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:694:        freightItemParam.setFreightType(freightTypeMap.get(orderSubOrder));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:714:        String orderSubOrder = activity.getOrderSubType();
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:716:            orderSubOrder = OrderSubTypeEnum.getCodeByStoreType(business.getStoreType());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:718:        freightItemParam.setFreightType(freightTypeMap.get(orderSubOrder));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java:914:        // 设置促销类型：1:单品促销；4:赠品促销；6:一般套装促销；10:总价促销e
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/third/impl/PromotionManangerImpl.java:560:            //套装列表
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:45:    //查询商品虚拟组套信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:117:     * 根据 SKU IDs 获取对应的组套信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:120:     * 1. 构建组套信息查询请求，设置站点、语言、终端等参数
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:121:     * 2. 调用外部RPC接口查询组套信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:125:     * - 通过MAP-RPC组件查询商品的组套信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:126:     * - 每个SKU可能对应多个组套商品（SuiteAtt）
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:127:     * - 返回Map结构：key为SKU ID，value为对应的组套商品列表
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:129:     * @param skuIds 需要查询组套信息的SKU ID集合，不能为空
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:130:     * @return Map<String, List<Map<String, Object>>> 组套信息映射，key为SKU ID，value为组套商品列表
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:131:     *         每个组套商品包含：skuid（组套商品ID）和count（数量）
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:132:     *         如果查询失败或没有组套信息，返回空Map
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:144:        // 构建组套信息查询请求
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:166:        log.info("OutWareInternServiceImpl:queryRelation --> 开始查询组套信息，请求参数: {}", JSON.toJSONString(request));
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:168:        // 调用MAP-RPC接口查询组套信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:178:     * 处理组套查询结果
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:184:     * @return 处理后的组套信息Map
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:191:            log.warn("OutWareInternServiceImpl: --> 组套信息查询失败或无数据，返回空结果");
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:195:        // 遍历每个SKU ID，构建其组套信息列表
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:200:            // 如果该SKU有组套信息，则进行转换
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:208:        log.info("OutWareInternServiceImpl: --> 组套信息处理完成，共包含 {} 个SKU的组套数据",
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:214:     * 构建单个组套商品信息项
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:216:     * @param resultMap 组套商品原始数据
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:221:        item.put("skuid", resultMap.get("refId"));  // 组套商品ID
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/OutWareInternServiceImpl.java:222:        item.put("count", resultMap.get("num")); // 组套商品数量
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:613:        // 处理虚拟组套商品信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:622:     * 处理虚拟组套商品信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:624:     * 当商品为虚拟组套时，查询其套餐信息并构建JSON数据存储到remark字段
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:627:     * 1. 构建虚拟组套信息的JSON对象
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:628:     * 2. 如果是虚拟组套商品，查询套餐信息并添加到JSON中
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:629:     * 3. 将完整的虚拟组套信息存储到remark字段
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:638:        // 是否虚拟组套
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:640:        log.info("【渲染主站商品基本信息】开始处理虚拟组套商品信息，skuId: {}, mainZtType: {}", skuId, mainZtType);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:642:        // 只有当商品是虚拟组套时才处理套餐信息
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:654:            //     log.info("成功获取组套信息，包含 {} 个子商品", suiteDetails != null ? suiteDetails.size() : 0);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:656:            //     log.warn("未查询到skuId: {} 的组套信息", skuId);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/ware/impl/WareServiceImpl.java:659:            log.info("【渲染主站商品基本信息】虚拟组套信息处理完成，skuId: {}, remark: {}", skuId, virtualSuiteInfo.toJSONString());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityServiceImplUnitTest.java:208:    public void testDelActivityByParentId_true () {
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityServiceImplUnitTest.java:209:        when(activityMapper.delActivityByParentId(anyLong(),anyString())).thenReturn(1);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityServiceImplUnitTest.java:210:        boolean result = activityServiceImpl.delActivityByParentId(123L, "123");
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityServiceImplUnitTest.java:219:    public void testDelActivityByParentId_exception () {
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityServiceImplUnitTest.java:220:        when(activityMapper.delActivityByParentId(anyLong(),anyString())).thenThrow(new RuntimeException());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityServiceImplUnitTest.java:221:        boolean result = activityServiceImpl.delActivityByParentId(123L, "123");
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityWareServiceImplUnitTest.java:160:    public void testGetActivityWareByParentId_true () {
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityWareServiceImplUnitTest.java:166:        when(activityWareMapper.getActivityWareByParentId(any(ActivityWareQuery.class))).thenReturn(activityWare);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityWareServiceImplUnitTest.java:169:        ActivityWare result = activityWareServiceImpl.getActivityWareByParentId(new ActivityWareQuery());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityWareServiceImplUnitTest.java:178:    public void testGetActivityWareByParentId_null () {
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityWareServiceImplUnitTest.java:179:        when(activityWareMapper.getActivityWareByParentId(any(ActivityWareQuery.class))).thenReturn(null);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/ActivityWareServiceImplUnitTest.java:182:        ActivityWare result = activityWareServiceImpl.getActivityWareByParentId(new ActivityWareQuery());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/TestActivityServiceImpl.java:326://    public void when_delActivityByParentId_then_return_success(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/TestActivityServiceImpl.java:327://       when(activityMapper.delActivityByParentId(Mockito.anyLong(),Mockito.anyString())).thenReturn(0);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/TestActivityServiceImpl.java:335://       Boolean returnResult = activityServiceImpl.delActivityByParentId(longData0,stringData1);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/TestActivityWareServiceImpl.java:474:    public void when_getActivityWareByParentId_then_return_success(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/TestActivityWareServiceImpl.java:476:       when(activityWareMapper.getActivityWareByParentId(Mockito.any())).thenReturn(new ActivityWare());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/activity/impl/TestActivityWareServiceImpl.java:526:       ActivityWare returnResult = activityWareServiceImpl.getActivityWareByParentId(activityWareQueryData0);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/business/impl/TestBusinessServiceImpl.java:526:       categoryData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/business/impl/TestBusinessServiceImpl.java:1164:       tenantEnterpriseInfoData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/business/impl/TestBusinessServiceImpl.java:1165:       tenantEnterpriseInfoData0.setParentIds("testData");
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/category/impl/TestCategoryServiceImpl.java:47:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/category/impl/TestCategoryServiceImpl.java:68:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/category/impl/TestCategoryServiceImpl.java:148:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/category/impl/TestCategoryServiceImpl.java:170:       categoryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/category/impl/TestCategoryServiceImpl.java:198:       categoryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestHttpSupplier.java:840:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplier.java:828:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/base/TestAbstractSupplier.java:194:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/ScoreAdapterNewSupplierTest.java:567:        task.setParentId(0L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestCardBagSupplier.java:421:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestChinaMobileSupplier.java:435:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestCrmShopSupplier.java:421:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestJdGreenSupplier.java:428:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestJiankangSupplier.java:421:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestSevenFreshSupplier.java:428:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestWanJiaHaohuoSupplier.java:430:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestWanJiaLedaoSupplier.java:430:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/SupplierHolderTest.java:281:        task.setParentId(0L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:213:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:627:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:1047:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestSupplierHolder.java:647:       taskData2.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/impl/TestTaskDispatcherServiceImpl.java:33:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/impl/TestTaskDispatcherServiceImpl.java:58:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/impl/TestTaskServiceImpl.java:167:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/impl/TestTaskServiceImpl.java:194:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/impl/TestTaskServiceImpl.java:221:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/impl/TestTaskServiceImpl.java:248:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/TestAbstractTaskHandler.java:30:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/TestLogisticsInsertTaskHandler.java:49:       taskData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/tenantConfig/impl/TestSystemMenuServiceImpl.java:45:       systemMenuData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/tenantConfig/impl/TestSystemMenuServiceImpl.java:93:       systemMenuData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/tenantConfig/impl/TestSystemMenuServiceImpl.java:130:       systemMenuQueryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/tenantConfig/impl/TestSystemMenuServiceImpl.java:175:       systemMenuQueryData0.setParentId(12L);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestAreaServiceImpl.java:45:    public void when_getAreaListByParentId_then_return_success(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestAreaServiceImpl.java:52:       List returnResult = areaServiceImpl.getAreaListByParentId(longData0);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestAreaServiceImpl.java:69:    public void when_sellingGetAreaListByParentId_then_return_success(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestAreaServiceImpl.java:77:       List returnResult = areaServiceImpl.sellingGetAreaListByParentId(longData0);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestChinaMobileServiceImpl.java:88:       upateExchangeData0.setSubOrderStatus("testData");
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestChinaMobileServiceImpl.java:109:       upateExchangeData0.setSubOrderStatus("testData");
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/dto/CategoryDto.java:37:    private Long parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/enums/ShopResponseEnum.java:110:    ERROR_CODE_ACTIVITY_WARE_NOT_SUPPORT_XNZT(3157, "当前商品为虚拟组套，不允许创建活动", "当前商品为虚拟组套，不允许创建活动"),
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryListParam.java:53:    private Long parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryListParam.java:115:    public Long getParentId() {
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryListParam.java:116:        return parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryListParam.java:119:    public void setParentId(Long parentId) {
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryListParam.java:120:        this.parentId = parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryListParam.java:155:                ", parentId=" + parentId +
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryParam.java:40:    private Long parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryParam.java:129:    public Long getParentId() {
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryParam.java:130:        return parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryParam.java:133:    public void setParentId(Long parentId) {
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryParam.java:134:        this.parentId = parentId;
+origin/release:jd-sep-shop-api/src/main/java/com/jd/sep/api/shop/param/category/CategoryQueryParam.java:211:                ", parentId=" + parentId +
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/ReflectionUtils.java:232:     * 提取集合中的对象的属性(通过getter函数), 组合成List.
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/ReflectionUtils.java:253:     * 提取集合中的对象的属性(通过getter函数), 组合成由分割符分隔的字符串.
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/TreeUtil.java:28:     * @param rootCheck 判断E中为根节点的条件，如：x->x.getPId()==-1L , x->x.getParentId()==null,x->x.getParentMenuId()==0
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/component/DuccConfig.java:48:    private int cxFullGiftMainOrderCacheTime;
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/component/DuccConfig.java:183:    public int getCxFullGiftMainOrderCacheTime() {
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/component/DuccConfig.java:184:        return cxFullGiftMainOrderCacheTime;
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/component/DuccConfig.java:187:    public void setCxFullGiftMainOrderCacheTime(int cxFullGiftMainOrderCacheTime) {
+origin/release:jd-sep-util/src/main/java/com/jd/sep/util/component/DuccConfig.java:188:        this.cxFullGiftMainOrderCacheTime = cxFullGiftMainOrderCacheTime;
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:28:import com.jd.trade2.base.export.relation.BundleRelation;
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:382:        BundleRelation bundle = new BundleRelation();
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:388:        relation.putBundleToBasket(basket, bundle);
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:404:        AbstractShoppingItemParam shoppingItemParam = addShoppingListParam(domainCollectionParams, relation, bundle);
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:451:        BundleRelation bundle = new BundleRelation();
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:457:        relation.putBundleToBasket(basket, bundle);
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:473:        AbstractShoppingItemParam shoppingItemParam = addShoppingListParam(domainCollectionParams, relation, bundle);
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:558:     * @param bundle
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:561:    private AbstractShoppingItemParam addShoppingListParam(List<DomainCollectionParam> domainCollectionParams, Relation relation, BundleRelation bundle) {
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:565:        // 清单类型，1:单品；13:赠品；4：虚拟组套虚品
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CommonUserActionServiceImpl.java:568:        relation.putShoppingItemToBundle(bundle, shoppingItemParam);
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:367:        String orderSubOrder = activity.getOrderSubType();
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:369:            orderSubOrder = OrderSubTypeEnum.getCodeByStoreType(businessDto.getStoreType());
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:371:        //  orderSubOrder 为null 且不是指定价格订单
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:372:        if (Objects.isNull(orderSubOrder) && !ActivityTypeEnum.isSpecPriceActivity(activity.getActivityType())) {
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:377:        userActionQueryParam.setOrderSubType(orderSubOrder);
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:448:        //20 一般套装的主品
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:449:        //30 满返套装的主品
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/CurrentOrderServiceImpl.java:450:        //40 满赠套装的主品
+origin/release:jd-sep-web-client/src/main/java/com/jd/sep/client/util/MD5Utils.java:26:	 * 默认的密码字符串组合，用来将字节转换成 16 进制表示的字符,apache校验下载的文件的正确性用的就是默认的这个组合
+origin/release:jd-sep-web-client/src/main/webapp/WEB-INF/toolbox.xml:64:    <parameter name="bundles" value="resources,prj.hoboken.patrasche.resources.PatrascheResources" />
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/api/controller/category/CategoryApiController.java:191:        boolean top = isTop(category.getParentId());
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/api/controller/category/CategoryApiController.java:193:            parentCategory = categoryService.getCategoryByBusinessTypeAndId(businessType, category.getParentId());
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/api/controller/category/CategoryApiController.java:315:    private boolean isTop(Long parentId) {
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/api/controller/category/CategoryApiController.java:316:        if (parentId == null || parentId == -1 || parentId == 0){
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/api/controller/category/CategoryApiController.java:328:            category.setParentId(0L);
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/api/controller/category/CategoryApiController.java:332:            category.setParentId(parentCategory.getId());
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/domain/param/ExchangeOrderLogQueryParam.java:46:        // 可以根据exchangeOrderId、userPin、两者组合或者查询所有数据
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/domain/param/tenantConfig/SystemMenuAddParam.java:22:    private Long parentId;
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/domain/param/tenantConfig/SystemMenuUpdateParam.java:27:    private Long parentId;
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/service/category/CategoryServiceUtil.java:40:            //按parentId分组
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/service/category/CategoryServiceUtil.java:41:            Map<Long, List<CategoryDto>> pmap = list2.stream().filter(e->e.getParentId()!=null).collect(Collectors.groupingBy(CategoryDto::getParentId));
+origin/release:jd-sep-web-man/src/main/java/com/jd/sep/man/service/operation/impl/OperationBusinessServiceImpl.java:509:        category.setParentId(INIT_CATEGORY_PARENT_ID);
+origin/release:jd-sep-web-man/src/main/webapp/WEB-INF/toolbox.xml:70:    <parameter name="bundles" value="resources,prj.hoboken.patrasche.resources.PatrascheResources" />
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/category/TestCategoryApiController.java:46:       categoryQueryListParamData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/category/TestCategoryApiController.java:68:       categoryQueryParamData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/category/TestCategoryApiController.java:86:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/category/TestCategoryApiController.java:107:       categoryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/category/TestCategoryApiController.java:132:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/category/TestCategoryApiController.java:153:       categoryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/tenantConfig/TestSystemMenuController.java:40:       systemMenuAddParamData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/tenantConfig/TestSystemMenuController.java:70:       systemMenuUpdateParamData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/api/controller/tenantConfig/TestSystemMenuController.java:87:       systemMenuQueryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/category/TestCategoryController.java:42:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/category/TestCategoryController.java:65:       categoryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/category/TestCategoryController.java:91:       categoryQueryData0.setParentId(12L);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/category/TestCategoryController.java:113:       categoryData0.setParentId(12L);
+origin/release:jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/common/ErpOrderHandler.java:425:        upateExchange.setSubOrderStatus(target.getName());
+origin/release:jd-sep-web-mq/src/main/webapp/WEB-INF/toolbox.xml:64:    <parameter name="bundles" value="resources,prj.hoboken.patrasche.resources.PatrascheResources" />
+origin/release:jd-sep-web-shop/src/main/java/com/jd/sep/shop/service/category/impl/CategoryServiceImpl.java:53:            //按parentId分组
+origin/release:jd-sep-web-shop/src/main/java/com/jd/sep/shop/service/category/impl/CategoryServiceImpl.java:54:            Map<Long, List<CategoryDto>> pmap = list2.stream().filter(e->e.getParentId()!=null).collect(Collectors.groupingBy(CategoryDto::getParentId));
+origin/release:jd-sep-web-shop/src/test/java/com/jd/sep/shop/controller/gw/CategoryControllerTest.java:85://			categoryDto.setParentId(i);
+origin/release:jd-sep-web-shop/src/test/java/com/jd/sep/shop/controller/gw/TestCategoryController.java:48:       categoryQueryListParamData0.setParentId(12L);
+origin/release:jd-sep-web-shop/src/test/java/com/jd/sep/shop/controller/gw/TestCategoryController.java:69:       categoryQueryParamData0.setParentId(12L);
+origin/release:jd-sep-web-shop/src/test/java/com/jd/sep/shop/controller/gw/TestCategoryController.java:95:       categoryQueryParamData0.setParentId(12L);
+origin/release:jd-sep-web-shop/src/test/java/com/jd/sep/shop/controller/gw/TestCategoryController.java:121:       categoryQueryParamData0.setParentId(12L);
+origin/release:jd-sep-web-shop/src/test/java/com/jd/sep/shop/controller/gw/TestCategoryController.java:147:       categoryQueryParamData0.setParentId(12L);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/address/AreaInfoListQueryHandler.java:81:                areaList = areaService.sellingGetAreaListByParentId(chinaCountryId);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/address/AreaInfoListQueryHandler.java:83:                areaList = areaService.getAreaListByParentId(chinaCountryId);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/address/AreaInfoListQueryHandler.java:87:                areaList = areaService.sellingGetAreaListByParentId(param.getParentAreaId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/address/AreaInfoListQueryHandler.java:89:                areaList = areaService.getAreaListByParentId(param.getParentAreaId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/business/AddBusinessHandler.java:261:        category.setParentId(INIT_CATEGORY_PARENT_ID);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:65:        boolean top = isTop(param.getParentId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:67:            parentCategory = categoryService.getCategoryByBusinessTypeAndId7F(businessType, param.getParentId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:102:    private boolean isTop(Long parentId) {
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:103:        if (parentId == -1 || parentId == 0) {
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:118:            category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:122:            category.setParentId(parentCategory.getId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandler.java:149:        if (PreAssert.isAnyNull(param, param.getBusinessGroup(), param.getOutBusinessId(), param.getParentId())) {
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/ActivityWareAddHandler.java:154:        // 校验-虚拟组套 商品是虚拟组套，不支持创建活动
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/ActivityWareAddHandler.java:156:            log.error("虚拟组套暂不支持创建活动商品,wareId={},ware:{}",
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/ActivityWareUpdateHandler.java:195:        ActivityWare oldActivityWare = activityWareService.getActivityWareByParentId(query);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/ActivityWareUpdateStockHandler.java:155:        ActivityWare oldActivityWare = activityWareService.getActivityWareByParentId(query);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/ActivityWareUpdateStop7FHandler.java:85:        ActivityWare oldActivityWare = activityWareService.getActivityWareByParentId(query);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/AreaListQueryHandler.java:37:            areaInfos = areaService.getAreaListByParentId(chinaCountryId);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/AreaListQueryHandler.java:39:            areaInfos = areaService.getAreaListByParentId(param.getParentAreaId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:72:        boolean top = isTop(param.getParentId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:74:            parentCategory = categoryService.getCategoryByBusinessTypeAndId(businessType, param.getParentId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:108:    private boolean isTop(Long parentId) {
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:109:        if (parentId == -1 || parentId == 0){
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:124:            category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:128:            category.setParentId(parentCategory.getId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddHandler.java:149:        if (PreAssert.isAnyNull(param, param.getBusinessType(), param.getParentId())){
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:64:        boolean top = isTop(param.getParentId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:66:            parentCategory = categoryService.getCategoryByBusinessTypeAndId7F(businessType, param.getParentId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:101:    private boolean isTop(Long parentId) {
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:102:        if (parentId == -1 || parentId == 0){
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:117:            category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:121:            category.setParentId(parentCategory.getId());
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/CategoryAddSyncHandler.java:148:        if (PreAssert.isAnyNull(param, param.getBusinessType(), param.getParentId())){
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/WareAddHandler.java:297:                Long parentId = category.getParentId();
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/WareAddHandler.java:300:                    if (categoryIdList.contains(parentId)) {
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/utilService/ShopHandlerUtilService.java:2593:     * 判断商品是不是虚拟组套商品
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/utilService/ShopHandlerUtilService.java:2595:     * @return true 虚拟组套商品 false 非虚拟组套商品
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/utilService/ShopHandlerUtilService.java:2607:                // 商品extJson字段无法转json，说明不是虚拟组套商品存的
+origin/release:jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/utilService/ShopHandlerUtilService.java:2611:            // 空值情况，也不是虚拟组套商品
+origin/release:jd-sep-web-soa/src/main/webapp/WEB-INF/toolbox.xml:64:    <parameter name="bundles" value="resources,prj.hoboken.patrasche.resources.PatrascheResources" />
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopCategoryServiceImpl.java:65:       categoryQueryListParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopCategoryServiceImpl.java:98:       categoryQueryParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopCategoryServiceImpl.java:136:       categoryQueryParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopCategoryServiceImpl.java:174:       categoryQueryParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopCategoryServiceImpl.java:212:       categoryQueryParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopCategoryServiceImpl.java:250:       categoryQueryParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/TestSepShopOutServiceImpl.java:51:       categoryQueryParamData1.setParentId(12L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:86:        param.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:109:        category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:131:        category1.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:163:        param.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:186:        category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:207:        category1.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:239:        param.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:262:        category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:284:        category1.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/CategoryAddOutHandlerTest.java:316:        param.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/WareAddOutHandlerTest.java:119:        category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/WareAddOutHandlerTest.java:265:        category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/WareAddOutHandlerTest.java:412:        category.setParentId(0L);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/out/shop/WareAddOutHandlerTest.java:559:        category.setParentId(0L);
+origin/release:jd-sep-web-worker/src/main/webapp/WEB-INF/toolbox.xml:70:    <parameter name="bundles" value="resources,prj.hoboken.patrasche.resources.PatrascheResources" />

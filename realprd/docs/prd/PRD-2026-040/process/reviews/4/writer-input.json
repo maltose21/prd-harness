@@ -1,0 +1,18 @@
+{
+  "input": {
+    "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+    "original": "3b85fe401bfe866a5c3b396d212206376d53c2966bf9a557cca83b25eb135bb4",
+    "checklist": "c8b8825f8227eb59a8a1f1724e401b05bd492df198eadd927fa146ec9bd80c42",
+    "evidence": "ed10173400cf40fce3a39f8fd66a6d3bb237747cf052f8f1aa7a79fda43c87d7"
+  },
+  "skills": {
+    "extract-pipeline": "afe0a9ac8362caf5b6f9c0d6d51931567e55fd9fcdd58f2ee1abff0dbfac9e1e",
+    "knowledge-loader": "16ae6f8807de19c41f16457b2e55ddd963c1fe9bfb6e10d69f3792b347533a74",
+    "prd-writer": "0e83c0fae67208fe09e176edfbb844dc1b5b6c398a151c2205b37ee4b5ebaa75"
+  },
+  "template": {
+    "path": "knowledge/templates/prd-by-type.md",
+    "sha256": "c359c789134ecee19d6dfb076c9f7b0b68bf9ae64c685104d15924e05a54588a"
+  },
+  "checkpoint": "8a920d0cc93f682bd7c1809b389818e498c494ef0a5b236a02b58cd11309335c"
+}

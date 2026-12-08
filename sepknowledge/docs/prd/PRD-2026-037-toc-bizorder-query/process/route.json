@@ -1,0 +1,11 @@
+{
+  "prd_id": "PRD-2026-037-toc-bizorder-query",
+  "shape": "feature",
+  "shape_reason": "本方确需新增对外接口层（非零改造的 integration）；底层数据查询能力现成可复用",
+  "modules": ["exchange"],
+  "architectures": ["fin-point-mall", "jd-sep"],
+  "design_required": false,
+  "design_reason": "gap 判定落「复用」（底层能力现成），对外接口暴露点属薄包装，非数据模型/状态流转/计费口径改造，走 /design 属过度设计",
+  "prototype_required": false,
+  "prototype_reason": "纯后端接口，无页面变更，§3A 显式豁免"
+}

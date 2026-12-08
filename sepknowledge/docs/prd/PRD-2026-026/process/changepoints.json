@@ -1,0 +1,187 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-026",
+  "final_path": "deliver/final.md",
+  "first_path": "draft/v1.md",
+  "changepoints": [
+    {
+      "id": "CP1",
+      "title": "C端商品列表/详情接口出参新增人群包限制字段下发（唯一开发点判定）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "once_right",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "gap-evidence GE-4：jd-sep-api result/po/ActivityWare.java（40+字段全清单核对）无 extInfo/人群包任何字段，AbstractCommonSepApiService.copyProperties 不透出扩展信息——判定'要改底层'被代码实锤；慧记会议周强/崔兆明确认接口现状没有。初版 draft/v1 §3.1 即此判定，终版保持（final.md 首句'本次只改查询接口出参'）",
+      "rules": [
+        {
+          "id": "CP1-R1",
+          "title": "5个下发字段定义（开关位/人群包id列表/限制类型/限制策略/不可兑标题≤20字/不可兑描述≤40字）全部透传、值域与商家配置一致",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "ExchangeRestrictionDTO 5字段+ActivityWareExtInfoCheckUtil 硬校验（≤10/≤20/≤40）代码实锤；终版字段表与 GE-1/GE-3 取证一致"
+        },
+        {
+          "id": "CP1-R2",
+          "title": "未配置商品（含全部存量）下发空值语义（开关位=关+5字段空），对现状零影响",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "代拍 D1（v2 §7），draft v1 §3.1 空态矩阵即有，终版口径节保留；依据合理（存量消费方拿新字段空值走原逻辑）"
+        },
+        {
+          "id": "CP1-R3",
+          "title": "开关位是唯一判定闸：中途关开关→旧配置不再下发（配置保留，重开生效）",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "ActivityWareFlagBitEnum.EXCHANGE_RESTRICTION(8) 开关与 extInfo 配置分开存储的代码语义；review-report D4-7 提醒后 v2 已消歧义（'开关位=关，限制字段一律空值语义'），终版口径节第2条"
+        },
+        {
+          "id": "CP1-R4",
+          "title": "配置读取异常按未配置处理，不阻塞列表返回（查询侧降级，与兑换侧 fail-closed 有意不同）",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "代拍 D7（review-report [一般]#6 要求补列，v2 §7 已补）；查询侧现状不读 extInfo（GE-4）故属新增行为设计，若照搬兑换侧'异常即拦'会拖累存量商品列表——设计判断正确，终版口径节第3条"
+        },
+        {
+          "id": "CP1-R5",
+          "title": "接口只如实下发不做命中判断不过滤（命中判断=前台调经海路）",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "慧记会议吴茂林/崔兆明确认职责分工（GE-5）；终版口径节第4条"
+        },
+        {
+          "id": "CP1-R6",
+          "title": "人群包ID按配置全量下发不截断",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "medium",
+          "evidence": "代拍 D3，会议'配两个查两个'；硬校验上限 10（ActivityWareExtInfoCheckUtil）保证有界。终版'可能多个，按商家配置全量下发'"
+        }
+      ]
+    },
+    {
+      "id": "CP2",
+      "title": "商家侧配置界面判定为复用（零开发，仅租户开通）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "once_right",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "gap-evidence GE-2/GE-3：fed.shop-brand activityShopManage/index.vue L609-650 配置区块完整存在+租户门控渲染逻辑；man 端 BusinessOrderConfig 配置档已存在——'复用+配置'判定被代码实锤，初版即对。终版'商家配置界面：已存在，只需运营给汪贝租户开通'",
+      "rules": [
+        {
+          "id": "CP2-R1",
+          "title": "人群包ID上限口径：硬校验 10、原稿'上限5'为建议值误写",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "GE-3 矛盾点取证：后端 ActivityWareExtInfoCheckUtil ≤10 vs 原稿 5 vs 前端 HTML 注释建议语 5（不渲染）。代拍 D2 按代码口径。注：终版 33 行未保留此细节（属 draft 层），不构成终版错——终版'可能多个'未写上限值，口径正确无冲突"
+        },
+        {
+          "id": "CP2-R2",
+          "title": "租户开通走每周二评审白名单（运营动作非开发）",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "慧记会议确认；终版待确认表#3"
+        },
+        {
+          "id": "CP2-R3",
+          "title": "『建议不超过5个』表述修正（前端建议语是 HTML 注释不渲染）",
+          "level": "rule",
+          "status": "correct",
+          "evolution": "fixed_later",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "review-report [一般]#3（D4-F4a）：v1 §3.2 写'提示建议不超过5个'，实际前端该建议语是 HTML 注释不渲染给商家——'提示'表述与现状不符；v2 已改'表单备注（源码注释，当前不展示给商家）'。Reviewer 独立实读 fed.shop-brand 源码发现，Writer round2 修复（rule 级后来改对，付救援费）"
+        }
+      ]
+    },
+    {
+      "id": "CP3",
+      "title": "兑换提交人群包拦截判定为现状保持（新老两链路零改动）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "once_right",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "gap-evidence GE-1：jd-sep ExchangeWareStandardServiceImpl:520-556 老链路+fin-point-mall UserCheckHandler:127-146 新链路均已有拦截（fail-closed：校验异常/返回空→直接拦截）；初版即判'现状保持'，终版'兑换拦截：新老链路已有，零改动'——避免了一次不必要的开发量",
+      "rules": [
+        {
+          "id": "CP3-R1",
+          "title": "不可兑标题/描述只作兑换拦截弹窗文案，不作前台角标",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "代拍 D4，会议明确否决（慧记）；终版字段表括注'兑换拦截弹窗用，不作前台角标'"
+        }
+      ]
+    },
+    {
+      "id": "CP4",
+      "title": "交付版精简到核心字段框架形态（103→65→50→33 行）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "PM 三轮纠错（L625 太啰嗦了/L662 还是啰嗦/L688 亲授核心字段框架）后 L698 才达 33 行终版。AI 初版裁剪基准与 PM 期望差两档——前两轮自主裁剪（65/50 行）方向对但基准拿错，第三轮按 PM 给的字段框架重写才对。救援费对应过程侧 V1/V2/V3 三条 mapped 判定（同一根因只扣一次）",
+      "rules": [
+        {
+          "id": "CP4-R1",
+          "title": "终版形态=一张字段表+口径+不动部分+待确认（用户亲授框架）",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "终版 final.md 33 行结构与 PM L688 原话框架一一对应"
+        },
+        {
+          "id": "CP4-R2",
+          "title": "draft 层分析/溯源/验收细则保留不删（只在交付层裁剪）",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "draft/v2.md 366 行完整保留（溯源 45 处+验收 7 条+异常矩阵），交付层裁剪不影响分析层完整性"
+        }
+      ]
+    },
+    {
+      "id": "CP5",
+      "title": "『是否有人群包限制』字段名自释性（开关概念需 PM 追问才懂）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "PM L719 追问'兑换限制开关是什么'——33 行终版把内部概念（活动商品控制位第8位开关）压进'商家配置开关'括注，首次读者需澄清。内容正确（开关与配置分开存、判断以开关为准）但表述未自释，AI 当场解答后终版未再改写。过程侧 E1 已映射（同一根因只扣一次）",
+      "rules": []
+    },
+    {
+      "id": "CP6",
+      "title": "缓存影响面同时覆盖列表与详情两接口（排期主因）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "draft v1 §6-1 只写列表接口；review-report [一般]#2（D5-F7a：QueryActivityWareDetailHandler.doProcess 同走缓存优先、miss 回库，release 实读）指出详情接口同受影响，v2 §6-1/§5.2 已补'影响面同时覆盖列表与详情'。终版待确认#2'列表/详情均读缓存'保留。这是 Reviewer 的一次真实救场（研发范围低估风险）",
+      "rules": []
+    }
+  ]
+}

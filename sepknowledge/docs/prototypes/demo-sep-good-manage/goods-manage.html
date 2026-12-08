@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+  原型：积分商城 · 商家后台 · 商品管理（sepGoodManage / goodsManage）
+  样式：像素级贴合真实前端源码（.vue + .scss 逐值提取，非跑服务截图，同一份数据源）
+  真值来源：
+    - 字体 PingFangSC（base.scss body）
+    - App 背景 rgba(248,248,248,1)、顶栏 #f5f7fa/#464c5b（app.scss）
+    - 主色 #35a7ff（element-variables）、上下架纯红 color:red（goodsManage.scss .btn-warning）
+    - 表头 #7C8394 字/#F2F4F9 底/12px/padding 6px（base/element-ui.scss .brand-shop-table-header）
+    - 查询项宽 224px、新建按钮 120px、表格区 margin 10/0/30（goodsManage.scss）
+    - 导航 el-tabs 左置（app.scss shop-brand-nav）
+  数据为示例；商品来源枚举接口动态返回，标 ⚠️
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商品管理 · 积分商城商家后台</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: PingFangSC-Regular, "PingFang SC", "Avenir", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: subpixel-antialiased;
+    background-color: rgba(248,248,248,1);
+    color: #333333; font-size: 14px; min-width: 1000px;
+  }
+  /* ===== 布局：el-tabs 左置导航 + 内容区 ===== */
+  .app { display: flex; min-height: 100vh; }
+  .nav {
+    width: 180px; background: #fff; flex-shrink: 0; padding-top: 8px;
+    border-right: 1px solid #e3e3e3;
+  }
+  .nav__logo { height: 50px; display:flex; align-items:center; padding:0 16px; font-size:16px; font-weight:bold; color:#F0250B; }
+  .tab {
+    padding: 12px 16px; font-size: 14px; color: #464c5b; cursor: pointer;
+    border-radius: 4px 4px 0 0; text-align: left;
+  }
+  .tab:hover { background: #f5f7fa; }
+  .tab.active { color: #35a7ff; background: #ecf5ff; font-weight: 500; }
+  .tab.sub { padding-left: 34px; font-size: 13px; color: #7C8394; }
+  .tab.sub.active { color: #35a7ff; background:#ecf5ff; }
+
+  .main { flex: 1; display: flex; flex-direction: column; }
+  /* 顶栏 shop-app_header 真值 */
+  .header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 10px 20px 10px 10px; background:#f5f7fa;
+    font-size:20px; font-weight:bold; color:#464c5b;
+  }
+  .header__title { font-size:20px; }
+  .header__right { display:flex; align-items:center; font-size:16px; color:#464c5b; }
+  .header__user { width:40px;height:40px;border-radius:40px;background:#35a7ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:normal;margin-left:10px;}
+
+  .content { padding: 30px; background: rgba(248,248,248,1); flex:1; }
+
+  /* ===== 查询表单（el-form inline, label 90px 右对齐 12px）===== */
+  .query {
+    background:#fff; padding:20px 20px 4px; margin-top:0; border-radius:2px;
+    display:flex; flex-wrap:wrap;
+  }
+  .fi { display:flex; align-items:center; margin-right:24px; margin-bottom:18px; }
+  .fi > label { width:90px; text-align:right; padding-right:12px; font-size:12px; color:#333; flex-shrink:0; }
+  .fi .qq { color:#c0c4cc; margin-left:2px; cursor:help; }
+  /* Element 输入框/选择框默认高 32（small 场景），项目 content 宽 224 */
+  .inp, .sel {
+    width:224px; height:32px; line-height:32px; padding:0 12px;
+    border:1px solid #DCDFE6; border-radius:4px; font-size:13px; color:#333;
+    background:#fff; outline:none;
+  }
+  .inp::placeholder { color:#c0c4cc; }
+  .inp:focus, .sel:focus { border-color:#35a7ff; }
+  .sel { appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><path d='M2 4l4 4 4-4' stroke='%23c0c4cc' fill='none' stroke-width='1.4'/></svg>");
+    background-repeat:no-repeat; background-position:right 10px center; padding-right:26px; }
+
+  /* ===== 搜索/重置 居中一行 ===== */
+  .search-row { display:flex; justify-content:center; gap:12px; background:#fff; padding:0 0 20px; }
+
+  /* ===== 工具栏（新建 120px 蓝 + 批量）===== */
+  .toolbar { display:flex; gap:12px; margin:16px 0 0; }
+  .btn { height:32px; padding:0 16px; border-radius:4px; font-size:14px; cursor:pointer;
+    border:1px solid transparent; display:inline-flex; align-items:center; gap:4px; }
+  .btn--primary { background:#35a7ff; color:#fff; }
+  .btn--primary:hover { background:#5cb6ff; }
+  .btn--wide { width:120px; justify-content:center; }
+  .btn--default { background:#fff; color:#606266; border-color:#DCDFE6; }
+  .btn--default:hover { color:#35a7ff; border-color:#c6e2ff; background:#ecf5ff; }
+  .btn--text { background:none; color:#35a7ff; padding:0 6px; height:auto; font-size:13px; }
+  .btn--text.red { color:red; }
+
+  /* ===== 表格 .brand-shop-table-header 真值 ===== */
+  .table-wrap { background:#fff; margin:10px 0 30px; border-radius:2px; }
+  table { width:100%; border-collapse:collapse; }
+  thead th {
+    font-size:12px; color:#7C8394; background:#F2F4F9;
+    border:1px solid #DBDEE7; border-left:none; border-right:none;
+    padding:6px 0; text-align:center; font-weight:normal; white-space:nowrap;
+  }
+  tbody td { font-size:12px; color:#272831; border-bottom:1px solid #DBDEE7; padding:6px 8px; text-align:center; }
+  tbody tr:hover { background:#f5faff; }
+  .qmark { display:inline-flex; width:14px;height:14px; border:1px solid #c0c4cc; border-radius:50%; color:#c0c4cc; font-size:11px; align-items:center; justify-content:center; margin-left:2px; cursor:help; vertical-align:middle;}
+  .st-on { color:#5FAF02; } .st-off { color:#909399; }
+
+  /* ===== 分页 右对齐 ===== */
+  .pager { display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:16px; font-size:13px; color:#606266; }
+  .pg { min-width:28px;height:28px;padding:0 8px;border:none;border-radius:4px;background:#f4f4f5;color:#606266;cursor:pointer;font-size:13px;}
+  .pg.active { background:#35a7ff;color:#fff;} .pg:hover:not(.active){color:#35a7ff;}
+  .psel { height:28px;border:1px solid #DCDFE6;border-radius:4px;padding:0 6px;font-size:13px;}
+  .foot { margin-top:14px; font-size:12px; color:#909399; line-height:1.8; }
+  .foot b { color:#e6a23c; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- el-tabs 左置导航 -->
+  <nav class="nav">
+    <div class="nav__logo">积分商城·商家</div>
+    <div class="tab">数据中心</div>
+    <div class="tab active">商品管理</div>
+    <div class="tab sub active">商品列表</div>
+    <div class="tab sub">新建商品</div>
+    <div class="tab sub">分组管理</div>
+    <div class="tab sub">热门商品</div>
+    <div class="tab">兑换管理</div>
+    <div class="tab">活动管理</div>
+    <div class="tab">积分管理</div>
+    <div class="tab">店铺装修</div>
+    <div class="tab">账户中心</div>
+  </nav>
+
+  <div class="main">
+    <div class="header">
+      <span class="header__title">商品管理</span>
+      <span class="header__right">帮助<span class="header__user">京</span></span>
+    </div>
+
+    <div class="content">
+      <!-- 查询区（6 字段真实）-->
+      <div class="query">
+        <div class="fi"><label>商品ID</label><input class="inp" placeholder="请输入"></div>
+        <div class="fi"><label>业务商品ID<span class="qq">?</span></label><input class="inp" placeholder="请输入"></div>
+        <div class="fi"><label>商品名称</label><input class="inp" placeholder="请输入" maxlength="50"></div>
+        <div class="fi"><label>商品分组</label><select class="sel"><option>全部</option><option>健康礼品</option><option>京豆专区</option><option>会员专享</option></select></div>
+        <div class="fi"><label>商品来源</label><select class="sel"><option>全部</option><option>自营实物 ⚠️</option><option>京豆 ⚠️</option><option>优惠券 ⚠️</option><option>红包 ⚠️</option></select></div>
+        <div class="fi"><label>商品状态</label><select class="sel"><option>全部</option><option>上架</option><option>下架</option></select></div>
+      </div>
+      <div class="search-row">
+        <button class="btn btn--primary">搜索</button>
+        <button class="btn btn--default">重置</button>
+      </div>
+
+      <!-- 工具栏 -->
+      <div class="toolbar">
+        <button class="btn btn--primary btn--wide">新建 ▾</button>
+        <button class="btn btn--primary">批量上传京东商品</button>
+        <button class="btn btn--default">上传记录</button>
+      </div>
+
+      <!-- 表格（9 列 + 操作，真实列 + 表头真实配色）-->
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>商品ID</th><th>业务商品ID<span class="qmark">?</span></th><th>兑换商品名称</th>
+            <th>商品分组</th><th>商品来源</th><th>商品库存</th>
+            <th>预占库存<span class="qmark">?</span></th><th>已消耗数量</th><th>商品状态</th><th>操作</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>10023981</td><td>SKU880021</td><td>京东健康 维C泡腾片 家庭装</td><td>健康礼品</td><td>自营实物</td><td>5000</td><td>320</td><td>1280</td><td class="st-on">上架</td>
+              <td><a class="btn--text">编辑</a><a class="btn--text red">下架</a></td></tr>
+            <tr><td>10023975</td><td>—</td><td>100 京豆兑换券</td><td>京豆专区</td><td>京豆</td><td>99999</td><td>1024</td><td>8650</td><td class="st-on">上架</td>
+              <td><a class="btn--text">编辑</a><a class="btn--text red">下架</a></td></tr>
+            <tr><td>10023960</td><td>CObiz-7781</td><td>满 200 减 20 优惠券</td><td>会员专享</td><td>优惠券</td><td>2000</td><td>0</td><td>412</td><td class="st-off">下架</td>
+              <td><a class="btn--text">编辑</a><a class="btn--text red">上架</a></td></tr>
+            <tr><td>10023944</td><td>EXT-90233</td><td>第三方权益 · 视频会员月卡</td><td>会员专享</td><td>外部来源</td><td>800</td><td>56</td><td>233</td><td class="st-on">上架</td>
+              <td><a class="btn--text">详情</a><a class="btn--text red">下架</a></td></tr>
+            <tr><td>10023902</td><td>—</td><td>5 元话费红包</td><td>健康礼品</td><td>红包</td><td>1500</td><td>210</td><td>990</td><td class="st-on">上架</td>
+              <td><a class="btn--text">编辑</a><a class="btn--text red">下架</a></td></tr>
+          </tbody>
+        </table>
+        <div class="pager">
+          <span>共 128 条</span>
+          <select class="psel"><option>10 条/页</option><option>20 条/页</option><option>30 条/页</option><option>50 条/页</option></select>
+          <button class="pg">‹</button><button class="pg active">1</button><button class="pg">2</button><button class="pg">3</button><button class="pg">…</button><button class="pg">13</button><button class="pg">›</button>
+          <span>前往 <input class="psel" style="width:44px;text-align:center" value="1"> 页</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        像素级贴合真实前端源码（.vue+.scss 逐值提取）：字体苹方、App 背景 rgba(248,248,248)、顶栏 #f5f7fa、
+        主色 #35a7ff、上下架纯红、表头 #7C8394字/#F2F4F9底/12px、导航 el-tabs 左置、查询项宽 224px。
+        字段/列/操作全部来自真实代码。表格数据为<b>示例</b>；"商品来源"枚举（<b>⚠️</b>）由后端 metaData 动态返回。
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

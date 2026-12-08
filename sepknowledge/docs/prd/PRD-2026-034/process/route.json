@@ -1,0 +1,79 @@
+{
+  "prd_id": "PRD-2026-034",
+  "title": "生活服务包新增同城急送权益（合作方接口接入）",
+  "pipeline": "points-prd-flow-v1",
+  "created": "2026-11-23",
+  "profile": "合作方权益接入（纯配置档，无本方代码改动）",
+  "modules": [
+    "exchange"
+  ],
+  "module_load_reason": "需求落在兑换模块的权益下发与取消；库存模块与积分余额账本仅作上下游，未展开分析（CLAUDE.md 核心原则 12）",
+  "requirement_type": {
+    "primary": "消费写类",
+    "secondary": "状态流转类",
+    "split_axis": "操作枚举（配置 / 下发 / 查询能否取消 / 取消）"
+  },
+  "architecture": [
+    "jd-sep",
+    "fin-point-mall"
+  ],
+  "gap_judgment": {
+    "R1_接口类接入": "配置",
+    "R2_按标识下发": "配置",
+    "R3_共享兑换上限": "配置",
+    "R4_查询并执行取消": "配置",
+    "R5_内容由合作方自维护": "配置",
+    "evidence": "process/gap-evidence-v1.md",
+    "caveat": "判定「配置」档附前置条件：合作方路由凭证按店铺一对一映射，须先确认同城急送能否与现有合作方共用凭证或单独开店铺；条件不成立则 R1 需改判「要改底层」。见 GE-1-09。"
+  },
+  "design_required": false,
+  "design_skip_reason": "extract Step4.5 判定五个需求点全部落「配置」档，积分中台侧无数据模型/接口/新服务改动，按 designGate 规则不走 design 防过度设计。深查已查全两仓的活动级限购枚举（6 值）与合作方账号模式枚举（8 值），并经对抗复核确认未漏现成能力。",
+  "prototype_required": false,
+  "prototype_skip_reason": "本需求无页面变更：C 端列表页与兑换详情页复用生活服务包现有权益展示结构，文案/图片/规则由业务在内容管理后台配置，无新造 UI 结构。已在 draft 正文第 1 节显式声明「本需求无页面变更」，未造 §3A 豁免章节。",
+  "questions": {
+    "product_asked_live": 1,
+    "product_asked_detail": "Q1 权益形态口径冲突（券包 vs 首1公里抵扣）——已弹交互提问并拿到 PM 回答「其实就是一个权益接口，我们配置 id 然后使用 id 查询、下发」",
+    "product_proxy_decided": 8,
+    "routed_business": 4,
+    "routed_rd": 3,
+    "note": "单问题上限已遵守：全流程仅 1 个产品问题当场真问；其余 8 项按自决闸代拍并在 draft 正文标注依据与「不对就改」；业务/研发路由项不计入上限"
+  },
+  "validation": {
+    "language_gate": "HOOK_PHASE=post bash common/hooks/validate-prd-write.sh → extract/v1.md exit=0、draft/v2.md exit=0",
+    "focus_check": "python3 common/hooks/check_prd_focus.py draft/v2.md → exit=0，无字面重复候选",
+    "reviewer": "process/review-v1.md（自审）+ 独立 Reviewer 两次因 API 错误中断，但其中断前指向的「降级开关/saga 补偿语义」已由执行者独立取证完成，产出 GE-1-08 并修正 draft（v2→v3）。独立审查仍未完整完成。",
+    "integration_checklist": "backend-logic-checklists §三（集成/对接类）6 条判据逐条核对：v1 缺 3 条，v2 已补齐，回调类判据因无外部回调入站显式豁免",
+    "independent_review_outcome": "未完成。独立 agent 三次均以同一 API 错误中断（稳定复现，已停止重试）。其任务中两个关键点由执行者自行取证完成：GE-1-08（取消降级开关真实语义，修正 draft 1 处漏写+1 处表述错误）、GE-1-09（路由凭证配置结构，证实配置档但发现前置条件，新增 1 项阻塞判定待确认）。替代取证不等于独立审查。"
+  },
+  "artifacts": [
+    "deliver/final.docx",
+    "deliver/final.md",
+    "deliver/validation-report.md",
+    "draft/v2.md",
+    "draft/v2.reasoning.md",
+    "draft/v3.md",
+    "extract/original-input.md",
+    "extract/v1.md",
+    "process/gap-evidence-v1.md",
+    "process/metrics.md",
+    "process/review-v1.md",
+    "process/route.json"
+  ],
+  "incident": {
+    "what": "本需求产物最初写入 PRD-2026-033，与另一并发会话正在写的「洗衣兑换TOP5地址限制」撞号，发生双向文件覆盖。",
+    "detected_by": "产物清单出现非本需求的 process/scope-v1.json 与 process/gap-evidence-v2.md（内容为洗衣地址限制）",
+    "my_losses": "draft/v1.md 与 process/gap-evidence-v1.md 曾被对方同名文件覆盖；gap-evidence 已按原取证记录重建，draft/v1 内容已被 v2 完整包含故不再重建",
+    "their_losses": "对方在 PRD-2026-033/extract/ 下的 v1.md 与 original-input.md 被本会话覆盖，且该目录未纳入 git，无法恢复。对方其后已另写 extract/v2.md。已在 PRD-2026-033/CONFLICT-NOTICE.md 留书面告知。",
+    "resolution": "本需求整体迁至 PRD-2026-034，PRD-2026-033 编号归还洗衣需求",
+    "lesson": "新建 PRD 工作区前应先检查目标编号目录是否已存在且是否属于本需求，不能只按 ls -t 取最大编号 +1；并发会话下建议先建占位文件再写正文"
+  },
+  "next": "PM 确认 deliver/final.md（契约 manualConfirmation: true，未确认即流程未终结）；确认后可跑 /harvest 回采知识，建议优先回采 GE-1-08（合作方取消降级开关的真实语义，知识库现无记载）",
+  "deliver": {
+    "executed": "2026-11-25",
+    "hard_gate": "validate-prd-write.sh pre/post 双模式均 exit=0",
+    "word_dual": "pandoc 生成 final.docx 成功，17784 字节；本需求无 §3A 原型图故 media=0 不适用",
+    "two_dimension_validation": "⚠️ 以自验 + 硬闸替代独立 fork 判定，见 deliver/validation-report.md 第四节",
+    "gate_false_positive": "硬闸 grep「待补」误杀业务术语「待补偿」，已按知识库原文口径改为「需补偿」，未改动业务事实"
+  },
+  "harvest": "未执行——按 CLAUDE.md 核心原则 13，PRD 阶段不写入知识库，终版确认后再走 /harvest"
+}

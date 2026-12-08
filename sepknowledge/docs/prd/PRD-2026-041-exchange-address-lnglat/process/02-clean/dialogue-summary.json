@@ -1,0 +1,186 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-041-exchange-address-lnglat",
+  "counts": {
+    "对话总次数": 9,
+    "纠偏次数": 1,
+    "合理对话": 3,
+    "澄清次数": 2,
+    "其他对话次数": 6
+  },
+  "rounds": [
+    {
+      "round": 3,
+      "bucket": "clarification",
+      "summary": "用户回答 Q3/Q4/Q5 三个产品边界（全改/存量不处理/照常下单）",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L496",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "Q3只改plus还是全改/Q4存量是否回填/Q5查不到是否拦截",
+          "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L487"
+        },
+        "user_effect": "answers_gap",
+        "question_needed": true,
+        "reason": "AI提出真实未决产品边界问题，用户填空白，属澄清而非纠正"
+      }
+    },
+    {
+      "round": 4,
+      "bucket": "clarification",
+      "summary": "用户暂定 Q1(地址中台能拿到)/Q2(能写到xml)留待办",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L552",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "Q1地址中台能否返经纬度/Q2通下是否落xml",
+          "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L545"
+        },
+        "user_effect": "answers_gap",
+        "question_needed": true,
+        "reason": "研发机制项，用户给暂定假设并留待办，非纠正"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "correction",
+      "summary": "用户纠正域归属：积分商城(sepknowledge)非京豆(jdknowledge)",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L697",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "AI按CLAUDE.md从jdbean-extract-pipeline起步判为京豆域并建PRD-2026-016走评审",
+          "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L26"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户撤回AI已落盘的系统归属判断（京豆→积分商城），纠正已采用错误边界，属纠偏"
+      }
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "用户「好的」放行进度同步",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1082",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "放行无纠正无补充"
+      }
+    },
+    {
+      "round": 8,
+      "bucket": "other",
+      "summary": "用户选「a 吧」收尾还原超时改动",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1343",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "A收尾还原临时改的引擎超时、确认终稿；或继续调评审闭环",
+          "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1337"
+        },
+        "user_effect": "selects_option",
+        "reason": "在已列方案中做选择，非纠错"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "other",
+      "summary": "用户指示「先给我 md」",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1368",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "推进交付动作，无业务判断"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "other",
+      "summary": "方案变更：查不到→拦截、地址中台查不到→GIS、全量→店铺-skuid配置",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1384",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "AI已按此前拍板把「照常下单/全量覆盖」写进v1-v3",
+          "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1373"
+        },
+        "user_effect": "changes_requirement",
+        "previous_user_decision_evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L496",
+        "reason": "用户主动改变自己先前明确决定并新增GIS兜底，是需求变更非纠错"
+      }
+    },
+    {
+      "round": 11,
+      "bucket": "other",
+      "summary": "用户反馈「md 文件打不开」（相对路径跨目录失效）",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1419",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "adds_context",
+        "reason": "报告交付故障，非纠正业务判断"
+      }
+    },
+    {
+      "round": 12,
+      "bucket": "other",
+      "summary": "用户要求「我要一个 md 文件，在应用里可预览」",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1440",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "明确交付形态，推进交付"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求原文（初始输入，不计入三桶互动）",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L5"
+    },
+    {
+      "round": 2,
+      "reason": "workflow-authoring 命令注入的 skill 参考文档，非真人消息",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L14"
+    },
+    {
+      "round": 7,
+      "reason": "harness 注入的「previous response had no visible output」系统提示",
+      "evidence": "fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl:L1209"
+    }
+  ],
+  "input_bindings": [
+    {
+      "role": "buckets",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/02-clean/dialogue-buckets.json",
+      "sha256": "2ec4eef1f16726f19b9c8ff21d20fe4f45bb6cbce92639a8589a71a32fefbdb4"
+    },
+    {
+      "role": "scan",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/01-collect/scan.json",
+      "sha256": "f15da8d627383bf777f20d538073b34979cc251963c22e064471572744040e31"
+    }
+  ],
+  "classification_check": {
+    "status": "declared_evidence_consistent",
+    "reviewed_rounds": 9,
+    "unreviewed_rounds": [],
+    "limits": "检查声明一致性，不证明原话定位、业务语义或归因正确"
+  }
+}

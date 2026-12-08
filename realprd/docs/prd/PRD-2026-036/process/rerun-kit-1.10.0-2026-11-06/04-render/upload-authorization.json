@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-06",
+  "user_instruction": "需要啊，这个要强制上传",
+  "publication_authorized": true,
+  "scope": "本次月卡PRD过程分析的完整Markdown正文和同页HTML附件",
+  "target_url": "https://joyspace.jd.com/teams/Uoa2cgEPnZCzTiBuL0vzH/7WqARMTwC6dS2OjiaGiI",
+  "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+  "folder_id": "7WqARMTwC6dS2OjiaGiI",
+  "preflight_status": "read_checks_passed",
+  "server_verified_erp": "cuizhaoming1",
+  "date_folder": "2026.11.02-2026.11.08",
+  "preflight_remote_writes": 0,
+  "auth_source": "Zero宿主注入的SSO，不读取桌面凭证或Cookie数据库"
+}

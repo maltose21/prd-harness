@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  语义化原型底座 · 商品管理（sepGoodManage）
+  用途：交互调整的载体。真图对照 docs/prototypes/real-shop/01-商品管理.png（视觉标尺）。
+  改交互指引（找 data-edit 标记）：
+    - 加查询筛选项 → 复制一个 <div class="field"> 到 .query-form
+    - 改弹窗内容 → 改 #confirmDialog 里的文案
+    - 加操作按钮 → 在 .toolbar 或表格操作列加 <a class="link">
+  样式取自真实 design-tokens（主蓝 #35a7ff / 上下架红 / 苹方字体 / 表头 #7C8394）。
+-->
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>商品管理·可改原型</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:PingFangSC-Regular,"PingFang SC",Helvetica,Arial,sans-serif;background:rgba(248,248,248,1);color:#333;font-size:14px}
+.app{display:flex;min-height:100vh}
+.nav{width:150px;background:#fff;border-right:1px solid #e3e3e3;flex-shrink:0}
+.nav .logo{padding:16px;font-size:15px;font-weight:bold;color:#F0250B}
+.nav .item{padding:12px 16px;color:#464c5b;cursor:pointer;font-size:14px}
+.nav .item.active{color:#35a7ff;background:#ecf5ff}
+.main{flex:1}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#f5f7fa;font-size:18px;font-weight:bold;color:#464c5b}
+.header .u{font-size:13px;font-weight:normal;color:#35a7ff;cursor:pointer}
+.content{padding:24px 30px}
+.title{font-size:18px;font-weight:600;color:#231818;border-left:4px solid #35a7ff;padding-left:10px;margin-bottom:20px;line-height:20px}
+.card{background:#fff;border-radius:2px;padding:20px 20px 4px;margin-bottom:16px}
+.query-form{display:flex;flex-wrap:wrap}
+.field{display:flex;align-items:center;margin-right:24px;margin-bottom:18px}
+.field>label{width:90px;text-align:right;padding-right:12px;font-size:12px;color:#333;flex-shrink:0}
+.inp,.sel{width:224px;height:32px;padding:0 12px;border:1px solid #DCDFE6;border-radius:4px;font-size:13px;color:#333;background:#fff;outline:none}
+.inp:focus,.sel:focus{border-color:#35a7ff}
+.row-center{display:flex;justify-content:center;gap:12px;padding-bottom:16px;background:#fff}
+.btn{height:32px;padding:0 16px;border-radius:4px;font-size:14px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:4px}
+.btn.primary{background:#35a7ff;color:#fff}.btn.primary:hover{background:#5cb6ff}
+.btn.plain{background:#fff;color:#606266;border-color:#DCDFE6}.btn.plain:hover{color:#35a7ff;border-color:#c6e2ff}
+.toolbar{display:flex;gap:12px;margin:16px 0}
+.table-wrap{background:#fff;border-radius:2px}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:12px;color:#7C8394;background:#F2F4F9;border-top:1px solid #DBDEE7;border-bottom:1px solid #DBDEE7;padding:9px 6px;text-align:center;font-weight:normal;white-space:nowrap}
+tbody td{font-size:12px;color:#272831;border-bottom:1px solid #f0f2f5;padding:12px 6px;text-align:center}
+tbody tr:hover{background:#f5faff}
+.link{color:#35a7ff;cursor:pointer;margin:0 4px}.link.red{color:red}
+.q{display:inline-flex;width:13px;height:13px;border:1px solid #c0c4cc;border-radius:50%;color:#c0c4cc;font-size:10px;align-items:center;justify-content:center;cursor:help}
+.st-on{color:#5FAF02}.st-off{color:#909399}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:16px;font-size:13px;color:#606266}
+.pg{min-width:28px;height:28px;padding:0 8px;border:none;border-radius:4px;background:#f4f4f5;color:#606266;cursor:pointer}
+.pg.active{background:#35a7ff;color:#fff}
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:99}
+.mask.show{display:flex}
+.dialog{background:#fff;border-radius:4px;width:420px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.dialog .dh{padding:16px 20px;font-size:16px;color:#303133;font-weight:600}
+.dialog .db{padding:8px 20px 20px;font-size:14px;color:#606266;line-height:1.6}
+.dialog .df{padding:12px 20px 20px;text-align:right}
+</style></head>
+<body>
+<div class="app">
+  <nav class="nav">
+    <div class="logo">积分商城·商家</div>
+    <div class="item active">商品管理</div>
+    <div class="item">数据中心</div>
+    <div class="item">活动管理</div>
+    <div class="item">订单管理</div>
+    <div class="item">商家管理</div>
+  </nav>
+  <div class="main">
+    <div class="header"><span>商品管理</span><span class="u">京东健康 切换</span></div>
+    <div class="content">
+      <div class="title">商品管理</div>
+      <div class="card">
+        <div class="query-form">
+          <!-- data-edit: 加筛选项就复制一个 .field 到这里 -->
+          <div class="field"><label>商品ID</label><input class="inp" placeholder="请输入"></div>
+          <div class="field"><label>业务商品ID<span class="q">?</span></label><input class="inp" placeholder="请输入"></div>
+          <div class="field"><label>商品名称</label><input class="inp" placeholder="请输入"></div>
+          <div class="field"><label>商品分组</label><select class="sel"><option>请选择</option><option>健康礼品</option><option>京豆专区</option><option>会员专享</option></select></div>
+          <div class="field"><label>商品来源</label><select class="sel"><option>请选择</option><option>自营实物</option><option>京豆</option><option>优惠券</option><option>红包</option></select></div>
+          <div class="field"><label>商品状态</label><select class="sel"><option>请选择</option><option>上架</option><option>下架</option></select></div>
+        </div>
+        <div class="row-center"><button class="btn primary">搜索</button><button class="btn plain">重置</button></div>
+      </div>
+      <div class="toolbar">
+        <!-- data-edit: 加操作按钮加在这里 -->
+        <button class="btn primary">新建 ▾</button>
+        <button class="btn primary">批量上传京东商品</button>
+        <button class="btn plain">上传记录</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>商品ID</th><th>业务商品ID<span class="q">?</span></th><th>兑换商品名称</th><th>商品分组</th><th>商品来源</th><th>商品库存</th><th>预占库存<span class="q">?</span></th><th>已消耗数量</th><th>商品状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>10023981</td><td>SKU880021</td><td>京东健康维C泡腾片家庭装</td><td>健康礼品</td><td>自营实物</td><td>5000</td><td>320</td><td>1280</td><td class="st-on">上架</td><td><a class="link">编辑</a><a class="link red" onclick="openConfirm('100京豆兑换券',2)">下架</a></td></tr>
+            <tr><td>10023975</td><td>—</td><td>100京豆兑换券</td><td>京豆专区</td><td>京豆</td><td>99999</td><td>1024</td><td>8650</td><td class="st-on">上架</td><td><a class="link">编辑</a><a class="link red" onclick="openConfirm('100京豆兑换券',2)">下架</a></td></tr>
+            <tr><td>10023960</td><td>CObiz-7781</td><td>满200减20优惠券</td><td>会员专享</td><td>优惠券</td><td>2000</td><td>0</td><td>412</td><td class="st-off">下架</td><td><a class="link">编辑</a><a class="link red" onclick="openConfirm('满200减20优惠券',1)">上架</a></td></tr>
+            <tr><td>10023944</td><td>EXT-90233</td><td>第三方权益视频会员月卡</td><td>会员专享</td><td>外部来源商品</td><td>800</td><td>56</td><td>233</td><td class="st-on">上架</td><td><a class="link">详情</a><a class="link red" onclick="openConfirm('第三方权益视频会员月卡',2)">下架</a></td></tr>
+            <tr><td>10023902</td><td>—</td><td>5元话费红包</td><td>健康礼品</td><td>红包</td><td>1500</td><td>210</td><td>990</td><td class="st-on">上架</td><td><a class="link">编辑</a><a class="link red" onclick="openConfirm('5元话费红包',2)">下架</a></td></tr>
+          </tbody>
+        </table>
+        <div class="pager"><span>共 128 条</span><button class="pg">‹</button><button class="pg active">1</button><button class="pg">2</button><button class="pg">3</button><button class="pg">›</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- data-edit: 上下架确认弹窗（文案来自真实代码 WARE_STATUS_TIP）。改弹窗内容改这里 -->
+<div class="mask" id="confirmDialog">
+  <div class="dialog">
+    <div class="dh">提示</div>
+    <div class="db" id="confirmText">你确定要下架"100京豆兑换券"这件商品吗？下架后该商品在用户端将不可展示和兑换</div>
+    <div class="df"><button class="btn plain" onclick="closeConfirm()">取消</button> <button class="btn primary" onclick="closeConfirm()">确定</button></div>
+  </div>
+</div>
+<script>
+var TIP={1:'后该商品在用户端将可进行展示和兑换',2:'后该商品在用户端将不可展示和兑换'};
+var ST={1:'上架',2:'下架'};
+function openConfirm(name,status){
+  document.getElementById('confirmText').innerText='你确定要'+ST[status]+'"'+name+'"这件商品吗？'+ST[status]+TIP[status];
+  document.getElementById('confirmDialog').classList.add('show');
+}
+function closeConfirm(){document.getElementById('confirmDialog').classList.remove('show');}
+</script>
+</body></html>

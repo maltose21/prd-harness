@@ -3,9 +3,9 @@ version: 0.3.0
 description: 跨域通用 PRD 方法、标准、产物格式与生成/QA 能力
 contains:
   knowledge: [prd-writing-contract.md, prd-standard.md, prd-process-rules.md, requirements-dimensions.md, thinking-patterns-framework.md, thinking-factors-generic.md, business-language-guide.md, source-annotation-standard.md, action-entry-path-matrix.md, backend-logic-checklists.md, interaction-path-matrix.md]
-  templates: [prd-draft-template.md, prd-design-template.md, prd-deliver-template.md]
+  templates: [prd-draft-template.md, prd-design-template.md, prd-deliver-template.md, prd-by-type.md, prd-integration-template.md, source-lookup-record-template.md]
   skills: [sep-extract-pipeline, sep-deliver-pipeline, sep-knowledge-loader, sep-prd-writer]
   agents: [source-annotator, contradiction-detector]
-  commands: [extract, draft, deliver]
+  commands: [prd, extract, draft, deliver]
   rules: [no-code-in-prd, prd-output-format, source-annotation, knowledge-format]
   hooks: hooks/hooks.json

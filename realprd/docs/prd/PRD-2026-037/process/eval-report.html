@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD-2026-037 订单与挽单的超市卡权益</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fffefa;--ink:#202b2b;--muted:#606d69;--line:#dce1da;--accent:#11665d;--accent-soft:#eaf3ee;--good:#226e52;--warn:#9a601c;--bad:#a34739;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{max-width:1120px;margin:auto;padding:56px 40px 90px;min-width:0}header.rpt{padding:0 0 32px;border-bottom:3px solid var(--accent);margin:0 0 22px;position:relative}.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:0 0 22px}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}header.rpt h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;letter-spacing:-.045em;font-weight:750;margin:0;max-width:980px}.report-subject{display:block;font-size:20px;line-height:1.6;letter-spacing:0;font-weight:500;color:var(--muted);margin-top:12px}.sub{font-size:13px;color:var(--muted);margin:18px 0 0;max-width:88ch}.sub:empty{display:none}.toc{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:0 0 26px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.toc a{flex:0 0 auto;display:block;padding:6px 13px;text-decoration:none;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.toc a:hover,.toc a:focus-visible{background:var(--accent-soft);color:var(--accent)}.tldr{margin:24px 0 36px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-size:15px}.tldr::before{content:"阅读摘要";display:block;font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.12em;margin-bottom:16px}.tldr>h2{font-size:17px;margin:0 0 14px;border:0;padding:0}.tldr p{margin:8px 0}.tldr ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.tldr li{margin:0;padding:0;line-height:1.85;font-size:14px}.tldr li>b:first-child{display:block;font-size:13px;font-weight:750;color:var(--accent);margin-bottom:5px}.tldr b{font-weight:700}.report-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:24px 0;min-width:0}.report-section>h2:first-child{margin-top:0}.report-section.metrics-section{padding:28px 0 0;background:none;border:0}.report-section.metrics-section>h2,.report-section.metrics-section>h3{padding-left:0}.report-section.metrics-section>blockquote,.report-section.metrics-section>p{margin-left:0;margin-right:0}h2{font-size:22px;font-weight:750;line-height:1.55;letter-spacing:-.025em;margin:40px 0 22px;padding-bottom:15px;border-bottom:1px solid var(--line);scroll-margin-top:90px}h3{font-size:17px;font-weight:700;line-height:1.65;margin:30px 0 14px;color:var(--ink)}h4{font-size:16px;margin:24px 0 12px}p{margin:12px 0;overflow-wrap:anywhere}b,strong{font-weight:700}ul,ol{padding-left:22px;margin:12px 0}li{margin:8px 0}li::marker{color:var(--accent)}blockquote{background:var(--accent-soft);border-left:3px solid #97bdb0;border-radius:0 9px 9px 0;margin:20px 0;padding:16px 20px;color:#425f56;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.why{color:var(--muted);font-size:14px}.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;min-width:0;scrollbar-width:thin}table{width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;background:var(--card)}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;overflow-wrap:anywhere}th{font-size:11px;font-weight:700;color:var(--muted);background:#f1f3ee;white-space:nowrap;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f0f5ef}td:first-child{font-weight:550}table[data-columns="5"]{min-width:760px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1050px}td.net-big{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums}.metrics-scroll{overflow:visible;border:0;border-radius:0;background:none}.metrics-table{display:block;background:transparent}.metrics-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.metrics-table tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metrics-table tr.metric{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;gap:12px}.metrics-table tr.metric:nth-child(-n+2),.metrics-table tr.metric.adoption{grid-column:span 2}.metrics-table tr.metric.adoption{background:var(--accent-soft);border-color:#c4d9ce}.metrics-table td{display:block;border:0;padding:0;min-width:0}.metric-label{font-size:12px;color:var(--muted);font-weight:650!important;line-height:1.6}.metric-label::before{content:attr(data-index);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:inline-block;font-size:10px;color:#798c80;margin-right:9px;vertical-align:middle}.metric-value{font-size:30px;font-weight:750;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:23px;line-height:1.6;letter-spacing:-.025em}.metric.adoption .metric-value{font-size:42px;color:var(--accent)}.metric-secondary{display:block;font-size:13px;font-weight:500;line-height:1.8;color:var(--muted);letter-spacing:0;margin-top:5px}.metric-note{font-size:11px;line-height:1.85;color:var(--muted);font-weight:400!important;margin-top:auto;padding-top:10px!important;border-top:1px solid var(--line)!important}.metric.adoption .metric-note{border-color:#c4d9ce!important}.recommendation{position:relative;margin:18px 0;padding:22px 24px;border:1px solid var(--line);border-left:3px solid #89afa0;border-radius:0 12px 12px 0;background:#fbfcf8;line-height:1.95;font-size:14px}.recommendation:first-of-type{border-left-color:var(--accent);background:var(--accent-soft)}.recommendation p:first-child{margin-top:0}.recommendation p:last-child{margin-bottom:0}.recommendation>p>b:only-child{font-size:17px;line-height:1.65;display:block}.recommendation ul{list-style:none;padding:0;margin:14px 0 0}.recommendation li{padding:10px 0;margin:0;border-top:1px solid var(--line)}.recommendation li:first-child{border-top:0}.recommendation li b{color:var(--accent)}.item{padding:20px 24px;margin:16px 0;background:#fbfcf8;border:1px solid var(--line);border-radius:12px}.item h3{margin:0 0 10px}.chip{display:inline-block;font-size:11px;font-weight:650;line-height:1.5;padding:3px 8px;border-radius:5px;vertical-align:middle;margin-left:5px}.c-input,.c-good{background:var(--accent-soft);color:var(--accent)}.c-me{background:#f6eae4;color:var(--bad)}.c-warn{background:#f8efd9;color:var(--warn)}.c-minor{background:#eef0eb;color:var(--muted)}code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#eef1eb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:20px 0;background:#f0f3ec;color:#3c5148;padding:24px;border:1px solid var(--line);border-radius:10px;font:12px/1.9 ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}.fold{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fafbf6}.fold summary{cursor:pointer;padding:14px 18px;font-size:12px;font-weight:650;color:var(--muted)}.fold[open] summary{border-bottom:1px solid var(--line)}.fold>ul{padding:8px 24px 14px 38px;font-size:13px}.fold>pre{border:0;margin:0;padding:20px}.fold summary:hover{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}.report-section>hr:last-child{display:none}.hl{color:var(--accent);font-weight:700}.big{display:flex;flex-wrap:wrap;gap:14px}.stat{flex:1;padding:20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px}.stat .n{font-size:30px;font-weight:750}.stat .lbl{font-size:13px;color:var(--muted)}.toplink{font-size:12px;color:var(--muted);display:block;text-align:right}footer.rpt{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+@media(min-width:1500px){.wrap{transform:translateX(80px)}.toc{position:fixed;left:calc(50% - 740px);top:90px;width:180px;max-height:calc(100vh - 160px);display:flex;flex-direction:column;border:0;padding:0 14px 0 0;margin:0;border-right:1px solid var(--line);background:transparent;overflow-y:auto;overflow-x:hidden}.toc::before{content:"本页导航";font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted);padding:0 13px 14px}.toc a{white-space:normal;flex:none;padding:9px 13px}}
+@media(max-width:760px){.wrap{padding:30px 18px 56px}header.rpt{padding-bottom:24px}.eyebrow{margin-bottom:14px}header.rpt h1{font-size:30px}.report-subject{font-size:16px}.toc{margin-bottom:18px}.tldr{padding:20px}.tldr ul{grid-template-columns:1fr;gap:18px}.report-section{padding:22px 20px;margin:20px 0}h2{font-size:20px}h3{font-size:16px}.metrics-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics-table tr.metric:nth-child(-n+2){grid-column:span 2}.metrics-table tr.metric.adoption{grid-column:span 1}.metrics-table tr.metric{padding:17px}.metric-value{font-size:28px}.metric.adoption .metric-value{font-size:34px}.metric-label{font-size:11px}.metric-note{font-size:11px}.recommendation{padding:18px}th,td{padding:11px 12px}table:not(.metrics-table){min-width:540px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1000px}pre{padding:16px;font-size:11px}.sub{font-size:12px}footer.rpt{flex-direction:column;gap:3px}}
+@media(max-width:760px){
+table.knowledge-evidence-table:not(.metrics-table){display:block;min-width:0;width:100%}
+.knowledge-evidence-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.knowledge-evidence-table tbody,.knowledge-evidence-table tr,.knowledge-evidence-table td{display:block;width:100%}
+.knowledge-evidence-table tr{padding:12px;border-bottom:1px solid var(--line)}
+.knowledge-evidence-table tr:last-child{border-bottom:0}
+.knowledge-evidence-table td{border:0;padding:2px 0;overflow-wrap:anywhere}
+.knowledge-evidence-table td:last-child{font-size:12px}
+}
+@media(max-width:380px){.metric.adoption .metric-value{font-size:29px}.metrics-table tr.metric{padding:14px}.wrap{padding-left:14px;padding-right:14px}.metric-label::before{margin-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;color:#202b2b;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0;transform:none}.toc{display:none}header.rpt{margin-bottom:16px;padding-bottom:18px}header.rpt h1{font-size:25pt}.eyebrow{margin-bottom:10px}.sub{font-size:9pt}.tldr{padding:14px;margin:14px 0;font-size:10pt}.tldr ul{grid-template-columns:1fr 1fr;gap:12px}.tldr li{font-size:9pt}.report-section{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;margin:18px 0;break-inside:auto}h2{font-size:16pt;break-after:avoid;margin-bottom:12px}h3{font-size:12pt;break-after:avoid}.metrics-table tbody{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metrics-table tr.metric{padding:12px;break-inside:avoid}.metric-value{font-size:22pt}.metric.adoption .metric-value{font-size:28pt}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:14pt}.metric-label,.metric-note{font-size:8pt}.scroll{overflow:visible;break-inside:auto}table,table:not(.metrics-table),table[data-columns]{min-width:0;width:100%;font-size:8pt;table-layout:fixed}th,td{padding:6px;white-space:normal}tr{break-inside:avoid}thead{display:table-header-group}.recommendation{break-inside:auto;padding:14px;font-size:9pt}.fold{break-inside:auto}.fold::details-content{content-visibility:visible;height:auto}.fold:not([open])>*:not(summary){display:block}.fold>ul{display:block}.fold summary{font-size:9pt}pre{font-size:8pt;white-space:pre-wrap;overflow:visible}footer.rpt{font-size:8pt}}
+</style>
+</head><body>
+<main class="wrap">
+<header class="rpt"><div class="eyebrow">PRD · 生成复盘</div><h1>PRD-2026-037 订单与挽单的超市卡权益</h1><div class="sub"></div></header>
+<nav class="toc">
+<a href="#评估状态：本地证据报告，完整评估未通过">评估状态</a>
+<a href="#知识库查了什么，哪些用到了">知识查询</a>
+<a href="#一、提效事实">过程数据</a>
+<a href="#关键返工与根因">关键返工</a>
+<a href="#终稿未闭合与业务影响">终稿风险</a>
+<a href="#下次优先改动与验收">改进验收</a>
+<a href="#评分与复核范围">评分与复核范围</a>
+</nav>
+
+<section class="report-section">
+<h2 id="评估状态：本地证据报告，完整评估未通过">评估状态：本地证据报告，完整评估未通过</h2>
+<p>本地 V7 将本期权益收敛为五条，明确先取齐资料再择一。知识库支持余额、流水与活动查询的能力判断。普通选档、未使用识别和限时充的异常空，仍影响联调。</p>
+<p>两段主会话分别取第 1–4844 行和第 1–4115 行，覆盖初稿与后续修订。交付范围为本地 V7。</p>
+</section>
+<section class="report-section">
+<h2 id="知识库查了什么，哪些用到了">知识库查了什么，哪些用到了</h2>
+<blockquote>知识检索统计｜可见业务知识调用 169 次（主会话 38 次、子助手 131 次） · 关键词检索 10 次 · 正文读取尝试 146 次 · 返回内容 168 次 · 明确零命中 0 次 · 失败 1 次 · 无最终返回 0 次 · 已核对用途证据 5 条</blockquote>
+<p>写作规则、审核清单、导航和索引单列。下列案例可查原始返回与稿件落点。</p>
+<div class="scroll"><table class="data-table knowledge-evidence-table" data-columns="3">
+<thead><tr>
+<th>要解决的问题</th>
+<th>命中后怎样影响方案</th>
+<th>原始证据</th>
+</tr></thead><tbody>
+<tr>
+<td>有效余额是本金还是本赠合计</td>
+<td><b>用于核验复用基础</b>。独立审核查到单卡资产本赠合计。终稿按两类有效资产计算，另列本金到账关联与结果完整性待核。</td>
+<td><a href="01-collect/recovery-20261120/agent-ab817480dd4498075.jsonl">子日志 110→120</a>，<a href="../deliver/final.md">交付稿第 21 行</a></td>
+</tr>
+<tr>
+<td>能否从流水直接算新到账且未使用</td>
+<td><b>查到部分能力</b>。返回的资产信息支持查询基础。现状资料不能证明订单本期能取得到账关联、部分使用与剩余金额，终稿把这些作为待核。</td>
+<td><a href="01-collect/recovery-20261120/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl">主日志 333→339</a>，<a href="../deliver/final.md">交付稿第 45 行</a></td>
+</tr>
+<tr>
+<td>普通充赠是否能沿用已有选档</td>
+<td><b>仅保留候选</b>。现有多种选档策略，门槛取决于场景。终稿将最低展示档、无赠金档和按钮列作候选，没把其他推荐场景的排序直接套给订单。</td>
+<td><a href="01-collect/recovery-20261120/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl">主日志 352→358</a>，<a href="../deliver/final.md">交付稿第 55 行</a></td>
+</tr>
+<tr>
+<td>异常空能不能按正常无权益继续</td>
+<td><b>沿用原则，接口待核</b>。终稿区分正常未命中与资料查失败，失败时本单不展示。超市侧超时也返回空时如何识别，仍需对接确认。</td>
+<td><a href="01-collect/recovery-20261120/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl">主日志 189→192</a>，<a href="../deliver/final.md">交付稿第 65 行</a></td>
+</tr>
+<tr>
+<td>后期核查是否补出普通选档口径</td>
+<td><b>命中但不足以定案</b>。查到不同版本的金额覆盖口径，仍未解释本期“最低”的比较项或多活动并列责任。终稿保留未决。</td>
+<td><a href="01-collect/recovery-20261120/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl">主日志 2849→2853</a>，<a href="../deliver/final.md">交付稿第 55 行</a></td>
+</tr>
+</tbody></table></div>
+<p>037 原始日志中两次整读索引均超过单次工具上限。主会话和独立审核随后读到了业务正文，索引失败没有造成全程无法查证。</p>
+<p>查看<a href="03-analyze/kb-inventory.md">检索词、读取范围与原文摘录</a>、<a href="01-collect/recovery-20261120/knowledge-trace.json">逐调用明细</a>。资料只在提示、摘要或阅读清单里被提及时，使用情况仍待核。</p>
+</section>
+<section class="report-section metrics-section">
+<h2 id="一、提效事实">一、提效事实</h2>
+<div class="scroll metrics-scroll"><table class="metrics-table" data-columns="3">
+<thead><tr>
+<th>指标</th>
+<th>数值</th>
+<th>怎么读</th>
+</tr></thead><tbody>
+<tr class="metric" data-index="01">
+<td class="metric-label" data-index="01">耗时</td>
+<td class="metric-value">活跃 19.48 小时<span class="metric-secondary">（20 个工作块）</span></td>
+<td class="metric-note">以主会话时间估算（日历跨度 429.56 小时）</td>
+</tr>
+<tr class="metric" data-index="02">
+<td class="metric-label" data-index="02">token 消耗</td>
+<td class="metric-value">未缓存输入 524,455 ／ 缓存读取 100,163,739 ／ 缓存写入 6,119,975 <span class="metric-secondary">／ 输出 614,747</span></td>
+<td class="metric-note">主会话已按消息 ID 去重，排除 701 份重复快照及 408 条系统占位</td>
+</tr>
+<tr class="metric" data-index="03">
+<td class="metric-label" data-index="03">对话次数</td>
+<td class="metric-value">42</td>
+<td class="metric-note"><a href="02-clean/dialogue-buckets.json">历史分桶</a>，未逐轮复核语义。</td>
+</tr>
+<tr class="metric" data-index="04">
+<td class="metric-label" data-index="04">纠错次数</td>
+<td class="metric-value">12</td>
+<td class="metric-note">含写法、结构和规则纠正</td>
+</tr>
+<tr class="metric" data-index="05">
+<td class="metric-label" data-index="05">澄清次数</td>
+<td class="metric-value">0</td>
+<td class="metric-note">沿用已留存的分桶范围</td>
+</tr>
+<tr class="metric" data-index="06">
+<td class="metric-label" data-index="06">其他对话次数</td>
+<td class="metric-value">30</td>
+<td class="metric-note">继续、重试、补资料及其他讨论</td>
+</tr>
+<tr class="metric adoption" data-index="07">
+<td class="metric-label" data-index="07">文本终版/初版采纳率</td>
+<td class="metric-value">0.38%</td>
+<td class="metric-note">1/261 个内容单元。首份完整独立 Writer 草稿 → 本地 V7 短交付稿，沿用旧单元口径，仅核算术。</td>
+</tr>
+<tr class="metric adoption" data-index="08">
+<td class="metric-label" data-index="08">语义采纳率</td>
+<td class="metric-value">27.59%</td>
+<td class="metric-note">72/261 个内容单元，含历史语义判断。跨层比较用于理解改写和裁剪。</td>
+</tr>
+</tbody></table></div>
+<p>主会话加已恢复的 25 份子日志，去重后的可见用量为未缓存输入 745,804 ／ 缓存读取 116,260,197 ／ 缓存写入 8,236,181 ／ 输出 858,926。并行分支耗时不可和主会话相加。逐项用量和采集范围见<a href="01-collect/recovery-20261120/scan-all.json">复算结果</a>与<a href="01-collect/recovery-20261120/manifest.json">冻结来源清单</a>。</p>
+</section>
+<section class="report-section">
+<h2 id="关键返工与根因">关键返工与根因</h2>
+<p>旧稿把一条权益判断拆成准入、余额分组和长表，用户多轮追问先判断什么、依据是否取得。V6 将余额改为条件，先查齐资料再依次判断五条。V7 将长表改成未命中与兜底说明。用户两次反馈复制后的图例无法获取，本地记录显示云端仍为 V4。暂停两项权益、按调用时刻汇总属于后续业务裁决；三次委派中断属于执行故障。 <a href="03-analyze/interaction-analysis.md">第 30、38、45、46、61、63 轮原话索引</a> · <a href="deliver-candidate-v5.md">V5</a> · <a href="../deliver/final.md">V7</a> · <a href="latest-status.md">本地与云端版本记录</a></p>
+</section>
+<section class="report-section">
+<h2 id="终稿未闭合与业务影响">终稿未闭合与业务影响</h2>
+<p>联调需确认 48/72 小时端点、到账关联、未使用及部分使用处理；普通充赠的最低档和并列规则决定兜底返回哪一档。限时充还缺最终文案、标红和限量、渠道与入口的返回样例。已知必要资料失败时本单不展示；如果超市接口无法区分正常空与超时、熔断空，继续择一还是本单不展示仍待裁决。V7 有静态和模拟检查，独立验收及生产样例仍待补。 <a href="../deliver/final.md">终稿 A/B/C/F/G/H</a> · <a href="deliver-validation-v7.md">V7 验证及范围</a></p>
+</section>
+<section class="report-section">
+<h2 id="下次优先改动与验收">下次优先改动与验收</h2>
+<article class="recommendation">
+<p>方案评审先给一张择一图、一张同轮资料表，逐条核命中、未命中和必要资料失败去向。联调前由超市侧和卡中台用正常空、超时及熔断样例核异常语义，并补边界、部分使用与并列档样例。交付按原图与规则逐项对账，从实际阅读入口打开关键图，读回正文版本后再报同步完成。 <a href="03-analyze/interaction-analysis.md">规则表达及图片纠偏</a> · <a href="deliver-validation-v7.md">待确认项与验证</a></p>
+</article>
+</section>
+<section class="report-section">
+<h2 id="评分与复核范围">评分与复核范围</h2>
+<p>037 的旧计分为历史结果。当前未补齐严格分桶及评分绑定，综合参考分不可算。本轮复核关键返工、知识使用和当前终稿风险。旧报告与本地证据见<a href="/Users/cuizhaoming1/Documents/trae_projects/ainative1/prd-evaluation-kit/validation/purpose-audit-2026-11-20/README.md">审查记录</a>。</p>
+</section>
+
+<footer class="rpt"><span>PRD 生成复盘</span><span>过程事实 · 根因分析 · 改进建议</span></footer>
+</main></body></html>

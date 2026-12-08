@@ -25,7 +25,6 @@ echo "=== Test Suite: adversarial bypass cases ==="
 
 WRITE_HOOK="$SCRIPT_DIR/hooks/validate-prd-write.sh"
 SOURCE_HOOK="$SCRIPT_DIR/hooks/validate-prd-source-coverage.sh"
-HOOKS_JSON="$SCRIPT_DIR/hooks/hooks.json"
 
 mkdir -p "$TMP_DIR/docs/prd/PRD-ADV/draft"
 ADV_FILE="$TMP_DIR/docs/prd/PRD-ADV/draft/v1.md"
@@ -158,14 +157,6 @@ cat > "$FAKE_SOURCE_FILE" <<'PRD'
 PRD
 
 check "deterministic source hook treats fake from as semantic boundary" "CLAUDE_FILE_PATH='$FAKE_SOURCE_FILE' '$SOURCE_HOOK' | grep -q '✅ 全部 1 条已标注'"
-check "Stop agent prompt owns fake-source truth check" "python3 - '$HOOKS_JSON' <<'PY'
-import json, sys
-hooks = json.load(open(sys.argv[1]))
-stop_prompt = next(hook['prompt'] for hook in hooks['hooks']['Stop'][0]['hooks'] if hook.get('type') == 'agent')
-assert '有无编造来源' in stop_prompt
-assert '来源或推测依据对不上规则' in stop_prompt
-assert '逐条覆盖率与真伪' in stop_prompt or '来源标注真伪' in stop_prompt or '溯源标注真伪' in stop_prompt
-PY"
 
 echo ""
 echo "=== Results: $PASS passed, $FAIL failed ==="

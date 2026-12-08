@@ -1,0 +1,12 @@
+{
+  "baseline_match": true,
+  "tracked_change_batches": "每10处校验及最终校验",
+  "changed_paragraphs_or_cells": 46,
+  "accepted_text_matches_candidate": true,
+  "table_counts": [
+    5,
+    6
+  ],
+  "tracked_docx": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/process/revision-20261030/028-v1.2-修订留痕.docx",
+  "clean_docx": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/process/revision-20261030/028-v1.2-阅读版.docx"
+}

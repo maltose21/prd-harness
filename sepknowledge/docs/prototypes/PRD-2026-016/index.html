@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PRD-2026-016 bplus 促销成本分摊 — 原型（真实渲染）</title>
+<style>
+  body{margin:0;background:#F0F2F5;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#333;}
+  header{background:#fff;padding:20px 30px;border-bottom:1px solid #eee;}
+  header h1{margin:0 0 6px;font-size:20px;}
+  header p{margin:2px 0;font-size:13px;color:#666;}
+  .tag{display:inline-block;background:#e6f7ff;color:#1890ff;border:1px solid #91d5ff;border-radius:3px;padding:1px 8px;font-size:12px;margin-right:6px;}
+  .wrap{padding:24px 30px;}
+  .frame{background:#fff;border:1px solid #e8e8e8;border-radius:6px;margin-bottom:28px;overflow:hidden;}
+  .frame .cap{padding:12px 18px;border-bottom:1px solid #f0f0f0;background:#fafafa;}
+  .frame .cap h2{margin:0;font-size:15px;}
+  .frame .cap .desc{font-size:12px;color:#888;margin-top:4px;}
+  .frame img{display:block;width:100%;border-top:1px solid #f5f5f5;}
+  .note{font-size:12px;color:#999;}
+  .real{color:#52c41a;} .infer{color:#faad14;}
+</style>
+</head>
+<body>
+<header>
+  <h1>PRD-2026-016 · bplus 业务组接入促销成本分摊 — 可视化原型</h1>
+  <p><span class="tag">真实渲染</span>基于 fed.shop-brand（商家后台）真实前端源码渲染，非手写。路径 A/B：起真实 dev server + playwright 渲染京豆通现有表单，再在真实 DOM 上改造为 bplus 三方。</p>
+  <p class="note">数据为示例。<span class="real">绿色=真实前端组件/字段</span>（活动商品表单、活动列表、element-ui 控件均来自真实页面）；<span class="infer">黄色=本需求新增/推断</span>（三方分摊的"供应商/商家"行、"京东价可修正"行、目标总额算式文案为 PRD 新增，待研发落地）。</p>
+  <p class="note">入口：商家后台 → 活动管理 → 某自营/POP ERP 加价购活动 → 查看活动商品 → 添加/编辑商品表单（表单内"促销成本分摊"配置区）。</p>
+</header>
+<div class="wrap">
+
+  <div class="frame">
+    <div class="cap"><h2>1 · 入口帧 — 活动管理列表</h2><div class="desc">真实渲染 /activity 页。bplus 业务组的自营/POP ERP 加价购活动列表，从"查看活动商品"进入商品表单。<span class="real">页面/搜索/表格列/按钮均真实</span>，活动行为示例数据。</div></div>
+    <img src="01-入口-活动列表.png" alt="入口-活动列表">
+  </div>
+
+  <div class="frame">
+    <div class="cap"><h2>2 · 自营三方 — 填写态</h2><div class="desc">自营 ERP 活动：促销成本分摊 = <b>企业PLUS平台 + 合作事业部 + 供应商</b>三方。目标总额=京东价100−兑换价60=40元，三方 20+15+5=40 一致。<span class="infer">"京东价（可修正）"行 + 供应商行为本需求新增</span>；其余为真实表单。京豆积分收入分摊块对 bplus 不展示。</div></div>
+    <img src="02-自营三方-填写态.png" alt="自营三方填写态">
+  </div>
+
+  <div class="frame">
+    <div class="cap"><h2>3 · POP(三方) — 填写态</h2><div class="desc">POP ERP 活动：第三方由供应商变为 <b>商家</b>（企业PLUS平台 + 合作事业部 + 商家）。行数/方名随活动类型自动切换，方名固定不可选。</div></div>
+    <img src="03-POP三方-填写态.png" alt="POP三方填写态">
+  </div>
+
+  <div class="frame">
+    <div class="cap"><h2>4 · 校验失败 — 异常态（资损红线）</h2><div class="desc">三方总和 45 元 ≠ 目标总额 40 元 → 红字拦截"分摊金额总和（45元）与优惠金额（40元）不一致，请核对"，禁止保存。金额一致性校验是资损红线。</div></div>
+    <img src="04-校验失败异常态.png" alt="校验失败异常态">
+  </div>
+
+  <div class="frame">
+    <div class="cap"><h2>5 · 无成本 — 空态</h2><div class="desc">"无成本不需分摊"：三方金额整块留空（全 0/空）→ 放行不校验、正常保存。</div></div>
+    <img src="05-无成本空态.png" alt="无成本空态">
+  </div>
+
+  <div class="frame">
+    <div class="cap"><h2>6 · 提交成功 — 结果反馈</h2><div class="desc">校验通过点"确定"→ 顶部"✓ 保存成功"轻提示，表单关闭、活动商品列表刷新。</div></div>
+    <img src="06-提交成功反馈.png" alt="提交成功反馈">
+  </div>
+
+</div>
+</body>
+</html>

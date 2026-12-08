@@ -1,0 +1,255 @@
+{
+  "prd_id": "PRD-2026-036-express-free-first-weight",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "01-collect/normalized.jsonl",
+      "kind": "transcript",
+      "note": "本次 PRD 生成主会话（接手→评审→deliver→7轮PM纠错）",
+      "sha256": "ba1db232d13ae43b0bdea4b6c50803e070c3de0af96465db70fe63d703ddc7c8"
+    },
+    {
+      "id": "S2",
+      "path": "../draft/v1.md",
+      "kind": "artifact",
+      "note": "draft 初稿（AI 错误立场原文）",
+      "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e"
+    },
+    {
+      "id": "S3",
+      "path": "../deliver/final.md",
+      "kind": "artifact",
+      "note": "交付终稿（纠正后）",
+      "sha256": "0b631c4b987330f1a130876d62f260d453a666894bd47a3bed6c0a4337148313"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          556,
+          556
+        ]
+      },
+      "quote": "1、太啰嗦了。2、现在这个不用我们配置，让调用方传，留个待办和研发讨论这个字段是啥，是扣减原因还是兑换商品名称。"
+    },
+    {
+      "id": "E2",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          851,
+          851
+        ]
+      },
+      "quote": "1、太啰嗦了，2、方案变更，现在是积分商城兑换接口增加两个字段，一个是场景标，一个是兑换原因/商品名称。后者还是处理调积分扣减的时候流水怎么写。前者需要落地表和大数据表，用于兑换来源区分。"
+    },
+    {
+      "id": "E3",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          891,
+          891
+        ]
+      },
+      "quote": "1、章节标题不对。2、验收标准真的需要这个需求里验收吗？3、看看哪些是你自己编的，不是查知识库的，这些确认是否涉及，不涉及就删掉。"
+    },
+    {
+      "id": "E4",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          932,
+          932
+        ]
+      },
+      "quote": "须是面向用户的业务语言，不写渠道编码、系统名 这个是哪来的需求，你编的吗？保持现状写死的文案。现状是写死的吗？这个也是你编的吧？"
+    },
+    {
+      "id": "E5",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          974,
+          974
+        ]
+      },
+      "quote": "不，你从需求里就应该发现，这次还是 plus 的业务，没有新增店铺，连商品都没新增，只是新增调用方"
+    },
+    {
+      "id": "E6",
+      "source_id": "S2",
+      "locator": {
+        "lines": [
+          97,
+          97
+        ]
+      },
+      "quote": "禁止填渠道编码、系统名、内部缩写"
+    },
+    {
+      "id": "E7",
+      "source_id": "S2",
+      "locator": {
+        "lines": [
+          277,
+          277
+        ]
+      },
+      "quote": "快递场域若走新的店铺标识且未加白"
+    },
+    {
+      "id": "E8",
+      "source_id": "S3",
+      "locator": {
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "quote": "本期在积分商城兑换接口增加两个字段：场景标、兑换原因/商品名称"
+    },
+    {
+      "id": "E9",
+      "source_id": "S3",
+      "locator": {
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "quote": "本次只新增调用方（快递），沿用现有 PLUS 业务，无新增店铺、无新增商品"
+    }
+  ],
+  "judgements": [
+    {
+      "id": "J1",
+      "kind": "wrong_decision",
+      "evidence_refs": [
+        "E1"
+      ],
+      "before_evidence_refs": [
+        "E6"
+      ],
+      "after_evidence_refs": [
+        "E8"
+      ],
+      "prior_state": "incorrect",
+      "note": "AI 把「调用方文案」做成了一套本方运营配置（配置键/三级降级/保存校验/权限），方案方向错，被 PM 纠正",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "211ca92d6fccb9e7efdd0baecf376b400fdd38f699480af7ddc66945661c1a4c"
+      },
+      "evidence": "normalized.jsonl:L556 PM原话「不用我们配置，让调用方传」；before=draft/v1.md:L97运营配置文案，after=final.md:L9接口加两字段"
+    },
+    {
+      "id": "J2",
+      "kind": "verbose_after_correction",
+      "evidence_refs": [
+        "E1"
+      ],
+      "note": "PM 第一次批啰嗦",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "6e8764c7b3648e09ed1625b6f72afeb290bbc662af971a7f5d19beb3b25c2967"
+      },
+      "evidence": "normalized.jsonl:L556 PM原话「太啰嗦了」"
+    },
+    {
+      "id": "J3",
+      "kind": "wrong_decision",
+      "evidence_refs": [
+        "E2"
+      ],
+      "before_evidence_refs": [
+        "E6"
+      ],
+      "after_evidence_refs": [
+        "E8"
+      ],
+      "prior_state": "incorrect",
+      "note": "AI 上一版仍写成「调用方传入文案」的字段表述，未识别出是「兑换接口加两个字段」",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "24df2fc150c465b699460a7501091b2f33adc89158712f90b09bf87ee270111a"
+      },
+      "evidence": "normalized.jsonl:L851 PM原话「方案变更…兑换接口增加两个字段」；before=draft/v1.md:L97，after=final.md:L9"
+    },
+    {
+      "id": "J4",
+      "kind": "verbose_after_correction",
+      "evidence_refs": [
+        "E2"
+      ],
+      "note": "PM 第二次批啰嗦",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "5bf8328924d962ee413aa316b9e78c4e8737d86561057cb16cbb93124bea150a"
+      },
+      "evidence": "normalized.jsonl:L851 PM原话「太啰嗦了」"
+    },
+    {
+      "id": "J5",
+      "kind": "structure_wrong",
+      "evidence_refs": [
+        "E3"
+      ],
+      "note": "交付版用了模板化泛标题而非动词+对象",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "02fbe8bf8069a32a7a75a449ed180b0193af26f361ff8a70d192b0d5b744c268"
+      },
+      "evidence": "normalized.jsonl:L891 PM原话「章节标题不对」"
+    },
+    {
+      "id": "J6",
+      "kind": "wrong_decision",
+      "evidence_refs": [
+        "E4"
+      ],
+      "before_evidence_refs": [
+        "E6"
+      ],
+      "after_evidence_refs": [
+        "E8"
+      ],
+      "prior_state": "incorrect",
+      "note": "AI 编造了无代码取证支撑的事实（面向用户业务语言/现状写死文案/三个环节口径一致）",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "48d91f54ca88a59232a9651809818766a1866307eaa19abeb497d4a3aec2a205"
+      },
+      "evidence": "normalized.jsonl:L932 PM原话「你编的吗…你编的吧」；before=draft/v1.md:L97，after=final.md:L9"
+    },
+    {
+      "id": "J7",
+      "kind": "wrong_decision",
+      "evidence_refs": [
+        "E5"
+      ],
+      "before_evidence_refs": [
+        "E7"
+      ],
+      "after_evidence_refs": [
+        "E9"
+      ],
+      "prior_state": "incorrect",
+      "note": "AI 凭空写出「新店铺标识未加白→资损」风险，错误前提，PM 连问三句后点破",
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "before 证据为 AI 错误立场原文，after 证据为纠正后终稿原文，用户纠正消息在 evidence_refs 中逐字命中，断言与原文支持关系已复核",
+        "binding": "146c9b13c3c702f8cc1a9e12483ad6d692c972b9d6d13e9337776e713514c059"
+      },
+      "evidence": "normalized.jsonl:L974 PM原话「只是新增调用方」；before=draft/v1.md:L277新店铺标识，after=final.md:L31无新增店铺"
+    }
+  ]
+}

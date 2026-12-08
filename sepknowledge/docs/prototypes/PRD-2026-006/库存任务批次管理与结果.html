@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>库存任务批次管理与执行结果（原型）</title>
+<style>
+  /* 样式来自 shop-brand design-tokens.md 真实值 + StockTaskSetting.vue 真实结构（在原有"补充时间/补充数量/操作"基础上扩展批次+结果列）*/
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif; background: rgba(248,248,248,.6); color: #333; font-size: 14px; padding: 24px; }
+  .mask { background: rgba(0,0,0,.5); padding: 30px 0; }
+  .dialog { width: 980px; margin: 0 auto; background: #fff; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .dialog__hd { display:flex; align-items:center; justify-content:space-between; padding: 16px 20px 12px; }
+  .dialog__hd .t { font-size: 16px; color:#303133; font-weight:500; }
+  .dialog__hd .tip { font-size: 12px; color:#999; }
+  .dialog__bd { padding: 4px 20px 8px; }
+  .toolbar { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+  .btn { height:32px; padding:0 16px; border-radius:4px; font-size:13px; cursor:pointer; border:1px solid #dcdfe6; background:#fff; color:#606266; }
+  .btn--primary { background:#35a7ff; border-color:#35a7ff; color:#fff; }
+  .btn--danger { color:#f56c6c; border-color:#fbc4c4; background:#fff; }
+  .sel { height:32px; border:1px solid #dcdfe6; border-radius:4px; padding:0 10px; font-size:13px; color:#333; background:#fff; }
+  .spacer { flex:1; }
+  .batch-bar { display:flex; align-items:center; gap:16px; padding:8px 12px; background:#ecf5ff; border:1px solid #d9ecff; border-radius:4px; margin-bottom:12px; font-size:13px; color:#606266; }
+  .batch-bar b { color:#35a7ff; }
+  table { width:100%; border-collapse:collapse; }
+  th { background:#F2F4F9; color:#7C8394; font-size:12px; font-weight:normal; padding:8px 10px; text-align:center; border:1px solid #DBDEE7; }
+  td { padding:8px 10px; font-size:13px; color:#333; border:1px solid #DBDEE7; text-align:center; }
+  .ck { width:15px; height:15px; accent-color:#35a7ff; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:3px; font-size:12px; }
+  .tag--wait { background:#f4f4f5; color:#909399; }
+  .tag--ok   { background:#f0f9eb; color:#67c23a; }
+  .tag--part { background:#fdf6ec; color:#e6a23c; }
+  .tag--fail { background:#fef0f0; color:#f56c6c; }
+  .tag--cancel { background:#f4f4f5; color:#c0c4cc; }
+  .link { color:#35a7ff; cursor:pointer; }
+  .link--dis { color:#c0c4cc; cursor:not-allowed; }
+  .muted { color:#c0c4cc; }
+  .actual-lt { color:#e6a23c; font-weight:500; }
+  .reason { color:#f56c6c; font-size:12px; }
+  .pager { display:flex; justify-content:flex-end; align-items:center; gap:10px; padding:14px 0 4px; font-size:13px; color:#606266; }
+  .pg { height:28px; min-width:28px; border:1px solid #dcdfe6; border-radius:4px; background:#fff; color:#606266; }
+  .pg--on { background:#35a7ff; color:#fff; border-color:#35a7ff; }
+  .dialog__ft { padding: 8px 20px 18px; text-align:right; }
+</style>
+</head>
+<body>
+<div class="mask">
+  <div class="dialog">
+    <div class="dialog__hd">
+      <span class="t">库存任务管理 · 示例活动·夏日补货</span>
+      <span class="tip">当前可追加库存：120</span>
+    </div>
+    <div class="dialog__bd">
+      <div class="toolbar">
+        <button class="btn btn--primary">+ 批量设置</button>
+        <button class="btn">+ 新增单条</button>
+        <span class="spacer"></span>
+        <select class="sel"><option>批次：2026-07-27 批量#B2026072701</option><option>全部批次</option></select>
+        <select class="sel"><option>状态：全部</option><option>等待执行</option><option>成功</option><option>部分补充</option><option>失败</option><option>已撤销</option></select>
+      </div>
+
+      <div class="batch-bar">
+        <span>已选批次 <b>#B2026072701</b>（2026-07-27 10:12 由 zhangyunying 创建）</span>
+        <span>共 <b>56</b> 条｜等待 <b>50</b>｜成功 <b>3</b>｜部分补充 <b>1</b>｜失败 <b>2</b></span>
+        <span class="spacer"></span>
+        <button class="btn btn--danger">批量撤销本批次未执行任务</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"><input type="checkbox" class="ck"></th>
+            <th>活动商品</th>
+            <th>计划追加时刻</th>
+            <th>计划量</th>
+            <th>实际追加量</th>
+            <th>状态</th>
+            <th>执行时刻</th>
+            <th>失败原因</th>
+            <th style="width:80px">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" class="ck"></td>
+            <td>5001 保温杯</td>
+            <td>2026-07-28 09:00</td>
+            <td>100</td>
+            <td>100</td>
+            <td><span class="tag tag--ok">成功</span></td>
+            <td>2026-07-28 09:00</td>
+            <td class="muted">—</td>
+            <td><span class="link link--dis">已执行</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="ck"></td>
+            <td>5001 保温杯</td>
+            <td>2026-07-28 20:00</td>
+            <td>100</td>
+            <td class="actual-lt">30</td>
+            <td><span class="tag tag--part">部分补充</span></td>
+            <td>2026-07-28 20:00</td>
+            <td class="reason">可用库存不足，仅补入 30</td>
+            <td><span class="link link--dis">已执行</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="ck"></td>
+            <td>5002 蓝牙耳机</td>
+            <td>2026-07-28 20:00</td>
+            <td>50</td>
+            <td class="muted">0</td>
+            <td><span class="tag tag--fail">失败</span></td>
+            <td>2026-07-28 20:00</td>
+            <td class="reason">可用库存为0不可添加</td>
+            <td><span class="link link--dis">已执行</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="ck" checked></td>
+            <td>5001 保温杯</td>
+            <td>2026-07-29 09:00</td>
+            <td>100</td>
+            <td class="muted">—</td>
+            <td><span class="tag tag--wait">等待执行</span></td>
+            <td class="muted">—</td>
+            <td class="muted">—</td>
+            <td><span class="link">撤销</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="ck" checked></td>
+            <td>5002 蓝牙耳机</td>
+            <td>2026-07-29 09:00</td>
+            <td>50</td>
+            <td class="muted">—</td>
+            <td><span class="tag tag--wait">等待执行</span></td>
+            <td class="muted">—</td>
+            <td class="muted">—</td>
+            <td><span class="link">撤销</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="ck"></td>
+            <td>5001 保温杯</td>
+            <td>2026-07-27 09:00</td>
+            <td>100</td>
+            <td class="muted">—</td>
+            <td><span class="tag tag--cancel">已撤销</span></td>
+            <td class="muted">—</td>
+            <td class="muted">已撤销</td>
+            <td><span class="link link--dis">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pager">
+        <span>共 56 条</span>
+        <select class="sel"><option>10 条/页</option></select>
+        <button class="pg">‹</button>
+        <button class="pg pg--on">1</button>
+        <button class="pg">2</button>
+        <button class="pg">3</button>
+        <button class="pg">›</button>
+      </div>
+    </div>
+    <div class="dialog__ft">
+      <button class="btn btn--primary">关闭</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

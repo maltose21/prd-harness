@@ -1,0 +1,24 @@
+{
+  "prd_id": "PRD-2026-029",
+  "original_prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029",
+  "transcript": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop/d45da294-4dd1-4db3-bf77-f3a8e0de633d.jsonl",
+  "from_line": 1665,
+  "until_line": 2661,
+  "generation_end": [
+    2661,
+    "ec518709-0c64-4e9b-8560-7e5973d6de99",
+    "2026-11-03T05:53:51.741Z"
+  ],
+  "evaluation_request": [
+    2668,
+    "33f06c89-b2d2-4c2a-bfdb-9fd103982421",
+    "2026-11-03T05:54:26.060Z"
+  ],
+  "comparison_first": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v3.md",
+  "comparison_final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+  "notes": [
+    "只纳入2026-11-03重生成，排除10月27日生成及后续评估。",
+    "Python -I运行已知可信技能目录，用显式sys.path解决包导入；未修改脚本。",
+    "旧报告格式闸通过，但其范围仅到10月27日，不复用其数值。"
+  ]
+}

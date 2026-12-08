@@ -1,0 +1,279 @@
+{
+  "schema": "prd-changepoint-scorer/scored/v2",
+  "scoring_policy": "normalized-v2",
+  "coverage_receipt": {
+    "status": "declared_coverage_consistent",
+    "scope": "complete",
+    "requirements": 6,
+    "counts": {
+      "covered": 6,
+      "missed": 0,
+      "needs_human": 0,
+      "not_applicable": 0
+    },
+    "unmapped_items": [],
+    "limits": "Only source/target declarations checked; original inventory completeness and semantics require review"
+  },
+  "resolved_weights": {
+    "schema": "prd-changepoint-scorer/weights/v2",
+    "full_score": 100,
+    "deductions": {
+      "big": {
+        "wrong": 30,
+        "missed": 40,
+        "redundant": 10
+      },
+      "rule": {
+        "wrong": 10,
+        "missed": 10,
+        "redundant": 5
+      },
+      "minor": {
+        "wrong": 5,
+        "missed": 5,
+        "redundant": 5
+      }
+    },
+    "evolution_deductions": {
+      "big": 10,
+      "rule": 5
+    },
+    "notes": "normalized-v2为新默认启发式账本，固定每大改造点预算，细规则共享预算；同因救援费按父/子组max并跨大组max一次。所有系数可调且非实测工时，不能和legacy-v1横比。deductions/evolution_deductions仅为显式legacy-v1历史复算保留。原始需求正推覆盖账和证据核验独立于算术。",
+    "scoring_policy": "normalized-v2",
+    "normalized": {
+      "root_fraction": 0.5,
+      "earn": {
+        "once_right": 1,
+        "incomplete_later": 0.8,
+        "fixed_later": 0.5,
+        "pm_added": 0
+      },
+      "repair": {
+        "once_right": 0,
+        "incomplete_later": 0.02,
+        "fixed_later": 0.1,
+        "pm_added": 0
+      },
+      "defect": {
+        "wrong": 1,
+        "missed": 1,
+        "redundant": 0.25
+      }
+    }
+  },
+  "weights_sha256": "4ec32d0ce6cf2df2865ae688c0c84ce60c03738225de8a97ec431e4bd376ef46",
+  "scoring_limits": "版本化启发式账本，不是工时/费用/准确率测量；不同policy不横比",
+  "final_score_scope": "仅已判缺陷的扣分参考，不证明待核项正确或需求完整",
+  "prd_id": "PRD-2026-041-exchange-address-lnglat",
+  "mode": "with_baseline",
+  "full_score": 100.0,
+  "total_deduction_ai": 0.0,
+  "score": 100.0,
+  "independent_gross": 45,
+  "net_detail": {
+    "earn": 50.0,
+    "rescue": 5.0,
+    "defect": 0.0,
+    "net": 45,
+    "components": [
+      {
+        "id": "CP1",
+        "parent_id": null,
+        "budget": 25.0,
+        "status": "correct",
+        "evolution": "once_right",
+        "earn": 25.0,
+        "rescue_nominal": 0.0,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP1"
+      },
+      {
+        "id": "CP2",
+        "parent_id": null,
+        "budget": 25.0,
+        "status": "correct",
+        "evolution": "pm_added",
+        "earn": 0.0,
+        "rescue_nominal": 0.0,
+        "rescue_charged": 0.0,
+        "defect": 0.0,
+        "repair_group": "CP2"
+      },
+      {
+        "id": "CP3",
+        "parent_id": null,
+        "budget": 25.0,
+        "status": "correct",
+        "evolution": "fixed_later",
+        "earn": 12.5,
+        "rescue_nominal": 2.5,
+        "rescue_charged": 2.5,
+        "defect": 0.0,
+        "repair_group": "CP3"
+      },
+      {
+        "id": "CP4",
+        "parent_id": null,
+        "budget": 25.0,
+        "status": "correct",
+        "evolution": "fixed_later",
+        "earn": 12.5,
+        "rescue_nominal": 2.5,
+        "rescue_charged": 2.5,
+        "defect": 0.0,
+        "repair_group": "CP4"
+      }
+    ],
+    "repair_charges": [
+      {
+        "repair_group": "CP3",
+        "member_ids": [
+          "CP3"
+        ],
+        "charged_id": "CP3",
+        "amount": 2.5,
+        "rule": "max across big groups; each big candidate=max(parent, sum(child shares))"
+      },
+      {
+        "repair_group": "CP4",
+        "member_ids": [
+          "CP4"
+        ],
+        "charged_id": "CP4",
+        "amount": 2.5,
+        "rule": "max across big groups; each big candidate=max(parent, sum(child shares))"
+      }
+    ],
+    "unknown_evolution_ids": [],
+    "configuration": {
+      "root_fraction": 0.5,
+      "earn": {
+        "once_right": 1,
+        "incomplete_later": 0.8,
+        "fixed_later": 0.5,
+        "pm_added": 0
+      },
+      "repair": {
+        "once_right": 0,
+        "incomplete_later": 0.02,
+        "fixed_later": 0.1,
+        "pm_added": 0
+      },
+      "defect": {
+        "wrong": 1,
+        "missed": 1,
+        "redundant": 0.25
+      }
+    },
+    "limits": "Versioned heuristic accounting; not measured time, cost, quality certification or comparable to legacy-v1"
+  },
+  "all_human_reviewed": false,
+  "counts": {
+    "big_total": 4,
+    "rows_total": 4,
+    "needs_human": 0,
+    "input_gap": 0
+  },
+  "rows": [
+    {
+      "parent": null,
+      "id": "CP1",
+      "title": "兑换提单把收货地址经纬度写入订单 XML",
+      "level": "big",
+      "status": "correct",
+      "evolution": "once_right",
+      "attribution": null,
+      "evidence": "E-V4-GIS：终版 §1 本期改动'把经纬度一并写入订单 XML'；v1 §1 已含此核心判定，终版保持。源码三层查证（入口参数无经纬度/地址中台无经纬度/通下模型支持未 set）支撑现状判断，核心方向初版即对。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 25.0,
+      "earn": 25.0,
+      "rescue_nominal": 0.0,
+      "rescue_charged": 0.0,
+      "repair_group": "CP1"
+    },
+    {
+      "parent": null,
+      "id": "CP2",
+      "title": "经纬度来源两级：地址中台优先 → GIS 接口兜底",
+      "level": "big",
+      "status": "correct",
+      "evolution": "pm_added",
+      "attribution": null,
+      "evidence": "E-V4-GIS：终版 §1 本期改动'地址中台查不到经纬度时，新接 GIS 查询接口按四级区划+详细地址反查'。原始输入只提地址中台，GIS 兜底是用户方案变更新增（对话 L1384），属 pm_added。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 25.0,
+      "earn": 0.0,
+      "rescue_nominal": 0.0,
+      "rescue_charged": 0.0,
+      "repair_group": "CP2"
+    },
+    {
+      "parent": null,
+      "id": "CP3",
+      "title": "查不到经纬度时拦截提单并报错（弹窗文案待业务）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "attribution": null,
+      "evidence": "E-V1-FALLBACK 显示 v1 写'照常下单不拦截'；E-V4-BLOCK 显示 v4 改'拦截提单报错'。用户方案变更（L1384）明确'查不到需要拦截'，属 later 改对。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 25.0,
+      "earn": 12.5,
+      "rescue_nominal": 2.5,
+      "rescue_charged": 2.5,
+      "repair_group": "CP3"
+    },
+    {
+      "parent": null,
+      "id": "CP4",
+      "title": "按店铺-skuid 配置命中才写经纬度（范围控制）",
+      "level": "big",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "attribution": null,
+      "evidence": "E-V1-LAT 显示 v1 写'所有订单全量覆盖'；E-V4-SCOPE 显示 v4 改'命中店铺-skuid配置'。经独立评审指出 R051 边界 + 用户方案变更收窄，属 later 改对。",
+      "confidence": "high",
+      "verdict": "ai_initial",
+      "deduction": 0.0,
+      "charged_to": null,
+      "budget": 25.0,
+      "earn": 12.5,
+      "rescue_nominal": 2.5,
+      "rescue_charged": 2.5,
+      "repair_group": "CP4"
+    }
+  ],
+  "input_gap_items": [],
+  "needs_human_items": [],
+  "warnings": [],
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 4,
+    "evidence_count": 9,
+    "bindings": {
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/extract/original-input.md": "9921fcf7f4bb8c97c33de9190aa265baeaa8fb6b134375ab990260c85a803cb8",
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/draft/v1.md": "94bdedc78e944bb6cf5ce058b8a0b3d68cf7236ebf3250b6e9c1ab2e4508cbf8",
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/draft/v4.md": "a91c2c8fad74422d032adbdb0b4cd8735525a224adaafbb2fb36d423a9a6ef98",
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/deliver/final.md": "a91c2c8fad74422d032adbdb0b4cd8735525a224adaafbb2fb36d423a9a6ef98"
+    },
+    "reviewed_findings": [
+      "CP1",
+      "CP2",
+      "CP3",
+      "CP4"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  },
+  "input_sha256": "6dc6f35a068aedbfe5f503e73fb7c5119b9e65a25330b9435a44125a29637f01"
+}

@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-06",
+  "static_checks_passed": true,
+  "tables_rows": [
+    8,
+    5,
+    11,
+    3,
+    6,
+    10
+  ],
+  "tables_columns": [
+    3,
+    3,
+    5,
+    3,
+    4,
+    7
+  ],
+  "metrics_count": 8,
+  "dialogue_counts": {
+    "total": 9,
+    "correction": 2,
+    "clarification": 0,
+    "other": 7
+  },
+  "reference_net": 41,
+  "evidence_rows_preserved": 39,
+  "recommendations_preserved": 5,
+  "suggestion_lines_verified_in_both_html": 30,
+  "max_utf8_line_bytes": 197,
+  "default_closed_details": 2,
+  "local_links_checked": 5,
+  "html_bold_star_leaks": 0,
+  "remote_resource_count": 0,
+  "business_files_unchanged": 10,
+  "official_final_exists": false,
+  "original_pipeline_status": "blocked",
+  "process_html_key_content_checked": true,
+  "visual_check": {
+    "completed": false,
+    "reason": "browser_action rejected local file URL as blocked"
+  },
+  "narrow_screen_check": false,
+  "joyspace_publish": {
+    "executed": false,
+    "reason": "no shared publication authorization"
+  },
+  "outputs": {
+    "eval-report.md": {
+      "bytes": 28856,
+      "sha256": "35a17179336c9a410a2561976f5b05fdef6c63097bb875db416bc17f64da5e3f"
+    },
+    "eval-report.html": {
+      "bytes": 46991,
+      "sha256": "8f3c615b4736e7e1d136b7a64f369df10a347e8d601190dadf4790150fe8fd8f"
+    }
+  }
+}

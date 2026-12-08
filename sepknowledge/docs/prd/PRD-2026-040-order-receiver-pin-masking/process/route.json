@@ -1,0 +1,10 @@
+{
+  "shape": "feature",
+  "design_required": false,
+  "design_skip_reason": "全部 4 个需求点均判 gap 三档的「配置/展示」档：列表隐藏 pin 为前端展示改动、详情加小眼睛复用现有 datasec 明文切换机制、导出限制为查询条件加 status=1。无数据模型/接口契约/新服务改动，不触发 /design。",
+  "prototype_required": false,
+  "prototype_skip_reason": "无新增页面/弹窗/表单；仅改现有列表字段展示、给现有详情字段加小眼睛图标、收紧现有导出条件。均为复用现有 UI 的小改动，无真·新 UI 结构，deliver 不写 §3A。",
+  "modules": ["exchange"],
+  "architectures": ["jd-sep"],
+  "shape_reason": "4 个需求点全部落在 jd-sep shop 端（商家后台 fed.shop-brand 前端 + jd-sep-web-shop 后端）的真实改造，无「本方不做/联调对接」项，故 shape=feature。"
+}

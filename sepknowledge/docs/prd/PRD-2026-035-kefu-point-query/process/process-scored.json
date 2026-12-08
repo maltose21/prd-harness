@@ -1,0 +1,208 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-035-kefu-point-query",
+  "pricing": "incremental",
+  "total_deduction": 118.0,
+  "per_kind": {
+    "env_failure": {
+      "count": 2,
+      "raw": 6.0,
+      "applied": 6.0,
+      "capped": false
+    },
+    "missed_ask": {
+      "count": 2,
+      "raw": 30.0,
+      "applied": 30.0,
+      "capped": false
+    },
+    "wrong_decision": {
+      "count": 4,
+      "raw": 50.0,
+      "applied": 50.0,
+      "capped": false
+    },
+    "structure_wrong": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "should_not_ask": {
+      "count": 2,
+      "raw": 15.0,
+      "applied": 15.0,
+      "capped": false
+    },
+    "verbose_after_correction": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 2,
+      "raw": 9.0,
+      "applied": 9.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "42e76585 L49 / L485「Your response above was cut off mid-stream」",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": false
+    },
+    {
+      "id": "P11",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "93b3fed7 L123 安全分类器；L133/135/163/259/284/301/309/581 自动重试",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": false
+    },
+    {
+      "id": "P02",
+      "kind": "missed_ask",
+      "label": "该问没问(漏问)",
+      "evidence": "42e76585 L3 首条需求后未提出该确认；至 93b3fed7 L907 才由 PM 给出事实",
+      "per": 10.0,
+      "nth": 1,
+      "this_deduction": 10.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "P13",
+      "kind": "missed_ask",
+      "label": "该问没问(漏问)",
+      "evidence": "93b3fed7 L1170 复盘请求；L1228 PM 指出该技能未用",
+      "per": 10.0,
+      "nth": 2,
+      "this_deduction": 20.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "P03",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "extract/v2.md R1 gap 判定行；draft/v1.md U015 本方职责",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P08",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "draft/v1.md U145；draft/corrections.md F-02；draft/v2.md §3.4；draft/corrections-v2-pending.md P-01",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P09",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "93b3fed7 L1084 / L1119 / L1135 三轮 PM 质疑",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P12",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "93b3fed7 L1119「你看看我的问题和用户需求？这个可能是一个改造点」",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P04",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "draft/v1.md §3.1-§4 + 附录；最终交付版 54 行",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "P05",
+      "kind": "should_not_ask",
+      "label": "不该问(输入/知识库/代码足够仍问)",
+      "evidence": "93b3fed7 L1039「待确认的 345 我为啥要确认？6 你自己应该能查现状查到」",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 15.0,
+      "capped": false
+    },
+    {
+      "id": "P14",
+      "kind": "should_not_ask",
+      "label": "不该问(输入/知识库/代码足够仍问)",
+      "evidence": "93b3fed7 L933「不做的不用写」；L1016「这个对 prd 有什么帮助吗」",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 15.0,
+      "capped": false
+    },
+    {
+      "id": "P06",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "93b3fed7 L861 / L870 / L933 / L979",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "P07",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "93b3fed7 L993「我还是看不懂你说什么，说人话好吗」",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": false
+    },
+    {
+      "id": "P10",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "93b3fed7 L979「验收标准我能验收吗？你写这个有几把用？」",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

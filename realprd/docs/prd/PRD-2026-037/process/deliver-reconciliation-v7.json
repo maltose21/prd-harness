@@ -1,0 +1,281 @@
+{
+  "version": "V7",
+  "date": "2026-11-16",
+  "checks": {
+    "final_candidate_identical": true,
+    "meta_paths_v7": true,
+    "meta_measured_hashes_and_bytes": true,
+    "latest_state_v7": true,
+    "metrics_v7_and_hashes": true,
+    "question_answered_parts_updated": true,
+    "historical_coverage_current_pointer": true,
+    "cloud_v4_not_updated": true,
+    "v6_history_unchanged": true,
+    "validation_scopes_explicit": true
+  },
+  "passed": 10,
+  "total": 10,
+  "distinct_local_references_verified": 29,
+  "markdown_enumerated": 64,
+  "current_markdown_changed": 7,
+  "inventory": [
+    {
+      "path": "deliver/final.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    },
+    {
+      "path": "design/feature-list-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "design/review-independent-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "design/review-stage1-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "design/review-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/clean-context-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/corrections.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/review-log.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/review-report-v1.1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/review-report-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/review-report-v2.1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/review-report-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/v2-before-language.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/writer-manifest-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "draft/writer-manifest-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "extract/_input.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "extract/v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "extract/v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "materials/2026-10-30/main/source.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "materials/2026-10-30/overall/source.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "materials/main/source.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "materials/overall/source.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "materials/supplement-2026-11-13/limited-recharge/source.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/brd-image-atlas-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/brd-image-review-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/brd-scene-coverage-v2.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    },
+    {
+      "path": "process/deliver-before-images-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-before-language-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v2-before-language.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v3.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v4.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v5.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v6.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-candidate-v7.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    },
+    {
+      "path": "process/deliver-validation-v1.1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-validation-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-validation-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-validation-v4.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-validation-v5.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-validation-v6.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/deliver-validation-v7.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    },
+    {
+      "path": "process/design-review-input-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/draft-preparation-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/draft-review-input-v1.1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/draft-review-input-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/draft-review-input-v2-before-language.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/draft-review-input-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/execution-status-20261030.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/gap-evidence-partial.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/gap-review-final.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/latest-status.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    },
+    {
+      "path": "process/logic-review-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/metrics.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    },
+    {
+      "path": "process/neat-freak-v1.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/neat-freak-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/neat-freak-v4.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/question-routing-v2.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/revision-review-v4.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/zero-hybrid-progress.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/可行性与数据依赖分析.md",
+      "assessment": "不用改：历史／来源保留，未逐字重审"
+    },
+    {
+      "path": "process/补充对话对账与待确认-2026-11-13.md",
+      "assessment": "已创建／修改：本轮影响范围"
+    }
+  ],
+  "checker_correction": "Initial literal check required a redundant word not in the status sentence; corrected to the actual fallback wording, no business content changed",
+  "scope": "PRD-2026-037 targeted reconciliation only; no whole-repository or production audit"
+}

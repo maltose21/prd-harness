@@ -1,0 +1,156 @@
+[
+  {
+    "node": {
+      "id": "class:41ad66baa0444b72c0c1b29851ed3b38",
+      "kind": "class",
+      "name": "ForwardUtil",
+      "qualifiedName": "com.jd.sep.soa.util::ForwardUtil",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+      "language": "java",
+      "startLine": 11,
+      "endLine": 32,
+      "startColumn": 0,
+      "endColumn": 1,
+      "docstring": "转发到新积分商城的转发逻辑",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781159075631
+    },
+    "score": 149.88987926467112
+  },
+  {
+    "node": {
+      "id": "file:jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+      "kind": "file",
+      "name": "ForwardUtil.java",
+      "qualifiedName": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+      "language": "java",
+      "startLine": 1,
+      "endLine": 33,
+      "startColumn": 0,
+      "endColumn": 0,
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781159075631
+    },
+    "score": 92.1656730546157
+  },
+  {
+    "node": {
+      "id": "method:1bc4f4fd6262531785a4752d74a5cfd7",
+      "kind": "method",
+      "name": "checkForwardConditionByExchangeOrderId",
+      "qualifiedName": "com.jd.sep.soa.util::ForwardUtil::checkForwardConditionByExchangeOrderId",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+      "language": "java",
+      "startLine": 24,
+      "endLine": 29,
+      "startColumn": 4,
+      "endColumn": 5,
+      "signature": "boolean (Long exchangeId)",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": true,
+      "isAbstract": false,
+      "updatedAt": 1781159075631
+    },
+    "score": 69.31357838819756
+  },
+  {
+    "node": {
+      "id": "method:c4f4cfdc1a218c62a3a9911059e0d7c3",
+      "kind": "method",
+      "name": "checkForwardConditionByExchangeOrderId",
+      "qualifiedName": "com.jd.sep.soa.util::ForwardUtil::checkForwardConditionByExchangeOrderId",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+      "language": "java",
+      "startLine": 17,
+      "endLine": 22,
+      "startColumn": 4,
+      "endColumn": 5,
+      "docstring": "检验兑换单ID长度是16 则进行转发，反之不转发",
+      "signature": "boolean (CancelExchangeParam param, Integer businessType)",
+      "visibility": "public",
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": true,
+      "isAbstract": false,
+      "updatedAt": 1781159075631
+    },
+    "score": 68.65197044568173
+  },
+  {
+    "node": {
+      "id": "import:c2c34cc5514931448342703963d9ce56",
+      "kind": "import",
+      "name": "com.jd.sep.soa.util.ForwardUtil",
+      "qualifiedName": "com.jd.sep.soa.api.handler.shop::com.jd.sep.soa.util.ForwardUtil",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/shop/ForwardExchangeCancelHandler.java",
+      "language": "java",
+      "startLine": 17,
+      "endLine": 17,
+      "startColumn": 0,
+      "endColumn": 39,
+      "signature": "import com.jd.sep.soa.util.ForwardUtil;",
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781159073814
+    },
+    "score": 49.353123732788035
+  },
+  {
+    "node": {
+      "id": "import:828f8a5fdf863b43db14023f0f84baf6",
+      "kind": "import",
+      "name": "com.jd.sep.soa.util.ForwardUtil",
+      "qualifiedName": "com.jd.sep.soa.api::com.jd.sep.soa.util.ForwardUtil",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/SepShopExchangeServiceImpl.java",
+      "language": "java",
+      "startLine": 15,
+      "endLine": 15,
+      "startColumn": 0,
+      "endColumn": 39,
+      "signature": "import com.jd.sep.soa.util.ForwardUtil;",
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781159070011
+    },
+    "score": 36.41611854562506
+  },
+  {
+    "node": {
+      "id": "import:2738e55f7dae0882873e7f2566ff7f2e",
+      "kind": "import",
+      "name": "com.jd.sep.soa.util.ForwardUtil",
+      "qualifiedName": "com.jd.sep.soa.api.handler.api::com.jd.sep.soa.util.ForwardUtil",
+      "filePath": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/api/CancelExchangeHandler.java",
+      "language": "java",
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 0,
+      "endColumn": 39,
+      "signature": "import com.jd.sep.soa.util.ForwardUtil;",
+      "visibility": null,
+      "isExported": false,
+      "isAsync": false,
+      "isStatic": false,
+      "isAbstract": false,
+      "updatedAt": 1781159070620
+    },
+    "score": 36.353123732788035
+  }
+]

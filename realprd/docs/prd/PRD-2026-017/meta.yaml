@@ -1,0 +1,20 @@
+prd_id: PRD-2026-017
+title: 外卖周菜单·多餐合单结算（卡中台）
+source: 桌面《周饭卡BRD.docx》
+created: 2026-07-23
+module: meal-card（饭卡域）+ settlement（结算核销域）
+requirement_type: 消费写类（CONSUME）· overlay=策略变更
+scope: 仅卡中台负责的月卡/超级月卡多餐结算部分
+phase:
+  extract: docs/prd/PRD-2026-017/extract/v1.md
+  draft: docs/prd/PRD-2026-017/draft/v1.md
+  deliver: docs/prd/PRD-2026-017/deliver/v1.md
+core_conclusion: 卡中台现状"按商家聚合、每商家1次月卡"能力已覆盖本需求，无实质功能改动
+pm_decisions:
+  - 月卡计量口径=按商家整体扣1次（同商家多波次合并），2026-07-23
+  - 超量单元维持静默不提示，2026-07-23
+  - 超级月卡"一单回本"标识维持现状合计口径，2026-07-23
+questions_asked: 3（全部产品取舍，无法自查代替）
+adversarial_review: 通过（核心结论"无改动"被独立验证；挖出"一单回本"语义漂移已确认）
+status: 三阶段完成，待PM评审
+note: 本需求2026-07上旬曾做过（PRD-2026-015），本次按"新任务从零"重做，未引用历史结论；判断卡 monthly-card-multi-unit 作为代码真相依据使用

@@ -1,0 +1,354 @@
+{
+ "judgements": [
+  {
+   "id": "U001",
+   "semantic": "kept",
+   "note": "标题去“(工作稿)”后缀，标题仍在"
+  },
+  {
+   "id": "U003",
+   "semantic": "kept",
+   "note": "背景句终版第4行同义保留(O2O销品移至主节点、B2C移至扩展节点)"
+  },
+  {
+   "id": "U004",
+   "semantic": "kept",
+   "note": "返豆流水O2O销品、计费B2C供品，终版第4行保留"
+  },
+  {
+   "id": "U006",
+   "semantic": "dropped",
+   "note": "生成期标注“详见Claim Ledger”，交付版剥离"
+  },
+  {
+   "id": "U007",
+   "semantic": "dropped",
+   "note": "“需求范围与不做范围”独立章节消失，范围内容并入2.2末"
+  },
+  {
+   "id": "U008",
+   "semantic": "kept",
+   "note": "本期只改结构识别、流水取数、计费供品取数，终版2.2/2.3保留"
+  },
+  {
+   "id": "U009",
+   "semantic": "changed",
+   "difference": "删“不展开卡中台、E卡”等他方范围表述(用户纠“多余了”)，保留“不新增返豆资格/倍率/有效期/风控/退款”并改写为“不改变返豆对象、资格、计算口径、金额、时机”",
+   "note": "终版范围句按用户纠错收敛，去掉他方系统范围"
+  },
+  {
+   "id": "U010",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U011",
+   "semantic": "dropped",
+   "note": "“业务场景”独立章节消失，场景句并入2.2首段"
+  },
+  {
+   "id": "U013",
+   "semantic": "kept",
+   "note": "新旧XML共存、三种订单覆盖，终版2.1保留"
+  },
+  {
+   "id": "U014",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U015",
+   "semantic": "kept",
+   "note": "章节“规则设计”改为“功能需求”，功能需求含义保留"
+  },
+  {
+   "id": "U016",
+   "semantic": "kept",
+   "note": "“新旧结构识别”改“识别新旧订单结构”，标题含义保留"
+  },
+  {
+   "id": "U017",
+   "semantic": "changed",
+   "difference": "识别条件从“新结构标识及一品多供信息”落到“checkOutTags包含zyO2OSingle”",
+   "note": "用户追问识别条件后具体化到字段和值"
+  },
+  {
+   "id": "U018",
+   "semantic": "kept",
+   "note": "同单自营秒送商品结构一致，终版2.1保留"
+  },
+  {
+   "id": "U019",
+   "semantic": "changed",
+   "difference": "“不能只凭原自营秒送标识”落到“sendpay1348=1、zyoTo=1不参与新旧判断”",
+   "note": "原业务标记具体化"
+  },
+  {
+   "id": "U020",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U021",
+   "semantic": "kept",
+   "note": "“流水与计费商品取数”改“调整返豆流水与计费商品取数”，含义保留"
+  },
+  {
+   "id": "U023",
+   "semantic": "changed",
+   "difference": "“读取主节点O2O销品”补“不再依赖旧composite关联、CartXML示例SKU.Id”",
+   "note": "补充脱离旧关联和示例定位"
+  },
+  {
+   "id": "U024",
+   "semantic": "changed",
+   "difference": "“从扩展信息读取对应B2C供品”落到“stockDomainSnapshotData.vendorSkuList中供品id并按该供品取商品资料”",
+   "note": "计费取数节点和字段具体化"
+  },
+  {
+   "id": "U025",
+   "semantic": "kept",
+   "note": "供销一体与分离均按订单销供关系关联，终版2.2保留"
+  },
+  {
+   "id": "U026",
+   "semantic": "changed",
+   "difference": "“不能误当供品计费”补“supplyType=1销品/2供品”的具体判据",
+   "note": "供销分离判据具体化"
+  },
+  {
+   "id": "U027",
+   "semantic": "kept",
+   "note": "不多供品分摊的边界并入终版“不改变业务规则”"
+  },
+  {
+   "id": "U028",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U029",
+   "semantic": "dropped",
+   "note": "“流程”独立章节消失，流程并入2.2"
+  },
+  {
+   "id": "U030",
+   "semantic": "kept",
+   "note": "流程读取订单→识别→取销品/供品→流水/计费，终版2.2首段压缩保留"
+  },
+  {
+   "id": "U031",
+   "semantic": "kept",
+   "note": "订单完成后既有流程处理、不承诺下单即到账的时机语义保留"
+  },
+  {
+   "id": "U032",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U033",
+   "semantic": "dropped",
+   "note": "“上下游影响”章节并入终版3节(标题本身未保留)"
+  },
+  {
+   "id": "U034",
+   "semantic": "changed",
+   "difference": "“订单侧提供标识/商品/销供关系”落到“订单查询服务字段、skuRelation结构、id/uuid销供对应”",
+   "note": "上下游依赖具体化"
+  },
+  {
+   "id": "U035",
+   "semantic": "kept",
+   "note": "按两种商品身份分别记流水、衔接计费，终版2.2保留"
+  },
+  {
+   "id": "U036",
+   "semantic": "kept",
+   "note": "只保留对接依赖、不替其他系统设计，终版3节边界保留"
+  },
+  {
+   "id": "U037",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U038",
+   "semantic": "dropped",
+   "note": "“数据/配置/状态”章节消失，内容并入业务规则不变"
+  },
+  {
+   "id": "U039",
+   "semantic": "kept",
+   "note": "不新增返豆配置状态，并入终版“不改变业务规则”"
+  },
+  {
+   "id": "U040",
+   "semantic": "kept",
+   "note": "既有业务规则保持不变，终版多处保留"
+  },
+  {
+   "id": "U041",
+   "semantic": "kept",
+   "note": "新结构标识/销供关系是取数依赖非准入条件，并入终版业务规则不变"
+  },
+  {
+   "id": "U042",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U043",
+   "semantic": "dropped",
+   "note": "“风险与异常”章节消失"
+  },
+  {
+   "id": "U044",
+   "semantic": "kept",
+   "note": "避免混用销品/供品、不依赖旧扩展节点，终版2.2/2.3保留"
+  },
+  {
+   "id": "U045",
+   "semantic": "changed",
+   "difference": "初版列“防重复/失败处理核验清单、不新增失败码/降级/补偿”的异常边界，终版收敛为对接依赖不展开异常政策",
+   "note": "按用户要求不扩写异常处理"
+  },
+  {
+   "id": "U046",
+   "semantic": "kept",
+   "note": "实际计费承接及暂定映射待核，终版3节保留"
+  },
+  {
+   "id": "U047",
+   "semantic": "dropped",
+   "note": "生成期标注，剥离"
+  },
+  {
+   "id": "U048",
+   "semantic": "dropped",
+   "note": "Claim Ledger表标题，交付版剥离"
+  },
+  {
+   "id": "U049",
+   "semantic": "dropped",
+   "note": "Claim Ledger表头，剥离"
+  },
+  {
+   "id": "U050",
+   "semantic": "dropped",
+   "note": "C001条目，生成期溯源表剥离"
+  },
+  {
+   "id": "U051",
+   "semantic": "dropped",
+   "note": "C002条目，剥离"
+  },
+  {
+   "id": "U052",
+   "semantic": "dropped",
+   "note": "C003条目，剥离"
+  },
+  {
+   "id": "U053",
+   "semantic": "dropped",
+   "note": "C004条目，剥离"
+  },
+  {
+   "id": "U054",
+   "semantic": "dropped",
+   "note": "C005条目，剥离"
+  },
+  {
+   "id": "U055",
+   "semantic": "dropped",
+   "note": "C006条目，剥离"
+  },
+  {
+   "id": "U056",
+   "semantic": "dropped",
+   "note": "C007条目，剥离"
+  },
+  {
+   "id": "U057",
+   "semantic": "dropped",
+   "note": "C008条目，剥离"
+  },
+  {
+   "id": "U058",
+   "semantic": "dropped",
+   "note": "C009条目，剥离"
+  },
+  {
+   "id": "U059",
+   "semantic": "dropped",
+   "note": "C010条目，剥离"
+  },
+  {
+   "id": "U060",
+   "semantic": "kept",
+   "note": "“内部待核事项”改“对接依赖”，待核含义保留"
+  },
+  {
+   "id": "U061",
+   "semantic": "dropped",
+   "note": "内部待核表头，剥离"
+  },
+  {
+   "id": "U062",
+   "semantic": "kept",
+   "note": "Q1待核事项对应终版3节三个bullet保留"
+  },
+  {
+   "id": "U063",
+   "semantic": "kept",
+   "note": "验收标准标题保留为终版4节"
+  },
+  {
+   "id": "U065",
+   "semantic": "changed",
+   "difference": "验收从3行合并为5行，新增“区分两层vendorSkuList、不误用销品id或uuid”",
+   "note": "验收项细化并覆盖字段层"
+  },
+  {
+   "id": "U066",
+   "semantic": "changed",
+   "difference": "验收补“一体示例supplyType=1不误筛计费商品”",
+   "note": "验收覆盖供销一体边界"
+  },
+  {
+   "id": "U067",
+   "semantic": "kept",
+   "note": "旧结构/普通B2C保持既有规则验收，终版4节保留"
+  },
+  {
+   "id": "U068",
+   "semantic": "dropped",
+   "note": "“引用依据”章节剥离"
+  },
+  {
+   "id": "U069",
+   "semantic": "dropped",
+   "note": "引用链接，剥离"
+  },
+  {
+   "id": "U070",
+   "semantic": "dropped",
+   "note": "引用链接，剥离"
+  },
+  {
+   "id": "U071",
+   "semantic": "dropped",
+   "note": "引用链接，剥离"
+  },
+  {
+   "id": "U072",
+   "semantic": "dropped",
+   "note": "引用说明，剥离"
+  },
+  {
+   "id": "U073",
+   "semantic": "dropped",
+   "note": "计划需求声明，剥离"
+  }
+ ]
+}

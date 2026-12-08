@@ -1,0 +1,26 @@
+prd_id: PRD-2026-038
+title: 外卖APP 1分钱月卡即买即用 — 卡中台
+created_date: '2026-10-29'
+source_joyspace_page_id: KddHVEdC7G43WIDIZhHd
+stage: draft
+status: draft_ready_independent_review_blocked
+blocking_product_questions: 0
+nonblocking_confirmations: 1
+reader_confirmation_items: 0
+planned_launch_date: '2026-11-24'
+launch_date_source: '用户2026-10-29修订意见：上线时间11.24'
+extract_file: extract/v1.md
+feature_list_file: design/feature-list-v1.md
+draft_file: draft/v1.md
+readable_prd_file: draft/PRD-卡中台-简洁初稿.md
+independent_scope_filter: passed
+independent_logic_review: unavailable
+independent_reality_review: unavailable
+independent_writer: unavailable
+independent_feature_review: unavailable
+independent_prd_review: unavailable
+review_blocker: '429 tokens limit for minute; 部分流式调用失败'
+quality_level: not_assigned
+formal_delivery_approved: false
+knowledge_write: false
+published: false

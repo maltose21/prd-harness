@@ -1,0 +1,37 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v1",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-026",
+  "versions": [
+    {
+      "stage": "draft",
+      "file": "v1.md",
+      "lines": 364,
+      "in_dialogue": false
+    },
+    {
+      "stage": "draft",
+      "file": "v2.md",
+      "lines": 366,
+      "in_dialogue": false
+    },
+    {
+      "stage": "deliver",
+      "file": "final.md",
+      "lines": 33,
+      "in_dialogue": false
+    }
+  ],
+  "gaps": [
+    {
+      "stage": "draft",
+      "version_count": 2,
+      "untracked": [
+        "v1.md",
+        "v2.md"
+      ],
+      "line_delta": "364→366",
+      "note": "该阶段 2 个版本,其中 2 个在对话里无修正事件记录——AI 手写改版未留痕,复盘会低估这段返工的成本"
+    }
+  ],
+  "note": "版本链=产物目录里每阶段的 v*/final 版本+行数;in_dialogue=文件名在对话线索里出现过。gaps=多版本阶段里有版本在对话中零记录(AI 改了没留痕)——不是错误判定,是必须进报告「数据边界」节的事实缺口,防复盘低估返工成本。"
+}

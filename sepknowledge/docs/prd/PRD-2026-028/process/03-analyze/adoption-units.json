@@ -1,0 +1,438 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "01-collect/initial-v1.0.md",
+  "final": "../deliver/final.md",
+  "unit_count": 70,
+  "excluded_non_content_count": 2,
+  "comparison_scale": {
+    "initial_units": 70,
+    "final_units": 56,
+    "initial_bytes": 6608,
+    "final_bytes": 4006,
+    "unit_count_ratio": 0.8,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# PRD-2026-028｜通用下单异常后的提单结果确认",
+      "verbatim": true,
+      "final_location": "终版第1行"
+    },
+    {
+      "id": "U002",
+      "snippet": "版本：v1.0｜日期：2026-10-27｜状态：待评审",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "## 1. 背景与目标",
+      "verbatim": true,
+      "final_location": "终版第5行"
+    },
+    {
+      "id": "U004",
+      "snippet": "通用下单发生超时或通信异常时，积分商城无法判断京东订单是否已创建，容易出现误判失败、退回积分后订单仍成功，或兑换单长期没有结果。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "本期接入下单成功消息，补充主动确认通道；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "保留既有查单能力，不等待通用下单最终失败消息改造。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "消费与处置覆盖老链路（jd-sep）及新链路（fin-point-mall），不修改通用下单侧的消息生产逻辑。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "## 2. 功能需求",
+      "verbatim": true,
+      "final_location": "终版第9行"
+    },
+    {
+      "id": "U009",
+      "snippet": "### 2.1 接入时机与订单关联",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "- 本期随异常处置改造一并上线，持续接收下单成功消息，不在出现异常后临时订阅，也不要求同步成功订单等待消息。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "- 向通用下单提交前，记录本次请求唯一标识与兑换单的对应关系；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "消息可能早于接口返回，须能被正确关联和保留。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "- 只处理积分商城本方、本链路的兑换单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "按下单来源或双方确认的关联信息筛选，不影响其他来源订单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "接收与关联所需业务信息如下；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "可由消息提供，或通过请求唯一标识从我方记录取得，不预设成功消息已经包含全部字段。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "| 业务信息 | 用途 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "| 请求唯一标识（guid） | 对应本次兑换请求，定位兑换单 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "| 用户标识（pin） | 校验订单归属，不能单独用来定位兑换单 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "| 下单来源 | 确认是否属于积分商城 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "| 京东订单号 | 补齐已成功创建的订单信息 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "### 2.2 通下异常后的等待与查单",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "- 超时、连接异常、无有效结果等不能确定是否成单的情况，统一标记为“提单待确认”，不按提单失败处置。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "- 复用现有兑换状态，不新增兑换状态值：无现金待支付的单保留“兑换中”，含现金待支付的单保留“待支付”；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "通过待确认标识区分异常单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "- 待确认期间，不因异常重复提单、重复扣减，也不凭“没收到消息”“查不到订单号”或“重试次数用尽”自动退回已扣积分、库存及限购次数。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "- 既有查单任务与成功消息同时参与确认，不必等消息超时后才查单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "查到京东订单后按下表成功规则处理；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "只有取得确定的最终失败结果，才进入现有失败与补偿流程。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "- 从本次提单开始满 24 小时仍未确认的，告警并转人工核对，覆盖“兑换中”和“待支付”两类单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "24 小时是人工升级时限，不是自动判败时限，也不改变现金支付既有的到期取消规则。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "### 2.3 收到成功消息后的处置",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "**下单成功只代表京东订单已创建，不等于现金支付完成，也不等于商品已经履约。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "| 本地兑换单情况 | 处理结果 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "| 提交中或提单待确认，且无现金待支付 | 补记京东订单号、清除待确认标识，按现有规则完成兑换成功处理；已完成的积分、库存等步…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "| 提交中或提单待确认，且现金尚未支付 | 补记订单号、清除待确认标识，保持“待支付”，恢复既有支付处理；不能直接置为兑换成功 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "| 已确认成单，处于待支付、兑换成功或已发货等正常状态 | 重复消息不产生副作用，不把订单状态向前回退 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "| 已失败、已回滚、取消中或已取消 | 核对京东订单实际状态；实际已取消的保持现状，仍有效或已履约的立即告警并进入人工异常处置…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "| 确认不属于本方或本链路 | 不更新兑换单；疑似本方消息但暂时无法关联的，保留重试和告警，不当作外部订单直接丢弃 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "- 同一兑换请求的成功确认和后续处理只生效一次，覆盖重复消息、消息与同步返回、消息与查单任务同时到达。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "- 成功消息先到，后续接口异常或查单失败不得覆盖已确认结果；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "任务处理前须重新核对订单当前情况。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "- 消息处理失败时保留重试能力，重试不能重复执行已经完成的业务步骤。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "- 既有支付、取消、出库及订单完成消息继续按实际业务结果推进；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "不得绕过待确认处理，也不得将现金待支付单误置成功。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "### 2.4 用户与人工处置",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "- 复用现有兑换记录、详情及处理中的展示，无新增页面或入口。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "提单结果未确认时，不向用户返回确定的兑换失败或积分已退回结果；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "已确认成单后，恢复对应的成功或待支付体验。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U051",
+      "snippet": "- 人工核对兑换请求、京东订单、支付、履约和积分记录，处理完成后记录最终结果；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "涉及现金退款、取消京东订单或物流处理的，交由支付及订单履约侧承接，积分商城不新增这些能力。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "- 本期不接最终失败消息，不新增自动冲正扣分能力。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "存量悬挂或错态订单不批量自动翻状态，按既有查单及人工处理流程核对。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "- 伊藤等不经过通用下单的兑换链路不受本次改造影响。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U056",
+      "snippet": "## 4. 验收标准",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U057",
+      "snippet": "1. 同一用户连续提交两笔相同商品兑换，消息乱序到达，仍能按请求唯一标识分别关联，不能按用户或商品串单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U058",
+      "snippet": "2. 对同一笔单重复投递成功消息，并与同步返回、查单任务并发，订单只完成一次确认，无重复扣分、扣库存或重复提单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U059",
+      "snippet": "3. 分别验证零现金单和含现金待支付单：前者按既有规则成功，后者仅补齐订单信息并保持待支付；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U060",
+      "snippet": "消息先到、接口异常后到时结果不倒退。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U061",
+      "snippet": "4. 验证超时与非超时通信异常、查单无结果及重试用尽：均不得据此自动判败退分。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U062",
+      "snippet": "满 24 小时未确认的两类订单均能进入告警及人工核对。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U063",
+      "snippet": "5. 验证已回滚后才收到成功消息、取消与成功消息交错、疑似本方消息暂时找不到兑换单及消息处理失败场景，均有明确处理出口，不静默…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U064",
+      "snippet": "## 6. 联调与上线事项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U065",
+      "snippet": "- 消息提供方确认成功消息的发送时机、guid 对应关系、订单号与来源的取得方式，以及消息延迟、重复投递和补发能力。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U066",
+      "snippet": "- 产研确认既有查单结果中，哪些信息能证明最终失败；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U067",
+      "snippet": "“查无单”不能直接作为最终失败依据。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U068",
+      "snippet": "旧任务及其他订单消息须遵守本 PRD 的待确认规则。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U069",
+      "snippet": "- 新老链路同时覆盖，验证来源过滤后的消费容量及失败重试；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U070",
+      "snippet": "上线前落实异常告警承接人、人工核对入口和结果回记方式，否则不能形成异常单闭环。",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

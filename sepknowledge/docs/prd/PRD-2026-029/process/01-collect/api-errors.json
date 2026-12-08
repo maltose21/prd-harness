@@ -1,0 +1,74 @@
+[
+  {
+    "line": 89,
+    "error": "network_changed_502"
+  },
+  {
+    "line": 93,
+    "error": "other"
+  },
+  {
+    "line": 152,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 164,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 279,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 355,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 425,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 522,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 550,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 557,
+    "error": "other"
+  },
+  {
+    "line": 564,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 571,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 615,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 628,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 637,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 644,
+    "error": "network_changed_502"
+  },
+  {
+    "line": 820,
+    "error": "rate_limit_429"
+  },
+  {
+    "line": 880,
+    "error": "rate_limit_429"
+  }
+]

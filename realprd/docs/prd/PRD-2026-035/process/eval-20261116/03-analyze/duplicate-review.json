@@ -1,0 +1,188 @@
+{
+  "schema": "prd-evaluation/duplicate-review/v1",
+  "process_sha256": "ea8dc3d9089aafe1cac21c0f34fa55616898eef260608a9438de10b0b5906344",
+  "changepoints_sha256": "2e986399f6bb4d489ab832a6be9fbd89850d91fdba4a397bce22d5e7c2c05b56",
+  "groups": [
+    {
+      "repair_group": "G-pk",
+      "member_ids": [
+        "CP3",
+        "CP3-R2"
+      ],
+      "process_ids": [
+        "P08"
+      ],
+      "disposition": "distinct",
+      "reason": "同一事件（品类卡优先级先按 BPRD 419 行全序写、后改回可再享口径）在两本账上的计价对象不同：改造点账衡量终版是否覆盖需求，CP3 与 CP3-R2 终版均判 covered、total_deduction_ai=0，救援费未在产物侧收取；过程账 P08 扣的是中途一次方向错的过程成本。回原文（BPRD 419 与 440-455、v6 与终版 §2 触点3）核对后确认两边无重叠计价，故不做去重映射，也不捏造产物侧扣分",
+      "evidence_refs": [
+        "process:E-R16",
+        "changepoint:E-B3",
+        "changepoint:E-V6pk"
+      ]
+    },
+    {
+      "repair_group": "G-act",
+      "member_ids": [
+        "CP4",
+        "CP4-R2",
+        "CP5"
+      ],
+      "process_ids": [
+        "P13"
+      ],
+      "disposition": "distinct",
+      "reason": "该组 incomplete_later 的补全原因是 2026-11-16 业务裁决力度口径与「档位没有赠金不参与计算」，属外部业务信息到位，产物侧对 AI 计价为 0；过程账 P13 扣的是 AI 从 v5 到 v10 未自行做规则表穷举自检这一行为缺失。两者根因不同：前者缺业务输入，后者缺自检动作，不构成重复计价",
+      "evidence_refs": [
+        "process:E-R25",
+        "changepoint:E-B4n",
+        "changepoint:E-V10gap"
+      ]
+    },
+    {
+      "repair_group": "CP5",
+      "member_ids": [
+        "CP5-R1"
+      ],
+      "process_ids": [],
+      "disposition": "no_process_counterpart",
+      "reason": "渠道参数处理的后续修正源于 2026-11-16 用户答「渠道参数是什么，不关注啊」，此前 AI 按 BPRD 标注待确认属合规动作，本轮过程账未对此判任何扣分，无对应过程项可映射",
+      "evidence_refs": [
+        "changepoint:E-B5",
+        "process:E-R27"
+      ]
+    },
+    {
+      "repair_group": "G-sku",
+      "member_ids": [
+        "CP6",
+        "CP6-R1",
+        "CP7"
+      ],
+      "process_ids": [],
+      "disposition": "no_process_counterpart",
+      "reason": "触点6/7 的商品可用约束反转源于 2026-11-16 用户给出的统一原则（sku 维度查询都要支持 sku 可用），此前 AI 按 BPRD 第4步字面写并显式标注待确认，本轮过程账未判扣分，无对应过程项",
+      "evidence_refs": [
+        "changepoint:E-Isku",
+        "process:E-R27"
+      ]
+    }
+  ],
+  "separate_process": [
+    {
+      "process_id": "P01",
+      "reason": "design 阶段的功能拆分轴选错并被两次打回，属过程形态成本；产物侧 CP1~CP7 终版按触点逐节已全覆盖，未向 AI 计价，两本账无重叠",
+      "evidence_refs": [
+        "process:E-R8",
+        "process:E-V3SEC3"
+      ]
+    },
+    {
+      "process_id": "P02",
+      "reason": "同 P01 的第二次打回（抽共用规则章），仍是组织形态问题，不对应任何 fixed_later/incomplete_later 的业务规则修复",
+      "evidence_refs": [
+        "process:E-R9"
+      ]
+    },
+    {
+      "process_id": "P03",
+      "reason": "判断顺序未显式化属表达呈现问题，规则内容当时已正确；产物侧对应改造点终版 covered，不计救援费",
+      "evidence_refs": [
+        "process:E-R12"
+      ]
+    },
+    {
+      "process_id": "P04",
+      "reason": "图例与正文冗余裁剪属篇幅问题，与任何业务规则修复组无关",
+      "evidence_refs": [
+        "process:E-R12"
+      ]
+    },
+    {
+      "process_id": "P05",
+      "reason": "交付形态（本地相对路径图片不可见）属环境与呈现问题，与产物规则覆盖无关",
+      "evidence_refs": [
+        "process:E-R13"
+      ]
+    },
+    {
+      "process_id": "P06",
+      "reason": "AI 自行补写的综述段被删属范围外内容，与修复组不同因",
+      "evidence_refs": [
+        "process:E-R14"
+      ]
+    },
+    {
+      "process_id": "P07",
+      "reason": "触点命名沿用 AI 自拟名称属表达问题，BPRD 原名未改变任何规则，产物侧无对应修复",
+      "evidence_refs": [
+        "process:E-R15"
+      ]
+    },
+    {
+      "process_id": "P09",
+      "reason": "触点4 两段式语义写成并列候选属表达问题；该组产物侧的 incomplete_later 原因是 2026-11-16 业务裁决力度口径，不是这次表达修正",
+      "evidence_refs": [
+        "process:E-R17",
+        "changepoint:E-B4"
+      ]
+    },
+    {
+      "process_id": "P10",
+      "reason": "同 P09 的复发（第二次未写清查出什么与怎么选的分界），仍属表达，不对应业务规则修复费",
+      "evidence_refs": [
+        "process:E-R19"
+      ]
+    },
+    {
+      "process_id": "P11",
+      "reason": "同类表达问题第三次纠正，且发生在触点5，产物侧 CP5 的 fixed_later 成员是渠道参数处理，根因不同",
+      "evidence_refs": [
+        "process:E-R21",
+        "changepoint:E-B5"
+      ]
+    },
+    {
+      "process_id": "P12",
+      "reason": "最终小节形态由用户指定，属组织形态成本，产物侧无对应计价",
+      "evidence_refs": [
+        "process:E-R23"
+      ]
+    },
+    {
+      "process_id": "P14",
+      "reason": "§3~§6 为凑模板写冗余内容后被压缩，属篇幅问题，与规则修复无关",
+      "evidence_refs": [
+        "process:E-R25"
+      ]
+    },
+    {
+      "process_id": "P15",
+      "reason": "逐字引用 BPRD 残缺表述未转写含义属表达问题；该待确认项本身在产物侧仍为 needs_human，未计 AI 费",
+      "evidence_refs": [
+        "process:E-R26",
+        "changepoint:E-B3t"
+      ]
+    },
+    {
+      "process_id": "P16",
+      "reason": "子 Agent 连接中断导致复验未落盘，属环境失败，与业务规则修复无因果",
+      "evidence_refs": [
+        "process:E-RUN3"
+      ]
+    },
+    {
+      "process_id": "P17",
+      "reason": "两个独立闸因服务连接中断未产出，属环境失败",
+      "evidence_refs": [
+        "process:E-META"
+      ]
+    },
+    {
+      "process_id": "P18",
+      "reason": "来源覆盖脚本超时且自身有误判缺陷，属环境失败",
+      "evidence_refs": [
+        "process:E-RUN3"
+      ]
+    }
+  ]
+}

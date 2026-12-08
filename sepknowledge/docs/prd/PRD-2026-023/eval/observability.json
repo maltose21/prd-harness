@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "artifacts": {
+    "prd": {
+      "present": true,
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-023/deliver/final.md",
+      "size": 500839,
+      "reason": "ok",
+      "reason_text": "文件存在且格式可用"
+    },
+    "input": {
+      "present": true,
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-023/eval/original-input.md",
+      "size": 7844,
+      "reason": "ok",
+      "reason_text": "文件存在且格式可用"
+    },
+    "transcript": {
+      "present": false,
+      "path": null,
+      "size": 0,
+      "reason": "not_provided",
+      "reason_text": "未提供路径"
+    },
+    "execution_log": {
+      "present": false,
+      "path": null,
+      "size": 0,
+      "reason": "not_provided",
+      "reason_text": "未提供路径"
+    },
+    "decision_record": {
+      "present": true,
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-023/eval/decision-record.md",
+      "size": 53053,
+      "reason": "ok",
+      "reason_text": "文件存在且格式可用"
+    },
+    "skill_chain": {
+      "present": false,
+      "path": null,
+      "size": 0,
+      "reason": "not_provided",
+      "reason_text": "未提供路径"
+    }
+  },
+  "missing": [
+    "transcript",
+    "execution_log",
+    "skill_chain"
+  ],
+  "layer_status": {
+    "result": "evaluable",
+    "input": "not_evaluable",
+    "decision": "not_evaluable"
+  },
+  "domain_identification": "not_evaluable",
+  "degradation_label": "仅结果层（缺过程数据）",
+  "anti_cheat_notes": [
+    "缺失过程数据时不得从 PRD 正文反推追问/代拍/纠正",
+    "来源与决策记录必须独立于 PM-facing PRD 正文"
+  ],
+  "next_actions": [
+    "补 transcript，避免从 PRD 反推追问和纠正",
+    "补 execution log，记录追问/代拍/纠正",
+    "补 skill-chain record，域识别不能靠猜 PRD 内容"
+  ]
+}

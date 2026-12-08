@@ -1,0 +1,8 @@
+prd_id: PRD-2026-002
+title: 活动商品补库存任务批量化
+phase: extract
+created: 2026-07-02
+repo:
+  primary: jd-sep / fin-point-mall（待架构定位确认）
+one_liner: 现有"单个活动商品设一个补库存时间点"能力，升级为"选日期范围+每日时刻+多活动商品+每日补库存量"的批量创建。
+requirement_nature: 已有能力的批量化扩展（overlay=新增能力）

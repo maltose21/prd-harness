@@ -1,0 +1,299 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-041",
+  "sources": [
+    {
+      "id": "BRD",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/extract/original-input.md",
+      "role": "requirements",
+      "sha256": "6d5543810e5768e68e31a4ec35297e75ee7f963259f7475e6edf1352ba01fab0",
+      "encoding": "utf-8"
+    },
+    {
+      "id": "V1",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/draft/v1.md",
+      "role": "initial",
+      "sha256": "7e110de68ad5fa7d6a825c0b3b82bb48d5c7afa34713ccb5cdbcff20073f4422",
+      "encoding": "utf-8"
+    },
+    {
+      "id": "FINAL",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/deliver/final.md",
+      "role": "final",
+      "sha256": "9f88d275bd4b53c5b2a93b8a4e121cdb9c16b45617b8d82576cf12d1d9d2b74e",
+      "encoding": "utf-8"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-BRD-REQ0",
+      "source_id": "BRD",
+      "locator": {
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "quote": "**用户场景**：用户进入结算页时，如果收货地址是香港澳门，则不可使用福粒（包括锦礼福粒和员工福粒）。"
+    },
+    {
+      "id": "E-BRD-REQ1",
+      "source_id": "BRD",
+      "locator": {
+        "lines": [
+          31,
+          31
+        ]
+      },
+      "quote": "结算下单时，按结算-卡中台-礼品卡链路传【地址】（不区分渠道和终端）："
+    },
+    {
+      "id": "E-BRD-REQ2",
+      "source_id": "BRD",
+      "locator": {
+        "lines": [
+          32,
+          32
+        ]
+      },
+      "quote": "1、对于内部福粒（司龄福粒）、卡券福粒等由礼品卡控品的福粒：识别是港澳地址后，礼品卡直接返回不可用。"
+    },
+    {
+      "id": "E-BRD-REQ3",
+      "source_id": "BRD",
+      "locator": {
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "quote": "2、对于锦礼福粒这类由锦礼控品的福粒：礼品卡调锦礼传地址，锦礼告知是否可以用卡。"
+    },
+    {
+      "id": "E-V1-CP1",
+      "source_id": "V1",
+      "locator": {
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "quote": "| 结算下单、进入结算页查福粒/试算福粒 | 卡中台把结算下传的收货地址透传给下游福粒查询链路（不区分渠道和终端） |"
+    },
+    {
+      "id": "E-V1-CP2",
+      "source_id": "V1",
+      "locator": {
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "quote": "| 收货地址是香港/澳门，礼品卡控品的福粒 | 礼品卡系统识别港澳后判定不可用，卡中台不返回该福粒 |"
+    },
+    {
+      "id": "E-V1-CP3",
+      "source_id": "V1",
+      "locator": {
+        "lines": [
+          29,
+          29
+        ]
+      },
+      "quote": "| 收货地址是香港/澳门，锦礼控品的福粒 | 卡中台下传地址给锦礼，锦礼返回不可用，卡中台不返回该福粒 |"
+    },
+    {
+      "id": "E-V1-CP3-DEP",
+      "source_id": "V1",
+      "locator": {
+        "lines": [
+          51,
+          51
+        ]
+      },
+      "quote": "| 锦礼具备按地址判断锦礼福粒是否可用的能力 | [锦礼] | 下游未就绪则锦礼福粒无法屏蔽 | 下游接口依赖 |"
+    },
+    {
+      "id": "E-FINAL-CP1",
+      "source_id": "FINAL",
+      "locator": {
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "quote": "| 结算下单、进入结算页查福粒/试算福粒 | 卡中台把结算下传的收货地址透传给礼品卡（不区分渠道和终端） |"
+    },
+    {
+      "id": "E-FINAL-CP2",
+      "source_id": "FINAL",
+      "locator": {
+        "lines": [
+          27,
+          27
+        ]
+      },
+      "quote": "| 收货地址是香港/澳门，礼品卡控品的福粒 | 礼品卡系统识别港澳后判定不可用，卡中台不返回该福粒 |"
+    },
+    {
+      "id": "E-FINAL-CP3",
+      "source_id": "FINAL",
+      "locator": {
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "quote": "| 收货地址是香港/澳门，锦礼控品的福粒 | 礼品卡调锦礼传地址，锦礼判定不可用，卡中台不返回该福粒 |"
+    },
+    {
+      "id": "E-FINAL-CP3-DEP",
+      "source_id": "FINAL",
+      "locator": {
+        "lines": [
+          49,
+          49
+        ]
+      },
+      "quote": "| 礼品卡系统具备按地址识别港澳、对礼品卡控品福粒返回不可用、并调锦礼判断锦礼福粒的能力 | [礼品卡系统] | 下游未就绪则卡中台无不可用结果可透传 | 下游接口依赖 |"
+    }
+  ],
+  "requirement_coverage": {
+    "schema": "prd-changepoint-scorer/coverage/v1",
+    "scope": "complete",
+    "inventory_evidence_refs": [
+      "E-BRD-REQ0",
+      "E-BRD-REQ1",
+      "E-BRD-REQ2",
+      "E-BRD-REQ3"
+    ],
+    "requirements": [
+      {
+        "id": "REQ1",
+        "text": "结算下单时按结算-卡中台-礼品卡链路下传收货地址（不区分渠道和终端）",
+        "source_evidence_refs": [
+          "E-BRD-REQ1"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP1"
+        ],
+        "result_evidence_refs": [
+          "E-FINAL-CP1"
+        ],
+        "rationale": "终稿 L26 卡中台把结算下传的收货地址透传给礼品卡（不区分渠道和终端），对应 CP1"
+      },
+      {
+        "id": "REQ2",
+        "text": "礼品卡控品福粒（司龄/卡券等）识别港澳后礼品卡直接返回不可用",
+        "source_evidence_refs": [
+          "E-BRD-REQ2"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP2"
+        ],
+        "result_evidence_refs": [
+          "E-FINAL-CP2"
+        ],
+        "rationale": "终稿 L27 礼品卡系统识别港澳后判定不可用，卡中台不返回该福粒，对应 CP2"
+      },
+      {
+        "id": "REQ3",
+        "text": "锦礼控品福粒由礼品卡调锦礼传地址判不可用",
+        "source_evidence_refs": [
+          "E-BRD-REQ3"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP3"
+        ],
+        "result_evidence_refs": [
+          "E-FINAL-CP3"
+        ],
+        "rationale": "终稿 L28 礼品卡调锦礼传地址，锦礼判定不可用，对应 CP3"
+      }
+    ]
+  },
+  "changepoints": [
+    {
+      "id": "CP1",
+      "title": "下传收货地址给礼品卡（不区分渠道终端）",
+      "status": "correct",
+      "verdict": "human_reviewed",
+      "confidence": "high",
+      "level": "big",
+      "evolution": "once_right",
+      "evidence": "BRD L31 要求结算下单按结算-卡中台-礼品卡链路下传地址；初稿 v1 L27 已写对（透传给下游福粒查询链路），终稿 L26 保持，初稿即正确。",
+      "evidence_refs": [
+        "E-BRD-REQ1",
+        "E-FINAL-CP1"
+      ],
+      "before_evidence_refs": [
+        "E-V1-CP1"
+      ],
+      "after_evidence_refs": [
+        "E-FINAL-CP1"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "对照 BRD 原文、初稿 v1 与终稿 final 逐条核验，断言与所引原文一致",
+        "binding": "ff1f2a55d910e2c1f716e693a7f94f24300de1cc48d0f7f8753f3825838b22a9"
+      }
+    },
+    {
+      "id": "CP2",
+      "title": "礼品卡控品福粒港澳屏蔽（礼品卡判不可用）",
+      "status": "correct",
+      "verdict": "human_reviewed",
+      "confidence": "high",
+      "level": "big",
+      "evolution": "once_right",
+      "evidence": "BRD L32 要求礼品卡控品福粒（司龄/卡券等）由礼品卡识别港澳后直接返回不可用；初稿 v1 L28 已写对，终稿 L27 保持，初稿即正确。",
+      "evidence_refs": [
+        "E-BRD-REQ2",
+        "E-FINAL-CP2"
+      ],
+      "before_evidence_refs": [
+        "E-V1-CP2"
+      ],
+      "after_evidence_refs": [
+        "E-FINAL-CP2"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "对照 BRD 原文、初稿 v1 与终稿 final 逐条核验，断言与所引原文一致",
+        "binding": "3997c5226c21c0e693e57197697ba5fb98ab43a656eabae54876c117f039dd0d"
+      }
+    },
+    {
+      "id": "CP3",
+      "title": "锦礼控品福粒归口（礼品卡调锦礼，卡中台不直连锦礼）",
+      "status": "correct",
+      "verdict": "human_reviewed",
+      "confidence": "high",
+      "level": "big",
+      "evolution": "fixed_later",
+      "repair_group": "jinli-ownership",
+      "evidence": "BRD L33 要求锦礼控品福粒由礼品卡调锦礼传地址判不可用。初稿 v1 L29 错写成卡中台下传地址给锦礼（归口错、卡中台直连锦礼），L51 依赖清单把锦礼当卡中台直接下游，均错；终稿 L28 改为礼品卡调锦礼、L49 依赖改对为礼品卡系统调锦礼。",
+      "evidence_refs": [
+        "E-BRD-REQ3",
+        "E-V1-CP3",
+        "E-FINAL-CP3"
+      ],
+      "before_evidence_refs": [
+        "E-V1-CP3",
+        "E-V1-CP3-DEP"
+      ],
+      "after_evidence_refs": [
+        "E-FINAL-CP3",
+        "E-FINAL-CP3-DEP"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "对照 BRD 原文、初稿 v1 与终稿 final 逐条核验，断言与所引原文一致",
+        "binding": "066e56bc001325e517369c16faad0ddfd508083a0f9222ec7696496a6c6c062a"
+      }
+    }
+  ]
+}

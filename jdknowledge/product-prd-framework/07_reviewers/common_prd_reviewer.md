@@ -8,13 +8,13 @@
 - 本次需求提纯记录、能力路由结果和命中的域包。
 - `capability-map/capability-index.yaml`。
 - `product-prd-framework/PM_AGENT.md`。
-- `product-prd-framework/06_prd_templates/main_prd_template.md`。
+- `product-prd-framework/06_prd_templates/prd-by-type.md`。
 
 ## 审查顺序
 
 1. 先读需求目标、做什么、不做什么，确认范围是否闭合。
 2. 再读能力路由，确认主域、辅助域、主责模块、辅助模块和阻塞模块是否写清。
-3. 再读 `Claim Ledger`，确认每个关键结论都有 `claim_id/source/confidence/human_confirm_required`，且 `derived_claim` 填了 `reasoning_note/counterexample_check`。
+3. 再读本需求 `process/` 的来源、逐字摘录和决策记录，确认每个关键结论可追溯；项目需要 Claim Ledger 时，核对其 `claim_id/source/confidence/human_confirm_required`，且 `derived_claim` 填了 `reasoning_note/counterexample_check`。
 4. 再读业务规则，确认每个关键结论都有来源类型，且未把类比或推断写成事实。
 5. 再读异常、逆向、任务、对账、展示和确认点，确认没有只写 happy path。
 6. 最后读全文语言，删除 PM 版不该出现的技术实现表达。
@@ -25,7 +25,7 @@
 
 - 范围不闭合：没有明确本期做什么、不做什么、谁受影响。
 - 路由缺失：没有写主域、辅助域、主责模块、辅助模块和调用链。
-- Claim Ledger 缺失：PRD 没有结构化 `Claim Ledger`，或关键结论没有对应 `claim_id`。
+- 过程证据缺失：`process/` 没有关键结论的来源或决策记录；项目明确采用 Claim Ledger 时，关键结论没有对应 `claim_id`。不得仅因正文缺少 Claim Ledger 阻塞。
 - 推导不可审：`derived_claim` 没有 `reasoning_note` 或 `counterexample_check`。
 - 来源缺失：关键规则、字段、口径、状态、金额、时间、权限没有来源类型。
 - 阻塞仓未标出：涉及 `asset`、`asset-shop` 却没有明确 `BLOCKED`。
@@ -84,7 +84,7 @@
 - 无阻塞问题。
 - 重要问题均有明确修改建议。
 - PRD 能从业务动作路由到模块集合和调用链。
-- 关键业务规则可追到域包、能力地图或 system facts，并已在 `Claim Ledger` 中记录来源、置信度和确认状态。
+- 关键业务规则可追到本需求 `process/` 记录的域包、能力地图或 system facts，并留存来源、原话和确认状态；采用 Claim Ledger 的项目同时记录置信度。
 
 ## 正文重复与关键规则覆盖
 

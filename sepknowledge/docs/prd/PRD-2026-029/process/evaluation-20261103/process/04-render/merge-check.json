@@ -1,0 +1,12 @@
+{
+  "source_product_net": -15,
+  "source_process_deduction": 61.0,
+  "net_efficiency_reference": -76.0,
+  "all_human_reviewed": false,
+  "business_big_count": 1,
+  "rule_evolution_counts": {
+    "once_right": 11,
+    "fixed_later": 1
+  },
+  "old_reports_reused": false
+}

@@ -1,0 +1,7 @@
+origin/release:fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java:46:    private BigDecimal refundAmount;
+origin/release:fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java:135:    public BigDecimal getRefundAmount() {
+origin/release:fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java:136:        return refundAmount;
+origin/release:fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java:139:    public void setRefundAmount(BigDecimal refundAmount) {
+origin/release:fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java:140:        this.refundAmount = refundAmount;
+origin/release:fin-pointmall-common/src/main/java/com/jd/fin/pointmall/enums/TaskTypeEnum.java:76:    REFUND_AMOUNT(16, "退款任务", "refundAmountHandler", "refundAmountTask" , 4 , 0 ),
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/sep/enums/TaskTypeEnum.java:75:    REFUND_AMOUNT(16, "退款任务", "refundAmountHandler", "refundAmountTask" , 4 , 0 ),

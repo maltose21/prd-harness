@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.1",
+  "scope": {
+    "topic": "积分兑换订单写地址经纬度 PRD 生成",
+    "coverage": "partial",
+    "gaps": [
+      "发布走错平台（dongcli→joyspace）发生在冻结范围 L1460 之后的另一会话，未纳入本报告的对话计数与纠错统计"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S-orig",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/extract/original-input.md",
+      "sha256": "9921fcf7f4bb8c97c33de9190aa265baeaa8fb6b134375ab990260c85a803cb8",
+      "kind": "artifact",
+      "scope": "原始需求，已冻结"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S-orig",
+      "locator": {
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "quote": "- R1：积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML。当前订单 XML 只写省市区县 + 详细地址，没有经纬度。"
+    },
+    {
+      "id": "E2",
+      "source_id": "S-orig",
+      "locator": {
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "quote": "- 范围：所有积分商城兑换订单都写经纬度，不只 PLUS 兑换（提单页是积分通用能力）。"
+    }
+  ],
+  "events": [
+    {
+      "id": "C1",
+      "kind": "correction",
+      "before": "按 jdknowledge(京豆) 流程做，域归属判错",
+      "signal": "用户纠正：这是积分商城需求，用 sepknowledge",
+      "resolution": "改用 sepknowledge 流程重建 PRD",
+      "status": "verified",
+      "evidence_ids": [
+        "E1"
+      ],
+      "result_evidence_ids": [
+        "E1"
+      ],
+      "root_cause": {
+        "label": "按代码仓判域而非按业务域",
+        "certainty": "supported",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "disposition": "F1"
+    },
+    {
+      "id": "C2",
+      "kind": "scope_change",
+      "before": "范围写全量覆盖、照常下单、地址中台单源",
+      "signal": "方案变更：查不到拦截、GIS兜底、店铺-skuid配置",
+      "resolution": "v4 三处同步改",
+      "status": "verified",
+      "evidence_ids": [
+        "E2"
+      ],
+      "result_evidence_ids": [
+        "E2"
+      ],
+      "root_cause": {
+        "label": "需求本身变化",
+        "certainty": "supported",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      "disposition": "F2"
+    }
+  ],
+  "actions": [
+    {
+      "id": "F1",
+      "event_ids": [
+        "C1"
+      ],
+      "category": "workflow",
+      "status": "candidate",
+      "content": "接需求先判业务域不判代码仓：兑换/下单/地址组件/VTP卡券 → sepknowledge；余额/返豆/扣豆/账本 → jdknowledge",
+      "applies_when": "看到涉及 fin-point-mall/jd-sep 等两库重叠仓的需求",
+      "exceptions": "已明确业务域归属时按明确归属",
+      "target": {
+        "path": null,
+        "mode": "unresolved",
+        "section": "域归属判据",
+        "rationale": "方法规则不入产品知识库；已存 Claude memory"
+      },
+      "comparison": {
+        "state": "not_checked",
+        "evidence_ids": [],
+        "note": "方法规则无需查业务知识库"
+      },
+      "evidence_ids": [
+        "E1"
+      ],
+      "checks": [
+        {
+          "given": "需求通篇兑换/订单xml/地址组件语言",
+          "expect": "判 sepknowledge 不判 jdknowledge"
+        }
+      ],
+      "disposition_reason": "方法建议，已存 memory，未写知识库"
+    },
+    {
+      "id": "F2",
+      "event_ids": [
+        "C2"
+      ],
+      "category": "workflow",
+      "status": "candidate",
+      "content": "写全量/所有范围声明前，先查知识库反向边界（仅X才需要的规则）",
+      "applies_when": "范围声明含全量/所有/一律",
+      "exceptions": "已核实无反向边界时",
+      "target": {
+        "path": null,
+        "mode": "unresolved",
+        "section": "范围边界核验",
+        "rationale": "方法规则不入产品知识库"
+      },
+      "comparison": {
+        "state": "not_checked",
+        "evidence_ids": [],
+        "note": "方法规则"
+      },
+      "evidence_ids": [
+        "E2"
+      ],
+      "checks": [
+        {
+          "given": "范围写全量覆盖",
+          "expect": "先查 deliveryMode/needAddress 类边界再定"
+        }
+      ],
+      "disposition_reason": "方法建议，不写业务知识库"
+    }
+  ]
+}

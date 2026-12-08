@@ -1,0 +1,32 @@
+{
+  "prd_id": "PRD-2026-038-exchange-billno-unify",
+  "version": 1,
+  "需求成立性四问": [
+    {
+      "问": "该能力是否已有现成接口（含其他端在用）",
+      "结论": "不需要新接口。「业务单号1」是调积分接口时已有的入参字段，积分扣减/发放/回滚接口（京豆账本经积分门面）现成可用。问题不在缺接口，而在调用方各链路传的值格式不统一。",
+      "取证": "jd-sep 侧 ScoreAdapterNewSupplier / JdGreenScoreServiceImpl / SendJingBeanHandler 等多处均已在调用积分接口时传入 businessBill1；京豆账本 jingbean-core 的 TransactionDetail 落库该字段。file: jd-sep-service/.../ScoreAdapterNewSupplier.java:369、SendJingBeanHandler.java:128；jingbean-core/.../JPeasEntity.java:33",
+      "已取证": true
+    },
+    {
+      "问": "调用方能否直接调、不经本方",
+      "结论": "本方（积分商城 jd-sep + fin-point-mall）就是调用方，业务单号1 由本方各链路在调积分接口时自己传。不存在「别人来取」的中间层假设，改造点就在本方传值逻辑。",
+      "取证": "businessBill1 赋值点位于积分商城两仓：jd-sep（ScoreAdapterNewSupplier、JdGreenScoreServiceImpl、SendJingBeanHandler）与 fin-point-mall（ScoreParamConverter 扣减已传、回滚赋值被注释不传）。",
+      "已取证": true
+    },
+    {
+      "问": "本方代码零引用是否等于必须新接",
+      "结论": "不适用。不是新接能力，是改现有传值口径。",
+      "取证": "—",
+      "已取证": true
+    },
+    {
+      "问": "页面侧归谁",
+      "结论": "「用户积分流水」展示页归积分中台（jpos 后台，newadmin.jpos 仓），只读展示京豆交易明细的 businessBill1 字段。值由调用方（jd-sep / fin-point-mall）写入，页面本身不产出口径。改造点在本方传值；页面无需改，页面文案/展示不进本方需求范围。",
+      "取证": "newadmin.jpos 仓 TransactionDetailsVo.java 含 businessBill1 字段；页面 vm 表头含「业务单号1」列。file: newadmin.jpos/.../TransactionDetailsVo.java、.../bean_list_detail_table.vm:19",
+      "已取证": true
+    }
+  ],
+  "结论": "需求成立：本方（积分商城 jd-sep 与 fin-point-mall）需要改造——统一调积分接口时「业务单号1」的传值口径为兑换单号（exchangeid）格式。fin-point-mall 扣减已传 exchangeId_ 前缀兑换单号，但回滚不传业务单号1（赋值被注释），属同源缺陷，一并纳入。",
+  "shape": "feature"
+}

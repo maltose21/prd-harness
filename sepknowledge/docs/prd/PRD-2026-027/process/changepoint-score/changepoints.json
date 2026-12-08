@@ -1,0 +1,27 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-027",
+  "final_path": "deliver/final.md",
+  "first_path": "process/01-collect/initial-v1.0.md",
+  "changepoints": [
+    {
+      "id":"CP1","title":"通下提单按SKU传不定位门店标识","level":"big","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high",
+      "evidence":"原会话3行需求1给字段和SKU库存粒度；完整初稿§2.1已要求不定位门店、按SKU传、新老覆盖；当前§2保留该核心改造。核心需求识别正确，不等于初稿已清晰或外部已经实现。",
+      "rules":[
+        {"id":"CP1-R1","title":"在对应SKU的库存入参传字段","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"原会话3行：入参构造库存数据，从sku维度传入；初稿§2.1传入时机与商品关联；当前§2主句明确对应SKU库存入参。"},
+        {"id":"CP1-R2","title":"明确传不允许定位门店的false值","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"medium","evidence":"初稿§2.1字段表要求明确不允许定位门店，false为拟值；当前§2固定canLocateQqdSite=false。两版没有相反取值或缺失不定位要求，具体产品值强化不凭字面变更判初稿错；载体/外部消费仍需联调。"},
+        {"id":"CP1-R3","title":"不按是否可能转秒送筛选","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"初稿§2.1明确不按是否命中秒送规则筛选；当前§2第三条不判断商品是否会转秒送，与全量传标目标一致。"},
+        {"id":"CP1-R4","title":"新老两条通下链路都传","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"初稿§1明确老jd-sep/新fin-point-mall均覆盖；当前§2第三条保持；delivery-revision-20261029.md 27–31行核两构造。只判覆盖要求正确，不声称已改代码。"},
+        {"id":"CP1-R5","title":"包含自营POP ERP零元指定价订单","level":"rule","status":"correct","evolution":"pm_added","verdict":"ai_initial","confidence":"high","evidence":"原会话3行未明列四种订单；1391行首次明确自营、poperp、0元、指定价格；当前§2第一条全部覆盖。按输入后补，不扣初稿漏。"},
+        {"id":"CP1-R6","title":"全部业务组适用不按组过滤","level":"rule","status":"correct","evolution":"pm_added","verdict":"ai_initial","confidence":"high","evidence":"原会话3行未明确所有业务组；1391行首次说所有业务组支持、不做过滤；当前§2第二条和§4全量切换落实。不是用户推翻已给定论。"},
+        {"id":"CP1-R7","title":"不按金额或定价方式过滤","level":"rule","status":"correct","evolution":"pm_added","verdict":"ai_initial","confidence":"high","evidence":"1391行通过0元、指定价格及不做过滤补全覆盖；当前§2第二条明确订单金额/定价不做筛选。原始输入未明列，后补计0而非AI漏。"},
+        {"id":"CP1-R8","title":"库存实际不定位并继续普通配送","level":"rule","status":"needs_human","verdict":"ai_initial","confidence":"medium","evidence":"当前§2末句及§3第二条给期望效果；knowledge-context-20261027.md及当前§4说明字段载体/实际消费环节仍需通下库存联调；本机SDK零命中不证明不支持。尚缺库存契约和历史卡单联调结果，不能判实现已生效。"},
+        {"id":"CP1-R9","title":"初稿要求同次提单覆盖其他SKU","level":"rule","status":"redundant","verdict":"ai_initial","confidence":"high","evidence":"完整初稿§2.1要求不能漏同次提单其他SKU，验收§4第2条再次列多SKU；原会话1292行用户质疑后，delivery-revision-20261029.md 29–31行核本次两构造一单一品，v1.1/v1.2删除。只扣这条业务假设一次，验收镜像不再单扣。"}
+      ]
+    },
+    {
+      "id":"CP2","title":"初稿额外加入结果异常和存量处置","level":"big","status":"redundant","verdict":"ai_initial","confidence":"high",
+      "evidence":"完整初稿§2.2加入明确未成单/结果未知/028引用和存量客服不重推；v1.1仍保留结果异常。原始输入3行分成需求1字段和需求2结果确认，1391行用户明确027只必传、其他通下问题另一个PRD描述；v1.2删该额外处置块。此处只判其在027多余，不判028方案对错；不要求补回删除内容。"
+    }
+  ]
+}

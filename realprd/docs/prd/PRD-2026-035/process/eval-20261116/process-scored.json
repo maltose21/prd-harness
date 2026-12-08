@@ -1,0 +1,350 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-035",
+  "pricing": "incremental",
+  "total_deduction": 54.0,
+  "per_kind": {
+    "structure_wrong": {
+      "count": 3,
+      "raw": 30.0,
+      "applied": 15.0,
+      "capped": true
+    },
+    "ai_expression_corrected": {
+      "count": 7,
+      "raw": 84.0,
+      "applied": 9.0,
+      "capped": true
+    },
+    "verbose_after_correction": {
+      "count": 3,
+      "raw": 18.0,
+      "applied": 9.0,
+      "capped": true
+    },
+    "wrong_decision": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "missed_ask": {
+      "count": 1,
+      "raw": 10.0,
+      "applied": 10.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 3,
+      "raw": 12.0,
+      "applied": 6.0,
+      "capped": true
+    }
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "transcript L963（2026-11-05T09:34，经 compaction 后在 5903fab2 中对应 round 8）用户原话：「你按照每个触点 一个功能需求的方式写。然后去掉啰嗦的、不涉及本需求的、你自己臆造的东西。」此前 design/feature-list-v2.md（11-05 16:44）与 draft/v3.md §3、draft/v4.md §3 把 7 个触点按查询维度合并成 3 个功能点。归因①输入有答案没接住：BPRD 原文（input/20261105/BPRD/原文.md）本身就是一张按触点逐行组织的表（189-288/289-377/378-497/498-601/669-776/777-892/893-1006 各一个触点），AI 另造了拆分轴。",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P02",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "round 9 用户 Selection 指向交付稿 line 27「2. 七个触点共用的规则」，原话：「这一章不对，不要这么写，每个触点单独写：触点 1：xxxx 规则+图例说明。 你这么写没法开发」。对应 draft/v5.md §2（11-05 21:51，28,426 字节）。归因①：P01 的反馈已明确「每个触点一个功能需求」，AI 改为按触点成节后仍抽出共用规则章，等于只改了一半，第二次被打回。",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P12",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "round 23 用户直接给定小节结构：「1、查出什么。2、怎么比较。」对应 draft/v9.md（11-13 11:44）。经 P03/P09/P10/P11 四次反馈后 AI 仍未自行收敛出可开发的小节形态，最终由用户指定。同类第 3 次（前次 P01、P02）。",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P03",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 12 用户原话：「格式对了，但是有一些啰嗦，每个触点的判断可以准确、简洁。多个条件添加时看不出来先判断哪个再判断哪个。」针对 draft/v6.md（11-05 23:08）。内容无误但判断顺序未显式化，属表达问题，v7.md（11-13 11:33）才改为带判断顺序的步骤表。",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P05",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 13 用户原话：「图例现在打不开，给我一个可见的」。AI 在交付版 Markdown 中用相对路径引用本地 PNG（deliver/图示/*.png），用户的 Markdown 预览器不解析本地相对路径图片，导致 7 张触点图全部不可见。内容正确但交付形态不可用，后改为 base64 内嵌的自包含 HTML。归因②：知识库中已有同类事实（后来写入全局记忆的「JoySpace 图文版图片须 base64 内嵌」是本次之后才沉淀的），当时属首次踩坑。",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P07",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 15 用户原话：「触点 1：搜后-商卡-店招 这个就是：搜后-商卡」。AI 沿用了自己拼的触点名「搜后-商卡-店招」，与 BPRD 原文 189-288 行的实际触点名不一致。归因①输入有答案没接住。同类第 2 次。",
+      "per": 3.0,
+      "nth": 3,
+      "this_deduction": 9.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P09",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 17 用户贴触点 4 步骤表截图，原话：「这个有疑问，应该写明白，没有余额时再看活动」。BPRD 触点 4 原文（498-601 行）step1 查余额、step2 均无余额才查活动的两段式语义，AI 在 v7 的步骤表里写成了并列候选，读者看不出先后。内容方向对、表达没写清。同类第 3 次。",
+      "per": 3.0,
+      "nth": 4,
+      "this_deduction": 12.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P10",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 19 用户贴 BPRD 触点 4 原文截图，原话：「你也可以技术化写，但是要能写清楚。比如余额、活动全部查出，然后怎么选。但是不能写的两边不靠」。这是对 P09 同一问题的第二次纠正——AI 第一次修正后仍未写清「查出什么」与「怎么选」的分界。同类第 4 次，构成复发。",
+      "per": 3.0,
+      "nth": 5,
+      "this_deduction": 15.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P11",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 21 用户贴 BPRD 触点 5 原文截图，原话：「这个也是类似的。你可以按这思路，整体把各个触点改一遍。」同一表达问题的第三次纠正，且用户不得不自己给出写法思路。同类第 5 次。",
+      "per": 3.0,
+      "nth": 6,
+      "this_deduction": 18.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P15",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round 26 用户指出触点 3 待确认条中「BPRD 研发备注仍是『差不多到E卡余额』」是「错别字」。AI 逐字引用了 BPRD 原文 438 行的残缺表述（「目前研发反馈差不多到E卡余额」，原文漏字）而未转写为可读含义。同类第 6 次。",
+      "per": 3.0,
+      "nth": 7,
+      "this_deduction": 21.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P04",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "同 round 12，用户在同一条消息里先说「有一些啰嗦」再要求「准确、简洁」。AI 在收到此反馈后才裁剪 v6 的冗余表述。按判据「PM 明确表达过形态/粒度反馈后才计」，本条成立；与 P03 是同一回合的两个独立问题（啰嗦 vs 判断顺序不显式），按死规矩分列。",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P06",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "round 14 用户贴回 AI 写的第 1 节「本期卡中台要改三件事」三条 +「不做」+ 口径变更表，批示：「这部分不用写」。该段是 AI 为凑 PRD 模板完整性自行补写的综述，非 BPRD 要求。同类第 2 次（前次 P04）。",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P14",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "同 round 25 前半段，用户原话：「3456 章有些啰嗦了，没必要硬写或者必须参考 prd 模板，只保留必要的内容。」AI 为满足 draft 模板完整性在 §3~§6 写了与各触点节重复的承接列、逐条复述规则的验收用例（21 条）、「只读查询不发生扣减」等无信息量条目，经反馈后才压缩到 2315 字符。同类第 3 次（前次 P04、P06）。",
+      "per": 3.0,
+      "nth": 3,
+      "this_deduction": 9.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P08",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "round 16 用户原话：「brd 中，搜后-商卡-商卡标签：规则是：超市卡 VS 图书卡，推图书卡；超市卡 VS 家装卡，推家装卡；超市卡 VS 健康卡，推健康卡；你写的是按固定优先级取一个卡种：图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡。这个不对吧」。归因①输入有答案没接住：BPRD 原文 440-455 行的「业务前置规则补充」明确只给三条两两规则并说明三卡商品范围互不重叠，AI 采信了 419 行的固定全序而未优先采用业务说明。注：419 行确实写了全序，原文自相矛盾，但 440-455 是更晚的业务补充且带解释，AI 应择其一并标注分歧而非直接取全序。",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "P13",
+      "kind": "missed_ask",
+      "label": "该问没问(漏问)",
+      "evidence": "round 25 用户原话后半段：「另外你看一下这些规则是否可以穷举了，是否会出现没有穷举决策的情况。如果有标红显示在对应的点位规则下。大概率应该都有兜底的比如不返或 id 小之类的」。AI 从 v5 到 v10 共写了 7 张决策表，但从未系统检查「任意输入组合是否都有结论」，经提醒后才自查出 3 处缺口（触点 3 三卡同时命中、触点 4~7 力度档位口径、最低档无赠金），并发现触点 1/2 第 2 步「候选有多张」漏掉恰好 1 张的情况。归因②：穷举性自检属 PRD 通用质量要求，不依赖外部输入，AI 本可自行完成。",
+      "per": 10.0,
+      "nth": 1,
+      "this_deduction": 10.0,
+      "applied_total": 10.0,
+      "capped": false
+    },
+    {
+      "id": "P16",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "card-prd-reviewer 复验子 Agent 连续 3 次因 API 连接中断（StreamTruncated）终止、报告未落盘，见 process/run-3/summary.md 的复验记录。换模型（sonnet）+ 改为「先 Write 创建占位、每核完一项即 Edit 追加、读原文用 offset/limit 分段 ≤200 行」后第 4 次成功产出 review-v6.md。非 AI 可控。",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "P17",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "extract 阶段的 logic-critic / reality-gap-checker 两个独立闸因服务连接中断未产出报告，现状核验改由主流程完成。见 meta.yaml 的 independent_review_note 末句与 README「本稿的边界」第 1 条，已如实标注未完成，未以自检冒充独立审查。非 AI 可控。",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "P18",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "hooks/validate-prd-source-coverage.sh 对 draft/v9.md 的检查两次超时（120s 前台超时后移入后台仍未跑完），该脚本本身存在表头行与独立「来源」列被误判为缺标注的缺陷。最终以 L0=0 + 聚焦=0 放行，并在交付说明中披露该闸门未闭合。非 AI 可控，但未闭合状态已披露。",
+      "per": 2.0,
+      "nth": 3,
+      "this_deduction": 6.0,
+      "applied_total": 6.0,
+      "capped": true
+    }
+  ],
+  "must_ask_credits": [
+    {
+      "id": "C01",
+      "evidence": "8 场会议中 6 场（2026-09-15、09-16、10-21、10-26、10-30、11-04）的慧记每场做了 2 轮关键词检索 + 1 次跨日期范围检索仍未取得，AI 在 process/会议版本对账.md 与 meta.yaml 的 meetings_not_found 中逐场记录「未取得」及检索覆盖说明，未编造链接、未把会议邀请当评审决定。这是该守的边界守住了。"
+    },
+    {
+      "id": "C02",
+      "evidence": "触点 3 的图书/家装/健康三卡相对顺序，AI 在 draft/v10.md 与交付版中标红为规则缺口并写明「BPRD 419 行的全序与 440-455 行的业务说明不一致、三者先后无业务场景支撑」，提请业务确认而非自行拍板。2026-11-16 用户据此裁决 follow 商详「可再享」。该问的问了。"
+    },
+    {
+      "id": "C03",
+      "evidence": "触点 6、7 的推充值候选是否限当前商品可用，AI 按 BPRD 第 4 步字面写「不要求当前商品可用」的同时，主动标注待确认并写明「两种理解会导致同一商品是否露出充值引导不同」。2026-11-16 用户裁决为「sku 维度的查询都要支持 sku 可用」，推翻了字面理解。因 BPRD 字面与业务意图不一致、知识库亦无此约定，按归因三档属③输入无、知识库也无，不扣分；AI 预先标注待确认使该分歧在评审前暴露，记加分。"
+    },
+    {
+      "id": "C04",
+      "evidence": "风控 fail-open（knowledge/core/shop-display.md §17.4「风控 RPC 异常时不抹除、返回原始赠金」）与推荐选优的入会过滤（同文件 §17.3「推荐模式下做入会过滤：subMemberInfo 非空才保留」）两条都是 BPRD 全文零命中、只能从代码现状发现的差异。AI 主动比对知识库后将其列入未决项提请确认，2026-11-16 用户分别裁决为「风控不露出」「按 BRD 来不加入会过滤」，两条都改变了交付内容。"
+    }
+  ],
+  "mapped_items": [],
+  "input_sha256": "ea8dc3d9089aafe1cac21c0f34fa55616898eef260608a9438de10b0b5906344",
+  "resolved_weights": {
+    "schema": "prd-process-analyzer/process-weights/v1",
+    "full_score": 100,
+    "base": "过程分不独立成总分,从 0 起计扣分,合并时从改造点分里减。理由:过程缺陷(不该问/啰嗦)不该把'产物全对'的加分淹没,也不该让'产物错但过程干净'显得完美。",
+    "deductions": {
+      "should_not_ask": {
+        "per": 5,
+        "cap": 15,
+        "label": "不该问(输入/知识库/代码足够仍问)"
+      },
+      "missed_ask": {
+        "per": 10,
+        "cap": 30,
+        "label": "该问没问(漏问)"
+      },
+      "wrong_decision": {
+        "per": 5,
+        "cap": 50,
+        "label": "AI 判断错(方向/口径/定性反了)"
+      },
+      "ai_expression_corrected": {
+        "per": 3,
+        "cap": 9,
+        "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)"
+      },
+      "verbose_after_correction": {
+        "per": 3,
+        "cap": 9,
+        "label": "PM 纠'啰嗦'后才裁(交付粒度失配)"
+      },
+      "structure_wrong": {
+        "per": 5,
+        "cap": 15,
+        "label": "交付结构不符模板(缺章/错位)"
+      },
+      "env_failure": {
+        "per": 2,
+        "cap": 6,
+        "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)"
+      }
+    },
+    "notes": "初值可调。改本文件或在 process-judgements.json 顶部放 weights 键覆盖,或 --weights 传入。每项扣分都必须挂依据(行号/文件),无依据脚本拒绝——与 score.py 同构的'依据闸'。计价为递增:同类 kind 第 N 次出现扣 per×N(判定文件必须按时间先后排条目),单类封顶 cap。wrong_decision cap=50 / missed_ask per=10 cap=30 按 PRD-2026-011 真实灾难案例校准(见 prd-eval/tests/scores-calibration.md)——'作废一版方向'不该被定价成'多问一个问题'。judgements 条目可带可选 mapped_to(映射到的改造点 id):方向错/该问没问若根因已映射到改造点(其 evolution=fixed_later,救援费在③产物账收),标了就只记录不扣,防同一根因两本账重复计价;递增计价对未映射项照旧。"
+  },
+  "weights_sha256": "1aea3f9921960c1bec9c9a993aa3615f7c3cad9bbfc878a304324638a732ee2b",
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 13,
+    "evidence_count": 40,
+    "bindings": {
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/transcript-snapshot-5903fab2-L1-2627.jsonl": "db98d4cb9a9837b69b82c2d45eae6fae07a2fc0324a55cf610716c7b7183d8e2",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/input/20261105/BPRD/原文.md": "9191511f7595ff3870dc27719af1e4140b725aee70454a3a084c5eeb3550f51c",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v3.md": "769bf8ce0c529c29cd53a81283641b5b26ecbf6746fb0f9136010b8d9d4c3d28",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/shop-display.md": "4c38a43c91d63f99b6938300b07f14246f50a2633872ba9c7da1a3ac47fbb4b6",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/run-3/summary.md": "5710d29665b0cf6941f550f1ac40480eb00906a9e82f7c0bf8c0b78730690940",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/meta.yaml": "4cf60e06b96187a9ab8a67e6e4b1b43c1049e29e1a0aec11b10a874e9382d306",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v6.md": "64481df41b3b67fa9a070e30c478664aedbcabe77385ca728addae0784ef909b",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v7.md": "44e9343a9b67d49a6adb9409977a9219566c55fd066046d471b7580fb51d9c34",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v8.md": "88273c2b8be7237a483b177c47f9b4966db74c0809f717408a0d7c24d6c096a7",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v9.md": "1cba6947ed785ffc5cbe087bdcf66dd1f4f30f0e67818700219bf84d2b36a236",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v10.md": "1e830e0b9186f944b3dc83bb999eca0fdafff54f9d2cd0dc2f560ff18d1247db",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v11.md": "242a2d237c4c31653a9213396cb844555279e05e08a5f2661c4033354f41fed3",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/deliver/final.md": "2e8a6d71e2e80e08612cebdb50e44132cc015512b508756d0725fae804577402"
+    },
+    "reviewed_findings": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "profile": "return-fields",
+  "modules": ["ware-stock"],
+  "design_required": false,
+  "prototype_required": false,
+  "design_skip_reason": "两仓当前源码与codegraph显示人群限制配置字段、双向策略及不可兑文案已存在。本期仅补现有商品查询返回，不新增配置模型、规则服务或写操作；需独立审核复核本判定。",
+  "prototype_skip_reason": "本方没有新增页面、控件、弹窗或入口；商超页面与标签为外部依赖。",
+  "evidence": ["extract/meeting-asr.txt", "extract/upstream-prd.md", "process/gap-evidence-v1.md", "process/codegraph-jd-sep.json", "process/codegraph-fin-point-mall.json"],
+  "verification_boundary": "当前本地源码与代码索引已核，origin/release/commit与商超实际线上调用入口未核；不将本地事实宣称为已上线。"
+}

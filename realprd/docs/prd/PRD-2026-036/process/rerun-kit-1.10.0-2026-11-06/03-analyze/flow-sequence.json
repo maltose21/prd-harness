@@ -1,0 +1,497 @@
+{
+  "skill_sequence": [
+    {
+      "line": 14,
+      "timestamp": "2026-10-27T10:14:37.335000+00:00",
+      "kind": "Agent",
+      "name": "Explore",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: 400 __ZERO_NON_RETRYABLE_LLM_PROXY_ERROR_v1__{\"code\":\"ZERO_ROUTER",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 37,
+      "timestamp": "2026-10-27T10:18:35.098000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": false,
+      "error": "<tool_use_error>Unknown skill: card-extract-pipeline</tool_use_error>",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 62,
+      "timestamp": "2026-10-27T10:20:27.031000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 63,
+      "timestamp": "2026-10-27T10:20:27.309000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 416,
+      "timestamp": "2026-10-27T12:34:09.255000+00:00",
+      "kind": "Skill",
+      "name": "card-solution-reviewer",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 424,
+      "timestamp": "2026-10-27T12:37:40.698000+00:00",
+      "kind": "Skill",
+      "name": "card-prd-writer",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 439,
+      "timestamp": "2026-10-27T12:38:09.643000+00:00",
+      "kind": "Skill",
+      "name": "card-draft-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 441,
+      "timestamp": "2026-10-27T12:38:20.961000+00:00",
+      "kind": "Skill",
+      "name": "card-knowledge-loader",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 523,
+      "timestamp": "2026-10-27T12:44:34.990000+00:00",
+      "kind": "Skill",
+      "name": "neat-freak",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 554,
+      "timestamp": "2026-10-27T12:53:34.953000+00:00",
+      "kind": "Skill",
+      "name": "neat-freak",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 604,
+      "timestamp": "2026-10-27T13:56:49.561000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 606,
+      "timestamp": "2026-10-27T13:57:42.649000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 651,
+      "timestamp": "2026-10-27T14:07:33.682000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 666,
+      "timestamp": "2026-10-27T14:08:48.998000+00:00",
+      "kind": "Skill",
+      "name": "card-knowledge-loader",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 788,
+      "timestamp": "2026-10-27T14:16:23.498000+00:00",
+      "kind": "Skill",
+      "name": "neat-freak",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 797,
+      "timestamp": "2026-10-27T14:21:26.023000+00:00",
+      "kind": "Skill",
+      "name": "card-knowledge-loader",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 825,
+      "timestamp": "2026-10-27T14:25:40.516000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 828,
+      "timestamp": "2026-10-27T14:25:49.897000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 875,
+      "timestamp": "2026-10-28T07:45:41.100000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 898,
+      "timestamp": "2026-10-28T07:46:21.877000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 903,
+      "timestamp": "2026-10-28T07:46:30.602000+00:00",
+      "kind": "Skill",
+      "name": "card-knowledge-loader",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 998,
+      "timestamp": "2026-10-28T07:52:17.971000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1011,
+      "timestamp": "2026-10-28T07:52:43.911000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1049,
+      "timestamp": "2026-10-28T07:59:51.221000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": true,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1050,
+      "timestamp": "2026-10-28T08:00:06.734000+00:00",
+      "kind": "Skill",
+      "name": "card-extract-pipeline",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1078,
+      "timestamp": "2026-10-28T08:00:59.005000+00:00",
+      "kind": "Skill",
+      "name": "card-knowledge-loader",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1297,
+      "timestamp": "2026-10-29T07:22:48.331000+00:00",
+      "kind": "Skill",
+      "name": "card-prd-writer",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1307,
+      "timestamp": "2026-10-29T07:25:25.603000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1321,
+      "timestamp": "2026-10-29T07:28:45.274000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": true,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1322,
+      "timestamp": "2026-10-29T07:29:12.511000+00:00",
+      "kind": "Skill",
+      "name": "card-prd-writer",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1420,
+      "timestamp": "2026-10-30T03:24:31.147000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": false,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1428,
+      "timestamp": "2026-10-30T03:26:15.526000+00:00",
+      "kind": "Agent",
+      "name": "general-purpose",
+      "ok": true,
+      "error": "Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    },
+    {
+      "line": 1429,
+      "timestamp": "2026-10-30T03:26:23.897000+00:00",
+      "kind": "Skill",
+      "name": "card-prd-reviewer",
+      "ok": true,
+      "error": null,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl"
+    }
+  ],
+  "skill_stats": {
+    "card-extract-pipeline": {
+      "calls": 7,
+      "ok": 6,
+      "fail": 1,
+      "unknown": 0,
+      "success_rate": 0.86
+    },
+    "card-knowledge-loader": {
+      "calls": 5,
+      "ok": 5,
+      "fail": 0,
+      "unknown": 0,
+      "success_rate": 1.0
+    },
+    "card-prd-writer": {
+      "calls": 3,
+      "ok": 3,
+      "fail": 0,
+      "unknown": 0,
+      "success_rate": 1.0
+    },
+    "neat-freak": {
+      "calls": 3,
+      "ok": 3,
+      "fail": 0,
+      "unknown": 0,
+      "success_rate": 1.0
+    },
+    "card-draft-pipeline": {
+      "calls": 1,
+      "ok": 1,
+      "fail": 0,
+      "unknown": 0,
+      "success_rate": 1.0
+    },
+    "card-prd-reviewer": {
+      "calls": 1,
+      "ok": 1,
+      "fail": 0,
+      "unknown": 0,
+      "success_rate": 1.0
+    },
+    "card-solution-reviewer": {
+      "calls": 1,
+      "ok": 1,
+      "fail": 0,
+      "unknown": 0,
+      "success_rate": 1.0
+    }
+  },
+  "agent_stats": {
+    "general-purpose": {
+      "calls": 11,
+      "ok": 5,
+      "fail": 6,
+      "unknown": 0,
+      "success_rate": 0.45
+    },
+    "Explore": {
+      "calls": 1,
+      "ok": 0,
+      "fail": 1,
+      "unknown": 0,
+      "success_rate": 0.0
+    }
+  },
+  "loop_candidates": [
+    {
+      "type": "repeated_tool",
+      "name": "general-purpose",
+      "count": 11,
+      "reason": "同一 skill/agent 多次出现,需判断是正常多轮、拆小任务还是返工 loop"
+    },
+    {
+      "type": "repeated_tool",
+      "name": "card-extract-pipeline",
+      "count": 7,
+      "reason": "同一 skill/agent 多次出现,需判断是正常多轮、拆小任务还是返工 loop"
+    },
+    {
+      "type": "repeated_tool",
+      "name": "card-knowledge-loader",
+      "count": 5,
+      "reason": "同一 skill/agent 多次出现,需判断是正常多轮、拆小任务还是返工 loop"
+    },
+    {
+      "type": "repeated_tool",
+      "name": "card-prd-writer",
+      "count": 3,
+      "reason": "同一 skill/agent 多次出现,需判断是正常多轮、拆小任务还是返工 loop"
+    },
+    {
+      "type": "repeated_tool",
+      "name": "neat-freak",
+      "count": 3,
+      "reason": "同一 skill/agent 多次出现,需判断是正常多轮、拆小任务还是返工 loop"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "Explore",
+      "line": 14,
+      "next_name": "card-extract-pipeline",
+      "next_line": 37,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "card-extract-pipeline",
+      "line": 37,
+      "next_name": "general-purpose",
+      "next_line": 62,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "general-purpose",
+      "line": 63,
+      "next_name": "card-solution-reviewer",
+      "next_line": 416,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "general-purpose",
+      "line": 606,
+      "next_name": "card-extract-pipeline",
+      "next_line": 651,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "general-purpose",
+      "line": 825,
+      "next_name": "card-extract-pipeline",
+      "next_line": 828,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "general-purpose",
+      "line": 875,
+      "next_name": "card-extract-pipeline",
+      "next_line": 898,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "general-purpose",
+      "line": 1307,
+      "next_name": "general-purpose",
+      "next_line": 1321,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    },
+    {
+      "type": "failure_recovery",
+      "name": "general-purpose",
+      "line": 1420,
+      "next_name": "general-purpose",
+      "next_line": 1428,
+      "reason": "失败后紧跟后续调用/改道,报告必须说明是否为重试或绕行"
+    }
+  ]
+}

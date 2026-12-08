@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-30",
+  "execution": "Independent Agent a04e2deb88a608a76: draft Phase2a scope-filter completed",
+  "input_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/question-routing-v2.md",
+  "passed": [],
+  "filtered": [],
+  "unchanged": [
+    {
+      "id": "Q1",
+      "question": "礼品卡/红包是否能完整提供有效本金赠金、48小时内到期剩余、72小时内实际收入及整笔未使用结果；当前批量查询如何识别不完整？",
+      "tag": "[研发]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q2",
+      "question": "限时充供给方能否给本期唯一可享任务结果，含同档充值/赠金、时限、限量说明及准确承接入口？",
+      "tag": "[业务]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q3",
+      "question": "高价值或小金库历史最高持仓金额分段≥1000的命中如何供给，是否同时具备实际可享3%充值赠金资格及对应入口？",
+      "tag": "[业务]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q4",
+      "question": "商超L1与历史未充值是否有本期可用结果，抽奖资格、至高50元规则及抽奖入口能否供给？",
+      "tag": "[业务]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q5",
+      "question": "普通充值能否给订单引导条适用的唯一有效活动及最低充值档，最低金额并列的结果、充赠文案和普通充值入口如何保持一致？",
+      "tag": "[业务]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q6",
+      "question": "原文外层选卡与已评订单方案差异对应哪个当前版本；无普通充值活动但存在限时充、存钱罐或抽奖时，专属结果能否到达超市卡细化？",
+      "tag": "[研发]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q7",
+      "question": "订单/挽单是否允许本订单关联的存钱罐、限时充、抽奖动作并承载下发信息；历史顶部通栏与本点位如何整合？",
+      "tag": "[业务]",
+      "note": "非[产品]标签，不过滤"
+    },
+    {
+      "id": "Q8",
+      "question": "新增资产和资格查询在订单列表批量请求下的容量与时延是否达标；如达不到，是否影响完整九策略的接入方案？",
+      "tag": "🔧 待产研讨论",
+      "note": "非[产品]标签，不过滤"
+    }
+  ],
+  "read_manifest": {
+    "skill_file": "/Users/cuizhaoming1/.claude/skills/card-scope-filter/SKILL.md",
+    "skill_range": "全文",
+    "input_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/question-routing-v2.md",
+    "input_range": "全文；Q1–Q8",
+    "knowledge_files": [
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/my-cards/scope_boundary.md",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_meta/scope-filter-log.md"
+    ],
+    "ranges": {
+      "global": "本轮1–14",
+      "learned_rules": "本轮全文",
+      "scope_filter_log": "本轮全文；现有11条，不足20",
+      "PM_AGENT_and_two_scope_boundaries": "复用同一独立上下文此前实际全文读取，本轮未重读"
+    },
+    "basis": [
+      "Q1–Q8均非产品标签，按合同原样透传；无filtered",
+      "全部依赖保持OPEN，不验证供给或生产可用"
+    ]
+  },
+  "log_suggestion": [],
+  "audit_note": "本轮有效独立回报；passed0/filtered0/unchanged8；不是生产/资格审核通过"
+}

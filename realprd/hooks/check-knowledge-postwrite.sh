@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Advisory post-write health scan for knowledge files.
-# Runs after Write/Edit/MultiEdit. Exit 0 always: owning commands decide fixes.
+# Runs after Write/Edit/MultiEdit/apply_patch. Exit 0 always: owning commands decide fixes.
 
 set -uo pipefail
 
@@ -10,12 +10,19 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 . "$SCRIPT_DIR/lib-hook-input.sh"
 
 payload="$(hook_read_stdin)"
-FILE_PATH="${CLAUDE_FILE_PATH:-${1:-}}"
-FILE_PATH="$(hook_extract_file_path "$payload" "$FILE_PATH")"
+FILE_PATHS=()
+while IFS= read -r path; do
+  [ -n "$path" ] && FILE_PATHS+=("$path")
+done < <(hook_extract_file_paths "$payload" "${CLAUDE_FILE_PATH:-${1:-}}")
+[ "${#FILE_PATHS[@]}" -gt 0 ] || exit 0
+
+CARD_INDEX_REFRESH_NEEDED=0
+CARD_INDEX_REFRESH_PATHS=()
+for FILE_PATH in "${FILE_PATHS[@]}"; do
 
 case "$FILE_PATH" in
   knowledge/*|*/knowledge/*) ;;
-  *) exit 0 ;;
+  *) continue ;;
 esac
 
 rel_path="$FILE_PATH"
@@ -134,17 +141,12 @@ run_graph_if_relevant() {
   esac
 }
 
-# Card index refresh (deterministic derived artifact, not knowledge facts):
-# rebuild knowledge/_index/cards.json whenever an indexed layer changes,
-# so the L0 index (query-cards/精确按节读) never goes stale.
+# Card index refresh is deferred so one multi-file patch rebuilds at most once.
 run_card_index_refresh() {
   case "$rel_path" in
     knowledge/core/*|knowledge/product-facts/*|knowledge/domain/*|knowledge/modules/global.md|knowledge/judgment-cards/*|knowledge/core/_aggregate/*|knowledge/product-prd-framework/03_domain_packs/*)
-      if bash "$SCRIPT_DIR/build-card-index.sh" >/dev/null 2>&1; then
-        printf '\n[card-index] 状态：exit 0\n已重生成 knowledge/_index/cards.json（本次写入 %s 影响索引层）\n' "$rel_path"
-      else
-        printf '\n[card-index] 状态：重建失败（advisory）\n%s 写入后卡片索引重生成失败，请手动跑 bash hooks/build-card-index.sh\n' "$rel_path"
-      fi
+      CARD_INDEX_REFRESH_NEEDED=1
+      CARD_INDEX_REFRESH_PATHS+=("$rel_path")
       ;;
   esac
 }
@@ -210,5 +212,15 @@ case "$rel_path" in
     run_scan "session" "$SCRIPT_DIR/check-knowledge-session.sh"
     ;;
 esac
+
+done
+
+if [ "$CARD_INDEX_REFRESH_NEEDED" -eq 1 ]; then
+  if bash "$SCRIPT_DIR/build-card-index.sh" >/dev/null 2>&1; then
+    printf '\n[card-index] 状态：exit 0\n已重生成 knowledge/_index/cards.json（本次写入 %s 影响索引层，共 %s 个文件，合并为一次重建）\n' "${CARD_INDEX_REFRESH_PATHS[*]}" "${#CARD_INDEX_REFRESH_PATHS[@]}"
+  else
+    printf '\n[card-index] 状态：重建失败（advisory）\n%s 写入后卡片索引重生成失败，请手动跑 bash hooks/build-card-index.sh\n' "${CARD_INDEX_REFRESH_PATHS[*]}"
+  fi
+fi
 
 exit 0

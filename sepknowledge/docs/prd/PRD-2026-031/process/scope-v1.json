@@ -1,0 +1,73 @@
+{
+  "prd_id": "PRD-2026-031",
+  "version": 1,
+  "status": "extracted-pending-current-code-and-independent-review",
+  "date": "2026-11-12",
+  "authorization": {
+    "source": "extract/original-input.md",
+    "scope": "根据指定BRD生成积分商城PRD；可以使用本地sepknowledge技能和知识库",
+    "knowledge_write_authorized": false
+  },
+  "items": [
+    {
+      "id": "S1",
+      "requirement": "积分结算接收PLUS传入的returnUrl并在成功回跳时使用",
+      "owner": "积分商城",
+      "classification": "本方新增",
+      "basis": "BRD需求内容1明确要求积分跳回PLUS链接即为returnUrl字段",
+      "source": "extract/brd.md#1PLUS跳转到积分中台的时候提供回跳链接",
+      "current_state": "按需求归类为新增行为；现有前端是否已有通用回跳能力尚待当前代码核验，不能据此宣称现状不支持",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S2",
+      "requirement": "在回跳链接追加exchangeTime、orderId、exchangeId",
+      "owner": "积分商城",
+      "classification": "本方新增",
+      "basis": "BRD需求内容2明确规定三字段及示例名称",
+      "source": "extract/brd.md#2回跳时新增拼接所需参数",
+      "current_state": "三字段在本次兑换结果中的来源、格式和当前可达性待当前代码取证；不把字段模型里存在等同于前端已可直接取到",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S3",
+      "requirement": "保持原兑换交易与本期无关链路不变",
+      "owner": "积分商城",
+      "classification": "本方复用",
+      "basis": "BRD只调整成功回跳链接，未提出扣分、库存、限购、发放、取消、缓存改造",
+      "source": "extract/brd.md",
+      "current_state": "仅声明不改范围；各现有交易规则不在本轮重新设计，不据过期知识宣称其线上现状已验证",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S4",
+      "requirement": "生成并URL编码returnUrl，保留PLUS侧所需原参数",
+      "owner": "PLUS",
+      "classification": "外部依赖",
+      "basis": "BRD需求内容1明确后续PLUS新增returnUrl字段拼参跳转积分结算",
+      "source": "extract/brd.md#1PLUS跳转到积分中台的时候提供回跳链接",
+      "current_state": "这是本方需要的上游输入约定；PLUS实际完成情况未取得",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S5",
+      "requirement": "兑换完成页展示商品名称、兑换时间与对应复购券权益",
+      "owner": "PLUS",
+      "classification": "外部依赖",
+      "basis": "BRD需求背景明确为PLUS成功页改造，本方需求内容仅提供回跳字段",
+      "source": "extract/brd.md#一需求背景",
+      "current_state": "只记录本方字段对接目的，不设计PLUS展示、查商品或复购券发放规则",
+      "function": null
+    }
+  ],
+  "excluded_from_local_changes": [
+    "将skuId或skuName追加为新增回跳字段",
+    "重算exchangeScore、linePrice或categoryId",
+    "把示例businessGroup、businessType、sourceCode固化成全量硬过滤条件",
+    "积分扣减、库存、限购、发券、取消、缓存架构改造",
+    "PLUS页面布局和复购券展示内部策略",
+    "全量历史数据回刷或新降级开关"
+  ],
+  "product_questions": [],
+  "independent_scope_review": "未执行；写作上下文不冒充独立边界审查"
+}

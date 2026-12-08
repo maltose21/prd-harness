@@ -1,0 +1,47 @@
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=600, maximum-scale=4.0"><title>final.docx</title><style type="text/css">body
+{
+font-size:12;
+}
+div
+{
+margin-top: 0;
+margin-bottom: 0;
+}
+ p
+{
+margin-top: 0;
+margin-bottom: 0;
+line-height: 120%
+}
+ span
+{
+line-height: 120%
+}
+table
+{
+border-collapse: collapse;
+border-color: black;
+font-size:12;
+}
+td
+{
+word-wrap:break-word
+}
+</style></head><style type="text/css">
+.s0.s0.s0 {margin-left: 0; margin-top: 0;}
+.s1.s1.s1 {overflow:hidden; position:relative; word-wrap:break-word; width: 440; padding-left: 80; padding-right: 80; min-height: 844; padding-top: 50; padding-bottom: 50;}
+</style><body class="s0"><div class="s1"><style type="text/css">
+.s2.s2.s2 {font-size:20; font-family:"Aptos Display"; color:#0f4761;}
+.s3.s3.s3 {margin-bottom:4; margin-top:18;}
+</style><p class="s3"><a name="汪贝抵钱商品查询下发人群信息"></a><span class="s2">汪贝抵钱：商品查询下发人群信息</span></p><style type="text/css">
+.s4.s4.s4 {margin-bottom:9; margin-top:9;}
+</style><p class="s4"><span>PRD-2026-029｜v4</span><span> </span><span>阅读版｜2026-11-03｜待评审</span></p><style type="text/css">
+.s5.s5.s5 {font-size:16; font-family:"Aptos Display"; color:#0f4761;}
+.s6.s6.s6 {margin-bottom:4; margin-top:8;}
+</style><p class="s6"><a name="背景与本期改动"></a><span class="s5">1. </span><span class="s5">背景与本期改动</span></p><p class="s4"><span>商超获取汪贝抵钱活动商品时，需要同时获取对应的人群配置信息。本期积分中台补齐商品查询返回内容，供商超使用；不新增角标配置、人群匹配或前台展示功能。</span></p><p class="s6"><a name="字段与返回规则"></a><span class="s5">3. </span><span class="s5">字段与返回规则</span></p><style type="text/css">
+.s7.s7.s7 {font-size:14; color:#0f4761;}
+</style><p class="s6"><a name="随活动商品返回人群信息"></a><span class="s7">3.1 </span><span class="s7">随活动商品返回人群信息</span></p><p class="s4"><span>沿用查询已有的商户、活动、活动商品关联信息。以下六项取自对应活动商品的既有配置，不能仅按SKU关联；同SKU在不同活动中的配置不得串用。</span></p><style type="text/css">
+.s8.s8.s8 {margin-bottom:1; margin-top:1;}
+</style><table style="margin-left:0px;"><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>返回内容</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>含义与要求</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>人群限制启用状态</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>明确返回开启或关闭，不以包ID为空代替开关；不代表用户实时可兑结果。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>人群包ID集合</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>返回全部已配置包ID，多包用英文逗号分隔，不按商超5包预算截断。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>兑换限制类型</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>本期只下发人群包限制，不开放预留的其他类型。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>人群限制方向</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>原样返回“仅人群包可兑换”或“人群包用户不可兑换”；后者不等于关闭。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>不可兑标题</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>原样返回既有标题，不改写或拼接。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>不可兑描述</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>原样返回既有描述，与标题分别返回，不合并。</span></p></div></td></tr></table><style type="text/css">
+.s9.s9.s9 {font-weight:bold;}
+</style><p class="s4"><span class="s9">状态与兼容：</span></p><div class="s8"><span class="s9">开启且配置完整有效：</span><span>返回上述六项信息。</span></div><div class="s8"><span class="s9">关闭：</span><span>其余五项限制信息不生效，残留旧包或文案不改变关闭结果。</span></div><div class="s8"><span class="s9">开启但配置缺失、不完整或不可识别：</span><span>仅该活动商品的人群信息标识为异常，不得当作关闭、无限制或正常完整成功。其他商品的人群信息及所有商品原字段照常返回；不移除异常商品，不改变原总数、排序或分页，不因该异常令整次原查询失败。原查询自身失败仍按原有规则处理。</span></div><div class="s8"><span class="s9">原能力不变：</span><span>原商品字段、筛选、排序、分页、配置保存、兑换资格检查及库存处理不变；原调用方不使用新增信息时仍可正常查询。</span></div><p class="s4"><span class="s9">联调前置：</span><span>商超业务与积分中台运营确认既有配置能力及配置是否就绪；未就绪不能验收完整下发。双方研发核定实际查询入口、关闭时五项信息的空值或省略方式、异常标识形式，以及配置更新后返回新值的时效、起算点和观察方式。未核定前不承诺立即可见或固定时间。</span></p><p class="s6"><a name="验收"></a><span class="s5">4. </span><span class="s5">验收</span></p><table style="margin-left:0px;"><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>测试条件与动作</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>可观察结果</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>从核定入口查询已成功保存的开启配置，含六个合法包ID、标题“标题甲”、描述“描述乙”。</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>六项与保存记录逐项一致；全部6包返回且用英文逗号分隔，标题和描述分别对应。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>同SKU在两个活动中使用不同包ID、标题和描述，分别配置两种限制方向并查询。</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>两组配置不串用，方向正确，两个启用状态均为开启。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>分别查询关闭且残留旧配置、关闭且无包的商品。</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>均明确关闭，旧配置不生效；五项信息符合联调核定的空值口径。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>同次查询包含合法商品，以及开启但缺配置、逐项缺失或配置不可识别的商品；另测原查询自身失败。</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>异常商品保留且人群信息可识别为异常；其他商品人群信息正确，原字段、总数、顺序、分页与原查询一致。原查询自身失败的结果不变。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>原调用方忽略新增信息，对比改动前后结果，回归共享活动商品路径（含伊藤）及原配置、兑换检查和库存处理。</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>除新增信息外，原查询及原处理结果一致；未完成回归前不认定伊藤全量无影响。</span></p></div></td></tr><tr style="vertical-align:top;"><td><div style="max-width:198px;"><p class="s8"><span>修改包ID、方向、标题和描述，记录保存与查询时间。</span></p></div></td><td><div style="max-width:198px;"><p class="s8"><span>在双方核定的更新时效内返回新配置；超过约定界限仍返回旧值则验收不通过。</span></p></div></td></tr></table></div></body></html>

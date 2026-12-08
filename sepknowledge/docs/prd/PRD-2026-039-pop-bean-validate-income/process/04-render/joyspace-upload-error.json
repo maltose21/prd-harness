@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": "远程报告已存在，请先完成本次读回核验，不能用结束执行绕过去重",
+  "state_file": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/04-render/joyspace-upload.json",
+  "error_file": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/04-render/joyspace-upload-error.json",
+  "local_report_preserved": true,
+  "updated_at": "2026-11-27T16:23:31.445001+08:00"
+}

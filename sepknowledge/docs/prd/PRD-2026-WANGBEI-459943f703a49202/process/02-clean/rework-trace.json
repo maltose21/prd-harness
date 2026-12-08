@@ -1,0 +1,14 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v1",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-WANGBEI-459943f703a49202",
+  "versions": [
+    {
+      "stage": "extract",
+      "file": "v1.md",
+      "lines": 72,
+      "in_dialogue": false
+    }
+  ],
+  "gaps": [],
+  "note": "版本链=产物目录里每阶段的 v*/final 版本+行数;in_dialogue=文件名在对话线索里出现过。gaps=多版本阶段里有版本在对话中零记录(AI 改了没留痕)——不是错误判定,是必须进报告「数据边界」节的事实缺口,防复盘低估返工成本。"
+}

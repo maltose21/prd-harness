@@ -1,0 +1,1395 @@
+package com.jd.sep.client.service.impl;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.jd.jsf.gd.error.ClientTimeoutException;
+import com.jd.sep.api.SepService;
+import com.jd.sep.api.SepSlowService;
+import com.jd.sep.api.common.enums.SepApiResponseEnum;
+import com.jd.sep.api.param.*;
+import com.jd.sep.api.param.protocol.Protocol;
+import com.jd.sep.api.result.*;
+import com.jd.sep.api.result.po.*;
+import com.jd.sep.client.domain.constant.UmpConstants;
+import com.jd.sep.client.domain.dto.request.QueryUserScoreParam;
+import com.jd.sep.client.domain.dto.request.*;
+import com.jd.sep.client.domain.dto.response.*;
+import com.jd.sep.client.domain.dto.response.common.SepPage;
+import com.jd.sep.client.domain.enums.ExchangeTypeEnum;
+import com.jd.sep.client.domain.enums.SepFacadeResponseEnum;
+import com.jd.sep.client.domain.exception.IllegalBusinessException;
+import com.jd.sep.client.service.OutSepService;
+import com.jd.sep.client.util.DESedeUtils;
+import com.jd.sep.client.util.PreAssert;
+import com.jd.sep.domain.config.SepConfig;
+import com.jd.sep.domain.constant.Constants;
+import com.jd.sep.domain.enums.ExchangeWareTypeEnum;
+import com.jd.sep.log.AopLog;
+import com.jd.sep.log.model.OperateType;
+import com.jd.sep.score.api.SepScoreService;
+import com.jd.sep.score.api.param.FrozenScoreQueryParam;
+import com.jd.sep.score.api.param.QueryScoreChangeStaParam;
+import com.jd.sep.score.api.result.ScoreChangeStaResult;
+import com.jd.sep.score.api.result.vo.ScoreChangeStaVO;
+import com.jd.sep.util.MoneyUtil;
+import com.jd.xn.api.result.ApiResult;
+import com.jd.xn.common.rpc.RpcExecutor;
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+@Service
+public class OutSepServiceImpl implements OutSepService {
+
+    private final Logger log = LoggerFactory.getLogger(getClass());
+
+    @Resource(name = "sepService")
+    private SepService sepService;
+
+    @Resource(name = "sepCloudService")
+    private SepService sepCloudService;
+
+    @Resource(name = "sepSlowService")
+    private SepSlowService sepSlowService;
+
+    @Resource(name = "sepProtocol")
+    private Protocol sepProtocol;
+
+    @Resource
+    private SepConfig sepConfig;
+
+    @Resource
+    private SepScoreService sepScoreService;
+
+    private static final Logger logger = LoggerFactory.getLogger(OutSepServiceImpl.class);
+
+    /**
+     * 活动商品详情
+     *
+     * @param businessType   业务类型
+     * @param activityId     活动id
+     * @param wareBusinessId 业务商品ID 如：skuId
+     * @return
+     */
+    @AopLog(title = "活动商品详情", operateType = OperateType.SELECT)
+    @Override
+    public ActivityWareDto getActivityWareDetail(Integer businessType, Long activityId, String wareBusinessId) {
+        //构建业务参数
+        QueryActivityWareDetailParam queryActivityWareDetailParam = new QueryActivityWareDetailParam();
+        queryActivityWareDetailParam.setActivityId(activityId);
+        queryActivityWareDetailParam.setWareBusinessId(wareBusinessId);
+        //积分兑换平台
+        ApiResult<QueryActivityWareDetailResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_ACTIVITY_WARE_DETAIL_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("", () -> sepService.queryActivityWareDetail(getSepProtocol(businessType), queryActivityWareDetailParam)
+                , businessType, activityId, wareBusinessId);
+        if (Objects.isNull(result)) {
+            log.error("{} Method:getActivityWareDetail query activity ware detail result is null! result:{}",
+                    getClass().getName(), JSON.toJSONString(result));
+            throw new RuntimeException("query activity ware detail result is null!");
+        }
+        if (!result.isSuccess()) {
+            log.error("{} Method:getActivityWareDetail query activity ware detail error! result:{}",
+                    getClass().getName(), JSON.toJSONString(result));
+            //活动商品不存在，提示活动商品不存在
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_NO_ACTIVITY_WARE_EXISTS.getCode() == result.getErrCode(),
+                    SepFacadeResponseEnum.NO_ACTIVITY_WARE_ERROR);
+            //活动不存在，同样提示活动商品不存在
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_NO_ACTIVITY.getCode() == result.getErrCode(),
+                    SepFacadeResponseEnum.NO_ACTIVITY_WARE_ERROR);
+            /**
+             * 商品在提供方侧被删除或下架
+             * 目前对于商羚实物，在查询活动商品详情时会校验该商品在对方侧是否删除或下架，若是则返回商家已下线该商品，同时我方系统中也会有活动商品下架任务
+             */
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_WARE_SELLING_NO_STATUS.getCode() == result.getErrCode(),
+                    SepFacadeResponseEnum.ERROR_CODE_WARE_PROVIDER_OFFSELL_ERROR);
+
+            throw new RuntimeException("query activity ware detail error!");
+        }
+        //兑换平台活动商品
+        ActivityWare activityWare = result.getData().getActivityWare();
+        if (Objects.isNull(activityWare)) {
+            throw new RuntimeException("activity ware is null!");
+        }
+        //返回对象
+        ActivityWareDto activityWareDto = new ActivityWareDto();
+        //对象转换
+        BeanUtils.copyProperties(activityWare, activityWareDto);
+        //活动商品可兑换数量
+        activityWareDto.setPayAmountStr(MoneyUtil.toYuanStringFromFenLong(activityWare.getPayAmount()));
+        if(Objects.isNull(activityWare.getStock()) || Objects.isNull(activityWare.getActivityAlreadyExchangeQty())){
+            log.error("getActivityWareDetail data error! {}, {}", activityWare.getStock(), activityWare.getActivityAlreadyExchangeQty());
+            activityWareDto.setExchangeQty(0);
+        } else {
+            activityWareDto.setExchangeQty(activityWare.getStock() - activityWare.getActivityAlreadyExchangeQty());
+        }
+        /**
+         * 是否展示提示 - 根据useTips是否为null或空串来判断，默认为false，非空为true
+         * 前端app端ReactNative模板从阿波罗获取无法自己通过useTips判断，故而后端判断返回
+         */
+        if (StringUtils.isNotBlank(activityWareDto.getUseTips())) {
+            activityWareDto.setShowTips(true);
+        }
+        //返回对象
+        return activityWareDto;
+    }
+
+    @AopLog(title = "查询活动商品列表", operateType = OperateType.SELECT)
+    @Override
+    public SepPage<ActivityWareDto> getActivityWareList(ActivityWareListParam param) {
+        QueryActivityWareByActivityTimeParam query = new QueryActivityWareByActivityTimeParam();
+        query.setCategoryId(param.getCategoryId());
+        query.setExchangeWareTypes(param.getExchangeWareTypes());
+        //是否是【预览活动的设置状态】 1是 0否
+        if (Constants.ONE == param.getPreview()) {
+            //不限制开始时间
+            query.setStartTimeNode(Constants.START_TIME_NODE_NO_LIMIT);
+            //不限制结束时间
+            query.setEndTimeNode(Constants.END_TIME_NODE_NO_LIMIT);
+            //是否是 预览活动设置效果 1:是 0:否, 默认值0
+            query.setPreview(Constants.ONE);
+            //预览指定活动的 活动商品列表
+            query.setPreviewActivityId(param.getPreviewActivityId());
+        } else {
+            //如过不是【预览活动的设置状态】，即仅查询当前展示期内的活动
+            //展示开始时间 <= now
+            query.setStartTimeNode(Constants.START_TIME_NODE_SHOW_START);
+            //展示结束时间 >= now
+            query.setEndTimeNode(Constants.END_TIME_NODE_SHOW_END);
+            query.setPreview(Constants.ZERO);
+            query.setActivityId(param.getActivityId());
+        }
+        //设置排序类型
+        query.setSortType(param.getSortType());
+        //最大积分
+        query.setMaxScore(param.getMaxScore());
+        query.setPage(param.getPage());
+        query.setPageSize(param.getPageSize());
+        query.setCategoryIds(param.getCategoryIds());
+        query.setActivityOrderType(param.getActivityOrderType());
+
+        ApiResult<QueryActivityWareResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_ACTIVITY_WARE_LIST_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryActivityWareByActivityTime(getSepProtocol(param.getBusinessType()), query)
+                , param.getBusinessType(), param.getCategoryId(), param.getExchangeWareTypes());
+        if (Objects.isNull(result)) {
+            log.error("{} Method:getActivityWareList query activity ware list result is null! result:{}",
+                    getClass().getName(), JSON.toJSONString(result));
+            throw new RuntimeException("query activity ware list result is null!");
+        }
+        if (!result.isSuccess() || Objects.isNull(result.getData()) || CollectionUtils.isEmpty(result.getData().getActivityWares())) {
+            log.error("{} Method:getActivityWareList query activity ware list error! result:{}",
+                    getClass().getName(), JSON.toJSONString(result));
+            return null;
+
+        }
+        List<ActivityWare> activityWares = result.getData().getActivityWares();
+        log.info("queryActivityWareByActivityTime activityWares:{}", JSONObject.toJSONString(activityWares));
+        List<ActivityWareDto> activityWareDtos = new ArrayList<>();
+        if (sepConfig.currentRunningVersionJD()) {
+            activityWareDtos = activityWares.stream()
+                    .map(activityWare -> {
+                        ActivityWareDto activityWareDto = new ActivityWareDto();
+                        BeanUtils.copyProperties(activityWare, activityWareDto);
+                        activityWareDto.setPayAmountStr(MoneyUtil.toYuanStringFromFenLong(activityWare.getPayAmount()));
+                        //活动商品可兑换数量
+                        activityWareDto.setExchangeQty(activityWare.getStock() - activityWare.getActivityAlreadyExchangeQty());
+                        return activityWareDto;
+                    }).collect(Collectors.toList());
+        } else {
+            activityWareDtos = activityWares.stream()
+                    .map(activityWare -> {
+                        ActivityWareDto activityWareDto = new ActivityWareDto();
+                        BeanUtils.copyProperties(activityWare, activityWareDto);
+                        activityWareDto.setPayAmountStr(MoneyUtil.toYuanStringFromFenLong(activityWare.getPayAmount()));
+                        //活动商品可兑换数量
+                        activityWareDto.setExchangeQty(activityWare.getStock() - activityWare.getActivityAlreadyExchangeQty());
+                        return activityWareDto;
+                    }).collect(Collectors.toList());
+        }
+        SepPage sepPage = new SepPage();
+        sepPage.setDataList(activityWareDtos);
+        sepPage.setTotalCount(result.getData().getTotalCount());
+        return sepPage;
+    }
+
+    @Override
+    public List<ActivityWareDto> getActivityWareByIds(ActivityWareListByIdsParam param) {
+        QueryActivityWareByIdsParam query = new QueryActivityWareByIdsParam();
+        query.setActivityWareIds(param.getActivityWareIds());
+        query.setBusinessType(param.getBusinessType());
+        query.setPage(param.getPage());
+        query.setPageSize(param.getPageSize());
+
+        ApiResult<QueryActivityWareResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_ACTIVITY_WARE_LIST_BY_IDS_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryActivityWareByIds(getSepProtocol(param.getBusinessType()), query)
+                , param.getBusinessType(), param.getActivityWareIds());
+        if (Objects.isNull(result)) {
+            log.error("{} Method:getActivityWareByIds query activity ware list result is null! result:{}",
+                    getClass().getName(), JSON.toJSONString(result));
+            throw new RuntimeException("query activity ware list result is null!");
+        }
+        if (!result.isSuccess() || Objects.isNull(result.getData()) || CollectionUtils.isEmpty(result.getData().getActivityWares())) {
+            log.error("{} Method:getActivityWareByIds query activity ware list error! result:{}",
+                    getClass().getName(), JSON.toJSONString(result));
+            return null;
+
+        }
+        List<ActivityWare> activityWares = result.getData().getActivityWares();
+        return activityWares.stream()
+                .map(activityWare -> {
+                    ActivityWareDto activityWareDto = new ActivityWareDto();
+                    BeanUtils.copyProperties(activityWare, activityWareDto);
+                    //活动商品可兑换数量
+                    activityWareDto.setExchangeQty(activityWare.getStock() - activityWare.getActivityAlreadyExchangeQty());
+                    return activityWareDto;
+                }).collect(Collectors.toList());
+    }
+
+    /**
+     * 兑换订单详情
+     *
+     * @param businessType 业务类型
+     * @param exchangeId   兑换id
+     * @param userPin      用户pin
+     * @return
+     */
+    @AopLog(title = "兑换订单详情", operateType = OperateType.SELECT)
+    @Override
+    public ExchangeOrderDto getExchangeDetail(Integer businessType, Long exchangeId, String userPin) {
+        //构建参数
+        QueryExchangeDetailParam param = new QueryExchangeDetailParam();
+        param.setExchangeId(exchangeId);
+        param.setUserPin(userPin);
+        //积分兑换平台-兑换订单详情
+        ApiResult<QueryExchangeDetailResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_EXCHANGE_DETAIL_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryExchangeDetail(getSepProtocol(businessType), param),
+                businessType, exchangeId, userPin);
+        if (!result.isSuccess() || Objects.isNull(result.getData().getExchange())) {
+            log.error("{} Method:getExchangeDetail query exchange detail error! businessType:{}, exchangeId:{}, userPin:{}, result:{}",
+                    getClass().getName(), businessType, exchangeId, userPin, JSON.toJSONString(result));
+            return null;
+        }
+
+        Exchange exchange = result.getData().getExchange();
+        // 展示  卡手机号、卡密、卡有效期
+        //如果是 权益的虚拟卡密商品   传前端时 要加密 卡密和 /卡密接受手机号
+        if (exchange.getExchangeWareType().intValue() == ExchangeWareTypeEnum.RIGHTS_VIRTUAL_CARD.getCode()) {
+            log.info("C端对 卡密和手机号进行加密");
+            //只要这两个属性存在 就必须加密
+            if (Objects.nonNull(exchange.getWareExtMap())) {
+                //1. 如果为空，也能加密，前端也会得到这个字段，
+                if (Objects.nonNull(exchange.getWareExtMap().get("pwdKey"))) {
+                    log.info("开始 卡密 加密 对象为 " + exchange.getWareExtMap().get("pwdKey"));
+                    exchange.getWareExtMap().put("pwdKey", encryptCardKey(String.valueOf(exchange.getWareExtMap().get("pwdKey"))));
+                    log.info("加密完成 卡密加密的结果是  " + exchange.getWareExtMap().get("pwdKey"));
+                }
+                if (Objects.nonNull(exchange.getWareExtMap().get("secretCodePhone"))) {
+                    log.info("开始 接受卡手机号 加密 对象为 " + exchange.getWareExtMap().get("secretCodePhone"));
+                    exchange.getWareExtMap().put("secretCodePhone", encryptSecretCodePhone(String.valueOf(exchange.getWareExtMap().get("secretCodePhone"))));
+                    log.info("加密完成 卡手机号加密的结果是  " + exchange.getWareExtMap().get("secretCodePhone"));
+                }
+            }
+        }
+        //构建返回对象
+        ExchangeOrderDto exchangeOrderDto = new ExchangeOrderDto();
+        //属性复制
+        BeanUtils.copyProperties(exchange, exchangeOrderDto);
+        //返回
+        return exchangeOrderDto;
+    }
+
+    @Value("${convert.to.applo.encrypt.key:np!u5chin@adm!n1aaaaaaa2}")
+    private String convertToAplloEncryptKey;
+
+    /**
+     * 加密  卡密接收人手机号
+     *
+     * @param secretCodePhone
+     * @return
+     */
+    private String encryptSecretCodePhone(String secretCodePhone) {
+        if (StringUtils.isEmpty(secretCodePhone)) {
+            return null;
+        }
+        try {
+            return DESedeUtils.encodeEcb(secretCodePhone, convertToAplloEncryptKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("加密卡密接收人手机号异常：", e);
+        }
+        return null;
+    }
+
+    /**
+     * 加密  卡密
+     *
+     * @param cardKey
+     * @return
+     */
+    private String encryptCardKey(String cardKey) {
+        if (StringUtils.isEmpty(cardKey)) {
+            return null;
+        }
+        try {
+            return DESedeUtils.encodeEcb(cardKey, convertToAplloEncryptKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("加密卡密异常：", e);
+        }
+        return null;
+    }
+
+
+    @AopLog(title = "兑换订单详情通过UUID", operateType = OperateType.SELECT)
+    @Override
+    public ExchangeOrderDto getExchangeDetailByUuid(Integer businessType, String uuid, String userPin) {
+        //构建参数
+        QueryExchangeDetailParam param = new QueryExchangeDetailParam();
+        param.setUuid(uuid);
+        param.setUserPin(userPin);
+        //积分兑换平台-兑换订单详情
+        ApiResult<QueryExchangeDetailResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_EXCHANGE_DETAIL_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryExchangeDetail(getSepProtocol(businessType), param)
+                , businessType, uuid, userPin);
+        if (!result.isSuccess() || Objects.isNull(result.getData().getExchange())) {
+            log.error("{} Method:getExchangeDetail query exchange detail by uuid error! businessType:{}, uuid:{}, userPin:{}, result:{}",
+                    getClass().getName(), businessType, uuid, userPin, JSON.toJSONString(result));
+            return null;
+        }
+        //构建返回对象
+        ExchangeOrderDto exchangeOrderDto = new ExchangeOrderDto();
+        //属性复制
+        BeanUtils.copyProperties(result.getData().getExchange(), exchangeOrderDto);
+        //返回
+        return exchangeOrderDto;
+    }
+
+    @AopLog(title = "兑换订单列表", operateType = OperateType.SELECT)
+    @Override
+    public SepPage<ExchangeOrderDto> getExchangeList(ExchangeListParam param) {
+        QueryExchangeListParam query = new QueryExchangeListParam();
+        query.setUserPin(param.getUserPin());
+        query.setUserType(param.getUserType());
+        query.setExchangeWareType(param.getExchangeWareType());
+        query.setStatus(param.getStatus());
+        query.setPage(param.getPage());
+        query.setPageSize(param.getPageSize());
+        query.setExchangeWareTypeList(param.getExchangeWareTypeList());
+        log.info("getExchangeList param:{}", JSONObject.toJSONString(query));
+        ApiResult<QueryExchangeListResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_EXCHANGE_LIST,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                ()->sepService.queryExchangeList(getSepProtocol(param.getBusinessType()), query)
+           , param.getBusinessType(), query);
+        log.info("getExchangeList result:{}", JSONObject.toJSONString(result));
+        SepPage sepPage = new SepPage();
+        if(Objects.isNull(result) || !result.isSuccess() || Objects.isNull(result.getData()) || CollectionUtils.isEmpty(result.getData().getExchanges())){
+            log.error("{} Method:getExchangeList error! param:{}, result:{}",
+                    getClass().getName(), JSON.toJSONString(param), JSON.toJSONString(result));
+            sepPage.setTotalCount(0);
+            return sepPage;
+        }
+        List<Exchange> exchanges = result.getData().getExchanges();
+        List<ExchangeOrderDto> exchangeOrderDtos = exchanges.stream().map(exchange -> {
+            ExchangeOrderDto exchangeOrderDto = new ExchangeOrderDto();
+            BeanUtils.copyProperties(exchange, exchangeOrderDto);
+            exchangeOrderDto.setExchangeId(exchange.getExchangeId());
+            return exchangeOrderDto;
+        }).collect(Collectors.toList());
+        sepPage.setTotalCount(result.getData().getTotalCount());
+        sepPage.setDataList(exchangeOrderDtos);
+        return sepPage;
+    }
+
+    /**
+     * 业务组纬度查询兑换列表
+     *
+     * @param param
+     * @return
+     */
+    @Override
+    public SepPage<ExchangeOrderDto> getExchangeListByBusinessGroup(ExchangeListParam param) {
+        QueryExchangeListParam query = new QueryExchangeListParam();
+        query.setUserPin(param.getUserPin());
+        query.setUserType(param.getUserType());
+        query.setExchangeWareType(param.getExchangeWareType());
+        query.setStatus(param.getStatus());
+        query.setPage(param.getPage());
+        query.setPageSize(param.getPageSize());
+        query.setExchangeWareTypeList(param.getExchangeWareTypeList());
+        query.setBusinessGroup(param.getBusinessGroup());
+        log.info("getExchangeListByBusinessGroup param:{}", JSONObject.toJSONString(query));
+        ApiResult<QueryExchangeListResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_EXCHANGE_GROUP_LIST,
+            UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+            () -> sepService.queryExchangeListByBusinessGroup(getSepProtocol(param.getBusinessType()), query), param.getBusinessType(),
+            query);
+        log.info("getExchangeListByBusinessGroup result:{}", JSONObject.toJSONString(result));
+        SepPage sepPage = new SepPage();
+        if (Objects.isNull(result) || !result.isSuccess() || Objects.isNull(result.getData())
+            || CollectionUtils.isEmpty(result.getData().getExchanges())) {
+            log.error("{} Method:getExchangeListByBusinessGroup error! param:{}, result:{}", getClass().getName(),
+                JSON.toJSONString(param), JSON.toJSONString(result));
+            sepPage.setTotalCount(0);
+            return sepPage;
+        }
+        List<Exchange> exchanges = result.getData().getExchanges();
+        List<ExchangeOrderDto> exchangeOrderDtos = exchanges.stream().map(exchange -> {
+            ExchangeOrderDto exchangeOrderDto = new ExchangeOrderDto();
+            BeanUtils.copyProperties(exchange, exchangeOrderDto);
+            exchangeOrderDto.setExchangeId(exchange.getExchangeId());
+            return exchangeOrderDto;
+        }).collect(Collectors.toList());
+        sepPage.setTotalCount(result.getData().getTotalCount());
+        sepPage.setDataList(exchangeOrderDtos);
+        return sepPage;
+    }
+
+    @AopLog(title = "查询兑换订单限制", operateType = OperateType.SELECT)
+    @Override
+    public ActivityWareLimitDto queryExchangeLimit(ExchangeLimitParam param) {
+        QueryExchangeLimitParam queryExchangeLimitParam = new QueryExchangeLimitParam();
+        queryExchangeLimitParam.setActivityId(param.getActivityId());
+        queryExchangeLimitParam.setWareBusinessId(param.getWareBusinessId());
+        queryExchangeLimitParam.setUserPin(param.getUserPin());
+        queryExchangeLimitParam.setType(Objects.nonNull(param.getActivityId()) ? ExchangeTypeEnum.ACTIVITY.getType()
+                : ExchangeTypeEnum.NOT_ACTIVITY.getType()); //1 活动兑换 2非活动兑换);
+        queryExchangeLimitParam.setQuantity(param.getQuantity());
+        queryExchangeLimitParam.setExchangeWareType(param.getExchangeWareType());
+        Integer businessType = param.getBusinessType();
+        ApiResult<QueryExchangeLimitResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_ACTIVITY_WARE_LIMIT_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryExchangeLimit(getSepProtocol(businessType), queryExchangeLimitParam)
+                , businessType, queryExchangeLimitParam);
+        if (!result.isSuccess() || Objects.isNull(result.getData())) {
+            log.error("{} Method:queryExchangeLimit error! param:{}, result:{}",
+                    getClass().getName(), JSON.toJSONString(param), JSON.toJSONString(result));
+            return null;
+        }
+        //构建返回对象
+        ActivityWareLimitDto activityWareLimitDto = new ActivityWareLimitDto();
+        //属性复制
+        BeanUtils.copyProperties(result.getData(), activityWareLimitDto);
+        return activityWareLimitDto;
+    }
+
+    @AopLog(title = "校验地址", operateType = OperateType.VALIDATE)
+    @Override
+    public ValidateDto validateAddress(ExchangeAddressValidateParam param) {
+        ValidateAddressParam validateAddressParam = new ValidateAddressParam();
+        BeanUtils.copyProperties(param, validateAddressParam);
+        //调用兑换平台
+        ApiResult<ValidateAddressResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_VALIDATE_ADDRESS_OUT, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () ->
+                                sepService.validateAddress(getSepProtocol(param.getBusinessType()), validateAddressParam),
+                        validateAddressParam);
+        if (Objects.isNull(result) || !result.isSuccess() || Objects.isNull(result.getData())) {
+            log.error("{} Method:validateAddress error! param:{}, result:{}",
+                    getClass().getName(), JSON.toJSONString(param), JSON.toJSONString(result));
+            return null;
+        }
+        ValidateDto validateDto = new ValidateDto();
+        BeanUtils.copyProperties(result.getData(), validateDto);
+        return validateDto;
+    }
+
+    @AopLog(title = "查询物流信息", operateType = OperateType.SELECT)
+    @Override
+    public List<TraceInfoDto> getLogisticsInfo(Integer businessType, Long exchangeId, String userPin) {
+        QueryLogisticsListParam queryLogisticsListParam = new QueryLogisticsListParam();
+        queryLogisticsListParam.setExchangId(exchangeId);
+        queryLogisticsListParam.setUserPin(userPin);
+        //调用兑换平台
+        ApiResult<QueryLogisticsListResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_QUERY_LOGISTICS_OUT, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> sepService.queryLogisticsList(getSepProtocol(businessType), queryLogisticsListParam)
+                        , queryLogisticsListParam);
+        if (Objects.isNull(result) || !result.isSuccess() || Objects.isNull(result.getData())) {
+            log.error("{} Method:getLogisticsInfo error! param:{}, result:{}",
+                    getClass().getName(), businessType + exchangeId, JSON.toJSONString(result));
+            return null;
+        }
+        List<TraceDetail> list = result.getData().getTraceDetails();
+        List<TraceInfoDto> traceInfoDtos = new ArrayList<>();
+        list.forEach(traceDetail -> {
+            TraceInfoDto traceInfoDto = new TraceInfoDto();
+            BeanUtils.copyProperties(traceDetail, traceInfoDto);
+            traceInfoDtos.add(traceInfoDto);
+        });
+        return traceInfoDtos;
+    }
+
+    @AopLog(title = "查询商家信息", operateType = OperateType.SELECT)
+    @Override
+    public BusinessDto findBusinessInfo(ActivityWareListParam param) {
+        BusinessDto businessDto;
+        if (PreAssert.isAnyNull(param.getBusinessType())) {
+            PreAssert.checkArgIsAnyNull(param.getBusinessGroup(), param.getOuterBusinessType());
+            businessDto = this.getBusinessInfoByOuterBusinessType(param.getBusinessGroup(), param.getOuterBusinessType());
+        } else {
+            businessDto = this.getBusinessInfo(param.getBusinessType());
+        }
+        return businessDto;
+    }
+
+    @AopLog(title = "查询商家信息", operateType = OperateType.SELECT)
+    @Override
+    public BusinessDto getBusinessInfo(Integer businessType) {
+        //构建参数
+        QueryBusinessDetailParam param = new QueryBusinessDetailParam();
+        param.setBusinessType(businessType);
+        return getBusinessDto(businessType, param);
+    }
+
+    @AopLog(title = "查询商家信息", operateType = OperateType.SELECT)
+    @Override
+    public BusinessDto getBusinessInfoByOuterBusinessType(Integer businessGroup, String outBusinessType) {
+        //构建参数
+        QueryBusinessDetailParam param = new QueryBusinessDetailParam();
+        param.setBusinessGroup(businessGroup);
+        param.setOutBusinessType(outBusinessType);
+        return getBusinessDto(null, param);
+    }
+
+    @AopLog(title = "查询用户积分", operateType = OperateType.SELECT)
+    @Override
+    public Long getUserScore(QueryUserScoreParam param, String userPin) {
+        com.jd.sep.api.param.QueryUserScoreParam apiParam = new com.jd.sep.api.param.QueryUserScoreParam();
+        BeanUtils.copyProperties(param, apiParam);
+        apiParam.setUserPin(userPin);
+        ApiResult<QueryUserScoreResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_SCORE_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryUserScore(getSepProtocol(param.getBusinessType()), apiParam)
+                , apiParam);
+        log.info("【查询用户积分结果】userPin:{}, apiResult:{}", userPin, JSON.toJSONString(apiResult));
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        if (!apiResult.isSuccess()) {
+            log.error("{} Method:getUserScore query user score error! errorCode:{}, errorMsg:{}",
+                    getClazzName(), apiResult.getErrCode(), apiResult.getErrMsg());
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_QUERY_USER_SCORE.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.NO_USER_SCORE_ERROR);
+            //其它异常一直抛出
+            throw new RuntimeException("query user score error!");
+        }
+        return apiResult.getData().getUserScore();
+    }
+
+    @AopLog(title = "查询用户积分(带积分名称)", operateType = OperateType.SELECT)
+    @Override
+    public UserScoreWithNameDto getUserScoreWithName(QueryUserScoreParam param, String userPin) {
+        com.jd.sep.api.param.QueryUserScoreParam apiParam = new com.jd.sep.api.param.QueryUserScoreParam();
+        BeanUtils.copyProperties(param, apiParam);
+        apiParam.setUserPin(userPin);
+        ApiResult<QueryUserScoreWithNameResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_SCORE_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryUserScoreWithName(getSepProtocol(param.getBusinessType()), apiParam)
+                , apiParam);
+        log.info("【查询用户积分结果】userPin:{}, apiResult:{}", userPin, JSON.toJSONString(apiResult));
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        if (!apiResult.isSuccess()) {
+            log.error("{} Method:getUserScore query user score error! errorCode:{}, errorMsg:{}",
+                    getClazzName(), apiResult.getErrCode(), apiResult.getErrMsg());
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_QUERY_USER_SCORE.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.NO_USER_SCORE_ERROR);
+            //其它异常一直抛出
+            throw new RuntimeException("query user score error!");
+        }
+
+        Long userFrozenScore = this.queryFrozenScore(param,userPin);
+
+        UserScoreWithNameDto result = new UserScoreWithNameDto();
+        result.setScore(apiResult.getData().getUserScore());
+        result.setScoreId(apiResult.getData().getScoreId());
+        result.setScoreName(apiResult.getData().getScoreName());
+        result.setFrozenScore(userFrozenScore);
+
+        // 放回过期积分
+        result.setToExpireScoreNum(apiResult.getData().getToExpireScoreNum());
+        result.setExpireDate(apiResult.getData().getExpireDate());
+
+        // 是否PLUS会员
+        result.setIsPlus(apiResult.getData().getIsPlus());
+
+        return result;
+    }
+
+    private Long queryFrozenScore(QueryUserScoreParam param, String userPin) {
+        com.jd.sep.score.api.param.protocol.Protocol protocol = new com.jd.sep.score.api.param.protocol.Protocol();
+        protocol.setBusinessType(param.getBusinessType());
+
+        FrozenScoreQueryParam frozenScoreQueryParam = new FrozenScoreQueryParam();
+        frozenScoreQueryParam.setUserPin(userPin);
+        frozenScoreQueryParam.setBusinessType(param.getBusinessType());
+        frozenScoreQueryParam.setBusinessGroup(param.getBusinessGroup());
+
+        ApiResult<Long> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_FROZEN_SCORE_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepScoreService.queryFrozenScore(getSepScoreProtocol(param.getBusinessType()), frozenScoreQueryParam)
+                , frozenScoreQueryParam);
+        log.info("【查询用户冻结积分结果】userPin:{}, apiResult:{}", userPin, JSON.toJSONString(apiResult));
+        if (apiResult.isSuccess()) {
+            return apiResult.getData() == null ? 0L : apiResult.getData();
+        }
+
+        return 0L;
+    }
+
+    /**
+     * 查询用户积分详情
+     *
+     * @param param
+     * @return
+     */
+    @Override
+    @AopLog(title = "查询积分变动详情", operateType = OperateType.SELECT)
+    public SepPage<UserScoreDetailDto> getUserScoreDetailList(QueryUserScoreDetailParam param) {
+        ScoreDetailQueryParam apiParam = new ScoreDetailQueryParam();
+        BeanUtils.copyProperties(param, apiParam);
+        ApiResult<ScoreDetailListResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_SCORE_DETAIL_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryUserScoreDetailList(getSepProtocol(param.getBusinessType()), apiParam)
+                , apiParam);
+
+        log.info("【查询用户积分详情结果】apiParam:{}, apiResult:{}", JSON.toJSONString(apiParam), JSON.toJSONString(apiResult));
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        if (!apiResult.isSuccess()) {
+            log.error("{} Method:getUserScoreDetailList query user scoreDetail error! errorCode:{}, errorMsg:{}",
+                    getClazzName(), apiResult.getErrCode(), apiResult.getErrMsg());
+
+            throw new IllegalBusinessException(SepFacadeResponseEnum.NO_USER_SCORE_DETAIL_ERROR);
+        }
+        ScoreDetailListResult detailListResult = apiResult.getData();
+        SepPage<UserScoreDetailDto> result = new SepPage<>();
+        result.setTotalCount(detailListResult.getTotalCount());
+        result.setDataList(this.toUserScoreDetailDtoList(detailListResult.getScoreDetailList()));
+        return result;
+    }
+
+
+    @Override
+    @AopLog(title = "查询冻结积分变动详情", operateType = OperateType.SELECT)
+    public SepPage<UserScoreDetailDto> getUserFrozenScoreDetailList(QueryUserScoreDetailParam param) {
+        QueryScoreChangeStaParam apiParam = new QueryScoreChangeStaParam();
+        apiParam.setBusinessType(param.getBusinessType());
+        apiParam.setUserPin(param.getUserPin());
+        apiParam.setChangeTimeStart(param.getBeginDate());
+        apiParam.setChangeTimeEnd(param.getEndDate());
+        apiParam.setPageNum(param.getPage());
+        apiParam.setPageSize(param.getPageSize());
+        apiParam.setBusinessGroup(param.getBusinessGroup());
+
+        com.jd.xn.api.result.ApiResult<ScoreChangeStaResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_FROZEN_SCORE_DETAIL_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepScoreService.queryUserFrozenScoreChange(getSepScoreProtocol(param.getBusinessType()), apiParam)
+                , apiParam);
+
+        log.info("【查询用户冻结积分详情结果】apiParam:{}, apiResult:{}", JSON.toJSONString(apiParam), JSON.toJSONString(apiResult));
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        if (!apiResult.isSuccess()) {
+            log.error("{} Method:getUserFrozenScoreDetailList query user scoreDetail error! errorCode:{}, errorMsg:{}",
+                    getClazzName(), apiResult.getErrCode(), apiResult.getErrMsg());
+
+            throw new IllegalBusinessException(SepFacadeResponseEnum.NO_USER_FROZEN_SCORE_DETAIL_ERROR);
+        }
+        ScoreChangeStaResult detailListResult = apiResult.getData();
+        SepPage<UserScoreDetailDto> result = new SepPage<>();
+        result.setTotalCount(detailListResult.getTotal());
+        result.setDataList(this.toUserFrozenScoreDetailDtoList(detailListResult.getScoreChangeStaList()));
+        return result;
+    }
+
+    /**
+     * 转换UserScoreDetailDto
+     *
+     * @param scoreDetailList
+     * @return
+     */
+    private List<UserScoreDetailDto> toUserScoreDetailDtoList(List<ScoreDetail> scoreDetailList) {
+        List<UserScoreDetailDto> userScoreDetailDtos = new ArrayList<>();
+        if (CollectionUtils.isNotEmpty(scoreDetailList)) {
+            scoreDetailList.stream().forEach(s -> {
+                UserScoreDetailDto userScoreDetailDto = new UserScoreDetailDto();
+                userScoreDetailDto.setBusinessType(s.getBusinessType());
+                userScoreDetailDto.setScore(s.getScore());
+                userScoreDetailDto.setOperateTime(s.getCreateDate());
+                userScoreDetailDto.setRemark(s.getRemark());
+                userScoreDetailDto.setBusinessId(s.getBusinessId());
+                userScoreDetailDto.setBusinessBill1(s.getBusinessBill1());
+                userScoreDetailDto.setBusinessBill2(s.getBusinessBill2());
+                userScoreDetailDto.setTopBusinessId(s.getTopBusinessId());
+                userScoreDetailDto.setSecondBusinessId(s.getSecondBusinessId());
+
+                userScoreDetailDtos.add(userScoreDetailDto);
+            });
+        }
+
+        return userScoreDetailDtos;
+    }
+
+    private List<UserScoreDetailDto> toUserFrozenScoreDetailDtoList(List<ScoreChangeStaVO> scoreDetailList) {
+        List<UserScoreDetailDto> userScoreDetailDtos = new ArrayList<>();
+        DateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        if (CollectionUtils.isNotEmpty(scoreDetailList)) {
+            scoreDetailList.stream().forEach(s -> {
+                UserScoreDetailDto userScoreDetailDto = new UserScoreDetailDto();
+                userScoreDetailDto.setBusinessType(s.getBusinessType());
+                userScoreDetailDto.setScore(s.getChangeScore().intValue());
+                try {
+                    userScoreDetailDto.setOperateTime(df.parse(s.getChangeTime()));
+                } catch (ParseException e) {
+                }
+                userScoreDetailDto.setRemark(s.getChangeReason());
+                userScoreDetailDto.setSkuId(s.getSkuId());
+                userScoreDetailDtos.add(userScoreDetailDto);
+            });
+        }
+
+        return userScoreDetailDtos;
+    }
+
+    @AopLog(title = "查询用户会员等级信息", operateType = OperateType.SELECT)
+    @Override
+    public QueryMemberLevelResult getUserMemberLevel(Integer businessType, String userPin) {
+        QueryMemberLevelParam param = new QueryMemberLevelParam();
+        param.setUserPin(userPin);
+        ApiResult<QueryMemberLevelResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_IS_MEMBER, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    sepProtocol.setBusinessType(businessType);
+                    return sepService.queryMemLevel(sepProtocol, param);
+                }, param);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("getMemberLevel--->businessType:{},userPin:{},result:{}", businessType, userPin, JSONObject.toJSONString(apiResult));
+        PreAssert.checkIsTrue(!apiResult.isSuccess(), SepFacadeResponseEnum.MEMBER_LEVEL_ERROR);
+        return apiResult.getData();
+
+    }
+
+
+    @AopLog(title = "查询用户电话信息", operateType = OperateType.SELECT)
+    @Override
+    public String getUserPhone(QueryUserPhoneParam param) {
+
+        ApiResult<QueryUserPhoneResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_PHONE, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    return sepService.queryUserPhone(getSepProtocol(param.getBusinessType()), param);
+                }, param);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("getUserPhone--->param:{},,result:{}", param, JSONObject.toJSONString(apiResult));
+        PreAssert.checkIsTrue(!apiResult.isSuccess(), SepFacadeResponseEnum.QUERY_USER_PHONE_ERROR);
+        return apiResult.getData().getUserPhone();
+
+    }
+
+    @AopLog(title = "修改用户接收地址", operateType = OperateType.SELECT)
+    @Override
+    public Boolean updateUserReceiveAddress(UserReceiveAddressParam param, String userPin) {
+        ModifyReceiveAddressParam modifyReceiveAddressParam = new ModifyReceiveAddressParam();
+        modifyReceiveAddressParam.setUuid(param.getUuid());
+        modifyReceiveAddressParam.setExchangeId(param.getExchangeId());
+        modifyReceiveAddressParam.setUserAddress(param.getUserAddress());
+        modifyReceiveAddressParam.setProvinceId(param.getProvinceId());
+        modifyReceiveAddressParam.setCityId(param.getCityId());
+        modifyReceiveAddressParam.setCountyId(param.getCountyId());
+        modifyReceiveAddressParam.setTownId(param.getTownId());
+        modifyReceiveAddressParam.setAddressDetail(param.getAddressDetail());
+        modifyReceiveAddressParam.setBusinessType(param.getBusinessType());
+        modifyReceiveAddressParam.setUserPin(userPin);
+        modifyReceiveAddressParam.setUserName(param.getUserName());
+        modifyReceiveAddressParam.setUserPhone(param.getUserPhone());
+        Protocol protocol = getSepProtocol(param.getBusinessType());
+        //调用兑换平台
+        ApiResult<ModifyReceiveAddressResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_UPDATE_RECEIVE_ADDRESS, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    return sepService.modifyReceiveAddress(protocol, modifyReceiveAddressParam);
+                }, modifyReceiveAddressParam);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("updateUserReceiveAddress---> param:{},result:{}", JSONObject.toJSONString(modifyReceiveAddressParam), JSONObject.toJSONString(apiResult));
+        if (!apiResult.isSuccess() || !apiResult.getData().getResult()) {
+            log.error("{} Method:updateUserReceiveAddress not success! param:{}, result is {}!",
+                    getClass().getName(), JSON.toJSONString(param), JSON.toJSONString(apiResult));
+            SepFacadeResponseEnum soaResponseEnum = SepFacadeResponseEnum.SepSoaResponseEnum.getSoaResponseEnum(apiResult.getErrCode());
+            if (soaResponseEnum == null) {
+                soaResponseEnum = SepFacadeResponseEnum.UPDATE_RECEIVE_ADDRESS_ERROR;
+            }
+            throw new IllegalBusinessException(soaResponseEnum);
+        }
+        return apiResult.getData().getResult();
+    }
+
+    @AopLog(title = "查询用户兑换资格", operateType = OperateType.SELECT)
+    @Override
+    public QueryUserExchangeScopeResult getUserExchangeScope(Integer businessType, Long activityWareId, String userPin, String ticket) {
+        QueryUserExchangeScopeParam param = new QueryUserExchangeScopeParam(businessType, activityWareId, userPin, ticket);
+        ApiResult<QueryUserExchangeScopeResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_EXCHANGE_SCOPE, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    return sepService.queryUserExchangeScope(getSepProtocol(businessType), param);
+                }, param);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("getUserExchangeScope--->param:{}, result:{}", param, JSONObject.toJSONString(apiResult));
+        PreAssert.checkIsTrue(!apiResult.isSuccess(), SepFacadeResponseEnum.QUERY_USER_EXCHANGE_SCOPE_ERROR);
+        return apiResult.getData();
+    }
+
+    @Override
+    public RealNameVerificationResult realNameVerification(RealNameVerificationParam param) {
+        ApiResult<Boolean> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_USER_EXCHANGE_SCOPE, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    return sepService.realNameVerification(getSepProtocol(param.getBusinessType()), param);
+                }, param);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("getUserExchangeScope--->param:{}, result:{}", param, JSONObject.toJSONString(apiResult));
+        PreAssert.checkIsTrue(!apiResult.isSuccess(), SepFacadeResponseEnum.QUERY_USER_REAL_NAME_VERIFICATION_ERROR);
+        RealNameVerificationResult realNameVerificationResult = new RealNameVerificationResult();
+        realNameVerificationResult.setValid(apiResult.getData());
+        if (!apiResult.getData()) {
+            realNameVerificationResult.setRealNameReturnUrl(sepConfig.getRealNameVerificationReturnUrl());
+        }
+        return realNameVerificationResult;
+    }
+
+    @Override
+    public QueryPayUrlResult getPayUrl(QueryPayUrlParam param) {
+        ApiResult<QueryPayUrlResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_PAY_URL_OUT, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    return sepService.getPayUrl(getSepProtocol(param.getBusinessType()), param);
+                }, param);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("getPayUrl--->param:{}, result:{}", param, JSONObject.toJSONString(apiResult));
+        PreAssert.checkIsTrue(!apiResult.isSuccess(), SepFacadeResponseEnum.QUERY_USER_PAY_URL_ERROR);
+
+        return apiResult.getData();
+    }
+
+    /**
+     * 查询活动Id
+     *
+     * @param businessType 店铺
+     * @param activityId   活动Id
+     * @return 活动
+     */
+    @Override
+    public Activity getActivityById(Integer businessType, Long activityId) {
+        QueryActivityDetailParam detailParam = new QueryActivityDetailParam();
+        detailParam.setActivityId(activityId);
+        ApiResult<QueryActivityDetailResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_QUERY_ACTIVITY, UmpConstants.JD_SEP_FACADE_HTTP).
+            execute("", () -> {
+            return sepService.queryActivityDetail(getSepProtocol(businessType), detailParam);
+        }, detailParam);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        log.info("getActivityById--->param:{}, result:{}", detailParam, JSONObject.toJSONString(apiResult));
+        PreAssert.checkIsTrue(!apiResult.isSuccess(), SepFacadeResponseEnum.NO_ACTIVITY_ERROR);
+
+        return apiResult.getData().getActivity();
+    }
+
+    @AopLog(title = "提交兑换订单", operateType = OperateType.EXCHANGE)
+    @Override
+    public ExchangeWareResult submitExchangeOrder(ExchangeParam param, String userIp) {
+        //构建sep参数
+        ExchangeWareParam exchangeWareParam = this.buildParam(param);
+        exchangeWareParam.setUserIp(userIp);
+        //调用兑换平台
+        ApiResult<ExchangeWareResult> apiResult = null;
+
+        apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_SUBMIT_EXCHANGE_ORDER_OUT, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    sepProtocol.setBusinessType(param.getBusinessType());
+                    log.info("uuid:{} 兑换流程. isJdGreen:{}", param.getUuid(), sepConfig.isJdGreenPlanBusinessType(param.getBusinessType()));
+                    if (sepConfig.isSepSlowService(param.getBusinessType())) {
+                        //走低性能要求的jsf接口
+                        return sepSlowService.exchangeWare(sepProtocol, exchangeWareParam);
+                    } else {
+                        boolean isEnableOptimization = sepConfig.isEnableCacheConfigOptimization(param.getBusinessType());
+                        boolean checkSwitchRuleResult;
+                        if (isEnableOptimization) {
+                            checkSwitchRuleResult = checkSwitchRule(exchangeWareParam, sepProtocol);
+                        }else{
+                            checkSwitchRuleResult = checkSwitchRuleOld(exchangeWareParam, sepProtocol);
+                        }
+                        if (checkSwitchRuleResult) {
+                            log.info("命中切量,活动商品id：{}", exchangeWareParam.getActivityWareId());
+                            return sepService.exchangeWareFast(sepProtocol, exchangeWareParam);
+                        } else {
+                            log.info("未命中切量,活动商品id：{}", exchangeWareParam.getActivityWareId());
+                            return sepCloudService.exchangeWare(sepProtocol, exchangeWareParam);
+                        }
+                    }
+                }, exchangeWareParam);
+
+        //如果null,抛出异常
+        if (Objects.isNull(apiResult)) {
+            throw new ClientTimeoutException("sep exchange error!");
+        }
+        //判断提交状态
+        if (!apiResult.isSuccess()) {
+            log.error("{} Method:submitExchangeOrder sep exchange ware error! param:{},apiResult:{}", getClass().getName(), JSON.toJSONString(param), JSON.toJSONString(apiResult));
+
+            //重复提交异常
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_REPEAT_SUBMIT.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.REPEAT_EXCHANGE_ERROR);
+
+            if (SepApiResponseEnum.ERROR_CODE_ERP_ORDER_PROVINCE_BLOCKED.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_NOT_SUPPORT_ADDRESS);
+            }
+
+            //如果限购提示限购
+            if (SepApiResponseEnum.ERROR_CODE_AREA_NOT_SUPPORT.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_AREA_NOT_SUPPORT);
+            }
+
+            //如果库存不足提示库存不足
+            if (SepApiResponseEnum.ERROR_CODE_UNDER_STOCK.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.STOCK_NOT_ENOUGH);
+            }
+
+            //未传入流量场token
+            if (SepApiResponseEnum.ERROR_CODE_ENCRYPTED_DATA_VERIFY_FAILED.getCode() == apiResult.getErrCode()) {
+                String errMsg = sepConfig.getSourceTicketErrorMsg(param.getBusinessType());
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_ENCRYPTED_DATA_VERIFY_FAILED, errMsg);
+            }
+
+            //如果活动状态异常积分错误，无商品，均抛出商品不可兑换
+            if (SepApiResponseEnum.ERROR_CODE_NO_ACTIVITY.getCode() == apiResult.getErrCode() ||
+                    SepApiResponseEnum.ERROR_CODE_SCORE_ERROR.getCode() == apiResult.getErrCode() ||
+                    SepApiResponseEnum.ERROR_CODE_NO_WARE.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.WARE_NON_EXCHANGE_ERROR);
+            }
+
+            //超过兑换限制
+            if (SepApiResponseEnum.ERROR_CODE_BEYOND_LIMIT_COUNT.getCode() == apiResult.getErrCode()
+                    || SepApiResponseEnum.ERROR_CODE_VAL_BEYOND_LIMIT_COUNT.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.BEYOND_LIMIT_COUNT);
+            }
+
+            //活动商品数量每天兑换限制
+            if (SepApiResponseEnum.ERROR_CODE_VAL_BEYOND_ACTIVITY_WARE_LIMIT_COUNT_DAY.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.BEYOND_ACTIVITY_WARE_LIMIT_COUNT);
+            }
+
+            //活动商品兑换每天兑换时间限制
+            if (SepApiResponseEnum.ERROR_CODE_EXCHANGE_TIME_ERROR.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_EXCHANGE_TIME_ERROR);
+            }
+
+            //不满足积分兑换门槛
+            if( SepApiResponseEnum.ERROR_THRESHOLD_SCORE_NOT_ENOUGH.getCode() == apiResult.getErrCode()){
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_THRESHOLD_SCORE_NOT_ENOUGH);
+            }
+
+            //缓存库存不足
+            if (SepApiResponseEnum.ERROR_CODE_STOCK_NOT_ENOUGH.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.STOCK_NOT_ENOUGH);
+            }
+            //兑换人数过多
+            if (SepApiResponseEnum.ERROR_CODE_STOCK_NOT_LOCK.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.STOCK_NOT_LOCK);
+            }
+
+            // 运费校验失败/缓存失效
+            if (SepApiResponseEnum.ERROR_CODE_FARE_PRICE_CHECK_FAIL.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.LONG_TIME_TRY_AGAIN);
+            }
+
+            // 促销未命中
+            if (SepApiResponseEnum.ERROR_CODE_MIXED_JD_HIT_PROMO.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERP_ORDER_DID_NOT_HIT_PROMOTION);
+            }
+
+            // 积分兑换家政验资未通过
+            if (SepApiResponseEnum.ERROR_EXCHANGE_ADDRESS_UNUSUAL.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_EXCHANGE_ADDRESS_UNUSUAL, apiResult.getErrMsg());
+            }
+            if (SepApiResponseEnum.ERROR_NO_RECENT_REAL_ORDER.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_NO_NO_RECENT_REAL_ORDER, apiResult.getErrMsg());
+            }
+
+            // ERP订单库存不足
+            if (SepApiResponseEnum.ERROR_CODE_AREA_STOCK_NOT_SUPPORT.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_AREA_STOCK_NOT_SUPPORT);
+            }
+
+            //用户积分不足
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_USER_SCORE_NO_ENOUGH.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.USER_SCORE_NO_ENOUGH_ERROR);
+            //会员等级不足
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_USER_LEVEL_LIMIT.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.MEMBER_LEVEL_CANNOT);
+            //用户为非会员
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_QUERY_USER_MENBER_LEVEL.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.MEMBER_LEVEL_ERROR);
+            // PLUS会员才允许兑换
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_USER_PLUS_CHECK_FAIL.getCode() == apiResult.getErrCode(),
+                SepFacadeResponseEnum.ERROR_CODE_USER_PLUS_CHECK_FAIL);
+
+            //用户等级积分错误
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_MEMBER_LEVEL_SCORE_ERROR.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.MEMBER_LEVEL_SCORE_ERROR);
+            //用户扣减积分错误
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_REDUCE_USER_SCORE.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.USER_SCORE_OPT_ERROR);
+
+            //用户扣减积分时因余额不足导致出现错误
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_USER_SCORE_NO_ENOUGH_WHEN_EXCHANGE.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.USER_SCORE_NOT_ENOUGH_WHEN_DEDUCT);
+
+            //支付金额小于等于0
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_PAY_MONEY_IS_ZERO.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.PAY_MONEY_IS_ZERO);
+
+            //中国移动短信验证码错误或已失效
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_CHINAMOBILE_SMSCODE_ERROR.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.CHINA_MOBLIE_SMS_CODE_IS_ERROR);
+
+            //如果支付券异常，兑换失败，验资失败，无支付券，不可领取，均抛出商品不可兑换
+            // 优惠券发送失败
+            if (SepApiResponseEnum.ERROR_CODE_EXCHANGE_PAY_COUPON_ERROR.getCode() == apiResult.getErrCode() ||
+                    SepApiResponseEnum.ERROR_CODE_INVALID_PAY_COUPON_ERROR.getCode() == apiResult.getErrCode() ||
+                    SepApiResponseEnum.ERROR_CODE_PAY_COUPON_IS_NULL.getCode() == apiResult.getErrCode() ||
+                    SepApiResponseEnum.ERROR_CODE_PAY_COUPON_CAN_NOT_TAKE.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.WARE_NON_EXCHANGE_ERROR);
+            }
+
+            if (SepApiResponseEnum.ERROR_CODE_SEND_COUPON_ERROR.getCode() == apiResult.getErrCode()) {
+                SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.WARE_NON_EXCHANGE_ERROR;
+                throw new IllegalBusinessException(sepFacadeResponseEnum,apiResult.getErrMsg());
+            }
+
+            if (SepApiResponseEnum.ERROR_CODE_JD_ERP_ORDER_SUBMIT_ERROR.getCode() == apiResult.getErrCode() ||
+                    SepApiResponseEnum.ERROR_CODE_JD_ERP_ORDER_NOT_SUPPORT_DELIVERY_ERROR.getCode() == apiResult.getErrCode()) {
+                SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.WARE_NON_EXCHANGE_ERROR;
+                throw new IllegalBusinessException(sepFacadeResponseEnum,apiResult.getErrMsg());
+            }
+
+            // 不支持海外购
+            if (SepApiResponseEnum.ERROR_CODE_SUBMIT_NOT_SUPPORT_OVERSEA_PURCHASE.getCode() == apiResult.getErrCode()) {
+                SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.WARE_NON_EXCHANGE_ERROR;
+                throw new IllegalBusinessException(sepFacadeResponseEnum,apiResult.getErrMsg());
+            }
+            //  读书资格未通过
+            if (SepApiResponseEnum.ERROR_PLUS_COOPERATOR_VERIFY_READING_CHECK_FAILED.getCode() == apiResult.getErrCode()) {
+                SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.ERROR_PLUS_COOPERATOR_VERIFY_READING_CHECK_FAILED;
+                throw new IllegalBusinessException(sepFacadeResponseEnum,apiResult.getErrMsg());
+            }
+            //  风控未通过
+            if (SepApiResponseEnum.ERROR_CODE_RISK_CHECK_ERROR.getCode() == apiResult.getErrCode()) {
+                SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.ERROR_CODE_RISK_CHECK_ERROR;
+                throw new IllegalBusinessException(sepFacadeResponseEnum,apiResult.getErrMsg());
+            }
+
+            //  特殊sku命中限购平台的限购，未通过提示特殊文案
+            if (SepApiResponseEnum.ERROR_CODE_AREA_NOT_SUPPORT_SKU.getCode() == apiResult.getErrCode()) {
+                SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.ERROR_CODE_AREA_NOT_SUPPORT_SKU;
+                throw new IllegalBusinessException(sepFacadeResponseEnum,apiResult.getErrMsg());
+            }
+            //藏品失败
+            SepFacadeResponseEnum sepFacadeResponseEnum = SepFacadeResponseEnum.getOrderPayResponseEnum(apiResult.getErrCode());
+            if (sepFacadeResponseEnum != null) {
+                switch (sepFacadeResponseEnum) {
+                    case ERROR_CODE_ISSUE_NFT_WARE:
+                    case ERROR_CODE_NFT_PUBLISH_LIMITED:
+                    case ERROR_CODE_NFT_PUBLISH_USER_UN_AUTH:
+                    case ERROR_CODE_NFT_PUBLISH_USER_EXISTS:
+                    case ERROR_CODE_NFT_PUBLISH_USER_REPEAT:
+                    case ERROR_CODE_NFT_GOODS_NO_STOCK:
+                        throw new IllegalBusinessException(sepFacadeResponseEnum);
+                    default:
+                }
+            }
+
+            // 活动门槛不通过
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_ACTIVITY_RULE_EXCEPTION.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.ERROR_CODE_ACTIVITY_RULE_ERROR);
+
+            // 生日兑换校验不通过
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_USER_BIRTHDAY.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.USER_BIRTHDAY_ERROR);
+
+            // 兑换资格校验不通过
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_NOT_ELIGIBLE_FOR_EXCHANGE.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.CURRENT_USER_NO_QUALIFICATION);
+
+            // 实名校验不通过
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_REAL_NAME_VERIFICATION_ERROR.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.USER_NOT_REAL_NAME);
+
+            // 当前活动商品，状态异常
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_ACTIVITY_WARE_NOT_AVAILABLE.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.ACTIVITY_WARE_NOT_AVAILABLE);
+
+            // 活动商品金额发生变化
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_JD_ERP_ORDER_SKU_PRICE_CHANGE_ERROR.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.ERROR_CODE_JD_ERP_ORDER_SKU_PRICE_CHANGE_ERROR);
+
+            // 超时异常
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_INVOKE_SERVICE_EXCEPTION.getCode() == apiResult.getErrCode(),
+                SepFacadeResponseEnum.ERROR_CODE_INVOKE_SERVICE_EXCEPTION);
+
+            // 支付金额小于包税税费
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_ERP_ORDER_PAY_AMOUNT_LESS_INCLUDE_TAX.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.ERROR_CODE_NETWORK_ERROR);
+
+            if (SepApiResponseEnum.ERROR_CODE_ERP_ORDER_PROVINCE_BLOCKED.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_NOT_SUPPORT_ADDRESS);
+            }
+
+            //转发新积分商城权益、积分错误码识别返回
+            if (SepApiResponseEnum.ERROR_CODE_EXCHANGE_RIGHTS_COUPON.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_EXCHANGE_RIGHTS_COUPON, apiResult.getErrMsg());
+            }
+            if (SepApiResponseEnum.FORWARD_FIN_MALL_POINTS_EQUITY_ERRORS.contains(apiResult.getErrCode())) {
+                SepFacadeResponseEnum facadeResponseEnum = SepFacadeResponseEnum.getOrderPayResponseEnum(apiResult.getErrCode());
+                if (Objects.isNull(facadeResponseEnum)){
+                    throw new IllegalBusinessException(SepFacadeResponseEnum.INTERNAL_ERROR);
+                }
+                throw new IllegalBusinessException(facadeResponseEnum);
+            }
+
+            if (SepApiResponseEnum.ERROR_CHECK_CAR_NO.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CHECK_CAR_NO);
+            }
+            if (SepApiResponseEnum.ERROR_CODE_COUPON_CHECK_ERROR.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_COUPON_CHECK_ERROR);
+            }
+
+
+            // 人群包兑换限制校验
+            if (SepApiResponseEnum.ERROR_CODE_EXCHANGE_RESTRICTION_CHECK_FAIL.getCode() == apiResult.getErrCode()) {
+                String[] split = apiResult.getErrMsg().split(Constants.ERROR_MSG_SPILT_FLAG);
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_EXCHANGE_RESTRICTION_CHECK_FAIL, split[0], split[1]);
+            }
+
+            // 特殊商品校验不可兑换
+            if (SepApiResponseEnum.ERROR_CODE_SPECIAL_WARE_CHECK_ERROR.getCode() == apiResult.getErrCode()) {
+                throw new IllegalBusinessException(SepFacadeResponseEnum.ERROR_CODE_SPECIAL_WARE_CHECK_ERROR);
+            }
+
+            // 只有企业购用户才可参与兑换
+            PreAssert.checkIsTrue(SepApiResponseEnum.ERROR_CODE_ONLY_B_PIN_PLUS_MEMBER_CHECK_FAIL.getCode() == apiResult.getErrCode(),
+                    SepFacadeResponseEnum.ERROR_CODE_ONLY_B_PIN_PLUS_MEMBER_CHECK_FAIL);
+
+            throw new RuntimeException();
+        }
+        return apiResult.getData();
+    }
+
+    /**
+     * 开关+businessType白名单+活动商品黑名单
+     */
+    private boolean checkSwitchRule(ExchangeWareParam param,Protocol protocol){
+        if (Objects.isNull(protocol.getBusinessType())){
+            return false;
+        }
+        //判断ducc开关
+        Boolean rewardFinPointMallSwitch = sepConfig.getRewardFinPointMallSwitch();
+        if (!rewardFinPointMallSwitch){
+            log.info("rewardNewFinPointMall: rewardFinPointMallSwitch 【开关关闭。无法进行转发】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        //判断ducc businessType 白名单
+        List<Long> rewardBusinessTypeWhite = sepConfig.getRewardBusinessTypeWhite();
+        if (CollectionUtils.isEmpty(rewardBusinessTypeWhite)) {
+            log.info("rewardNewFinPointMall: rewardActivityWardIdWhite 【未配置店铺ID白名单】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        if (!rewardBusinessTypeWhite.contains(protocol.getBusinessType().longValue())) {
+            log.info("rewardNewFinPointMall: rewardActivityWardIdWhite 【未命中店铺ID白名单】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        Long activityWareId = param.getActivityWareId();
+        if (Objects.isNull(activityWareId)) {
+            log.info("rewardNewFinPointMall: activityWareId is null req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        // 判断 ducc 活动商品黑名单
+        List<Long> forwardBlackActivityWareIds = sepConfig.getForwardBlackActivityWareIds();
+        if (CollectionUtils.isEmpty(forwardBlackActivityWareIds)) {
+            log.info("rewardNewFinPointMall: forwardBlackActivityWareIds 【未配置活动商品黑名单】转发 req=={}", JSON.toJSONString(param));
+            return true;
+        }
+        if (forwardBlackActivityWareIds.contains(activityWareId)) {
+            log.info("rewardNewFinPointMall: forwardBlackActivityWareIds 【命中活动商品黑名单】 不转发 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * 开关+businessType白名单+pin白名单+pin比例维度
+     */
+    private boolean checkSwitchRuleOld(ExchangeWareParam param,Protocol protocol){
+        //判断参数
+        Long activityWareId = param.getActivityWareId();
+        if (Objects.isNull(activityWareId)) {
+            log.info("rewardNewFinPointMall: activityWareId is null req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        //判断ducc开关
+        Boolean rewardFinPointMallSwitch = sepConfig.getRewardFinPointMallSwitch();
+        if (!rewardFinPointMallSwitch){
+            log.info("rewardNewFinPointMall: rewardFinPointMallSwitch 【开关关闭。无法进行转发】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        //判断ducc白名单
+        List<Long> rewardActivityWardIdWhite = sepConfig.getRewardActivityWardIdWhite();
+        log.info("rewardNewFinPointMall: rewardActivityWardIdWhite req=={}", JSON.toJSONString(rewardActivityWardIdWhite));
+        if (CollectionUtils.isEmpty(rewardActivityWardIdWhite)) {
+            log.info("rewardNewFinPointMall: rewardActivityWardIdWhite 【未配置白名单】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        if (!rewardActivityWardIdWhite.contains(activityWareId)) {
+            log.info("rewardNewFinPointMall: rewardActivityWardIdWhite 【活动商品ID未命中白名单】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        //判断ducc businessType 白名单
+        List<Long> rewardBusinessTypeWhite = sepConfig.getRewardBusinessTypeWhite();
+        if (CollectionUtils.isEmpty(rewardBusinessTypeWhite)) {
+            log.info("rewardNewFinPointMall: rewardActivityWardIdWhite 【未配置店铺ID白名单】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        if (Objects.isNull(protocol.getBusinessType())){
+            return false;
+        }
+        if (!rewardBusinessTypeWhite.contains(protocol.getBusinessType().longValue())) {
+            log.info("rewardNewFinPointMall: rewardActivityWardIdWhite 【未命中店铺ID白名单】 req=={}", JSON.toJSONString(param));
+            return false;
+        }
+        return true;
+    }
+
+    @AopLog(title = "用户取消订单", operateType = OperateType.EXCHANGE)
+    @Override
+    public Boolean cancelExchange(CancelOrderParam param) {
+        CancelExchangeParam cancelExchangeParam = new CancelExchangeParam();
+        BeanUtils.copyProperties(param, cancelExchangeParam);
+        // 调用soa接口
+        ApiResult<CancelExchangeResult> apiResult = new RpcExecutor(UmpConstants.JD_SEP_FACADE_USER_CANCEL_EXCHANGE_OUT, UmpConstants.JD_SEP_FACADE_HTTP).
+                execute("", () -> {
+                    sepProtocol.setBusinessType(param.getBusinessType());
+                    return sepService.cancelExchange(sepProtocol, cancelExchangeParam);
+                }, cancelExchangeParam);
+        //如果null,抛出异常
+        PreAssert.checkIsNull(apiResult, SepFacadeResponseEnum.INTERNAL_ERROR);
+        if (!apiResult.isSuccess() || apiResult.getData() == null) {
+            log.error("{} 用户取消兑换单失败，param={}，result={}", getClass().getName(), JSON.toJSONString(param), JSON.toJSONString(apiResult));
+            // 异常提示处理
+            SepFacadeResponseEnum soaResponseEnum = SepFacadeResponseEnum.SepSoaResponseEnum.getSoaResponseEnum(apiResult.getErrCode());
+            if (soaResponseEnum == null) {
+                soaResponseEnum = SepFacadeResponseEnum.INTERNAL_ERROR;
+            }
+            throw new IllegalBusinessException(soaResponseEnum);
+        }
+        return apiResult.getData().getResult();
+    }
+
+    private BusinessDto getBusinessDto(Integer businessType, QueryBusinessDetailParam param) {
+        //积分兑换平台-兑换订单详情
+        ApiResult<QueryBusinessDetailResult> result = new RpcExecutor(UmpConstants.JD_SEP_FACADE_HTTP_QUERY_BUSINESS_DETAIL_OUT,
+                UmpConstants.JD_SEP_FACADE_HTTP).execute("",
+                () -> sepService.queryBusinessDetail(getSepProtocol(businessType), param)
+                , param);
+        log.info("OutSepServiceImpl.getBusinessDto businessType:{}, param:{}, result:{}",
+                businessType, JSON.toJSONString(param), JSON.toJSONString(result));
+
+        if (Objects.isNull(result) || !result.isSuccess() || Objects.isNull(result.getData()) || Objects.isNull(result.getData().getBusiness())) {
+            log.error("OutSepServiceImpl.getBusinessDto return null!");
+            return null;
+        }
+        //构建返回对象
+        BusinessDto businessDto = new BusinessDto();
+        //属性复制
+        BeanUtils.copyProperties(result.getData().getBusiness(),businessDto);
+        log.info("{} Method:getBusinessInfo query businessType businessDto:{}",
+                getClass().getName(),  JSON.toJSONString(businessDto));
+        //返回
+        return businessDto;
+    }
+
+    private ExchangeWareParam buildParam(ExchangeParam param) {
+        ExchangeWareParam exchangeWareParam = new ExchangeWareParam();
+        exchangeWareParam.setUuid(param.getUuid());
+        exchangeWareParam.setExchangeScore(param.getScore());
+        exchangeWareParam.setQuantity(param.getQuantity());
+        exchangeWareParam.setType(Objects.nonNull(param.getActivityId()) ? ExchangeTypeEnum.ACTIVITY.getType()
+                : ExchangeTypeEnum.NOT_ACTIVITY.getType()); //1 活动兑换 2非活动兑换
+        exchangeWareParam.setActivityId(param.getActivityId());
+        exchangeWareParam.setWareBusinessId(param.getWareBusinessId());
+        exchangeWareParam.setUserPin(param.getUserPin());
+        exchangeWareParam.setUserName(param.getUserName());
+        exchangeWareParam.setUserPhone(param.getPhoneNum());
+        exchangeWareParam.setUserAddress(param.getUserAddress());
+        exchangeWareParam.setRemark(param.getRemark());
+        exchangeWareParam.setCityId(param.getCityId());
+        exchangeWareParam.setCountyId(param.getCountyId());
+        exchangeWareParam.setProvinceId(param.getProvinceId());
+        exchangeWareParam.setTownId(param.getTownId());
+        exchangeWareParam.setAddressDetail(param.getAddressDetail());
+        exchangeWareParam.setExchangeWareType(param.getExchangeWareType());
+        exchangeWareParam.setDeliveryMode(param.getDeliveryMode());
+        exchangeWareParam.setUserType(param.getUserType());
+        exchangeWareParam.setAddrCode(param.getAddrCode());
+        exchangeWareParam.setActivityWareId(param.getActivityWareId());
+        exchangeWareParam.setParentActivityWareId(param.getParentActivityWareId());
+        exchangeWareParam.setParentActivityId(param.getParentActivityId());
+        exchangeWareParam.setUpperBusinessType(param.getUpperBusinessType());
+        exchangeWareParam.setStockType(param.getStockType());
+        exchangeWareParam.setChannelType(param.getChannelType());
+        exchangeWareParam.setSecretCodePhone(param.getSecretCodePhone());
+        exchangeWareParam.setOrderType(param.getOrderType());
+        exchangeWareParam.setMessageCode(param.getMessageCode());
+        exchangeWareParam.setFarePrice(param.getFarePrice());
+        exchangeWareParam.setJdOrderClient(param.getJdOrderClient());
+        exchangeWareParam.setJdOrderIp(param.getJdOrderIp());
+        exchangeWareParam.setCouponIds(param.getCouponIds());
+        exchangeWareParam.setCouponAmount(param.getCouponAmount());
+        exchangeWareParam.setCardNumber(param.getCardNumber());
+        exchangeWareParam.setWriteOffCounterCode(param.getWriteOffCounterCode());
+        exchangeWareParam.setExchangeTicket(param.getExchangeTicket());
+        exchangeWareParam.setSourceCode(param.getSourceCode());
+        exchangeWareParam.setUserAgentId(param.getUserAgentId());
+        exchangeWareParam.setDeviceInfoDTO(param.getDeviceInfoDTO());
+        exchangeWareParam.setRightTotalAmount(param.getRightTotalAmount());
+        exchangeWareParam.setSourceTicket(param.getSourceTicket());
+        return exchangeWareParam;
+
+    }
+
+    public Protocol getSepProtocol(Integer businessType) {
+        Protocol protocol = new Protocol();
+        protocol.setAppId(sepProtocol.getAppId());
+        protocol.setToken(sepProtocol.getToken());
+        protocol.setBusinessType(businessType);
+        return protocol;
+    }
+
+    public com.jd.sep.score.api.param.protocol.Protocol getSepScoreProtocol(Integer businessType) {
+        com.jd.sep.score.api.param.protocol.Protocol protocol = new com.jd.sep.score.api.param.protocol.Protocol();
+        protocol.setAppId(sepProtocol.getAppId());
+        protocol.setToken(sepProtocol.getToken());
+        protocol.setBusinessType(businessType);
+        return protocol;
+    }
+
+    protected String getClazzName() {
+        return getClass().getName();
+    }
+}

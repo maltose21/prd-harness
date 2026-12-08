@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>批量追加库存任务 · 原型</title>
+<link rel="stylesheet" href="https://unpkg.com/element-ui@2.15.14/lib/theme-chalk/index.css">
+<style>
+  :root{--primary:#35a7ff;--bg:#F0F2F5;--head:#f5f5f5;--text:#333;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;}
+  .app-header{height:50px;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 24px;font-size:18px;font-weight:600;color:#222;}
+  .app-header .biz{margin-left:auto;font-size:14px;font-weight:400;color:#666;}
+  .app-header .biz a{color:var(--primary);margin-left:8px;text-decoration:none;}
+  .screen{padding:24px 32px;}
+  .screen-title{font-size:16px;font-weight:600;margin:0 0 4px;}
+  .screen-sub{font-size:13px;color:#888;margin:0 0 16px;}
+  .panel{background:#fff;border-radius:4px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.04);margin-bottom:8px;}
+  .dialog-sim{border:1px solid #ebeef5;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.08);background:#fff;}
+  .dialog-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #f0f0f0;}
+  .dialog-hd .t{font-size:16px;font-weight:600;}
+  .dialog-hd .tip{font-size:13px;color:#35a7ff;}
+  .dialog-bd{padding:20px;}
+  .dialog-ft{padding:12px 20px;border-top:1px solid #f0f0f0;text-align:right;}
+  .toolbar{margin-bottom:12px;}
+  .badge-new{display:inline-block;background:#e6f3ff;color:#35a7ff;border:1px solid #b3dbff;border-radius:3px;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:middle;}
+  .form-row{display:flex;align-items:flex-start;margin-bottom:16px;}
+  .form-row>label{width:110px;text-align:right;padding-right:12px;color:#606266;line-height:32px;flex-shrink:0;}
+  .form-row .ctrl{flex:1;}
+  .ware-qty-tb td,.ware-qty-tb th{border:1px solid #ebeef5;padding:6px 10px;font-size:13px;}
+  .ware-qty-tb{border-collapse:collapse;width:420px;}
+  .ware-qty-tb th{background:var(--head);font-weight:600;}
+  .preview-bar{background:#f4faff;border:1px solid #d3ecff;border-radius:4px;padding:10px 14px;color:#333;margin-top:4px;}
+  .preview-bar b{color:#35a7ff;font-size:16px;}
+  .skip-note{color:#e6a23c;font-size:12px;margin-top:6px;}
+  .st-succ{color:#67c23a;}.st-fail{color:#f56c6c;}.st-wait{color:#909399;}.st-expire{color:#c0c4cc;}.st-cancel{color:#909399;text-decoration:line-through;}
+  .sec-label{font-size:12px;color:#aaa;letter-spacing:2px;margin:32px 32px 0;border-top:1px dashed #ddd;padding-top:8px;}
+  .note{margin:8px 32px 0;font-size:12px;color:#999;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="app-header">积分商城管理后台 <span class="biz">京东健康 <a>切换</a></span></div>
+
+  <!-- ============ 屏1：现状（真实还原，作对照基线）============ -->
+  <div class="sec-label">屏1 · 现状（真实还原·对照基线）——活动商品行操作「设置库存任务」弹窗</div>
+  <div class="screen">
+    <div class="dialog-sim" style="max-width:650px;">
+      <div class="dialog-hd"><span class="t">设置库存任务</span><span class="tip">当前可追加库存：120</span></div>
+      <div class="dialog-bd">
+        <div class="toolbar"><el-button type="primary" size="small">新增任务</el-button></div>
+        <el-table :data="cur" size="mini" border style="width:100%">
+          <el-table-column label="补充时间" prop="t" align="center"></el-table-column>
+          <el-table-column label="补充数量" prop="q" align="center"></el-table-column>
+          <el-table-column label="操作" align="center" width="90">
+            <template><el-button type="text" size="small">删除</el-button></template>
+          </el-table-column>
+        </el-table>
+      </div>
+      <div class="dialog-ft"><el-button type="primary" size="small">关闭</el-button></div>
+    </div>
+    <p class="note">▲ 现状：一次只能建一条（单个商品 / 单个时刻 / 单个数量），逐条手动建。以下为本次批量化升级。</p>
+  </div>
+
+  <!-- ============ 屏2：批量创建（FP-3.1 改造）============ -->
+  <div class="sec-label">屏2 · 批量创建追加库存任务（新增 FP-3.1）</div>
+  <div class="screen">
+    <div class="dialog-sim" style="max-width:720px;">
+      <div class="dialog-hd"><span class="t">批量创建追加库存任务 <span class="badge-new">批量</span></span></div>
+      <div class="dialog-bd">
+        <div class="form-row"><label>选择活动商品：</label><div class="ctrl">
+          <el-select multiple size="small" value="示例商品A,示例商品B,示例商品C" style="width:100%" placeholder="可多选活动商品">
+          </el-select></div></div>
+        <div class="form-row"><label>日期范围：</label><div class="ctrl">
+          <el-date-picker type="daterange" size="small" range-separator="至" start-placeholder="开始日" end-placeholder="结束日"></el-date-picker>
+        </div></div>
+        <div class="form-row"><label>每日补充时刻：</label><div class="ctrl">
+          <el-tag size="small" style="margin-right:6px">09:00</el-tag><el-tag size="small" style="margin-right:6px">21:00</el-tag>
+          <el-button size="mini" icon="el-icon-plus">添加时刻</el-button>
+          <div class="skip-note">时刻精确到分钟（秒归零）；可加多个，每个时刻各生成一批任务。</div>
+        </div></div>
+        <div class="form-row"><label>每商品每日追加量：</label><div class="ctrl">
+          <table class="ware-qty-tb"><tr><th>活动商品</th><th>每日追加量</th></tr>
+            <tr><td>示例商品A 京东京造保温杯</td><td><el-input-number size="mini" :controls="false" value="50"></el-input-number> 件</td></tr>
+            <tr><td>示例商品B 无线蓝牙耳机</td><td><el-input-number size="mini" :controls="false" value="30"></el-input-number> 件</td></tr>
+            <tr><td>示例商品C 便携充电宝</td><td><el-input-number size="mini" :controls="false" value="20"></el-input-number> 件</td></tr>
+          </table>
+          <div class="skip-note">每个商品一个量，对该商品所有日期、所有时刻相同。</div>
+        </div></div>
+        <div class="form-row"><label></label><div class="ctrl">
+          <div class="preview-bar">将生成 <b>186</b> 条任务（31 天 × 2 时刻 × 3 商品）　<span style="color:#888">上限 500 条</span></div>
+          <div class="skip-note">⚠️ 提交后：库存不足的商品将在执行时只补可用量/标失败；创建时对可兑库存不足项给出提示但不阻断。</div>
+        </div></div>
+      </div>
+      <div class="dialog-ft"><el-button size="small">取消</el-button><el-button type="primary" size="small">预览并创建</el-button></div>
+    </div>
+    <p class="note">创建结果示例：<span class="st-succ">成功建 180 条</span>，<span class="st-fail">跳过 6 条</span>（示例商品C 在 7/20-7/22 补充时刻超出活动结束时间）。</p>
+  </div>
+
+  <!-- ============ 屏3：批次管理 + 执行结果（FP-3.2 + FP-3.3）============ -->
+  <div class="sec-label">屏3 · 批次管理与执行结果（新增 FP-3.2 撤销 + FP-3.3 结果可见）</div>
+  <div class="screen">
+    <div class="panel">
+      <div class="toolbar">
+        <el-select size="small" value="批次 #B20260724-01" style="width:220px"></el-select>
+        <el-select size="small" value="全部状态" style="width:130px;margin-left:8px"></el-select>
+        <el-button type="danger" plain size="small" style="margin-left:8px">批量撤销（仅未执行）</el-button>
+      </div>
+      <el-table :data="jobs" size="mini" border style="width:100%">
+        <el-table-column type="selection" width="42"></el-table-column>
+        <el-table-column label="活动商品" prop="ware" align="center"></el-table-column>
+        <el-table-column label="补充时刻" prop="t" align="center"></el-table-column>
+        <el-table-column label="计划补充量" prop="plan" align="center"></el-table-column>
+        <el-table-column label="实际补充量" prop="real" align="center"></el-table-column>
+        <el-table-column label="执行状态" align="center">
+          <template slot-scope="s"><span :class="s.row.cls">{{s.row.st}}</span></template>
+        </el-table-column>
+        <el-table-column label="失败原因/备注" prop="remark" align="center"></el-table-column>
+        <el-table-column label="操作" align="center" width="90">
+          <template slot-scope="s"><el-button type="text" size="small" :disabled="s.row.st!=='等待执行'">撤销</el-button></template>
+        </el-table-column>
+      </el-table>
+    </div>
+    <p class="note">▲ 撤销只对「等待执行」生效；已执行（成功/失败/已过期）保留为历史记录不可撤。实际补充量：库存足=计划量，不足=实际补的可用量。</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@2.6.14/dist/vue.js"></script>
+<script src="https://unpkg.com/element-ui@2.15.14/lib/index.js"></script>
+<script>
+new Vue({ el:'#app', data:{
+  cur:[{t:'2026-07-25 09:00:00',q:50},{t:'2026-07-26 09:00:00',q:50}],
+  jobs:[
+    {ware:'示例商品A 保温杯',t:'2026-07-24 09:00',plan:50,real:50,st:'成功',cls:'st-succ',remark:'—'},
+    {ware:'示例商品A 保温杯',t:'2026-07-24 21:00',plan:50,real:32,st:'成功',cls:'st-succ',remark:'可用库存不足，仅补 32'},
+    {ware:'示例商品B 耳机',t:'2026-07-25 09:00',plan:30,real:0,st:'失败',cls:'st-fail',remark:'可用库存为 0'},
+    {ware:'示例商品C 充电宝',t:'2026-07-25 09:00',plan:20,real:'—',st:'等待执行',cls:'st-wait',remark:'—'},
+    {ware:'示例商品C 充电宝',t:'2026-07-23 09:00',plan:20,real:'—',st:'已过期',cls:'st-expire',remark:'错过执行时刻，不补'},
+    {ware:'示例商品B 耳机',t:'2026-07-26 09:00',plan:30,real:'—',st:'已撤销',cls:'st-cancel',remark:'商家撤销'}
+  ]
+}});
+</script>
+</body>
+</html>

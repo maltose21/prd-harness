@@ -1,0 +1,65 @@
+{
+  "schema": "prd-evaluation/duplicate-review/v1",
+  "process_sha256": "2aab4764f2c657f4d42fb32be5dbc338f5b372164964171ccb9e1dab2ff455a9",
+  "changepoints_sha256": "2a655892daf0097cc36f902774a09fae6ea141d8f377cc8b25f9dcf6282c5617",
+  "groups": [
+    {
+      "repair_group": "CP3",
+      "member_ids": [
+        "CP3",
+        "CP3-R1"
+      ],
+      "process_ids": [
+        "P1",
+        "P2"
+      ],
+      "disposition": "mapped",
+      "reason": "过程侧 P1(missed_ask 漏抽默认选中)+P2(wrong_decision 错甩给购物车中台)与产物侧 CP3 fixed_later 是同一根因「漏掉默认选中这条卡中台职责」，已映射，过程侧只记录不扣，根因折进产物救援费",
+      "evidence_refs": [
+        "changepoint:E-REQ2",
+        "changepoint:E-INIT1",
+        "process:E1",
+        "process:E2"
+      ]
+    },
+    {
+      "repair_group": "CP2",
+      "member_ids": [
+        "CP2"
+      ],
+      "process_ids": [
+        "P3"
+      ],
+      "disposition": "mapped",
+      "reason": "过程侧 P3(should_not_ask 问门店折扣)与产物侧 CP2 incomplete_later 是同一根因「门店折扣口径本可自查却问 PM」，已映射，过程侧只记录不扣",
+      "evidence_refs": [
+        "changepoint:E-REQ3",
+        "process:E3"
+      ]
+    }
+  ],
+  "separate_process": [
+    {
+      "process_id": "P4",
+      "reason": "用技术术语描述默认选中被纠，属表达问题，与任何产物修复组不同因",
+      "evidence_refs": [
+        "process:E4"
+      ]
+    },
+    {
+      "process_id": "P5",
+      "reason": "透传部分过度铺陈被纠，属粒度问题，不同因",
+      "evidence_refs": [
+        "process:E6"
+      ]
+    },
+    {
+      "process_id": "P6",
+      "reason": "评估过程凭记忆手写未用 skill，属复盘环节错误，不在 PRD 生成产物修复范围",
+      "evidence_refs": [
+        "process:E7",
+        "process:E8"
+      ]
+    }
+  ]
+}

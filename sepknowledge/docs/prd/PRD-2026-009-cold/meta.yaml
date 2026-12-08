@@ -1,0 +1,9 @@
+prd_id: PRD-2026-009-cold
+title: 活动商品「定时追加库存任务」批量化——批量创建/批量管理撤销/执行结果可见
+created: 2026-07-28
+phase: deliver
+status: delivered_pending_pm_review
+requirement_source: PM 一句话需求 + 三点诉求（批量创建 / 批量管理含撤销 / 执行结果可见），现状基线：单条版在 jd-sep 商家后台已完整存在
+requirement_side: 运营 / 商家（商家后台 PC 操作）
+architecture: jd-sep（老架构商家后台，现状单条版所在层）
+isolation_note: 冷启动全新任务，独立目录。PRD-2026-009 已被并发 agent 占用（extract+design 于 16:20-16:26 落盘），本轮不触碰它，另开 -cold 目录从零独立产出。仅以代码事实+系统架构为地基。

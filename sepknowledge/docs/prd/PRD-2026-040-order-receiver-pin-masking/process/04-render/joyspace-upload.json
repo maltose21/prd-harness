@@ -1,0 +1,36 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "6dacc78e76c047678a4e93087ee7b32b",
+  "status": "failed",
+  "phase": "creating_report",
+  "report_date": "2026-11-27",
+  "started_at": "2026-11-27T15:34:58.970676+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-040 订单列表收件人 pin 脱敏与导出限制 · 过程复盘",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/process-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "a11cd3df7557c72b1a8a5c2d31bcade95aaf445ce75cd08c826766175197adc6",
+  "html_sha256": "4b259f613a6a25fdaedfe93577ba9b7169156f75dabebdcd98def37b1d50ebe5",
+  "updated_at": "2026-11-27T15:40:46.160708+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "Z5pl1CStN54wVYi3yyyE",
+    "fileName": "process-report.html",
+    "size": 19580,
+    "mimeType": "text/html"
+  },
+  "scratch_title": "PRD Markdown 转换 6dacc78e76c047678a4e93087ee7b32b",
+  "scratch_id": "38VHrAQcbGk8zhhNBmCQ",
+  "body_sha256": "a7f9fdf7c33a1dbbe97672560923af461023c2a859928d26767105ce597e0105",
+  "page_id": "e04m6a08S0fpIlyJm6WH",
+  "error": "远程正文与 Markdown 转换结果不一致"
+}

@@ -1,0 +1,54 @@
+prd_id: PRD-2026-024
+title: 品牌购物卡余额搜推资源露出 — 搜后商卡/店铺展示卡余额
+created: 2026-08-16
+owner_pm: 崔兆明（卡中台主产品）
+modules:
+  - shop-display   # 店铺展示域：按商家ID批量查卡余额（能力A，§17 已有）
+requirement_type:
+  primary: 展示聚合类   # 中台聚合多来源余额返回给搜推端展示（M10来源+DISP降级+Constitution#1不裁剪）
+  overlay: 新增场景接入  # 已有"按商家查余额"能力扩展到搜索渠道（会员中心/直播→搜后商卡/店铺）
+involved_systems:
+  - 卡中台(owner，按商家ID批量查余额 queryCardBalanceByVendor；跳转链接与渠道后缀为待确认改动)
+  - 搜索/推荐系统(上游调用方，负责在搜后商卡/店铺资源位调卡中台查余额并渲染展示，渠道识别由其协调)
+  - 礼品卡系统(下游数据源，卡列表/本金/memberId/cardBrandId)
+  - 红包系统(下游数据源，赠金/过期时间)
+involved_cards:
+  - 品牌购物卡(时尚卡 subTypeId=1082，BRD 主体)
+  - 待确认：是否含其他品类卡/E卡(BRD 标题附件提"E卡&品牌购物卡"，正文主体是品牌购物卡)
+source_type: BRD(PDF)
+source_desc: "品牌购物卡余额搜推资源露出需求BRD.pdf — 搜后商卡/店铺两个资源位展示购物卡余额，点击跳转充值落地页/多卡聚合页；上线 9月30日"
+scope_note: >
+  只产出卡中台部分。搜推资源位的前端展示/埋点/渠道识别归搜索推荐系统(上游)，
+  余额不展示小数点、店铺组件/吸底承接均为端展示裁剪(Constitution#1 中台不裁剪，返回完整数据)。
+  卡中台仅负责"按商家ID批量查该用户的购物卡余额"，经代码核查(见 v1 §0.6/§3)核心查询能力已存在(shop-display §17 能力A)。
+key_findings:
+  - 现状接地：按商家ID批量查余额能力已有(queryCardBalanceByVendor，QPS目标3000，出参含总余额/memberId/vendorId) → 复用
+  - 真gap待确认：能力A出参不含跳转链接、不含渠道后缀 → 需产品定跳转链接由谁拼、渠道后缀谁加
+  - 选取待确认：搜后商卡"展示余额多的单张卡""同店多卡优先余额多的"——能力A现状返回该商家全部卡不做选优，选取逻辑归谁
+  - 语义待确认：搜后商卡"非品牌会员购物卡通过SKU交叉卡归属店铺过滤" vs "品牌会员购物卡SKU可用即展示"两条规则的关系
+  - 卡类型范围待确认：BRD 主体品牌购物卡，附件标题提 E卡，是否含 E卡/其他品类卡
+stages:
+  extract: v1（skill card-extract-pipeline + 两道闸门；PM 答 Q9=b/Q8=b 后清零）
+  draft: v4（skill card-draft-pipeline；Writer v4 + Reviewer 1轮，Finding1已修，L1+）
+  deliver: final（skill card-deliver-pipeline；语言合规复扫通过）
+status: phase3_deliver_done
+generation_mode: skill驱动（card-extract-pipeline→card-draft-pipeline），此前v1-v3为手写(未走skill,采集不到)
+pm_confirmed:
+  - Q1 卡类型=品牌购物卡(时尚卡)
+  - Q2 跳转链接卡中台拼+渠道后缀
+  - Q3 卡中台选余额最多的卡
+  - Q4 SKU交叉过滤=按商家过滤(复用)
+  - Q8=b(暂定) 本金/赠金任一路异常即返错误、不露出该资源位
+  - Q9=b(暂定) 只露品牌会员购物卡，非品牌会员卡不展示
+pending_pm:
+  - Q7(轻) 店铺位聚合页链接是否也卡中台拼
+  - Q3并列兜底(轻) 余额相同取较新卡(单调性假设未坐实,风险低)
+pending_dev:
+  - Q6 搜后QPS+单次批量商家数(关联200静默截断/缓存)
+skill_findings:
+  - extract闸门1(brd-logic-critic)挖出Q9致命歧义(BRD规则1/2非对称)——手写v1-v3全漏
+  - extract闸门2(reality-gap-checker)纠③选优虚增(余额max口径推卡域已有)
+  - draft reviewer Finding1:Q9品牌会员过滤是真新增非透传(能力A未读会员标)——已修
+note: >
+  冷启动独立 session。不引用不覆盖历史 session 已确认结论(feedback:no-prior-session-bleed)。
+  编号 023 已被并行 session 的购物车 BRD 占用，本 PRD 用 024。

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 积分配置（G19 兑换比例立即生效）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+  .mock-cta.danger { background:#f56c6c; }
+  .mock-cta.ok { background:#00b578; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G19</span>
+    <h1>积分配置 — 兑换比例裸输入 + 保存即"立即生效"无二次确认</h1>
+    <span class="route">积分系统管理/积分配置 · integrationInfo.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：编辑区语义示意（纯 CSS，非整页真图） -->
+    <div class="proto">
+      <div class="proto-label">页面原型（表单示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 积分配置·编辑积分体系 表单示意，非整页真图 · 聚焦「兑换比例」</span>
+        <div class="mock-title">积分配置 · 兑换比例</div>
+        <div class="mock-fld">
+          <label><span class="req">*</span>兑换比例（X 积分 = 1 元）</label>
+          <input class="fld bad" value="" placeholder="留空 / 负数 / 超大值都能保存" readonly>
+          <div class="mock-hint">← 编辑区未套 el-form，一条 rules 都没有，空值也照样保存</div>
+        </div>
+        <span class="mock-cta">保存并立即生效</span>
+        <div class="mock-hint">← 点保存直接调接口生效，无 $confirm 回显新旧比例，手滑无从拦截</div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p><strong>兑换比例 <code>valuationMoney</code> / <code>valuationScore</code></strong>（"X 积分兑换 1 元" / "1 积分兑换 X 元"）是<strong>核心资金参数</strong>，却是两个裸 <code>&lt;el-input&gt;</code>：无 <code>:min/:max/:precision</code>、整个编辑区没套 <code>el-form</code> 所以<strong>没有一条 rules</strong>。<span class="loc">integrationInfo.vue:83-100</span></p>
+        <ul>
+          <li>保存走 <code>saveChangeMode</code>：直接调 <code>scorePrivateEdit</code> 提示"编辑成功"，<strong>没有任何 <code>$confirm</code> 二次确认</strong>——填完点保存就立即生效。<span class="loc">integrationInfo.vue:185-192</span></li>
+          <li>可填空值 / 负数 / 多位小数 / 超大值，前端一律放行。</li>
+        </ul>
+        <span class="impact">想设"100 积分 = 1 元"手滑填成"1 积分 = 1 元" → 全店积分瞬间贬值 100 倍，点保存直接生效，零拦截零确认 = 资损</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>① 比例字段改 <code>el-input-number</code>（带小数）+ 补 <code>el-form</code> rules（<code>type:'number'</code>）；② 核心资金参数保存前<strong>加 <code>$confirm</code> 回显新旧比例</strong>，把"立即生效"从裸提交改成人工复核。带小数范式照抄 <code>MoneySetDialog/index.vue:37-47</code>。</p>
+        <div class="fix-box">
+          <div class="std">✓ 标杆写法（本仓已存在，直接复用）</div>
+<pre><span class="c">&lt;!-- 兑换比例：正数，最多2位小数 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"form.valuationMoney"</span>
+  <span class="k">:min</span>=<span class="v">"0.01"</span> <span class="k">:max</span>=<span class="v">"999999"</span> <span class="k">:precision</span>=<span class="v">"2"</span>
+  <span class="k">:step</span>=<span class="v">"1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+<span class="c">&lt;!-- rules 用真正的数值校验 --&gt;</span>
+valuationMoney: [{ <span class="k">required</span>:<span class="v">true</span>, <span class="k">type</span>:<span class="v">'number'</span>, <span class="k">min</span>:<span class="v">0.01</span>, message:<span class="v">'比例须&gt;0'</span> }]
+
+<span class="c">&lt;!-- 核心资金参数：保存前二次确认，回显新旧值 --&gt;</span>
+this.$confirm(`兑换比例将由 ${old} 改为 ${form.valuationMoney}，确认？`,
+  '', { confirmButtonText:'确认生效', cancelButtonText:'取消' })
+  .then(() =&gt; this.$_apiService.scorePrivateEdit(form))</pre>
+        </div>
+        <p style="margin-top:12px;">关键：现在是"填完点保存 → 立即生效"，中间没有任何一步能拦住手滑。资金参数至少要有 <code>$confirm</code> 回显数值让人复核一眼。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

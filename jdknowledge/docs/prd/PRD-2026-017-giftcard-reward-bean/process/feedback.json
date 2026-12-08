@@ -1,0 +1,250 @@
+{
+ "schema_version": "1.1",
+ "scope": {
+  "topic": "PRD-2026-017 京豆侧联调需求生成复盘",
+  "coverage": "full",
+  "gaps": []
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/process/01-collect/session-frozen.jsonl",
+   "sha256": "dfc4fac3c43caae0a4d42cc143f0c227f978cdf6638ed772a965dd4299425877",
+   "kind": "transcript",
+   "scope": "PRD生成段 L5-L1461"
+  },
+  {
+   "id": "S2",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/deliver/final.md",
+   "sha256": "0c2782277d41aba22dfd0a519968e627b288c145ec91a109051a69d686188716",
+   "kind": "artifact",
+   "scope": "终稿"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1244,
+     1244
+    ]
+   },
+   "quote": "写的不对，之前不是沉淀过联调需求怎么写的 golden case 吗。"
+  },
+  {
+   "id": "E2",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     970,
+     970
+    ]
+   },
+   "quote": "我没看到冻结，我看到的就是 创建、校验、追加、发放、扣回、查询，有冻结的原文吗？"
+  },
+  {
+   "id": "E3",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1344,
+     1344
+    ]
+   },
+   "quote": "豆池有预占吗？不就是是直接用？"
+  },
+  {
+   "id": "E4",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     592,
+     592
+    ]
+   },
+   "quote": "这个问题你不该问，这不是我要关注的问题，我只提供扣豆接口"
+  },
+  {
+   "id": "EF",
+   "source_id": "S2",
+   "locator": {
+    "lines": [
+     17,
+     17
+    ]
+   },
+   "quote": "京豆侧只负责发豆与扣豆，成本分摊方、出资返还结算、资产不足回扣、平台费项这些账务结算事项不在京豆侧范围。"
+  }
+ ],
+ "events": [
+  {
+   "id": "EV1",
+   "kind": "correction",
+   "before": "v1-v5 用做功能骨架写联调需求",
+   "signal": "用户点名 golden case",
+   "resolution": "v6 切联调五节骨架",
+   "status": "verified",
+   "evidence_ids": [
+    "E1"
+   ],
+   "result_evidence_ids": [
+    "EF"
+   ],
+   "root_cause": {
+    "label": "未先判形态、未查 integration 模板",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   "disposition": "F1"
+  },
+  {
+   "id": "EV2",
+   "kind": "correction",
+   "before": "臆造冻结/预占/回收方式字段/统一豆池回流等机制",
+   "signal": "用户逐条打回",
+   "resolution": "删臆造，收敛为复用现成能力",
+   "status": "verified",
+   "evidence_ids": [
+    "E2",
+    "E3"
+   ],
+   "result_evidence_ids": [
+    "EF"
+   ],
+   "root_cause": {
+    "label": "照抄主PRD动作词+自造机制，未跟对接人核实",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E2",
+     "E3"
+    ]
+   },
+   "disposition": "F2"
+  },
+  {
+   "id": "EV3",
+   "kind": "correction",
+   "before": "把账务结算（出资返还/资产不足回扣）揽到京豆侧问用户",
+   "signal": "用户'你不该问，只提供扣豆接口'",
+   "resolution": "账务结算移出京豆侧范围",
+   "status": "verified",
+   "evidence_ids": [
+    "E4"
+   ],
+   "result_evidence_ids": [
+    "EF"
+   ],
+   "root_cause": {
+    "label": "没守住京豆侧只发豆扣豆的职责边界",
+    "certainty": "supported",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   "disposition": "F3"
+  }
+ ],
+ "actions": [
+  {
+   "id": "F1",
+   "event_ids": [
+    "EV1"
+   ],
+   "category": "workflow",
+   "status": "candidate",
+   "content": "写 PRD 前先判形态（integration/做功能），判 integration 就读 integration_prd_template.md + GC-INT-001，不拿通用 prd-by-type 硬套。",
+   "applies_when": "对接型/联调需求（能力现成、调用方直连、页面在对方侧）",
+   "exceptions": "本方有真实改造点时走 main_prd_template",
+   "target": {
+    "path": null,
+    "section": "（待定位）",
+    "mode": "unresolved",
+    "rationale": "目标应为 extract 流程 Step 1.6 形态判定步骤，具体文件待定位"
+   },
+   "comparison": {
+    "state": "not_checked",
+    "evidence_ids": [],
+    "note": "未检索现有流程文件"
+   },
+   "evidence_ids": [
+    "E1"
+   ],
+   "checks": [
+    {
+     "given": "给一个能力现成的联调需求",
+     "expect": "首版就用联调五节骨架，不出现功能需求/验收/依赖做功能章节"
+    }
+   ],
+   "disposition_reason": "流程改进，methodology，不写业务库"
+  },
+  {
+   "id": "F2",
+   "event_ids": [
+    "EV2"
+   ],
+   "category": "writing_rule",
+   "status": "candidate",
+   "content": "主 PRD 里的动作词（预占/追加/回收/冻结）不等于京豆侧真实动作，写前跟对接人核实实际链路，不照抄也不自造机制。",
+   "applies_when": "主PRD含动作词但京豆侧实际链路不清",
+   "exceptions": "动作词与京豆侧代码事实一致时可直写",
+   "target": {
+    "path": null,
+    "section": "（待定位）",
+    "mode": "unresolved",
+    "rationale": "写作规范，methodology，不写业务库"
+   },
+   "comparison": {
+    "state": "not_checked",
+    "evidence_ids": [],
+    "note": "未检索"
+   },
+   "evidence_ids": [
+    "E2",
+    "E3"
+   ],
+   "checks": [
+    {
+     "given": "主PRD写'预占'但京豆侧无预占实现",
+     "expect": "正文不出现冻结/预占环节/豆回流等自造机制，先问对接人实际动作"
+    }
+   ],
+   "disposition_reason": "写作规则，methodology"
+  },
+  {
+   "id": "F3",
+   "event_ids": [
+    "EV3"
+   ],
+   "category": "writing_rule",
+   "status": "candidate",
+   "content": "京豆侧职责边界=只发豆扣豆，账务结算（成本分摊/出资返还/资产不足回扣/平台费项）归活动侧/结算侧，不问 PM 账务归口。",
+   "applies_when": "京豆侧对接型需求",
+   "exceptions": "无",
+   "target": {
+    "path": null,
+    "section": "（待定位）",
+    "mode": "unresolved",
+    "rationale": "职责边界规则，methodology"
+   },
+   "comparison": {
+    "state": "not_checked",
+    "evidence_ids": [],
+    "note": "未检索"
+   },
+   "evidence_ids": [
+    "E4"
+   ],
+   "checks": [
+    {
+     "given": "需求提到出资返还结算",
+     "expect": "正文写'不在京豆侧范围'，不把账务责任揽到京豆侧"
+    }
+   ],
+   "disposition_reason": "职责边界，methodology"
+  }
+ ]
+}

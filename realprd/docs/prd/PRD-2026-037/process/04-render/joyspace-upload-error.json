@@ -1,0 +1,16 @@
+{
+  "status": "blocked_before_upload",
+  "reason_code": "PUBLISH_AUTHORIZATION_UNCONFIRMED",
+  "reason": "本次向固定团队目录发布的授权未明确；用户要求不再询问，因此先交本地，不发起外部发布。",
+  "date": "2026-11-16",
+  "script_executed": false,
+  "login_request_attempted": false,
+  "remote_write_attempted": false,
+  "directory_guessed_or_created": false,
+  "credential_extraction_attempted": false,
+  "retry": "取得对本次任务和目标的明确授权后再按技能日期目录与读回核验流程执行；不得把本条记录说成网络或登录失败。",
+  "current_status": "resolved",
+  "resolved_by": "本次用户明确授权后正式上报成功",
+  "success_record": "joyspace-upload.json",
+  "verified_url": "https://joyspace.jd.com/pages/0rO0f24DcCo8nUb9ZNLS"
+}

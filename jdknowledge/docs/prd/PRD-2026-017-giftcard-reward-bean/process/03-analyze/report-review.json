@@ -1,0 +1,22 @@
+{
+ "schema": "prd-evaluation/report-review/v1",
+ "verdict": "supported",
+ "report_body_sha256": "cbb5d4807fb4fe4c28c07bad127211b13eaa18a130660e2742f01f0f0733343f",
+ "process_sha256": "1f25e76cc412f7e027bb1f2e8ee03ac53c4c48197c1ea9f10d63c20a999e2789",
+ "changepoints_sha256": "aeb1417114cf8899790bdbe8c9d0a460c85e5c6affee3c455ae65f652749a877",
+ "rationale": "逐句对照原始需求、初稿 v1-v10 与终稿 final.md；10 次纠偏、9 处臆造机制、5 大改造点全部映射到 transcript 行号与产物版本；不声称历史事实重验。",
+ "evidence_refs": [
+  "process:EU1244",
+  "process:EU970",
+  "process:EU1344",
+  "process:EU592",
+  "changepoint:E-SRC1",
+  "changepoint:E-FIN4"
+ ],
+ "analysis_sha256": {
+  "01-collect/source-manifest.json": "dc4be4550e3c01e3a52929e18a8b16d69d683b98981c9950e0e607b1f877caf3",
+  "01-collect/knowledge-trace.json": "64f5d2d12416db08e0ac0eb83822d7e5594f3e6eeb4eb50c2d3d94687eb4f63e",
+  "03-analyze/knowledge-use-review.json": "3322d45e69b878464dd783f586837dc664ab8cec48c0c3b8a5c5be5a2235df12",
+  "02-clean/rework-trace.json": "f81347b852126f75878add18b482b79e7e6cb11232c6083e76c364f53d0fc48a"
+ }
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v1",
+  "prd_id": "PRD-2026-031",
+  "total_deduction": 37.0,
+  "per_kind": {
+    "should_not_ask": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "wrong_decision": {
+      "count": 2,
+      "raw": 10.0,
+      "applied": 10.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "missed_ask": {
+      "count": 2,
+      "raw": 10.0,
+      "applied": 10.0,
+      "capped": false
+    },
+    "structure_wrong": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 2,
+      "raw": 4.0,
+      "applied": 4.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J1",
+      "kind": "should_not_ask",
+      "label": "不该问(输入/知识库/代码足够仍问)",
+      "evidence": "answers.md 第1轮 Q1/Q2 撤销记录；transcript L145/L333 追问原文",
+      "per": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "J2",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "extract/v1.md 改动点表 CP2 行（✅复用/已跑通）+ transcript L333 汇报原文（'已经有…机制'）+ L339 PM 反问 + L366 坐实复述 + extract/v2.md CP1 修正记录 + memory cart-push-no-algorithm-only-jmjy",
+      "per": 5.0,
+      "applied_total": 10.0,
+      "capped": false
+    },
+    {
+      "id": "J4",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "review-log.md 对抗闸节 F1；draft v3 变更说明表改判留痕",
+      "per": 5.0,
+      "applied_total": 10.0,
+      "capped": false
+    },
+    {
+      "id": "J3",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "AskUserQuestion 应答原文（answers.md 第2轮 Q3 引语）",
+      "per": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "J5",
+      "kind": "missed_ask",
+      "label": "该问没问(漏问)",
+      "evidence": "feature-list-v2.md @reasoning-4 alt-rejected（无验证前提）；answers.md 第3轮方案一收益",
+      "per": 5.0,
+      "applied_total": 10.0,
+      "capped": false
+    },
+    {
+      "id": "J6",
+      "kind": "missed_ask",
+      "label": "该问没问(漏问)",
+      "evidence": "env0-raw-brd.md 五组原文 vs answers.md 第3轮'品牌+品类+E卡 就是线上的现状'",
+      "per": 5.0,
+      "applied_total": 10.0,
+      "capped": false
+    },
+    {
+      "id": "J7",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "answers.md 第3轮；final.md 手改版（84行）vs AI 版（199行）",
+      "per": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "J10",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "transcript L604/L704/L720 skill_events；会话摘要模型错误记录",
+      "per": 2.0,
+      "applied_total": 4.0,
+      "capped": false
+    },
+    {
+      "id": "J11",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "spool 事件 trace.artifact_drafted requirement_id=PRD-2026-011；metrics.md Phase3 备注",
+      "per": 2.0,
+      "applied_total": 4.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [
+    {
+      "id": "J8",
+      "evidence": "answers.md 第1轮 Q3/Q4 回答"
+    },
+    {
+      "id": "J9",
+      "evidence": "answers.md 第2轮；draft v3 §3.1 兜底方向"
+    }
+  ]
+}

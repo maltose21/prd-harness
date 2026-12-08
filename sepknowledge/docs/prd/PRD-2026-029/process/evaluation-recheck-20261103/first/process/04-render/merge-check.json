@@ -1,0 +1,9 @@
+{
+  "source_product_net": 25,
+  "source_process_deduction": 59.0,
+  "net_efficiency_reference": null,
+  "reason": "同根因4项在两账重合，参考分降级为不可算；两份源账保留，没有把删除改成“后来改对”。",
+  "all_human_reviewed": false,
+  "primary_adoption": "first-user-visible-to-final",
+  "correction_rounds": 3
+}

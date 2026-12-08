@@ -1,0 +1,36 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v2",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-E2E-ECARD-XDF",
+  "versions": [
+    {
+      "stage": "extract",
+      "file": "v1.md",
+      "lines": 28,
+      "relative_path": "extract/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "extract/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v1.md",
+      "lines": 167,
+      "relative_path": "draft/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v2.md",
+      "lines": 79,
+      "relative_path": "draft/v2.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v2.md"
+    }
+  ],
+  "gaps": [],
+  "scan_provided": true,
+  "note": "仅清点阶段目录中可识别的Markdown版本;其他布局须人工补清单。in_dialogue只表示文件名在线索中被明确提及,不证明写入、纠错或返工;未匹配/歧义/无扫描数据均须复核原始对话。"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": "Markdown 转换结果为空，停止上报",
+  "state_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/04-render/joyspace-upload.json",
+  "error_file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/04-render/joyspace-upload-error.json",
+  "local_report_preserved": true,
+  "updated_at": "2026-11-16T17:21:39.722513+08:00"
+}

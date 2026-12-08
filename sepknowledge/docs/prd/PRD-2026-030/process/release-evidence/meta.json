@@ -1,0 +1,35 @@
+{
+  "jd-sep": {
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "head": "b04f3f24720bceda492b57fb9e0f50e1391d2e40",
+    "baselineDiffersFromHead": true,
+    "totalFiles": 6007,
+    "selected": 27,
+    "inventories": {
+      "all-main-enums": 289,
+      "exchange-related-interfaces": 308,
+      "selected-code": 27
+    },
+    "parent-childMatchLines": 469,
+    "partial-refundMatchLines": 210,
+    "codegraph-ExchangeWareStandardServiceImpl-exit": 0,
+    "codegraph-ForwardUtil-exit": 0
+  },
+  "fin-point-mall": {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "head": "216945b6b7e2901edf17bab411d583fa1f7a4512",
+    "baselineDiffersFromHead": true,
+    "totalFiles": 871,
+    "selected": 35,
+    "inventories": {
+      "all-main-enums": 93,
+      "exchange-related-interfaces": 129,
+      "selected-code": 35
+    },
+    "parent-childMatchLines": 31,
+    "partial-refundMatchLines": 7,
+    "codegraph-ExchangeOrderDomainService-exit": 0,
+    "codegraph-OrderRefundGatewayImpl-exit": 0,
+    "codegraph-ScoreGatewayImpl-exit": 0
+  }
+}

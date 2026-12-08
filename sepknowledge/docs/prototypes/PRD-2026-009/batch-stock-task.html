@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PRD-2026-009 批量定时追加库存任务原型</title>
+<link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+<style>
+  /* design-tokens: shop 端 Element UI，苹方，主蓝 #35a7ff，背景 #F0F2F5，主文字 #333 */
+  body{font-family:PingFangSC-Regular,"Helvetica Neue",Arial,sans-serif;background:#F0F2F5;color:#333;margin:0;padding:24px;}
+  .proto-note{background:#fff7e6;border:1px solid #ffd591;border-radius:4px;padding:8px 12px;font-size:12px;color:#874d00;margin-bottom:16px;}
+  .state-block{background:#fff;border-radius:6px;padding:20px 24px;margin-bottom:28px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .state-title{font-size:15px;font-weight:600;color:#303133;margin:0 0 4px;}
+  .state-cap{font-size:12px;color:#909399;margin:0 0 16px;}
+  /* 复刻真实弹窗外观 */
+  .dlg{border:1px solid #e3e3e3;border-radius:4px;max-width:650px;}
+  .dlg.small{max-width:500px;}
+  .dlg-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px;border-bottom:1px solid #f0f0f0;}
+  .dlg-hd .t{font-size:16px;color:#303133;}
+  .dlg-hd .tips{font-size:12px;color:#999;}
+  .dlg-bd{padding:14px 20px;}
+  .dlg-ft{padding:12px 20px;text-align:right;border-top:1px solid #f0f0f0;}
+  .toolbar{margin-bottom:10px;display:flex;gap:8px;align-items:center;}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .chip{background:#ecf5ff;color:#409eff;border:1px solid #d9ecff;border-radius:4px;padding:2px 8px;font-size:12px;}
+  table.el{width:100%;border-collapse:collapse;font-size:13px;}
+  table.el th{background:#f5f5f5;color:#606266;font-weight:600;padding:8px 6px;text-align:center;border-bottom:1px solid #ebeef5;}
+  table.el td{padding:8px 6px;text-align:center;border-bottom:1px solid #ebeef5;color:#333;}
+  .lnk{color:#35a7ff;cursor:pointer;}
+  .st-wait{color:#909399;}
+  .st-ok{color:#5FAF02;}
+  .st-fail{color:#F0250B;}
+  .muted{color:#c0c4cc;}
+  .form-row{display:flex;align-items:center;margin-bottom:14px;font-size:13px;}
+  .form-row .lb{width:100px;text-align:right;color:#606266;padding-right:12px;}
+  .req::before{content:"*";color:#F0250B;margin-right:4px;}
+  .toast{display:inline-flex;align-items:center;gap:6px;background:#f0f9eb;border:1px solid #e1f3d8;color:#67c23a;padding:8px 14px;border-radius:4px;font-size:13px;}
+  .toast.err{background:#fef0f0;border-color:#fde2e2;color:#F0250B;}
+  .alertbox{background:#fdf6ec;border:1px solid #faecd8;color:#e6a23c;padding:8px 12px;border-radius:4px;font-size:12px;margin-bottom:12px;}
+  .empty{text-align:center;color:#909399;padding:40px 0;font-size:13px;}
+  .confirm-card{max-width:420px;border:1px solid #e3e3e3;border-radius:4px;}
+  .confirm-hd{padding:14px 20px;font-size:16px;color:#303133;}
+  .confirm-bd{padding:4px 20px 16px;font-size:13px;color:#606266;}
+  .el-btn{display:inline-block;padding:8px 16px;border-radius:4px;font-size:13px;cursor:pointer;border:1px solid #dcdfe6;background:#fff;color:#606266;margin-left:8px;}
+  .el-btn.primary{background:#35a7ff;border-color:#35a7ff;color:#fff;}
+  .el-btn.danger{background:#F0250B;border-color:#F0250B;color:#fff;}
+  input.ipt,select.ipt{border:1px solid #dcdfe6;border-radius:4px;padding:6px 8px;font-size:13px;color:#333;width:200px;}
+  .small-ipt{width:120px;}
+</style>
+</head>
+<body>
+<div class="proto-note">⚠️ 原型说明：入口上下文页（活动商品管理页）为真实渲染截图见 <code>00-entry-activity-ware-list.png</code>；本页弹窗状态基于真实组件 <code>StockTaskSetting.vue</code> 的确切结构 + design-tokens 真实样式值复刻（Element UI 同款），字段/取值范围/文案均取自真实代码。数据为示例。</div>
+
+<!-- 状态1：现状单条版弹窗（改造基线，1:1 复刻 StockTaskSetting.vue） -->
+<div class="state-block" id="s1">
+  <p class="state-title">状态①　现状单条版"设置库存任务"弹窗（改造基线）</p>
+  <p class="state-cap">现状：只能逐条建/删单个活动商品的追加任务；列表仅 补充时间/补充数量/删除，看不到执行状态与实际追加量。1:1 复刻真实组件 StockTaskSetting.vue。</p>
+  <div class="dlg">
+    <div class="dlg-hd"><span class="t">设置库存任务</span><span class="tips">当前可追加库存：120</span></div>
+    <div class="dlg-bd">
+      <div class="toolbar"><span class="el-btn primary">新增任务</span></div>
+      <table class="el">
+        <thead><tr><th>补充时间</th><th>补充数量</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>2026-07-29 09:00:00</td><td>50</td><td><span class="lnk">删除</span></td></tr>
+          <tr><td>2026-07-30 09:00:00</td><td>50</td><td><span class="lnk">删除</span></td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;margin-top:10px;font-size:12px;color:#606266;">共 2 条　10条/页　&lt; 1 &gt;</div>
+      <div class="alertbox" style="margin-top:12px;">现状痛点：一次只能给一个活动商品建一条任务；列表看不到到点补没补、补了多少、为什么失败。</div>
+    </div>
+    <div class="dlg-ft"><span class="el-btn primary">关闭</span></div>
+  </div>
+</div>
+
+<!-- 状态1b：现状单条"新增追加库存任务"子弹窗（1:1 复刻） -->
+<div class="state-block" id="s1b">
+  <p class="state-title">状态①b　现状单条"新增追加库存任务"子弹窗（改造基线）</p>
+  <p class="state-cap">真实字段：追加时间(指定时间) / 设置时间(日期时间选择器) / 限购数量(1~99999999 件)。批量版沿用同口径。</p>
+  <div class="dlg small">
+    <div class="dlg-hd"><span class="t">新增追加库存任务</span></div>
+    <div class="dlg-bd">
+      <div class="form-row"><span class="lb req">追加时间:</span><span>◉ 指定时间</span></div>
+      <div class="form-row"><span class="lb req">设置时间:</span><input class="ipt" value="2026-07-31 09:00" readonly></div>
+      <div class="form-row"><span class="lb req">限购数量:</span><input class="ipt small-ipt" value="100"> 件</div>
+    </div>
+    <div class="dlg-ft"><span class="el-btn">取消</span><span class="el-btn primary">确定</span></div>
+  </div>
+</div>
+
+
+<!-- 状态2：批量新增表单 -->
+<div class="state-block" id="s2">
+  <p class="state-title">状态②　批量新增追加库存任务（新增能力）</p>
+  <p class="state-cap">入口：设置库存任务弹窗 → "批量新增"按钮 → 批量表单子弹窗。字段沿用单条版口径：追加数量 1~99999999，时刻须在活动可兑时间窗内。</p>
+  <div class="dlg small">
+    <div class="dlg-hd"><span class="t">批量新增追加库存任务</span></div>
+    <div class="dlg-bd">
+      <div class="form-row"><span class="lb req">日期范围:</span><input class="ipt" value="2026-07-29 ～ 2026-08-02" readonly></div>
+      <div class="form-row"><span class="lb req">每日时刻:</span>
+        <div class="seg"><span class="chip">09:00 ✕</span><span class="chip">18:00 ✕</span><span class="lnk">+ 添加时刻</span></div>
+      </div>
+      <div class="form-row" style="align-items:flex-start;"><span class="lb req">活动商品:</span>
+        <div>
+          <div style="margin-bottom:6px;">☑ 示例商品A 京东京造保温杯　每日追加 <input class="ipt small-ipt" value="100"> 件</div>
+          <div style="margin-bottom:6px;">☑ 示例商品B 无线蓝牙耳机　每日追加 <input class="ipt small-ipt" value="80"> 件</div>
+          <div style="margin-bottom:6px;">☑ 示例商品C 便携充电宝　每日追加 <input class="ipt small-ipt" value="120"> 件</div>
+          <div class="muted" style="font-size:12px;">共 3 商品 × 5 天 × 2 时刻 = 30 条任务（上限 500）</div>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-ft"><span class="el-btn">取消</span><span class="el-btn primary">确定</span></div>
+  </div>
+</div>
+
+<!-- 状态3：提交结果反馈（成功+部分跳过） -->
+<div class="state-block" id="s3">
+  <p class="state-title">状态③　批量提交结果反馈（含部分跳过）</p>
+  <p class="state-cap">展开逐条过校验：合法项建立、非法项跳过并给原因，不因个别非法项整批失败。</p>
+  <div class="toast">✓ 批量创建完成：成功建 28 条，跳过 2 条</div>
+  <div style="height:10px;"></div>
+  <div class="alertbox">跳过明细：示例商品B @2026-08-02 18:00 — 晚于活动结束时间；示例商品C @2026-07-29 09:00 — 该时刻已过当前时间</div>
+</div>
+
+<!-- 状态4：批次列表 + 执行结果可见（状态/实际量/失败原因） -->
+<div class="state-block" id="s4">
+  <p class="state-title">状态④　任务列表：批次归组 + 执行结果可见</p>
+  <p class="state-cap">列表放开"只显示未来待执行"限制，展示已执行行；新增 计划量/实际追加量/状态/失败原因 列 + 批次筛选 + 批量撤销。</p>
+  <div class="dlg">
+    <div class="dlg-hd"><span class="t">设置库存任务</span><span class="tips">当前可追加库存：120</span></div>
+    <div class="dlg-bd">
+      <div class="toolbar">
+        <span class="el-btn primary">新增任务</span>
+        <span class="el-btn">批量新增</span>
+        <span style="margin-left:auto;font-size:12px;color:#606266;">批次：</span>
+        <select class="ipt small-ipt"><option>全部</option><option>批次#B2026072901（30条）</option></select>
+        <span class="el-btn danger">撤销整批</span>
+      </div>
+      <table class="el">
+        <thead><tr><th>批次</th><th>补充时间</th><th>计划量</th><th>实际追加量</th><th>状态</th><th>失败原因</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>#B01</td><td>2026-07-29 09:00:00</td><td>100</td><td>100</td><td class="st-ok">成功</td><td class="muted">—</td><td><span class="lnk muted">撤销</span></td></tr>
+          <tr><td>#B01</td><td>2026-07-29 18:00:00</td><td>100</td><td>30</td><td class="st-ok">成功</td><td>可用库存不足，按剩余补足</td><td><span class="lnk muted">撤销</span></td></tr>
+          <tr><td>#B01</td><td>2026-07-30 09:00:00</td><td>80</td><td>0</td><td class="st-fail">失败</td><td>可用库存为0不可添加</td><td><span class="lnk muted">撤销</span></td></tr>
+          <tr><td>#B01</td><td>2026-07-31 09:00:00</td><td>100</td><td class="muted">—</td><td class="st-wait">待执行</td><td class="muted">—</td><td><span class="lnk">撤销</span></td></tr>
+          <tr><td>#B01</td><td>2026-08-01 09:00:00</td><td>120</td><td class="muted">—</td><td class="st-wait">待执行</td><td class="muted">—</td><td><span class="lnk">撤销</span></td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:right;margin-top:10px;font-size:12px;color:#606266;">共 30 条　10条/页　&lt; 1 2 3 &gt;</div>
+    </div>
+    <div class="dlg-ft"><span class="el-btn primary">关闭</span></div>
+  </div>
+</div>
+
+<!-- 状态5：批量撤销二次确认 -->
+<div class="state-block" id="s5">
+  <p class="state-title">状态⑤　批量撤销二次确认</p>
+  <p class="state-cap">撤销仅作用于未执行任务；已执行的历史保留，不回退已追加库存。</p>
+  <div class="confirm-card">
+    <div class="confirm-hd">撤销整批任务？</div>
+    <div class="confirm-bd">
+      本批次 #B2026072901 共 30 条，其中 <b>已执行 10 条（保留历史，不撤销、不回退库存）</b>，<b>待执行 20 条将被撤销</b>。撤销后不可恢复，确认继续？
+      <div class="dlg-ft" style="border:0;padding:14px 0 0;"><span class="el-btn">取消</span><span class="el-btn danger">确认撤销 20 条</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 状态6：空态 -->
+<div class="state-block" id="s6">
+  <p class="state-title">状态⑥　空态</p>
+  <p class="state-cap">该活动商品尚无库存任务时。</p>
+  <div class="dlg">
+    <div class="dlg-hd"><span class="t">设置库存任务</span><span class="tips">当前可追加库存：120</span></div>
+    <div class="dlg-bd">
+      <div class="toolbar"><span class="el-btn primary">新增任务</span><span class="el-btn">批量新增</span></div>
+      <table class="el"><thead><tr><th>批次</th><th>补充时间</th><th>计划量</th><th>实际追加量</th><th>状态</th><th>失败原因</th><th>操作</th></tr></thead><tbody></tbody></table>
+      <div class="empty">暂无库存任务</div>
+    </div>
+    <div class="dlg-ft"><span class="el-btn primary">关闭</span></div>
+  </div>
+</div>
+
+</body>
+</html>

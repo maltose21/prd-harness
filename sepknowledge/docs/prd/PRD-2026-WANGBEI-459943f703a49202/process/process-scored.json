@@ -1,0 +1,321 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-WANGBEI-459943f703a49202",
+  "pricing": "incremental",
+  "total_deduction": 59.0,
+  "per_kind": {
+    "env_failure": {
+      "count": 19,
+      "raw": 380.0,
+      "applied": 6.0,
+      "capped": true
+    },
+    "wrong_decision": {
+      "count": 6,
+      "raw": 105.0,
+      "applied": 50.0,
+      "capped": true
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "ENV01",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话393行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV02",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话404行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV03",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话411行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 3,
+      "this_deduction": 6.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV04",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话418行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 4,
+      "this_deduction": 8.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV05",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话591行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 5,
+      "this_deduction": 10.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV06",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话884行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 6,
+      "this_deduction": 12.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV07",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1012行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 7,
+      "this_deduction": 14.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV08",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1055行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 8,
+      "this_deduction": 16.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV09",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1108行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 9,
+      "this_deduction": 18.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV10",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1115行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 10,
+      "this_deduction": 20.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV11",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1241行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 11,
+      "this_deduction": 22.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV12",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1280行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 12,
+      "this_deduction": 24.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV13",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1381行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 13,
+      "this_deduction": 26.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV14",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1397行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 14,
+      "this_deduction": 28.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV15",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1469行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 15,
+      "this_deduction": 30.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV16",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1495行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 16,
+      "this_deduction": 32.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV17",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1518行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 17,
+      "this_deduction": 34.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV18",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1793行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 18,
+      "this_deduction": 36.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV19",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "主会话1889行：API限流或网络变更失败记录；不是AI问用户的问题。",
+      "per": 2.0,
+      "nth": 19,
+      "this_deduction": 38.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "W1",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "首稿§2.1凭空写店铺/商户条件；主会话1271行用户明确纠正。",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "W2",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "首稿§2.1与验收1写商品合并/跨活动串用；主会话1271行用户要求删除。",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "W3",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "首稿§2.2自身说明五项必填仍构造未填写与整次失败；主会话1139行被纠正。",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "W4",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "首稿§2.3与验收5增加分页/全量/库存/刷新和全部入口承诺；主会话1271行纠正。",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "W5",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "首稿验收2/4擅加本期数量和文案边界验收；既有20/40位校验是真实旧能力，主会话1271行指出不是本期验收。",
+      "per": 5.0,
+      "nth": 5,
+      "this_deduction": 25.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "W6",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "首稿验收6验shop开通和兑换绕过；主会话1271行要求只核本方查询返回。",
+      "per": 5.0,
+      "nth": 6,
+      "this_deduction": 30.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "EXPR1",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "主会话1001行要求讲清活动列表调用场景；首稿只泛称商品查询，没有写完整业务调用场景。",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [
+    {
+      "id": "ASK1",
+      "evidence": "主会话198行请求准确慧记链接，212行用户回应；标题检索未取得有效原文。"
+    }
+  ],
+  "mapped_items": []
+}

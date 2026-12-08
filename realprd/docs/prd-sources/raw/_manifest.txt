@@ -1,0 +1,21 @@
+# pageId<TAB>序号-命名<TAB>卡类型分组<TAB>标题
+jRXh4kgjfHRaEsvbsW2r	prd-08-ebuy-cross	即买即用	【BRD】即买即用E卡&品牌卡&品类卡交叉
+YpPIdZlbhdK6Y2lnLOEK	prd-09-ebuy-strategy	即买即用	【BRD】即买即用E卡推卡策略优化
+2FE9qnU6QBLj2BxLhMqZ	prd-10-giftcard-mealcard	礼品卡	【PRD】品牌饭卡-礼品卡
+2lqmNEjq8kB3dmeYKk1k	prd-11-giftcard-daichong	礼品卡	【PRD】品牌饭卡-代我充-礼品卡侧
+11PklTdnFNyWeCvj7xRZ	prd-12-giftcard-tangshi	礼品卡	【PRD】品牌饭卡-堂食优惠点餐-礼品卡
+5YfffwqSprKnscmMK8Oi	prd-13-giftcard-ziti	礼品卡	【PRD】政企外卖-福粒支持到店自提-礼品卡
+kfpd7Om5G6vhVSgtHCnX	prd-14-giftcard-shouyintai	礼品卡	【PRD】收银台瘦身-卡类送礼切换新皮肤-礼品卡
+oOH9DGTLC0IstYOwN8Y3	prd-15-giftcard-huiyuan	礼品卡	【PRD】店铺会员权益/会员直播展示品牌购物卡-礼品卡
+fg8tBALfvisdKPSeRAWk	prd-16-giftcard-kaipiao	礼品卡	【PRD】引凤支持小规模纳税人商家开票-礼品卡各类资产屏蔽
+h7l8NwhUWYGFNglxxUSL	prd-17-chaoshi-xiaojinku	超市卡	【PRDing】小金库接入超市卡充值v26.7.7
+MTFHjvSn5X4obiBjTBjd	prd-18-chaoshi-zhuanchong	超市卡	【v0707】小金库转充超市卡
+4RBfVhXcWVpPhRUumSmy	prd-19-chaoshi-jiedu	超市卡	2026.05.19 京东超市卡接入小金库
+hQHkpEaMar8ZSh6vnf6Y	prd-20-chaoshi-tiaozhan	超市卡	【BRD】超市卡-消费挑战赛
+Zm5OjGSLozBKv5oKELRp	prd-21-chaoshi-keji	超市卡	【激励&红包】科技X超市卡：新增{科技红包}奖品
+CurRSRHa01OTYPx4ErHT	prd-22-health-miaosong	健康卡	【BRD】自营秒送使用健康卡支付
+cbAtgyV4l1Rd9adQKzi8	prd-23-health-juece	健康卡	20260407_【健康】品买自营秒送品_OCS/CCS/支付决策
+t2aPBEJe40kf3ijwXdtt	prd-24-health-fuli	健康卡	【BRD】福粒支持健康使用一期：线上自营O2O和B2C
+EtQMTpNGFExZVlLPEneM	prd-25-shopping-zengjin	购物卡	【BRD】购物卡赠金营销
+fObqZ3bC9mCBNFEv4goV	prd-26-pos-ecard	商品中台	【BRD】折扣超市线下pos支持使用E卡&领货码-商品中台
+Ug8kyBuBYJOyk6FFY22v	prd-27-yinfeng-nashuiren	商品中台	【BPRD】引凤专项-支持小规模纳税人

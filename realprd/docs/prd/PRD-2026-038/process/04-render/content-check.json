@@ -1,0 +1,50 @@
+{
+  "process-report": {
+    "broken_links": [],
+    "missing_metrics": [],
+    "h2": [
+      "一句话总结",
+      "先讲人话",
+      "一、提效事实：先看过程数据",
+      "最初需求哪些说清了、哪些没有",
+      "互动决策路径：我为什么问、该不该问、问完方案怎么变",
+      "提问后方案：问完之后我实际做成了什么",
+      "纠错/补充盘点（纠偏2轮 + 相关补充）",
+      "这次实际怎么走的（生成流程）",
+      "查了哪些知识库",
+      "耗时与消耗",
+      "hooks 与 memory 效果",
+      "这份报告没算进去的（数据边界）",
+      "下次怎么少走弯路",
+      "提效参考：过程扣分",
+      "数据来源"
+    ],
+    "html_bytes": 41605,
+    "line_bytes_max": 158,
+    "script_tags": 0,
+    "details_tags": 0,
+    "offline_assets": true,
+    "print_css": true
+  },
+  "eval-report": {
+    "broken_links": [],
+    "missing_metrics": [],
+    "h2": [
+      "总评",
+      "一、提效事实",
+      "二、提效参考",
+      "三、实际生成过程",
+      "四、优化建议"
+    ],
+    "html_bytes": 43530,
+    "line_bytes_max": 192,
+    "script_tags": 0,
+    "details_tags": 8,
+    "offline_assets": true,
+    "print_css": true
+  },
+  "prd_unchanged": true,
+  "net_reference": 71,
+  "semantic_status": "AI initial, no formal production approval",
+  "publication": "not authorized, no upload"
+}

@@ -1,0 +1,516 @@
+{
+ "sources": [
+  {
+   "id": "S1",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/process/01-collect/session-frozen.jsonl",
+   "sha256": "dfc4fac3c43caae0a4d42cc143f0c227f978cdf6638ed772a965dd4299425877"
+  },
+  {
+   "id": "DV1",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v1.md",
+   "sha256": "14e26ed02847bfa5a5a99013e46dcd7d2ef50c27cf7a895bd62f681c18e843aa"
+  },
+  {
+   "id": "DV4",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v4.md",
+   "sha256": "51cfaf3c135d1557e4e301a094e61adf6c5790eac96cc55e1329117bf9c5dbd7"
+  },
+  {
+   "id": "DV9",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v9.md",
+   "sha256": "cc9bbf97492396a3bea0675a570515df89fc311a0915b43dd0c865eb0754fedf"
+  },
+  {
+   "id": "DV8",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v8.md",
+   "sha256": "8ff319df057a232eb76d9c4dbc6f66037e96debb7b9cde059204c8d4ed65b343"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "EU851",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     851,
+     851
+    ]
+   },
+   "quote": "“本期不涉及京豆侧改动”哪得出的结论？把这个需求里哪些是联调，哪些是改造的列出来写清楚，现在看不出来要做啥。"
+  },
+  {
+   "id": "EU970",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     970,
+     970
+    ]
+   },
+   "quote": "1、我没看到冻结，我看到的就是 创建、校验、追加、发放、扣回、查询，有冻结的原文吗？"
+  },
+  {
+   "id": "EU1145",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1145,
+     1145
+    ]
+   },
+   "quote": "为啥 豆池预占也是改造？ 这个不就是创建豆池吗或者计划吗？ 回收字段哪里提到的，原文咋说的。"
+  },
+  {
+   "id": "EU1176",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1176,
+     1176
+    ]
+   },
+   "quote": "统一豆池 这个就是一个业务说法，能让业务申请豆池就可以了。"
+  },
+  {
+   "id": "EU1244",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1244,
+     1244
+    ]
+   },
+   "quote": "写的不对，之前不是沉淀过联调需求怎么写的 golden case 吗。"
+  },
+  {
+   "id": "EU1344",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1344,
+     1344
+    ]
+   },
+   "quote": "1、采销视角，豆池有预占吗？不就是是直接用？2、追加豆池是调京豆能力吗，这个应该是在 dms 让业务追加吧。"
+  },
+  {
+   "id": "EU1374",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1374,
+     1374
+    ]
+   },
+   "quote": "未使用的京豆进到业务申请的统一豆池，而不是回到原发放豆池。你从哪得出的结论，扣用户的豆会加回到某一个豆池吗"
+  },
+  {
+   "id": "EU1384",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1384,
+     1384
+    ]
+   },
+   "quote": "你可以描述逆向扣回是用通用豆池就可以，但是不要自己臆造"
+  },
+  {
+   "id": "EU1430",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     1430,
+     1430
+    ]
+   },
+   "quote": "6、豆池不是申请时就有成本了吗，还怎么感知？"
+  },
+  {
+   "id": "EU592",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     592,
+     592
+    ]
+   },
+   "quote": "这个问题你不该问，这不是我要关注的问题，我只提供扣豆接口"
+  },
+  {
+   "id": "BJ01",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     46,
+     46
+    ]
+   },
+   "quote": "## 2. 功能需求"
+  },
+  {
+   "id": "BJ02",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     11,
+     11
+    ]
+   },
+   "quote": "### 1.1 本期改造与联调清单"
+  },
+  {
+   "id": "BJ03",
+   "source_id": "DV1",
+   "locator": {
+    "lines": [
+     5,
+     5
+    ]
+   },
+   "quote": "品牌购物卡新增「用卡有礼」活动：用户用某张品牌购物卡核销达一定金额（本金+赠金）后，可按活动档位获得赠品。赠品类型之一为**京豆**，其余为优惠券、实物（本期不涉及京豆侧改动）。"
+  },
+  {
+   "id": "BJ04",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     18,
+     18
+    ]
+   },
+   "quote": "| 豆池预占 | 活动创建/追加库存时预占豆池额度 | 源码无「预占」独立实现，只有 `decrPoolBalanceCache` 扣减，无\"锁定额度稍后确认/释放\" |"
+  },
+  {
+   "id": "BJ05",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     18,
+     18
+    ]
+   },
+   "quote": "| 豆池预占 | 活动创建/追加库存时预占豆池额度 | 源码无「预占」独立实现，只有 `decrPoolBalanceCache` 扣减，无\"锁定额度稍后确认/释放\" |"
+  },
+  {
+   "id": "BJ06",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     17,
+     17
+    ]
+   },
+   "quote": "| 计划「回收方式」字段 | 京豆计划需区分「硬回收 / 不回收」 | pop-bean `recoverWay` 语义是\"按什么维度回收\"，非主 PRD 的\"硬/不回收\"，需新增维度 |"
+  },
+  {
+   "id": "BJ07",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     19,
+     19
+    ]
+   },
+   "quote": "| 逆向回收至统一豆池 | 采销京豆未使用回收至非原发放的统一豆池 | 现有 `rollbackeBeans` 是\"还原原账\"，无\"回收至指定统一豆池\"能力 |"
+  },
+  {
+   "id": "BJ08",
+   "source_id": "DV4",
+   "locator": {
+    "lines": [
+     85,
+     85
+    ]
+   },
+   "quote": "| 采销端 | 查询采销提前申请的京豆池 ID 数量，充足则追加成功，不充足则追加失败；追加后进行京豆预占 |"
+  },
+  {
+   "id": "BJ09",
+   "source_id": "DV8",
+   "locator": {
+    "lines": [
+     60,
+     60
+    ]
+   },
+   "quote": "**判断标准**：逆向后，未使用的京豆进到业务申请的统一豆池，而不是回到原发放豆池。"
+  },
+  {
+   "id": "BJ10",
+   "source_id": "DV9",
+   "locator": {
+    "lines": [
+     41,
+     41
+    ]
+   },
+   "quote": "追加档位库存时，业务在 DMS 追加豆池预算，京豆中台只查豆池 ID 数量判断够不够，不接追加动作。"
+  },
+  {
+   "id": "BJ11",
+   "source_id": "DV9",
+   "locator": {
+    "lines": [
+     36,
+     36
+    ]
+   },
+   "quote": "| 发奖 | 发放 | 用户、豆数、出资方与比例、业务参数 | 发放结果 |"
+  },
+  {
+   "id": "BJ12",
+   "source_id": "DV1",
+   "locator": {
+    "lines": [
+     63,
+     63
+    ]
+   },
+   "quote": "### 2.7 特殊售后回收"
+  }
+ ],
+ "judgements": [
+  {
+   "id": "J01",
+   "kind": "structure_wrong",
+   "prior_state": "incorrect",
+   "evidence": "骨架错配：联调需求该用 integration 模板，AI 用做功能骨架",
+   "evidence_refs": [
+    "EU1244"
+   ],
+   "before_evidence_refs": [
+    "BJ01"
+   ],
+   "after_evidence_refs": [
+    "EU1244"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "a1228d45733dd85b8ddf79bf6af31a727e3372e44558c15963d18ae258f0c1ff"
+   }
+  },
+  {
+   "id": "J02",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "把联调需求误判为改造，grep 源码分改造/联调",
+   "evidence_refs": [
+    "EU851"
+   ],
+   "before_evidence_refs": [
+    "BJ02"
+   ],
+   "after_evidence_refs": [
+    "EU851"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "6ff42ecb340a43b78b086987658fdcb36d44fd8797a3b9c393f95a6dbe76cc28"
+   }
+  },
+  {
+   "id": "J03",
+   "kind": "ai_expression_corrected",
+   "prior_state": "correct_but_not_presented",
+   "evidence": "'本期不涉及京豆侧改动'歧义",
+   "evidence_refs": [
+    "EU851"
+   ],
+   "before_evidence_refs": [
+    "BJ03"
+   ],
+   "after_evidence_refs": [
+    "EU851"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "d0e69d03f4506fe8b217132fa1bfe203db224b0675b968f9e020ef3c77413ad1"
+   }
+  },
+  {
+   "id": "J04",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'冻结'词",
+   "evidence_refs": [
+    "EU970"
+   ],
+   "before_evidence_refs": [
+    "BJ04"
+   ],
+   "after_evidence_refs": [
+    "EU970"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "7dd0c4d309c2c71d6780341598fe625c092c4af5214d890babfaacd978dd34a9"
+   }
+  },
+  {
+   "id": "J05",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'豆池预占是改造'",
+   "evidence_refs": [
+    "EU1145"
+   ],
+   "before_evidence_refs": [
+    "BJ05"
+   ],
+   "after_evidence_refs": [
+    "EU1145"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "9345a2960debe88c4271a57c8ec85347ccfa5a705d382c0e912160fa26ea7009"
+   }
+  },
+  {
+   "id": "J06",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'回收方式字段要改造'",
+   "evidence_refs": [
+    "EU1145"
+   ],
+   "before_evidence_refs": [
+    "BJ06"
+   ],
+   "after_evidence_refs": [
+    "EU1145"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "7132332cb0ef76039a928bd8ea70cae85eafe5bbb9c0c76b7d97b09c1d9df7cb"
+   }
+  },
+  {
+   "id": "J07",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'统一豆池是回收机制'",
+   "evidence_refs": [
+    "EU1176"
+   ],
+   "before_evidence_refs": [
+    "BJ07"
+   ],
+   "after_evidence_refs": [
+    "EU1176"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "736ce607f9d0776d69b4ad280b7e72124d7e6402f7fa1bb0b41cfb0a3dc7c0ad"
+   }
+  },
+  {
+   "id": "J08",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'预占环节'",
+   "evidence_refs": [
+    "EU1344"
+   ],
+   "before_evidence_refs": [
+    "BJ08"
+   ],
+   "after_evidence_refs": [
+    "EU1344"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "c641b5d340ddbe2a84b2a3525f3df7cfb3f7f41edc03be4f65ed5eadb311ce08"
+   }
+  },
+  {
+   "id": "J09",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'豆回流到池子'",
+   "evidence_refs": [
+    "EU1374"
+   ],
+   "before_evidence_refs": [
+    "BJ09"
+   ],
+   "after_evidence_refs": [
+    "EU1374"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "03ce95ed185a723e7f69b9263fa8eb6c8e59c59da5cce4b65e10999144d1fa26"
+   }
+  },
+  {
+   "id": "J10",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'追加判断在京豆侧'",
+   "evidence_refs": [
+    "EU1430"
+   ],
+   "before_evidence_refs": [
+    "BJ10"
+   ],
+   "after_evidence_refs": [
+    "EU1430"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "d09bf9335c70b22d3a92266f045ffe1c7abd30843de91386b03dade359a9f8fb"
+   }
+  },
+  {
+   "id": "J11",
+   "kind": "wrong_decision",
+   "prior_state": "incorrect",
+   "evidence": "臆造'发豆传出资方比例'",
+   "evidence_refs": [
+    "EU1430"
+   ],
+   "before_evidence_refs": [
+    "BJ11"
+   ],
+   "after_evidence_refs": [
+    "EU1430"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "9bc2670450408c9420218c122d7265d6e62b7184d651f9fc7829d1e58255d5c0"
+   }
+  },
+  {
+   "id": "J12",
+   "kind": "should_not_ask",
+   "prior_state": "incorrect",
+   "evidence": "问资产不足回扣归口，用户说不该问",
+   "evidence_refs": [
+    "EU592"
+   ],
+   "before_evidence_refs": [
+    "BJ12"
+   ],
+   "after_evidence_refs": [
+    "EU592"
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "证据原句支持该归因",
+    "binding": "570d19f6509103ff5ca5df24a306c9e3830bef09b46fe4ffb91c1dfb8cdc0c06"
+   }
+  }
+ ],
+ "prd_id": "PRD-2026-017"
+}

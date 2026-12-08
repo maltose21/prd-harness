@@ -1,0 +1,14 @@
+flowchart TD
+  A{"全局推出超市卡？"}
+  A -- "否" --> X["保持原有引导"]
+  A -- "是" --> Q["一次取齐本期判断资料<br/>本赠资产、限时结果<br/>普通充赠活动与档位"]
+  Q --> B{"有效本金＋全部有效赠金"}
+  B -- "＞0" --> H["有余额组<br/>临期赠金<br/>↓ 限时充<br/>↓ 新到账<br/>↓ 余额待使用"]
+  B -- "＝0" --> N["无余额组<br/>限时充<br/>↓ 普通充赠"]
+  H --> R["按本组顺序判断<br/>首个有效命中 → 下发一条并停止"]
+  N --> R
+  N -- "全部明确未命中" --> Z["返回无权益"]
+  classDef base fill:#f5f7fa,stroke:#8995a3,color:#20262d
+  classDef pick fill:#e8f7f0,stroke:#00aa75,color:#20262d
+  class X,Z base
+  class H,N,R pick

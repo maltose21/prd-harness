@@ -1,0 +1,2013 @@
+import React, { PureComponent } from 'react'
+import { View, TextInput, Platform } from 'react-native'
+import {
+  JDScrollView,
+  JDText,
+  JDDevice,
+  JDAlertDialog,
+  JDImage,
+  JDTouchableWithoutFeedback,
+  JDNativeToast,
+  JDPopupWindow,
+  JDDialog,
+  JDConfirmDialog
+} from '@jdreact/jdreact-core-lib'
+import { ActivityIndicator } from '@jdreact/jdreact-core-web'
+import { styles } from './style'
+import { PageWrapper } from '../../components'
+import PlusDialog from '../../components/PlusDialog'
+import CountDown from './CountDown'
+import RealNameDialog from '../../components/RealNameDialog'
+import FreightPlusTips from './components/FreightPlusTips'
+import DomesticDia from './DomesticDia'
+import {
+  BUSINESS_INFO,
+  SETTLEMENT_DATA,
+  PAGE_ID,
+  PAGE_CLICK_ID,
+  IMG_URL
+} from '../../constants'
+import {
+  decrypt,
+  getStorage,
+  gotoPay,
+  sendTrackData,
+  setImg,
+  updateStorage,
+  uuid,
+  sendManualCatchError,
+  getUserAgentId,
+  gotoUrl,
+  reportOrderData,
+  getParameters,
+  newVersionUrl
+} from '../../utils/index'
+import {
+  changeCouponState,
+  getCMOMessgae,
+  getCouponList,
+  getCurrentOrder,
+  getUserPhone,
+  submitOrder,
+  validateAddress,
+  getExchangeMoreUrl,
+  getOrderDetail,
+  validateHouseKeepingArea,
+  queryPageRatio
+} from '../../service/api'
+
+class Settlement extends PureComponent {
+  constructor(...args) {
+    super(...args)
+    this.state = {
+      title: '提交兑换申请',
+      pageName: 'settlement',
+      isWanJia: false,
+      userScoreName: '积分',
+      userScore: 0,
+      wareData: {}, //商详页带过来的数据
+      hasAddress: false,
+      userAddress: null,
+      showConfirm: false,
+      showValidateDialog: false,
+      submitLoading: false,
+
+      phone: '',
+
+      // shopId: null,
+      outerBusinessType: 0, //outerBusinessType
+      businessType: 0, //业务类型
+      businessGroup: null, //业务组
+      settlementData: {}, //结算页数据
+      couponsData: [], //优惠券列表
+      couponIds: [], //选择优惠券id，信息接口返回，最终下单使用的
+      choosedCoupons: [], //选择优惠券id，没点选择或者取消接口返回实时变化
+      addressId: null, //地址id，默认是null
+      isShowCouponsPop: false, //选择优惠券弹窗
+      showUserPhone: false, //展示用户手机号
+      userPhone: '', //用户手机号
+      userCode: '', //验证码
+      showCountDown: false, //倒计时展示
+      isSuccess: false, //倒计时展示
+      showSubmitResult: false, //倒计时展示
+      vendorProductFloor: {},
+      submitOrderFloor: {},
+      other: {},
+      failedMsg: '',
+      exchangeId: '',
+      cardNo: '',
+      exchangeTicket: '',
+      realNameVerificationReturnUrl: '',
+      showRealNameAuth: false,
+      submitCode: 1000,
+      hasConsumeScore: false, // 是否已消耗积分，兑换失败且已扣减的话，时要提示回滚时间
+      submitMsg: '',
+      errorTitleMsg: '',
+      showPlusDialog: false,
+      showSubmitConfirm: false,
+      exchangeMoreUrl: '', // shop端配置的兑换更多按钮跳转链接
+      isPlusShop: false, //是否是plus店
+      userAgentId: 0, // 下单渠道
+      submitBtnStatus: {
+        disabled: false, // 提单按钮是否禁用
+        text: '提交订单' // 提单按钮文案
+      },
+      showFreightPlusTips: false,
+      verificationPassed: false,
+      verificationErrorCode: null,
+      verificationMsg: '',
+      isNewVersionOfOrderDetail: false, // 切量开关-跳转订单详情
+      isNewVersionOfAddressList: false // 切量开关-跳转地址列表、新增、编辑等
+    }
+  }
+
+  componentDidMount = () => {
+    sendTrackData(PAGE_ID.erpSettlement)
+    this.setState({ userAgentId: getUserAgentId() }) //下单渠道
+    // this.getSettlementInfo()
+    // 获取页面切量开关信息
+    this.getPageRatio()
+  }
+  componentWillReceiveProps(nextProps) {
+    // console.log('=====nextProps', nextProps.settlementData)
+    const { settlementData, businessInfo } = nextProps
+    const { wareData } = settlementData || {}
+
+    this.setSettlementInfo(settlementData, businessInfo)
+    this.setSubmitBtnStatus(wareData) //设置提单按钮状态和文案
+
+    if (wareData && wareData.skuId) {
+      if (this.props.settlementData.wareData) {
+        if (this.props.settlementData.wareData.skuId !== wareData.skuId) {
+          this.getPageInfo() // 获取结算页数据-积分、商品、店铺等信息
+        }
+      } else {
+        this.getPageInfo() // 获取结算页数据-积分、商品、店铺等信息
+      }
+    }
+
+    if (wareData && wareData.businessType) {
+      if (this.props.settlementData.wareData) {
+        if (
+          this.props.settlementData.wareData.businessType !==
+          wareData.businessType
+        ) {
+          this.getUrl(wareData.businessType) // 获取shop端配置的兑换更多 跳转链接
+        }
+      } else {
+        this.getUrl(wareData.businessType) // 获取shop端配置的兑换更多 跳转链接
+      }
+    }
+  }
+  //获取结算页数据-积分、商品、店铺等信息
+  // getSettlementInfo = () => {
+  //   Promise.all([getStorage(SETTLEMENT_DATA), getStorage(BUSINESS_INFO)]).then(
+  //     values => {
+  //       try {
+  //         this.setSettlementInfo(JSON.parse(values[0]), JSON.parse(values[1]))
+  //         this.setSubmitBtnStatus() //设置提单按钮状态和文案
+  //         this.getPageInfo() // 获取结算单数据
+  //         this.getUrl() // 获取shop端配置的兑换更多 跳转链接
+  //       } catch (error) {
+  //         sendManualCatchError(2, 250, 'Settlement-getStorage-err', { error })
+  //       }
+  //     }
+  //   )
+  // }
+
+  setSettlementInfo = (settlementData, businessInfo) => {
+    const {
+      userScoreName,
+      userScore,
+      wareData,
+      // shopId,
+      exchangeTicket = '',
+      cardNo = ''
+    } = settlementData || {}
+    const { businessType, businessGroup, outerBusinessType } =
+      businessInfo || {}
+
+    this.setState({
+      businessGroup,
+      // shopId,
+      userScoreName,
+      userScore,
+      wareData,
+      outerBusinessType,
+      exchangeTicket,
+      cardNo,
+      businessType: parseInt(businessType, 10),
+      isPlusShop: businessGroup === 7007 || businessGroup === 5901
+      // businessType == 1401 ||
+      // businessType == 118501 ||
+      // businessType == 118502 // (测试、预发、线上 店铺code)
+    })
+  }
+
+  // 设置提单按钮状态和文案
+  setSubmitBtnStatus = wareData => {
+    if (!wareData) return
+    let disabled = false
+    let text = '提交订单'
+    if (wareData.status === 2) {
+      disabled = true
+      text = '商品已下架'
+    } else if (wareData.activityStatus === 2) {
+      disabled = true
+      text = '活动已结束'
+    } else if (wareData.exchangeQty <= 0) {
+      disabled = true
+      text = '已兑完'
+    } else {
+      disabled = false
+      text = '提交订单'
+    }
+    this.setState({
+      submitBtnStatus: {
+        disabled,
+        text
+      }
+    })
+  }
+
+  _onGoBack = () => {
+    const { businessGroup } = this.state
+    if (businessGroup === 7007) {
+      try {
+        jmfe
+          .closeWebview()
+          .then(({ status, msg }) => {
+            if (status === '0' || status === '0000') {
+              //调用成功，即将关闭webview
+            }
+          })
+          .catch(err => {
+            console.log(err)
+            // 跳转PLUS频道页
+            location.href = 'https://plus.m.jd.com/page/oss/rights/points/index'
+          })
+      } catch (err) {
+        // 跳转PLUS频道页
+        location.href = 'https://plus.m.jd.com/page/oss/rights/points/index'
+      }
+    } else {
+      // 过滤 addressId onRefresh businessInfo settlementData
+      const {
+        addressId,
+        onRefresh,
+        businessInfo,
+        settlementData,
+        ...rest
+      } = this.props
+      this.context.router.toProductDetail({ ...rest })
+    }
+  }
+
+  _onGoEditAddress = () => {
+    // 地址
+    this.handleAddress()
+  }
+  // _goToCarUrl = () => {
+  //   // 地址
+  //   const url =
+  //     'https://car.m.jd.com/h5/list.html?&source=plusCarUser&actionSource=closewebview'
+  //   gotoUrl(url)
+  // }
+  //获取结算单数据
+  getPageInfo = (couponIds = []) => {
+    Promise.all([getStorage('IS_LAST_ORDER'), getStorage('ACTION_NAME')]).then(
+      values => {
+        const lastOrder = values[0] && parseInt(values[0], 10) === 1
+        const actionName = values[1] || 'currentOrder'
+        const {
+          businessGroup,
+          // shopId,
+          wareData,
+          businessType,
+          addressId,
+          userAgentId
+        } = this.state
+        const param = {
+          businessGroup,
+          businessType,
+          lastOrder,
+          actionName,
+          couponIds: couponIds,
+          userPin: '',
+          userType: 1,
+          addressId: this.props.addressId || addressId,
+          skus: [
+            {
+              activityWareId: wareData.activityWareId,
+              num: 1,
+              skuId: wareData.skuId,
+              skuSource: ''
+            }
+          ],
+          activityId: wareData.activityId,
+          userAgentId
+        }
+        this.showLoading()
+        getCurrentOrder(param)
+          .then(res => {
+            if (!res || !res.data) {
+              // this.showMsg('活动遇到问题，暂时无法兑换。')
+              // 403是接口限流了
+              if (res.status !== 403) {
+                sendManualCatchError(
+                  2,
+                  250,
+                  'Settlement-getCurrentOrder-noRes',
+                  {
+                    param,
+                    res
+                  }
+                )
+              }
+              this.onRetry = this._onGoBack
+              this.setState({
+                loading: false,
+                error: true,
+                buttonText: '返回',
+                message: '当前访问的人有点多',
+                subMessage: '为了保证大家都能顺畅参与，请稍等片刻哦～',
+                imgUrl: IMG_URL.SAFETY_CART_EMPTY
+              })
+              return
+            }
+            const {
+              addressFloor = {},
+              feeListFloor,
+              vendorProductFloor,
+              submitOrderFloor,
+              other
+            } = res.data || {}
+
+            if (!vendorProductFloor || !submitOrderFloor) {
+              this.showMsg('活动遇到问题，暂时无法兑换。')
+              sendManualCatchError(2, 250, 'Settlement-getCurrentOrder-data', {
+                param,
+                res: res.data
+              })
+              return
+            }
+            this.getHouseKeeping(res.data)
+            const hasAddress = !!addressFloor.addressId
+            this.setState({
+              other,
+              businessGroup,
+              // shopId,
+              hasAddress,
+              vendorProductFloor,
+              submitOrderFloor,
+              addressId: addressFloor.addressId,
+              businessType: parseInt(businessType, 10),
+              settlementData: res.data || {},
+              userAddress: {
+                addrId: addressFloor.addressId,
+                addressDefault: addressFloor.addressDefault,
+                addressDetail: decrypt(
+                  addressFloor.addressDetail,
+                  this.addressKey
+                ),
+                cityId: addressFloor.cityId,
+                countyId: addressFloor.countyId,
+                fullAddress: decrypt(addressFloor.where, this.addressKey),
+                id: addressFloor.addressId,
+                mobile: decrypt(addressFloor.mobile, this.addressKey),
+                name: decrypt(addressFloor.name, this.addressKey),
+                provinceId: addressFloor.provinceId,
+                townId: addressFloor.townId
+              },
+              couponIds:
+                feeListFloor &&
+                feeListFloor.coupon &&
+                feeListFloor.coupon.couponIds
+                  ? feeListFloor.coupon.couponIds
+                  : [],
+              isShowCouponsPop: false
+            })
+          })
+          .catch(err => {
+            sendManualCatchError(2, 250, 'Settlement-getCurrentOrder-err', {
+              err
+            })
+            this.onRetry = this._onGoBack
+            this.setState({
+              loading: false,
+              error: true,
+              buttonText: '返回',
+              message: '当前访问的人有点多',
+              subMessage: '为了保证大家都能顺畅参与，请稍等片刻哦～',
+              imgUrl: IMG_URL.SAFETY_CART_EMPTY
+            })
+          })
+          .finally(() => {
+            this.hideLoading()
+          })
+      }
+    )
+  }
+  // 家政服务接口
+  getHouseKeeping = data => {
+    const { addressFloor = {}, vendorProductFloor, other } = data || {}
+    const hasAddress = !!addressFloor.addressId
+    const hasAddressParams = {
+      skuId: vendorProductFloor.wareBusinessId,
+      businessType: parseInt(this.state.businessType, 10),
+      activityId: other.activityId,
+      exchangeWareType: vendorProductFloor.exchangeWareType,
+      quantity: vendorProductFloor.num,
+      exchangeScore: vendorProductFloor.exchangeScore
+    }
+    if (this.state.cardNo) {
+      Object.assign(hasAddressParams, {
+        cardNumber: this.state.cardNo
+      })
+    }
+    if (hasAddress) {
+      hasAddressParams.provinceId = addressFloor.provinceId
+      hasAddressParams.cityId = addressFloor.cityId
+      hasAddressParams.countyId = addressFloor.countyId
+      hasAddressParams.townId = addressFloor.townId
+    }
+    validateHouseKeepingArea(hasAddressParams)
+      .then(res => {
+        const errorCodes = hasAddress ? [3057, 3058, 8023, 7015] : [7015]
+        if (
+          res &&
+          res.success !== undefined &&
+          res.data &&
+          res.data.success !== undefined &&
+          !res.data.success &&
+          errorCodes.includes(res.data.code)
+        ) {
+          this.setState({
+            verificationPassed: true,
+            verificationErrorCode:
+              res.data && res.data.code ? res.data.code : null,
+            verificationMsg: res.data && res.data.msg ? res.data.msg : ''
+          })
+        } else {
+          this.setState({
+            verificationPassed: false
+          })
+        }
+      })
+      .catch(err => {
+        this.setState({
+          verificationPassed: false
+        })
+      })
+  }
+
+  // 获取shop端配置的兑换更多 跳转链接
+  getUrl = businessType => {
+    // const { businessType } = this.state.wareData || {}
+    // 获取shop端配置的兑换更多按钮的跳转链接
+    getExchangeMoreUrl({ businessType }).then(({ errorCode, data }) => {
+      if (errorCode === 1000) {
+        this.setState({
+          exchangeMoreUrl: (data && data.exchangeMoreUrl) || ''
+        })
+      }
+    })
+  }
+  // 获取页面切量开关信息
+  getPageRatio = async () => {
+    const { businessType } = this.props || {}
+    const res = await queryPageRatio({ businessType })
+    // console.log('====ErpSettlement==SEP_PAGE_RATIO', res)
+    if (res && res.errorCode === 1000 && res.data) {
+      const { OrderDetail, AddressList } = res.data
+      this.setState({
+        isNewVersionOfOrderDetail: OrderDetail,
+        isNewVersionOfAddressList: AddressList
+        // isNewVersionOfOrderDetail: true,
+        // isNewVersionOfAddressList: true,
+      })
+    }
+  }
+
+  //确认提交 - 前置校验
+  confirmSubmit = () => {
+    // console.log('confirmSubmit==erpsettlement')
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.handleSubmit)
+    //组装校验所需参数
+    const {
+      vendorProductFloor,
+      submitOrderFloor,
+      hasAddress,
+      other,
+      isPlusShop,
+      submitBtnStatus
+    } = this.state
+    if (submitBtnStatus.disabled) return
+    if (!hasAddress) {
+      this.showMsg('请选择地址')
+      return
+    }
+    const { realPayMoney = '0' } = submitOrderFloor || {}
+    const { zeroOrder, exchangeWareType } = vendorProductFloor || {}
+
+    // PLUS0元单不校验金额，非0元单 需要校验金额
+    if (zeroOrder !== 2 && parseFloat(realPayMoney) <= 0) {
+      this.showMsg('当前优惠金额超过兑换金额')
+      return
+    }
+    // 如果是plus店，需要二次确认后提单
+    if (isPlusShop) {
+      this.setState({
+        showSubmitConfirm: true
+      })
+      return
+    }
+
+    if (exchangeWareType == 3 || other.chinaMobile) {
+      // 只有vop商品（3京东自营实物）才需要使用下面接口校验地址  exchangeWareType: 3-京东自营实物
+      // 其他商品 不管地址传什么，貌似都返回成功
+      this.vopValidateAddress()
+    } else {
+      this.goSubmit()
+    }
+  }
+  // vop商品（3京东自营实物）需要使用下面接口校验地址
+  vopValidateAddress = () => {
+    const {
+      businessType,
+      vendorProductFloor,
+      userAddress,
+      businessGroup,
+      outerBusinessType,
+      other
+    } = this.state
+    const { provinceId, cityId, countyId, townId, addressDetail } =
+      userAddress || {}
+
+    const params = {
+      provinceId,
+      cityId,
+      countyId,
+      townId,
+      addressDetail,
+      businessType,
+      wareBusinessId: vendorProductFloor.wareBusinessId,
+      exchangeWareType: vendorProductFloor.exchangeWareType
+    }
+
+    validateAddress(params).then(({ data }) => {
+      if (!data.success) {
+        this.setState({
+          showValidateDialog: true
+        })
+      } else if (other.chinaMobile) {
+        getUserPhone({ businessGroup, outerBusinessType }).then(res => {
+          if (res.success) {
+            this.setState({
+              userPhone: res.data || '',
+              showUserPhone: true
+            })
+          }
+        })
+        sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.submitExchange)
+      } else {
+        this.goSubmit()
+      }
+    })
+  }
+
+  showMsg = msg => {
+    if (msg) {
+      JDNativeToast.show(msg, JDNativeToast.SHORT, JDNativeToast.MESSAGE)
+    }
+  }
+
+  //弹框 - 请更换地址
+  renderValidateDialog = () => {
+    const { businessType, businessGroup } = this.state
+    return (
+      <JDAlertDialog
+        show={this.state.showValidateDialog}
+        onClose={() => {
+          this.setState({
+            showValidateDialog: false
+          })
+          sendTrackData(
+            PAGE_ID.erpSettlement,
+            PAGE_CLICK_ID.settlementChangeAddress,
+            {
+              businessType,
+              businessGroup
+            }
+          )
+          this.gotoAddress()
+        }}
+        okText="更换地址"
+      >
+        <View style={styles.dialogBody}>
+          <JDText>
+            商品在该收货地址无货或无法配送，请更换其他地址或者兑换其他商品
+          </JDText>
+        </View>
+      </JDAlertDialog>
+    )
+  }
+  // 去地址列表或新增地址
+  gotoAddress = isAdd => {
+    const {
+      addressId,
+      onRefresh,
+      settlementData,
+      businessInfo,
+      ...rest
+    } = this.props
+    // todo 梳理下 具体需要携带的参数有哪些，不要用rest了
+    const params = { ...rest } // 不能携带addressId
+    // 新版切量
+    if (this.state.isNewVersionOfAddressList) {
+      const sepCkInfoStorage = sessionStorage.getItem('sepCkInfo')
+      if (sepCkInfoStorage) {
+        const sepCkInfo = JSON.parse(decodeURIComponent(sepCkInfoStorage))
+        Object.assign(params, sepCkInfo)
+      }
+      location.href = `${newVersionUrl}/${
+        isAdd ? 'AddAddress' : 'AddressList'
+      }?${new URLSearchParams(params).toString()}`
+    } else {
+      if (isAdd) {
+        this.router.toAddAddress(params)
+      } else {
+        this.router.toAddressList(params)
+      }
+    }
+  }
+
+  //loading
+  renderSubmitLoading() {
+    const isLoad = this.state.submitLoading
+    if (isLoad) {
+      return (
+        <View style={styles.lbgcenter}>
+          <ActivityIndicator size="small" color="#cccccc" />
+        </View>
+      )
+    } else {
+      return null
+    }
+  }
+
+  showSubmitLoading() {
+    this.setState({
+      submitLoading: true
+    })
+  }
+
+  hideSubmitLoading() {
+    this.setState({
+      submitLoading: false
+    })
+  }
+
+  //点击地址模块
+  handleAddress = () => {
+    updateStorage('IS_LAST_ORDER', 2)
+    const { hasAddress } = this.state
+    if (!hasAddress) {
+      sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.settlementAddAddress)
+      this.gotoAddress(true)
+    } else {
+      const { businessType, businessGroup } = this.state
+      sendTrackData(
+        PAGE_ID.erpSettlement,
+        PAGE_CLICK_ID.settlementChangeAddress,
+        { businessType, businessGroup }
+      )
+      this.gotoAddress()
+    }
+  }
+
+  // tips 遮罩层
+  _onTipsModuleShow = () => {
+    this.setState({
+      showFreightPlusTips: true
+    })
+  }
+  //点击优惠券选择
+  _onShow = () => {
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.showCouponsPop)
+
+    const {
+      businessGroup,
+      businessType,
+      couponIds,
+      vendorProductFloor,
+      other
+    } = this.state
+    const param = {
+      businessGroup,
+      businessType,
+      couponIds,
+      userPin: '',
+      userType: 1,
+      wareBusinessId: vendorProductFloor.wareBusinessId,
+      activityId: other.activityId
+    }
+    getCouponList(param).then(res => {
+      if (res.success) {
+        this.setState({
+          couponsData: res.data || {},
+          isShowCouponsPop: false,
+          choosedCoupons: res.data.coupons
+            .filter(_ => _.selected)
+            .map(_ => _.id)
+        })
+      }
+    })
+  }
+  //点击隐藏优惠券
+  _onHide = () => {
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.hideCouponsPop)
+    //关闭选择优惠券弹窗
+    this.setState({
+      showUserPhone: false,
+      isShowCouponsPop: false
+    })
+  }
+
+  //点击选择优惠券
+  chooseCoupon = item => {
+    updateStorage('IS_LAST_ORDER', 2)
+    const {
+      businessGroup,
+      businessType,
+      vendorProductFloor,
+      other
+    } = this.state
+    const params = {
+      businessGroup,
+      businessType,
+      couponKey: item.key,
+      couponId: item.id,
+      selected: !item.selected,
+      userPin: '',
+      userType: 1,
+      wareBusinessId: vendorProductFloor.wareBusinessId,
+      activityId: other.activityId
+    }
+    changeCouponState(params).then(res => {
+      if (res.success) {
+        this.setState({
+          couponsData: res.data || {},
+          choosedCoupons: res.data.coupons
+            .filter(_ => _.selected)
+            .map(_ => _.id)
+        })
+      }
+    })
+  }
+
+  //选择优惠券确定
+  comfirmChooseCoupon = () => {
+    this.setState({
+      showUserPhone: false,
+      isShowCouponsPop: false
+    })
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.chooseCoupon)
+    const { choosedCoupons } = this.state
+    updateStorage('IS_LAST_ORDER', 2)
+    updateStorage('ACTION_NAME', 'couponSwitch')
+    this.getPageInfo(choosedCoupons)
+  }
+
+  //格式化日期
+  formateDate = date => {
+    return date
+      .split(' ')[0]
+      .split('/')
+      .join('-')
+  }
+
+  //获取优惠券类型
+  getCouponType = (type = 0) => {
+    const couponTypes = ['全品类', '限品类', '限店铺', '店铺限商品']
+    return couponTypes[type]
+  }
+
+  //优惠券
+  renderCouponItem = (item, index) => {
+    const { belowMsgMap } = item
+    return (
+      <View style={styles.wlBox} key={index}>
+        <View style={styles.wlBoxInner}>
+          <View style={styles.wlItemBox}>
+            <View style={styles.wareCouponBox}>
+              <JDImage
+                style={styles.wareCouponImg}
+                source={{
+                  uri:
+                    'https://img13.360buyimg.com/imagetools/jfs/t1/107506/39/9982/2019/5e79be14E7629481b/34d22f89ce0eec39.png'
+                }}
+                placeholder={{ uri: IMG_URL.PLACEHOLD }}
+              />
+              <View style={styles.wareCouponInfo}>
+                <View style={styles.wareCouponPriceBox}>
+                  <JDText type="Normal" style={styles.wareCouponPriceBoxTextt}>
+                    {item.discountStr}
+                  </JDText>
+                </View>
+                <JDText type="Normal" style={styles.wareCouponPriceBoxTextth}>
+                  {item.quotaStr}
+                </JDText>
+              </View>
+            </View>
+            <View style={styles.wlItemRight}>
+              <JDText numberOfLines={2} style={styles.wlItemName}>
+                <JDText style={styles.wlItemNameType}>
+                  {this.getCouponType(item.couponLimitType)}
+                </JDText>
+                <JDText>{item.name}</JDText>
+              </JDText>
+              <View style={styles.wlItemTimeBox}>
+                <JDText numberOfLines={1} style={styles.wlItemTime}>
+                  {this.formateDate(item.timeBegin)}-
+                  {this.formateDate(item.timeEnd)}
+                </JDText>
+                <JDTouchableWithoutFeedback
+                  onPress={() => this.chooseCoupon(item)}
+                >
+                  {item.selected ? (
+                    <JDImage
+                      style={styles.wlItemRadioActive}
+                      source={{
+                        uri: IMG_URL.RADIO_CHECKED
+                      }}
+                      placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                    />
+                  ) : (
+                    <View style={styles.wlItemRadio} />
+                  )}
+                </JDTouchableWithoutFeedback>
+              </View>
+              <JDText numberOfLines={2} style={styles.wlItemName}>
+                {belowMsgMap && belowMsgMap.overlapMsg && (
+                  <JDText>{belowMsgMap.overlapMsg}</JDText>
+                )}
+                {belowMsgMap &&
+                  !belowMsgMap.overlapMsg &&
+                  belowMsgMap.canDeduct && (
+                    <JDText>{belowMsgMap.canDeduct}</JDText>
+                  )}
+                {belowMsgMap &&
+                  !belowMsgMap.overlapMsg &&
+                  belowMsgMap.canDeduct &&
+                  belowMsgMap.discountRule && (
+                    <JDText style={styles.wlItemDevide}>|</JDText>
+                  )}
+                {belowMsgMap &&
+                  !belowMsgMap.overlapMsg &&
+                  belowMsgMap.discountRule && (
+                    <JDText>{belowMsgMap.discountRule}</JDText>
+                  )}
+              </JDText>
+            </View>
+            {item.isSupportOverlay && (
+              <JDImage
+                style={styles.isSupplyOverlay}
+                source={{
+                  uri: IMG_URL.OVERLAY_ICON
+                }}
+                placeholder={{ uri: IMG_URL.PLACEHOLD }}
+              />
+            )}
+          </View>
+        </View>
+      </View>
+    )
+  }
+
+  //倒计时结束
+  remind = () => {
+    this.setState({
+      showCountDown: false
+    })
+  }
+
+  //点击获取验证码
+  getAuthCode = () => {
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.getAuthCode)
+    const { businessGroup, outerBusinessType } = this.state
+    const params = {
+      businessGroup,
+      outerBusinessType
+    }
+    getCMOMessgae(params).then(res => {
+      const isCodeSuccess =
+        res.success && res.data && res.data.respDesc === 'success'
+      this.setState({ showCountDown: isCodeSuccess })
+      this.showMsg(isCodeSuccess ? '发送成功' : res.data.respDesc || '发送失败')
+    })
+  }
+
+  // 隐藏实名认证弹窗
+  hideRnDialog = () => {
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.hideRealNameAuth)
+    this.setState({
+      showRealNameAuth: false
+    })
+  }
+
+  //确认兑换
+  goSubmit = () => {
+    // console.log('goSubmit==erpsettlement')
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.submitExchange)
+    const submitOrderParam = this.getSubmitOrderParams()
+    if (!submitOrderParam) return
+    submitOrder(submitOrderParam)
+      .then(res => {
+        if (!res || (!res.data && res.status !== 403)) {
+          sendManualCatchError(2, 250, 'Settlement-submitOrder-noRes', {
+            param: submitOrderParam,
+            res
+          })
+        }
+        const { errorCode, data, errorMsg, errorTitle = '' } = res || {}
+        const errorCodes = [8202, 8203, 8023, 7015]
+        if (errorCodes.includes(errorCode)) {
+          this.setState({
+            showSubmitConfirm: false,
+            verificationPassed: true,
+            verificationErrorCode: errorCode,
+            verificationMsg: errorMsg
+          })
+          return
+        }
+
+        if (errorCode && errorCode !== 1000) {
+          // 提单失败 -调用商详接口更新 提单按钮状态
+          this.props.onRefresh()
+        }
+
+        // 实名认证
+        if (errorCode === 3053) {
+          this.setState({
+            realNameVerificationReturnUrl:
+              data.realNameVerificationReturnUrl || '',
+            showRealNameAuth: true
+          })
+          sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.showRealNameAuth)
+          return
+        }
+        // 人群包限制
+        if (errorCode === 1062) {
+          this.setState({
+            showSubmitResult: true,
+            exchangeId,
+            submitCode: errorCode,
+            errorTitleMsg: errorTitle,
+            hasConsumeScore: data && data.hasConsumeScore,
+            submitMsg:
+              errorMsg ||
+              '当前访问的人有点多，为了保证大家都能顺畅参与，请稍等片刻哦～'
+          })
+          return
+        }
+
+        const exchangeId = data && data.exchangeId ? data.exchangeId : ''
+        const { vendorProductFloor, isPlusShop } = this.state
+
+        // 区分 是否0元单
+        if (vendorProductFloor.zeroOrder === 2) {
+          // 0元单
+          if (errorCode === 1000) {
+            // 成功 -跳转PLUS自己的成功页
+            // 获取订单ID，订单上报
+            this.getOrderId(exchangeId).then(orderId => {
+              this.toPlusSuccessPage(orderId)
+            })
+          } else {
+            // 失败 -PLUS定制底部弹窗提示
+            this.setState({
+              isSuccess: false,
+              submitCode: errorCode,
+              submitMsg:
+                errorMsg ||
+                '当前访问的人有点多，为了保证大家都能顺畅参与，请稍等片刻哦～',
+              hasConsumeScore: data && data.hasConsumeScore,
+              showPlusDialog: true, // 开启plus结果弹窗
+              showSubmitConfirm: false // 关闭plus二次确认弹窗
+            })
+          }
+        } else {
+          // 非 0元单
+          if (
+            errorCode === 1000 &&
+            data &&
+            data.exchangeId &&
+            data.payReturnUrl
+          ) {
+            // 成功 -订单上报，跳转收银台
+            this.getOrderId(exchangeId).then(() => {
+              sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.goPay)
+              // 混合支付模块跳转收银台
+              gotoPay(data.payReturnUrl)
+            })
+          } else {
+            // 失败 -弹窗提示
+            if (isPlusShop) {
+              this.setState({
+                isSuccess: false,
+                submitCode: errorCode,
+                submitMsg:
+                  errorMsg ||
+                  '当前访问的人有点多，为了保证大家都能顺畅参与，请稍等片刻哦～',
+                hasConsumeScore: data && data.hasConsumeScore,
+                showPlusDialog: true, // 开启plus结果弹窗
+                showSubmitConfirm: false // 关闭plus二次确认弹窗
+              })
+            } else {
+              this.setState({
+                showSubmitResult: true,
+                exchangeId,
+                submitCode: errorCode,
+                hasConsumeScore: data && data.hasConsumeScore,
+                submitMsg:
+                  errorMsg ||
+                  '当前访问的人有点多，为了保证大家都能顺畅参与，请稍等片刻哦～'
+              })
+            }
+          }
+        }
+      })
+      .catch(err => {
+        this.setState({
+          showPlusDialog: false,
+          showSubmitResult: true,
+          submitCode: -1,
+          submitMsg:
+            '当前访问的人有点多，为了保证大家都能顺畅参与，请稍等片刻哦～'
+        })
+        sendManualCatchError(2, 250, 'Settlement-submitOrder-err', { err })
+      })
+      .finally(() => {
+        this.setState({
+          submitLoading: false,
+          showUserPhone: false,
+          isShowCouponsPop: false
+        })
+      })
+  }
+  // 组装提单参数
+  getSubmitOrderParams = () => {
+    const {
+      userCode,
+      wareData,
+      userAddress,
+      settlementData,
+      couponIds,
+      other,
+      userAgentId
+    } = this.state
+    if ((!userCode || userCode.length === 0) && other.chinaMobile) {
+      this.showMsg('请输入验证码')
+      return false
+    }
+    this.setState({
+      submitLoading: true
+    })
+
+    const {
+      businessType,
+      activityId,
+      exchangeScore,
+      exchangeWareType,
+      wareBusinessId,
+      deliveryMode,
+      activityWareId,
+      parentActivityWareId,
+      parentActivityId,
+      stockType,
+      upperBusinessType
+    } = wareData || {}
+    const {
+      name = '',
+      mobile = '',
+      provinceId = '',
+      cityId = '',
+      countyId = '',
+      townId = '',
+      addressDetail = '',
+      id = '',
+      fullAddress = ''
+    } = userAddress || {}
+
+    const getPlatForm = () => {
+      if (Platform.OS === 'ios') {
+        return 'apple'
+      } else if (Platform.OS === 'android') {
+        return 'android'
+      } else {
+        return 'm'
+      }
+    }
+    // 从访问链接的地址中获取sourceTicket
+    const rawTicket = getParameters().sourceTicket || ''
+    let encryptedParam = rawTicket
+    try {
+      encryptedParam = decodeURIComponent(rawTicket)
+    } catch (e) {
+      encryptedParam = rawTicket
+    }
+    const submitOrderParam = {
+      businessType,
+      activityId,
+      quantity: 1,
+      score: exchangeScore,
+      remark: '',
+      uuid: uuid(),
+      addrCode: id,
+      exchangeWareType,
+      wareBusinessId,
+      deliveryMode,
+      activityWareId,
+      parentActivityWareId,
+      parentActivityId,
+      stockType,
+      upperBusinessType,
+      couponIds,
+      couponAmount:
+        parseInt(settlementData.feeListFloor.coupon.discountAmount, 10) || 0,
+      farePrice: settlementData.feeListFloor.freight.totalFreightFee || 0,
+      rightTotalAmount:
+        settlementData.feeListFloor.freight.rightTotalAmount || 0,
+      jdOrderClient: getPlatForm(),
+      messageCode: userCode,
+      orderType: 1,
+      userAgentId,
+      sourceTicket: encryptedParam
+    }
+
+    // 领取方式 deliveryMode: 1-快递；2-自提  3-系统发放 4-供应商履约
+    if (deliveryMode !== 2) {
+      Object.assign(submitOrderParam, {
+        userName: name, //确认一下，这个是 用户选择的收获地址里的用户信息
+        phoneNum: mobile,
+        userAddress: fullAddress,
+        provinceId,
+        cityId,
+        countyId,
+        townId,
+        addressDetail
+      })
+    }
+    // 华冠的卡号
+    if (this.state.cardNo) {
+      Object.assign(submitOrderParam, { cardNumber: this.state.cardNo })
+    }
+    // 抽签的号码
+    if (this.state.exchangeTicket) {
+      Object.assign(submitOrderParam, {
+        exchangeTicket: this.state.exchangeTicket
+      })
+    }
+    // 下单区分渠道，标记下单来源
+    if (this.props.sourceCode) {
+      Object.assign(submitOrderParam, { sourceCode: this.props.sourceCode })
+    }
+
+    return submitOrderParam
+  }
+  //获取订单ID，订单上报
+  getOrderId = async exchangeId => {
+    const { businessType, linePrice, wareBusinessId } =
+      this.state.wareData || {}
+    const res = await getOrderDetail({ exchangeId, businessType })
+    if (res.success && res.data && res.data.businessOrderId) {
+      const orderId = res.data.businessOrderId
+      reportOrderData(orderId, linePrice, [wareBusinessId]) // 订单上报
+      return orderId
+    }
+  }
+
+  // 成功 - 7007跳转PLUS自己的成功页 -- 理论上只有0元单才会用到，其他非0元单 都跳收银台了
+  // 5901跳转京豆商城的成功页
+  toPlusSuccessPage = orderId => {
+    const { exchangeScore, linePrice, categoryId } = this.state.wareData || {}
+    const { provinceId = '', cityId = '' } = this.state.userAddress || {}
+    const baseUrl = 'https://plus.m.jd.com/page/oss/rights/points/success'
+    let preUrl =
+      'https://pro.m.jd.com/mall/active/3byJ2b1srkjt478NMmdtM9RfqVKn/index.html?has_native=0&urlEnv=beta&scval=test04&tab=plus'
+    let productionUrl =
+      'https://pro.m.jd.com/mall/active/489nMDh5uCXJqx5B3VbQTKTz5bpr/index.html?tab=plus'
+    // businessGroup: 5901 是京豆商城  businessGroup: 7007 是plus权益包
+    const { businessGroup } = this.state
+    const currentHost = window.location.host
+    const isPrdEnvironment = currentHost.includes('jd.com') //正式环境
+    if (businessGroup == 5901) {
+      if (isPrdEnvironment) {
+        gotoUrl(productionUrl) // 正式环境链接
+      } else {
+        gotoUrl(preUrl) // 预发环境链接
+      }
+    } else {
+      const orderIdQuery = orderId ? `&orderId=${orderId}` : ''
+      let totalUrl = `${baseUrl}?exchangeScore=${exchangeScore}&linePrice=${linePrice}&categoryId=${categoryId}&provinceId=${provinceId}&cityId=${cityId}${orderIdQuery}`
+      gotoUrl(totalUrl) // 优先打开webview
+    }
+  }
+  // 成功 - 查看订单 -- 理论上只有0元单才会用到，其他非0元单 都跳收银台了
+  toOrder = () => {
+    const {
+      wareData,
+      exchangeId,
+      businessGroup,
+      outerBusinessType
+    } = this.state // props 里不一定携带，从state里取可靠
+    // const { businessGroup, outerBusinessType } = this.props
+    this.setState({ showSubmitResult: false })
+    let params = {
+      businessType: wareData.businessType,
+      exchangeId
+    }
+    if (businessGroup && outerBusinessType) {
+      params.businessGroup = businessGroup
+      params.shopId = outerBusinessType
+    }
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.viewOrderDetail)
+    // 新版切量
+    if (this.state.isNewVersionOfOrderDetail) {
+      const sepCkInfoStorage = sessionStorage.getItem('sepCkInfo')
+      if (sepCkInfoStorage) {
+        const sepCkInfo = JSON.parse(decodeURIComponent(sepCkInfoStorage))
+        Object.assign(params, sepCkInfo)
+      }
+      location.href = `${newVersionUrl}/OrderDetail?${new URLSearchParams(
+        params
+      ).toString()}`
+    } else {
+      this.context.router.toOrderDetail(params)
+    }
+  }
+
+  //  成功 - 查看更多 -- 理论上只有0元单才会用到，其他非0元单 都跳收银台了
+  toGoodsList = () => {
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.viewMore)
+    this.setState({ showSubmitResult: false })
+    const { exchangeMoreUrl } = this.state
+    if (exchangeMoreUrl) {
+      window.location.replace(exchangeMoreUrl)
+      return
+    }
+    // const { outerBusinessType } = this.props
+    const { businessGroup, outerBusinessType } = this.state // props 里不一定携带，从state里取保险
+    // 兑换更多按钮 跳转 - 1、shop端配置的链接，2、商品列表
+    const params = {
+      businessGroup: businessGroup,
+      shopId: outerBusinessType
+    }
+    this.context.router.toGoodsList(params)
+  }
+
+  // 关闭结果弹窗
+  closeDialog = () => {
+    sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.closeSubmitDialog)
+    this.setState({
+      isSuccess: false,
+      showSubmitResult: false,
+      showCountDown: false,
+      showUserPhone: false,
+      userCode: ''
+    })
+    //3019为长时间未操作，点击按钮关闭弹窗后刷新页面数据
+    if (this.state.submitCode === 3019) {
+      sendTrackData(PAGE_ID.erpSettlement, PAGE_CLICK_ID.submitRefresh)
+      this.getPageInfo()
+    }
+  }
+
+  closePlusDialog = () => {
+    this.setState({
+      showPlusDialog: false
+    })
+  }
+
+  _hideDialog = () => {
+    this.setState({
+      showFreightPlusTips: false
+    })
+  }
+
+  render() {
+    const {
+      settlementData,
+      hasAddress,
+      userAddress,
+      couponsData,
+      isShowCouponsPop,
+      showUserPhone,
+      userPhone,
+      userCode,
+      showCountDown,
+      showSubmitResult,
+      isSuccess,
+      submitCode,
+      hasConsumeScore,
+      isPlusShop,
+      submitMsg,
+      errorTitleMsg,
+      userScoreName,
+      userScore,
+      wareData,
+      showPlusDialog,
+      showSubmitConfirm,
+      submitLoading,
+      businessGroup,
+      businessType,
+      exchangeId,
+      submitBtnStatus,
+      showFreightPlusTips,
+      verificationPassed,
+      verificationErrorCode,
+      verificationMsg
+    } = this.state
+
+    const {
+      vendorProductFloor,
+      feeListFloor,
+      submitOrderFloor
+    } = settlementData
+    // 是否展示积分  活动类型 activityType: 1-店铺活动,单店; 2-父子店活动; 3-门店活动; 4-pop积分加价购活动; 5-自营积分加价购活动; 6-自营营销活动; 7-0元单活动;
+    const showScore =
+      vendorProductFloor && vendorProductFloor.activityType !== 6
+    if (vendorProductFloor) {
+      // 已和产品确认-PLUS生活服务包 和京豆通，不显示该提示文案20260612
+      // 非PLUS业务组是：非生活服务包、非京豆通
+      // let dialogContent = isSuccess
+      //   ? '可点击【去使用】查看权益发放结果'
+      //   : `如有扣减的${userScoreName}将在30分钟内退回`
+      // if (!hasConsumeScore && !isSuccess) {
+      //   // 如果未扣减并且兑换失败，则不展示弹窗提示
+      //   dialogContent = ''
+      // }
+      return (
+        <View style={styles.settlement}>
+          {showFreightPlusTips && (
+            <FreightPlusTips hideDialog={this._hideDialog} />
+          )}
+          {/* plus店铺特有-兑换前二次确认 */}
+          {showSubmitConfirm && (
+            <PlusDialog
+              title={`您将使用${wareData.exchangeScore}${userScoreName}兑换`}
+              categoryId={wareData.categoryId}
+              exchangeId={exchangeId}
+              businessType={businessType}
+              content={`当前剩余${userScore}${userScoreName}`}
+              type="confirm"
+              submit={() => {
+                if (!submitLoading) {
+                  this.goSubmit()
+                }
+              }}
+              close={() => {
+                this.setState({
+                  showSubmitConfirm: false
+                })
+              }}
+            />
+          )}
+          {/* plus店铺特有-兑换结果 - 家政 临时增加 复购提示图 */}
+          {showPlusDialog && (
+            <PlusDialog
+              success={isSuccess}
+              exchangeId={exchangeId}
+              categoryId={wareData.categoryId}
+              businessType={businessType}
+              businessGroup={businessGroup}
+              type={isSuccess ? 'success' : 'fail'}
+              title={
+                isSuccess
+                  ? '兑换成功'
+                  : submitCode === 3056
+                  ? '活动火爆，正在排队'
+                  : '兑换失败'
+              }
+              // content={dialogContent}
+              des={isSuccess ? '' : submitMsg}
+              extImg={
+                isSuccess &&
+                [2203, 330802, 331502].includes(wareData.categoryId)
+                  ? 'https://storage.360buyimg.com/sep-fe/sep-c/bg-img/plus-extImg.png'
+                  : ''
+              }
+              close={() => {
+                this.closePlusDialog()
+              }}
+            />
+          )}
+          <JDScrollView
+            style={{ flex: 1 }}
+            showsVerticalScrollIndicator={false}
+          >
+            <View>
+              <View style={styles.tipBox}>
+                <JDText type="Normal" style={styles.tipText}>
+                  收货地址为商家配送订单所需
+                </JDText>
+              </View>
+            </View>
+            {/* 地址楼层 */}
+            <JDTouchableWithoutFeedback onPress={() => this.handleAddress()}>
+              <View>
+                <View style={styles.addressBox}>
+                  {hasAddress ? (
+                    <View style={styles.addressInner}>
+                      <View style={styles.addressInnerInfo}>
+                        <View style={styles.userInfo}>
+                          <JDText style={styles.userNameText}>
+                            {userAddress.name}
+                          </JDText>
+                          <JDText style={styles.userMobileText}>
+                            {userAddress.mobile}
+                          </JDText>
+                        </View>
+                        <View>
+                          <JDText
+                            style={styles.addressDetailText}
+                            numberoflines={2}
+                          >
+                            {userAddress.fullAddress}
+                          </JDText>
+                        </View>
+                      </View>
+                      <View>
+                        <JDImage
+                          style={styles.addressIcon}
+                          source={{
+                            uri:
+                              'http://m.360buyimg.com/mobilecal/jfs/t1/21086/37/8674/500/5c7897f9E7ae403b9/d30d31e922720fee.png'
+                          }}
+                          placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                        />
+                      </View>
+                    </View>
+                  ) : (
+                    <View style={styles.noAddressInner}>
+                      <View>
+                        <JDImage
+                          style={styles.noAddressIcon}
+                          source={{
+                            uri:
+                              'https://img11.360buyimg.com/imagetools/jfs/t1/96868/37/1867/196/5dc82ff2E53ab4aa9/2060861d6cb48392.png'
+                          }}
+                          placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                        />
+                      </View>
+                      <JDText style={styles.noAddressText}>新增收货地址</JDText>
+                    </View>
+                  )}
+                  <View style={styles.colorLine}>
+                    <View>
+                      <JDImage
+                        style={styles.colorLine}
+                        source={{
+                          uri:
+                            'https://img10.360buyimg.com/imagetools/jfs/t1/76165/19/14394/376/5dbae4e2E8af32027/4be75d543c3c2cb8.png'
+                        }}
+                        placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                      />
+                    </View>
+                  </View>
+                </View>
+              </View>
+            </JDTouchableWithoutFeedback>
+            {/* 商品信息楼层 */}
+            <View style={styles.goodInfoOuter}>
+              <View style={styles.goodInfoBox1}>
+                <View>
+                  <JDImage
+                    style={styles.goodInfoImg}
+                    source={{ uri: setImg(vendorProductFloor.wareMainImg) }}
+                    placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                  />
+                </View>
+                <View style={styles.goodInfoContent}>
+                  <JDText numberoflines={2} style={styles.goodInfoTitle}>
+                    {vendorProductFloor.wareShowName}
+                  </JDText>
+                  <View style={styles.goodInfoPriceBox}>
+                    <View style={styles.goodInfoPrice}>
+                      {vendorProductFloor.zeroOrder !== 2 && (
+                        <JDText
+                          style={
+                            isPlusShop
+                              ? styles.goodInfoSepForPlus
+                              : styles.goodInfoSep
+                          }
+                          type="Regular"
+                        >
+                          {vendorProductFloor.payAmountStr}
+                        </JDText>
+                      )}
+                      {vendorProductFloor.zeroOrder !== 2 && (
+                        <JDText style={styles.goodInfoSepText}>
+                          {' '}
+                          {showScore ? '+' : ''}{' '}
+                        </JDText>
+                      )}
+                      {showScore && (
+                        <JDText
+                          style={
+                            isPlusShop
+                              ? styles.goodInfoSepForPlus
+                              : styles.goodInfoSep
+                          }
+                          type="Regular"
+                        >
+                          {vendorProductFloor.exchangeScore}
+                        </JDText>
+                      )}
+                      {showScore && (
+                        <JDText style={styles.goodInfoSepText}>
+                          {' '}
+                          {userScoreName}
+                        </JDText>
+                      )}
+                    </View>
+                    <JDText style={styles.goodInfoCount}>
+                      X{vendorProductFloor.num}
+                    </JDText>
+                  </View>
+                </View>
+              </View>
+            </View>
+            {/* 费用楼层 */}
+            <View style={styles.otherInfoBox}>
+              {feeListFloor &&
+                feeListFloor.messageList &&
+                feeListFloor.messageList.map((_, index) => {
+                  return (
+                    <View style={styles.otherInfoItemBox} key={index}>
+                      <JDText style={styles.freightTypeText}>
+                        {/* charKey: plusReduceFee 是PLUS减免运费*/}
+                        {_.label}
+                        {_.charKey === 'plusReduceFee' && (
+                          <JDTouchableWithoutFeedback
+                            onPress={() => this._onTipsModuleShow()}
+                          >
+                            <JDText style={styles.tipsIcon}>i</JDText>
+                          </JDTouchableWithoutFeedback>
+                        )}
+                        ：
+                      </JDText>
+                      <View style={styles.otherInfoRightBox}>
+                        <JDText
+                          style={styles.otherInfoRightSepText}
+                          type="Regular"
+                        >
+                          {_.value}
+                        </JDText>
+                      </View>
+                    </View>
+                  )
+                })}
+              {/* 优惠券楼层 */}
+              {/* {vendorProductFloor.couponsSettings === 1 && (
+                <JDTouchableWithoutFeedback onPress={() => this._onShow()}>
+                  <View style={styles.otherInfoItemBox}>
+                    <View style={styles.otherInfoBoxRight}>
+                      <JDText style={styles.otherInfoleftText}>优惠券</JDText>
+                      {feeListFloor.coupon.selectedCouponNum !== 0 && (
+                        <JDText style={styles.otherInfohasChosed}>
+                          {feeListFloor.coupon.couponSign}
+                        </JDText>
+                      )}
+                    </View>
+                    <View style={styles.otherInfoBoxRight}>
+                      {feeListFloor.coupon.selectedCouponNum !== 0 ? (
+                        <JDText style={styles.otherInfoRedText}>
+                          -{feeListFloor.coupon.discountAmountStr}{' '}
+                        </JDText>
+                      ) : (
+                        <JDText style={styles.otherInfoGrayText}>
+                          {feeListFloor.coupon.availableNum !== 0
+                            ? `${feeListFloor.coupon.availableNum}张`
+                            : '无'}
+                          可用
+                        </JDText>
+                      )}
+                      <JDImage
+                        style={styles.otherInfoBoxRightIcon}
+                        source={{
+                          uri:
+                            'http://m.360buyimg.com/mobilecal/jfs/t1/21086/37/8674/500/5c7897f9E7ae403b9/d30d31e922720fee.png'
+                        }}
+                        placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                      />
+                    </View>
+                  </View>
+                </JDTouchableWithoutFeedback>
+              )} */}
+            </View>
+          </JDScrollView>
+
+          {/* 底部提交按钮楼层 */}
+          <View style={styles.submitBox}>
+            <View>
+              <View style={styles.submitBoxInner}>
+                {vendorProductFloor.zeroOrder !== 2 && (
+                  <View style={styles.submitMixPayBox}>
+                    <View style={styles.submitMixLine}>
+                      <JDText>合计:</JDText>
+                      <JDText
+                        style={
+                          isPlusShop
+                            ? styles.submitMixPriceForPlus
+                            : styles.submitMixPrice
+                        }
+                      >
+                        {submitOrderFloor.realPayMoneyStr}
+                      </JDText>
+                      {showScore && (
+                        <JDText>
+                          <JDText
+                            style={
+                              isPlusShop
+                                ? styles.submitMixPriceForPlus
+                                : styles.submitMixPrice
+                            }
+                          >
+                            +{submitOrderFloor.realPayPoint}
+                          </JDText>
+                          <JDText
+                            style={
+                              isPlusShop
+                                ? styles.mixPriceForPlusText
+                                : styles.mixPriceText
+                            }
+                          >
+                            {userScoreName}
+                          </JDText>
+                        </JDText>
+                      )}
+                    </View>
+                    {/* {showScore && (
+                      <View style={styles.submitMixLine}>
+                        <JDText>
+                          扣减
+                          <JDText
+                            style={
+                              isPlusShop
+                                ? styles.submitMixSepForPlus
+                                : styles.submitMixSep
+                            }
+                          >
+                            {submitOrderFloor.realPayPoint}
+                          </JDText>
+                          {userScoreName}
+                        </JDText>
+                      </View>
+                    )} */}
+                  </View>
+                )}
+                {vendorProductFloor.zeroOrder === 2 && (
+                  <View style={styles.plusScore}>
+                    <JDText style={styles.scoreText}>
+                      {submitOrderFloor.realPayPoint}
+                    </JDText>
+                    <JDText style={styles.scoreName}>{userScoreName}</JDText>
+                  </View>
+                )}
+                {/*  领取方式 deliveryMode: 1-快递；2-自提  3-系统发放 4-供应商履约 */}
+                {hasAddress && vendorProductFloor.deliveryMode !== 2 ? (
+                  <JDTouchableWithoutFeedback
+                    onPress={() => this.confirmSubmit()}
+                  >
+                    <View style={styles.submitBoxRightBtn}>
+                      <JDText
+                        type="Regular"
+                        style={
+                          submitBtnStatus.disabled
+                            ? styles.submitBoxRightBtnTextDisabled
+                            : isPlusShop
+                            ? styles.submitBoxRightBtnTextForPlus
+                            : styles.submitBoxRightBtnText
+                        }
+                      >
+                        {submitBtnStatus.text}
+                      </JDText>
+                    </View>
+                  </JDTouchableWithoutFeedback>
+                ) : (
+                  // submitBoxErrorBtn
+                  // submitBoxRightBtnText
+                  <View style={styles.submitBoxRightBtn}>
+                    <JDText
+                      type="Regular"
+                      style={styles.submitBoxRightBtnTextDisabled}
+                    >
+                      提交订单
+                    </JDText>
+                  </View>
+                )}
+              </View>
+            </View>
+          </View>
+
+          {/* 
+            shopId={this.props.shopId} 
+            将 shopId 改为 outerBusinessType
+          */}
+          {/* 貌似这个页面没有用这个组件 */}
+          {/* <SubmitExchange
+            userScoreName={userScoreName}
+            showConfirm={this.state.showConfirm}
+            userAddress={this.state.userAddress}
+            pageName={PAGE_ID.erpSettlement}
+            wareData={vendorProductFloor}
+            businessGroup={this.props.businessGroup}
+            phone={this.state.phone}
+            outerBusinessType={this.props.outerBusinessType}
+            onShowLoad={() => {
+              this.showSubmitLoading()
+            }}
+            onHideLoad={() => {
+              this.hideSubmitLoading()
+            }}
+            onGetDetail={() => {}}
+            onClose={() => {
+              this.setState({
+                showConfirm: false
+              })
+            }}
+            cardNo={this.state.cardNo || ''}
+            exchangeTicket={this.state.exchangeTicket || ''}
+          /> */}
+          {this.renderSubmitLoading()}
+          {this.renderValidateDialog()}
+          {verificationPassed && (
+            <DomesticDia
+              onGoBack={this._onGoBack}
+              pageId={PAGE_ID.erpSettlement}
+              verificationErrorCode={verificationErrorCode}
+              verificationMsg={verificationMsg}
+              // verificationTitle={verificationTitle}
+              onGoEditAddress={this._onGoEditAddress}
+              // goToCarUrl={this._goToCarUrl}
+              fullAddress={userAddress.fullAddress || ''}
+            />
+          )}
+          {/* 优惠券列表 Popup */}
+          <JDPopupWindow
+            show={isShowCouponsPop}
+            onHide={this._onHide}
+            // height={JDDevice.getRpx(1100)}
+            height={550}
+          >
+            <View style={styles.couponPopBox}>
+              <View style={styles.cpTopBox}>
+                <View style={styles.cpTopTitleBox}>
+                  <JDText type="Regular" style={styles.cpTopTitle}>
+                    优惠券
+                  </JDText>
+                  <JDTouchableWithoutFeedback onPress={() => this._onHide()}>
+                    <JDImage
+                      style={styles.cpTopClose}
+                      source={{
+                        uri: IMG_URL.CLOSE_ICON
+                      }}
+                      placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                    />
+                  </JDTouchableWithoutFeedback>
+                </View>
+                <View style={styles.cpTopSubTitleBox}>
+                  <JDText type="Regular" style={styles.cpTopSubTitle}>
+                    使用优惠券{couponsData.selectNum || 0}张，共抵扣
+                  </JDText>
+                  <JDText type="Regular" style={styles.cpTopSubTitleMoney}>
+                    {couponsData.discountFee || '¥0.00'}
+                  </JDText>
+                </View>
+              </View>
+              <View style={styles.cpContent}>
+                <JDScrollView showsVerticalScrollIndicator={false}>
+                  {couponsData &&
+                    couponsData.coupons &&
+                    couponsData.coupons.map((_, i) =>
+                      this.renderCouponItem(_, i)
+                    )}
+                </JDScrollView>
+              </View>
+              <View style={styles.cpBtnBox}>
+                <JDTouchableWithoutFeedback
+                  onPress={() => this.comfirmChooseCoupon()}
+                >
+                  <View style={styles.cpBtn}>
+                    <JDText style={{ color: '#fff', fontSize: 16 }}>
+                      确定
+                    </JDText>
+                  </View>
+                </JDTouchableWithoutFeedback>
+              </View>
+            </View>
+          </JDPopupWindow>
+
+          {/* 手机验证 弹窗*/}
+          <JDDialog
+            show={showUserPhone}
+            onClose={() => {
+              this.setState({
+                showUserPhone: false,
+                userCode: ''
+              })
+            }}
+          >
+            <View style={styles.codeDialogBox}>
+              <View style={styles.codeDialogTitleBox}>
+                <JDText style={styles.codeDialogTitle}>手机验证</JDText>
+                <JDTouchableWithoutFeedback
+                  onPress={() => this.comfirmChooseCoupon()}
+                >
+                  <JDImage
+                    style={styles.cpTopClose}
+                    source={{
+                      uri: IMG_URL.CLOSE_ICON
+                    }}
+                    placeholder={{ uri: IMG_URL.PLACEHOLD }}
+                  />
+                </JDTouchableWithoutFeedback>
+              </View>
+              <View style={styles.codePhone}>
+                <JDText>当前会员手机号：</JDText>
+                <JDText style={styles.codePhoneTxt}>{userPhone}</JDText>
+              </View>
+              <View style={styles.codeBox}>
+                <TextInput
+                  style={styles.codeBoxInput}
+                  value={userCode}
+                  maxLength={6}
+                  selectionColor={'gray'}
+                  underlineColorAndroid="transparent"
+                  onChangeText={Text => {
+                    this.setState({
+                      userCode: Text
+                    })
+                  }}
+                />
+                {showCountDown ? (
+                  <View style={styles.codeGrayBoxBtn}>
+                    <CountDown duration={60} remind={this.remind} />
+                  </View>
+                ) : (
+                  <JDTouchableWithoutFeedback
+                    onPress={() => this.getAuthCode()}
+                  >
+                    <View style={styles.codeBoxBtn}>
+                      <JDText>获取验证码</JDText>
+                    </View>
+                  </JDTouchableWithoutFeedback>
+                )}
+              </View>
+              <View style={styles.codeBoxTip}>验证码由中国移动发送</View>
+              <JDTouchableWithoutFeedback onPress={() => this.goSubmit()}>
+                <View
+                  style={
+                    userCode.length > 3
+                      ? styles.codeDialogRedBtn
+                      : styles.codeDialogBtn
+                  }
+                >
+                  <JDText>确认兑换</JDText>
+                </View>
+              </JDTouchableWithoutFeedback>
+            </View>
+          </JDDialog>
+          {/* 提交兑换结果 弹窗 */}
+          <JDDialog show={showSubmitResult && !showPlusDialog}>
+            <View style={styles.dialogBody}>
+              <JDImage
+                style={styles.dialogImage}
+                source={{
+                  uri: isSuccess ? IMG_URL.SUCCESS_IMG : IMG_URL.FAIL_IMG
+                }}
+                placeholder={{ uri: IMG_URL.PLACEHOLD }}
+              />
+              <JDText
+                type="regular"
+                style={{
+                  fontSize: 16,
+                  color: '#000'
+                }}
+              >
+                {isSuccess
+                  ? '提交兑换成功'
+                  : submitCode === 1062
+                  ? errorTitleMsg
+                  : submitCode === 3056
+                  ? '活动火爆，正在排队'
+                  : '提交兑换失败'}
+              </JDText>
+              {/* 失败 - 原因 */}
+              {!isSuccess && (
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    marginTop: 20,
+                    paddingLeft: 20,
+                    paddingRight: 20
+                  }}
+                >
+                  <JDText
+                    style={{
+                      fontSize: 14,
+                      color: '#868686'
+                    }}
+                  >
+                    {submitMsg ||
+                      '当前访问的人有点多，为了保证大家都能顺畅参与，请稍等片刻哦～'}
+                  </JDText>
+                </View>
+              )}
+              {/* 按钮区 */}
+              <View style={{ flexDirection: 'row', marginTop: 25 }}>
+                {/* 失败 - 我知道了 */}
+                {!isSuccess && (
+                  <JDTouchableWithoutFeedback onPress={this.closeDialog}>
+                    <View
+                      style={[
+                        styles.btn,
+                        isSuccess
+                          ? {}
+                          : {
+                              // width: JDDevice.getRpx(300)
+                              width: 150
+                            }
+                      ]}
+                    >
+                      <JDText style={styles.btnText}>
+                        我知道了
+                        {/*{isSuccess ? '兑换更多' : '查看其它兑换商品'}*/}
+                      </JDText>
+                    </View>
+                  </JDTouchableWithoutFeedback>
+                )}
+                {/* 成功 - 理论上只有0元单才会展示，其他非0元单 都跳收银台了 */}
+                {isSuccess && (
+                  <JDTouchableWithoutFeedback onPress={this.toOrder}>
+                    <View style={[styles.btn]}>
+                      <JDText style={styles.btnText}>查看订单</JDText>
+                    </View>
+                  </JDTouchableWithoutFeedback>
+                )}
+                {/* 成功 - 理论上只有0元单才会展示，其他非0元单 都跳收银台了 */}
+                {isSuccess && (
+                  <JDTouchableWithoutFeedback onPress={this.toGoodsList}>
+                    <View
+                      style={[
+                        styles.btn,
+                        {
+                          // marginLeft: JDDevice.getRpx(70)
+                          marginLeft: 35
+                        }
+                      ]}
+                    >
+                      <JDText style={styles.btnText}>兑换更多 </JDText>
+                    </View>
+                  </JDTouchableWithoutFeedback>
+                )}
+              </View>
+              {/* 失败 - 已扣减的积分退还提示 */}
+              {!isSuccess && hasConsumeScore && (
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    // marginTop: JDDevice.getRpx(40)
+                    marginTop: 20
+                  }}
+                >
+                  <JDText
+                    style={{
+                      // fontSize: JDDevice.getRpx(28),
+                      fontSize: 14,
+                      color: '#868686'
+                    }}
+                  >
+                    已扣减的{userScoreName}预计在30分钟内退回
+                  </JDText>
+                </View>
+              )}
+            </View>
+          </JDDialog>
+          {/* 实名认证提示 弹窗 */}
+          <RealNameDialog
+            show={this.state.showRealNameAuth}
+            hideRnDialog={() => this.hideRnDialog()}
+            goAuth={() => this.hideRnDialog()}
+          />
+        </View>
+      )
+    } else {
+      return null
+    }
+  }
+}
+
+export default PageWrapper(Settlement)

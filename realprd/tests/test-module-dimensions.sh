@@ -62,6 +62,7 @@ PY
 
 mkdir -p "$TMP_DIR/project/knowledge/product-facts"
 cp "$TMP_DIR/good/sample.md" "$TMP_DIR/project/knowledge/product-facts/sample.md"
+cp "$TMP_DIR/bad/sample.md" "$TMP_DIR/project/knowledge/product-facts/bad-sample.md"
 
 echo "=== Test Suite: module dimension tables ==="
 
@@ -92,6 +93,51 @@ PY"
 check "top-level JSON file_path validates product-fact paths" "python3 - <<'PY' | REALPRD_ROOT='$SCRIPT_DIR' '$VALIDATOR' | grep -q '✅ 1 个模块通过'
 import json
 print(json.dumps({'file_path': 'knowledge/product-facts/recharge.md'}))
+PY"
+check "apply_patch command list validates product-fact paths" "python3 - <<'PY' | REALPRD_ROOT='$SCRIPT_DIR' '$VALIDATOR' | grep -q '✅ 1 个模块通过'
+import json
+patch = '''*** Begin Patch
+*** Update File: knowledge/product-facts/recharge.md
+@@
+-old
++new
+*** End Patch'''
+print(json.dumps({'tool_name': 'apply_patch', 'tool_input': {'command': ['apply_patch', patch]}}))
+PY"
+check "apply_patch validates all module files in one invocation" "python3 - <<'PY' | REALPRD_ROOT='$SCRIPT_DIR' '$VALIDATOR' | grep -q '✅ 2 个模块通过'
+import json
+patch = '''*** Begin Patch
+*** Update File: knowledge/product-facts/recharge.md
+@@
+-old
++new
+*** Update File: knowledge/product-facts/meal-card.md
+@@
+-old
++new
+*** End Patch'''
+print(json.dumps({'tool_name': 'apply_patch', 'tool_input': {'patch': patch}}))
+PY"
+check "apply_patch non-module path stays silent without fallback scan" "out=\$(python3 - <<'PY' | REALPRD_ROOT='$SCRIPT_DIR' '$VALIDATOR'
+import json
+patch = '''*** Begin Patch
+*** Update File: README.md
+@@
+-old
++new
+*** End Patch'''
+print(json.dumps({'tool_name': 'apply_patch', 'tool_input': {'input': patch}}))
+PY
+); test -z \"\$out\""
+check "apply_patch bad module fixture fails" "! python3 - <<'PY' | CLAUDE_PROJECT_DIR='$TMP_DIR/project' REALPRD_ROOT='$SCRIPT_DIR' '$VALIDATOR' >/dev/null 2>&1
+import json
+patch = '''*** Begin Patch
+*** Update File: knowledge/product-facts/bad-sample.md
+@@
+-old
++new
+*** End Patch'''
+print(json.dumps({'tool_name': 'apply_patch', 'tool_input': {'patch': patch}}))
 PY"
 check "relative JSON file_path resolves via CLAUDE_PROJECT_DIR" "(
   cd /

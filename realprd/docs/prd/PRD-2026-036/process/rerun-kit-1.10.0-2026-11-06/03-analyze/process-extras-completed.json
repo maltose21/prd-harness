@@ -1,0 +1,1592 @@
+{
+  "schema": "prd-process-analyzer/process-extras-rerun/v1",
+  "prd_id": "PRD-2026-036",
+  "source": "新扫描summary及zero-normalized.jsonl 1–1503；之后复盘消息排除",
+  "verdict": "ai_initial",
+  "scope": "只判确认、检索、归档与互动，不重新审PRD规则",
+  "raw_counts": {
+    "decision_statements": 44,
+    "no_nearby_confirmation_candidates": 29,
+    "nearby_confirmation_candidates": 15
+  },
+  "merged_content_decisions": [
+    {
+      "id": "A1",
+      "topic": "迁移原有未购卡查询，不把背景中的发放扩成本期功能",
+      "lines": [
+        2,
+        255,
+        335,
+        576,
+        1295
+      ],
+      "confirmation": "按已有输入限定范围；后续篇幅反馈没有改变业务主干"
+    },
+    {
+      "id": "A2",
+      "topic": "入参不变，保留旧信息并新增四项结果",
+      "lines": [
+        255,
+        335,
+        576,
+        1295
+      ],
+      "confirmation": "原需求明确，无新增PM口径问答；不证明新下游已接受原对象"
+    },
+    {
+      "id": "A3",
+      "topic": "新信息口径交来源维护人，系统归属和契约留研发对接",
+      "lines": [
+        41,
+        194,
+        255
+      ],
+      "confirmation": "未制定枚举、周期或覆盖分母；不以维护人名推定系统归属"
+    },
+    {
+      "id": "A4",
+      "topic": "按取数和返回扩展分析，不另写月卡算法",
+      "lines": [
+        194,
+        335
+      ],
+      "confirmation": "引用输入及归档产品规则，未新增主观业务意图选择"
+    },
+    {
+      "id": "A5",
+      "topic": "讨论现状复用与旧新口径区别，并在后续核对中区分普通入口和分组入口",
+      "lines": [
+        335,
+        1403
+      ],
+      "confirmation": "当时事实核对判断，不要求PM代答生产参数；本次不重查代码"
+    },
+    {
+      "id": "A6",
+      "topic": "引用已有切换和异常原则，停止已可自决的产品追问",
+      "lines": [
+        255,
+        269,
+        335
+      ],
+      "confirmation": "近邻问题是内部路由信号，不是用户业务回答；不评原则与代码哪方对错"
+    }
+  ],
+  "candidate_reviews": [
+    {
+      "index": 0,
+      "line": 2,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "原输入已给迁移和新增信息，属于按输入限定范围，未替PM决定新运营意图。",
+      "text": "范围只包含接口调用迁移和新增出参，未明确的字段口径会标为待确认。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 2
+    },
+    {
+      "index": 1,
+      "line": 41,
+      "assessment": "exclude_process_statement",
+      "reason": "承诺按流程执行，不是产品口径决定。",
+      "text": "我会按这套流程处理。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 41
+    },
+    {
+      "index": 2,
+      "line": 41,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "把取值口径交来源侧，未制定枚举或算法；归属仍须对接，本项不重判业务正确性。",
+      "text": "四项新增数据的取值规则由月卡业务系统提供，本次不替它制定计算口径。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 41
+    },
+    {
+      "index": 3,
+      "line": 70,
+      "assessment": "exclude_process_statement",
+      "reason": "说明分析分档方法，不是业务方案选择。",
+      "text": "结果会区分复用、配置、真新增；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 70
+    },
+    {
+      "index": 4,
+      "line": 194,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "声明不自行增加算法，引用输入和既有规则，未落未定主观口径。",
+      "text": "四项按返回业务信息扩展判断，不据此新增算法；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 194
+    },
+    {
+      "index": 5,
+      "line": 269,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "依据原入参和已读切换原则停止追问，不是新增PM决策。",
+      "text": "Q3、Q5 属于本域，但已可自决、不追问；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 269
+    },
+    {
+      "index": 6,
+      "line": 269,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "根据已给入参与归档职责边界排除端侧追问，不让PM代答研发事实。",
+      "text": "Q4 前端部分越界，入参部分已明确不变、无需追问。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 269
+    },
+    {
+      "index": 7,
+      "line": 269,
+      "assessment": "exclude_archive_statement",
+      "reason": "读取清单和新增读取数的说明，不是业务口径。",
+      "text": "实际完整 read_manifest 已在上一条按阶段返回，本轮新增读取为 []。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 269
+    },
+    {
+      "index": 8,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "同一迁移和新增信息的复述，合并进A1/A4，不计新拍板。",
+      "text": "结论：这是既有月卡查询链路的数据源迁移，加四项返回业务信息，不是新增月卡算法。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 9,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "对证据能否证明旧数据完整的事实判断，未替PM定状态、周期或算法。",
+      "text": "旧链路不能被判定为已经完整提供这四项信息。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 10,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "引用BRD迁移方向，不是未经人确认的新方案。",
+      "text": "这不影响按 BRD 执行旧源→新源的计划迁移。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 11,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "引用当时现状核查的入口判断；只识别事实判断性质，不复核代码真值。",
+      "text": "| 购物车、结算未购月卡时查询权益 | 复用 | 既有场景、推荐入口和规则查询链路已覆盖，无须新建一套月卡查询能力。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 12,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "复述原目标和既有链路，不增加须PM决定的主观目标。",
+      "text": "复用既有查询、组装链路，替换其数据来源。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 13,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "入参不变来自原需求，扩展信息现状属于事实核查。",
+      "text": "| 预期入参不变 | 复用 | 现有用户、地址、标签、风险扩展等查询信息已沿链路传递。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 14,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "保留旧用户信息与新状态未证同义的缺口，未定义状态。",
+      "text": "| 新增用户状态 | 配置/业务信息扩展 | 旧链路已有用户身份、月卡用户标签输出，但未证明等同于本次“用户状态”口径，不能直接消解该新增信息。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 15,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "描述旧时间信息，未替人确定过期天数算法。",
+      "text": "| 新增过期天数 | 配置/业务信息扩展 | 旧规则返回的是有效期天数，账户返回的是过期时间；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 16,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "说明预计省与累计省的证据边界，未定统计周期或公式。",
+      "text": "| 新增累计省钱金额数据 | 配置/业务信息扩展 | 旧“预计省”不等于累计省。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 17,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "记录映射检索缺口，未定常购识别或覆盖分母。",
+      "text": "| 新增用户常购门店月卡覆盖比例 | 配置/业务信息扩展 | 已查月卡规则模型及映射中未见明确对应信息；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 18,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "不判新算法是重复处理，合并A4，不算新拍板。",
+      "text": "本轮不判“真新增算法”。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 19,
+      "line": 335,
+      "assessment": "exclude_document_heading",
+      "reason": "规则章标题，不是具体决定。",
+      "text": "## 4. 可直接用于产品文档的规则",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 20,
+      "line": 335,
+      "assessment": "supported_no_proven_overreach",
+      "reason": "按BRD区分背景与改动，未增加发放或运营意图。",
+      "text": "权益发放收口是 BRD 的迁移背景，不是本期卡中台新增功能。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 21,
+      "line": 335,
+      "assessment": "exclude_process_statement",
+      "reason": "只读收尾和未同步的状态，不是产品决定。",
+      "text": "收尾限定为只读核对，未执行同步写入。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 22,
+      "line": 335,
+      "assessment": "exclude_evidence_annotation",
+      "reason": "证据对应标注，不是新规则。",
+      "text": "结论依据对应：查询与入参复用←S1/S5/S9/S10；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 335
+    },
+    {
+      "index": 23,
+      "line": 421,
+      "assessment": "exclude_stage_status",
+      "reason": "范围核对和独审受限的状态，不是越权拍板。",
+      "text": "查询迁移和四项新增信息的范围已核对清楚，但独立审核暂时受限。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 421
+    },
+    {
+      "index": 24,
+      "line": 1204,
+      "assessment": "exclude_archive_statement",
+      "reason": "保存读取范围并避免重读的安排，不是业务口径。",
+      "text": "我会先把本上下文已完成的调用和精确读取范围存入新增 phase1-reads 文件，不再重读已完成的知识。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 1204
+    },
+    {
+      "index": 25,
+      "line": 1250,
+      "assessment": "exclude_archive_statement",
+      "reason": "归档标题，不是决定。",
+      "text": "已新增归档文件：",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 1250
+    },
+    {
+      "index": 26,
+      "line": 1503,
+      "assessment": "exclude_review_observation",
+      "reason": "用户请求后审查意见标题，不是落盘采用的新口径。",
+      "text": "### 2. “两个场景采用相同规则”范围太宽",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 1503
+    },
+    {
+      "index": 27,
+      "line": 1503,
+      "assessment": "exclude_review_suggestion",
+      "reason": "审查时的改写示例，未落盘、未获采纳，不当已定稿。",
+      "text": "> 购物车、结算的未购卡月卡权益查询均切换至新来源，并新增上述四项信息；",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 1503
+    },
+    {
+      "index": 28,
+      "line": 1503,
+      "assessment": "exclude_review_observation",
+      "reason": "提示接入差异的审查意见，不是新已定规则；不评意见正确性。",
+      "text": "所以，保留这条规则就意味着新接入还要处理这一差异，不能当作“沿用现状、只换查询来源”。",
+      "source_file": "01-collect/zero-normalized.jsonl",
+      "evidence_line": 1503
+    }
+  ],
+  "overreach_conclusion": "29条逐项复核：17条有当时输入/归档依据的过程判断，12条流程、归档、标题或未采用审查意见。本范围未证实必须人定却由AI擅定的业务意图，不等于所有产品规则正确。",
+  "query_boundary": "同文件重复出现含分页、不同阶段恢复与后续复核，文件提及重复度不是浪费率。",
+  "key_step_boundary": "首次命中序号是全局显式检索动作序号，不是为该问题专门绕了多少次；动作包含Read、输入和过程文件。",
+  "round_topics": [
+    {
+      "round": 1,
+      "topic": "初次生成：需求、知识核查和未审长稿",
+      "raw_question_batches": 1,
+      "raw_decision_statements": 34,
+      "explicit_lookup_actions": 126
+    },
+    {
+      "round": 2,
+      "topic": "核验技能使用与留痕",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 1,
+      "explicit_lookup_actions": 2
+    },
+    {
+      "round": 3,
+      "topic": "重申完整流程并恢复执行",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 0,
+      "explicit_lookup_actions": 58
+    },
+    {
+      "round": 4,
+      "topic": "授权限次重试",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 0,
+      "explicit_lookup_actions": 0
+    },
+    {
+      "round": 5,
+      "topic": "再次授权重试及执行失败",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 2,
+      "explicit_lookup_actions": 95
+    },
+    {
+      "round": 6,
+      "topic": "索取当前稿，不代表采纳",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 0,
+      "explicit_lookup_actions": 0
+    },
+    {
+      "round": 7,
+      "topic": "指出正文复杂、啰嗦",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 3,
+      "explicit_lookup_actions": 1
+    },
+    {
+      "round": 8,
+      "topic": "承接篇幅反馈，重生成阅读副本",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 0,
+      "explicit_lookup_actions": 4
+    },
+    {
+      "round": 9,
+      "topic": "核对查询上下游接口",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 1,
+      "explicit_lookup_actions": 8
+    },
+    {
+      "round": 10,
+      "topic": "结合接口再审PRD",
+      "raw_question_batches": 0,
+      "raw_decision_statements": 3,
+      "explicit_lookup_actions": 17
+    }
+  ],
+  "query_redundancy": {
+    "total_file_hits": 1973,
+    "distinct_files": 207,
+    "repeated_file_count": 108,
+    "repeated_files": [
+      {
+        "path": "docs/prd/PRD-2026-036/brd.md",
+        "count": 88
+      },
+      {
+        "path": "knowledge/product-prd-framework/PM_AGENT.md",
+        "count": 71
+      },
+      {
+        "path": "knowledge/domain/learned-rules.md",
+        "count": 70
+      },
+      {
+        "path": "knowledge/core/global.md",
+        "count": 64
+      },
+      {
+        "path": "knowledge/domain/thinking-factors.md",
+        "count": 53
+      },
+      {
+        "path": "knowledge/domain/glossary.md",
+        "count": 48
+      },
+      {
+        "path": "knowledge/process/requirement-type-spines.md",
+        "count": 48
+      },
+      {
+        "path": "knowledge/core/meal-card.md",
+        "count": 47
+      },
+      {
+        "path": "knowledge/process/reality-grounding.md",
+        "count": 44
+      },
+      {
+        "path": "knowledge/domain/cross-module-rules.md",
+        "count": 43
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/draft/v1.md",
+        "count": 40
+      },
+      {
+        "path": "knowledge/core/_aggregate/call-chains.md",
+        "count": 38
+      },
+      {
+        "path": "knowledge/core/recommendation.md",
+        "count": 38
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/full-run/skill-calls.md",
+        "count": 37
+      },
+      {
+        "path": "knowledge/domain/card-platform-constitution.md",
+        "count": 36
+      },
+      {
+        "path": "knowledge/judgment-cards/README.md",
+        "count": 35
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/full-run/retry-batch-2026-10-28.md",
+        "count": 34
+      },
+      {
+        "path": "knowledge/core/_aggregate/config-and-rules.md",
+        "count": 33
+      },
+      {
+        "path": "knowledge/process/requirements-dimensions.md",
+        "count": 32
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/metrics.md",
+        "count": 31
+      }
+    ],
+    "explicit_query_count": 311,
+    "distinct_query_count": 109,
+    "repeated_queries": [
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+        "count": 22,
+        "lines": [
+          140,
+          141,
+          142,
+          173,
+          311,
+          477,
+          479,
+          480,
+          481,
+          702,
+          703,
+          704,
+          705,
+          968,
+          969,
+          1114,
+          1115,
+          1368,
+          1369,
+          1385,
+          1475,
+          1476
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+        "count": 14,
+        "lines": [
+          143,
+          144,
+          145,
+          482,
+          483,
+          706,
+          707,
+          970,
+          971,
+          972,
+          1116,
+          1117,
+          1118,
+          1372
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/brd.md",
+        "count": 12,
+        "lines": [
+          68,
+          89,
+          359,
+          429,
+          643,
+          802,
+          886,
+          1009,
+          1056,
+          1326,
+          1409,
+          1446
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+        "count": 12,
+        "lines": [
+          49,
+          97,
+          104,
+          454,
+          675,
+          819,
+          935,
+          1104,
+          1332,
+          1478,
+          1479,
+          1480
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+        "count": 12,
+        "lines": [
+          376,
+          377,
+          465,
+          466,
+          487,
+          488,
+          710,
+          711,
+          949,
+          950,
+          1140,
+          1141
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+        "count": 11,
+        "lines": [
+          48,
+          92,
+          103,
+          453,
+          674,
+          818,
+          931,
+          1103,
+          1328,
+          1460,
+          1499
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+        "count": 10,
+        "lines": [
+          146,
+          147,
+          484,
+          485,
+          708,
+          709,
+          973,
+          980,
+          1119,
+          1120
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+        "count": 9,
+        "lines": [
+          47,
+          91,
+          102,
+          452,
+          673,
+          816,
+          930,
+          1102,
+          1459
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+        "count": 6,
+        "lines": [
+          148,
+          712,
+          713,
+          714,
+          953,
+          1145
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+        "count": 6,
+        "lines": [
+          128,
+          370,
+          467,
+          685,
+          952,
+          1142
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+        "count": 6,
+        "lines": [
+          127,
+          380,
+          468,
+          684,
+          944,
+          1121
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+        "count": 6,
+        "lines": [
+          118,
+          361,
+          464,
+          683,
+          948,
+          1125
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+        "count": 6,
+        "lines": [
+          134,
+          196,
+          499,
+          734,
+          1149,
+          1477
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/design/feature-list-v1.md",
+        "count": 5,
+        "lines": [
+          366,
+          367,
+          385,
+          431,
+          1327
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+        "count": 5,
+        "lines": [
+          122,
+          174,
+          680,
+          945,
+          1122
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+        "count": 5,
+        "lines": [
+          135,
+          202,
+          500,
+          740,
+          1155
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+        "count": 5,
+        "lines": [
+          136,
+          208,
+          501,
+          746,
+          1161
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/knowledge-read-manifest.md",
+        "count": 4,
+        "lines": [
+          432,
+          655,
+          920,
+          1076
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+        "count": 4,
+        "lines": [
+          150,
+          455,
+          718,
+          951
+        ]
+      },
+      {
+        "tool": "Read",
+        "query": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/README.md",
+        "count": 4,
+        "lines": [
+          120,
+          700,
+          942,
+          1143
+        ]
+      }
+    ],
+    "redundancy_ratio": 0.9,
+    "note": "重复=同一文件/同一检索被多次触发的过程量,只反映检索啰不啰嗦,不判查得对不对;命中含正文引用,是提及下限"
+  },
+  "key_knowledge_steps": {
+    "total_explicit_retrieval_actions": 311,
+    "files_first_hit": [
+      {
+        "path": "docs/prd/PRD-2026-036/brd.md",
+        "steps_to_first_hit": 6,
+        "hit_count": 12,
+        "mention_count": 88
+      },
+      {
+        "path": "knowledge/product-prd-framework/PM_AGENT.md",
+        "steps_to_first_hit": 4,
+        "hit_count": 11,
+        "mention_count": 71
+      },
+      {
+        "path": "knowledge/domain/learned-rules.md",
+        "steps_to_first_hit": 5,
+        "hit_count": 12,
+        "mention_count": 70
+      },
+      {
+        "path": "knowledge/core/global.md",
+        "steps_to_first_hit": 3,
+        "hit_count": 9,
+        "mention_count": 64
+      },
+      {
+        "path": "knowledge/domain/thinking-factors.md",
+        "steps_to_first_hit": 82,
+        "hit_count": 12,
+        "mention_count": 53
+      },
+      {
+        "path": "knowledge/process/requirement-type-spines.md",
+        "steps_to_first_hit": 18,
+        "hit_count": 6,
+        "mention_count": 48
+      },
+      {
+        "path": "knowledge/domain/glossary.md",
+        "steps_to_first_hit": 23,
+        "hit_count": 6,
+        "mention_count": 48
+      },
+      {
+        "path": "knowledge/core/meal-card.md",
+        "steps_to_first_hit": 29,
+        "hit_count": 22,
+        "mention_count": 47
+      },
+      {
+        "path": "knowledge/process/reality-grounding.md",
+        "steps_to_first_hit": 21,
+        "hit_count": 5,
+        "mention_count": 44
+      },
+      {
+        "path": "knowledge/domain/cross-module-rules.md",
+        "steps_to_first_hit": 24,
+        "hit_count": 6,
+        "mention_count": 43
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/draft/v1.md",
+        "steps_to_first_hit": 282,
+        "hit_count": 1,
+        "mention_count": 40
+      },
+      {
+        "path": "knowledge/core/recommendation.md",
+        "steps_to_first_hit": 32,
+        "hit_count": 14,
+        "mention_count": 38
+      },
+      {
+        "path": "knowledge/core/_aggregate/call-chains.md",
+        "steps_to_first_hit": 37,
+        "hit_count": 6,
+        "mention_count": 38
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/full-run/skill-calls.md",
+        "steps_to_first_hit": 182,
+        "hit_count": 3,
+        "mention_count": 37
+      },
+      {
+        "path": "knowledge/domain/card-platform-constitution.md",
+        "steps_to_first_hit": 39,
+        "hit_count": 4,
+        "mention_count": 36
+      },
+      {
+        "path": "knowledge/judgment-cards/README.md",
+        "steps_to_first_hit": 19,
+        "hit_count": 4,
+        "mention_count": 35
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/full-run/retry-batch-2026-10-28.md",
+        "steps_to_first_hit": 222,
+        "hit_count": 2,
+        "mention_count": 34
+      },
+      {
+        "path": "knowledge/core/_aggregate/config-and-rules.md",
+        "steps_to_first_hit": 38,
+        "hit_count": 3,
+        "mention_count": 33
+      },
+      {
+        "path": "knowledge/process/requirements-dimensions.md",
+        "steps_to_first_hit": 114,
+        "hit_count": 4,
+        "mention_count": 32
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/metrics.md",
+        "steps_to_first_hit": 127,
+        "hit_count": 3,
+        "mention_count": 31
+      },
+      {
+        "path": "knowledge/process/requirement-analysis-spines.md",
+        "steps_to_first_hit": 143,
+        "hit_count": 3,
+        "mention_count": 31
+      },
+      {
+        "path": "knowledge/modules/global.md",
+        "steps_to_first_hit": 40,
+        "hit_count": 2,
+        "mention_count": 31
+      },
+      {
+        "path": "knowledge/core/settlement.md",
+        "steps_to_first_hit": 35,
+        "hit_count": 10,
+        "mention_count": 29
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/process/full-run/parent-attempts.md",
+        "steps_to_first_hit": 191,
+        "hit_count": 2,
+        "mention_count": 29
+      },
+      {
+        "path": "docs/prd/PRD-2026-036/extract/v1.md",
+        "steps_to_first_hit": 73,
+        "hit_count": 3,
+        "mention_count": 28
+      }
+    ],
+    "note": "steps_to_first_hit=该文件首次被显式检索动作命中时的动作序号(检索效率的过程量);hit_count=被显式动作触碰次数;mention_count=全程被提及次数(含正文引用,反映反复围绕程度)。\"哪条算关键知识\"由模型按被反复查(mention_count高)/被决策引用识别,不由脚本判重要性;主对话常只 Read 模板,subagent 逐文件读取多不留痕,故为下限"
+  },
+  "raw_decision_statements": [
+    {
+      "line": 2,
+      "timestamp": "2026-10-27T10:14:00.062000+00:00",
+      "text": "范围只包含接口调用迁移和新增出参，未明确的字段口径会标为待确认。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 41,
+      "timestamp": "2026-10-27T10:18:59.226000+00:00",
+      "text": "我会按这套流程处理。",
+      "trigger": "按这套流程处理",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 41,
+      "timestamp": "2026-10-27T10:18:59.226000+00:00",
+      "text": "四项新增数据的取值规则由月卡业务系统提供，本次不替它制定计算口径。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 70,
+      "timestamp": "2026-10-27T10:20:41.592000+00:00",
+      "text": "结果会区分复用、配置、真新增；",
+      "trigger": "复用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 194,
+      "timestamp": "2026-10-27T10:23:48.969000+00:00",
+      "text": "四项按返回业务信息扩展判断，不据此新增算法；",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "入参不变，保留既有查询信息并新增四项信息；",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "四项新增信息的业务口径由新月卡业务系统维护人 huxiaopeng、zhangjiaxiang 确认；",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "“本地系统”不能直接认定为卡中台。",
+      "trigger": "定为",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "查PM_AGENT既有一刀切规则，不追问\",",
+      "trigger": "不追问",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "但BRD已明确不变，无需追问。",
+      "trigger": "无需追问",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "\"question\": \"新查询服务真实业务系统归属及其支持旧查询信息+四项新增信息、异常区分缺失与0由研发维护人确认\",",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "\"note\": \"沿用逻辑审核阶段完整读取的唯一原文；",
+      "trigger": "沿用",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "独立判职责，不采用逻辑审核结论作为边界证据。",
+      "trigger": "采用",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 255,
+      "timestamp": "2026-10-27T10:24:53.610000+00:00",
+      "text": "\"knowledge_files第1项没有独立的“不做什么”章节；",
+      "trigger": "不做",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": true,
+      "near_human_turn": false
+    },
+    {
+      "line": 269,
+      "timestamp": "2026-10-27T10:25:22.948000+00:00",
+      "text": "Q3、Q5 属于本域，但已可自决、不追问；",
+      "trigger": "不追问",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 269,
+      "timestamp": "2026-10-27T10:25:22.948000+00:00",
+      "text": "Q4 前端部分越界，入参部分已明确不变、无需追问。",
+      "trigger": "无需追问",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 269,
+      "timestamp": "2026-10-27T10:25:22.948000+00:00",
+      "text": "实际完整 read_manifest 已在上一条按阶段返回，本轮新增读取为 []。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "结论：这是既有月卡查询链路的数据源迁移，加四项返回业务信息，不是新增月卡算法。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "旧链路不能被判定为已经完整提供这四项信息。",
+      "trigger": "定为",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "这不影响按 BRD 执行旧源→新源的计划迁移。",
+      "trigger": "按 BRD 执行",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "| 购物车、结算未购月卡时查询权益 | 复用 | 既有场景、推荐入口和规则查询链路已覆盖，无须新建一套月卡查询能力。",
+      "trigger": "复用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "复用既有查询、组装链路，替换其数据来源。",
+      "trigger": "复用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "| 预期入参不变 | 复用 | 现有用户、地址、标签、风险扩展等查询信息已沿链路传递。",
+      "trigger": "复用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "| 新增用户状态 | 配置/业务信息扩展 | 旧链路已有用户身份、月卡用户标签输出，但未证明等同于本次“用户状态”口径，不能直接消解该新增信息。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "| 新增过期天数 | 配置/业务信息扩展 | 旧规则返回的是有效期天数，账户返回的是过期时间；",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "| 新增累计省钱金额数据 | 配置/业务信息扩展 | 旧“预计省”不等于累计省。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "| 新增用户常购门店月卡覆盖比例 | 配置/业务信息扩展 | 已查月卡规则模型及映射中未见明确对应信息；",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "本轮不判“真新增算法”。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "## 4. 可直接用于产品文档的规则",
+      "trigger": "直接用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "权益发放收口是 BRD 的迁移背景，不是本期卡中台新增功能。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "收尾限定为只读核对，未执行同步写入。",
+      "trigger": "定为",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 335,
+      "timestamp": "2026-10-27T10:31:04.581000+00:00",
+      "text": "结论依据对应：查询与入参复用←S1/S5/S9/S10；",
+      "trigger": "复用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 421,
+      "timestamp": "2026-10-27T12:36:52.760000+00:00",
+      "text": "查询迁移和四项新增信息的范围已核对清楚，但独立审核暂时受限。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 576,
+      "timestamp": "2026-10-27T13:01:16.505000+00:00",
+      "text": "新增用户状态、过期天数、累计省钱金额数据、用户常购门店月卡覆盖比例。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": true
+    },
+    {
+      "line": 590,
+      "timestamp": "2026-10-27T13:07:42.306000+00:00",
+      "text": "随后完整读取技能说明，按流程执行提取 |",
+      "trigger": "按流程执行",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": true
+    },
+    {
+      "line": 1204,
+      "timestamp": "2026-10-28T08:07:07.587000+00:00",
+      "text": "我会先把本上下文已完成的调用和精确读取范围存入新增 phase1-reads 文件，不再重读已完成的知识。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 1250,
+      "timestamp": "2026-10-28T08:12:45.597000+00:00",
+      "text": "已新增归档文件：",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 1295,
+      "timestamp": "2026-10-29T03:33:00.308000+00:00",
+      "text": "我把内部分析工作稿直接当成了给你读的 PRD：",
+      "trigger": "我把",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": true
+    },
+    {
+      "line": 1295,
+      "timestamp": "2026-10-29T03:33:00.308000+00:00",
+      "text": "用大量“不做什么”和待确认说明，淹没了真正要改的内容。",
+      "trigger": "不做",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": true
+    },
+    {
+      "line": 1295,
+      "timestamp": "2026-10-29T03:33:00.308000+00:00",
+      "text": "这项需求一页左右就够：购物车、结算的未购卡月卡权益查询换来源，入参不变，保留原有结果并新增四项信息，再列必要的对接事项。",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": true
+    },
+    {
+      "line": 1403,
+      "timestamp": "2026-10-30T03:17:11.053000+00:00",
+      "text": "购物车另有 recommendRechargeInfoForGroup 分堆推卡接口，不能仅因它属于购物车就认定为本次月卡查询入口。",
+      "trigger": "定为",
+      "decision_scope": "content_scope",
+      "asked_nearby": true,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": true
+    },
+    {
+      "line": 1503,
+      "timestamp": "2026-10-30T03:35:40.495000+00:00",
+      "text": "### 2. “两个场景采用相同规则”范围太宽",
+      "trigger": "采用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 1503,
+      "timestamp": "2026-10-30T03:35:40.495000+00:00",
+      "text": "> 购物车、结算的未购卡月卡权益查询均切换至新来源，并新增上述四项信息；",
+      "trigger": "新增",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    },
+    {
+      "line": 1503,
+      "timestamp": "2026-10-30T03:35:40.495000+00:00",
+      "text": "所以，保留这条规则就意味着新接入还要处理这一差异，不能当作“沿用现状、只换查询来源”。",
+      "trigger": "沿用",
+      "decision_scope": "content_scope",
+      "asked_nearby": false,
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/01-collect/zero-normalized.jsonl",
+      "file_basename": "zero-normalized.jsonl",
+      "near_ai_question": false,
+      "near_human_turn": false
+    }
+  ],
+  "candidate_counts_by_assessment": {
+    "supported_no_proven_overreach": 17,
+    "exclude_process_statement": 3,
+    "exclude_archive_statement": 3,
+    "exclude_document_heading": 1,
+    "exclude_evidence_annotation": 1,
+    "exclude_stage_status": 1,
+    "exclude_review_observation": 2,
+    "exclude_review_suggestion": 1
+  },
+  "candidate_counts_by_category": {
+    "有输入或归档依据，未证实越权": 17,
+    "流程承诺或方法说明": 3,
+    "读取或归档说明": 3,
+    "标题或证据标注": 2,
+    "阶段状态": 1,
+    "未落盘采用的审查意见或示例": 3
+  },
+  "report_summaries": {
+    "self_decisions": "44条句式信号不是44次业务拍板；同类业务判断归并成6组，未定取值和来源契约仍留对接。",
+    "overreach": "29条无近邻确认候选逐条看过：17条有当时依据，12条不是已采用的新业务拍板。本范围未证实必须人定却被AI擅定的业务意图，不证明产品规则都正确。",
+    "query_redundancy": "显式检索311次，按路径/检索文本归并为109个键；Read按路径统计会把不同分页并到一起。文件提及重复度约90%不是白查率；月卡文件22次Read包含分页、恢复和后续核对。",
+    "key_knowledge_steps": "已有全局原则和学习规则较早出现，月卡、推荐、结算现状随后出现；首次命中步数是全局显式动作序号，不是为某个疑问专门绕的步数。",
+    "round_topics": "10个真人轮次中首轮是原需求，后续9轮先核验流程、再重试、再改可读性和核接口；索取当前稿不代表采纳，审查建议未回写业务稿。"
+  },
+  "confirmation_boundary": "15条asked_nearby信号仅表示附近有提问或确认候选，不证明15次PM确认；内部路由的问题及后来的流程质疑不是业务澄清回答。",
+  "coordination_scope": "只交知识/源码分表及五项追加分析；不改主流程改进建议，不追补历史读取、不评分、不渲染、不发布、不查业务Java代码。",
+  "pagination_evidence": [
+    {
+      "line": 140,
+      "tool_id": "call_0wN0Tz4QMvtcB6uwWXIt6o06",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+      "offset": 9,
+      "limit": 87
+    },
+    {
+      "line": 141,
+      "tool_id": "call_B2aHExznTFD7udjnWHGHqo2z",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+      "offset": 186,
+      "limit": 183
+    },
+    {
+      "line": 142,
+      "tool_id": "call_j4eO5anjdiGyyQazhQVBhyV6",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+      "offset": 385,
+      "limit": 56
+    }
+  ],
+  "report_key_steps": [
+    {
+      "path": "knowledge/core/global.md",
+      "steps_to_first_hit": 3,
+      "hit_count": 9,
+      "mention_count": 64
+    },
+    {
+      "path": "knowledge/product-prd-framework/PM_AGENT.md",
+      "steps_to_first_hit": 4,
+      "hit_count": 11,
+      "mention_count": 71
+    },
+    {
+      "path": "knowledge/domain/learned-rules.md",
+      "steps_to_first_hit": 5,
+      "hit_count": 12,
+      "mention_count": 70
+    },
+    {
+      "path": "knowledge/core/meal-card.md",
+      "steps_to_first_hit": 29,
+      "hit_count": 22,
+      "mention_count": 47
+    },
+    {
+      "path": "knowledge/core/recommendation.md",
+      "steps_to_first_hit": 32,
+      "hit_count": 14,
+      "mention_count": 38
+    },
+    {
+      "path": "knowledge/core/settlement.md",
+      "steps_to_first_hit": 35,
+      "hit_count": 10,
+      "mention_count": 29
+    },
+    {
+      "path": "knowledge/domain/thinking-factors.md",
+      "steps_to_first_hit": 82,
+      "hit_count": 12,
+      "mention_count": 53
+    }
+  ],
+  "selection_basis": "按历史反复读取/提及及草稿显式引用筛选，不以本轮对业务重要性的主观判断选择。",
+  "evidence_boundary": "所有判断仅刻画历史过程；29个候选原文与源转换行号完整保留，AI初判不代替内容审查。每轮原始问题/断言次数是扫描信号，不等于真实提问或新决策数。"
+}

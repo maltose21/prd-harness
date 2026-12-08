@@ -1,0 +1,59 @@
+[
+  {
+    "version": "baseline",
+    "target": "改动前当前工作树隔离副本（含既有未提交改动，不是 Git HEAD）",
+    "suites": 40,
+    "passed_suites": 38,
+    "failed_suites": 2,
+    "failed_assertions": 12,
+    "failures": [
+      { "suite": "Wave 1: Plugin assets", "assertion": "workspace contains no macOS metadata files" },
+      { "suite": "Wave 1: Plugin assets", "assertion": "workspace contains no local cache/log/temp artifacts" },
+      { "suite": "Wave 1: Plugin assets", "assertion": "workspace avoids unprofessional session aliases" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "repo files do not expose developer-local home paths" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "repo files do not expose developer-local project paths" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "repo files do not expose developer git identity" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "each workflow derives paths from process.cwd" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "embedded-KB workflows declare frozen snapshot boundary" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "agentic workflows declare read-only advisory boundary" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "workflow prompts forbid direct knowledge writes" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "workflow findings route through owning commands" },
+      { "suite": "Wave 1: Workflow portability", "assertion": "LangGraph migration plan reflects current phase-0 baseline" }
+    ],
+    "log": "/tmp/realprd-opt-20261119-r2/baseline-r2.log"
+  },
+  {
+    "version": "after-run-1",
+    "target": "本轮 4 条规则改动后的隔离副本",
+    "suites": 40,
+    "passed_suites": 37,
+    "failed_suites": 3,
+    "failed_assertions": 13,
+    "new_vs_baseline": [
+      { "suite": "Wave 1: PRD type structure", "assertion": "consume dedupe identity without repeat outcome warns", "verdict": "偶发；改动前副本/改动后副本/当前工作树三处单跑该套件均 34 通过 0 失败，复跑全量未复现；断言对象为 TMP_DIR 下 v18 fixture，与本轮修改文件无读取关系；不计为本轮引入，也未放宽断言" }
+    ],
+    "log": "/tmp/realprd-opt-20261119-r2/after-r2.log"
+  },
+  {
+    "version": "after-run-2",
+    "target": "同一改动后副本复跑",
+    "suites": 40,
+    "passed_suites": 38,
+    "failed_suites": 2,
+    "failed_assertions": 12,
+    "identical_to_baseline_failures": true,
+    "log": "/tmp/realprd-opt-20261119-r2/after-r2-run2.log"
+  },
+  {
+    "targeted_runs_on_working_tree": [
+      { "suite": "tests/test-prd-focused-writing.sh", "result": "23 passed, 0 failed（新增 5 条断言）" },
+      { "suite": "tests/test-template-consistency.sh", "result": "39 passed, 0 failed" },
+      { "suite": "tests/test-question-routing-rules.sh", "result": "12 passed, 0 failed" },
+      { "suite": "tests/test-thinking-factor-rules.sh", "result": "27 passed, 0 failed" },
+      { "suite": "tests/test-validate-prd-type-structure.sh", "result": "34 passed, 0 failed（三处单跑一致）" }
+    ]
+  },
+  {
+    "boundary": "以上仅为静态规则与机械回归结果。本轮未执行新旧规则各生成一份真实 PRD 的行为对比，不能据此判定生成质量已提升；剩余 12 条失败断言为既有工作区卫生与历史 workflow 问题，不在本轮授权范围。"
+  }
+]

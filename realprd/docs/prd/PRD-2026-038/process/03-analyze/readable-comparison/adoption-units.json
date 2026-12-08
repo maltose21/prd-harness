@@ -1,0 +1,258 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/initial-readable-prd.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/PRD-卡中台-简洁初稿.md",
+  "unit_count": 40,
+  "excluded_non_content_count": 2,
+  "comparison_scale": {
+    "initial_units": 40,
+    "final_units": 26,
+    "initial_bytes": 2864,
+    "final_bytes": 1758,
+    "unit_count_ratio": 0.65,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 外卖 APP 1分钱月卡即买即用 — 卡中台 PRD",
+      "verbatim": true,
+      "final_location": "终版第1行"
+    },
+    {
+      "id": "U002",
+      "snippet": "版本：V0.1 初稿｜日期：2026-10-29｜卡中台产品：崔兆明",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "BRD：[外卖APP 1分钱月卡即买即用链路](https://joyspace.jd.com/pages/KddHVEdC7…",
+      "verbatim": true,
+      "final_location": "终版第5行"
+    },
+    {
+      "id": "U004",
+      "snippet": "## 1. 背景",
+      "verbatim": true,
+      "final_location": "终版第7行"
+    },
+    {
+      "id": "U005",
+      "snippet": "外卖 APP 已支持新用户1分钱买月卡。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "本次将即买即用接入门详、结算下单场景，卡中台配合月卡 SOA 识别外卖 APP 来源，获得对应月卡权益。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "## 2. 卡中台改动",
+      "verbatim": true,
+      "final_location": "终版第11行"
+    },
+    {
+      "id": "U008",
+      "snippet": "**购物车、结算请求月卡权益时，卡中台将调用方带入的以下信息传给月卡 SOA：**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "| 信息 | 取值 |",
+      "verbatim": true,
+      "final_location": "终版第15行"
+    },
+    {
+      "id": "U010",
+      "snippet": "| 外卖 APP 应用标识 | 取调用方外卖 APP 网关参数；生产值联调核对 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "| 月卡访问来源 | 字符串“5”，按 BRD 截图接入 |",
+      "verbatim": true,
+      "final_location": "终版第18行"
+    },
+    {
+      "id": "U012",
+      "snippet": "两项通过客户端信息携带，不只传到卡中台，还要传到月卡 SOA。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "| 场景 | 处理 |",
+      "verbatim": true,
+      "final_location": "终版第20行"
+    },
+    {
+      "id": "U014",
+      "snippet": "| 购物车请求月卡权益 | 带上述信息查询月卡 SOA，结果按原链路返回，供门详使用 |",
+      "verbatim": true,
+      "final_location": "终版第22行"
+    },
+    {
+      "id": "U015",
+      "snippet": "| 结算请求月卡权益 | 带同一应用标识、访问来源查询月卡 SOA，结果返回结算 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "卡中台不新增“外卖 APP 新客 + 月卡新客”判断，不自行改月卡商品或价格；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "这些以月卡 SOA 返回为准。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "其他渠道不套用来源“5”。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "未带齐来源信息时由调用方补齐，不把未知渠道默认成外卖 APP；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "本次不新增查询失败时的兜底月卡。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "## 3. 依赖",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "- **购物车、结算调用方**：确保两入口正确传入应用标识和月卡访问来源。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "- **月卡 SOA**：双新人识别、渠道隔离、目标月卡商品/价格/命中身份下发，并确认来源取值。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "- 门详、结算前台：入口、勾选和“新客专享”文案，不在本文设计。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "- 结算页中台：提单记录 SOA 下发的命中身份，不是卡中台本次改动。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "## 4. 验收",
+      "verbatim": true,
+      "final_location": "终版第32行"
+    },
+    {
+      "id": "U027",
+      "snippet": "1. 外卖 APP 的购物车、结算两入口，月卡 SOA 都能收到正确应用标识及字符串“5”。",
+      "verbatim": true,
+      "final_location": "终版第34行"
+    },
+    {
+      "id": "U028",
+      "snippet": "2. 联调双新、非双新用户：返回的月卡商品、价格与 SOA 结果一致；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "卡中台不强制补1分钱月卡。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "3. 其他渠道未被新增外卖 APP 专属来源，原月卡链路不受影响。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "4. 来源缺失、无目标月卡或查询失败时，不伪造外卖 APP 来源或1分钱商品；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "返回处理与现有查询约定一致。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "## 5. 联调待确认",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "- 核对生产应用标识、来源“5”的分配口径及两入口现网是否已经完整透传。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "已支持则仅联调，未支持才补齐；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "本地代码快照不能代表现网。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "- 确认最终联调、上线日期：BRD 的10月14日、11月24日及模块表中的1208/1124不一致。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "> 说明：已核对 BRD 正文、全部图片和本地代码。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "独立审查受限流影响尚未完成，本稿不是已通过评审的终版。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "原始字段与截图取值见[对接依据](../process/evidence.md#2-截图提供的传参契约)。",
+      "verbatim": true,
+      "final_location": "终版第41行"
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这次京豆 PRD 是怎么做出来的 — 自营秒送 XML 架构升级适配</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fffefa;--ink:#202b2b;--muted:#606d69;--line:#dce1da;--accent:#11665d;--accent-soft:#eaf3ee;--good:#226e52;--warn:#9a601c;--bad:#a34739;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{max-width:1120px;margin:auto;padding:56px 40px 90px;min-width:0}header.rpt{padding:0 0 32px;border-bottom:3px solid var(--accent);margin:0 0 22px;position:relative}.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:0 0 22px}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}header.rpt h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;letter-spacing:-.045em;font-weight:750;margin:0;max-width:980px}.report-subject{display:block;font-size:20px;line-height:1.6;letter-spacing:0;font-weight:500;color:var(--muted);margin-top:12px}.sub{font-size:13px;color:var(--muted);margin:18px 0 0;max-width:88ch}.sub:empty{display:none}.toc{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:0 0 26px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.toc a{flex:0 0 auto;display:block;padding:6px 13px;text-decoration:none;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.toc a:hover,.toc a:focus-visible{background:var(--accent-soft);color:var(--accent)}.tldr{margin:24px 0 36px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-size:15px}.tldr::before{content:"阅读摘要";display:block;font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.12em;margin-bottom:16px}.tldr>h2{font-size:17px;margin:0 0 14px;border:0;padding:0}.tldr p{margin:8px 0}.tldr ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.tldr li{margin:0;padding:0;line-height:1.85;font-size:14px}.tldr li>b:first-child{display:block;font-size:13px;font-weight:750;color:var(--accent);margin-bottom:5px}.tldr b{font-weight:700}.report-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:24px 0;min-width:0}.report-section>h2:first-child{margin-top:0}.report-section.metrics-section{padding:28px 0 0;background:none;border:0}.report-section.metrics-section>h2,.report-section.metrics-section>h3{padding-left:0}.report-section.metrics-section>blockquote,.report-section.metrics-section>p{margin-left:0;margin-right:0}h2{font-size:22px;font-weight:750;line-height:1.55;letter-spacing:-.025em;margin:40px 0 22px;padding-bottom:15px;border-bottom:1px solid var(--line);scroll-margin-top:90px}h3{font-size:17px;font-weight:700;line-height:1.65;margin:30px 0 14px;color:var(--ink)}h4{font-size:16px;margin:24px 0 12px}p{margin:12px 0;overflow-wrap:anywhere}b,strong{font-weight:700}ul,ol{padding-left:22px;margin:12px 0}li{margin:8px 0}li::marker{color:var(--accent)}blockquote{background:var(--accent-soft);border-left:3px solid #97bdb0;border-radius:0 9px 9px 0;margin:20px 0;padding:16px 20px;color:#425f56;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.why{color:var(--muted);font-size:14px}.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;min-width:0;scrollbar-width:thin}table{width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;background:var(--card)}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;overflow-wrap:anywhere}th{font-size:11px;font-weight:700;color:var(--muted);background:#f1f3ee;white-space:nowrap;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f0f5ef}td:first-child{font-weight:550}table[data-columns="5"]{min-width:760px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1050px}td.net-big{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums}.metrics-scroll{overflow:visible;border:0;border-radius:0;background:none}.metrics-table{display:block;background:transparent}.metrics-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.metrics-table tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metrics-table tr.metric{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;gap:12px}.metrics-table tr.metric:nth-child(-n+2),.metrics-table tr.metric.adoption{grid-column:span 2}.metrics-table tr.metric.adoption{background:var(--accent-soft);border-color:#c4d9ce}.metrics-table td{display:block;border:0;padding:0;min-width:0}.metric-label{font-size:12px;color:var(--muted);font-weight:650!important;line-height:1.6}.metric-label::before{content:attr(data-index);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:inline-block;font-size:10px;color:#798c80;margin-right:9px;vertical-align:middle}.metric-value{font-size:30px;font-weight:750;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:23px;line-height:1.6;letter-spacing:-.025em}.metric.adoption .metric-value{font-size:42px;color:var(--accent)}.metric-secondary{display:block;font-size:13px;font-weight:500;line-height:1.8;color:var(--muted);letter-spacing:0;margin-top:5px}.metric-note{font-size:11px;line-height:1.85;color:var(--muted);font-weight:400!important;margin-top:auto;padding-top:10px!important;border-top:1px solid var(--line)!important}.metric.adoption .metric-note{border-color:#c4d9ce!important}.recommendation{position:relative;margin:18px 0;padding:22px 24px;border:1px solid var(--line);border-left:3px solid #89afa0;border-radius:0 12px 12px 0;background:#fbfcf8;line-height:1.95;font-size:14px}.recommendation:first-of-type{border-left-color:var(--accent);background:var(--accent-soft)}.recommendation p:first-child{margin-top:0}.recommendation p:last-child{margin-bottom:0}.recommendation>p>b:only-child{font-size:17px;line-height:1.65;display:block}.recommendation ul{list-style:none;padding:0;margin:14px 0 0}.recommendation li{padding:10px 0;margin:0;border-top:1px solid var(--line)}.recommendation li:first-child{border-top:0}.recommendation li b{color:var(--accent)}.item{padding:20px 24px;margin:16px 0;background:#fbfcf8;border:1px solid var(--line);border-radius:12px}.item h3{margin:0 0 10px}.chip{display:inline-block;font-size:11px;font-weight:650;line-height:1.5;padding:3px 8px;border-radius:5px;vertical-align:middle;margin-left:5px}.c-input,.c-good{background:var(--accent-soft);color:var(--accent)}.c-me{background:#f6eae4;color:var(--bad)}.c-warn{background:#f8efd9;color:var(--warn)}.c-minor{background:#eef0eb;color:var(--muted)}code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#eef1eb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:20px 0;background:#f0f3ec;color:#3c5148;padding:24px;border:1px solid var(--line);border-radius:10px;font:12px/1.9 ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}.fold{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fafbf6}.fold summary{cursor:pointer;padding:14px 18px;font-size:12px;font-weight:650;color:var(--muted)}.fold[open] summary{border-bottom:1px solid var(--line)}.fold>ul{padding:8px 24px 14px 38px;font-size:13px}.fold>pre{border:0;margin:0;padding:20px}.fold summary:hover{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}.report-section>hr:last-child{display:none}.hl{color:var(--accent);font-weight:700}.big{display:flex;flex-wrap:wrap;gap:14px}.stat{flex:1;padding:20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px}.stat .n{font-size:30px;font-weight:750}.stat .lbl{font-size:13px;color:var(--muted)}.toplink{font-size:12px;color:var(--muted);display:block;text-align:right}footer.rpt{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+@media(min-width:1500px){.wrap{transform:translateX(80px)}.toc{position:fixed;left:calc(50% - 740px);top:90px;width:180px;max-height:calc(100vh - 160px);display:flex;flex-direction:column;border:0;padding:0 14px 0 0;margin:0;border-right:1px solid var(--line);background:transparent;overflow-y:auto;overflow-x:hidden}.toc::before{content:"本页导航";font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted);padding:0 13px 14px}.toc a{white-space:normal;flex:none;padding:9px 13px}}
+@media(max-width:760px){.wrap{padding:30px 18px 56px}header.rpt{padding-bottom:24px}.eyebrow{margin-bottom:14px}header.rpt h1{font-size:30px}.report-subject{font-size:16px}.toc{margin-bottom:18px}.tldr{padding:20px}.tldr ul{grid-template-columns:1fr;gap:18px}.report-section{padding:22px 20px;margin:20px 0}h2{font-size:20px}h3{font-size:16px}.metrics-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics-table tr.metric:nth-child(-n+2){grid-column:span 2}.metrics-table tr.metric.adoption{grid-column:span 1}.metrics-table tr.metric{padding:17px}.metric-value{font-size:28px}.metric.adoption .metric-value{font-size:34px}.metric-label{font-size:11px}.metric-note{font-size:11px}.recommendation{padding:18px}th,td{padding:11px 12px}table:not(.metrics-table){min-width:540px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1000px}pre{padding:16px;font-size:11px}.sub{font-size:12px}footer.rpt{flex-direction:column;gap:3px}}
+@media(max-width:380px){.metric.adoption .metric-value{font-size:29px}.metrics-table tr.metric{padding:14px}.wrap{padding-left:14px;padding-right:14px}.metric-label::before{margin-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;color:#202b2b;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0;transform:none}.toc{display:none}header.rpt{margin-bottom:16px;padding-bottom:18px}header.rpt h1{font-size:25pt}.eyebrow{margin-bottom:10px}.sub{font-size:9pt}.tldr{padding:14px;margin:14px 0;font-size:10pt}.tldr ul{grid-template-columns:1fr 1fr;gap:12px}.tldr li{font-size:9pt}.report-section{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;margin:18px 0;break-inside:auto}h2{font-size:16pt;break-after:avoid;margin-bottom:12px}h3{font-size:12pt;break-after:avoid}.metrics-table tbody{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metrics-table tr.metric{padding:12px;break-inside:avoid}.metric-value{font-size:22pt}.metric.adoption .metric-value{font-size:28pt}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:14pt}.metric-label,.metric-note{font-size:8pt}.scroll{overflow:visible;break-inside:auto}table,table:not(.metrics-table),table[data-columns]{min-width:0;width:100%;font-size:8pt;table-layout:fixed}th,td{padding:6px;white-space:normal}tr{break-inside:avoid}thead{display:table-header-group}.recommendation{break-inside:auto;padding:14px;font-size:9pt}.fold{break-inside:auto}.fold::details-content{content-visibility:visible;height:auto}.fold:not([open])>*:not(summary){display:block}.fold>ul{display:block}.fold summary{font-size:9pt}pre{font-size:8pt;white-space:pre-wrap;overflow:visible}footer.rpt{font-size:8pt}}
+</style>
+</head><body>
+<main class="wrap">
+<header class="rpt"><div class="eyebrow">PRD · 生成复盘</div><h1>这次京豆 PRD 是怎么做出来的<span class="report-subject"> — 自营秒送 XML 架构升级适配</span></h1><div class="sub">需求：自营秒送的订单 XML 从组套升级为单品结构，京豆要跟着改取数方式，产出京豆部分的 PRD，并允许用本地 jdknowledge 项目跑流程。 走了 5 步：提取 → 方案 → 撰写 → 审查 → 交付（全部为读说明书手写，未走自动化 skill 工具）。</div></header>
+<nav class="toc">
+<a href="#一句话总结">一句话总结</a>
+<a href="#先讲人话">术语说明</a>
+<a href="#一、提效事实：先看过程数据">过程数据</a>
+<a href="#最初需求哪些说清了、哪些没有">初始输入</a>
+<a href="#互动决策路径：我为什么问、该不该问、问完方案怎么变">互动决策</a>
+<a href="#提问后方案：问完之后我实际做成了什么">方案落点</a>
+<a href="#纠错补充盘点（纠偏-4-轮-+-相关补充）">纠错盘点</a>
+<a href="#这次实际怎么走的（生成流程）">生成路径</a>
+<a href="#查了哪些知识库">知识查询</a>
+<a href="#耗时与消耗">耗时明细</a>
+<a href="#hooks-与-memory-效果">自动检查</a>
+<a href="#这份报告没算进去的（数据边界：哪些数拿不到不准，没参与打分）">数据边界</a>
+<a href="#下次怎么少走弯路（报告主体）">改进建议</a>
+<a href="#提效参考：过程扣分">提效参考</a>
+</nav>
+<div class="tldr">
+<h2 id="一句话总结">一句话总结</h2>
+<p>活跃耗时约 5.2 小时（日历横跨 7 天多，中间大量隔夜和上下文压缩），实质对话 15 次，你纠偏了 4 次、零次澄清、11 次其他互动。终版对初稿的文本采纳率 6.8%、语义采纳率 39.7%——低文本率主要因为初稿是带来源表的工作稿、终版是剥离来源的交付版，不是内容全废。最大的返工点是：主 PRD 里已有的识别条件、取数节点和范围边界没有一次写全，被你逐项追问才补齐。</p>
+</div>
+<hr>
+<section class="report-section">
+<h2 id="先讲人话">先讲人话</h2>
+<p>这次是京东自营秒送（即时零售）订单的商品数据结构在升级：原来一个订单用“组套 XML”表达商品，现在改成“单品结构”，每个商品单独一个节点。对京豆来说只关心三件事：流水上记哪个商品、计费按哪个商品算、以及怎么认出这是新结构。里面几个词翻译一下：</p>
+<ul>
+<li><b>O2O 销品</b>：秒送实际卖给用户的商品，返豆流水上记的是它。</li>
+<li><b>B2C 供品 / 销品</b>：底层库存侧的商品，计费要按“供品”算，不能拿错成“销品”。</li>
+<li><b>一品多供 / 供销一体 / 供销分离</b>：一个销售品背后可以对应多个供货品；供货和销售是同一个商品叫一体，分开叫分离。</li>
+<li><b>checkOutTags / zyO2OSingle</b>：订单里的一个标记字段，用来认出“这是新结构”。</li>
+</ul>
+<hr>
+</section>
+<section class="report-section metrics-section">
+<h2 id="一、提效事实：先看过程数据">一、提效事实：先看过程数据</h2>
+<div class="scroll metrics-scroll"><table class="metrics-table" data-columns="3">
+<thead><tr>
+<th>指标</th>
+<th>数值</th>
+<th>怎么读 / 取数边界</th>
+</tr></thead><tbody>
+<tr class="metric" data-index="01">
+<td class="metric-label" data-index="01">耗时</td>
+<td class="metric-value"><b>活跃约 5.2 小时<span class="metric-secondary">（日历跨度约 172.6 小时）</span></b></td>
+<td class="metric-note">活跃=间隔≤30 分钟连块累加的估算，共 9 个活跃块；跨度含 7 天多的隔夜与上下文压缩，不是工作时长</td>
+</tr>
+<tr class="metric" data-index="02">
+<td class="metric-label" data-index="02">token 消耗</td>
+<td class="metric-value"><b>未缓存输入 4.0 万 <span class="metric-secondary">/ 输出 50.8 万</span></b></td>
+<td class="metric-note">另计缓存读 4548 万、缓存写 398 万、思考 23 万；输入处理量合计约 4951 万，非费用或全部新增；后台子助手缺口未计</td>
+</tr>
+<tr class="metric" data-index="03">
+<td class="metric-label" data-index="03">对话次数</td>
+<td class="metric-value"><b>15</b></td>
+<td class="metric-note">总=纠偏+澄清+其他；排除首条需求、2 次上下文压缩摘要、1 次自动重试</td>
+</tr>
+<tr class="metric" data-index="04">
+<td class="metric-label" data-index="04">纠错次数</td>
+<td class="metric-value"><b>4</b></td>
+<td class="metric-note">你纠正 AI 错误的回合：范围写多、两次表达绕、计费字段认知错</td>
+</tr>
+<tr class="metric" data-index="05">
+<td class="metric-label" data-index="05">澄清次数</td>
+<td class="metric-value"><b>0</b></td>
+<td class="metric-note">AI 因输入缺而问、你答的回合为 0（本次 AI 没弹窗提问）</td>
+</tr>
+<tr class="metric" data-index="06">
+<td class="metric-label" data-index="06">其他对话次数</td>
+<td class="metric-value"><b>11</b></td>
+<td class="metric-note">放行/拍板/补材料/追问；其中 7 次是“继续”无信息量放行</td>
+</tr>
+<tr class="metric adoption" data-index="07">
+<td class="metric-label" data-index="07">文本终版/初版采纳率</td>
+<td class="metric-value"><b>6.8%（5/73）</b></td>
+<td class="metric-note">初版 73 个内容单元作分母（剔除 4 条纯排版/标注），逐字保留 5 条；跨层比较（工作稿→交付版），剥离来源表是低值主因</td>
+</tr>
+<tr class="metric adoption" data-index="08">
+<td class="metric-label" data-index="08">语义采纳率</td>
+<td class="metric-value"><b>39.7%（29/73）</b></td>
+<td class="metric-note">同一分母，逐字+换说法但原义仍在；实质改变 10 条不计入，含模型逐条判断</td>
+</tr>
+</tbody></table></div>
+<p>两率口径 v2，分母为初版有效内容单元。文本率低是因为初稿带 Claim Ledger 来源表和“详见 C0xx”标注、终版按交付模板剥掉，这是预期裁剪，不是返工失败；语义率 39.7% 才是业务内容真实留存度。</p>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="最初需求哪些说清了、哪些没有">最初需求哪些说清了、哪些没有</h2>
+<p>最初那句需求：<b>“输出京豆部分 prd，可以用本地的 jdknowledge 项目”</b>（附主 PRD 文档链接）。</p>
+<p><b>说清了（3 个）</b>：要哪个 PRD（京豆部分）、用什么项目跑（jdknowledge）、主题（自营秒送 XML 架构升级）。</p>
+<p><b>没说清、靠后面补的（5 个）</b>：</p>
+<ul>
+<li>识别新结构的条件（<code>checkOutTags</code> 含 <code>zyO2OSingle</code>）——主 PRD 里本来有，AI 第一版没纳入，你追问“识别条件写了吗”才补（你问 AI 答）。</li>
+<li>取数的具体节点（<code>stockDomainSnapshotData.vendorSkuList</code>）——主 PRD 里有，你追问“是哪个节点”才补（你问 AI 答）。</li>
+<li>计费商品还要不要取对应店铺——你补充“我需要更准确一些”时点出（你补充）。</li>
+<li>范围边界：不该写卡中台等其他系统——AI 写多了，你说“多余了”才删（你纠正）。</li>
+<li>计费消息用 <code>venderId</code>、根本没有 <code>shopId</code>——你给代码实锤纠正（你纠正）。</li>
+</ul>
+<p>最大的坑是：<b>主 PRD 已经写清楚的“识别条件 + 取数节点 + 范围边界”三个点，AI 没在第一版一次落全，成了反复追问的来源。</b></p>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="互动决策路径：我为什么问、该不该问、问完方案怎么变">互动决策路径：我为什么问、该不该问、问完方案怎么变</h2>
+<p><b>三桶+总数逐回合明细</b>：</p>
+<div class="scroll"><table class="data-table" data-columns="3">
+<thead><tr>
+<th>回合</th>
+<th>桶</th>
+<th>一句话</th>
+</tr></thead><tbody>
+<tr>
+<td>2</td>
+<td>其他</td>
+<td>“继续吧，直到给我最终的 prd”——放行</td>
+</tr>
+<tr>
+<td>4</td>
+<td>纠偏</td>
+<td>“多余了”——删掉他方范围（卡中台/E卡）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>其他</td>
+<td>追问识别条件有没有写，并补“计费商品还要取店铺”</td>
+</tr>
+<tr>
+<td>6</td>
+<td>其他</td>
+<td>追问新 XML 下取数是哪个节点</td>
+</tr>
+<tr>
+<td>7</td>
+<td>其他</td>
+<td>“你要写完整，还有类似信息吗”——要求一次补齐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>纠偏</td>
+<td>“有一点绕”——识别条件/位置/范围混写</td>
+</tr>
+<tr>
+<td>9</td>
+<td>纠偏</td>
+<td>“这段有些看不懂”——字段/列表/关联节点混排</td>
+</tr>
+<tr>
+<td>11–17</td>
+<td>其他</td>
+<td>“继续”×7，无信息量放行（长对话续跑）</td>
+</tr>
+<tr>
+<td>18</td>
+<td>纠偏</td>
+<td>代码实锤：计费消息用 venderId，没有 shopId</td>
+</tr>
+</tbody></table></div>
+<p><b>AI 提问总览</b>：弹窗 0 次 / 正文文字追问 208 条（绝大多数是 AI 自问自答的推理，不是对你提问）/ 对你实质提问 0 个。本次 AI 全程没有弹窗打断你，产品口径都是读主 PRD 和代码后自己拍板，拿不准的留在“对接依赖”章节标为待核实。</p>
+<p><b>提问价值总览</b>：必问加分 0 个 / 风险确认 0 个 / 本可避免 0 个 / 漏问 0 个——因为 AI 一次没问。这带来一个副作用：该问没问的产品口径（比如自营秒送实际计费入口、计费商家取值）没有在过程中确认，最后只能作为“待核实”留给研发，不算漏问负分（主 PRD 里也没给，属于输入与知识库都缺）。</p>
+<p><b>你主动追问/补充/给证据</b>（不是 AI 问题的回答）：</p>
+<div class="scroll"><table class="data-table" data-columns="4">
+<thead><tr>
+<th>类型</th>
+<th>你补了什么</th>
+<th>为什么发生</th>
+<th>对 PRD 的影响</th>
+</tr></thead><tbody>
+<tr>
+<td>业务补充</td>
+<td>识别条件、取数节点、计费店铺</td>
+<td>主 PRD 里有，AI 第一版没纳入</td>
+<td>从“泛泛写扩展信息”落到具体字段和节点</td>
+</tr>
+<tr>
+<td>方向决策</td>
+<td>“写完整”“继续交付”</td>
+<td>已收敛到可交付，催收尾</td>
+<td>启动字段补全和交付裁剪</td>
+</tr>
+<tr>
+<td>代码证据</td>
+<td>计费消息用 venderId、无 shopId</td>
+<td>AI 之前没查准本地计费消息 VO</td>
+<td>计费字段身份锁定为 venderId</td>
+</tr>
+</tbody></table></div>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="提问后方案：问完之后我实际做成了什么">提问后方案：问完之后我实际做成了什么</h2>
+<div class="scroll"><table class="data-table" data-columns="4">
+<thead><tr>
+<th>用户回答/补充</th>
+<th>被吸收到的方案点</th>
+<th>产物落点</th>
+<th>后续是否被改</th>
+</tr></thead><tbody>
+<tr>
+<td>识别条件主 PRD 有</td>
+<td>识别条件落到 <code>checkOutTags</code> 含 <code>zyO2OSingle</code></td>
+<td>终版 2.1</td>
+<td>未改</td>
+</tr>
+<tr>
+<td>取数节点是哪个</td>
+<td>计费供品从 <code>stockDomainSnapshotData.vendorSkuList</code> 取</td>
+<td>终版 2.2/2.3</td>
+<td>未改</td>
+</tr>
+<tr>
+<td>计费商品还要取店铺</td>
+<td>供品取到后按供品取商品资料，计费商家按既有口径衔接</td>
+<td>终版 2.3/3</td>
+<td>后由 venderId 证据进一步锁定</td>
+</tr>
+<tr>
+<td>别写卡中台</td>
+<td>删掉他方范围，只保留“不改变返豆业务规则”</td>
+<td>终版 2.2 末</td>
+<td>未改</td>
+</tr>
+<tr>
+<td>计费用 venderId</td>
+<td>计费商家取值按 venderId 衔接，不直接用 XML 的 shopId</td>
+<td>终版 3 节对接依赖</td>
+<td>未改</td>
+</tr>
+</tbody></table></div>
+<p><b>方案摘要</b>：按订单标记认出是不是新结构；流水取主节点的 O2O 销品；计费在一品多供结构下按销供关系取对应 B2C 供品编号，并按供品取商品资料、按 venderId 衔接计费商家；未切一品多供的承载、skuRelation 最终格式、实际计费入口都留给研发联调前核实，不改变任何返豆业务规则。</p>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="纠错补充盘点（纠偏-4-轮-+-相关补充）">纠错/补充盘点（纠偏 4 轮 + 相关补充）</h2>
+<ul>
+<li><b>“多余了”</b> —— AI 把卡中台/E卡等他方范围写进了本方范围。主 PRD 明确京豆只做结构识别和返豆逻辑，这是 AI 没守住职责边界。</li>
+<li><b>“主 prd 里写识别条件了吗……计费商品是不是还要取店铺”</b> —— AI 第一版漏了主 PRD 已有的识别条件，也没写计费商品要取店铺。追问后才补。</li>
+<li><b>“新 xml 下主 prd 有描述是哪个节点吗”</b> —— AI 只写“扩展信息”，没写具体节点。主 PRD 有明确节点，追问后才补。</li>
+<li><b>“有一点绕”</b> —— 识别条件、字段位置、适用范围混着写，内容没错但表达绕，被纠后拆成“条件→处理→范围”。</li>
+<li><b>“这段有些看不懂”</b> —— 字段、列表、关联节点混排，被纠后改成“先选对商品，再列这条记录里的字段”，其他承载另列。</li>
+<li><b>“用 venderId，计费消息里根本没有 shopId 字段”</b> —— AI 之前没查准本地计费消息 VO 的字段，你用代码实锤纠正。</li>
+</ul>
+<p><b>看出规律没</b>：第 2、3 条是同一个坑——“主 PRD 已有的信息没一次纳入”；第 4、5 条是同一个坑——“表达绕/混排”；第 6 条是“代码没查全”。</p>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="这次实际怎么走的（生成流程）">这次实际怎么走的（生成流程）</h2>
+<p>总判：走了提取→方案→撰写→审查→交付五个阶段，但<b>没有任何一次 skill 工具调用</b>——主流程是读 SKILL.md 说明书后手写产出；只用了后台子助手查现状和扒代码。</p>
+<p><b>实际执行账本（按顺序）</b>：</p>
+<div class="scroll"><table class="data-table" data-columns="8">
+<thead><tr>
+<th>步骤</th>
+<th>阶段</th>
+<th>执行形态</th>
+<th>用了什么</th>
+<th>几次/成功率</th>
+<th>成没成</th>
+<th>说明</th>
+<th>偏差</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>提取</td>
+<td>Agent 工具</td>
+<td>Explore 子助手</td>
+<td>1/100%</td>
+<td>✅</td>
+<td>查现状/路由/知识接地</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>2</td>
+<td>提取</td>
+<td>Agent 工具</td>
+<td>general-purpose 子助手</td>
+<td>5/80%（4成1败）</td>
+<td>部分</td>
+<td>扒代码/查知识库，1 次因服务 429 限流失败</td>
+<td>失败后主流程自己读代码兜底</td>
+</tr>
+<tr>
+<td>3</td>
+<td>撰写/审查</td>
+<td>主流程手写</td>
+<td>读 SKILL.md 后手写</td>
+<td>—</td>
+<td>✅</td>
+<td>产出 extract/design/draft</td>
+<td>未见显式 skill 调用</td>
+</tr>
+<tr>
+<td>4</td>
+<td>独立审查</td>
+<td>Agent 工具</td>
+<td>general-purpose 子助手</td>
+<td>同第2步</td>
+<td>❌</td>
+<td>独立子会话审查因 SDK/API 结束及 429 未完成</td>
+<td>失败记录保留，未记为通过</td>
+</tr>
+</tbody></table></div>
+<p><b>loop / 重试 / 失败恢复</b>：发现 1 类失败——独立子会话审查多次 429 限流/服务异常，主流程改为“共享上下文角色审查”（主对话自己审），不fork子会话，这是失败后的兜底，不是正常闭环。后台子助手扒代码也 429 一次，主流程直接读代码完成。</p>
+<p><b>这次的真实流程图</b>：</p>
+<pre>需求一句话
+  → 提取（Explore 子助手 ✅；general-purpose 扒代码 ✅+1次429）
+  → 方案（✍️手写，未调 skill）
+  → 撰写（✍️手写 draft v1→v4）
+  → 审查（子会话独立审 ❌ 429失败 → 主对话共享上下文角色审查 ✍️）
+  → 交付（✍️手写 final.md，剥离来源表）</pre>
+<p><b>理想流程 vs 实际的偏差（最该看的）</b>：</p>
+<ul>
+<li>项目文档写的理想流水线是走 <code>jdbean-*</code> 系列 skill（extract/draft/reviewer/deliver），但这次 <code>skill_sequence</code> 里没有任何 skill 调用，全部是“读 SKILL.md 说明书 + 主流程手写”。这意味着 skill 内建的闸门/自检很可能没跑。</li>
+<li>独立子会话审查失败后没有无限重试，改为主对话共享上下文审查，这一兜底动作是对的，但意味着“隔离盲审”实际没发生。</li>
+</ul>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="查了哪些知识库">查了哪些知识库</h2>
+<p>总判：主对话主要读的是<b>自己的产物和项目流程文档</b>，真正扒代码靠后台子助手和 Bash 检索；知识库（route_index、system_facts、域包）在提取阶段读过，但过程文件被反复读、形成冗余。</p>
+<p><b>一、项目知识/流程文件</b>（给全名）：</p>
+<div class="scroll"><table class="data-table" data-columns="8">
+<thead><tr>
+<th>要回答什么问题</th>
+<th>先查哪个入口/规则</th>
+<th>检索词</th>
+<th>文件全名</th>
+<th>文件内定位</th>
+<th>查到什么</th>
+<th>对方案影响</th>
+<th>缺口</th>
+</tr></thead><tbody>
+<tr>
+<td>路由到哪个域/能力</td>
+<td>route_index 唯一入口</td>
+<td>未留痕（流程必读）</td>
+<td>route_index.yaml</td>
+<td>全文件通读（索引文件）</td>
+<td>购物返豆域 ROUTE-MALL-002</td>
+<td>✅ 确定域包</td>
+<td>无</td>
+</tr>
+<tr>
+<td>项目阶段与规则</td>
+<td>PROGRESS/契约</td>
+<td>未留痕</td>
+<td>docs/PROGRESS.md、docs/INTEGRATION-CONTRACT.md</td>
+<td>全文件通读</td>
+<td>P5 建设状态、来源与交付约束</td>
+<td>✅ 约束流程</td>
+<td>无</td>
+</tr>
+<tr>
+<td>京豆职责与源码权威</td>
+<td>system_facts/职责</td>
+<td>未留痕</td>
+<td>system_facts/responsibilities.md</td>
+<td>全文件通读</td>
+<td>京豆只做返豆正向计算</td>
+<td>✅ 范围边界</td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<p><b>二、真实代码</b>（这是主力，主流程靠 Bash 检索 + 子助手扒）：</p>
+<div class="scroll"><table class="data-table" data-columns="4">
+<thead><tr>
+<th>查什么疑问</th>
+<th>具体哪些代码文件</th>
+<th>查到什么</th>
+<th>采没采纳</th>
+</tr></thead><tbody>
+<tr>
+<td>新旧结构标识/销供节点怎么透出</td>
+<td>主 PRD 快照 + rg <code>zyO2OSingle</code>/<code>vendorSkuList</code>/<code>stockDomainSnapshot</code></td>
+<td>节点和标识位置</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>计费消息商家字段到底用哪个</td>
+<td>OrderJpeasMqWorkServiceImpl.java、OrderAccountTaskWorkServiceImpl.java</td>
+<td>计费消息 setVenderId，无 shopId</td>
+<td>✅（round 18 后锁定）</td>
+</tr>
+<tr>
+<td>商品资料 shop/vender 怎么取</td>
+<td>ProductInfoServiceImpl.java、SkuModel.java</td>
+<td>shop_id/vender_id 两个独立字段</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>旧 composite 关联怎么映射</td>
+<td>CartServiceImpl.java、OrderTaskWorkServiceImpl.java</td>
+<td>旧扩展关联与新主节点取数区分</td>
+<td>✅</td>
+</tr>
+</tbody></table></div>
+<blockquote>诚实边界：主对话只 Read 了项目文档和自己的产物，真正逐文件扒代码的多是后台子助手；子助手没有回传“读取清单”（本次 transcript 里 read_manifest=0），所以上面代码表的“查到什么”是从 Bash 检索命令和主对话结论还原的，标注为待确认级别，不是子助手自报的精确清单。</blockquote>
+<p><b>查询冗余</b>：同一批过程文件被反复提及——neat-freak.md 232 次、log.md 228 次、final-validation.md 217 次、final.md 154 次。这些是 AI 反复读自己的产物和收尾文档，不是知识库知识，属于可收敛的冗余（见“下次怎么少走弯路”）。</p>
+<p><b>知识库健康度</b>：本次路由/职责/阶段这些“元知识”都在库里、读到了；缺口是“自营秒送 XML 迁移在购物返豆域没有已落地的 Golden Case”，导致识别条件和取数节点的写法只能靠主 PRD 逐条抠，没有现成样例兜底。</p>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="耗时与消耗">耗时与消耗</h2>
+<p><b>✅ 准的（有硬记录）</b>：</p>
+<ul>
+<li>活跃时长约 5.2 小时、9 个活跃块；日历跨度约 172.6 小时（7 天多，中间隔夜和上下文压缩多次）。</li>
+<li>token：未缓存输入 4.0 万、缓存读 4548 万、缓存写 398 万、输出 50.8 万、思考 23 万；输入处理量合计约 4951 万（供应商计费口径未知，不估费用）。</li>
+<li>真正扒代码的是后台子助手：Explore 1 次、general-purpose 5 次（4 成 1 败）。</li>
+</ul>
+<p><b>✗ 不准 / 拿不到的</b>：</p>
+<ul>
+<li>每步单独耗时/token 拿不到——主流程没分步计量，只给了全过程累计。</li>
+<li>后台子助手里 1 次 429 失败，失败那次消耗未完整回传。</li>
+</ul>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="hooks-与-memory-效果">hooks 与 memory 效果</h2>
+<div class="scroll"><table class="data-table" data-columns="3">
+<thead><tr>
+<th>项</th>
+<th>扫描结果</th>
+<th>这次怎么解读</th>
+</tr></thead><tbody>
+<tr>
+<td>hooks 生效记录</td>
+<td>0</td>
+<td>本次 transcript 没有结构化 hook 记录，无法证明闸门是否生效</td>
+</tr>
+<tr>
+<td>结构化真拦截</td>
+<td>0</td>
+<td>没有 hook_block/deny 事件</td>
+</tr>
+<tr>
+<td>非阻断 hook 错误</td>
+<td>0</td>
+<td>无</td>
+</tr>
+<tr>
+<td>memory 显式提及</td>
+<td>有（product-prd-framework×16、prd-reviewer×4 等）</td>
+<td>只是文本里点名了这些记忆 slug，是“显式提及下限”，不能证明记忆真的影响了决策</td>
+</tr>
+</tbody></table></div>
+<p>一句结论：hooks 这次没有任何可核验记录，等于“闸门有没有拦住”拿不到证据；memory 能看到几条被点名，但都是下限信号，不能当成“记忆命中并决定了方案”。</p>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="这份报告没算进去的（数据边界：哪些数拿不到不准，没参与打分）">这份报告没算进去的（数据边界：哪些数拿不到/不准，没参与打分）</h2>
+<div class="scroll"><table class="data-table" data-columns="3">
+<thead><tr>
+<th>数据项</th>
+<th>取得到?</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>提问次数</td>
+<td>✅（弹窗0，文字追问208）</td>
+<td>弹窗调用是硬信号，文字追问多为 AI 自问</td>
+</tr>
+<tr>
+<td>token/耗时</td>
+<td>✅（observed）</td>
+<td>usage+timestamp 覆盖 572 条助手记录，但费用口径未知、子助手缺口未计</td>
+</tr>
+<tr>
+<td>skill/subagent 调用</td>
+<td>✅（skill 空、agent 有）</td>
+<td>skill_sequence 无 skill 调用，是“未见显式调用”不是“没做”</td>
+</tr>
+<tr>
+<td>hooks 生效</td>
+<td>❌</td>
+<td>无 hook 记录，闸门是否生效不可核</td>
+</tr>
+<tr>
+<td>memory 显式提及</td>
+<td>✅下限</td>
+<td>MEMORY slug 文本提及≠结构化命中</td>
+</tr>
+<tr>
+<td>subagent 自报读取清单</td>
+<td>❌</td>
+<td>read_manifest=0，代码表为“待确认”级还原</td>
+</tr>
+<tr>
+<td>知识库文件命中</td>
+<td>✅下限</td>
+<td>正则口径的提及下限，零命中≠没查</td>
+</tr>
+<tr>
+<td>返工轨迹</td>
+<td>✅</td>
+<td>rework_trace 8 个版本、0 缺口；文件提及≠写入证明</td>
+</tr>
+</tbody></table></div>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="下次怎么少走弯路（报告主体）">下次怎么少走弯路（报告主体）</h2>
+<article class="recommendation">
+<p><b>① 主 PRD 已有信息没一次纳入（识别条件/取数节点/范围边界）</b></p>
+<ul>
+<li>对应事实：纠偏第 2、3 条 + 补充第 1、4 条——识别条件、节点、范围边界主 PRD 都有，却被逐项追问才补齐。</li>
+<li>为什么：提取阶段没有对“识别条件、取数节点、字段、范围边界”逐项核对清单，第一版只写泛泛的“扩展信息”。</li>
+<li>怎么改：在提取/现状核验步骤加一个固定核对动作——对主 PRD 逐条过“识别条件是什么字段什么值、取数落在哪个节点、范围只到哪”，每条必须落到具体字段和节点，缺一项不进入撰写；对已知“架构升级”类需求，直接套用“识别条件→节点→字段→范围”四问清单。</li>
+<li>怎么验：下次同类需求交付初稿时，检查初稿是否已出现主 PRD 里的具体字段名和节点名，未出现即判定提取不完整。</li>
+<li>负责人/依赖：提取与撰写步骤，待确认具体 skill 归属。</li>
+</ul>
+</article>
+<article class="recommendation">
+<p><b>② 表达绕/混排（同类纠偏出现两次）</b></p>
+<ul>
+<li>对应事实：纠偏第 4、5 条——“有一点绕”“看不懂”，把条件/位置/范围混写，把字段/列表/关联节点混排。</li>
+<li>为什么：把“识别条件、字段位置、适用范围”当平行信息堆，把“商品记录内的字段”和“独立列表/关联节点”混成一张表。</li>
+<li>怎么改：分流段固定为“条件→处理→范围”三段；字段表固定先写“按规则选中哪条记录”，再集中列该记录内的字段，独立列表和关联节点单独列“不属于这条记录”。这条已经写进 feedback 记忆，下次直接套用。</li>
+<li>怎么验：检查字段表是否把记录属性和其他承载混在一张表；分流段是否条件、处理、范围各说各的。</li>
+<li>负责人/依赖：撰写步骤，已记入 feedback 记忆。</li>
+</ul>
+</article>
+<article class="recommendation">
+<p><b>③ 计费字段没查准代码</b></p>
+<ul>
+<li>对应事实：纠偏第 6 条——AI 之前写“不把 shopId 当计费商家”但没落到 venderId，你用代码实锤纠正。</li>
+<li>为什么：涉及字段身份时只查了商品资料侧（shop_id/vender_id），没查计费消息 VO 的全字段。</li>
+<li>怎么改：凡是结论说“用哪个字段做计费/身份”，必须把对应消息 VO 的全字段列表拉出来核对一遍，确认有没有目标字段、来源是谁。</li>
+<li>怎么验：下次涉及字段身份的结论，检查是否附上“该消息 VO 全部字段 + 目标字段来源”的核对结果。</li>
+<li>负责人/依赖：现状核验/代码扒取步骤，待确认。</li>
+</ul>
+</article>
+<article class="recommendation">
+<p><b>④ 工作稿直接当交付版，文本采纳率被来源表拉低</b></p>
+<ul>
+<li>对应事实：初稿 73 单元里 34 条是 Claim Ledger、来源链接、“详见 C0xx”等生成期标注，终版按模板剥离，文本率只剩 6.8%。</li>
+<li>为什么：工作稿（带来源）和交付版（说人话、剥来源）没有在流程上分开，导致“初版→终版”跨层比较时低文本率。</li>
+<li>怎么改：交付步骤固定“剥离来源表/置信度/生成期标注”，并明确“工作稿→交付版的低文本率是预期裁剪，不是返工”，采纳率报告单独说明同层与跨层口径。</li>
+<li>怎么验：下次复盘初终版采纳率时，先确认两份是同层还是跨层，跨层则注明裁剪边界。</li>
+<li>负责人/依赖：交付步骤，待确认。</li>
+</ul>
+</article>
+<article class="recommendation">
+<p><b>⑤ 独立审查靠兜底，隔离盲审实际没发生</b></p>
+<ul>
+<li>对应事实：独立子会话审查因服务 429 多次失败，主流程改为共享上下文角色审查。</li>
+<li>为什么：子助手限流，主流程没有可用的隔离审查通道，只能自己审自己。</li>
+<li>怎么改：审查步骤保留“隔离审查失败时降级为主对话角色审查”的记录，并如实标注“隔离盲审未完成”，不冒充独立审核通过。</li>
+<li>怎么验：检查审查记录是否写明“是否隔离、失败是否兜底、是否冒充独立审核”。</li>
+<li>负责人/依赖：审查步骤，本次已按此记录，不新增改法。</li>
+</ul>
+</article>
+<hr>
+</section>
+<section class="report-section">
+<h2 id="提效参考：过程扣分">提效参考：过程扣分</h2>
+<p><b>参考扣分：59</b>（不是耗时节省的测量值；明细见 <code>process-score.md</code>——判定/权重/逐项依据都在那里，可改判定重跑复算。主要扣在 4 次方向/口径判断错 -50、2 次表达绕被纠 -9。）</p>
+<hr>
+<p><b>一句话：流程本身能走通，卡壳主因是“主 PRD 已有的信息没一次写全 + 表达绕”，最该改的是提取阶段加一条逐项核对清单、字段表固定“先选记录再列字段”。</b></p>
+</section>
+
+<footer class="rpt"><span>PRD 生成复盘</span><span>过程事实 · 根因分析 · 改进建议</span></footer>
+</main></body></html>

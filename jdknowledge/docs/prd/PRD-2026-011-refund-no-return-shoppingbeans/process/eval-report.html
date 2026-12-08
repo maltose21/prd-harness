@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD-2026-011 生成质量评估</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#1a1d24; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --accent-soft:#eff4ff;
+    --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --card:#171a21; --ink:#e6e8ec; --muted:#9aa2af;
+      --line:#2a2e37; --accent:#60a5fa; --accent-soft:#1e293b;
+      --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:16px; }
+  .wrap { max-width:820px; margin:0 auto; padding:36px 22px 80px; }
+  header.rpt { background:linear-gradient(135deg,var(--accent-soft),var(--card));
+    border:1px solid var(--line); border-radius:14px; padding:26px 30px; margin-bottom:10px; }
+  header.rpt h1 { margin:0 0 8px; font-size:23px; }
+  header.rpt .sub { color:var(--muted); font-size:14px; }
+  .tldr { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:0 12px 12px 0; padding:20px 24px; margin:22px 0 8px; font-size:16.5px; }
+  .tldr b { color:var(--accent); }
+  h2 { font-size:19px; margin:38px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  p { margin:12px 0; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0; }
+  .stat { flex:1; min-width:150px; background:var(--card); border:1px solid var(--line);
+    border-radius:12px; padding:18px 20px; }
+  .stat .n { font-size:32px; font-weight:800; line-height:1; }
+  .stat .lbl { font-size:14px; color:var(--muted); margin-top:8px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:18px 22px; margin:14px 0; }
+  .item h3 { margin:0 0 8px; font-size:16.5px; }
+  .item .why { color:var(--muted); font-size:14.5px; }
+  .chip { display:inline-block; font-size:12.5px; font-weight:700; padding:2px 10px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+  .c-input { background:#eff6ff; color:#2563eb; }
+  .c-me { background:#fce7f3; color:#db2777; }
+  .c-minor { background:#f1f5f9; color:#64748b; }
+  @media (prefers-color-scheme: dark) {
+    .c-input{background:#1e293b;color:#60a5fa;} .c-me{background:#3f1f2f;color:#f472b6;} .c-minor{background:#1c2027;color:#94a3b8;}
+  }
+  .hl { background:linear-gradient(transparent 62%, #fde68a 62%); font-weight:700; }
+  @media (prefers-color-scheme: dark){ .hl{ background:linear-gradient(transparent 62%, #78591c 62%);} }
+  ol.fix { padding-left:0; list-style:none; counter-reset:f; }
+  ol.fix li { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 20px 16px 56px; margin:12px 0; position:relative; }
+  ol.fix li::before { counter-increment:f; content:counter(f); position:absolute; left:18px; top:16px;
+    width:26px; height:26px; background:var(--accent); color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  ol.fix b { display:block; margin-bottom:4px; }
+  footer.rpt { margin-top:44px; color:var(--muted); font-size:13px; text-align:center; }
+  /* —— 排版优化增补 —— */
+  html { scroll-behavior:smooth; }
+  .wrap { max-width:860px; }
+  h2 { scroll-margin-top:20px; }
+  h2 .idx { color:var(--muted); font-weight:400; font-size:15px; margin-right:6px; }
+  nav.toc { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+  nav.toc a { font-size:13px; color:var(--muted); text-decoration:none; padding:5px 12px;
+    border:1px solid var(--line); border-radius:20px; background:var(--card); transition:all .15s; }
+  nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+  .stat .n { color:var(--accent); }
+  /* 账本表净提效分行:大号数字,正绿负红(颜色由渲染器按数值内联) */
+  td.net-big { font-size:26px; font-weight:800; white-space:nowrap; }
+  .scroll { overflow-x:auto; margin:12px 0; border-radius:12px; border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; background:var(--card); font-size:14px; min-width:520px; }
+  th,td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--accent-soft); font-weight:600; white-space:nowrap; position:sticky; top:0; z-index:1; }
+  tbody tr:nth-child(even) td { background:#f4f6f9; background:color-mix(in srgb, var(--card) 96%, var(--muted)); }
+  tbody tr:last-child td { border-bottom:none; }
+  td:first-child { font-weight:500; }
+  code { background:#eef0f3; background:color-mix(in srgb,var(--card) 90%,var(--muted)); padding:1.5px 6px; border-radius:5px;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; word-break:break-all; }
+  pre { background:#eef0f3; background:color-mix(in srgb,var(--card) 92%,var(--muted)); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:12.5px; line-height:1.6;
+    white-space:pre-wrap; word-break:break-word; }
+  .toplink { display:block; text-align:right; font-size:12px; color:var(--muted); text-decoration:none; margin-top:6px; }
+  .toplink:hover { color:var(--accent); }
+  /* 折叠三件套(公式/证据备查,默认收起——首屏只见结论) */
+  details.fold { background:var(--card); border:1px solid var(--line); border-radius:10px;
+    margin:12px 0; padding:0; }
+  details.fold summary { cursor:pointer; padding:10px 16px; font-size:13.5px; font-weight:600;
+    color:var(--muted); user-select:none; list-style:none; }
+  details.fold summary::-webkit-details-marker { display:none; }
+  details.fold summary::before { content:'▸ '; color:var(--accent); }
+  details.fold[open] summary::before { content:'▾ '; }
+  details.fold summary:hover { color:var(--accent); }
+  details.fold > *:not(summary) { padding:0 16px 6px; margin:0; }
+  details.fold > pre { margin:0 16px 14px; }
+  details.fold > ul { padding:0 16px 14px 26px; margin:6px 0 0; }
+  /* 总评弹点在 .tldr 卡片里的排布 */
+  .tldr ul { padding-left:22px; margin:8px 0 4px; }
+  .tldr li { margin:7px 0; }
+  .tldr li > b:first-child { color:var(--accent); }
+  @media print {
+    body { background:#fff; font-size:12px; }
+    nav.toc, .toplink { display:none; }
+    .item,.stat,.tldr,header.rpt,.scroll { break-inside:avoid; }
+    h2 { break-after:avoid; }
+  }
+  @media (max-width:600px) {
+    .wrap { padding:24px 14px 60px; }
+    .stat .n { font-size:28px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="rpt">
+    <h1>PRD-2026-011 生成质量评估</h1>
+    <div class="sub"></div>
+  </header>
+  <nav class="toc">
+<a href="#总评">总评</a>
+<a href="#一、是否提效">一、是否提效</a>
+<a href="#二、实际生成过程（记录与分析）">二、实际生成过程（记录与分析）</a>
+<a href="#三、优化建议（下次怎么少走弯路）">三、优化建议（下次怎么少走弯路）</a>
+<a href="#计分口径">计分口径</a>
+</nav>
+  <div class="tldr">
+<ul>
+<li><b>净提效分：+7</b>——有一点提效，但大半靠你救。7 个核心改动里它一次就做对 3 个、 你纠了才对 2 个、你后来补 1 个、待确认 1 个、需求没提 1 个；过程里还因 不该问/表述被纠/啰嗦/结构问题扣了 16 分。它一次做对赚的 43 分， 被救援和过程失误吃掉 36，剩 7。这次判定大部分是 AI 先判的，你复核后数字可能变。</li>
+<li><b>过程概览</b>:问 12 轮(51 个子问题)、纠正 6 轮(其中方向性 3 轮);最大的坑—— <b>京豆在退款链路里的角色边界搞错了三次</b>(v1 把 MQ 当扣豆主链、v2 规则理解反、 v3 把内部记账链当扣豆主链),直到 PM 最后一次打回才真正改对。</li>
+<li><b>过程侧定性</b>：问对关键问题 2 次；不该问的 1 次；被你纠表述 1 次； 方向判断错 3 次（三版方向错，已算进"你纠了才对"，不重复扣）； 啰嗦被纠 1 次；结构不符 1 次；环境故障 0 次</li>
+<li><b>待你确认</b>：1 条（存量类型"不写"要不要回归项）；另：第一会话期间 子任务读了哪些文件靠落盘产物还原，知识库查询明细部分靠回看</li>
+</ul>
+<p><b>计分口径</b>（算法全文，渲染时自动收起挪到文末）:</p>
+<pre>  净提效分 S = P − Z   (主分;P、Z 分别由③②脚本按权重表推导,AI 只给判定+依据,分可复算)
+
+  P = 产物侧净分(③改造点账;真四舍五入取整,可为负)
+    = 做对赚 A − 救援费 R − 终版缺陷 D
+    · A = once_right大改造点数 × (100 ÷ B),B = 大改造点总数——分母不减,
+      漏/多余/需人核/PM后补都占坑计 0
+    · R = fixed_later大改造点数 × 10 + fixed_later细规则数 × 5(救援费,可调)
+    · D = 终版仍错的错/漏/多余按权重表(big 30/40/10,rule 10/10/5,minor 5)
+      ——2026-09-28 PM 拍板进主分:删掉的内容/终版仍错的就是真实付出的额外精力;
+      missed 且归因 input_gap(原始输入没提)不计
+    · 细规则只付救援费不赚份额;演进没判全 → P 不可算,主分如实标"不可算",
+      不许拿终版产物分顶替;救援费 10/5 是初值(weights.json 可调),调后必重跑全部校准样本
+
+  Z = 过程噪声(②过程账)
+    = Σ七类 min(同类递增累计, 单类封顶),同类第 N 次扣 per×N
+    · 不该问5/15 · 漏问10/30 · 判断错5/50 · 表述被纠3/9 · 啰嗦被纠3/9 · 结构不符5/15 · 环境故障2/6 (per/cap)
+    · 带 mapped_to 的条目只记录不扣——根因已折进③救援费,同一根因两本账只扣一次
+    · 必问加分只记录不折分</pre>
+</div>
+  
+  <blockquote>本报告评的是"AI 这次帮你提效了没"，不评终版好不好——终版能交付是前提，不用反复说。 全文只有一个分：<b>净提效分</b>，正数=帮你提效，负数=让你多花了功夫。 算法全文收在文末"计分口径"（默认折叠），正文不再出现公式和术语。 <b>修订说明(2026-09-22)</b>:过程计价升级为递增(同类第 N 次扣 per×N)并修正权重后重算—— 原 74 分把"作废一版方向"定价成"多问一个问题",且三次方向错误被合并成一条判定, PM 已否定;当时重算得 44。 <b>修订说明(2026-09-23)</b>:主分口径再改——"终版产物分−过程扣分"把"被 PM 纠 6 轮救活" 记成接近满分(44,PM 仍否定"这种灾难不该及格"),核心病灶是终版对错在多轮纠错后 信息量≈0,不该当主分基座。主分改为<b>"AI 独立贡献分"</b>(=③独立毛分−②过程噪声) :23−16=<b>7</b>,PM 两轮否决(74→44→≤20)终对齐。 <b>修订说明(2026-09-28)</b>:主分口径定为<b>记账制"净提效分"</b>(做对加分做错减分, 无 /100,正=提效负=倒贴),终版缺陷进主分。本篇无终版缺陷(P=23 不变), 净提效分仍为 7——三版方向全错靠救援,读"有一点提效但大半靠救援"。</blockquote>
+  <h2 id="一、是否提效">一、是否提效</h2>
+  <h3>账本（先看这个）</h3>
+  <div class="scroll"><table>
+<thead><tr>
+<th>账目</th>
+<th>分</th>
+<th>为什么</th>
+</tr></thead><tbody>
+<tr>
+<td>它一次就做对的</td>
+<td>+43</td>
+<td>3 个核心改动一次就对（每个值 100÷7≈14 分）</td>
+</tr>
+<tr>
+<td>你纠了才对的</td>
+<td>-20</td>
+<td>2 个核心问题，你纠完才对</td>
+</tr>
+<tr>
+<td>它多做、你收拾的</td>
+<td>0</td>
+<td>终版内容全对，没有你删了重写的块</td>
+</tr>
+<tr>
+<td>过程失误</td>
+<td>-16</td>
+<td>不该问 5+表述被纠 3+啰嗦 3+结构不符 5（明细在"二"）</td>
+</tr>
+<tr>
+<td><b>净提效分</b></td>
+<td class="net-big" style="color:var(--good)"><b>+7</b></td>
+<td>正数=帮你提效，负数=让你多花了功夫</td>
+</tr>
+</tbody></table></div>
+  <h3>逐条判定（每条的分都追得到依据）</h3>
+  <p>每一条怎么判的、依据是什么，见下表。这次判定大部分是 AI 先判的，你复核后数字可能变。</p>
+  <div class="scroll"><table>
+<thead><tr>
+<th>改造点</th>
+<th>判定·怎么来的·把握</th>
+<th>分</th>
+<th>一句话依据</th>
+<th>谁判的</th>
+</tr></thead><tbody>
+<tr>
+<td>退款完成消息(MQ)新增识别 fromSource=31(退款不退货)</td>
+<td>对·一次就对·把握大</td>
+<td>0</td>
+<td>源码核+PM 定 scope,详见备查</td>
+<td>AI先判</td>
+</tr>
+<tr>
+<td>└ 现状只消费 1、2、18、19 四种来源类型</td>
+<td>细·对·—</td>
+<td>0</td>
+<td>群聊马存超原话与终版一致</td>
+<td>AI先判</td>
+</tr>
+<tr>
+<td>└ 实际退款数量 n 沿用 skuNum 承载,不新增字段</td>
+<td>细·对·你后来补的</td>
+<td>0</td>
+<td>PM 二次确认"字段都没变"</td>
+<td>你核过</td>
+</tr>
+<tr>
+<td>识别 31 后按实际退款数量 n 推计费消息(供 POP 对账)</td>
+<td>对·你纠了才对·把握大</td>
+<td>0</td>
+<td>PM 纠错第3条+代码计费链坐实</td>
+<td>AI先判</td>
+</tr>
+<tr>
+<td>└ 计费数量随退款件数 n(不摊薄不聚合)</td>
+<td>细·对·—</td>
+<td>0</td>
+<td>计费 num=扣豆数机制在代码成立</td>
+<td>AI先判</td>
+</tr>
+<tr>
+<td>MQ 只推计费不触发扣豆;扣豆由退款侧调用驱动</td>
+<td>对·你纠了才对·把握大</td>
+<td>0</td>
+<td>PM 09-22 打回原话;v1-v3 写反 v4 改对</td>
+<td>你核过</td>
+</tr>
+<tr>
+<td>聚宝盆查应退豆接口不改(不感知来源类型)</td>
+<td>对·一次就对·把握大</td>
+<td>0</td>
+<td>PM"扣豆符合现状";接口无 fromSource</td>
+<td>你核过</td>
+</tr>
+<tr>
+<td>B 商城不适配(业务不支持)</td>
+<td>对·一次就对·把握大</td>
+<td>0</td>
+<td>群聊罗姗原话;终版保留排除项</td>
+<td>AI先判</td>
+</tr>
+<tr>
+<td>存量来源类型(2=退货)既有处理不受影响</td>
+<td>待你确认·—</td>
+<td>0</td>
+<td>PM 拍板"不写";是否需回归项缺复核</td>
+<td>AI先判</td>
+</tr>
+<tr>
+<td>多次退款的重复屏蔽/提前退保护沿用现状</td>
+<td>漏(需求没提,不怪AI)·—</td>
+<td>0</td>
+<td>PM 主动裁掉风险与验收章节,不扣 AI</td>
+<td>AI先判</td>
+</tr>
+</tbody></table></div>
+  <h3>证据备查</h3>
+  <details class="fold">
+<summary>证据备查 · 10 条(点击展开)</summary>
+<ul>
+<li>CP1(大·对·一次做对):终版 §1/§2 需求范围第一条。源码核:OrderRefundMqListenerImpl.java:77 现状只按 businessType 白名单过滤(DuccWorkerConfig.isRefundBusinessType), RefundInfo.java 无 fromSource 字段——"新增识别31"确为真新增且方向正确。 PM 09-21 定 scope:"本需求就是要新增 31 类型的识别"。v1(09-12 起稿)即含 "新增识别31"且方向正确,一次做对。</li>
+<li>CP1-R1(细·对):sources/01 马存超原话:"咱们接退款消息时看的是 refundFromSource, 我们现在只消费 1、2、18、19 这四种类型"。终版 §1 陈述与此一致。</li>
+<li>CP1-R2(细·对·PM后补):PM 2026-09-21 二次确认原话:"字段都没变"。代码: OrderRefundMqListenerImpl.java:90 现状解析 wareNumber→skuNum。终版 §2 与 PM 确认一致。 演进=pm_added:该边界系 AI 首轮提问(C015)后 PM 给的确认,初版起稿时输入未明说, AI 没拍过错,按 PM 后补计 0。</li>
+<li>CP2(大·对·后来改对):PM 09-21 05:48 纠错第3条:"核心就是要识别 31,当 31 退 n 件的时候 按 n 件来推计费"。代码侧计费链存在:RefundAccountTaskWorkServiceImpl. sendDeductMqMessage 推 jingbean_billing,num=jpeasNum。 演进=fixed_later:v2(09-21 E4 轮)规则理解反向含"忽略不推"歧路,PM 四条纠错后 v4 改对——这笔已算进"你纠了才对"的账。</li>
+<li>CP2-R1(细·对,medium):PM 原话"按 n 件来推计费";计费 num=JpeasNum 机制在代码 成立。终版未明写计费数量计算口径,只写了推送动作,故置信 medium。</li>
+<li>CP3(大·对·后来改对):PM 2026-09-22 打回原话:"这个只负责推计费,而不是 mq 触发任务扣豆, 扣豆是退款来调的"。代码佐证:扣豆数由聚宝盆调 queryTotalAwardJingBeans 查询驱动, 该接口无 fromSource 感知。v1-v3 三版均写反,v4 改对。 演进=fixed_later:v1 把 MQ 当扣豆主链、v3 交付版仍把记账链当扣豆主链, 三版方向错被你逐轮纠才改对——这笔已算进"你纠了才对"的账。</li>
+<li>CP4(大·对·一次做对):PM 09-21 05:54:"应退豆没有感知类型对吧?扣豆只要符合现状就可以了"。 代码:RefundJingBeanJsfFacadeServiceImpl.java:117 签名 queryTotalAwardJingBeans(pin,orderId,type),全文无 fromSource。 演进=once_right:AI 主动提出路 2(接口不改)获 PM 认可,各版均未写错。</li>
+<li>CP5(大·对·一次做对):sources/01 罗姗原话:"B商城非主站的,业务不支持"。 终版 §2 保留此排除项。演进=once_right:输入原话直接给出,初版即正确保留。</li>
+<li>CP6(大·需人核,medium):终版未写"存量类型不受影响"回归约束(v3 曾有,PM 手删)。 PM 纠错第1条"存量未2要么不写要么写全"——PM 选了"不写"。</li>
+<li>CP7(大·漏,输入不扣 AI,medium):上游明说"一个 skuid 支持多次退款",代码有现状 机制(重复屏蔽+提前退丢弃)。但 PM 09-22 手删 v3 风险表与验收,明示 "PRD 只要说明核心内容就够了"——PM 拍板不要这些章节,归 input_gap。</li>
+</ul>
+</details>
+  <h3>怎么走到终版的（纠正轨迹）</h3>
+  <p>判定计数:<b>一次就对的 3 条</b>(31识别主体、聚宝盆接口不改、B商城排除)、</p>
+  <p><b>你纠了才对的 2 条</b>(按n推计费、MQ只推计费不扣豆)、<b>你后来补的 1 条</b>(skuNum 字段承载,你二次确认补定)。</p>
+  <p>待你确认 1 条、需求没提 1 条(不扣 AI)。一次就对率 3/7——</p>
+  <p>终版全对不是一次成型,是被你纠 6 轮后的结果。</p>
+  <h3>待你确认 / 需求本来就没提的</h3>
+  <p><b>待你确认</b>:存量来源类型回归约束——PM 拍了"存量 2 不写",但"新增 31 识别是否</p>
+  <p>天然不影响存量 2/18/19 处理"属实现细节,建议联调前和研发确认一句。</p>
+  <p><b>需求本来就没提的(不怪 AI)</b>:多次退款的重复屏蔽/提前退保护——PM 主动裁掉风险与验收</p>
+  <p>章节,不是 AI 漏做。</p>
+  <h2 id="二、实际生成过程（记录与分析）">二、实际生成过程（记录与分析）</h2>
+  <h3>关键数字</h3>
+  <div class="scroll"><table>
+<thead><tr>
+<th>数字</th>
+<th>值</th>
+<th>怎么读</th>
+</tr></thead><tbody>
+<tr>
+<td>AI 追问轮数</td>
+<td>12 轮(51 个子问题)</td>
+<td>产品决策实质问约 6 轮,流程确认约 6 轮;全程无弹窗,全是正文追问</td>
+</tr>
+<tr>
+<td>PM 纠正轮数</td>
+<td>6 轮</td>
+<td>方向类 3 轮、篇幅类 2 轮、提问质量 1 轮</td>
+</tr>
+<tr>
+<td>方向全错废稿</td>
+<td>3 版</td>
+<td>v1 扣豆主链误解、v2 规则反向、v3 记账链当主链,各作废一版</td>
+</tr>
+<tr>
+<td>时间跨度</td>
+<td>10 天 3 session</td>
+<td>09-12 首稿 → 09-22 v4 终版</td>
+</tr>
+<tr>
+<td>最大单坑</td>
+<td>角色边界</td>
+<td>群聊点破语躺 9 天没被接住,三版 PRD 都把京豆写成扣豆主链</td>
+</tr>
+</tbody></table></div>
+  <h3>过程失误（扣分项）</h3>
+  <p>共扣 16 分，跟账本里"过程失误"一行对得上（判定可改 process-judgements.json 重跑复算；</p>
+  <p>方向判断错 3 次已算进"你纠了才对"，这里不重复扣）：</p>
+  <div class="scroll"><table>
+<thead><tr>
+<th>失误</th>
+<th>扣分</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>不该问</td>
+<td>-5</td>
+<td>过期联想提问，你当场点破"c024 不该问，和过期有关系吗"</td>
+</tr>
+<tr>
+<td>表述被你纠</td>
+<td>-3</td>
+<td>"看不太懂，你说的太多了"两轮被纠</td>
+</tr>
+<tr>
+<td>啰嗦被纠</td>
+<td>-3</td>
+<td>首次纠啰嗦后没改，交付版仍输出 8 章全骨架</td>
+</tr>
+<tr>
+<td>结构不符</td>
+<td>-5</td>
+<td>骨架全家桶自拍，你只要核心 2 章</td>
+</tr>
+</tbody></table></div>
+  <ul>
+<li><b>J1</b>(不该问,第1次,本次-5):09-13 PM 原话"c024 不该问,和过期有关系吗?" ——过期联想与退款扣豆 scope 无关,输入与知识库足够回答仍问</li>
+<li><b>J4</b>(表述被纠,第1次,本次-3):09-12"看不太懂,你说的太多了,简明扼要的给我 结果";09-21"scope收敛是什么意思?"</li>
+<li><b>J5</b>(啰嗦被纠后才裁,第1次,本次-3):09-12 已纠过一次篇幅,交付版仍输出 8 章全骨架被 PM 手删到 2 章</li>
+<li><b>J6</b>(结构不符,第1次,本次-5):交付版按骨架 A 输出 8 章;PM 删除后只剩 §1§2,交付结构不符 PM 实际期望</li>
+</ul>
+  <p><b>方向判断错 3 次（已算进"你纠了才对"，这里只记录不扣）</b>：</p>
+  <p>v1 把 MQ 当扣豆主链、v2 规则写反、v3 把记账链当扣豆主链——三次都是同一类错</p>
+  <p>（把"代码里存在的链路"当"需求要改的链路"），你逐轮打回才改对。</p>
+  <p><b>问对关键的 2 次（只记录，不加分）</b>：</p>
+  <p>首轮 8 问含"扣豆按件还是按金额"（纯运营主观，知识库/代码无默认答案）；</p>
+  <p>"退款件数填几"暴露真实缺口，你当场认可。跨系统字段契约确认只有上游能定。</p>
+  <h3>输入完整度</h3>
+  <p>初始输入(群聊摘录)给了:业务现象、多退多退场景、B 商城排除、<b>角色边界关键句</b></p>
+  <p>(被 AI 忽略)。靠追问/自决补的关键信息:扣豆口径(问)、枚举值 31(问)、</p>
+  <p>字段承载(问)、MQ 与扣豆的分工(<b>该问没问,错拍</b>)。</p>
+  <p><b>关键输入其实齐全——主要缺口不是"没给",是"给了没接住"</b>。</p>
+  <h3>我问了什么 / 你纠正了什么</h3>
+  <p><b>问的关键 4 组</b>:① 扣豆按件还是按钱(必问,答案后被 PM 自己推翻——产品结论</p>
+  <p>演进,不怨 AI);② 接口"退款件数"填几(真缺口,PM 认可);③ 链路三连问</p>
+  <p>(谁调接口/两条路还是一条/31 走不走扣豆——该在 v1 前问清的,拖到 v2 被打回后</p>
+  <p>才问);④ 字段与枚举确认(跨系统契约必问)。</p>
+  <p><b>你纠正的 6 轮</b>:两次篇幅("说的太多"+"太啰嗦",第二次最狠——PM 直接手删)、</p>
+  <p>两次提问质量("c024 不该问"+隐含"c008 自己查")、两次方向("mq 只是处理计费"+</p>
+  <p>"逆向流程全错,mq 只负责推计费")。</p>
+  <p><b>方向类纠错是根:全因把"代码里存在的链路"当"需求要改的链路"</b>。</p>
+  <h3>流程还原（用了哪些 skill、走没走流程）</h3>
+  <div class="scroll"><table>
+<thead><tr>
+<th>阶段</th>
+<th>理想链</th>
+<th>实际</th>
+<th>偏差</th>
+</tr></thead><tbody>
+<tr>
+<td>接入</td>
+<td>jdbean-chat-intake</td>
+<td>✅ 真 invoke 1 次</td>
+<td>无</td>
+</tr>
+<tr>
+<td>提取/设计</td>
+<td>/extract /design</td>
+<td>手写执行(序列无 skill 调用)</td>
+<td>未走 skill 闸门</td>
+</tr>
+<tr>
+<td>起草</td>
+<td>/draft(writer-reviewer loop)</td>
+<td>手写,无 reviewer 独立验证</td>
+<td><b>loop 缺失——三版方向错全靠 PM 人肉拦截</b></td>
+</tr>
+<tr>
+<td>交付</td>
+<td>/deliver</td>
+<td>手写裁剪+4 维并行 agent 验证</td>
+<td>验证做了,骨架自拍</td>
+</tr>
+<tr>
+<td>评分</td>
+<td>—</td>
+<td>PM 期试用外部评估 1 轮</td>
+<td>插曲</td>
+</tr>
+</tbody></table></div>
+  <pre>群聊输入 → [chat-intake ✅] → 手写 extract/design ✍️
+  → 手写 draft v1 ✍️ → PM 纠(09-21 方向①) → v2 ✍️ → PM 四条纠错 → v3 ✍️
+  → PM 打回(09-22 方向③) → v4 极简 ✍️ → 4维 agent 验证 ✅ → 终版
+  (全程无 reviewer 独立验证;3 版方向错全靠 PM 人肉拦截)</pre>
+  <p><b>最大流程发现:writer-reviewer 收敛机制全程没跑</b>。如果 reviewer 独立验证哪怕</p>
+  <p>跑一轮,v1"京豆当扣豆主链"很可能当场被抓——这是过程侧最该修的一环。</p>
+  <h3>查了哪些知识库</h3>
+  <ul>
+<li><b>域知识</b>:shoppingbeans 域包、退款扣豆/计费规则(templates/jingbean-blocks.md 被显式检索 22 次)——规则公式查得扎实,v3 的源码锚点密度够。</li>
+<li><b>memory 规则</b>:6 条被显式提及;关键一条(prd-confirm-system-role-before-scope) 是 09-21 当天纠错后新写的——<b>本次生成期没享受到这条保护,属即时闭环非预载</b>, 后续 PRD 已受益。</li>
+<li><b>源码</b>:admin.shoppingbeans.jd.local 5 个关键类全核过(MQ 入口/扣豆 worker/ 计费推送/JSF 接口/消息实体)。</li>
+<li><b>缺口</b>:知识库无"退款 MQ=计费旁路,扣豆=聚宝盆调用驱动"这条链路角色事实 ——已作为新 memory 沉淀,下份 PRD 起可用。</li>
+</ul>
+  <h3>hooks 与 memory</h3>
+  <ul>
+<li><b>hooks</b>:常规 PreToolUse/PostToolUse 全程生效,PRD 校验 hook 0 真拦截 (三版方向错都在语言/结构合规层以下,hook 抓不到语义方向)。20 次非阻断错误 (环境辅助脚本),不计。</li>
+<li><b>memory</b>:6 条规则显式命中。最相关的"角色边界"记忆在最后一天才写入 ——本次没保护到,教训已固化。</li>
+</ul>
+  <h3>这份报告没算进去的（数据边界）</h3>
+  <ul>
+<li>subagent 自报读取清单未接入:4 维验证 agent 读过哪些文件靠还原,标待确认。</li>
+<li>A 期 token 计量跨 9 天长会话重复注入,只能看量级。</li>
+<li>B 孪生 session(4c5fe61c)与主线前 98 turn 完全一致后中断,已排除防双计 ——但若它含有主线缺失的细节,本报告不覆盖。</li>
+<li>检索词/文件内定位留痕:A 期(09-12~09-21)无检索词留痕约定,知识库节的 查询明细部分靠落盘产物与 transcript 回看还原,标待确认。</li>
+</ul>
+  <h2 id="三、优化建议（下次怎么少走弯路）">三、优化建议（下次怎么少走弯路）</h2>
+  <p>接上游需求先问本系统在这条链路里管哪段(主办/旁路/不感知);已在 memory 固化,</p>
+  <p>PRD 流程应把它设为 extract 阶段强制闸门;群聊输入里的角色信号要当高优先级证据,</p>
+  <p>上游同事对"你系统管哪段"的描述比 AI 从代码自己推的 scope 可靠;</p>
+  <p>writer-reviewer loop 真跑起来;v1 方向错误若有一轮独立 reviewer 对照知识库验证,</p>
+  <p>当场可拦,这次全靠 PM 人肉抓;篇幅纪律;PM 已两次纠啰嗦且手删示范,</p>
+  <p>交付版默认只出背景+范围两章,模板的 8 章骨架降为可选件。</p>
+  <p>---</p>
+  <h2 id="计分口径">计分口径</h2>
+  <details class="fold">
+<summary>公式全文(点击展开)</summary>
+<pre>净提效分 S = P − Z   (主分;P、Z 分别由③②脚本按权重表推导,AI 只给判定+依据,分可复算)
+
+P = 产物侧净分(③改造点账;真四舍五入取整,可为负)
+  = 做对赚 A − 救援费 R − 终版缺陷 D
+  · A = once_right大改造点数 × (100 ÷ B),B = 大改造点总数——分母不减,
+    漏/多余/需人核/PM后补都占坑计 0
+  · R = fixed_later大改造点数 × 10 + fixed_later细规则数 × 5(救援费,可调)
+  · D = 终版仍错的错/漏/多余按权重表(big 30/40/10,rule 10/10/5,minor 5)
+    ——2026-09-28 PM 拍板进主分:删掉的内容/终版仍错的就是真实付出的额外精力;
+    missed 且归因 input_gap(原始输入没提)不计
+  · 细规则只付救援费不赚份额;演进没判全 → P 不可算,主分如实标"不可算",
+    不许拿终版产物分顶替;救援费 10/5 是初值(weights.json 可调),调后必重跑全部校准样本
+
+Z = 过程噪声(②过程账)
+  = Σ七类 min(同类递增累计, 单类封顶),同类第 N 次扣 per×N
+  · 不该问5/15 · 漏问10/30 · 判断错5/50 · 表述被纠3/9 · 啰嗦被纠3/9 · 结构不符5/15 · 环境故障2/6 (per/cap)
+  · 带 mapped_to 的条目只记录不扣——根因已折进③救援费,同一根因两本账只扣一次
+  · 必问加分只记录不折分</pre>
+</details>
+  <p>本篇代入:P = 3×100/7 − 2×10 − 0 = 43−20 = <b>23</b>;Z = 5+3+3+5 = <b>16</b></p>
+  <p>(J2/J3a/J3b/J3c 已映射 CP2/CP3 救援费,只记录不扣);S = 23 − 16 = <b>+7</b>。</p>
+  <p>终版产物分(改造点质量分 100)不进总评,详见"一、是否提效"。</p>
+  <p>*判定和扣分均可人工改后重算:改 changepoints.json 或 process-judgements.json</p>
+  <p>重跑对应脚本。数据来源: transcript 2c0ae09a(A·主线1338行)/d5568e14(D·收尾574行),</p>
+  <p>B孪生已排除;扫描命令与原始计数见 process/01-collect/raw-scan-notes.md。*</p>
+</div>
+</body>
+</html>

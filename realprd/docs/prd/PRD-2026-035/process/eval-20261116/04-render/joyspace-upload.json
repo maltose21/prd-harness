@@ -1,0 +1,33 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "60ca71a3297a43e6be292309ed3c4e80",
+  "status": "failed",
+  "phase": "creating_scratch",
+  "report_date": "2026-11-16",
+  "started_at": "2026-11-16T17:21:37.266085+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "购物卡触点拓展-卡中台子PRD（PRD-2026-035）生成质量评估",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/eval-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "8530fd13bc38759fd88ff649185d05dde9fdb70633c26366ec06b949ea89e3db",
+  "html_sha256": "2ba879daeac382103f6c93d1ebc87bd7c3d66e131e398e94440d5bf27870e3be",
+  "updated_at": "2026-11-16T17:21:39.710182+08:00",
+  "folder": {
+    "id": "RBGhIKH7BTjuCHity00I",
+    "name": "2026.11.16-2026.11.22"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "fYwHs6ujMxmBuO39yTkD",
+    "fileName": "eval-report.html",
+    "size": 40564,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "R39kwM8TovGB0QjotTlk",
+  "error": "Markdown 转换结果为空，停止上报"
+}

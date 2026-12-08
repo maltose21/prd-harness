@@ -1,0 +1,216 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-029",
+  "first_path": "draft/v1.md",
+  "final_path": "draft/v2.md",
+  "changepoints": [
+    {
+      "id": "CP1",
+      "title": "随商品返回已配置的人群信息",
+      "level": "big",
+      "status": "correct",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "v2 §2六项返回表；v1 §3.2字段表已有状态、包、类型、方向和不可兑文案；GE-1-01/06证明配置来源存在但消费查询需补字段。并非把商家模型已配置当作消费侧已经返回。",
+      "evolution": "once_right",
+      "rules": [
+        {
+          "id": "CP1-R1",
+          "title": "返回人群限制启用状态",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2启用状态行；v1 §3.2同字段；GE-1-01引用ActivityWareDto.java:285-294，启用状态独立于extInfo和包是否为空。"
+        },
+        {
+          "id": "CP1-R2",
+          "title": "返回包ID及逗号格式",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2人群包ID行；v1 §3.1/3.2完整包集合；GE-1-01/02，ExchangeRestrictionDTO.java crowdPackageIds及ActivityWareExtInfoCheckUtil.java:14-54。"
+        },
+        {
+          "id": "CP1-R3",
+          "title": "返回人群包限制类型",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2限制类型行；v1 §3.1/3.2；GE-1-01，ExchangeRestrictionTypeEnum.java:7-9，本期CROWD_PACKAGE，黑白名单预留未开放。"
+        },
+        {
+          "id": "CP1-R4",
+          "title": "返回两种相反限制方向",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2方向行；v1 §3.1/3.2；GE-1-01，ExchangeCrowdPolicyTypeEnum.java:6-8，ENABLE仅包内可兑，DISABLE包内不可兑，不能混成单一命中条件。"
+        },
+        {
+          "id": "CP1-R5",
+          "title": "返回已配置不可兑标题",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2标题文案行；v1 §3.2同字段；GE-1-01，ExchangeRestrictionDTO.java nonExchangeTitle；返回已有文案，不新增角标文案配置。"
+        },
+        {
+          "id": "CP1-R6",
+          "title": "返回已配置不可兑描述",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2描述文案行；v1 §3.2同字段；GE-1-01，ExchangeRestrictionDTO.java nonExchangeDesc；返回配置原义，不把标题描述认成独立角标。"
+        }
+      ]
+    },
+    {
+      "id": "CP2",
+      "title": "按活动商品关联并完整下发",
+      "level": "big",
+      "status": "correct",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "v2 §2查询说明及前两条返回规则；v1 §3.2身份约定与完整集合规则；GE-1-02/07及附件原图明确商户和预算边界。",
+      "evolution": "once_right",
+      "rules": [
+        {
+          "id": "CP2-R1",
+          "title": "按商户活动及活动商品关联",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2查询说明与返回规则；v1 §3.2标识字段及身份约定；GE-1-05活动商品映射及GE-1-07。仅SKU不能区分同SKU不同活动商品。"
+        },
+        {
+          "id": "CP2-R2",
+          "title": "116901不当作店铺ID",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2返回规则；v1 §3.2身份约定；extract/sources/images/商户编码.png实际读取，GE-1-07明确116901是商户编码，不能推成shopId。"
+        },
+        {
+          "id": "CP2-R3",
+          "title": "不按前台5包预算截断",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2第二条返回规则；v1 §3.2查询预算第一条；GE-1-02，现有保存最多10包与附件前台5包预算不同，中台完整返回不能截断。"
+        }
+      ]
+    },
+    {
+      "id": "CP3",
+      "title": "区分限制状态并保留原查询",
+      "level": "big",
+      "status": "correct",
+      "verdict": "ai_initial",
+      "confidence": "medium",
+      "evidence": "v2 §2状态异常和兼容规则；v1 §3.2已有状态、配置缺失及原字段/排序/分页约束。区分关闭与配置异常的基本目标初稿已有；具体查询异常承接仍单列待核，不以旧兑换异常证明商品查询行为。",
+      "evolution": "once_right",
+      "rules": [
+        {
+          "id": "CP3-R1",
+          "title": "关闭时明确返回未启用",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2第三条返回规则；v1 §3.2启用状态字段与关闭分支；GE-1-01独立开关，不能以空包推定未启用。"
+        },
+        {
+          "id": "CP3-R2",
+          "title": "配置缺失沿入口返回异常",
+          "level": "rule",
+          "status": "needs_human",
+          "verdict": "ai_initial",
+          "confidence": "medium",
+          "evidence": "v2 §2写明“异常返回方式为本稿约定”，实际商品查询入口待联调；v1 §3.2为无法判断及单品局部影响。GE-1-03证明的是兑换异常，不是商品查询异常；GE-1-05另有整次抛异常情形。需确认具体入口、单品或整次失败的影响范围，当前不能判已落稳。"
+        },
+        {
+          "id": "CP3-R3",
+          "title": "原商品字段不变",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "medium",
+          "evidence": "v2 §2最后一条返回规则；v1 §3.2原商品字段和价格库存不改；GE-1-06现有ActivityWare.java商品字段。此为兼容设计，不声称已通过实现回归。"
+        },
+        {
+          "id": "CP3-R4",
+          "title": "原商品排序不变",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "medium",
+          "evidence": "v2 §2最后一条返回规则；v1 §3.2不重排原候选序列；本期只补字段，没有新增排序需求。是设计约束，待实现验证。"
+        },
+        {
+          "id": "CP3-R5",
+          "title": "原商品分页不变",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "medium",
+          "evidence": "v2 §2最后一条返回规则；原入口分页沿用，不把商超15条候选、筛空结束等策略加进中台改造。v1 §3.2已有沿现有配置口径，外部分页设计另记多余。"
+        },
+        {
+          "id": "CP3-R6",
+          "title": "原人群配置不变",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §1不新增配置及§2人群配置不变；v1复用已有配置，GE-1-01/02配置字段和校验已存在。本次只读取并返回，不新增角标控件。"
+        },
+        {
+          "id": "CP3-R7",
+          "title": "原兑换校验不变",
+          "level": "rule",
+          "status": "correct",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evidence": "v2 §2兑换校验不变；v1 §3.3复用不迁移；GE-1-03两条既有兑换路径。只返回字段不改变交易规则，也不声称线上开关已核实。"
+        }
+      ]
+    },
+    {
+      "id": "CP4",
+      "title": "新增独立角标配置和下发",
+      "level": "big",
+      "status": "redundant",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "用户原会话第810行明确“角标其实不是我要关注的东西，我只负责返回人群包id，即对应的类型、文案等内容”；v1 §3.1、§3A及字段表新增独立角标与10字符校验，首次阅读稿§2.1亦展开。v2 §1明确不新增相关配置或页面、角标由商超负责；这部分当初多做，不是最终必需漏项。"
+    },
+    {
+      "id": "CP5",
+      "title": "设计商超匹配及查询预算",
+      "level": "big",
+      "status": "redundant",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "同一用户第810行职责纠偏；v1 §3.2资格判断协同表及5包保序去重、跨页预算、未查包三态，首次阅读稿§2.3同样保留。v2 §1把人群匹配作为商超依赖，本方只完整返回包ID与规则；前台算法不应展开为这篇本方PRD改造。"
+    },
+    {
+      "id": "CP6",
+      "title": "设计商超分页和展示回退",
+      "level": "big",
+      "status": "redundant",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "同一用户第810行职责及形态纠偏；v1 §3.2展开15条候选、不补满、空页结束、失败空态及未知资格回退，首次阅读稿§2.3亦在用户可见稿。v2 §1只做返回、§2原有分页不变；这些外部展示策略从本方PRD删除，按一簇独立前台控制能力记多余，不拆细规则重复收费。"
+    }
+  ],
+  "scope_note": "从v2 §2提取3个保留主改造及16细规则；从原始输入和用户最新职责正推全集，角标与前台功能不算漏项。对照首次用户阅读稿补记3个被删除大改造，无用户手改证据。待核1条，不硬判错；复核状态均AI初判。"
+}

@@ -1,0 +1,17 @@
+prd_id: PRD-2026-010
+title: 活动商品「定时追加库存任务」批量化 —— 批量创建 / 批量管理与撤销 / 执行结果可见
+created: 2026-07-30
+phase: extract
+status: in_progress
+requirement_source: |
+  PM 一句话需求：商家后台「活动商品定时追加库存任务」从单条手建升级为批量。需求方 运营/商家。
+  三点诉求：
+  ① 批量创建：一次选 日期范围 × 每日时刻 × 多个活动商品 × 每商品每日追加量 → 系统展开成一批定时任务
+  ② 批量管理 + 撤销
+  ③ 执行结果可见：每条到点实际补了没、实际补了多少
+  现状基线（重做时别当从零做）：单条版在 jd-sep 商家后台已完整存在（建/查/单条删 + 定时 worker 到点按分钟扫描执行、落成功失败）。
+  缺的只有：批量创建、批次归组+批量撤销、执行结果透出。
+requirement_side: 运营 / 商家（商家后台 PC 端操作）
+architecture: jd-sep（老架构商家后台 web-shop，现状单条版所在层；库存 master 同在 jd-sep）
+requirement_type: 消费写类(写批量任务记录+到点执行追加) + 配置型(预设任务) + 展示聚合(执行结果透出) + 状态流转(任务态) ; overlay=新增能力(单条→批量)
+capability_anchor: capability-graph.yaml → stock-append-task（定时追加库存任务，shop 活动商品管理页齿轮→设置库存任务弹窗）

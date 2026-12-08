@@ -1,0 +1,241 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-017",
+  "pricing": "incremental",
+  "total_deduction": 63.0,
+  "per_kind": {
+    "structure_wrong": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "wrong_decision": {
+      "count": 9,
+      "raw": 225.0,
+      "applied": 50.0,
+      "capped": true
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "should_not_ask": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J01",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "骨架错配：联调需求该用 integration 模板，AI 用做功能骨架",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "J02",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "把联调需求误判为改造，grep 源码分改造/联调",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J04",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'冻结'词",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J05",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'豆池预占是改造'",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J06",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'回收方式字段要改造'",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J07",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'统一豆池是回收机制'",
+      "per": 5.0,
+      "nth": 5,
+      "this_deduction": 25.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J08",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'预占环节'",
+      "per": 5.0,
+      "nth": 6,
+      "this_deduction": 30.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J09",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'豆回流到池子'",
+      "per": 5.0,
+      "nth": 7,
+      "this_deduction": 35.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J10",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'追加判断在京豆侧'",
+      "per": 5.0,
+      "nth": 8,
+      "this_deduction": 40.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J11",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "臆造'发豆传出资方比例'",
+      "per": 5.0,
+      "nth": 9,
+      "this_deduction": 45.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "J03",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "'本期不涉及京豆侧改动'歧义",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "J12",
+      "kind": "should_not_ask",
+      "label": "不该问(输入/知识库/代码足够仍问)",
+      "evidence": "问资产不足回扣归口，用户说不该问",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": [],
+  "input_sha256": "1f25e76cc412f7e027bb1f2e8ee03ac53c4c48197c1ea9f10d63c20a999e2789",
+  "resolved_weights": {
+    "schema": "prd-process-analyzer/process-weights/v1",
+    "full_score": 100,
+    "base": "过程分不独立成总分,从 0 起计扣分,合并时从改造点分里减。理由:过程缺陷(不该问/啰嗦)不该把'产物全对'的加分淹没,也不该让'产物错但过程干净'显得完美。",
+    "deductions": {
+      "should_not_ask": {
+        "per": 5,
+        "cap": 15,
+        "label": "不该问(输入/知识库/代码足够仍问)"
+      },
+      "missed_ask": {
+        "per": 10,
+        "cap": 30,
+        "label": "该问没问(漏问)"
+      },
+      "wrong_decision": {
+        "per": 5,
+        "cap": 50,
+        "label": "AI 判断错(方向/口径/定性反了)"
+      },
+      "ai_expression_corrected": {
+        "per": 3,
+        "cap": 9,
+        "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)"
+      },
+      "verbose_after_correction": {
+        "per": 3,
+        "cap": 9,
+        "label": "PM 纠'啰嗦'后才裁(交付粒度失配)"
+      },
+      "structure_wrong": {
+        "per": 5,
+        "cap": 15,
+        "label": "交付结构不符模板(缺章/错位)"
+      },
+      "env_failure": {
+        "per": 2,
+        "cap": 6,
+        "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)"
+      }
+    },
+    "notes": "初值可调。改本文件或在 process-judgements.json 顶部放 weights 键覆盖,或 --weights 传入。每项扣分都必须挂依据(行号/文件),无依据脚本拒绝——与 score.py 同构的'依据闸'。计价为递增:同类 kind 第 N 次出现扣 per×N(判定文件必须按时间先后排条目),单类封顶 cap。wrong_decision cap=50 / missed_ask per=10 cap=30 按 PRD-2026-011 真实灾难案例校准(见 prd-eval/tests/scores-calibration.md)——'作废一版方向'不该被定价成'多问一个问题'。judgements 条目可带可选 mapped_to(映射到的改造点 id):方向错/该问没问若根因已映射到改造点(其 evolution=fixed_later,救援费在③产物账收),标了就只记录不扣,防同一根因两本账重复计价;递增计价对未映射项照旧。"
+  },
+  "weights_sha256": "1aea3f9921960c1bec9c9a993aa3615f7c3cad9bbfc878a304324638a732ee2b",
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 5,
+    "evidence_count": 22,
+    "bindings": {
+      "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/process/01-collect/session-frozen.jsonl": "dfc4fac3c43caae0a4d42cc143f0c227f978cdf6638ed772a965dd4299425877",
+      "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v1.md": "14e26ed02847bfa5a5a99013e46dcd7d2ef50c27cf7a895bd62f681c18e843aa",
+      "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v4.md": "51cfaf3c135d1557e4e301a094e61adf6c5790eac96cc55e1329117bf9c5dbd7",
+      "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v9.md": "cc9bbf97492396a3bea0675a570515df89fc311a0915b43dd0c865eb0754fedf",
+      "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v8.md": "8ff319df057a232eb76d9c4dbc6f66037e96debb7b9cde059204c8d4ed65b343"
+    },
+    "reviewed_findings": [
+      "J01",
+      "J02",
+      "J03",
+      "J04",
+      "J05",
+      "J06",
+      "J07",
+      "J08",
+      "J09",
+      "J10",
+      "J11",
+      "J12"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  }
+}

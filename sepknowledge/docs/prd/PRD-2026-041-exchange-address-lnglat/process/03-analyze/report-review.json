@@ -1,0 +1,18 @@
+{
+  "schema": "prd-evaluation/report-review/v1",
+  "verdict": "supported",
+  "report_body_sha256": "7f65959953d29670c3e582cee35dfc41fb22e1955e234bd0fed49e71680a2299",
+  "process_sha256": "4ee4c006f00eefd145b6e4415c841d87270b3687959c3c8bd1554cc454fd3727",
+  "changepoints_sha256": "6dc6f35a068aedbfe5f503e73fb7c5119b9e65a25330b9435a44125a29637f01",
+  "rationale": "正文事实已回原文重审：域归属、范围边界、方案变更三处返工根因均有冻结证据支持",
+  "evidence_refs": [
+    "process:E1",
+    "changepoint:E-REQ1"
+  ],
+  "analysis_sha256": {
+    "01-collect/source-manifest.json": "3b64ee18fda523104ee57a346ae80b7d87be0fd9810245f83d6f90392fab5d42",
+    "01-collect/knowledge-trace.json": "cc642eb8e83ffba3abda36712de9fc5fa27515855094430101f90f6ea98dc5b7",
+    "03-analyze/knowledge-use-review.json": "0e91bde401ab443eee8ce79bc15eb22705f04e44d7d1bc871ee8c0c710d176c9",
+    "02-clean/rework-trace.json": "755f852cbe87591b4dc2f1f4ca2cc14696bf817143439b493541e0883b019389"
+  }
+}

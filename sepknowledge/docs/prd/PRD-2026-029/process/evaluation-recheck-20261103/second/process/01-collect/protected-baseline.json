@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/AGENTS.md",
+    "exists": true,
+    "sha256": "fb3f6bf1d29a8983b9db3cb3f1922b9b33d73b2768d16d33c7bbb138e6b154f1"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/CLAUDE.md",
+    "exists": true,
+    "sha256": "fb3f6bf1d29a8983b9db3cb3f1922b9b33d73b2768d16d33c7bbb138e6b154f1"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+    "exists": true,
+    "sha256": "723f8c49444ebe3169d3602df922ec49a6b2810227e4827f3c38ad95f2704f08"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.docx",
+    "exists": true,
+    "sha256": "2a24b08a62874068db1a2ef64f819878e2cf3a816067fb79d80a5c63c1b7974b"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/eval-report.md",
+    "exists": true,
+    "sha256": "3542b5448061c8bfff1c3af20c869fc411e6c3201a15b990ea59c1ffbe9309d3"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/eval-report.html",
+    "exists": true,
+    "sha256": "73b6fd9bc5bd392e44b3d896b13c06a4f683f16d088ffa22860d9101018bd9e2"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/process-report.md",
+    "exists": true,
+    "sha256": "bbbed03b60c642fc650bf2c00ea346637f0ddfc06eadc269cd1ac0f8f661b526"
+  }
+]

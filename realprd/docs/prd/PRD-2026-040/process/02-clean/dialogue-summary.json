@@ -1,0 +1,203 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-040",
+  "counts": {
+    "对话总次数": 10,
+    "纠偏次数": 4,
+    "合理对话": 4,
+    "澄清次数": 0,
+    "其他对话次数": 6
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "bucket": "other",
+      "summary": "初始需求：基于主PRD输出卡中台部分",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L5",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "首条需求，无前文AI立场，任务启动"
+      }
+    },
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "用户说「继续」，放行中断后的续跑",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L353",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "单纯放行续跑"
+      }
+    },
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "用户说「继续生成 prd」，放行",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1552",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "放行续跑"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "用户粘贴康杙群聊+截图，补充「不做默认选中逻辑」这条卡中台职责材料",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1573",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "adds_context",
+        "reason": "用户主动补充外部证据（康杙对话+截图），AI当时未就默认选中职责发问，属独立补充"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "correction",
+      "summary": "用户怒斥：截图和康杙对话里明明写了要做「默认选中」逻辑，AI却甩给购物车中台说卡中台不碰",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1666",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "第③条「不处理默认选中逻辑」不是卡中台的活，是购物车中台（杨雪晴）的",
+          "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1660"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户撤回AI已采用的错误职责边界（把卡中台的默认选中改动推给购物车中台），不是在回答未决问题",
+        "issue_id": "default-select-boundary"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "other",
+      "summary": "用户问「当前的默认选中逻辑是什么」，AI从代码坐实回答",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1778",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "用户向AI提问现状逻辑，AI从代码回答，属用户提问而非填AI问的空白"
+      }
+    },
+    {
+      "round": 11,
+      "bucket": "correction",
+      "summary": "用户要求「用准确的业务语言描述出来」，纠正AI用技术术语描述默认选中逻辑",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1791",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "DUCC 开关 defaultSelectMonthlyRechargePrice=true，或功能标 defaultSelectMonthlyStepWhenCoverFee 命中且可一单回本",
+          "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1785"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "AI用技术术语描述，用户要求改业务语言，纠正表达方式",
+        "issue_id": "business-language"
+      }
+    },
+    {
+      "round": 12,
+      "bucket": "correction",
+      "summary": "用户反馈「透传部分写的有点多了」，纠正AI过度铺陈",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1839",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "改好了。核心修正一句话：我之前把「不处理默认选中逻辑」这条甩给购物车中台是错的。康杙的对话和截图写得明明白白——卡中台本期有两处改动：1.透传 PLUS 身份 2.小购即买即用不做默认选中",
+          "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1772"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户指出透传部分写得过散，属对表达粒度的纠正",
+        "issue_id": "verbosity"
+      }
+    },
+    {
+      "round": 13,
+      "bucket": "other",
+      "summary": "用户下两指令：发布到 JoySpace + 评估生成过程",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L1868",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "新任务指令（发布+评估），非纠错非补信息"
+      }
+    },
+    {
+      "round": 14,
+      "bucket": "correction",
+      "summary": "用户问「归因分析为什么不用 skill」，纠正AI凭记忆手写归因而不用 prd-process-analyzer",
+      "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L2085",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "AI 直接手写了一段「生成过程评估」，未调用 prd-process-analyzer skill",
+          "evidence": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl:L2079"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户纠正AI违反项目规则（归因须用skill），AI应调用skill而非手写",
+        "issue_id": "must-use-skill"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 2,
+      "reason": "系统注入的 workflow-authoring 参考文档，非真人业务输入"
+    },
+    {
+      "round": 6,
+      "reason": "康杙截图的图片帧传递（round 5 同一条消息的延续），非独立业务消息"
+    },
+    {
+      "round": 7,
+      "reason": "康杙截图的图片帧传递（round 5 同一条消息的延续），非独立业务消息"
+    },
+    {
+      "round": 8,
+      "reason": "康杙截图的图片帧传递（round 5 同一条消息的延续），非独立业务消息"
+    }
+  ],
+  "input_bindings": [
+    {
+      "role": "buckets",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/02-clean/dialogue-buckets.json",
+      "sha256": "3358769e7831b9913ba6061d1cb0be4b80bbe4b56c97a785a87923306249c0e8"
+    },
+    {
+      "role": "scan",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/01-collect/scan.json",
+      "sha256": "e2c7afe6583fafa57aadb18eae2974a90b359558826e9dea8a44ebaf01b822e5"
+    }
+  ],
+  "classification_check": {
+    "status": "declared_evidence_consistent",
+    "reviewed_rounds": 10,
+    "unreviewed_rounds": [],
+    "limits": "检查声明一致性，不证明原话定位、业务语义或归因正确"
+  }
+}

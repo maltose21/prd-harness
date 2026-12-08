@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>批量设置库存任务（新能力原型）</title>
+<style>
+  /* ⚠️ 非真实渲染，样式来自真实 shop 后台 design-tokens（#35a7ff 主蓝 / #333 正文 / 表头 #F2F4F9 字#7C8394 / 14px / padding 30px） */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  body { background:rgba(248,248,248,1); color:#333; font-size:14px; }
+  .app-shell { display:flex; min-height:100vh; }
+  .side { width:112px; background:#fff; border-right:1px solid #e3e3e3; padding-top:14px; }
+  .side .logo { display:none; }
+  .topbar { position:fixed; top:0; left:0; right:0; height:50px; background:#fff; border-bottom:1px solid #e3e3e3;
+    display:flex; align-items:center; padding:0 20px; z-index:5; }
+  .topbar .title { font-size:18px; font-weight:600; color:#303133; }
+  .topbar .right { margin-left:auto; color:#606266; font-size:14px; }
+  .topbar .right a { color:#35a7ff; text-decoration:none; margin-left:6px; }
+  .menu { margin-top:50px; }
+  .menu-item { padding:12px 16px; color:#606266; font-size:14px; cursor:pointer; }
+  .menu-item.active { color:#35a7ff; background:#ecf5ff; }
+  .main { flex:1; margin-top:50px; padding:0; position:relative; }
+  /* 遮罩 + 弹窗 */
+  .mask { position:fixed; inset:50px 0 0 0; background:rgba(0,0,0,.4); z-index:10; }
+  .dialog { position:absolute; top:40px; left:50%; transform:translateX(-50%); width:920px; background:#fff;
+    border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,.15); z-index:11; }
+  .dialog-hd { padding:18px 20px 10px; display:flex; align-items:center; border-bottom:1px solid #f0f0f0; }
+  .dialog-hd .dt { font-size:16px; color:#303133; font-weight:500; }
+  .dialog-hd .tips { margin-left:auto; font-size:12px; color:#909399; }
+  .dialog-hd .x { margin-left:16px; color:#909399; cursor:pointer; font-size:16px; }
+  .dialog-bd { padding:20px 24px; }
+  /* tabs */
+  .tabs { display:flex; border-bottom:1px solid #e4e7ed; margin-bottom:18px; }
+  .tab { padding:8px 18px; font-size:14px; color:#606266; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tab.active { color:#35a7ff; border-bottom-color:#35a7ff; font-weight:500; }
+  /* form */
+  .frow { display:flex; align-items:flex-start; margin-bottom:18px; }
+  .flabel { width:110px; text-align:right; padding-right:12px; font-size:13px; color:#606266; padding-top:7px; }
+  .fctrl { flex:1; }
+  .inp, .sel { height:32px; border:1px solid #dcdfe6; border-radius:4px; padding:0 10px; font-size:14px; color:#333; background:#fff; }
+  .inp:focus { border-color:#35a7ff; outline:none; }
+  .date-inp { width:180px; }
+  .time-chip { display:inline-flex; align-items:center; height:28px; padding:0 8px; border:1px solid #35a7ff; color:#35a7ff;
+    border-radius:4px; margin:0 8px 8px 0; font-size:13px; background:#ecf5ff; }
+  .time-chip .rm { margin-left:6px; cursor:pointer; }
+  .time-add { height:28px; border:1px dashed #dcdfe6; color:#909399; background:#fff; border-radius:4px; padding:0 10px; cursor:pointer; font-size:13px; }
+  /* ware picker table */
+  .ware-tbl { width:100%; border:1px solid #ebeef5; border-collapse:collapse; font-size:13px; }
+  .ware-tbl th { background:#F2F4F9; color:#7C8394; font-size:12px; padding:8px 10px; text-align:left; border-bottom:1px solid #DBDEE7; }
+  .ware-tbl td { padding:8px 10px; border-bottom:1px solid #f0f0f0; color:#333; }
+  .ware-tbl .num-inp { width:120px; height:28px; border:1px solid #dcdfe6; border-radius:4px; padding:0 8px; }
+  .chk { width:14px; height:14px; vertical-align:middle; }
+  /* buttons */
+  .btn { height:32px; padding:0 16px; border-radius:4px; font-size:14px; cursor:pointer; border:1px solid transparent; }
+  .btn-primary { background:#35a7ff; color:#fff; }
+  .btn-default { background:#fff; color:#606266; border-color:#dcdfe6; }
+  .dialog-ft { padding:14px 24px; text-align:right; border-top:1px solid #f0f0f0; }
+  .dialog-ft .btn { margin-left:10px; }
+  /* preview / error */
+  .preview { margin-top:8px; padding:10px 14px; background:#f5f7fa; border-radius:4px; font-size:13px; color:#606266; }
+  .preview b { color:#35a7ff; font-size:15px; }
+  .err-line { color:#f56c6c; font-size:13px; margin-top:6px; }
+  .err-box { margin-top:12px; padding:10px 14px; background:#fef0f0; border:1px solid #fde2e2; border-radius:4px; color:#f56c6c; font-size:13px; }
+  .req { color:#f56c6c; margin-right:2px; }
+  .watermark { position:fixed; bottom:8px; right:12px; font-size:11px; color:#c0c4cc; z-index:20; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="topbar">
+    <span class="title">积分商城管理后台</span>
+    <span class="right">京东健康 <a>切换</a></span>
+  </div>
+  <div class="side">
+    <div class="menu">
+      <div class="menu-item">商品管理</div>
+      <div class="menu-item">数据中心</div>
+      <div class="menu-item active">活动管理</div>
+      <div class="menu-item">订单管理</div>
+      <div class="menu-item">商家管理</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="mask"></div>
+    <div class="dialog" id="dlg">
+      <div class="dialog-hd">
+        <span class="dt">设置库存任务</span>
+        <span class="tips">当前活动：9.9健康超值兑换活动（可兑时间 2026-08-01 ~ 2026-08-31）</span>
+        <span class="x">✕</span>
+      </div>
+      <div class="dialog-bd">
+        <div class="tabs">
+          <div class="tab">单条设置</div>
+          <div class="tab active">批量设置</div>
+        </div>
+
+        <div class="frow">
+          <div class="flabel"><span class="req">*</span>活动商品：</div>
+          <div class="fctrl">
+            <table class="ware-tbl">
+              <thead><tr>
+                <th style="width:40px"><input type="checkbox" class="chk" checked></th>
+                <th>活动商品ID</th><th>商品名称</th><th>当前活动库存</th><th style="width:200px">每日追加量（件）</th>
+              </tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="chk" checked></td><td>2201</td><td>京东健康 维生素C含片 60片装</td><td>180</td><td><input class="num-inp" value="50"></td></tr>
+                <tr><td><input type="checkbox" class="chk" checked></td><td>2202</td><td>京东健康 电子体温计</td><td>24</td><td><input class="num-inp" value="30"></td></tr>
+                <tr><td><input type="checkbox" class="chk" checked></td><td>2203</td><td>汤臣倍健 蛋白粉 450g</td><td>650</td><td><input class="num-inp" value="100"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="flabel"><span class="req">*</span>日期范围：</div>
+          <div class="fctrl">
+            <input class="inp date-inp" value="2026-08-01"> <span style="color:#909399">至</span> <input class="inp date-inp" value="2026-08-05">
+            <span style="color:#909399;font-size:12px;margin-left:8px">共 5 天</span>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="flabel"><span class="req">*</span>每日追加时刻：</div>
+          <div class="fctrl">
+            <span class="time-chip">09:00 <span class="rm">✕</span></span>
+            <span class="time-chip">18:00 <span class="rm">✕</span></span>
+            <span class="time-add">+ 添加时刻</span>
+            <div style="font-size:12px;color:#909399;margin-top:4px">每天在这些时刻各追加一次；时刻须落在活动可兑时间窗内</div>
+          </div>
+        </div>
+
+        <div class="frow">
+          <div class="flabel"></div>
+          <div class="fctrl">
+            <div class="preview">本次将生成 <b>30</b> 条定时追加任务（3 商品 × 5 天 × 2 时刻），归为一个批次。单次上限 1000 条。</div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-ft">
+        <button class="btn btn-default">取消</button>
+        <button class="btn btn-primary">确认生成</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="watermark">⚠️ 非真实渲染，样式来自真实 shop 后台 design-tokens</div>
+</body>
+</html>

@@ -1,0 +1,750 @@
+{
+  "judgements": [
+    {
+      "id": "U001",
+      "semantic": "kept",
+      "note": "标题保留，仅去版本标记"
+    },
+    {
+      "id": "U002",
+      "semantic": "kept",
+      "note": "上游 BRD/主PRD 引用保留"
+    },
+    {
+      "id": "U003",
+      "semantic": "kept",
+      "note": "产品/业务/期望上线保留"
+    },
+    {
+      "id": "U004",
+      "semantic": "kept",
+      "note": "范围限定保留"
+    },
+    {
+      "id": "U005",
+      "semantic": "kept",
+      "note": "章节换标题：背景与本期改动→实现方案"
+    },
+    {
+      "id": "U006",
+      "semantic": "kept",
+      "note": "家政已上线常用地址约束（终版'复用家政现有校验'隐含）"
+    },
+    {
+      "id": "U007",
+      "semantic": "kept",
+      "note": "评审结论复用现有校验→终版复用家政地址校验"
+    },
+    {
+      "id": "U008",
+      "semantic": "changed",
+      "note": "见 difference",
+      "difference": "初版把本期改动定位为「新增服务范围+常用地址两道准入判定+两类分支出口」；终版改为「复用家政现有校验、仅把洗衣商品配进清单，纯配置不改代码」"
+    },
+    {
+      "id": "U009",
+      "semantic": "dropped",
+      "note": "加粗语法碎片，无业务含义"
+    },
+    {
+      "id": "U010",
+      "semantic": "dropped",
+      "note": "受影响对象段落，终版删除"
+    },
+    {
+      "id": "U011",
+      "semantic": "changed",
+      "note": "见 difference",
+      "difference": "初版显式列出「家政规则不变、地址页不变、扣减不变」等不变项；终版删去独立不变清单，仅散落在§2不生效/§3页面零改动"
+    },
+    {
+      "id": "U012",
+      "semantic": "kept",
+      "note": "加价购不限制（终版§2不生效+验收4）"
+    },
+    {
+      "id": "U013",
+      "semantic": "changed",
+      "note": "见 difference",
+      "difference": "初版显式承诺「家政现有准入规则、提示文案、拦截原因标识不变」；终版不再单列，只以「复用家政、行为完全一致」隐含"
+    },
+    {
+      "id": "U014",
+      "semantic": "kept",
+      "note": "地址页结构不变（终版§3页面零改动）"
+    },
+    {
+      "id": "U015",
+      "semantic": "kept",
+      "note": "拦截不扣积分不占库存（终版§2校验位置）"
+    },
+    {
+      "id": "U016",
+      "semantic": "dropped",
+      "note": "显式不做段落标题，终版删除"
+    },
+    {
+      "id": "U017",
+      "semantic": "dropped",
+      "note": "被否决方案(候选集裁剪)记录，deliver 删除"
+    },
+    {
+      "id": "U018",
+      "semantic": "dropped",
+      "note": "提单时判定+拦截(被否决方案解释)，deliver 删除"
+    },
+    {
+      "id": "U019",
+      "semantic": "changed",
+      "note": "见 difference",
+      "difference": "初版声明「显式不做近期未消费校验」；终版改为承认复用会被动带入该维度、列为待确认2由业务拍板"
+    },
+    {
+      "id": "U020",
+      "semantic": "dropped",
+      "note": "未加白引导加价购(被否决)，终版删除"
+    },
+    {
+      "id": "U021",
+      "semantic": "kept",
+      "note": "章节换标题：功能需求→实现方案/生效范围"
+    },
+    {
+      "id": "U022",
+      "semantic": "dropped",
+      "note": "功能点3.1取件地址准入判定，终版并入实现方案不再单列"
+    },
+    {
+      "id": "U023",
+      "semantic": "dropped",
+      "note": "固定顺序判定，终版复用家政无此分支"
+    },
+    {
+      "id": "U024",
+      "semantic": "kept",
+      "note": "不通过拦截不扣积分不占库存"
+    },
+    {
+      "id": "U025",
+      "semantic": "dropped",
+      "note": "不执行条件反向穷举表头，终版删除"
+    },
+    {
+      "id": "U026",
+      "semantic": "dropped",
+      "note": "表头，终版删除"
+    },
+    {
+      "id": "U027",
+      "semantic": "kept",
+      "note": "生效清单命中才校验（终版§2怎么生效）"
+    },
+    {
+      "id": "U028",
+      "semantic": "kept",
+      "note": "加价购不执行（终版§2不生效）"
+    },
+    {
+      "id": "U029",
+      "semantic": "kept",
+      "note": "非洗衣业务不执行（终版§2不生效）"
+    },
+    {
+      "id": "U030",
+      "semantic": "kept",
+      "note": "不需收货地址不执行（终版§2不生效）"
+    },
+    {
+      "id": "U031",
+      "semantic": "dropped",
+      "note": "无反直觉例外，终版删除"
+    },
+    {
+      "id": "U032",
+      "semantic": "dropped",
+      "note": "无反直觉例外，终版删除"
+    },
+    {
+      "id": "U033",
+      "semantic": "dropped",
+      "note": "执行逻辑分支树，终版删除"
+    },
+    {
+      "id": "U034",
+      "semantic": "dropped",
+      "note": "表头，终版删除"
+    },
+    {
+      "id": "U035",
+      "semantic": "changed",
+      "note": "见 difference",
+      "difference": "初版把「区域未覆盖」作为第1道主动拦截并给专属提示；终版承认复用后做不出该拦截、未覆盖区域落入地址不符合要求或直接放行，列为待确认1"
+    },
+    {
+      "id": "U036",
+      "semantic": "dropped",
+      "note": "第2道常用地址通过分支，终版复用家政无此分支"
+    },
+    {
+      "id": "U037",
+      "semantic": "dropped",
+      "note": "第2道非常用地址拦截分支，终版删除"
+    },
+    {
+      "id": "U038",
+      "semantic": "dropped",
+      "note": "第2道无常用地址转分流，终版删除"
+    },
+    {
+      "id": "U039",
+      "semantic": "dropped",
+      "note": "else异常分支，终版复用家政无此分支"
+    },
+    {
+      "id": "U040",
+      "semantic": "kept",
+      "note": "判定位置在活动库存积分权益之前（终版§2校验位置）"
+    },
+    {
+      "id": "U041",
+      "semantic": "dropped",
+      "note": "为什么必须前置，终版删除"
+    },
+    {
+      "id": "U042",
+      "semantic": "dropped",
+      "note": "架构归属，终版删除"
+    },
+    {
+      "id": "U043",
+      "semantic": "dropped",
+      "note": "兑换枢纽灰度分流，终版删除"
+    },
+    {
+      "id": "U044",
+      "semantic": "kept",
+      "note": "复用现有弹窗无新造UI（终版§3页面零改动）"
+    },
+    {
+      "id": "U045",
+      "semantic": "dropped",
+      "note": "3.2无常用地址分流标题，终版删除"
+    },
+    {
+      "id": "U046",
+      "semantic": "dropped",
+      "note": "黑白名单分流，终版删除"
+    },
+    {
+      "id": "U047",
+      "semantic": "dropped",
+      "note": "会籍sku名单共用，终版删除"
+    },
+    {
+      "id": "U048",
+      "semantic": "dropped",
+      "note": "分群表头，终版删除"
+    },
+    {
+      "id": "U049",
+      "semantic": "dropped",
+      "note": "已加白放行新增，终版删除"
+    },
+    {
+      "id": "U050",
+      "semantic": "dropped",
+      "note": "未加白拦截，终版删除"
+    },
+    {
+      "id": "U051",
+      "semantic": "dropped",
+      "note": "名单异常按未加白，终版删除"
+    },
+    {
+      "id": "U052",
+      "semantic": "dropped",
+      "note": "名单消费架构归属，终版删除"
+    },
+    {
+      "id": "U053",
+      "semantic": "dropped",
+      "note": "新增地址无新造UI，终版删除"
+    },
+    {
+      "id": "U054",
+      "semantic": "dropped",
+      "note": "3.3校验异常与降级标题，终版删除"
+    },
+    {
+      "id": "U055",
+      "semantic": "dropped",
+      "note": "异常表头，终版删除"
+    },
+    {
+      "id": "U056",
+      "semantic": "dropped",
+      "note": "异常fail-closed拦截，终版复用家政(异常放行)"
+    },
+    {
+      "id": "U057",
+      "semantic": "dropped",
+      "note": "降级开关放行，终版删除"
+    },
+    {
+      "id": "U058",
+      "semantic": "dropped",
+      "note": "fail-closed代拍依据，终版删除"
+    },
+    {
+      "id": "U059",
+      "semantic": "dropped",
+      "note": "异常取保守侧依据，终版删除"
+    },
+    {
+      "id": "U060",
+      "semantic": "dropped",
+      "note": "不对就改，终版删除"
+    },
+    {
+      "id": "U061",
+      "semantic": "dropped",
+      "note": "独立降级开关要求，终版删除"
+    },
+    {
+      "id": "U062",
+      "semantic": "dropped",
+      "note": "3.4拦截表达标题，终版删除"
+    },
+    {
+      "id": "U063",
+      "semantic": "kept",
+      "note": "逐字保留的表格表头行"
+    },
+    {
+      "id": "U064",
+      "semantic": "changed",
+      "note": "见 difference",
+      "difference": "初版新配三类独立文案（区域未覆盖/非常用/暂时无法校验）并配置化下放；终版改为沿用家政现有文案、不做洗衣专属"
+    },
+    {
+      "id": "U065",
+      "semantic": "dropped",
+      "note": "不暴露风控，终版删除"
+    },
+    {
+      "id": "U066",
+      "semantic": "dropped",
+      "note": "独立拦截标识，终版复用家政无独立标识"
+    },
+    {
+      "id": "U067",
+      "semantic": "dropped",
+      "note": "已扣积分退回，终版删除"
+    },
+    {
+      "id": "U068",
+      "semantic": "dropped",
+      "note": "验收章节标题，终版删除(验收并入§5)"
+    },
+    {
+      "id": "U069",
+      "semantic": "dropped",
+      "note": "验收表头，终版删除"
+    },
+    {
+      "id": "U070",
+      "semantic": "kept",
+      "note": "验收：常用地址通过（终版验收2）"
+    },
+    {
+      "id": "U071",
+      "semantic": "kept",
+      "note": "验收：非常用地址拦截（终版验收3）"
+    },
+    {
+      "id": "U072",
+      "semantic": "dropped",
+      "note": "验收：区域未覆盖提示(终版做不出该场景)"
+    },
+    {
+      "id": "U073",
+      "semantic": "kept",
+      "note": "验收：加价购不受限（终版验收4）"
+    },
+    {
+      "id": "U074",
+      "semantic": "kept",
+      "note": "验收：家政伊藤回归（终版验收6）"
+    },
+    {
+      "id": "U075",
+      "semantic": "dropped",
+      "note": "验收：已加白新增范围内地址(终版无黑白名单)"
+    },
+    {
+      "id": "U076",
+      "semantic": "dropped",
+      "note": "验收：已加白新增范围外地址(终版无黑白名单)"
+    },
+    {
+      "id": "U077",
+      "semantic": "dropped",
+      "note": "验收：未加白拦截(终版无黑白名单)"
+    },
+    {
+      "id": "U078",
+      "semantic": "dropped",
+      "note": "验收：异常拦截(终版复用家政异常放行)"
+    },
+    {
+      "id": "U079",
+      "semantic": "dropped",
+      "note": "验收：降级开关放行(终版无开关)"
+    },
+    {
+      "id": "U080",
+      "semantic": "dropped",
+      "note": "验收：客服查独立标识(终版无独立标识)"
+    },
+    {
+      "id": "U081",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U082",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U083",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U084",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U085",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U086",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U087",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U088",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U089",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U090",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U091",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U092",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U093",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U094",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U095",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U096",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U097",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U098",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U099",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U100",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U101",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U102",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U103",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U104",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U105",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U106",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U107",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U108",
+      "semantic": "kept",
+      "note": "逐字保留的表格表头行"
+    },
+    {
+      "id": "U109",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U110",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U111",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U112",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U113",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U114",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U115",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U116",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U117",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U118",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U119",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U120",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U121",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U122",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U123",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U124",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U125",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U126",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U127",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U128",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U129",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U130",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U131",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U132",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U133",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U134",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U135",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U136",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U137",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U138",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U139",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U140",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U141",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U142",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U143",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U144",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U145",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U146",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U147",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    },
+    {
+      "id": "U148",
+      "semantic": "dropped",
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除"
+    }
+  ]
+}

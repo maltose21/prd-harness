@@ -1,0 +1,117 @@
+{
+  "prd_id": "PRD-2026-014-bean-pool-expiry",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 2585,
+      "lines": 39,
+      "sha256": "af76c4926f4c09d6f1603d62a976a3c3e230e1736e64a7cf95b259c4cec11c64",
+      "mtime_ns": 1793110865803974753
+    },
+    {
+      "path": "deliver/final.md",
+      "bytes": 1348,
+      "lines": 24,
+      "sha256": "440696adae123b36dbfc36efd3279e2f1867121c204e2c03a63bc7a3541a8aa9",
+      "mtime_ns": 1793110664069875382
+    },
+    {
+      "path": "draft/v1.md",
+      "bytes": 6168,
+      "lines": 53,
+      "sha256": "6269fa3c1104fbbea00788771fd0a7b73dfe3daf25f8a6a79683464c71c58c33",
+      "mtime_ns": 1793110135874412275
+    },
+    {
+      "path": "draft/v2.md",
+      "bytes": 6675,
+      "lines": 50,
+      "sha256": "f6a747da3078b28b5fe9550c6e495680d256e94b2b9400446e25cf71f22ab57e",
+      "mtime_ns": 1793110412978086852
+    },
+    {
+      "path": "extract/context-pack.yaml",
+      "bytes": 3537,
+      "lines": 70,
+      "sha256": "5a2f820c111e037910dfbf52b015d8e4379e44a7ae45d6d9e51cd5973c9c21d2",
+      "mtime_ns": 1793110135672920233
+    },
+    {
+      "path": "extract/v1.md",
+      "bytes": 3304,
+      "lines": 45,
+      "sha256": "3166a179abb91e475bb9b78b659dcad5e4a07b730191c3ae572fa61589de602c",
+      "mtime_ns": 1793110135701594142
+    },
+    {
+      "path": "extract/v2.md",
+      "bytes": 2987,
+      "lines": 44,
+      "sha256": "e34fcc376812df8a9052a65b14ca78d5925961ed324f0636c0245e0597431aa7",
+      "mtime_ns": 1793110412932851510
+    },
+    {
+      "path": "input/interface-snapshot.md",
+      "bytes": 1881,
+      "lines": 41,
+      "sha256": "58b8b65c53a95bc0d83fd562bbc2e0c41d877db87e744a6d1cef49a18cbd595e",
+      "mtime_ns": 1793110009075324281
+    },
+    {
+      "path": "input/request.md",
+      "bytes": 1124,
+      "lines": 20,
+      "sha256": "692780863e1477b101a9a8d23a8cf995f1457c0afe936efcdb710b22d4289f45",
+      "mtime_ns": 1793110009067930760
+    },
+    {
+      "path": "qa/content-validation.json",
+      "bytes": 3518,
+      "lines": 104,
+      "sha256": "924045f3c8fb8840afe682b5830d675c7c4446c5e5a3e222f5bd98427a1774ef",
+      "mtime_ns": 1793110900177788509
+    },
+    {
+      "path": "qa/ground-check.md",
+      "bytes": 1826,
+      "lines": 28,
+      "sha256": "b27ff4fbc8e765eb8ae4fd1e10f87d7fa8a2243ce4fe28e2d68216a03a560509",
+      "mtime_ns": 1793110412958974190
+    },
+    {
+      "path": "qa/neat-freak.md",
+      "bytes": 1585,
+      "lines": 21,
+      "sha256": "bfdda6ef13c9585e73ac6ef121ccd85f6d47c914217a441f83448dd85e414bd6",
+      "mtime_ns": 1793110719298629305
+    },
+    {
+      "path": "qa/prd-review.md",
+      "bytes": 11370,
+      "lines": 117,
+      "sha256": "9f10cc22372f8fc55b31f825a34ca9dad6b62e9a43a7039d780707bd39deded6",
+      "mtime_ns": 1793110780708239200
+    },
+    {
+      "path": "qa/source-coverage-v1.txt",
+      "bytes": 584,
+      "lines": 11,
+      "sha256": "0a26c11db49c48be123091d8b1f0494769ccbab2b382ff2ea457faca0c1a2d3c",
+      "mtime_ns": 1793110161655067318
+    },
+    {
+      "path": "qa/source-coverage-v2.txt",
+      "bytes": 476,
+      "lines": 10,
+      "sha256": "ce357b3e0ce3a6aec3ce6da0a08b8afe1b45a7ae9d2848f1a7b8d5a59405da46",
+      "mtime_ns": 1793110450290079726
+    },
+    {
+      "path": "qa/source-review.md",
+      "bytes": 2925,
+      "lines": 35,
+      "sha256": "dd165bde13fc95818e21217d3135e437a0704d0df72edc15db8031af8fc73050",
+      "mtime_ns": 1793110412911875833
+    }
+  ]
+}

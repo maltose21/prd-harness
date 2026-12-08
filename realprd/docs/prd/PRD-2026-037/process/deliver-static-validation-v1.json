@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-02",
+  "prd_id": "PRD-2026-037",
+  "markdown": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+    "bytes": 10604,
+    "lines": 107,
+    "sha256": "accf7c22f273efd4fd717e3040495b78850245888177d55c022162b769b1d9a7",
+    "l0_exit": 0,
+    "focus_candidates": 0,
+    "semantic_review_required": true,
+    "hygiene": "pass",
+    "sections": 5,
+    "features": 3,
+    "strategies": 9
+  },
+  "html": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.html",
+    "bytes": 17606,
+    "sha256": "dfd124367ad034d594fe5f9e59df5b15a148caf0b224e124e91b5a4de855c6f7",
+    "rendered_from_current_markdown": true,
+    "h1": 1,
+    "tables": 7,
+    "strategy_rows": 9,
+    "checked_markdown_fragments": 130,
+    "all_visible_content_preserved": true,
+    "all_local_links_exist": true,
+    "scripts": 0,
+    "images": 0,
+    "browser_visual_review": "not_performed_prior_local_navigation_block_not_bypassed",
+    "render_fixes": [
+      "relative attachment href",
+      "one punctuation-adjacent bold span",
+      "override inherited table display"
+    ]
+  },
+  "self_check_history": {
+    "first_empty_section_check": "failed_false_positive_parent_h2_with_child_h3",
+    "resolution": "check through next heading of same_or_higher_level; markdown unchanged; fresh run passed"
+  },
+  "independent_review": "separate_reports_required_not_replaced_by_static_checks",
+  "production_validation": "not_performed",
+  "business_confirmation": "none"
+}

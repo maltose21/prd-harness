@@ -1,0 +1,18 @@
+{
+  "schema": "prd-evaluation/report-review/v1",
+  "verdict": "supported",
+  "report_body_sha256": "33d00cdcbe36072f90240dbb1e5bce6586e0b535ad285ba509e28c971359de58",
+  "process_sha256": "82ec7e62ede2b98c80cab2660735599c880bb40e50627824e5729b251d277dcb",
+  "changepoints_sha256": "69d7f5b5162ad4afcfefc9ed9444e63e1dbfa54ccdc21937d50414ec94598102",
+  "rationale": "逐句对照原需求 BRD、初稿 v1、终稿 final，核对两处返工（锦礼归口写反、不该问的问题）与两份判定账；不声称历史事实重验",
+  "evidence_refs": [
+    "process:E1",
+    "process:E2",
+    "changepoint:E-FINAL-CP3"
+  ],
+  "analysis_sha256": {
+    "01-collect/source-manifest.json": "bc90bef8458cdff8c294cfea812368e99ef65d5679647689a1bb9e961bef0126",
+    "01-collect/knowledge-trace.json": "d5d97f0aab739ae629098f900c930407e863533998083799b623d3aa99c4c636",
+    "02-clean/rework-trace.json": "367b1bec13750616909dd518f0aeb5d92dc754e1d6e4c0912c90d0249ee395e6"
+  }
+}

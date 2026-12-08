@@ -1,0 +1,1208 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-10-24",
+  "excluded_non_content_count": 13,
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-033/draft/v1.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-033/deliver/final.md",
+  "comparison_scale": {
+    "initial_units": 148,
+    "final_units": 62,
+    "initial_bytes": 17858,
+    "final_bytes": 5283,
+    "unit_count_ratio": 0.4189,
+    "large_contraction": true
+  },
+  "文本采纳率": 0.0135,
+  "语义采纳率": 0.1622,
+  "总单元": 148,
+  "逐字保留": 2,
+  "语义保留": 22,
+  "改写": 6,
+  "删掉": 118,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 【子PRD·draft v1】洗衣兑换 TOP5 地址限制",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "标题保留，仅去版本标记",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "> PRD-2026-033 ｜ 上游：BRD《双11后Q4生活服务包日常迭代优化需求》§2.4-2）、主 PRD《26.12…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "上游 BRD/主PRD 引用保留",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "> 产品：崔兆明 ｜ 业务：王赫、杨金琨 ｜ 期望上线：随主 PRD，2026-12-15 前",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "产品/业务/期望上线保留",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "> 范围限定（PM 指令）：只做洗衣地址限制，参考家政地址",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "范围限定保留",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "## 1. 背景与本期改动",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "章节换标题：背景与本期改动→实现方案",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "家政已上线「兑换地址须为账户常用地址」的准入约束，洗衣此前已提需、因排期未落地（BRD 文末草稿版清单第 5 条）。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "家政已上线常用地址约束（终版'复用家政现有校验'隐含）",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "本次随 26.12 版本对齐，评审结论是口径与家政一致、复用现有校验能力。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "评审结论复用现有校验→终版复用家政地址校验",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "本期改动一句话：**在洗衣免费兑换的提单前置校验环节，增加「服务范围 + 常用地址」两道准入判定，并定清无常用地址、校验异常两…",
+      "status": "改写",
+      "final_location": null,
+      "note": "见 difference",
+      "difference": "初版把本期改动定位为「新增服务范围+常用地址两道准入判定+两类分支出口」；终版改为「复用家政现有校验、仅把洗衣商品配进清单，纯配置不改代码」"
+    },
+    {
+      "id": "U009",
+      "snippet": "**",
+      "status": "删掉",
+      "final_location": null,
+      "note": "加粗语法碎片，无业务含义",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "受影响对象：PLUS 生活服务包用户（洗衣免费兑换场景）、客服（拦截原因可查）、运营（生效清单与降级开关）。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "受影响对象段落，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "**显式不变**（本次不改，不靠\"没提就是不改\"暗示）：",
+      "status": "改写",
+      "final_location": null,
+      "note": "见 difference",
+      "difference": "初版显式列出「家政规则不变、地址页不变、扣减不变」等不变项；终版删去独立不变清单，仅散落在§2不生效/§3页面零改动"
+    },
+    {
+      "id": "U012",
+      "snippet": "- 洗衣加价购订单的地址规则不变，不受本次限制 [from:BRD 原文]",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "加价购不限制（终版§2不生效+验收4）",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "- 家政现有地址准入规则、提示文案、拦截原因标识不变 [from:PM 范围限定]",
+      "status": "改写",
+      "final_location": null,
+      "note": "见 difference",
+      "difference": "初版显式承诺「家政现有准入规则、提示文案、拦截原因标识不变」；终版不再单列，只以「复用家政、行为完全一致」隐含"
+    },
+    {
+      "id": "U014",
+      "snippet": "- 地址列表页与新增地址页的页面结构、地址条数上限、默认地址置顶与排序规则不变 [from:core frontend-con…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "地址页结构不变（终版§3页面零改动）",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "- 兑换提单的扣减顺序、库存与积分规则、幂等规则不变——本需求不涉及任何写操作 [from:core business-rul…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "拦截不扣积分不占库存（终版§2校验位置）",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "**显式不做**（被否决的方案，保留决策痕迹）：",
+      "status": "删掉",
+      "final_location": null,
+      "note": "显式不做段落标题，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "- ~~地址列表只展示/只允许选中 5 条常用地址（候选集裁剪）~~ —— 需新增\"常用地址列表\"查询能力，与评审\"复用现有校…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被否决方案(候选集裁剪)记录，deliver 删除",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "改为提单时判定 + 拦截提示，业务结果等价。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "提单时判定+拦截(被否决方案解释)，deliver 删除",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "- ~~同步引入「近期未消费实物商品」校验（家政验资的另一维度）~~ —— BRD 仅要求地址维度，不扩范围。",
+      "status": "改写",
+      "final_location": null,
+      "note": "见 difference",
+      "difference": "初版声明「显式不做近期未消费校验」；终版改为承认复用会被动带入该维度、列为待确认2由业务拍板"
+    },
+    {
+      "id": "U020",
+      "snippet": "- ~~未加白用户引导改走加价购~~ —— BRD 未提，不新增引导入口。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "未加白引导加价购(被否决)，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "## 3. 功能需求",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "章节换标题：功能需求→实现方案/生效范围",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "### 3.1 洗衣免费兑换的取件地址准入判定",
+      "status": "删掉",
+      "final_location": null,
+      "note": "功能点3.1取件地址准入判定，终版并入实现方案不再单列",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "用户在洗衣免费兑换提单时，系统按固定顺序判定取件地址是否可用于本次兑换；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "固定顺序判定，终版复用家政无此分支",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "不通过即拦截，不生成兑换单、不扣积分、不占库存。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "不通过拦截不扣积分不占库存",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "**生效范围（不执行条件，反向穷举）**：下列任一情况**不执行**本准入判定，兑换行为与现状完全一致——",
+      "status": "删掉",
+      "final_location": null,
+      "note": "不执行条件反向穷举表头，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "| # | 不执行条件 | 依据 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "| 1 | 兑换商品不在\"洗衣免费兑换生效清单\"内（运营可配） | ⚠️ [代拍决策:产品] 对齐现状同类做法：读书资格校验即…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "生效清单命中才校验（终版§2怎么生效）",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "| 2 | 洗衣加价购订单 | [from:BRD 原文\"加价购订单不限制地址\"]。加价购订单即便商品在清单内也不执行（清单按…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "加价购不执行（终版§2不生效）",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "| 3 | 非洗衣业务的兑换（含家政、伊藤及其他需收货地址的实物兑换） | [from:PM 范围限定] + 伊藤自查结论：*…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "非洗衣业务不执行（终版§2不生效）",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "| 4 | 配送方式不需要收货地址的兑换 | [from:core business-rules R051\"仅快递配送方式需要…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "不需收货地址不执行（终版§2不生效）",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "> **但下列情况虽不在清单内、仍需执行**：无。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "无反直觉例外，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "本功能点无反直觉例外。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "无反直觉例外，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "**执行逻辑（条件分支树，穷尽 + 显式 else）**：",
+      "status": "删掉",
+      "final_location": null,
+      "note": "执行逻辑分支树，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "| 判定顺序 | 条件 | 业务处理与结果 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "| 第 1 道 | 取件地址所在区域**未开通**京东洗衣服务 | 拦截。提示\"该区域暂未覆盖京东洗衣服务，请更换地址\"。不再…",
+      "status": "改写",
+      "final_location": null,
+      "note": "见 difference",
+      "difference": "初版把「区域未覆盖」作为第1道主动拦截并给专属提示；终版承认复用后做不出该拦截、未覆盖区域落入地址不符合要求或直接放行，列为待确认1"
+    },
+    {
+      "id": "U036",
+      "snippet": "| 第 2 道 | 区域已覆盖，且取件地址**是**该账户常用地址 | 通过，进入后续兑换流程（活动、库存、积分等校验与现状一…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "第2道常用地址通过分支，终版复用家政无此分支",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "| 第 2 道 | 区域已覆盖，但取件地址**不是**该账户常用地址，且该账户**存在**可用常用地址 | 拦截。提示\"当前取…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "第2道非常用地址拦截分支，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "| 第 2 道 | 区域已覆盖，但该账户**不存在**任何可用常用地址 | 转 §3.2 分流 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "第2道无常用地址转分流，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "| else | 判定过程发生异常或超时 | 转 §3.3 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "else异常分支，终版复用家政无此分支",
+      "difference": ""
+    },
+    {
+      "id": "U040",
+      "snippet": "**判定落点与时机**：判定挂在现有提单前置校验链的「区域」校验环节，该环节位置在活动、活动商品、库存、积分、权益预校验之前 …",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "判定位置在活动库存积分权益之前（终版§2校验位置）",
+      "difference": ""
+    },
+    {
+      "id": "U041",
+      "snippet": "**为什么必须前置而非履约期补救**：洗衣所属的权益类兑换一经发放即强制成功、不回滚 [from:core exchange/…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "为什么必须前置，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U042",
+      "snippet": "**架构归属**：判定逻辑落 fin-point-mall（新架构兑换系统的提单前置校验链）；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "架构归属，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U043",
+      "snippet": "兑换请求入口仍在 jd-sep 兑换枢纽按灰度白名单分流 [from:core XM-8 + exchange/respons…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "兑换枢纽灰度分流，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U044",
+      "snippet": "C 端提示复用现有结算页拦截说明弹窗形态，**无新造 UI**。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "复用现有弹窗无新造UI（终版§3页面零改动）",
+      "difference": ""
+    },
+    {
+      "id": "U045",
+      "snippet": "### 3.2 无可用常用地址时的分流",
+      "status": "删掉",
+      "final_location": null,
+      "note": "3.2无常用地址分流标题，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U046",
+      "snippet": "账户下不存在任何可用常用地址时，按黑白名单分流决定是否放行新增地址。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "黑白名单分流，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U047",
+      "snippet": "名单按会籍 sku 逻辑处理，洗衣与家政**共用同一份名单** [from:BRD 原文括注]。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "会籍sku名单共用，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U048",
+      "snippet": "| 分群 | 业务处理与结果 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "分群表头，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U049",
+      "snippet": "| 已加白 | 放行新增地址：用户可新增任意地址并用于本次兑换，但新增地址仍须通过 §3.1 第 1 道服务范围判定；范围外地…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "已加白放行新增，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U050",
+      "snippet": "| 未加白 | 拦截，提示切换为常用收货地址；**不放行**新增任意地址，不提供绕过入口 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "未加白拦截，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U051",
+      "snippet": "| 名单判定本身异常/超时 | 按未加白处理（保守口径），转 §3.3 的异常提示 ⚠️ [代拍决策:产品] 依据：放行等于把…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "名单异常按未加白，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U052",
+      "snippet": "**架构归属**：名单消费落 fin-point-mall；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "名单消费架构归属，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U053",
+      "snippet": "新增地址走 C 端现有地址新增页，**无新造 UI**。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "新增地址无新造UI，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U054",
+      "snippet": "### 3.3 校验异常与降级",
+      "status": "删掉",
+      "final_location": null,
+      "note": "3.3校验异常与降级标题，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U055",
+      "snippet": "| 条件 | 业务处理与结果 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "异常表头，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U056",
+      "snippet": "| 服务范围判定、常用地址判定或名单判定发生异常、超时 | **判定为不通过，拦截本次兑换**（fail-closed）。对用…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "异常fail-closed拦截，终版复用家政(异常放行)",
+      "difference": ""
+    },
+    {
+      "id": "U057",
+      "snippet": "| 运营/运维开启降级开关后发生上述异常 | 放行兑换，不做地址准入判定（与开启本需求前的行为一致） |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "降级开关放行，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U058",
+      "snippet": "⚠️ [代拍决策:产品] **异常时拦截而非放行**的依据：现状存在两类相反先例——生活服务包五类权益的兑换前置风控是\"超时/…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "fail-closed代拍依据，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U059",
+      "snippet": "本判定性质是**资格准入**而非营销风控，且洗衣免费兑换有真实履约成本，异常放行等于成本敞口外溢，故取保守侧。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "异常取保守侧依据，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U060",
+      "snippet": "不对就改（若业务判断误伤成本更高，可改为放行，届时仍保留降级开关）。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "不对就改，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U061",
+      "snippet": "**降级开关要求**：须具备独立降级开关，默认不降级（即准入判定生效），紧急时可一键放行，形态与现状五类权益前置风控的独立降级…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "独立降级开关要求，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U062",
+      "snippet": "### 3.4 拦截结果的对外表达与可追溯",
+      "status": "删掉",
+      "final_location": null,
+      "note": "3.4拦截表达标题，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U063",
+      "snippet": "| 项 | 规则 |",
+      "status": "逐字保留",
+      "final_location": "终版第30行",
+      "note": "逐字保留的表格表头行",
+      "difference": ""
+    },
+    {
+      "id": "U064",
+      "snippet": "| 用户可见提示 | 三类拦截分别给独立文案（区域未覆盖 / 非常用地址 / 暂时无法校验）；文案须支持配置化下放，运营改文案…",
+      "status": "改写",
+      "final_location": null,
+      "note": "见 difference",
+      "difference": "初版新配三类独立文案（区域未覆盖/非常用/暂时无法校验）并配置化下放；终版改为沿用家政现有文案、不做洗衣专属"
+    },
+    {
+      "id": "U065",
+      "snippet": "| 不暴露风控口径 | 提示中不出现\"风控\"\"验资\"\"名单\"等字样，与现状同类拦截的委婉化惯例一致 [from:core ex…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "不暴露风控，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U066",
+      "snippet": "| 客服与监控可区分 | 洗衣地址拦截须使用**独立的拦截原因标识**，与家政同类拦截可区分，便于客服定位与拦截量监控；不复用…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "独立拦截标识，终版复用家政无独立标识",
+      "difference": ""
+    },
+    {
+      "id": "U067",
+      "snippet": "| 积分与库存 | 拦截发生在扣减之前，不存在已扣积分需退回的情形；若因异常导致已扣减，沿用现有\"已扣减积分 30 分钟内退回…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "已扣积分退回，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U068",
+      "snippet": "## 4. 验收标准",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收章节标题，终版删除(验收并入§5)",
+      "difference": ""
+    },
+    {
+      "id": "U069",
+      "snippet": "| # | 对应规则 | 测试条件/动作 | 可观察结果 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收表头，终版删除",
+      "difference": ""
+    },
+    {
+      "id": "U070",
+      "snippet": "| 1 | §3.1 第 2 道 | 清单内洗衣免费兑换，取件地址为常用地址、区域已覆盖 | 提单成功，积分正常扣减 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "验收：常用地址通过（终版验收2）",
+      "difference": ""
+    },
+    {
+      "id": "U071",
+      "snippet": "| 2 | §3.1 第 2 道 | 清单内洗衣免费兑换，取件地址非常用地址，账户有其他常用地址 | 拦截并提示切换常用地址；…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "验收：非常用地址拦截（终版验收3）",
+      "difference": ""
+    },
+    {
+      "id": "U072",
+      "snippet": "| 3 | §3.1 第 1 道 | 清单内洗衣免费兑换，取件地址在未开通洗衣的区域，且该地址同时非常用地址 | **仅**提…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：区域未覆盖提示(终版做不出该场景)",
+      "difference": ""
+    },
+    {
+      "id": "U073",
+      "snippet": "| 4 | §3.1 不执行条件 2 | 同一洗衣商品的加价购订单，取件地址为非常用地址 | 正常提单成功，不受地址限制 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "验收：加价购不受限（终版验收4）",
+      "difference": ""
+    },
+    {
+      "id": "U074",
+      "snippet": "| 5 | §3.1 不执行条件 3 | 家政兑换、伊藤商品兑换、其他实物兑换（回归） | 行为与上线前完全一致，无新增拦截 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "验收：家政伊藤回归（终版验收6）",
+      "difference": ""
+    },
+    {
+      "id": "U075",
+      "snippet": "| 6 | §3.2 已加白 | 账户无常用地址 + 已加白，新增服务范围内地址后提单 | 提单成功 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：已加白新增范围内地址(终版无黑白名单)",
+      "difference": ""
+    },
+    {
+      "id": "U076",
+      "snippet": "| 7 | §3.2 已加白 | 账户无常用地址 + 已加白，新增服务范围外地址后提单 | 按区域未覆盖拦截 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：已加白新增范围外地址(终版无黑白名单)",
+      "difference": ""
+    },
+    {
+      "id": "U077",
+      "snippet": "| 8 | §3.2 未加白 | 账户无常用地址 + 未加白 | 拦截并提示切换常用地址，无新增地址放行入口 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：未加白拦截(终版无黑白名单)",
+      "difference": ""
+    },
+    {
+      "id": "U078",
+      "snippet": "| 9 | §3.3 | 判定依赖方返回异常或超时，降级开关关闭 | 拦截并提示稍后再试；拦截量可在监控中按洗衣地址原因单独统计 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：异常拦截(终版复用家政异常放行)",
+      "difference": ""
+    },
+    {
+      "id": "U079",
+      "snippet": "| 10 | §3.3 | 同上，降级开关开启 | 放行提单，不做地址准入判定 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：降级开关放行(终版无开关)",
+      "difference": ""
+    },
+    {
+      "id": "U080",
+      "snippet": "| 11 | §3.4 | 发生洗衣地址拦截后，客服查询该次兑换 | 能查到独立的洗衣地址拦截原因，与家政拦截原因可区分 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "验收：客服查独立标识(终版无独立标识)",
+      "difference": ""
+    },
+    {
+      "id": "U081",
+      "snippet": "<details>",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U082",
+      "snippet": "<summary>内部校验附录（不进入交付版）</summary>",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U083",
+      "snippet": "## 0.6 功能点蓝图",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U084",
+      "snippet": "| 功能点 | 职责分类 | 需求类型（轴1 + overlay） | 主拆分轴 | 架构归属 | 核心输入 → 输出 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U085",
+      "snippet": "| 3.1 取件地址准入判定 | 本方新增 | 决策类 + 新增能力 | 调用场景（洗衣免费兑换提单） | fin-point…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U086",
+      "snippet": "| 3.2 无常用地址分流 | 本方新增（分支）+ 本方复用（地址新增能力） | 决策类（分群）+ 新增能力 | 用户分群（已…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U087",
+      "snippet": "| 3.3 异常与降级 | 本方新增 | 决策类（错误码放行裁决）+ 新增能力 | 失败来源 | fin-point-mall…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U088",
+      "snippet": "| 3.4 拦截表达与可追溯 | 本方新增（文案+原因标识）+ 本方复用（现有拦截弹窗） | 决策类附属 | 拦截原因枚举 |…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U089",
+      "snippet": "## 5. 非功能需求",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U090",
+      "snippet": "| 项 | 要求 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U091",
+      "snippet": "| 可降级 | 独立降级开关，默认不降级；开启后行为回退到本需求上线前 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U092",
+      "snippet": "| 可观测 | 洗衣地址拦截量按三类原因分别可监控；异常拦截量需有告警，避免依赖方抖动期大面积误拦（见 §6 T1）|",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U093",
+      "snippet": "| 生效范围可控 | 生效清单运营可配，按业务与商品维度限定，不得全局开启 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U094",
+      "snippet": "## 6. 待产研讨论",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U095",
+      "snippet": "| # | 事项 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U096",
+      "snippet": "| D1 | 现有「是否常用地址」判定与区域校验能力能否按业务区分（家政/洗衣）？不能区分时需新增业务维度入参——这决定 §3…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U097",
+      "snippet": "| D2 | 「会籍 sku 逻辑」黑白名单的现状载体与运营维护入口（本地知识库无实现记载，见 `process/gap-ev…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U098",
+      "snippet": "| D3 | 提单校验与兑换执行环节是否存在二次校验（现有信任链本身已标待确认，见 core XM-6）；若无二次校验，需确认…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U099",
+      "snippet": "| D4 | 洗衣地址拦截原因标识的具体取值：须避开现有重复标识段，并同步到对外映射与客服话术（现状已知：家政同类标识有\"端侧…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U100",
+      "snippet": "| D5 | 洗衣权益的商品类型归属与是否已在新架构权益处理范围内（影响 §3.1 落点最终确认，见 gap-evidence…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U101",
+      "snippet": "| T1 | **放大存量坑**：本需求把\"依赖方异常\"从无影响变为会拦截兑换（fail-closed）。现状洗衣与地址类依赖…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U102",
+      "snippet": "## 7. 待确认事项",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U103",
+      "snippet": "### [产品] 唯一当场问题",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U104",
+      "snippet": "**本次未使用唯一名额**：逐项过自决优先闸后无够格问题，6 项全部自决并留痕（明细见 `extract/v1.md` §三）。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U105",
+      "snippet": "核心三项代拍：①提单时二值判定替代候选集裁剪（依据：评审原话 + 现状无 TOP5 候选集概念）②异常时 fail-close…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U106",
+      "snippet": "均标\"不对就改\"。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U107",
+      "snippet": "### [业务]（不阻塞）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U108",
+      "snippet": "| # | 事项 | 对象 |",
+      "status": "逐字保留",
+      "final_location": "终版第62行",
+      "note": "逐字保留的表格表头行",
+      "difference": ""
+    },
+    {
+      "id": "U109",
+      "snippet": "| B1 | 洗衣免费兑换生效清单的运营维护归属；后续新增洗衣免费兑换权益由谁加入清单 | 王赫 / 杨金琨 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U110",
+      "snippet": "| B2 | 洗衣侧「预约地址与兑换地址同市」校验的开启时间，是否与本需求同期 | 洗衣侧 / 杨金琨 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U111",
+      "snippet": "| B3 | 开启同市校验后用户跨市预约被拦的业务退路（可否改约/可否退回权益） | 洗衣侧 / 王赫 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U112",
+      "snippet": "### ⚠️ 隐式关联提醒",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U113",
+      "snippet": "无命中（learned-rules 中无关联触发类型规则命中本需求概念）。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U114",
+      "snippet": "## 8. 溯源记录",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U115",
+      "snippet": "| 规则位置 | 来源 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U116",
+      "snippet": "| §1 背景（已提需未排期） | BRD 文末「生活服务包后续迭代优化需求（草稿版）」第 5 条 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U117",
+      "snippet": "| §1 口径对齐家政、复用现有校验 | 2026-11-18 评审 ASR 原话（见 extract/original-in…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U118",
+      "snippet": "| §3.1 生效范围（免费兑换/加价购） | BRD 原文加粗句 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U119",
+      "snippet": "| §3.1 不执行条件 1（配置清单制） | ⚠️[代拍决策:产品]，依据 [from:core exchange/busi…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U120",
+      "snippet": "| §3.1 不执行条件 4 | [from:core business-rules R051] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U121",
+      "snippet": "| §3.1 判定落点与顺序 | [from:core exchange/business-rules 前置校验链 16 步固…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U122",
+      "snippet": "| §3.1 必须前置的硬依据 | [from:core exchange/business-rules 关键不变式 + bu…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U123",
+      "snippet": "| §3.1 架构归属 | [from:core XM-8 + exchange/responsibilities 系统归属表] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U124",
+      "snippet": "| §3.2 名单共用与两分支 | BRD 异常情况第 2 条及括注 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U125",
+      "snippet": "| §3.3 异常口径 | ⚠️[代拍决策:产品]，依据 [from:core exchange/business-rules…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U126",
+      "snippet": "| §3.3 降级开关形态 | [from:core exchange/business-rules 五类权益前置风控] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U127",
+      "snippet": "| §3.4 文案配置化 | [from:core thinking-factors E9] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U128",
+      "snippet": "| §3.4 不暴露风控 | [from:core exchange/business-rules 五类权益风控统一文案] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U129",
+      "snippet": "| §3.4 独立拦截标识 | [from:core error-codes + docs/prd/PRD-2026-001/…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U130",
+      "snippet": "| §3.4 已扣积分退回 | [from:core frontend-context 结算页提交结果分流] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U131",
+      "snippet": "| §1 显式不变（地址页规则） | [from:core frontend-context 地址管理页] |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U132",
+      "snippet": "## 9. 知识库变更提议",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U133",
+      "snippet": "不自动回写。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U134",
+      "snippet": "本次识别到两项知识缺口，建议终版后经 /harvest 确认沉淀：",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U135",
+      "snippet": "1. 「会籍 sku 黑白名单」机制在知识库中缺失（gap-evidence E6），研发答复后应补入 application…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U136",
+      "snippet": "2. 「兑换前置准入校验的 fail-open / fail-closed 取舍」目前散在两条规则里且结论相反，建议沉淀为一条…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U137",
+      "snippet": "## 10. 涉及前端范围",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U138",
+      "snippet": "无新增页面/控件/弹窗/表单/入口。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U139",
+      "snippet": "复用现有结算页拦截说明弹窗与现有地址新增页，仅新增三类提示文案。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U140",
+      "snippet": "按 deliver 规则不写 §3A、不需原型真图。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U141",
+      "snippet": "## 11. 迭代状态",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U142",
+      "snippet": "| 项 | 状态 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U143",
+      "snippet": "| Writer 轮次 | v1（由主流程执行，未起独立 Writer fork —— 原因：本次两次子 agent 调用因连…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U144",
+      "snippet": "| Reviewer | 待 sep-prd-reviewer 独立验证（context:fork） |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U145",
+      "snippet": "| 质量层级 | 待判定 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U146",
+      "snippet": "| gap 判定 | 复用/配置为主，无需 /design（见 process/gap-evidence-v1.md） |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U147",
+      "snippet": "| 取证限制 | 未执行 codegraph 实时取证，现状结论以知识库 2026-11-03 同步为准；D1/D2 两项必须…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    },
+    {
+      "id": "U148",
+      "snippet": "</details>",
+      "status": "删掉",
+      "final_location": null,
+      "note": "内部附录/溯源/知识库提议/迭代状态，deliver 版删除",
+      "difference": ""
+    }
+  ]
+}

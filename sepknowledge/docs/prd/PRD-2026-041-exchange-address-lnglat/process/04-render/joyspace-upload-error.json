@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": "远程正文与 Markdown 转换结果不一致",
+  "state_file": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/04-render/joyspace-upload.json",
+  "error_file": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/04-render/joyspace-upload-error.json",
+  "local_report_preserved": true,
+  "updated_at": "2026-12-04T17:45:07.040701+08:00"
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "prd-evaluation/duplicate-review/v1",
+ "process_sha256": "1f25e76cc412f7e027bb1f2e8ee03ac53c4c48197c1ea9f10d63c20a999e2789",
+ "changepoints_sha256": "aeb1417114cf8899790bdbe8c9d0a460c85e5c6affee3c455ae65f652749a877",
+ "groups": [
+  {
+   "repair_group": "CP1",
+   "member_ids": [
+    "CP1",
+    "CP1-R4"
+   ],
+   "disposition": "distinct",
+   "reason": "CP1救援费=预占/统一豆池/豆回流/冻结臆造，及全局骨架J01方向J02表述J03；过程wrong_decision与产物fixed_later是两本独立账，不重复扣",
+   "process_ids": [
+    "J01",
+    "J02",
+    "J03",
+    "J04",
+    "J05",
+    "J07",
+    "J09"
+   ],
+   "evidence_refs": [
+    "process:EU970",
+    "process:EU1145",
+    "process:EU1176",
+    "process:EU1374",
+    "changepoint:E-INI1",
+    "changepoint:E-INI2"
+   ]
+  },
+  {
+   "repair_group": "CP2",
+   "member_ids": [
+    "CP2",
+    "CP2-R2"
+   ],
+   "disposition": "distinct",
+   "reason": "CP2救援费=回收方式字段/预占环节臆造，对应J06/J08；两本账独立",
+   "process_ids": [
+    "J06",
+    "J08"
+   ],
+   "evidence_refs": [
+    "process:EU1145",
+    "process:EU1344",
+    "changepoint:E-INI3",
+    "changepoint:E-INI4"
+   ]
+  },
+  {
+   "repair_group": "CP3",
+   "member_ids": [
+    "CP3"
+   ],
+   "disposition": "distinct",
+   "reason": "CP3救援费=成本分摊/出资比例臆造，对应J11/J12；产物救援费与过程扣分独立计",
+   "process_ids": [
+    "J11",
+    "J12"
+   ],
+   "evidence_refs": [
+    "process:EU1430",
+    "process:EU592",
+    "changepoint:E-MID-CP3"
+   ]
+  },
+  {
+   "repair_group": "CP4",
+   "member_ids": [
+    "CP4"
+   ],
+   "disposition": "distinct",
+   "reason": "CP4救援费=追加归属臆造，对应J10；两本账独立",
+   "process_ids": [
+    "J10"
+   ],
+   "evidence_refs": [
+    "process:EU1344",
+    "changepoint:E-INI5"
+   ]
+  }
+ ]
+}

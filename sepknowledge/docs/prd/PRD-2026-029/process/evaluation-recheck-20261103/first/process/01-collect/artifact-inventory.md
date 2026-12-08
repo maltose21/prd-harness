@@ -1,0 +1,13 @@
+# 版本与产物清单
+
+首份成功保存的完整PRD：文档制作子助手原始Write记录（其第26行），2026-10-28 03:59:29Z；工具第28行明确保存成功。已逐字恢复为recovered-prd/feba85f08032.md，5336字节、55行，SHA256=feba85f0803283503f71eb4b20ebf32f4ab34adc57dcb22df654817bf75dac43。
+
+更早的draft/v1.md与reasoning写入被隔离限制拒绝。它们属于内部尝试，不冒充首份交付稿；恢复元数据见recovered-versions.json。
+
+当前末版：文档制作工作树deliverables/wangbei-459943f703a49202/prd-pending-review.md，1337字节，SHA256=23f6a13ff0d5498cfefd4d49cec12382bac0919be9f3b4831ddc08b1002f14bd。对应Word11746字节，SHA256=0e9cefe7da7a7740053f127fd48cc77e59083456dcb646d6084514bf2a9a6187。
+
+补充研发评估前的323汉字短稿与Word有archive快照，不是首次初稿。当前正文369个汉字。
+
+首次PRD到当前稿属于同一待审核阅读稿的收敛：有压缩、移出过程说明，也有用户要求删除的错误或越界规则；不是单纯draft→deliver预期裁剪。
+
+原extract/v1、知识和代码证据存在；完整extract/draft/deliver独立报告没有齐全。brief-scope-review只核过补充前短稿的字段与范围，不当作当前完整审核。

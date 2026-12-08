@@ -1,0 +1,15 @@
+{
+  "source": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop/63a03c90-0e45-48e7-a79e-670939df0446.jsonl",
+  "normalized": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/normalized-generation.jsonl",
+  "source_range": [
+    1,
+    976
+  ],
+  "same_line_numbers": true,
+  "transform": "每个assistant message.id用量只保留最后一次，其余置0但保留消息内容和工具块",
+  "duplicate_usage_records_suppressed": 115,
+  "usage_snapshot_conflicts": 0,
+  "unique_usage_response_ids": 82,
+  "nonzero_usage_response_ids": 62,
+  "evaluation_excluded_from_line": 979
+}

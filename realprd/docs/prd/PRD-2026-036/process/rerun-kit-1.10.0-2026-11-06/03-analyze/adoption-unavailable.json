@@ -1,0 +1,14 @@
+{
+  "prd_id": "PRD-2026-036",
+  "status": "not_calculable",
+  "initial": "原PRD/draft/v1.md",
+  "initial_qualification": "首份完整未审工作稿",
+  "official_final": null,
+  "reading_copy": "原PRD/draft/reading-v1.md",
+  "reason": "有完整初稿，但没有正式最终PRD；阅读副本未独审且未获定稿/采纳确认",
+  "text_adoption_rate": null,
+  "semantic_adoption_rate": null,
+  "adoption_rate_script_executed": false,
+  "why_skipped": "无合格终版，不能借用reading-v1伪造正式初终版计算",
+  "not_an_adoption_summary_v2": true
+}

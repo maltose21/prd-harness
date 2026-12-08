@@ -1,0 +1,163 @@
+{
+ "mode": "with_baseline",
+ "prd_id": "PRD-2026-015-miaosong-xml-jdbean",
+ "final_path": "deliver/final.md",
+ "first_path": "draft/v1.md",
+ "changepoints": [
+  {
+   "id": "CP1",
+   "title": "识别新旧订单结构(按新增标识区分新/旧取数)",
+   "level": "big",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evolution": "fixed_later",
+   "evidence": "初版v1 §4.1只写“识别新结构标识”未落到字段；用户round5追问识别条件后，终版§2.1落到 checkOutTags 含 zyO2OSingle。主PRD:37、新示例:42 支撑。",
+   "rules": [
+    {
+     "id": "CP1-R1",
+     "title": "checkOutTags 包含 zyO2OSingle 时按新结构取数",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "主PRD:37 checkOutTags=zyO2OSingle；新示例:42 Val 为列表含 zyO2OSingle"
+    },
+    {
+     "id": "CP1-R2",
+     "title": "原 sendpay1348=1、zyoTo=1 保留，不参与新旧判断",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "主PRD:37 sendpay1348 不变；主PRD:415-426 zyoTo 保留"
+    },
+    {
+     "id": "CP1-R3",
+     "title": "同单自营秒送商品不混用新旧结构",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "主PRD:190 同单要不都新结构要不都老结构"
+    }
+   ]
+  },
+  {
+   "id": "CP2",
+   "title": "返豆流水改从主商品节点取 O2O 销品",
+   "level": "big",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evolution": "once_right",
+   "evidence": "初版v1 §4.2 已写“读取主节点的 O2O 销品”，方向一次做对；终版§2.2保留并补 SKU.Id 定位。主PRD:202-206。",
+   "rules": [
+    {
+     "id": "CP2-R1",
+     "title": "流水直接取主商品节点 O2O 销品(CartXML 示例 SKU.Id)",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "主PRD:202-206 O2O 移至主节点；新示例:42 SKU.Id"
+    },
+    {
+     "id": "CP2-R2",
+     "title": "不再依赖旧扩展 compositeMainSkuUuid 关联",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "CartServiceImpl.java:152-189 旧逻辑按 compositeMainSkuUuid 找主SKU；终版§2.2 明确不再依赖旧关联"
+    }
+   ]
+  },
+  {
+   "id": "CP3",
+   "title": "计费改从库存快照取对应 B2C 供品",
+   "level": "big",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evolution": "fixed_later",
+   "evidence": "初版v1 §4.2 只写“从扩展信息读取对应 B2C 供品”未落节点；用户round6追问节点后，终版§2.2 落到 stockDomainSnapshotData.vendorSkuList。主PRD:559。",
+   "rules": [
+    {
+     "id": "CP3-R1",
+     "title": "一品多供结构下按销供关系取 stockDomainSnapshotData.vendorSkuList 中对应供品 id",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "主PRD:559 取 stockDomainSnapshotData 节点 vendorSkuList 中对应供品信息"
+    },
+    {
+     "id": "CP3-R2",
+     "title": "按该供品获取商品资料",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "ProductInfoServiceImpl.java:131-164 按 skuId 取 shop_id/vender_id 商品资料"
+    },
+    {
+     "id": "CP3-R3",
+     "title": "区分两层 vendorSkuList(主SKU扩展层独立列表 vs 库存快照内列表)",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "新示例:42/69 同时存在主SKU扩展层独立 vendorSkuList 与 stockDomainSnapshotData 内同名列表"
+    }
+   ]
+  },
+  {
+   "id": "CP4",
+   "title": "供销身份判定(一体/分离按 supplyType 区分)",
+   "level": "big",
+   "status": "correct",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evolution": "fixed_later",
+   "evidence": "初版v1 §4.2 只写“供销分离不能误当供品”无 supplyType 值；终版§2.2 补 supplyType=1/2 及一体同SKU标1。结构示例:46/91/256-262。",
+   "rules": [
+    {
+     "id": "CP4-R1",
+     "title": "分离时 supplyType=1 为 B2C 销品、supplyType=2 为 B2C 供品，计费取供品不误用销品",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "结构示例:46 type1 销品、:91 type2 供品"
+    },
+    {
+     "id": "CP4-R2",
+     "title": "一体时销供可同 SKU，示例记录 supplyType=1，不统一只筛 2",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "结构示例:256-262 一体同SKU记录为 type1"
+    },
+    {
+     "id": "CP4-R3",
+     "title": "shopId 是秒送平台门店不是计费商家，计费商家按既有口径衔接",
+     "level": "rule",
+     "status": "correct",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evolution": "fixed_later",
+     "evidence": "结构示例:55-109 shopId 平台门店；OrderJpeasMqWorkServiceImpl:545 计费消息 setVenderId 无 shopId(用户round18代码实锤)"
+    }
+   ]
+  }
+ ]
+}

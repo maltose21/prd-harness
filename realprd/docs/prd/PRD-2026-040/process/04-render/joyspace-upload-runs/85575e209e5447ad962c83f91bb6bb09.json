@@ -1,0 +1,37 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "85575e209e5447ad962c83f91bb6bb09",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-12-07",
+  "started_at": "2026-12-07T14:05:23.522450+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-040 月卡xPLUS连续包年-卡中台 生成质量评估",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/eval-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "25b9890613680ccad64488d7b6bf837cb33765bad625715d5758ecb3b5b34ac1",
+  "html_sha256": "f94204d9fc076a219dc85d144b8c511df543353e3f0990795b97e555f25ae9d3",
+  "updated_at": "2026-12-07T14:21:36.513683+08:00",
+  "folder": {
+    "id": "B6JCkTsF1eMYtnDcZcg4",
+    "name": "2026.12.07-2026.12.13"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "5czaVSCZYXc8R1QVIwdY",
+    "fileName": "eval-report.html",
+    "size": 24052,
+    "mimeType": "text/html"
+  },
+  "scratch_title": "PRD Markdown 转换 85575e209e5447ad962c83f91bb6bb09",
+  "scratch_id": "RVZazSWASs2kG6zN2X77",
+  "body_sha256": "f8e9e8ca274ce8203d2c28b7cc944e59e14be5d5e9eb7259894b4fe16e60d87e",
+  "page_id": "kmnqlzZk9PLYsJnXBEW8",
+  "url": "https://joyspace.jd.com/pages/kmnqlzZk9PLYsJnXBEW8",
+  "scratch_removed": true
+}

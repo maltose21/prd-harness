@@ -1,0 +1,527 @@
+{
+ "prd_id": "PRD-2026-032",
+ "sources": [
+  {
+   "id": "S1",
+   "path": "/tmp/prd-eval-run/conv.jsonl",
+   "sha256": "c6b9d78064a962d509c8f9a53a517ae5b8e721fd54ece1646a1ecb13b2907c0f",
+   "encoding": "utf-8"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     292,
+     292
+    ]
+   },
+   "quote": "方案不对，核心是要让活动未开始的时候就可以让白名单用户兑换。 也就是说这个兑换限制对白名单用户不生效。"
+  },
+  {
+   "id": "E2",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     291,
+     291
+    ]
+   },
+   "quote": "核心方案**：5 个功能点"
+  },
+  {
+   "id": "E3",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     425,
+     425
+    ]
+   },
+   "quote": "，看不懂太啰嗦了，我们核心的需求是啥？"
+  },
+  {
+   "id": "E4",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     428,
+     428
+    ]
+   },
+   "quote": "你需要确认的问题，要根据系统逻辑去看，不是问我。 那基于这些需求，你他妈写这么多废话有用吗？"
+  },
+  {
+   "id": "E5",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     463,
+     463
+    ]
+   },
+   "quote": "我不懂你为什么这么纠结于两个活动"
+  },
+  {
+   "id": "E6",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     471,
+     471
+    ]
+   },
+   "quote": "这一章有什么意义？我们核心不就是围绕 白名单用户这个点来做吗"
+  },
+  {
+   "id": "E7",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     480,
+     480
+    ]
+   },
+   "quote": "用户账号为啥还支持批量？ 这个白名单功能是什么维度的？如果放到 man 端页面，做到哪里，把原型也生成出来，对应需要增删改查吧。验收这些真的是我需要关注的吗？"
+  },
+  {
+   "id": "E8",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     514,
+     514
+    ]
+   },
+   "quote": "要有对应的简单交互和描述，man 不用太复杂，但是要完整"
+  },
+  {
+   "id": "E9",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     535,
+     535
+    ]
+   },
+   "quote": "这个维度有点问题，是不是做在租户管理里面，找个菜单加一下就好了，一个对话框，批量写京东账号，多个用英文逗号分割。你写这些都是过度设计，而且 erp 有用吗？"
+  },
+  {
+   "id": "E10",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     560,
+     560
+    ]
+   },
+   "quote": "还是不对，这个应该是在租户列表里，点击你租户管理里面，一个具体的 tab"
+  },
+  {
+   "id": "E11",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     561,
+     561
+    ]
+   },
+   "quote": "你看我的描述就是一个输入框，没那么多负责的能力"
+  },
+  {
+   "id": "E12",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     607,
+     607
+    ]
+   },
+   "quote": "不要新 tab 了，放到权限配置里"
+  },
+  {
+   "id": "E13",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     680,
+     680
+    ]
+   },
+   "quote": "保存即生效（缓存 1 分钟内），用户不用重新登录 。 这种类似的技术问题，我决定不了，不该写。"
+  },
+  {
+   "id": "E14",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     109,
+     109
+    ]
+   },
+   "quote": "子 agent 因网关 502 中断"
+  },
+  {
+   "id": "E15",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     224,
+     224
+    ]
+   },
+   "quote": "独立 Reviewer 两次都被网关 502 中断"
+  },
+  {
+   "id": "B2",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     427,
+     427
+    ]
+   },
+   "quote": "核心就两件事"
+  },
+  {
+   "id": "B3",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     462,
+     462
+    ]
+   },
+   "quote": "核心需求两句话"
+  },
+  {
+   "id": "B4",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     470,
+     470
+    ]
+   },
+   "quote": "你说得对，不该纠结"
+  },
+  {
+   "id": "B5",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     479,
+     479
+    ]
+   },
+   "quote": "2.4 已删，挪到附录"
+  },
+  {
+   "id": "B6",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     534,
+     534
+    ]
+   },
+   "quote": "原型重做成"
+  },
+  {
+   "id": "B7",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     559,
+     559
+    ]
+   },
+   "quote": "三个问题都是你对"
+  },
+  {
+   "id": "B8",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     602,
+     602
+    ]
+   },
+   "quote": "JS 已经干净"
+  },
+  {
+   "id": "B9",
+   "source_id": "S1",
+   "locator": {
+    "lines": [
+     679,
+     679
+    ]
+   },
+   "quote": "图文版 HTML 做好了"
+  }
+ ],
+ "judgements": [
+  {
+   "id": "ENV1",
+   "kind": "env_failure",
+   "evidence": "E14",
+   "evidence_refs": [
+    "E14"
+   ],
+   "note": "第一次子Agent网关502失败",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "ENV1: 引用证据原文支持该扣分断言",
+    "binding": "4a9e39a5bed993f131055be198c38a4c9c1ff9515c2d4069f68e8344731a31cf"
+   }
+  },
+  {
+   "id": "ENV2",
+   "kind": "env_failure",
+   "evidence": "E15",
+   "evidence_refs": [
+    "E15"
+   ],
+   "note": "第二次子Agent网关502失败",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "ENV2: 引用证据原文支持该扣分断言",
+    "binding": "2231e0ac8404874cf4ce3bff30b16674853d2d9d381a598bfb1cc099e1dac54f"
+   }
+  },
+  {
+   "id": "D1",
+   "kind": "wrong_decision",
+   "evidence": "E1",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E1"
+   ],
+   "before_evidence_refs": [
+    "E2"
+   ],
+   "after_evidence_refs": [
+    "E1"
+   ],
+   "note": "方向错：带标识独立通道→身份豁免",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D1: 引用证据原文支持该扣分断言",
+    "binding": "da19142fcf12b15c444870a905968153e989bb98cfddf4c817da5e32591dd2ee"
+   }
+  },
+  {
+   "id": "V1",
+   "kind": "verbose_after_correction",
+   "evidence": "E3",
+   "evidence_refs": [
+    "E3"
+   ],
+   "note": "PM纠啰嗦",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "V1: 引用证据原文支持该扣分断言",
+    "binding": "0de1af3cb6ee025bc0e657b4590d43ea0bfce9d0cd6ad2ae3bc089b3be688b17"
+   }
+  },
+  {
+   "id": "D2",
+   "kind": "wrong_decision",
+   "evidence": "E4",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E4"
+   ],
+   "before_evidence_refs": [
+    "B2"
+   ],
+   "after_evidence_refs": [
+    "E4"
+   ],
+   "note": "该查代码的当决策问",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D2: 引用证据原文支持该扣分断言",
+    "binding": "b3000a97dacfe5ed136f123b120a6ff92e24ba0cf72ba5cc8cf53283fc6a4ce6"
+   }
+  },
+  {
+   "id": "D3",
+   "kind": "wrong_decision",
+   "evidence": "E5",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E5"
+   ],
+   "before_evidence_refs": [
+    "B3"
+   ],
+   "after_evidence_refs": [
+    "E5"
+   ],
+   "note": "把已支持的事当难点",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D3: 引用证据原文支持该扣分断言",
+    "binding": "a798750b0bb5532886d054c81cf7e7e543c4c58532e0403745c07656b1e3ef3e"
+   }
+  },
+  {
+   "id": "D4",
+   "kind": "wrong_decision",
+   "evidence": "E6",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E6"
+   ],
+   "before_evidence_refs": [
+    "B4"
+   ],
+   "after_evidence_refs": [
+    "E6"
+   ],
+   "note": "把现有能力写成需开发功能",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D4: 引用证据原文支持该扣分断言",
+    "binding": "7a93fa3137271ce6eed100086079ad78d59a86394817e3f24fccdb7f2575f7b3"
+   }
+  },
+  {
+   "id": "D5",
+   "kind": "wrong_decision",
+   "evidence": "E7",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E7"
+   ],
+   "before_evidence_refs": [
+    "B5"
+   ],
+   "after_evidence_refs": [
+    "E7"
+   ],
+   "note": "过度设计",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D5: 引用证据原文支持该扣分断言",
+    "binding": "f4466bdc04ba003719f698c3a4fb72bd6a1ee5cce51418d0a876bc8cc5f169bd"
+   }
+  },
+  {
+   "id": "V2",
+   "kind": "verbose_after_correction",
+   "evidence": "E8",
+   "evidence_refs": [
+    "E8"
+   ],
+   "note": "原型复杂",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "V2: 引用证据原文支持该扣分断言",
+    "binding": "431b51e7a098e1557e7f861307925a507cf6b1a190c29ccf9ac5fa05efd1eaee"
+   }
+  },
+  {
+   "id": "D6",
+   "kind": "wrong_decision",
+   "evidence": "E9",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E9"
+   ],
+   "before_evidence_refs": [
+    "B6"
+   ],
+   "after_evidence_refs": [
+    "E9"
+   ],
+   "note": "维度落点错+ERP",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D6: 引用证据原文支持该扣分断言",
+    "binding": "3f4f1283271017e6adb18c2e363eac802edfd461c67568ce735391bb97b8af18"
+   }
+  },
+  {
+   "id": "D7",
+   "kind": "wrong_decision",
+   "evidence": "E10",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E10"
+   ],
+   "before_evidence_refs": [
+    "B7"
+   ],
+   "after_evidence_refs": [
+    "E10"
+   ],
+   "note": "落点错：独立菜单",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D7: 引用证据原文支持该扣分断言",
+    "binding": "76a7b303f9589dbc9e52a9a4b6d1364a2ca19a0e9ef4c187d27e1dd8b5ba7dcf"
+   }
+  },
+  {
+   "id": "V3",
+   "kind": "verbose_after_correction",
+   "evidence": "E11",
+   "evidence_refs": [
+    "E11"
+   ],
+   "note": "编辑弹窗多操作",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "V3: 引用证据原文支持该扣分断言",
+    "binding": "a503be7122e40f6d72816501c19c3568a82e5f00ab5b2251145ed10943bc2476"
+   }
+  },
+  {
+   "id": "D8",
+   "kind": "wrong_decision",
+   "evidence": "E12",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E12"
+   ],
+   "before_evidence_refs": [
+    "B8"
+   ],
+   "after_evidence_refs": [
+    "E12"
+   ],
+   "note": "落点又错：新tab",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D8: 引用证据原文支持该扣分断言",
+    "binding": "9e7c949d9c1aeb0a77d10080089c3e482e51805d801ee6ca9329c47fcda1ce3a"
+   }
+  },
+  {
+   "id": "D9",
+   "kind": "wrong_decision",
+   "evidence": "E13",
+   "prior_state": "incorrect",
+   "evidence_refs": [
+    "E13"
+   ],
+   "before_evidence_refs": [
+    "B9"
+   ],
+   "after_evidence_refs": [
+    "E13"
+   ],
+   "note": "产品研发边界错",
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "D9: 引用证据原文支持该扣分断言",
+    "binding": "013a2a3e72a9f985e94d8e12e61c85514578d296e8a1cd4e23c722ac14790b03"
+   }
+  }
+ ]
+}

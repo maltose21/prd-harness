@@ -1,0 +1,1094 @@
+{
+ "units_sha256": "d624c79a0dda50b296d80bb2599e8433407adb1e8255cee84b85114be939289f",
+ "judgements": [
+  {
+   "id": "U001",
+   "semantic": "changed",
+   "note": "标题从「穿越验证及年度/月度无缝切换」改为「穿越验证」：年度/月度切换从主需求降级为附录配置",
+   "difference": "标题从「穿越验证及年度/月度无缝切换」改为「穿越验证」：年度/月度切换从主需求降级为附录配置"
+  },
+  {
+   "id": "U002",
+   "semantic": "dropped",
+   "note": "版本号标注是 draft 内部结构，终版交付稿无"
+  },
+  {
+   "id": "U003",
+   "semantic": "kept",
+   "note": "上游引用保留"
+  },
+  {
+   "id": "U004",
+   "semantic": "changed",
+   "note": "范围说明从「只覆盖穿越验证及年度/月度无缝切换」改为「只做穿越验证」，年度切换移入附录",
+   "difference": "范围说明从「只覆盖穿越验证及年度/月度无缝切换」改为「只做穿越验证」，年度切换移入附录"
+  },
+  {
+   "id": "U005",
+   "semantic": "kept",
+   "note": "背景章节保留"
+  },
+  {
+   "id": "U006",
+   "semantic": "kept",
+   "note": "背景时间口径保留"
+  },
+  {
+   "id": "U007",
+   "semantic": "kept",
+   "note": "背景保留"
+  },
+  {
+   "id": "U008",
+   "semantic": "kept",
+   "note": "核心问题表述保留"
+  },
+  {
+   "id": "U009",
+   "semantic": "kept",
+   "note": "问诊故障案例保留"
+  },
+  {
+   "id": "U010",
+   "semantic": "kept",
+   "note": "本期改动标题保留"
+  },
+  {
+   "id": "U011",
+   "semantic": "changed",
+   "note": "改动描述从「新增穿越白名单管理+穿越兑换通道+穿越查询」改为「白名单身份豁免」——机制变了",
+   "difference": "改动描述从「新增穿越白名单管理+穿越兑换通道+穿越查询」改为「白名单身份豁免」——机制变了"
+  },
+  {
+   "id": "U012",
+   "semantic": "changed",
+   "note": "「长期活动+上限重置」从本期改动降为附录的无需开发配置",
+   "difference": "「长期活动+上限重置」从本期改动降为附录的无需开发配置"
+  },
+  {
+   "id": "U013",
+   "semantic": "kept",
+   "note": "不变什么保留"
+  },
+  {
+   "id": "U014",
+   "semantic": "kept",
+   "note": "不做什么保留"
+  },
+  {
+   "id": "U015",
+   "semantic": "dropped",
+   "note": "功能点蓝图是 draft 内部结构，终版交付稿无"
+  },
+  {
+   "id": "U016",
+   "semantic": "dropped",
+   "note": "蓝图表头"
+  },
+  {
+   "id": "U017",
+   "semantic": "changed",
+   "note": "FP1 白名单从「配置型+运营后台+可穿越活动范围」改为「租户级一个输入框」",
+   "difference": "FP1 白名单从「配置型+运营后台+可穿越活动范围」改为「租户级一个输入框」"
+  },
+  {
+   "id": "U018",
+   "semantic": "changed",
+   "note": "FP2 从「穿越兑换通道+穿越标识」改为「身份豁免」",
+   "difference": "FP2 从「穿越兑换通道+穿越标识」改为「身份豁免」"
+  },
+  {
+   "id": "U019",
+   "semantic": "changed",
+   "note": "FP3 查询从「带标识」改为「身份豁免」",
+   "difference": "FP3 查询从「带标识」改为「身份豁免」"
+  },
+  {
+   "id": "U020",
+   "semantic": "changed",
+   "note": "FP4 长期活动从功能点降为附录",
+   "difference": "FP4 长期活动从功能点降为附录"
+  },
+  {
+   "id": "U021",
+   "semantic": "changed",
+   "note": "FP5 期内权益增减降为附录",
+   "difference": "FP5 期内权益增减降为附录"
+  },
+  {
+   "id": "U022",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U023",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U024",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U025",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U026",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U027",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U028",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U029",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U030",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U031",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U032",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U033",
+   "semantic": "changed",
+   "note": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留",
+   "difference": "流程图描述的「带穿越标识+穿越准入校验」机制，终版改为「身份豁免」且流程图未在终版保留"
+  },
+  {
+   "id": "U034",
+   "semantic": "kept",
+   "note": "功能需求章节保留"
+  },
+  {
+   "id": "U035",
+   "semantic": "kept",
+   "note": "3.1 白名单节保留"
+  },
+  {
+   "id": "U036",
+   "semantic": "changed",
+   "note": "「一次配置要取齐」字段清单从批量/范围/生效期/用途/申请人 改为 一个输入框",
+   "difference": "「一次配置要取齐」字段清单从批量/范围/生效期/用途/申请人 改为 一个输入框"
+  },
+  {
+   "id": "U037",
+   "semantic": "kept",
+   "note": "配置项表格结构保留"
+  },
+  {
+   "id": "U038",
+   "semantic": "kept",
+   "note": "配置项表头保留"
+  },
+  {
+   "id": "U039",
+   "semantic": "changed",
+   "note": "「支持批量录入」被删，改为一次一个输入框逗号分隔",
+   "difference": "「支持批量录入」被删，改为一次一个输入框逗号分隔"
+  },
+  {
+   "id": "U040",
+   "semantic": "changed",
+   "note": "维度从「业务组+租户」明确为「租户级」，业务组/租户只读",
+   "difference": "维度从「业务组+租户」明确为「租户级」，业务组/租户只读"
+  },
+  {
+   "id": "U041",
+   "semantic": "changed",
+   "note": "「指定活动范围」默认全部待生效，不再二选一",
+   "difference": "「指定活动范围」默认全部待生效，不再二选一"
+  },
+  {
+   "id": "U042",
+   "semantic": "changed",
+   "note": "「90天自动失效」被删，改为不做自动失效",
+   "difference": "「90天自动失效」被删，改为不做自动失效"
+  },
+  {
+   "id": "U043",
+   "semantic": "changed",
+   "note": "「用途/申请人」字段被删，更新人系统记录",
+   "difference": "「用途/申请人」字段被删，更新人系统记录"
+  },
+  {
+   "id": "U044",
+   "semantic": "kept",
+   "note": "操作权限结构保留"
+  },
+  {
+   "id": "U045",
+   "semantic": "kept",
+   "note": "操作表头保留"
+  },
+  {
+   "id": "U046",
+   "semantic": "changed",
+   "note": "「批量新增」被删，改为单个输入框",
+   "difference": "「批量新增」被删，改为单个输入框"
+  },
+  {
+   "id": "U047",
+   "semantic": "changed",
+   "note": "编辑/改账号交互从弹窗改为输入框内加减",
+   "difference": "编辑/改账号交互从弹窗改为输入框内加减"
+  },
+  {
+   "id": "U048",
+   "semantic": "changed",
+   "note": "删除/停用操作被删，改为输入框清空",
+   "difference": "删除/停用操作被删，改为输入框清空"
+  },
+  {
+   "id": "U049",
+   "semantic": "changed",
+   "note": "查询筛选项从4项缩减为按租户定位",
+   "difference": "查询筛选项从4项缩减为按租户定位"
+  },
+  {
+   "id": "U050",
+   "semantic": "kept",
+   "note": "对外名单查询保留，且明确不阻塞"
+  },
+  {
+   "id": "U051",
+   "semantic": "changed",
+   "note": "「缓存1分钟不重新登录」技术细节被删，改为「保存后即生效」",
+   "difference": "「缓存1分钟不重新登录」技术细节被删，改为「保存后即生效」"
+  },
+  {
+   "id": "U052",
+   "semantic": "kept",
+   "note": "未命中兜底保留"
+  },
+  {
+   "id": "U053",
+   "semantic": "changed",
+   "note": "「整批拒绝提示失败账号」改为「不校验账号存在」，静默去重",
+   "difference": "「整批拒绝提示失败账号」改为「不校验账号存在」，静默去重"
+  },
+  {
+   "id": "U054",
+   "semantic": "kept",
+   "note": "架构决策保留"
+  },
+  {
+   "id": "U055",
+   "semantic": "kept",
+   "note": "名单归属默认方案保留"
+  },
+  {
+   "id": "U056",
+   "semantic": "kept",
+   "note": "3.2 兑换节保留"
+  },
+  {
+   "id": "U057",
+   "semantic": "changed",
+   "note": "入参从「含穿越标识」改为「与普通兑换完全一致」",
+   "difference": "入参从「含穿越标识」改为「与普通兑换完全一致」"
+  },
+  {
+   "id": "U058",
+   "semantic": "kept",
+   "note": "判断顺序结构保留"
+  },
+  {
+   "id": "U059",
+   "semantic": "kept",
+   "note": "判断顺序表头保留"
+  },
+  {
+   "id": "U060",
+   "semantic": "changed",
+   "note": "第1步「是否带穿越标识」删除，改为「活动存在状态正常」",
+   "difference": "第1步「是否带穿越标识」删除，改为「活动存在状态正常」"
+  },
+  {
+   "id": "U061",
+   "semantic": "changed",
+   "note": "第2步「账号是否白名单」从带标识判断改为时间未到才判身份",
+   "difference": "第2步「账号是否白名单」从带标识判断改为时间未到才判身份"
+  },
+  {
+   "id": "U062",
+   "semantic": "changed",
+   "note": "第3步「目标活动是否在可穿越范围」融入身份判断",
+   "difference": "第3步「目标活动是否在可穿越范围」融入身份判断"
+  },
+  {
+   "id": "U063",
+   "semantic": "kept",
+   "note": "活动存在性校验保留"
+  },
+  {
+   "id": "U064",
+   "semantic": "kept",
+   "note": "只放开未到开始时间这条保留"
+  },
+  {
+   "id": "U065",
+   "semantic": "kept",
+   "note": "其余校验照常保留"
+  },
+  {
+   "id": "U066",
+   "semantic": "kept",
+   "note": "只豁免时间不豁免规则保留"
+  },
+  {
+   "id": "U067",
+   "semantic": "kept",
+   "note": "真实配置执行保留"
+  },
+  {
+   "id": "U068",
+   "semantic": "kept",
+   "note": "上限周期归属节保留"
+  },
+  {
+   "id": "U069",
+   "semantic": "kept",
+   "note": "上限表头保留"
+  },
+  {
+   "id": "U070",
+   "semantic": "kept",
+   "note": "按下单时间归属口径保留"
+  },
+  {
+   "id": "U071",
+   "semantic": "kept",
+   "note": "穿越归属结论保留"
+  },
+  {
+   "id": "U072",
+   "semantic": "kept",
+   "note": "待研发确认项保留"
+  },
+  {
+   "id": "U073",
+   "semantic": "kept",
+   "note": "真实性与收口保留"
+  },
+  {
+   "id": "U074",
+   "semantic": "kept",
+   "note": "收口表头保留"
+  },
+  {
+   "id": "U075",
+   "semantic": "kept",
+   "note": "真实扣减保留"
+  },
+  {
+   "id": "U076",
+   "semantic": "kept",
+   "note": "兑换单可识别保留"
+  },
+  {
+   "id": "U077",
+   "semantic": "kept",
+   "note": "数据口径保留"
+  },
+  {
+   "id": "U078",
+   "semantic": "kept",
+   "note": "库存消耗保留"
+  },
+  {
+   "id": "U079",
+   "semantic": "kept",
+   "note": "线上环境保留"
+  },
+  {
+   "id": "U080",
+   "semantic": "kept",
+   "note": "取消与回滚保留"
+  },
+  {
+   "id": "U081",
+   "semantic": "kept",
+   "note": "补偿顺序保留"
+  },
+  {
+   "id": "U082",
+   "semantic": "kept",
+   "note": "幂等保留"
+  },
+  {
+   "id": "U083",
+   "semantic": "kept",
+   "note": "幂等语义保留"
+  },
+  {
+   "id": "U084",
+   "semantic": "kept",
+   "note": "异常场景保留"
+  },
+  {
+   "id": "U085",
+   "semantic": "kept",
+   "note": "异常表头保留"
+  },
+  {
+   "id": "U086",
+   "semantic": "changed",
+   "note": "「带标识但账号不在名单」异常改为「账号不在名单却兑未开始活动」",
+   "difference": "「带标识但账号不在名单」异常改为「账号不在名单却兑未开始活动」"
+  },
+  {
+   "id": "U087",
+   "semantic": "kept",
+   "note": "名单过期处理保留"
+  },
+  {
+   "id": "U088",
+   "semantic": "kept",
+   "note": "权益未发出回滚保留"
+  },
+  {
+   "id": "U089",
+   "semantic": "kept",
+   "note": "权益已发出强制成功保留"
+  },
+  {
+   "id": "U090",
+   "semantic": "kept",
+   "note": "下游未就绪保留"
+  },
+  {
+   "id": "U091",
+   "semantic": "kept",
+   "note": "3.3 查询节保留"
+  },
+  {
+   "id": "U092",
+   "semantic": "changed",
+   "note": "入参从「含穿越标识」改为「与普通查询一致」",
+   "difference": "入参从「含穿越标识」改为「与普通查询一致」"
+  },
+  {
+   "id": "U093",
+   "semantic": "kept",
+   "note": "判断顺序保留"
+  },
+  {
+   "id": "U094",
+   "semantic": "kept",
+   "note": "查询判断表头保留"
+  },
+  {
+   "id": "U095",
+   "semantic": "changed",
+   "note": "第1步从「带标识且目标活动在范围」改为「账号是否白名单」",
+   "difference": "第1步从「带标识且目标活动在范围」改为「账号是否白名单」"
+  },
+  {
+   "id": "U096",
+   "semantic": "changed",
+   "note": "第2步从「按指定活动返回」改为「时间过滤不生效返回合集」",
+   "difference": "第2步从「按指定活动返回」改为「时间过滤不生效返回合集」"
+  },
+  {
+   "id": "U097",
+   "semantic": "kept",
+   "note": "活动状态正常校验保留"
+  },
+  {
+   "id": "U098",
+   "semantic": "kept",
+   "note": "普通用户口径保留"
+  },
+  {
+   "id": "U099",
+   "semantic": "kept",
+   "note": "返回信息一致保留"
+  },
+  {
+   "id": "U100",
+   "semantic": "kept",
+   "note": "不新增展示字段保留"
+  },
+  {
+   "id": "U101",
+   "semantic": "kept",
+   "note": "空状态保留"
+  },
+  {
+   "id": "U102",
+   "semantic": "kept",
+   "note": "兑换记录保留"
+  },
+  {
+   "id": "U103",
+   "semantic": "kept",
+   "note": "部分失败降级保留"
+  },
+  {
+   "id": "U104",
+   "semantic": "changed",
+   "note": "FP4 长期活动章节整体降为附录「切换执行清单」，标注无需开发",
+   "difference": "FP4 长期活动章节整体降为附录「切换执行清单」，标注无需开发"
+  },
+  {
+   "id": "U105",
+   "semantic": "changed",
+   "note": "一次切换取齐内容移入附录",
+   "difference": "一次切换取齐内容移入附录"
+  },
+  {
+   "id": "U106",
+   "semantic": "changed",
+   "note": "切换规则移入附录",
+   "difference": "切换规则移入附录"
+  },
+  {
+   "id": "U107",
+   "semantic": "changed",
+   "note": "切换规则表头移入附录",
+   "difference": "切换规则表头移入附录"
+  },
+  {
+   "id": "U108",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U109",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U110",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U111",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U112",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U113",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U114",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U115",
+   "semantic": "kept",
+   "note": "切换口径内容保留在附录（含义不变，位置从正文移附录）"
+  },
+  {
+   "id": "U116",
+   "semantic": "kept",
+   "note": "权益类型差异表保留在附录"
+  },
+  {
+   "id": "U117",
+   "semantic": "kept",
+   "note": "类型差异表头保留"
+  },
+  {
+   "id": "U118",
+   "semantic": "kept",
+   "note": "各权益类型切换动作保留在附录"
+  },
+  {
+   "id": "U119",
+   "semantic": "kept",
+   "note": "各权益类型切换动作保留在附录"
+  },
+  {
+   "id": "U120",
+   "semantic": "kept",
+   "note": "各权益类型切换动作保留在附录"
+  },
+  {
+   "id": "U121",
+   "semantic": "kept",
+   "note": "各权益类型切换动作保留在附录"
+  },
+  {
+   "id": "U122",
+   "semantic": "kept",
+   "note": "各权益类型切换动作保留在附录"
+  },
+  {
+   "id": "U123",
+   "semantic": "kept",
+   "note": "未命中兜底保留"
+  },
+  {
+   "id": "U124",
+   "semantic": "kept",
+   "note": "切换异常处理保留"
+  },
+  {
+   "id": "U125",
+   "semantic": "changed",
+   "note": "FP5 期内权益增减降为附录",
+   "difference": "FP5 期内权益增减降为附录"
+  },
+  {
+   "id": "U126",
+   "semantic": "changed",
+   "note": "一次操作取齐移入附录",
+   "difference": "一次操作取齐移入附录"
+  },
+  {
+   "id": "U127",
+   "semantic": "changed",
+   "note": "场景规则表移入附录",
+   "difference": "场景规则表移入附录"
+  },
+  {
+   "id": "U128",
+   "semantic": "kept",
+   "note": "期内新增权益口径保留"
+  },
+  {
+   "id": "U129",
+   "semantic": "kept",
+   "note": "期内下架保留"
+  },
+  {
+   "id": "U130",
+   "semantic": "kept",
+   "note": "上限层级保留"
+  },
+  {
+   "id": "U131",
+   "semantic": "kept",
+   "note": "共享上限表达保留"
+  },
+  {
+   "id": "U132",
+   "semantic": "kept",
+   "note": "配置纠错风险保留"
+  },
+  {
+   "id": "U133",
+   "semantic": "dropped",
+   "note": "「验收标准」14条AC表在终版删掉，改为一段「验收口径」"
+  },
+  {
+   "id": "U134",
+   "semantic": "dropped",
+   "note": "AC表头删除"
+  },
+  {
+   "id": "U135",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U136",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U137",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U138",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U139",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U140",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U141",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U142",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U143",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U144",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U145",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U146",
+   "semantic": "dropped",
+   "note": "逐条AC用例删除，仅保留口径概述，明细移至 draft v3"
+  },
+  {
+   "id": "U147",
+   "semantic": "dropped",
+   "note": "「非功能需求」章节删除"
+  },
+  {
+   "id": "U148",
+   "semantic": "dropped",
+   "note": "非功能表头删除"
+  },
+  {
+   "id": "U149",
+   "semantic": "dropped",
+   "note": "非功能项(名单规模/时延/性能/可观测/安全)删除"
+  },
+  {
+   "id": "U150",
+   "semantic": "dropped",
+   "note": "非功能项(名单规模/时延/性能/可观测/安全)删除"
+  },
+  {
+   "id": "U151",
+   "semantic": "dropped",
+   "note": "非功能项(名单规模/时延/性能/可观测/安全)删除"
+  },
+  {
+   "id": "U152",
+   "semantic": "dropped",
+   "note": "非功能项(名单规模/时延/性能/可观测/安全)删除"
+  },
+  {
+   "id": "U153",
+   "semantic": "dropped",
+   "note": "非功能项(名单规模/时延/性能/可观测/安全)删除"
+  },
+  {
+   "id": "U154",
+   "semantic": "kept",
+   "note": "待确认章节保留"
+  },
+  {
+   "id": "U155",
+   "semantic": "kept",
+   "note": "待确认表头保留"
+  },
+  {
+   "id": "U156",
+   "semantic": "changed",
+   "note": "T1 时长上限校验保留，但改述为「倾向可配未实测」",
+   "difference": "T1 时长上限校验保留，但改述为「倾向可配未实测」"
+  },
+  {
+   "id": "U157",
+   "semantic": "changed",
+   "note": "T2 同一SKU跨活动已查代码确认支持，从待确认项移除",
+   "difference": "T2 同一SKU跨活动已查代码确认支持，从待确认项移除"
+  },
+  {
+   "id": "U158",
+   "semantic": "kept",
+   "note": "T3 两条链路都改保留"
+  },
+  {
+   "id": "U159",
+   "semantic": "kept",
+   "note": "T4 上限周期键保留"
+  },
+  {
+   "id": "U160",
+   "semantic": "kept",
+   "note": "T5 年上限回滚bug保留"
+  },
+  {
+   "id": "U161",
+   "semantic": "kept",
+   "note": "T6 纠错手段保留"
+  },
+  {
+   "id": "U162",
+   "semantic": "changed",
+   "note": "T7 从「穿越标识传递防篡改」改为「白名单权限审计」",
+   "difference": "T7 从「穿越标识传递防篡改」改为「白名单权限审计」"
+  },
+  {
+   "id": "U163",
+   "semantic": "kept",
+   "note": "跨系统依赖表保留"
+  },
+  {
+   "id": "U164",
+   "semantic": "kept",
+   "note": "依赖表头保留"
+  },
+  {
+   "id": "U165",
+   "semantic": "changed",
+   "note": "PLUS前端依赖从「强」改为「弱」",
+   "difference": "PLUS前端依赖从「强」改为「弱」"
+  },
+  {
+   "id": "U166",
+   "semantic": "changed",
+   "note": "猎户座CMS依赖从「强」改为「中」",
+   "difference": "猎户座CMS依赖从「强」改为「中」"
+  },
+  {
+   "id": "U167",
+   "semantic": "kept",
+   "note": "各事业部依赖保留"
+  },
+  {
+   "id": "U168",
+   "semantic": "kept",
+   "note": "各事业部依赖保留"
+  },
+  {
+   "id": "U169",
+   "semantic": "kept",
+   "note": "各事业部依赖保留"
+  },
+  {
+   "id": "U170",
+   "semantic": "kept",
+   "note": "各事业部依赖保留"
+  },
+  {
+   "id": "U171",
+   "semantic": "kept",
+   "note": "各事业部依赖保留"
+  },
+  {
+   "id": "U172",
+   "semantic": "kept",
+   "note": "待确认章节保留"
+  },
+  {
+   "id": "U173",
+   "semantic": "kept",
+   "note": "当场问题节保留"
+  },
+  {
+   "id": "U174",
+   "semantic": "kept",
+   "note": "无当场问题保留"
+  },
+  {
+   "id": "U175",
+   "semantic": "kept",
+   "note": "代拍决策说明保留"
+  },
+  {
+   "id": "U176",
+   "semantic": "kept",
+   "note": "代拍决策表保留"
+  },
+  {
+   "id": "U177",
+   "semantic": "kept",
+   "note": "代拍表头保留"
+  },
+  {
+   "id": "U178",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U179",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U180",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U181",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U182",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U183",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U184",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U185",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U186",
+   "semantic": "kept",
+   "note": "代拍决策项保留"
+  },
+  {
+   "id": "U187",
+   "semantic": "kept",
+   "note": "隐式关联保留"
+  },
+  {
+   "id": "U188",
+   "semantic": "kept",
+   "note": "伊藤自查保留"
+  },
+  {
+   "id": "U189",
+   "semantic": "kept",
+   "note": "伊藤结论保留"
+  },
+  {
+   "id": "U190",
+   "semantic": "dropped",
+   "note": "溯源记录是 draft 内部结构，交付版无"
+  },
+  {
+   "id": "U191",
+   "semantic": "dropped",
+   "note": "溯源表头删除"
+  },
+  {
+   "id": "U192",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U193",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U194",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U195",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U196",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U197",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U198",
+   "semantic": "dropped",
+   "note": "溯源明细删除"
+  },
+  {
+   "id": "U199",
+   "semantic": "dropped",
+   "note": "涉及前端范围章节删除"
+  },
+  {
+   "id": "U200",
+   "semantic": "dropped",
+   "note": "前端表头删除"
+  },
+  {
+   "id": "U201",
+   "semantic": "changed",
+   "note": "运营后台落点从「新增白名单页」改为「权限配置tab内区块」",
+   "difference": "运营后台落点从「新增白名单页」改为「权限配置tab内区块」"
+  },
+  {
+   "id": "U202",
+   "semantic": "kept",
+   "note": "商家后台无变更保留"
+  },
+  {
+   "id": "U203",
+   "semantic": "kept",
+   "note": "C端无变更保留"
+  },
+  {
+   "id": "U204",
+   "semantic": "dropped",
+   "note": "迭代状态是 draft 内部结构"
+  },
+  {
+   "id": "U205",
+   "semantic": "dropped",
+   "note": "迭代状态明细删除"
+  },
+  {
+   "id": "U206",
+   "semantic": "dropped",
+   "note": "迭代状态明细删除"
+  },
+  {
+   "id": "U207",
+   "semantic": "dropped",
+   "note": "迭代状态明细删除"
+  }
+ ]
+}

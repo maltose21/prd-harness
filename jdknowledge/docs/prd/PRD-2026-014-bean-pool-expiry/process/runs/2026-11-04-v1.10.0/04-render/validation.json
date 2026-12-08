@@ -1,0 +1,19 @@
+{
+  "skill_version": "1.10.0",
+  "date": "2026-11-04",
+  "selfcheck_tests_passed": 257,
+  "report_lines": 251,
+  "max_line_characters": 164,
+  "metric_cards": 8,
+  "recommendations": 7,
+  "table_column_counts": [3, 4, 8],
+  "all_headings_and_metrics_preserved": true,
+  "all_local_source_links_exist": true,
+  "offline_responsive_print_css_present": true,
+  "old_report_files_unchanged": 55,
+  "original_prd_files_unchanged": 16,
+  "visual_validation": "not_completed",
+  "external_publication": "success_verified",
+  "joyspace_url": "https://joyspace.jd.com/pages/YJ2yjzBV6rCcJRmuCktJ",
+  "remote_creator_body_folder_attachment_verified": true
+}

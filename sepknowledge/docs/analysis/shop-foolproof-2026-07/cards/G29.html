@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 商品/订单全模块系统性缺口（G29）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+</style>
+<style>
+  /* G29 系统性缺口：不用单页真图，改用"问题清单卡" */
+  .sysbar { background:#fef0f0; border:1px solid #fbc4c4; border-radius:8px; padding:14px 16px; margin-bottom:14px; text-align:center; }
+  .sysbar .big { font-size:22px; font-weight:700; color:#f56c6c; letter-spacing:.5px; }
+  .sysbar .sub { font-size:12.5px; color:#c0341d; margin-top:4px; }
+  .flist { border:1px solid #eef0f3; border-radius:8px; overflow:hidden; background:#fff; }
+  .frow { display:flex; align-items:center; padding:11px 14px; border-bottom:1px solid #f2f4f7; font-size:13px; }
+  .frow:last-child { border-bottom:none; }
+  .frow .mark { flex:none; width:22px; }
+  .frow .fld { flex:none; width:96px; font-weight:600; color:#1f2329; }
+  .frow .pg { flex:1; color:#606266; }
+  .frow .why { flex:none; width:150px; color:#c0341d; font-size:12px; text-align:right; }
+  .frow.head { background:#fafbfc; color:#8a9099; font-size:11.5px; font-weight:600; }
+  .frow.head .fld,.frow.head .why { color:#8a9099; font-weight:600; }
+  .std-row { display:flex; align-items:center; padding:11px 14px; font-size:13px; background:#f0faf5; border-top:2px solid #b7ebd3; }
+  .std-row .mark { flex:none; width:22px; }
+  .std-row .fld { flex:none; width:96px; font-weight:600; color:#00875a; }
+  .std-row .pg { flex:1; color:#00875a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G29</span>
+    <h1>商品 / 订单全模块 — 数值防呆系统性缺失</h1>
+    <span class="route">sepGoodManage · sepExchangeManage（汇总）</span>
+  </div>
+  <div class="body">
+    <!-- 左：系统性问题清单卡（非单页真图） -->
+    <div class="proto">
+      <div class="proto-label">全模块数值字段体检（汇总性缺口，非单页）</div>
+      <div class="sysbar">
+        <div class="big">系统性缺口：全模块 0 个字段用 el-input-number</div>
+        <div class="sub">整个商品/订单模块，没有一个数值字段用步进控件，没有一个设 precision</div>
+      </div>
+      <div class="flist">
+        <div class="frow head"><span class="mark"></span><span class="fld">数值字段</span><span class="pg">所在页面</span><span class="why">病因</span></div>
+        <div class="frow"><span class="mark">🔴</span><span class="fld">商品单价</span><span class="pg">新建自定义商品 <code>create-goods-self</code></span><span class="why">裸 number · 无 min/max</span></div>
+        <div class="frow"><span class="mark">🔴</span><span class="fld">商品库存</span><span class="pg">新建自定义商品 <code>create-goods-self</code></span><span class="why">min/max=字符位数</span></div>
+        <div class="frow"><span class="mark">🔴</span><span class="fld">商品库存</span><span class="pg">新建京东商品 <code>create-goods-real</code></span><span class="why">min/max=字符位数</span></div>
+        <div class="std-row"><span class="mark">✅</span><span class="fld">补库存数量</span><span class="pg">全仓仅 3 处用对了（StockTaskSetting / GoodTable / MoneySetDialog），无一在本模块</span></div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p>这不是单个字段的坑，而是<strong>整个商品/订单模块的系统性缺失</strong>：库存、单价、京豆数等所有数值字段，<strong>无一使用 <code>el-input-number</code>、无一设 <code>precision</code></strong>。全部是裸 <code>&lt;el-input&gt;</code>，靠 rules 里的 <code>min/max</code> 兜底。</p>
+        <ul>
+          <li><strong>min/max 全是字符长度陷阱</strong>：rules 不带 <code>type:'number'</code>，写 <code>min:1,max:8</code> 校验的是"1 到 8 位字符"，不是数值范围 → 上限直达 <code>99999999</code>。<span class="loc">见 G25-G27 逐条</span></li>
+          <li><strong>标杆稀缺</strong>：全仓只有 3 处把 <code>el-input-number</code> 用对了，<strong>没有一处落在商品/订单模块</strong>。开发不是不会写，是这个模块从头到尾没参照标杆。</li>
+        </ul>
+        <span class="impact">同一个坑复制粘贴到每个数值字段 → 单点修复不解决问题，需按模式批量整改</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>不是逐个打补丁，而是<strong>确立一条模块级规范</strong>：所有数值字段一律用 <code>el-input-number</code>，一律带 <code>precision</code>，rules 一律加 <code>type:'number'</code>。照抄本仓已有标杆，全模块拉齐。</p>
+        <div class="fix-box">
+          <div class="std">✓ 模块级范式（照抄标杆，全字段套用）</div>
+<pre><span class="c">// 整数（库存/数量）→ 抄 StockTaskSetting.vue:252-264</span>
+<span class="k">&lt;el-input-number</span> <span class="k">:min</span>=<span class="v">"1"</span> <span class="k">:max</span>=<span class="v">"上限"</span> <span class="k">:precision</span>=<span class="v">"0"</span>
+  <span class="k">:step</span>=<span class="v">"1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+<span class="c">// 带小数（金额/单价）→ 抄 MoneySetDialog/index.vue:37-47</span>
+<span class="k">&lt;el-input-number</span> <span class="k">:min</span>=<span class="v">"0.01"</span> <span class="k">:precision</span>=<span class="v">"2"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+<span class="c">// rules 统一加 type:'number'，min/max 才按数值算</span>
+{ <span class="k">required</span>:<span class="v">true</span>, <span class="k">type</span>:<span class="v">'number'</span>, <span class="k">min</span>:<span class="v">1</span>, <span class="k">max</span>:<span class="v">上限</span> }</pre>
+        </div>
+        <p style="margin-top:12px;">整改口径：① 数值字段全换 <code>el-input-number</code>；② 整数 <code>precision=0</code>、金额 <code>precision=2</code>；③ 所有 rules 补 <code>type:'number'</code>，把"字符位数"改回"数值范围"。逐字段见 G25 / G26 / G27。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

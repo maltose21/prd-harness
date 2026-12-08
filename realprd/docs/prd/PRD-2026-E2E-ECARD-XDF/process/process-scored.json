@@ -1,0 +1,177 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-E2E-ECARD-XDF",
+  "pricing": "incremental",
+  "total_deduction": 60.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 4,
+      "raw": 50.0,
+      "applied": 50.0,
+      "capped": false
+    },
+    "should_not_ask": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 1,
+      "raw": 2.0,
+      "applied": 2.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "P1",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "AI 盲信主 PRD，明知「即买即用预占」与代码矛盾仍写进卡中台 PRD，未质疑也未问人",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P2",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "AI 把结算中台的并行预占编排、回滚、快照越界写进卡中台 PRD",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P4",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "AI 把明细页类型标签、落地页路由、查卡接口入参都写成卡中台新增/修改，实际是透传/复用",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P6",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "AI 用 mermaid 自绘流程图冒充主 PRD 真实原型图",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "P3",
+      "kind": "should_not_ask",
+      "label": "不该问(输入/知识库/代码足够仍问)",
+      "evidence": "AI 反问用户查卡接口入参是透传还是新增，而这是代码能查证的",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "P5",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "AI 写选中刷新逻辑没讲清为何结算直接调激励，且漏写即买即用不改",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "P7",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "图片获取 401、JoySpace 写凭据未配置等环境故障，拖慢交付",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 2.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": [],
+  "input_sha256": "6429d1ce6bd1d540a2b0eb2dca67b84a380daa34fda69f977cd558278d784d2c",
+  "resolved_weights": {
+    "schema": "prd-process-analyzer/process-weights/v1",
+    "full_score": 100,
+    "base": "过程分不独立成总分,从 0 起计扣分,合并时从改造点分里减。理由:过程缺陷(不该问/啰嗦)不该把'产物全对'的加分淹没,也不该让'产物错但过程干净'显得完美。",
+    "deductions": {
+      "should_not_ask": {
+        "per": 5,
+        "cap": 15,
+        "label": "不该问(输入/知识库/代码足够仍问)"
+      },
+      "missed_ask": {
+        "per": 10,
+        "cap": 30,
+        "label": "该问没问(漏问)"
+      },
+      "wrong_decision": {
+        "per": 5,
+        "cap": 50,
+        "label": "AI 判断错(方向/口径/定性反了)"
+      },
+      "ai_expression_corrected": {
+        "per": 3,
+        "cap": 9,
+        "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)"
+      },
+      "verbose_after_correction": {
+        "per": 3,
+        "cap": 9,
+        "label": "PM 纠'啰嗦'后才裁(交付粒度失配)"
+      },
+      "structure_wrong": {
+        "per": 5,
+        "cap": 15,
+        "label": "交付结构不符模板(缺章/错位)"
+      },
+      "env_failure": {
+        "per": 2,
+        "cap": 6,
+        "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)"
+      }
+    },
+    "notes": "初值可调。改本文件或在 process-judgements.json 顶部放 weights 键覆盖,或 --weights 传入。每项扣分都必须挂依据(行号/文件),无依据脚本拒绝——与 score.py 同构的'依据闸'。计价为递增:同类 kind 第 N 次出现扣 per×N(判定文件必须按时间先后排条目),单类封顶 cap。wrong_decision cap=50 / missed_ask per=10 cap=30 按 PRD-2026-011 真实灾难案例校准(见 prd-eval/tests/scores-calibration.md)——'作废一版方向'不该被定价成'多问一个问题'。judgements 条目可带可选 mapped_to(映射到的改造点 id):方向错/该问没问若根因已映射到改造点(其 evolution=fixed_later,救援费在③产物账收),标了就只记录不扣,防同一根因两本账重复计价;递增计价对未映射项照旧。"
+  },
+  "weights_sha256": "1aea3f9921960c1bec9c9a993aa3615f7c3cad9bbfc878a304324638a732ee2b",
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 1,
+    "evidence_count": 7,
+    "bindings": {
+      "/private/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/prd-process-analyzer-snapshots-a1m7gwmu/1-21519e75-cf9c-4bd1-9b1c-f18c005137f4/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl": "920d851934a2f333b1376dcc1ed04b8c7780c72760e1f8ce766818cd5abc9962"
+    },
+    "reviewed_findings": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "P7"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  }
+}

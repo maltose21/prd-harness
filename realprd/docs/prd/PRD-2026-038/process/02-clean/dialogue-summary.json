@@ -1,0 +1,43 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-038",
+  "counts": {
+    "对话总次数": 2,
+    "纠偏次数": 2,
+    "合理对话": 2,
+    "澄清次数": 0,
+    "其他对话次数": 0
+  },
+  "rounds": [
+    {
+      "round": 5,
+      "bucket": "correction",
+      "summary": "用户要求去掉自己无法确认的联调事项，并指定11.24上线；按纠偏优先归纠错，日期是同回合补充，不另计澄清",
+      "evidence": "原始transcript:681，用户原话：有一些我午无法确认的东西可以去掉，写一下上线时间11.24"
+    },
+    {
+      "round": 6,
+      "bucket": "correction",
+      "summary": "用户指出客户端信息表述难懂，质疑额外异常边界和他方分工是否属于本需求；随后删规则和验收、压缩依赖",
+      "evidence": "原始transcript:850，用户原话：看不懂，在这个需求里吗？及三处选文；修订Write:922、Edit:923/940"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条真实需求，不计生成后的互动回合；原始transcript:3"
+    },
+    {
+      "round": 2,
+      "reason": "Read图片工具合成的尺寸说明，不是用户主动提供新要求；原始transcript:361"
+    },
+    {
+      "round": 3,
+      "reason": "Read裁图工具合成的尺寸说明，不是用户消息；原始transcript:413"
+    },
+    {
+      "round": 4,
+      "reason": "上下文压缩生成的续聊摘要，不是用户纠错或回答；原始transcript:640"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "prd_id": "PRD-2026-009-multicurrency-rebate-shield",
+  "note": "事后追认(2026-09-15补记),非实时采集;仅供参考",
+  "primary_domain": "shoppingbeans",
+  "related_domains": ["finance"],
+  "route": "ROUTE-MALL-002 购物返豆",
+  "risk_tags": ["资损", "计算口径", "跨系统", "历史兼容"],
+  "skill_chain": [
+    {"step": 1, "skill": "jdbean-chat-intake", "purpose": "识别请求意图", "note": "实际走错门:chat-intake是知识摄入不是PRD生成入口,已纠正改走路由网关"},
+    {"step": 2, "skill": "route_index网关", "purpose": "路由命中 ROUTE-MALL-002 购物返豆", "action": "按required_sources加载最小充分知识包"},
+    {"step": 3, "skill": "jdbean-prd-writer", "purpose": "起草独立PRD", "requirement_type": "decision(决策类:币种维度返豆屏蔽判定)"},
+    {"step": 4, "skill": "jdbean-prd-reviewer", "purpose": "独立反向评审D0-D8", "finding": "D5抓出业务线漏黔货出山(1项重要遗漏),已修复"},
+    {"step": 5, "tool": "hooks/validate-prd-source-coverage.sh", "purpose": "来源覆盖机器校验", "result": "22 claim全溯源,0阻断"}
+  ],
+  "code_verification": [
+    "核实预返接口PredictRequest/PredictSkuRequest/OrderSkuPredictRequest均有extMap扩展位(币种可透传)",
+    "核实返豆系统当前纯人民币假设(EPopAccountMq.CURRENCY=CNY默认值,全链路无币种判断)"
+  ]
+}

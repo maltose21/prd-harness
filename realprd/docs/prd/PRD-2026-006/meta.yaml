@@ -1,0 +1,9 @@
+prd_id: PRD-2026-006
+title: 小金库接入超市卡充值
+source_document: 【PRDing】小金库接入超市卡充值v26.7.7.pdf
+source_author: 肖赞玉
+source_version: v26.7.7
+source_date: 2025-05-21
+analysis_scope: 卡中台（上下游标注：超市/小金库/激励中台/礼品卡/营销风控）
+created: 2026-06-15
+status: phase-0-identify

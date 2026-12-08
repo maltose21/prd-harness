@@ -1,0 +1,378 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/evaluation-recheck-20261103/first/process/01-collect/first-visible.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/evaluation-recheck-20261103/first/process/01-collect/last-delivered.md",
+  "unit_count": 60,
+  "excluded_non_content_count": 1,
+  "comparison_scale": {
+    "initial_units": 60,
+    "final_units": 23,
+    "initial_bytes": 5336,
+    "final_bytes": 1337,
+    "unit_count_ratio": 0.3833,
+    "large_contraction": true
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 汪贝抵钱人群定投 PRD",
+      "verbatim": true,
+      "final_location": "终版第1行"
+    },
+    {
+      "id": "U002",
+      "snippet": "**状态：待审核稿｜日期：2026-10-28**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "## 1. 背景与范围",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "汪贝抵钱希望按用户身份展示适用商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "积分中台本期只补充商品查询返回的人群限制配置，供商超判断用户是否适用；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "人群匹配、商品筛选、专享标签、前台开关和空页处理由商超负责。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "复用现有商品配置和兑换资格校验，不新增本方页面、人群匹配能力或专享标签配置，不改订单、支付、扣减、库存和退款。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "来源：2026-09-23《汪贝抵钱人群定投需求沟通》完整发言及所附《汪贝加价购：人群定投和身份专享角标》，不是仅依据会议自动总结。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "## 2. 返回字段与规则",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "### 2.1 业务输入与输出",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "商超继续按现有店铺／商户条件查询活动商品，不新增用户身份输入。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "每条返回的活动商品补充以下五项，必须对应这条活动商品，不能只按商品编号合并、串用其他活动配置。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "| 字段 | 返回内容 | 来源 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "| 人群包ID | 当前有效配置的完整包ID；多个沿用英文逗号分隔，不按前台5个上限截断 | 会议00:07:16；附件字段清…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "| 兑换限制类别 | 本期返回人群包限制类别；不因此新增黑白名单能力 | 附件字段清单；当前本地配置 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "| 人群限制策略 | 明确“仅包内用户可兑”或“包内用户不可兑”，不由商超仅凭包ID猜方向 | 会议00:11:05；当前本地…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "| 不可兑标题 | 配置原文，沿用现有最长20位；不改写、不自动生成“新客专享／PLUS专享” | 会议00:12:22–00…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "| 不可兑描述 | 配置原文，沿用现有最长40位；保留兑换失败提示含义 | 会议00:13:23–00:13:29；当前本地配置 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "### 2.2 生效、空值与异常",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "- 已启用且配置完整有效：五项完整返回。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "沿用已有配置校验，不改变现有单配置最多10个包ID的约束。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "- 未启用或已停用：五项整体为空，不返回停用规则。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "空值仅表示本次未下发有效人群限制，不表示用户已获得兑换资格。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "- 已启用但配置缺失、任一必需项为空、类别或策略无法解释、配置读取失败：不得返回半套字段，也不得用正常空值冒充无限制。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "- **产品默认决策（尚未独立审核）**：以上异常使当次查询失败，不静默删除异常商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "依据是不能把“未知”变成“无限制”；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "代价是单条异常可能影响本次查询可用性。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "此为本稿提出的处理规则，不是会议已确认或现网已有行为；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "产研核对时可以修改。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "未启用／停用返回空值也是本稿默认：仅下发当前生效规则，避免停用配置继续影响展示；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "不对就改。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "当前本地校验要求五项非空，所以“已启用但标题／描述缺失”属于异常，不是正常空值。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "### 2.3 兼容与职责边界",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "正常有效数据仍按原查询条件返回，保留商品范围、顺序、分页、总数、价格、积分、库存与刷新规则，不改为一次全量返回。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "商超实际使用的查询入口及所有使用中的商品读取方式、各页返回须保持五项口径一致。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "商超“最多处理5个人群包ID”是消费策略，不限制本方包ID返回或商品数量。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "不可兑文案供商超使用，但本方不把失败提示转换成专享标签。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "展示或筛选结果不替代兑换时资格校验，原双向人群校验与失败提示继续生效。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "## 3. 验收",
+      "verbatim": true,
+      "final_location": "终版第27行"
+    },
+    {
+      "id": "U040",
+      "snippet": "1. 两条活动商品分别配置“仅包内可兑”和“包内不可兑”，各自返回五项及正确方向；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "同一商品出现在不同活动时不串配置。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "2. 有效配置含6个人群包，或一页商品累计包ID超过5个，仍完整返回，不截断包ID或减少商品数；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "不放宽现有10个的配置约束。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "3. 未启用、已停用、未启用且无配置的历史商品，五项整体为空，不泄露停用配置；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "已启用却缺配置不能按该正常空态处理。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "4. 20位标题、40位描述保留原文；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "已启用却缺任一必需项、类别／策略异常或读取失败，按上述默认决策返回当次失败，不正常少返商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "5. 正常查询的旧字段、排序、分页、总数、库存保持原口径；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "实际使用入口、各页及各商品读取方式的新增字段一致，旧消费者无需增加用户身份输入。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "6. 目标商户完成既有配置开通核对后，分别回归包内可兑／不可兑及失败文案；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U051",
+      "snippet": "绕过前台筛选仍不能跳过兑换资格校验。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "**联调前置（业务／研发）**：附件给出的116901是素材ID／商户编码，不能未经映射核对当作内部店铺ID。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "确认目标商户对应关系、实际查询入口、配置开通、相关开关与有效商品配置。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "当前取证仅证明本地配置及候选查询情况，未确认线上实际发布版本；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "会议旧排期不作为当前上线承诺。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U056",
+      "snippet": "**审核与交付限制**：需求提取独立审核因限流未完成，正式draft审核及交付两维验证尚未完成；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U057",
+      "snippet": "本稿不是已审终版。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U058",
+      "snippet": "附件三张截图未有效获取，不据此补造页面或原型。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U059",
+      "snippet": "会议：https://joyminutes.jd.com/minutes/459943f703a49202",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U060",
+      "snippet": "附件：https://joyspace.jd.com/pages/9MS8HP65Q4Q3OC4CDIfe",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "prd-collector/scan-result/v1",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-009-multicurrency-rebate-shield",
+  "prd_id": "PRD-2026-009",
+  "project_root": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge",
+  "status": "pending_confirmation",
+  "generated_at": "2026-09-17 16:57:13",
+  "final_version": {
+    "status": "found",
+    "confidence": "likely",
+    "primary": {
+      "rel": "PRD.md",
+      "mtime": "2026-09-14 15:08",
+      "lines": 149,
+      "ext": ".md"
+    },
+    "reasons": [
+      "修改时间最晚",
+      "正文最完整(行数最多)"
+    ],
+    "other_candidates": []
+  },
+  "first_version": {
+    "status": "no_independent_first",
+    "primary": null,
+    "reasons": [
+      "目录里可识别的 PRD 正文只有终版一份(PRD.md)",
+      "无更早的独立初稿,如实标'无独立初版'"
+    ]
+  },
+  "version_chain": [],
+  "traces": [
+    {
+      "rel": "process/README.md",
+      "size": 1069,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process']"
+      ]
+    },
+    {
+      "rel": "process/decision-record.md",
+      "size": 2556,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'decision', 'record']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "process/execution-log.md",
+      "size": 1591,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'log']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "process/quality-card.md",
+      "size": 5204,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'quality']"
+      ]
+    },
+    {
+      "rel": "process/skill-chain.json",
+      "size": 1403,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'skill-chain']"
+      ]
+    },
+    {
+      "rel": "process/transcript-summary.md",
+      "size": 1525,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'summary']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "process/transcript.jsonl",
+      "size": 1632,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process']"
+      ]
+    }
+  ],
+  "transcripts": {
+    "local": [
+      {
+        "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-009-multicurrency-rebate-shield/process/transcript.jsonl",
+        "rel": "process/transcript.jsonl",
+        "note": "PRD 目录内自带的对话记录,直接归本次生成"
+      }
+    ],
+    "candidates": [
+      {
+        "name": "2c0ae09a-c545-42f0-93a4-0d2d40a9cfc9.jsonl",
+        "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/2c0ae09a-c545-42f0-93a4-0d2d40a9cfc9.jsonl",
+        "role": "needs_review",
+        "confidence": "guess",
+        "id_hits": 104,
+        "artifact_edits": 0,
+        "process_touches": 0,
+        "id_density": 0.1075,
+        "cwd_match": true,
+        "first_human": "基于以下沟通内容生成 prd：罗姗\n09月08日 15:20\n@全体成员  退款不退货业务需求：针对1个skuuid支持用户多次申请退款，并且退款后依然可以申请退货，预计1022上线。\n\n本期需求中，skuuid的钱未退尽或未退货之前，不会扣减可售后数量。请大家评估此种场景下对大家现有的业务或系统有没有影响。部分同学之",
+        "basis": [
+          "对话工作目录就在本 PRD 所在项目",
+          "提到编号 104 次(密度 0.108)、编辑产物 0 处,既非明显主体也非明显无关"
+        ]
+      },
+      {
+        "name": "3f5d588a-4c15-4beb-85dc-1aabf4cdf53d.jsonl",
+        "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/3f5d588a-4c15-4beb-85dc-1aabf4cdf53d.jsonl",
+        "role": "needs_review",
+        "confidence": "guess",
+        "id_hits": 7,
+        "artifact_edits": 0,
+        "process_touches": 0,
+        "id_density": 0.0164,
+        "cwd_match": true,
+        "first_human": "基于桌面文件：【主PRD】指数3.0 升级buybox.pdf 生成京豆部分 prd。这个主 prd 内容很多，你就做和京豆相关的。做之前你可以查一下历史上指数交易怎么做的，这次是一个升级。",
+        "basis": [
+          "对话工作目录就在本 PRD 所在项目",
+          "提到编号 7 次(密度 0.016)、编辑产物 0 处,既非明显主体也非明显无关"
+        ]
+      },
+      {
+        "name": "5a92d29f-bf86-4f1c-bf9e-db11aac82e0f.jsonl",
+        "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/5a92d29f-bf86-4f1c-bf9e-db11aac82e0f.jsonl",
+        "role": "process_only",
+        "confidence": "likely",
+        "id_hits": 108,
+        "artifact_edits": 0,
+        "process_touches": 143,
+        "id_density": 0.0961,
+        "cwd_match": true,
+        "first_human": "目前有一个多币种的玩法，可以参考桌面文件：【已评】多币种-京豆+积分商城屏蔽.pdf。 这里写了抵扣的屏蔽。目前要参考这个方案做预返和实返的屏蔽。 基于以上内容生成 prd。",
+        "basis": [
+          "对话工作目录就在本 PRD 所在项目",
+          "只操作 process/ 复盘目录(143 处)、不碰产物,疑似复盘而非生成"
+        ]
+      }
+    ]
+  },
+  "trace_subdirs": [
+    "process",
+    "process/01-collect",
+    "process/02-clean",
+    "process/03-analyze",
+    "process/04-render"
+  ]
+}

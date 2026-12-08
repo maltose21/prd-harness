@@ -1,0 +1,15 @@
+{
+  "schema": "prd-process-analyzer/capture/v1",
+  "sources": [
+    {
+      "path": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/prd-process-analyzer-snapshots-a1m7gwmu/1-21519e75-cf9c-4bd1-9b1c-f18c005137f4/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl",
+      "role": "main",
+      "from_line": 1,
+      "until_line": 1588,
+      "sha256": "920d851934a2f333b1376dcc1ed04b8c7780c72760e1f8ce766818cd5abc9962"
+    }
+  ],
+  "spawn_events": [],
+  "limits": "仅显式主会话范围和可关联原生子日志，未知后台记录不声称已覆盖"
+}

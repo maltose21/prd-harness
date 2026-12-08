@@ -1,0 +1,247 @@
+{
+  "version": "V7",
+  "date": "2026-11-16",
+  "static_checks": {
+    "continuous_five_rules": true,
+    "rule_order": true,
+    "one_flow_six_original_images": true,
+    "all_direct_local_references_exist": true,
+    "no_exhaustiveness_table": true,
+    "expiry_full_sum": true,
+    "new_full_sum_both_assets": true,
+    "balance_predicates_preserved": true,
+    "ordinary_last_fallback_no_redundant_balance": true,
+    "normal_miss_distinct_from_required_unknown": true,
+    "unanswered_details_and_tentative_format_retained": true,
+    "paused_scope_and_flow_match": true
+  },
+  "static_passed": 12,
+  "static_total": 12,
+  "known_result_equivalence": {
+    "cases": 64,
+    "passed": 64,
+    "scope": "V6 vs V7 when hit states are known; only removes redundant final balance predicate"
+  },
+  "simulated_aggregation": {
+    "cases": 10,
+    "passed": 10,
+    "results": [
+      {
+        "name": "临期多笔小额合计达门槛",
+        "input": [
+          {
+            "remaining": "0.4",
+            "hours_to_expiry": 24,
+            "valid": true
+          },
+          {
+            "remaining": "0.6",
+            "hours_to_expiry": 47,
+            "valid": true
+          }
+        ],
+        "expected_sum": "1.0",
+        "calculated_sum": "1.0",
+        "sum_meets_one_yuan": true,
+        "passed": true
+      },
+      {
+        "name": "临期排除窗口外、已失效及已过期",
+        "input": [
+          {
+            "remaining": "0.7",
+            "hours_to_expiry": 24,
+            "valid": true
+          },
+          {
+            "remaining": "0.5",
+            "hours_to_expiry": 1,
+            "valid": true
+          },
+          {
+            "remaining": "99",
+            "hours_to_expiry": 49,
+            "valid": true
+          },
+          {
+            "remaining": "99",
+            "hours_to_expiry": 24,
+            "valid": false
+          },
+          {
+            "remaining": "99",
+            "hours_to_expiry": -1,
+            "valid": true
+          }
+        ],
+        "expected_sum": "1.2",
+        "calculated_sum": "1.2",
+        "sum_meets_one_yuan": true,
+        "passed": true
+      },
+      {
+        "name": "临期正常空列表",
+        "input": [],
+        "expected_sum": "0",
+        "calculated_sum": "0",
+        "sum_meets_one_yuan": false,
+        "passed": true
+      },
+      {
+        "name": "临期合计不足一元",
+        "input": [
+          {
+            "remaining": "0.2",
+            "hours_to_expiry": 24,
+            "valid": true
+          },
+          {
+            "remaining": "0.3",
+            "hours_to_expiry": 24,
+            "valid": true
+          }
+        ],
+        "expected_sum": "0.5",
+        "calculated_sum": "0.5",
+        "sum_meets_one_yuan": false,
+        "passed": true
+      },
+      {
+        "name": "临期全部符合结果合计",
+        "input": [
+          {
+            "remaining": "1.2",
+            "hours_to_expiry": 24,
+            "valid": true
+          },
+          {
+            "remaining": "2.3",
+            "hours_to_expiry": 24,
+            "valid": true
+          }
+        ],
+        "expected_sum": "3.5",
+        "calculated_sum": "3.5",
+        "sum_meets_one_yuan": true,
+        "passed": true
+      },
+      {
+        "name": "新到账本金和赠金小额合计",
+        "input": [
+          {
+            "amount": "0.4",
+            "asset_type": "本金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": true
+          },
+          {
+            "amount": "0.6",
+            "asset_type": "赠金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": true
+          }
+        ],
+        "expected_sum": "1.0",
+        "calculated_sum": "1.0",
+        "sum_meets_one_yuan": true,
+        "passed": true
+      },
+      {
+        "name": "新到账排除窗口外、明确已使用及失效",
+        "input": [
+          {
+            "amount": "0.6",
+            "asset_type": "本金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": true
+          },
+          {
+            "amount": "0.5",
+            "asset_type": "赠金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": true
+          },
+          {
+            "amount": "99",
+            "asset_type": "赠金",
+            "hours_since_arrival": 73,
+            "valid": true,
+            "unused_known": true
+          },
+          {
+            "amount": "99",
+            "asset_type": "赠金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": false
+          },
+          {
+            "amount": "99",
+            "asset_type": "赠金",
+            "hours_since_arrival": 24,
+            "valid": false,
+            "unused_known": true
+          }
+        ],
+        "expected_sum": "1.1",
+        "calculated_sum": "1.1",
+        "sum_meets_one_yuan": true,
+        "passed": true
+      },
+      {
+        "name": "新到账正常空列表",
+        "input": [],
+        "expected_sum": "0",
+        "calculated_sum": "0",
+        "sum_meets_one_yuan": false,
+        "passed": true
+      },
+      {
+        "name": "新到账仅本金仍参与",
+        "input": [
+          {
+            "amount": "1.2",
+            "asset_type": "本金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": true
+          }
+        ],
+        "expected_sum": "1.2",
+        "calculated_sum": "1.2",
+        "sum_meets_one_yuan": true,
+        "passed": true
+      },
+      {
+        "name": "新到账仅赠金不足门槛",
+        "input": [
+          {
+            "amount": "0.5",
+            "asset_type": "赠金",
+            "hours_since_arrival": 24,
+            "valid": true,
+            "unused_known": true
+          }
+        ],
+        "expected_sum": "0.5",
+        "calculated_sum": "0.5",
+        "sum_meets_one_yuan": false,
+        "passed": true
+      }
+    ],
+    "scope": "synthetic illustrations, not production code/data; excludes exact time endpoints and uncertain partial-use cases; does not imply principal exists in red-envelope list"
+  },
+  "candidate": {
+    "md_lines": 75,
+    "md_bytes": 7683,
+    "md_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+    "html_bytes": 14222,
+    "html_sha256": "bf229a1aecfb7efcad83bd8662a6f3b61ed60033b388f2ae966508f46da3a014",
+    "red_blocks": 6,
+    "local_references": 10
+  }
+}

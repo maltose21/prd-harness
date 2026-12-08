@@ -1,0 +1,17 @@
+{
+  "prd_id": "PRD-2026-039-pop-bean-validate-income",
+  "shape": "feature",
+  "shape_reason": "本方 pop-bean 需改造：现有 isAllowSendBean 校验链现成但返回形态（boolean）不满足 C 端验资诉求，需新增/增强验资接口返回可发+剩余预算；非 integration（不能零改造直连）。",
+  "modules": ["pop-bean"],
+  "architecture": ["pop-bean"],
+  "design_required": false,
+  "design_required_reason": "gap 为返回形态增强，校验链与错误码全复用，改造面小，不涉及底层模型/多仓架构决策，直接 draft。",
+  "prototype_required": false,
+  "prototype_required_reason": "纯后端接口需求，无页面变更，按 prototypeGate 豁免。",
+  "requirement_types": {
+    "R1": "决策类（验资多形态）+ 新增 overlay"
+  },
+  "gap_verdict": {
+    "R1": "要改底层（新增/增强接口返回形态）"
+  }
+}

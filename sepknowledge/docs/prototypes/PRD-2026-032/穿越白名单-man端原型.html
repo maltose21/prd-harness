@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>穿越白名单 · 租户详情-权限配置</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f0f2f5;color:rgba(0,0,0,.85);font-size:14px}
+.layout{display:flex;min-height:100vh}
+.sider{width:208px;background:#001529;color:rgba(255,255,255,.65);flex-shrink:0}
+.logo{height:64px;display:flex;align-items:center;gap:10px;padding:0 24px;color:#fff;font-size:17px;font-weight:600}
+.logo .dot{width:28px;height:28px;border-radius:50%;background:#1890ff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.m-item{padding:12px 24px;display:flex;justify-content:space-between;cursor:pointer}
+.m-item:hover{color:#fff}
+.m-item.open{background:#000c17;color:#fff}
+.sub{background:#000c17}
+.s-item{padding:11px 24px 11px 48px;cursor:pointer}
+.s-item:hover{color:#fff}
+.s-item.active{background:#1890ff;color:#fff}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.crumb{height:52px;background:#fff;display:flex;align-items:center;padding:0 24px;color:rgba(0,0,0,.45);gap:6px}
+.crumb b{color:rgba(0,0,0,.85);font-weight:400}
+.crumb .lnk{color:#1890ff;cursor:pointer}
+.content{padding:24px;flex:1}
+.card{background:#fff;border-radius:2px;padding:24px;margin-bottom:16px}
+/* 租户列表 */
+table{width:100%;border-collapse:collapse}
+th{background:#fafafa;text-align:left;padding:13px 12px;font-weight:500;border-bottom:1px solid #f0f0f0;white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+tr:hover td{background:#fafafa}
+.lnk-b{color:#1890ff;cursor:pointer}
+.lnk-b:hover{text-decoration:underline}
+.tag{display:inline-block;padding:0 8px;border-radius:2px;font-size:12px;line-height:20px;background:#f6ffed;border:1px solid #b7eb8f;color:#52c41a}
+/* tabs */
+.tabs{display:flex;border-bottom:1px solid #f0f0f0;margin:-8px -8px 24px;padding:0 8px;overflow-x:auto}
+.tab{padding:14px 16px;cursor:pointer;white-space:nowrap;color:rgba(0,0,0,.65);border-bottom:2px solid transparent;font-size:14px}
+.tab:hover{color:#40a9ff}
+.tab.cur{color:#1890ff;border-bottom-color:#1890ff;font-weight:500}
+.pane{display:none}
+.pane.show{display:block}
+/* 白名单 tab 内 */
+.wl-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.wl-title{font-size:15px;font-weight:600}
+.wl-desc{color:rgba(0,0,0,.45);font-size:13px;margin-top:6px;line-height:1.8}
+.btn{height:32px;padding:0 16px;border-radius:2px;border:1px solid #d9d9d9;background:#fff;cursor:pointer;font-size:14px;font-family:inherit}
+.btn:hover{border-color:#40a9ff;color:#40a9ff}
+.btn.primary{background:#1890ff;border-color:#1890ff;color:#fff}
+.btn.primary:hover{background:#40a9ff;color:#fff}
+.pinbox{border:1px solid #d9d9d9;border-radius:2px;padding:12px 16px;min-height:76px;line-height:2;background:#fafafa;word-break:break-all}
+.pinbox .p{display:inline-block;background:#fff;border:1px solid #d9d9d9;border-radius:2px;padding:1px 10px;margin-right:8px;margin-bottom:6px}
+.pinbox .none{color:rgba(0,0,0,.25)}
+.meta{margin-top:12px;color:rgba(0,0,0,.45);font-size:12px}
+/* 表单/弹窗 */
+input,textarea{border:1px solid #d9d9d9;border-radius:2px;padding:0 11px;font-size:14px;font-family:inherit;outline:none;color:rgba(0,0,0,.85);width:100%}
+input{height:32px}
+textarea{padding:8px 11px;line-height:1.8;min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:#40a9ff;box-shadow:0 0 0 2px rgba(24,144,255,.2)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding-top:110px;z-index:100}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:2px;width:600px}
+.mh{padding:16px 24px;border-bottom:1px solid #f0f0f0;font-weight:500;font-size:16px;display:flex;justify-content:space-between}
+.mh .x{cursor:pointer;color:rgba(0,0,0,.45)}
+.mb{padding:24px}
+.mf{padding:10px 16px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px}
+.hint{color:rgba(0,0,0,.45);font-size:12px;margin-top:8px;line-height:1.8}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#fff;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12);padding:10px 16px;z-index:200;display:none;gap:8px;align-items:center}
+.toast.show{display:flex}
+.toast .ok{color:#52c41a}
+/* 说明 */
+.doc{margin:0 24px 24px;background:#fff;border-radius:2px;padding:24px}
+.doc h3{font-size:15px;margin-bottom:12px;padding-left:10px;border-left:3px solid #1890ff;font-weight:600}
+.doc table{margin-bottom:20px}
+.doc td{vertical-align:middle}
+.doc code{background:#f5f5f5;padding:1px 5px;border-radius:2px;font-size:12px}
+.tip{background:#e6f7ff;border:1px solid #91d5ff;border-radius:2px;padding:10px 16px;margin:16px 24px;font-size:13px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="tip"><b>可交互</b>：点租户名称进详情 → 「权限配置」tab（默认打开）→ 下方穿越白名单输入框改账号 → 点保存。</div>
+
+<div class="layout">
+  <div class="sider">
+    <div class="logo"><span class="dot">◎</span>积分商城</div>
+    <div class="m-item open">☰ 租户管理 <span>⌃</span></div>
+    <div class="sub">
+      <div class="s-item">业务组列表</div>
+      <div class="s-item active">租户列表</div>
+      <div class="s-item">业务映射Appid</div>
+      <div class="s-item">业务身份管理</div>
+      <div class="s-item">权限列表</div>
+      <div class="s-item">私有积分</div>
+      <div class="s-item">调用积分中台参数查询</div>
+    </div>
+    <div class="m-item">☰ 商品管理 <span>⌄</span></div>
+    <div class="m-item">☰ 活动管理 <span>⌄</span></div>
+    <div class="m-item">☰ 数据中心 <span>⌄</span></div>
+    <div class="m-item">☰ 账号管理 <span>⌄</span></div>
+    <div class="m-item">☰ 系统管理 <span>⌄</span></div>
+    <div class="m-item">☰ 管理工具 <span>⌄</span></div>
+    <div class="m-item">☰ 营销中心 <span>⌄</span></div>
+  </div>
+
+  <div class="main">
+    <div class="crumb" id="crumb">
+      租户管理&nbsp;/&nbsp;<span class="lnk" onclick="backList()">租户列表</span>&nbsp;/&nbsp;<b>生活服务包</b>
+    </div>
+    <div class="content">
+
+      <!-- 列表页 -->
+      <div id="pageList">
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>租户编码</th><th>业务组</th><th>租户名称</th><th>经营结构</th><th>状态</th><th style="width:100px">操作</th>
+            </tr></thead>
+            <tbody id="tenantBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 详情页 -->
+      <div id="pageDetail" style="display:none">
+        <div class="card">
+          <div class="tabs">
+            <div class="tab" onclick="sw(this,0)">商户基本信息</div>
+            <div class="tab" onclick="sw(this,1)">主账号信息</div>
+            <div class="tab" onclick="sw(this,2)">业务类型</div>
+            <div class="tab" onclick="sw(this,3)">应用端管理</div>
+            <div class="tab" onclick="sw(this,4)">订单配置</div>
+            <div class="tab cur" onclick="sw(this,5)">权限配置</div>
+            <div class="tab" onclick="sw(this,6)">积分配置</div>
+            <div class="tab" onclick="sw(this,7)">中台积分配置</div>
+          </div>
+
+          <div class="pane" id="pane0"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">商户基本信息（现有页面，略）</div></div>
+          <div class="pane" id="pane1"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">主账号信息（现有页面，略）</div></div>
+          <div class="pane" id="pane2"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">业务类型（现有页面，略）</div></div>
+          <div class="pane" id="pane3"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">应用端管理（现有页面，略）</div></div>
+          <div class="pane" id="pane4"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">订单配置（现有页面，略）</div></div>
+          <div class="pane show" id="pane5">
+            <div style="color:rgba(0,0,0,.25);padding:24px 0;text-align:center;border:1px dashed #e8e8e8;border-radius:2px;margin-bottom:24px">
+              现有权限配置内容（角色 / 菜单权限等，略）
+            </div>
+            <div style="border-top:1px solid #f0f0f0;padding-top:24px">
+              <div style="font-size:15px;font-weight:600;margin-bottom:6px">穿越白名单</div>
+              <div style="color:rgba(0,0,0,.45);font-size:13px;line-height:1.8;margin-bottom:12px">
+                名单内账号在本租户下可提前兑换<b>未到开始时间</b>的活动，真实扣积分、真实发权益。<br>
+                多个京东账号用英文逗号分隔。
+              </div>
+              <textarea id="pins" placeholder="如：zhangsan,lisi,wangwu" style="min-height:110px"></textarea>
+              <div style="margin-top:14px;display:flex;align-items:center;gap:12px">
+                <button class="btn primary" onclick="save()">保 存</button>
+                <span id="meta" style="color:rgba(0,0,0,.45);font-size:12px"></span>
+              </div>
+            </div>
+          </div>
+          <div class="pane" id="pane6"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">积分配置（现有页面，略）</div></div>
+          <div class="pane" id="pane7"><div style="color:rgba(0,0,0,.25);padding:40px 0;text-align:center">中台积分配置（现有页面，略）</div></div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="ok">✔</span><span id="tmsg"></span></div>
+
+<div class="doc">
+  <h3>入口链路</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:150px">层级</td><td>租户管理 → 租户列表 → 点租户名称 / 「查看」 → 租户详情 → 「权限配置」tab → 下方穿越白名单区块</td></tr>
+      <tr><td>为什么放这里</td><td>白名单是<b>租户级</b>配置，一个租户一份。放租户详情里，跟该租户的其他配置在一起，不用另外找菜单</td></tr>
+      <tr><td>现有 tab</td><td>不新增 tab。放在「权限配置」tab 内，作为该 tab 里的一个区块，排在现有权限配置内容之后</td></tr>
+    </tbody>
+  </table>
+
+  <h3>「权限配置」tab 内交互</h3>
+  <table>
+    <thead><tr><th style="width:110px">项</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>位置</td><td>「权限配置」tab 内，排在现有权限配置内容之后，作为一个独立区块</td></tr>
+      <tr><td>内容</td><td>就一个输入框 + 一个「保存」按钮，直接在页面里编辑，不弹窗、不点编辑</td></tr>
+      <tr><td>输入</td><td>多个京东账号用英文逗号分隔，如 <code>zhangsan,lisi,wangwu</code></td></tr>
+      <tr><td>加 / 删人</td><td>直接在输入框里加减账号，再点保存</td></tr>
+      <tr><td>清空</td><td>清空输入框保存 = 本租户无人可穿越</td></tr>
+      <tr><td>反馈</td><td>保存后提示「保存成功」，下方显示更新人与更新时间</td></tr>
+    </tbody>
+  </table>
+
+  <h3>规则</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:150px">输入</td><td>京东账号（pin），多个用英文逗号分隔；中文逗号自动转英文；保存时去首尾空格、去空项、去重</td></tr>
+      <tr><td>生效</td><td>保存后即生效</td></tr>
+      <tr><td>范围</td><td>本租户下<b>所有待生效活动</b>，不按活动细分</td></tr>
+      <tr><td>收回</td><td>验证完把账号删掉即可，<b>不做自动失效</b></td></tr>
+      <tr><td>更新人/时间</td><td>系统按登录态自动记录，不需要填</td></tr>
+      <tr><td>权限</td><td>跟随租户详情的查看/编辑权限，不单独开权限点；不下放商家后台</td></tr>
+      <tr><td>不做</td><td>不按活动细分、不填用途、不填申请人、不做批量导入导出、不做自动失效</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const tenants=[
+  {code:'plus_life',group:'PLUS会员积分',name:'生活服务包',struct:'单店',status:'启用',pins:'zhangsan,lisi_test,wangwu',by:'cuizhaoming1',at:'2026-11-20 15:32'},
+  {code:'plus_card',group:'PLUS会员积分',name:'PLUS超市卡',struct:'单店',status:'启用',pins:'',by:'-',at:'-'},
+  {code:'daojia_vip',group:'京东到家',name:'到家会员',struct:'多级',status:'启用',pins:'daojia_qa01',by:'zouxiaojia',at:'2026-11-18 10:05'}
+];
+let cur=0;
+
+function renderList(){
+  document.getElementById('tenantBody').innerHTML=tenants.map((t,i)=>`
+    <tr><td>${t.code}</td><td>${t.group}</td>
+    <td><span class="lnk-b" onclick="openDetail(${i})">${t.name}</span></td>
+    <td>${t.struct}</td><td><span class="tag">${t.status}</span></td>
+    <td><span class="lnk-b" onclick="openDetail(${i})">查看</span></td></tr>`).join('');
+}
+function renderWL(){
+  const t=tenants[cur];
+  document.getElementById('pins').value = t.pins.split(',').filter(Boolean).join(',');
+  document.getElementById('meta').textContent = t.at==='-'
+    ? '暂未配置'
+    : `更新人：${t.by}　更新时间：${t.at}`;
+}
+function openDetail(i){
+  cur=i;
+  document.getElementById('pageList').style.display='none';
+  document.getElementById('pageDetail').style.display='block';
+  document.getElementById('crumb').innerHTML =
+    `租户管理&nbsp;/&nbsp;<span class="lnk" onclick="backList()">租户列表</span>&nbsp;/&nbsp;<b>${tenants[i].name}</b>`;
+  renderWL();
+}
+function backList(){
+  document.getElementById('pageList').style.display='block';
+  document.getElementById('pageDetail').style.display='none';
+  document.getElementById('crumb').innerHTML =
+    `租户管理&nbsp;/&nbsp;<b>租户列表</b>`;
+}
+function sw(el,i){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('cur'));
+  el.classList.add('cur');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('show'));
+  document.getElementById('pane'+i).classList.add('show');
+}
+function save(){
+  const raw=document.getElementById('pins').value.replace(/，/g,',');
+  const arr=[...new Set(raw.split(',').map(s=>s.trim()).filter(Boolean))];
+  const t=tenants[cur];
+  t.pins=arr.join(','); t.by=arr.length?'cuizhaoming1':'-'; t.at=arr.length?'2026-11-25 18:10':'-';
+  renderWL(); renderList(); toast('保存成功');
+}
+function toast(m){
+  const e=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=m;
+  e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),1800);
+}
+renderList(); renderWL();
+</script>
+</body>
+</html>

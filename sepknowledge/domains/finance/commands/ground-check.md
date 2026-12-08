@@ -10,7 +10,7 @@ allowed-tools: ["Read", "Grep", "Bash", "AskUserQuestion", "Skill"]
 
 ## 执行方式
 
-加载 sep-ground-check skill（`legacy-2026-11/skills/sep-ground-check/`）执行**完整 8 维检查**。下面列出的检查项 1-6 是本命令的核心维度；**维度 7（图谱一致性）+ 维度 8（关联触发规则检查）由 skill 提供，不可省略**——不加载 skill 会漏掉 dangling nodes / broken code links / 循环关联等断链检测（契约 node-contracts/program/ground-check.yaml 明列为 qualityGates）。
+加载 sep-ground-check skill（`legacy-2026-11/skills/sep-ground-check/`）执行**完整 8 维检查**。下面列出的检查项 1-6 是本命令的核心维度；**维度 7（图谱一致性）+ 维度 8（关联触发规则检查）由 skill 提供，不可省略**——不加载 skill 会漏掉 dangling nodes / broken code links / 循环关联等断链检测。
 
 ## 检查项
 

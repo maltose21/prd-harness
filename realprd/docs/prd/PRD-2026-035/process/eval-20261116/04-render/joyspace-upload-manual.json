@@ -1,0 +1,27 @@
+{
+  "schema": "manual-publish/v1",
+  "tool": "prd-process-analyzer/report_to_joyspace Client (手动编排)",
+  "reason": "finalize_eval 自动发布在 scratch 转换步骤失败（JoySpace /v1/pages markdown 转换对成对 prd-feedback-loop 注释返回空 content）；已定位为仅结束标记独立成行时触发，内联后转换正常",
+  "erp": "cuizhaoming1",
+  "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+  "folder": {
+    "id": "RBGhIKH7BTjuCHity00I",
+    "name": "2026.11.16-2026.11.22"
+  },
+  "page_id": "B0h67cIUBh7w5GZKUpuA",
+  "url": "https://joyspace.jd.com/pages/B0h67cIUBh7w5GZKUpuA",
+  "title": "购物卡触点拓展-卡中台子PRD（PRD-2026-035）生成质量评估",
+  "md_sha256": "8530fd13bc38759fd88ff649185d05dde9fdb70633c26366ec06b949ea89e3db",
+  "html_sha256": "2ba879daeac382103f6c93d1ebc87bd7c3d66e131e398e94440d5bf27870e3be",
+  "body_sha256": "922b42504a64bdf8f85ce4e235ab26e867319dc8a3310e18cdbd146b0637fd02",
+  "attachment": {
+    "fileId": "seiqNgKUlGpnIzGz9DJX",
+    "fileName": "eval-report.html",
+    "size": 40564,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "xMsoBOYBzKqbbpjJKpKG",
+  "scratch_removed": true,
+  "verified": "R.verify 读回核验通过：创建人/目录/附件卡片/正文摘要一致",
+  "published_at": "2026-11-16T17:31:58.226757+08:00"
+}

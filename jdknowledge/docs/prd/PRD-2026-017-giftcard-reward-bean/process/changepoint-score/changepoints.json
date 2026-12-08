@@ -1,0 +1,913 @@
+{
+ "mode": "with_baseline",
+ "prd_id": "PRD-2026-017",
+ "final_path": "deliver/final.md",
+ "first_path": "draft/v1.md",
+ "requirement_coverage": {
+  "schema": "prd-changepoint-scorer/coverage/v1",
+  "scope": "complete",
+  "requirements": [
+   {
+    "id": "REQ1",
+    "text": "京豆作为赠品类型，采销端走豆池、商家端走计划，两套发放链路",
+    "source_evidence_refs": [
+     "E-SRC1"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP1",
+     "CP2",
+     "CP1-R1"
+    ],
+    "result_evidence_refs": [
+     "E-FIN1",
+     "E-FIN2"
+    ],
+    "rationale": "终稿背景分采销/商家两套链路"
+   },
+   {
+    "id": "REQ2",
+    "text": "京豆成本在申请/采买时确认分摊方，账务结算不在京豆侧",
+    "source_evidence_refs": [
+     "E-SRC2"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP3"
+    ],
+    "result_evidence_refs": [
+     "E-FIN3"
+    ],
+    "rationale": "终稿明确账务不归京豆侧"
+   },
+   {
+    "id": "REQ3",
+    "text": "采销京豆逆向硬回收（已用扣货款/未用回收通用豆池）",
+    "source_evidence_refs": [
+     "E-SRC3"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP1-R4"
+    ],
+    "result_evidence_refs": [
+     "E-FIN4"
+    ],
+    "rationale": "终稿采销逆向硬回收规则正确"
+   },
+   {
+    "id": "REQ4",
+    "text": "商家京豆逆向不回收（不扣货款）",
+    "source_evidence_refs": [
+     "E-SRC4"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP2-R4"
+    ],
+    "result_evidence_refs": [
+     "E-FIN5"
+    ],
+    "rationale": "终稿商家不回收规则正确"
+   },
+   {
+    "id": "REQ5",
+    "text": "商家端校验 venderid 是否开通京豆账户、余额",
+    "source_evidence_refs": [
+     "E-SRC5"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP2-R1"
+    ],
+    "result_evidence_refs": [
+     "E-FIN6"
+    ],
+    "rationale": "终稿商家账户校验正确"
+   },
+   {
+    "id": "REQ6",
+    "text": "查询豆池余额（采销/商家）",
+    "source_evidence_refs": [
+     "E-SRC6"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP1-R2"
+    ],
+    "result_evidence_refs": [
+     "E-FIN1"
+    ],
+    "rationale": "终稿查余额环节正确"
+   },
+   {
+    "id": "REQ7",
+    "text": "创建京豆计划（多档位多计划）",
+    "source_evidence_refs": [
+     "E-SRC7"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP2-R2"
+    ],
+    "result_evidence_refs": [
+     "E-FIN7"
+    ],
+    "rationale": "终稿建计划环节正确"
+   },
+   {
+    "id": "REQ8",
+    "text": "追加库存：商家计划追加、追加动作在业务侧",
+    "source_evidence_refs": [
+     "E-SRC8"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP4"
+    ],
+    "result_evidence_refs": [
+     "E-FIN8"
+    ],
+    "rationale": "终稿追加归 DMS 正确"
+   },
+   {
+    "id": "REQ9",
+    "text": "京豆被激励中台调用发放",
+    "source_evidence_refs": [
+     "E-SRC9"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP1-R3",
+     "CP2-R3"
+    ],
+    "result_evidence_refs": [
+     "E-FIN9"
+    ],
+    "rationale": "终稿发放环节正确"
+   },
+   {
+    "id": "REQ10",
+    "text": "C端京豆明细页展示用卡有礼明细、可跳转我的-京豆",
+    "source_evidence_refs": [
+     "E-SRC10",
+     "E-SRC11"
+    ],
+    "state": "covered",
+    "changepoint_ids": [
+     "CP5"
+    ],
+    "result_evidence_refs": [
+     "E-FIN10"
+    ],
+    "rationale": "终稿页面节正确"
+   }
+  ],
+  "inventory_evidence_refs": [
+   "E-SRC1",
+   "E-SRC2",
+   "E-SRC3",
+   "E-SRC4",
+   "E-SRC5",
+   "E-SRC6",
+   "E-SRC7",
+   "E-SRC8",
+   "E-SRC9",
+   "E-SRC10",
+   "E-SRC11",
+   "E-SRC12"
+  ]
+ },
+ "sources": [
+  {
+   "id": "SRC",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/extract/original-input.md",
+   "sha256": "f637f4b629efeb1211ef7b80b385263e17de4ba3e48d0ee1ada65b94802acc52",
+   "role": "requirements"
+  },
+  {
+   "id": "INIT",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v1.md",
+   "sha256": "14e26ed02847bfa5a5a99013e46dcd7d2ef50c27cf7a895bd62f681c18e843aa",
+   "role": "initial"
+  },
+  {
+   "id": "MID",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v4.md",
+   "sha256": "51cfaf3c135d1557e4e301a094e61adf6c5790eac96cc55e1329117bf9c5dbd7",
+   "role": "intermediate"
+  },
+  {
+   "id": "FINAL",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/deliver/final.md",
+   "sha256": "0c2782277d41aba22dfd0a519968e627b288c145ec91a109051a69d686188716",
+   "role": "final"
+  },
+  {
+   "id": "MID2",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v2.md",
+   "sha256": "d6a1031f65246c4cef91f1480517078abfe24aa2734ca822707806a3350f84d6",
+   "role": "intermediate"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E-SRC1",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     16,
+     16
+    ]
+   },
+   "quote": "> 京豆：采销申请豆池；商家提前采买。"
+  },
+  {
+   "id": "E-SRC2",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     21,
+     21
+    ]
+   },
+   "quote": "> 京豆、优惠券：在申请时已确认成本分摊方"
+  },
+  {
+   "id": "E-SRC3",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     44,
+     44
+    ]
+   },
+   "quote": "> 采销端「京豆」：回收方式：硬回收 | 资产未使用：回收至统一豆池（非原京豆发放的豆池） | 资产已使用：扣货款"
+  },
+  {
+   "id": "E-SRC4",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     45,
+     45
+    ]
+   },
+   "quote": "> 商家端「京豆」：回收方式：不回收 | 资产未使用：不回收 | 资产已使用：不扣货款"
+  },
+  {
+   "id": "E-SRC5",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     83,
+     83
+    ]
+   },
+   "quote": "> 京豆：与京豆中台崔兆明交互，校验京豆池有效性。校验商家venderid是否开通了京豆账户、商家京豆账户余额。点击可新增页面跳转至商家端京豆充值页面"
+  },
+  {
+   "id": "E-SRC6",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     96,
+     96
+    ]
+   },
+   "quote": "> 2. 支持品牌购物卡的用卡有礼活动场景，查询京豆池余额查询（采销/商家）、预占"
+  },
+  {
+   "id": "E-SRC7",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     97,
+     97
+    ]
+   },
+   "quote": "> 3. 支持品牌购物卡的用卡有礼活动场景，创建相应京豆计划"
+  },
+  {
+   "id": "E-SRC8",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     103,
+     103
+    ]
+   },
+   "quote": "> 2. 商家端：针对商家京豆计划，先调京豆中台崔兆明进行库存追加后再进行京豆预占"
+  },
+  {
+   "id": "E-SRC9",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     124,
+     124
+    ]
+   },
+   "quote": "> 1. 支持用卡有礼场景下，被激励调用发放"
+  },
+  {
+   "id": "E-SRC10",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     125,
+     125
+    ]
+   },
+   "quote": "> 2. C端京豆明细页支持展示用卡有礼明细页的收支明细，展示文案为：xx品牌购物卡用卡有礼活动（活动id：XXXXXX）"
+  },
+  {
+   "id": "E-SRC11",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     113,
+     113
+    ]
+   },
+   "quote": "> 发放的京豆：点击京豆可跳转至通过\"我的-京豆\"查看。刘畅需要跳过去"
+  },
+  {
+   "id": "E-SRC12",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     57,
+     57
+    ]
+   },
+   "quote": "> 2.1 商家京豆（豆池跟随活动档位创建，不需要商家提前创建）：不回收。"
+  },
+  {
+   "id": "E-FIN1",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     12,
+     12
+    ]
+   },
+   "quote": "- **采销端走豆池**：采销提前申请豆池，从豆池发豆。豆池在申请时就确认了成本分摊方。"
+  },
+  {
+   "id": "E-FIN2",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     13,
+     13
+    ]
+   },
+   "quote": "- **商家端走计划**：商家提前采买京豆，创建京豆计划，豆池跟随活动档位创建（不需要商家提前创建），从计划发豆。"
+  },
+  {
+   "id": "E-FIN3",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     12,
+     12
+    ]
+   },
+   "quote": "- **采销端走豆池**：采销提前申请豆池，从豆池发豆。豆池在申请时就确认了成本分摊方。"
+  },
+  {
+   "id": "E-FIN4",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     39,
+     39
+    ]
+   },
+   "quote": "采销豆逆向硬回收：已使用扣货款；未使用回收至通用豆池（非原发放豆池）。"
+  },
+  {
+   "id": "E-FIN5",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     52,
+     52
+    ]
+   },
+   "quote": "| 逆向回收 | 不回收 | — | 不回收、不扣货款 |"
+  },
+  {
+   "id": "E-FIN6",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     49,
+     49
+    ]
+   },
+   "quote": "| 活动创建前校验 | 商家账户校验 | 商家 | 是否开通京豆账户、账户余额 |"
+  },
+  {
+   "id": "E-FIN7",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     50,
+     50
+    ]
+   },
+   "quote": "| 创建京豆计划 | 计划创建 | 档位、单次发豆数、总次数、回收方式（不回收） | 京豆计划 |"
+  },
+  {
+   "id": "E-FIN8",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     41,
+     41
+    ]
+   },
+   "quote": "追加档位库存时，追加动作在业务侧（DMS）做，京豆中台只提供查豆池余额，不接追加。"
+  },
+  {
+   "id": "E-FIN9",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     36,
+     36
+    ]
+   },
+   "quote": "| 发奖 | 发放 | 用户、豆数 | 发放结果 |"
+  },
+  {
+   "id": "E-FIN10",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     58,
+     58
+    ]
+   },
+   "quote": "京豆侧无页面改动。C 端「我的-京豆」明细已现成；活动创建、追加库存、计划明细页面在激励中台 / 购物卡运营端 / 商家端权益中心侧。"
+  },
+  {
+   "id": "E-INI1",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     31,
+     31
+    ]
+   },
+   "quote": "### 2.3 豆池余额查询与预占"
+  },
+  {
+   "id": "E-INI2",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     57,
+     57
+    ]
+   },
+   "quote": "| 资产未使用 | 回收至统一豆池（非原发放京豆的豆池） | 不回收 |"
+  },
+  {
+   "id": "E-INI3",
+   "source_id": "MID",
+   "locator": {
+    "lines": [
+     17,
+     17
+    ]
+   },
+   "quote": "| 计划「回收方式」字段 | 京豆计划需区分「硬回收 / 不回收」 | pop-bean `recoverWay` 语义是\"按什么维度回收\"，非主 PRD 的\"硬/不回收\"，需新增维度 |"
+  },
+  {
+   "id": "E-INI4",
+   "source_id": "MID",
+   "locator": {
+    "lines": [
+     18,
+     18
+    ]
+   },
+   "quote": "| 豆池预占 | 活动创建/追加库存时预占豆池额度 | 源码无「预占」独立实现，只有 `decrPoolBalanceCache` 扣减，无\"锁定额度稍后确认/释放\" |"
+  },
+  {
+   "id": "E-INI5",
+   "source_id": "MID",
+   "locator": {
+    "lines": [
+     29,
+     29
+    ]
+   },
+   "quote": "| 追加豆池 | jingbean_erp `appendJingbean`（现成接口，主 PRD 写\"不支持\"是作者不了解现状） |"
+  },
+  {
+   "id": "E-INI6",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     22,
+     22
+    ]
+   },
+   "quote": "| 采销端 | 校验采销京豆池有效性（余额、状态） |"
+  },
+  {
+   "id": "E-INI7",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     33,
+     33
+    ]
+   },
+   "quote": "京豆中台支持「用卡有礼」场景查询豆池余额（采销/商家）并预占。商家端在创建时即完成京豆预占。"
+  },
+  {
+   "id": "E-INI8",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     37,
+     37
+    ]
+   },
+   "quote": "京豆中台支持「用卡有礼」场景被激励中台调用发放京豆，发奖节点为订单收货完成。"
+  },
+  {
+   "id": "E-INI9",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     23,
+     23
+    ]
+   },
+   "quote": "| 商家端 | 校验商家 venderid 是否开通京豆账户、商家京豆账户余额；账户未开通时引导跳转商家端京豆充值页面 |"
+  },
+  {
+   "id": "E-INI10",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     39,
+     39
+    ]
+   },
+   "quote": "C 端京豆明细页展示该活动的收支明细，展示文案为「xx品牌购物卡用卡有礼活动（活动id：XXXXXX）」；发放的京豆可点击跳转「我的-京豆」查看。"
+  },
+  {
+   "id": "E-INI11",
+   "source_id": "INIT",
+   "locator": {
+    "lines": [
+     79,
+     79
+    ]
+   },
+   "quote": "| 2.6 | 商家京豆订单逆向、京豆已使用或未使用 | 均不回收、不扣货款 |"
+  },
+  {
+   "id": "E-MID-CP3",
+   "source_id": "MID2",
+   "locator": {
+    "lines": [
+     16,
+     16
+    ]
+   },
+   "quote": "京豆成本在申请（采销）/采买（商家）时由活动侧确认成本分摊方。"
+  }
+ ],
+ "changepoints": [
+  {
+   "id": "CP1",
+   "title": "采销豆池链路（校验/查余额/发豆/硬回收）",
+   "level": "big",
+   "status": "correct",
+   "evolution": "fixed_later",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "终稿采销视角表正确列出校验豆池/查余额/发奖/逆向回收四环节。初稿v1把采销链路写成做功能骨架且误加'预占'环节、误判'追加是京豆侧'，后被纠正。",
+   "evidence_refs": [
+    "E-FIN1",
+    "E-FIN4",
+    "E-FIN9"
+   ],
+   "before_evidence_refs": [
+    "E-INI1"
+   ],
+   "after_evidence_refs": [
+    "E-FIN1"
+   ],
+   "rules": [
+    {
+     "id": "CP1-R1",
+     "title": "校验豆池有效性",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "once_right",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿采销校验豆池正确",
+     "evidence_refs": [
+      "E-FIN1"
+     ],
+     "before_evidence_refs": [
+      "E-INI6"
+     ],
+     "after_evidence_refs": [
+      "E-FIN1"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "f9bbdadfc5a91bb89a9231081db4729057ded4d4d97f13b3fda02f0d790a3849"
+     }
+    },
+    {
+     "id": "CP1-R2",
+     "title": "查豆池余额",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "once_right",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿查余额正确",
+     "evidence_refs": [
+      "E-FIN1"
+     ],
+     "before_evidence_refs": [
+      "E-INI7"
+     ],
+     "after_evidence_refs": [
+      "E-FIN1"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "478ee0683edb5ec211ccf86adce227243aa04c729dd416a9a76fe49644ad57f0"
+     }
+    },
+    {
+     "id": "CP1-R3",
+     "title": "发豆",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "once_right",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿发放正确",
+     "evidence_refs": [
+      "E-FIN9"
+     ],
+     "before_evidence_refs": [
+      "E-INI8"
+     ],
+     "after_evidence_refs": [
+      "E-FIN9"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "ba0fe292d0fb1344a5cd13451af27bca1c4d05bce73c3211478b7f980b267b69"
+     }
+    },
+    {
+     "id": "CP1-R4",
+     "title": "逆向硬回收（扣货款/回收通用豆池）",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "fixed_later",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿硬回收正确。初稿v4把'统一豆池'写成回收目标机制、'扣货款'账务归属理解错，后被纠正为'通用豆池业务说法+扣货款复用线上'",
+     "evidence_refs": [
+      "E-FIN4"
+     ],
+     "before_evidence_refs": [
+      "E-INI2"
+     ],
+     "after_evidence_refs": [
+      "E-FIN4"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "5f2473467cbb8f47650258f60716b9e751ea7209ca68b7fd28bc2b9d86991032"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "原文支持该终版断言",
+    "binding": "0ffda222cd16a9342b54c4ebc38e2cef266c9863c5a17ed4f680124b647be25c"
+   }
+  },
+  {
+   "id": "CP2",
+   "title": "商家计划链路（校验账户/建计划/发豆/不回收）",
+   "level": "big",
+   "status": "correct",
+   "evolution": "fixed_later",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "终稿商家视角表正确。初稿误加'预占'环节、误判'回收方式要加字段'，后被纠正。",
+   "evidence_refs": [
+    "E-FIN2",
+    "E-FIN5"
+   ],
+   "before_evidence_refs": [
+    "E-INI4"
+   ],
+   "after_evidence_refs": [
+    "E-FIN2"
+   ],
+   "rules": [
+    {
+     "id": "CP2-R1",
+     "title": "校验商家账户",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "once_right",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿校验商家账户正确",
+     "evidence_refs": [
+      "E-FIN6"
+     ],
+     "before_evidence_refs": [
+      "E-INI9"
+     ],
+     "after_evidence_refs": [
+      "E-FIN6"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "fd930f732fa02f8520b2c534f5c39c18ba2ba1ad262facf824947aa4ef6980ce"
+     }
+    },
+    {
+     "id": "CP2-R2",
+     "title": "创建京豆计划",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "fixed_later",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿建计划正确。初稿把'回收方式'当成计划要新增字段，实际是激励中台传参",
+     "evidence_refs": [
+      "E-FIN7"
+     ],
+     "before_evidence_refs": [
+      "E-INI3"
+     ],
+     "after_evidence_refs": [
+      "E-FIN7"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "a87a107ec0810c083902d49228d850a81289c0cc77ed805958c9e73b15be8be4"
+     }
+    },
+    {
+     "id": "CP2-R3",
+     "title": "发豆",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "once_right",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿发放正确",
+     "evidence_refs": [
+      "E-FIN9"
+     ],
+     "before_evidence_refs": [
+      "E-INI8"
+     ],
+     "after_evidence_refs": [
+      "E-FIN9"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "a1fa58b26d530c1531e397ba1af92c8438f80c06252e0a77d5add5b03f64def4"
+     }
+    },
+    {
+     "id": "CP2-R4",
+     "title": "逆向不回收（不扣货款）",
+     "level": "rule",
+     "status": "correct",
+     "evolution": "once_right",
+     "verdict": "ai_initial",
+     "confidence": "high",
+     "evidence": "终稿不回收正确，含原因（无法回退商家账户）",
+     "evidence_refs": [
+      "E-FIN5"
+     ],
+     "before_evidence_refs": [
+      "E-INI11"
+     ],
+     "after_evidence_refs": [
+      "E-FIN5"
+     ],
+     "support_review": {
+      "verdict": "supported",
+      "rationale": "原文支持该终版断言",
+      "binding": "dc2ac0a310bb2714625047d4b3596ef0ee142238b6fdd7f60deb90cf68269f8a"
+     }
+    }
+   ],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "原文支持该终版断言",
+    "binding": "94428d98dc95d9d456a1b310b8d4181fa6c7362e19785dd086779c20ec61fbf0"
+   }
+  },
+  {
+   "id": "CP3",
+   "title": "成本分摊归属（申请时确认，账务不在京豆侧）",
+   "level": "big",
+   "status": "correct",
+   "evolution": "fixed_later",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "终稿明确'账务结算不在京豆侧范围'正确。初稿v1/v4把成本分摊方写成'由活动侧确认'、问'出资返还结算归口'，把账务责任揽到京豆侧，后被纠正。",
+   "evidence_refs": [
+    "E-FIN3"
+   ],
+   "before_evidence_refs": [
+    "E-MID-CP3"
+   ],
+   "after_evidence_refs": [
+    "E-FIN3"
+   ],
+   "rules": [],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "原文支持该终版断言",
+    "binding": "bc6f77dc72b8f0f6fa97cc6fbf7ad774687524f23ad5721f4f931d00fe06cc51"
+   }
+  },
+  {
+   "id": "CP4",
+   "title": "追加库存归属（DMS做，京豆只查余额）",
+   "level": "big",
+   "status": "correct",
+   "evolution": "fixed_later",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "终稿'追加在业务侧DMS做，京豆只查余额'正确。初稿误判'追加是京豆侧能力、查豆池ID数量判断够不够'，后被纠正。",
+   "evidence_refs": [
+    "E-FIN8"
+   ],
+   "before_evidence_refs": [
+    "E-INI5"
+   ],
+   "after_evidence_refs": [
+    "E-FIN8"
+   ],
+   "rules": [],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "原文支持该终版断言",
+    "binding": "1f489956a3f41a4e0bf012eeb3475e20790b1a9d9ad416885ba64ee62ca69740"
+   }
+  },
+  {
+   "id": "CP5",
+   "title": "C端明细与页面（无页面改动，明细现成）",
+   "level": "big",
+   "status": "correct",
+   "evolution": "once_right",
+   "verdict": "ai_initial",
+   "confidence": "high",
+   "evidence": "终稿'京豆侧无页面改动，明细现成'正确",
+   "evidence_refs": [
+    "E-FIN10"
+   ],
+   "before_evidence_refs": [
+    "E-INI10"
+   ],
+   "after_evidence_refs": [
+    "E-FIN10"
+   ],
+   "rules": [],
+   "support_review": {
+    "verdict": "supported",
+    "rationale": "原文支持该终版断言",
+    "binding": "9687f8ca6b479166d858c95717e4bf3a609d8148556c304be277eab183043f49"
+   }
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "path": "deliver/final.md",
+    "lines": 97,
+    "bytes": 8501,
+    "assessment": "当前产物/状态/证据引用需同步"
+  },
+  {
+    "path": "design/feature-list-v1.md",
+    "lines": 64,
+    "bytes": 6671,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "design/review-independent-v1.md",
+    "lines": 31,
+    "bytes": 2163,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "design/review-stage1-v1.md",
+    "lines": 25,
+    "bytes": 1994,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "design/review-v1.md",
+    "lines": 33,
+    "bytes": 2133,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/clean-context-v1.md",
+    "lines": 112,
+    "bytes": 14237,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/corrections.md",
+    "lines": 11,
+    "bytes": 719,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/review-log.md",
+    "lines": 926,
+    "bytes": 87402,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/review-report-v1.1.md",
+    "lines": 23,
+    "bytes": 2190,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/review-report-v1.md",
+    "lines": 479,
+    "bytes": 41983,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/review-report-v2.1.md",
+    "lines": 23,
+    "bytes": 2364,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/review-report-v2.md",
+    "lines": 73,
+    "bytes": 7645,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/v1.md",
+    "lines": 269,
+    "bytes": 41680,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/v2-before-language.md",
+    "lines": 336,
+    "bytes": 53101,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/v2.md",
+    "lines": 339,
+    "bytes": 52514,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/writer-manifest-v1.md",
+    "lines": 150,
+    "bytes": 17335,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "draft/writer-manifest-v2.md",
+    "lines": 65,
+    "bytes": 6589,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "extract/_input.md",
+    "lines": 46,
+    "bytes": 7335,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "extract/v1.md",
+    "lines": 79,
+    "bytes": 9082,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "extract/v2.md",
+    "lines": 92,
+    "bytes": 9111,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "materials/main/source.md",
+    "lines": 526,
+    "bytes": 9600,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "materials/overall/source.md",
+    "lines": 396,
+    "bytes": 9157,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/brd-image-atlas-v2.md",
+    "lines": 91,
+    "bytes": 5506,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/brd-image-review-v2.md",
+    "lines": 69,
+    "bytes": 7038,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/brd-scene-coverage-v2.md",
+    "lines": 96,
+    "bytes": 10256,
+    "assessment": "当前产物/状态/证据引用需同步"
+  },
+  {
+    "path": "process/deliver-before-images-v1.md",
+    "lines": 107,
+    "bytes": 10604,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-before-language-v1.md",
+    "lines": 107,
+    "bytes": 10514,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-candidate-v2-before-language.md",
+    "lines": 171,
+    "bytes": 15526,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-candidate-v2.md",
+    "lines": 180,
+    "bytes": 17810,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-candidate-v3.md",
+    "lines": 123,
+    "bytes": 7258,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-candidate-v4.md",
+    "lines": 97,
+    "bytes": 8501,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-validation-v1.1.md",
+    "lines": 65,
+    "bytes": 5038,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-validation-v1.md",
+    "lines": 66,
+    "bytes": 5052,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/deliver-validation-v2.md",
+    "lines": 72,
+    "bytes": 7905,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/design-review-input-v1.md",
+    "lines": 58,
+    "bytes": 5933,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/draft-preparation-v1.md",
+    "lines": 42,
+    "bytes": 4413,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/draft-review-input-v1.1.md",
+    "lines": 251,
+    "bytes": 39483,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/draft-review-input-v1.md",
+    "lines": 250,
+    "bytes": 38201,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/draft-review-input-v2-before-language.md",
+    "lines": 312,
+    "bytes": 49981,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/draft-review-input-v2.md",
+    "lines": 315,
+    "bytes": 49394,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/execution-status-20261030.md",
+    "lines": 63,
+    "bytes": 5014,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/gap-evidence-partial.md",
+    "lines": 45,
+    "bytes": 4359,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/gap-review-final.md",
+    "lines": 117,
+    "bytes": 11695,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/latest-status.md",
+    "lines": 35,
+    "bytes": 5460,
+    "assessment": "当前产物/状态/证据引用需同步"
+  },
+  {
+    "path": "process/logic-review-v1.md",
+    "lines": 36,
+    "bytes": 4415,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/metrics.md",
+    "lines": 30,
+    "bytes": 3845,
+    "assessment": "当前产物/状态/证据引用需同步"
+  },
+  {
+    "path": "process/neat-freak-v1.md",
+    "lines": 81,
+    "bytes": 7474,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/neat-freak-v2.md",
+    "lines": 124,
+    "bytes": 13624,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/question-routing-v2.md",
+    "lines": 43,
+    "bytes": 6188,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/revision-review-v4.md",
+    "lines": 51,
+    "bytes": 4529,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/zero-hybrid-progress.md",
+    "lines": 50,
+    "bytes": 6611,
+    "assessment": "历史阶段或原始材料，保留不改"
+  },
+  {
+    "path": "process/可行性与数据依赖分析.md",
+    "lines": 89,
+    "bytes": 8425,
+    "assessment": "当前产物/状态/证据引用需同步"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "prd_id": "PRD-2026-027",
+  "rounds": [
+    {"round":2,"bucket":"other","summary":"要求将两项需求生成PRD，允许使用sepknowledge；不是要求已过审","evidence":"原会话89行：这两个需求要生成 prd，你可以使用 sepknowledge"},
+    {"round":3,"bucket":"other","summary":"明确要求完整流程；此前只允许使用该工具，不能倒推为首稿阶段已明确全流程","evidence":"原会话339行：使用sepknowledge 完整跑一下"},
+    {"round":6,"bucket":"other","summary":"追问独立审核为何失败；是故障讨论，不是AI提问的回答","evidence":"原会话745行：独立审核 是 subagent 的问题吗"},
+    {"round":7,"bucket":"other","summary":"第一次授权10次重试，后因协调暂停；是独立真人消息，保留","evidence":"原会话756行：重试吧，重试个 10 次"},
+    {"round":8,"bucket":"other","summary":"隔日再次授权10次重试；文字相同但不是自动注入，不去重","evidence":"原会话794行：重试吧，重试个 10 次"},
+    {"round":10,"bucket":"other","summary":"要求先给现有交付PRD；不代表接受或评审通过","evidence":"原会话1261行：那先给我最终的prd"},
+    {"round":11,"bucket":"correction","summary":"纠正文案复杂、章节跳号和无依据多SKU验收，推动v1.1","evidence":"原会话1292行：这部分看不懂…为什么标题是1246…积分商城涉及多sku吗"},
+    {"round":12,"bucket":"correction","summary":"再次纠正混入其他需求及范围表述；同轮补全所有场景、业务组无过滤、全量切，按纠偏优先只入一桶","evidence":"原会话1391行：核心就是必传这个…所有调通下的都传…所有业务组…不做过滤。全量切。"}
+  ],
+  "excluded": [
+    {"round":1,"reason":"首条原始需求，作为输入基线，不计后续互动"},
+    {"round":4,"reason":"427行为另一个Claude子线程发送的消息，非真人输入或批准"},
+    {"round":5,"reason":"501行平台续聊摘要，非真人新消息"},
+    {"round":9,"reason":"1056行平台续聊摘要，非真人新消息"}
+  ]
+}

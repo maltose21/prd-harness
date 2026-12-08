@@ -1,0 +1,19 @@
+{
+  "prd_id": "PRD-2026-030",
+  "date": "2026-10-28",
+  "status": "职责已记录；新增/复用仍待两仓完整核验及独立对抗",
+  "authorization": "extract/original-input.md用户要求虚拟组套兑换、父子单、金额积分拆分、只退子品并运行完整SEP流程；未授权研发实施或知识发布",
+  "ownership_basis": ["domains/finance/knowledge/product-scope.md 做什么/不做什么", "applications/exchange/knowledge/responsibilities.md", "applications/point-pay/knowledge/responsibilities.md", "process/knowledge-reads.md 新鲜度与实际取证限制"],
+  "items": [
+    {"id":"R1","requirement":"组套兑换承接","owner":"积分商城兑换","classification":"本方新增","classification_status":"待核假设","existing_state":"新提交路径单件约束已补证；老仓及组套完整契约待核"},
+    {"id":"R2","requirement":"兑换父子单、购买子品和履约拆单关联","owner":"积分商城订单权威方","classification":"本方新增","classification_status":"待核假设","existing_state":"不得将活动父子或数据库分表当交易拆单"},
+    {"id":"R3","requirement":"记录子品成交金额、实付现金、实际扣减积分及分摊快照","owner":"积分商城兑换/支付调用方","classification":"本方新增","classification_status":"待核假设","existing_state":"已有成本透传，不能直接当用户交易分摊"},
+    {"id":"R4","requirement":"关联子品售后成功结果，按子品退原扣减积分","owner":"积分商城退款消息处理/积分调用方","classification":"本方新增","classification_status":"待核假设","existing_state":"新已读回滚取原单积分数；远端其他部分退分能力待查"},
+    {"id":"R5","requirement":"返回父子、购买分摊及退款结果","owner":"积分商城既有查询能力","classification":"本方新增","classification_status":"待核假设","existing_state":"既有查询入口优先复用，子品粒度返回待核验"},
+    {"id":"R6","requirement":"单品历史兼容与路由","owner":"积分商城入口及订单权威方","classification":"本方复用","classification_status":"待核假设","existing_state":"沿用现有迁移分流；组套只进入明确具备能力的链路，实际配置不从代码默认猜"},
+    {"id":"D1","requirement":"组套组成、版本、正式成交和分摊依据","owner":"商品/商城定价依赖方","classification":"外部依赖","existing_state":"本方只定义需要的输入与校验，不新增商品配置页面"},
+    {"id":"D2","requirement":"实际履约拆单和子品售后结果","owner":"商城/ERP售后","classification":"外部依赖","existing_state":"本方识别并关联，不设计退货物流"},
+    {"id":"D3","requirement":"现金退款执行及优惠/赠品/运费处理","owner":"既有支付/商城售后链路","classification":"外部依赖","existing_state":"老现金任务存在但适用范围未闭合，不扩大为本方新增现金退款流程"},
+    {"id":"D4","requirement":"原积分渠道的多次部分退分、幂等和额度契约","owner":"原扣减积分后端","classification":"外部依赖","existing_state":"本方负责调用关联和结果记录，不改用户余额账本或统一换算退分"}
+  ]
+}

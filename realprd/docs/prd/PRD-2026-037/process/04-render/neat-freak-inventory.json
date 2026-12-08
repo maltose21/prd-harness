@@ -1,0 +1,486 @@
+{
+  "scope": "PRD-2026-037 evaluation only",
+  "markdown_count": 96,
+  "files": [
+    {
+      "path": "draft/corrections.md",
+      "bytes": 719,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/review-report-v2.1.md",
+      "bytes": 2364,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/writer-manifest-v1.md",
+      "bytes": 17335,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/v2-before-language.md",
+      "bytes": 53101,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/review-report-v1.md",
+      "bytes": 41983,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/v2.md",
+      "bytes": 52514,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/review-report-v2.md",
+      "bytes": 7645,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/v1.md",
+      "bytes": 41680,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/clean-context-v1.md",
+      "bytes": 14237,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/writer-manifest-v2.md",
+      "bytes": 6589,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/review-report-v1.1.md",
+      "bytes": 2190,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "draft/review-log.md",
+      "bytes": 87402,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "design/review-stage1-v1.md",
+      "bytes": 1994,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "design/review-independent-v1.md",
+      "bytes": 2163,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "design/feature-list-v1.md",
+      "bytes": 6671,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "design/review-v1.md",
+      "bytes": 2133,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "materials/supplement-2026-11-13/limited-recharge/source.md",
+      "bytes": 8427,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "materials/2026-10-30/main/source.md",
+      "bytes": 9600,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "materials/2026-10-30/overall/source.md",
+      "bytes": 9157,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "materials/main/source.md",
+      "bytes": 9600,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "materials/overall/source.md",
+      "bytes": 9157,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "deliver/final.md",
+      "bytes": 7683,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "extract/_input.md",
+      "bytes": 7335,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "extract/v2.md",
+      "bytes": 9111,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "extract/v1.md",
+      "bytes": 9082,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-before-images-v1.md",
+      "bytes": 10604,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/draft-review-input-v2-before-language.md",
+      "bytes": 49981,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-candidate-v2.md",
+      "bytes": 17810,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/process-report.md",
+      "bytes": 31944,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/deliver-candidate-v6.md",
+      "bytes": 8189,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/draft-review-input-v1.1.md",
+      "bytes": 39483,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-validation-v4.md",
+      "bytes": 4397,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-candidate-v7.md",
+      "bytes": 7683,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/revision-review-v4.md",
+      "bytes": 4529,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-validation-v5.md",
+      "bytes": 4702,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-candidate-v2-before-language.md",
+      "bytes": 15526,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-candidate-v3.md",
+      "bytes": 7258,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-validation-v1.md",
+      "bytes": 5052,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/neat-freak-v4.md",
+      "bytes": 2654,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/draft-review-input-v1.md",
+      "bytes": 38201,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/可行性与数据依赖分析.md",
+      "bytes": 8369,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-before-language-v1.md",
+      "bytes": 10514,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/neat-freak-v1.md",
+      "bytes": 7474,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/execution-status-20261030.md",
+      "bytes": 5014,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/brd-image-atlas-v2.md",
+      "bytes": 5506,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/gap-evidence-partial.md",
+      "bytes": 4359,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-validation-v1.1.md",
+      "bytes": 5038,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/neat-freak-v2.md",
+      "bytes": 13624,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/README.md",
+      "bytes": 2039,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/brd-scene-coverage-v2.md",
+      "bytes": 10917,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/logic-review-v1.md",
+      "bytes": 4415,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/zero-hybrid-progress.md",
+      "bytes": 6611,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/latest-status.md",
+      "bytes": 3777,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/process-score.md",
+      "bytes": 8194,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/gap-review-final.md",
+      "bytes": 11695,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/draft-review-input-v2.md",
+      "bytes": 49394,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/metrics.md",
+      "bytes": 2515,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-candidate-v4.md",
+      "bytes": 8501,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/eval-report.md",
+      "bytes": 46577,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/deliver-validation-v6.md",
+      "bytes": 3725,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/brd-image-review-v2.md",
+      "bytes": 7038,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-validation-v2.md",
+      "bytes": 7905,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/question-routing-v2.md",
+      "bytes": 6188,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/design-review-input-v1.md",
+      "bytes": 5933,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/补充对话对账与待确认-2026-11-13.md",
+      "bytes": 8994,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-candidate-v5.md",
+      "bytes": 8121,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/draft-preparation-v1.md",
+      "bytes": 4413,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/deliver-validation-v7.md",
+      "bytes": 5061,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/changepoint-score/input-recognition.md",
+      "bytes": 1658,
+      "disposition": "历史/来源保留，本次未逐字复审"
+    },
+    {
+      "path": "process/changepoint-score/changepoint-score.md",
+      "bytes": 14930,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/01-collect/raw-scan-notes.md",
+      "bytes": 467,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/01-collect/source-inventory.md",
+      "bytes": 822,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/01-collect/README.md",
+      "bytes": 649,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/01-collect/artifact-inventory.md",
+      "bytes": 627,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/01-collect/initial-draft-v1.md",
+      "bytes": 37839,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/02-clean/dialogue-summary.md",
+      "bytes": 5305,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/02-clean/rework-trace.md",
+      "bytes": 821,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/02-clean/README.md",
+      "bytes": 687,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/02-clean/scope-decisions.md",
+      "bytes": 459,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/02-clean/cleaned-signals.md",
+      "bytes": 430,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/02-clean/cleaning-log.md",
+      "bytes": 661,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/04-render/neat-freak-eval.md",
+      "bytes": 989,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/04-render/render-log.md",
+      "bytes": 758,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/04-render/report-checklist.md",
+      "bytes": 851,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/04-render/README.md",
+      "bytes": 634,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/04-render/standard-format.md",
+      "bytes": 373,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/flow-analysis.md",
+      "bytes": 8164,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/adoption-summary.md",
+      "bytes": 36184,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/code-inventory-archive.md",
+      "bytes": 3595,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/README.md",
+      "bytes": 1060,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/analysis-log.md",
+      "bytes": 558,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/root-cause-table.md",
+      "bytes": 6062,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/interaction-analysis.md",
+      "bytes": 10261,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/evidence-map.md",
+      "bytes": 1095,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/process-extras.md",
+      "bytes": 4799,
+      "disposition": "本次评估产物已生成/核对"
+    },
+    {
+      "path": "process/03-analyze/kb-inventory.md",
+      "bytes": 9896,
+      "disposition": "本次评估产物已生成/核对"
+    }
+  ]
+}

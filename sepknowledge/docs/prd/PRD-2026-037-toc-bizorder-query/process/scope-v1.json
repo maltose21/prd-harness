@@ -1,0 +1,16 @@
+{
+  "prd_id": "PRD-2026-037-toc-bizorder-query",
+  "step": "Step 1 职责四分类",
+  "items": [
+    {
+      "requirement": "增加 to c 接口，支持使用业务订单 id 作为入参查询兑换信息",
+      "owner": "本方（积分商城）",
+      "owner_basis": "兑换信息数据在本方（fin-point-mall 兑换单 + jd-sep 兑换入口），对外查询接口属积分商城职责（product-scope「做什么：承载积分兑换的全流程」含查询）",
+      "category": "本方新增",
+      "category_detail": "对外接口层新增；底层「按业务订单id查兑换单」能力现成（fin-point-mall queryExchangeByBusinessOrderId），复用不重造",
+      "architecture": "待定（🏗️ 架构决策）：C 端入口在 jd-sep web-client；兑换单数据与查询底层在 fin-point-mall。落点由产研评审定，PRD 只写业务目标",
+      "auth_source": "需求原文单句 + 代码取证（process/premise-v1.json）",
+      "pending_verify": "覆盖范围：新链路 fin-point-mall 兑换单可查（fin_exchange_order 表）；老链路 jd-sep 兑换单是否同口径可查待研发确认"
+    }
+  ]
+}

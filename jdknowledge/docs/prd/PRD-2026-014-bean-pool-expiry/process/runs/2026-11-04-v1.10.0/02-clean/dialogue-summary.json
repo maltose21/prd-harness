@@ -1,0 +1,31 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-014-bean-pool-expiry",
+  "counts": {
+    "对话总次数": 2,
+    "纠偏次数": 1,
+    "合理对话": 1,
+    "澄清次数": 0,
+    "其他对话次数": 1
+  },
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "correction",
+      "summary": "用户纠正交付意图：这是需求，要用jdknowledge生成PRD，而不是只核接口字段",
+      "evidence": "01-collect/normalized.jsonl:2；映射到safe-message-projection.jsonl:2，原话‘这个是需求，我要生成prd，你可以使用jdknowledge这个项目跑一遍’"
+    },
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "用户主动补充普通豆有效期可以查不到，首稿前吸收，不是问答或纠错",
+      "evidence": "01-collect/normalized.jsonl:3；原话‘另外普通豆可以查不到’；原input/request.md:13"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首次链接和需求输入不计互动回合；其时间仍参与原生成的跨度估算"
+    }
+  ]
+}

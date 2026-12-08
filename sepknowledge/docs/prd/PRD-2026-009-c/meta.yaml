@@ -1,0 +1,24 @@
+prd_id: PRD-2026-009-c
+title: 活动商品定时追加库存任务 单条→批量
+requester: 运营/商家
+created: 2026-07-28
+domain: finance (积分商城)
+arch: jd-sep (商家后台 shop + 库存 master + 定时执行 worker)；不涉 fin-point-mall、不涉 C 端页面
+note: >
+  同名 PRD-2026-009 目录由并行任务占用，本工作区以 -c 后缀独立命名避免路径竞争。
+  三点诉求：①批量创建（日期范围×每日时刻×多商品×每商品每日量→展开成一批任务）
+  ②批量管理+撤销 ③执行结果可见（到点实际补了没/补了多少）。
+gap_judgment:
+  R1_批量创建: 要改底层 (无批量入口/无M×D×K展开/无批次归组字段)
+  R2_批量管理撤销: 要改底层 (无批次维度/无批量撤销接口)
+  R3a_状态可见: 配置/展示 (status/remark已落库,仅透出层缺口)
+  R3b_实际追加量: 要改底层 (真bug:实际量从不落库)
+phases:
+  extract: extract/v1.md (问题清零,1个PM问题Q-PROD1+代拍6+研发3)
+  design: design/batch-stock-append-task.md (走过/design,gap=要改底层)
+  draft: draft/v2.md (Writer-Reviewer 2轮,L1,Reviewer抓F1补扫二阶资损D8严重项已修)
+  prototype: docs/prototypes/PRD-2026-009-c/ (2真图现状+6批量态)
+  deliver: deliver/final.md + final.docx (含§3A引真图, 2维验证PASS)
+key_risk:
+  F1_worker放大坑: 现状"精确等值匹配+串行"到点扫描,批量后同一分钟集中大量任务→①漏执行(永久漏)②补扫兜底自身→重复追加库存(资损);缓解=补扫+削峰+告警+状态锁定+幂等+必落终态
+status: PRD流程全跑完(extract→design→draft→prototype→deliver);待PM终审 Q-PROD1 + /harvest

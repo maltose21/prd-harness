@@ -1,0 +1,380 @@
+{
+  "judgements": [
+    {
+      "id": "U001",
+      "semantic": "kept",
+      "note": "Same requirement title; analysis suffix removed"
+    },
+    {
+      "id": "U002",
+      "semantic": "changed",
+      "note": "Version date updated",
+      "difference": "2026-10-29 changed to 2026-10-30; no business-rule change"
+    },
+    {
+      "id": "U003",
+      "semantic": "kept",
+      "note": "Same named PM in page header"
+    },
+    {
+      "id": "U004",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U005",
+      "semantic": "kept",
+      "note": "Same BRD source link in header"
+    },
+    {
+      "id": "U006",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U007",
+      "semantic": "kept",
+      "note": "Both cart and settlement scenarios remain in section 2"
+    },
+    {
+      "id": "U008",
+      "semantic": "kept",
+      "note": "Scope remains pass-through only, with no local newcomer judgement or pricing change"
+    },
+    {
+      "id": "U009",
+      "semantic": "kept",
+      "note": "Section 2 preserves the app identifier and source string 5"
+    },
+    {
+      "id": "U010",
+      "semantic": "kept",
+      "note": "App identifier still comes from caller gateway data rather than a screenshot example"
+    },
+    {
+      "id": "U011",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U012",
+      "semantic": "changed",
+      "note": "Schedule was specified and technical confirmations removed from reader view",
+      "difference": "Pending schedule became planned 2026-11-24; technical verification stayed internal"
+    },
+    {
+      "id": "U013",
+      "semantic": "kept",
+      "note": "Original query result is returned without adding a new result-object modification"
+    },
+    {
+      "id": "U014",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U015",
+      "semantic": "dropped",
+      "note": "The footer keeps an incomplete-review warning, but not the original specific failed-stage fact"
+    },
+    {
+      "id": "U016",
+      "semantic": "dropped",
+      "note": "Draft/review disclaimer survives, but the statement about main-flow substitution after loaded knowledge is not retained"
+    },
+    {
+      "id": "U017",
+      "semantic": "kept",
+      "note": "Background remains in section 1"
+    },
+    {
+      "id": "U018",
+      "semantic": "dropped",
+      "note": "Historical homepage-popup background was shortened"
+    },
+    {
+      "id": "U019",
+      "semantic": "kept",
+      "note": "Section 1 preserves buy-and-use in store-detail and settlement scenarios"
+    },
+    {
+      "id": "U020",
+      "semantic": "kept",
+      "note": "Platform still passes the food-app source during the card query"
+    },
+    {
+      "id": "U021",
+      "semantic": "kept",
+      "note": "Functional requirements are now concentrated in section 2"
+    },
+    {
+      "id": "U022",
+      "semantic": "kept",
+      "note": "Cart source pass-through remains as a table scenario"
+    },
+    {
+      "id": "U023",
+      "semantic": "dropped",
+      "note": "Analysis labels, risk-frame labels or reasoning comments were intentionally cropped for the reader version"
+    },
+    {
+      "id": "U024",
+      "semantic": "kept",
+      "note": "Original query/result path is reused with two additional business inputs"
+    },
+    {
+      "id": "U025",
+      "semantic": "kept",
+      "note": "Cart query to card SOA and return for store-detail consumption remain"
+    },
+    {
+      "id": "U026",
+      "semantic": "kept",
+      "note": "App identifier still comes from caller gateway input"
+    },
+    {
+      "id": "U027",
+      "semantic": "kept",
+      "note": "Source string 5 remains; payload-container wording was removed without changing the inputs"
+    },
+    {
+      "id": "U028",
+      "semantic": "kept",
+      "note": "No local newcomer selection or price rewriting"
+    },
+    {
+      "id": "U029",
+      "semantic": "kept",
+      "note": "SOA still determines qualification, product and price; the result flows back unchanged"
+    },
+    {
+      "id": "U030",
+      "semantic": "changed",
+      "note": "Pricing responsibility remains; cross-channel risk rule removed",
+      "difference": "Platform no longer declares channel-isolation validation as its own rule"
+    },
+    {
+      "id": "U031",
+      "semantic": "kept",
+      "note": "Settlement source pass-through remains as a table scenario"
+    },
+    {
+      "id": "U032",
+      "semantic": "dropped",
+      "note": "Analysis labels, risk-frame labels or reasoning comments were intentionally cropped for the reader version"
+    },
+    {
+      "id": "U033",
+      "semantic": "kept",
+      "note": "Original query path is reused; only source information is extended"
+    },
+    {
+      "id": "U034",
+      "semantic": "kept",
+      "note": "Settlement passes the source to SOA and consumes the original result"
+    },
+    {
+      "id": "U035",
+      "semantic": "kept",
+      "note": "Both scenarios use the same identifier/source information table"
+    },
+    {
+      "id": "U036",
+      "semantic": "kept",
+      "note": "Both entrances remain explicitly covered in requirements and acceptance"
+    },
+    {
+      "id": "U037",
+      "semantic": "kept",
+      "note": "Qualification remains the downstream SOA responsibility"
+    },
+    {
+      "id": "U038",
+      "semantic": "kept",
+      "note": "No new qualification judgement in the platform"
+    },
+    {
+      "id": "U039",
+      "semantic": "dropped",
+      "note": "Analysis labels, risk-frame labels or reasoning comments were intentionally cropped for the reader version"
+    },
+    {
+      "id": "U040",
+      "semantic": "dropped",
+      "note": "Other-team UI or order identity-recording work was removed from platform scope exposition"
+    },
+    {
+      "id": "U041",
+      "semantic": "dropped",
+      "note": "Analysis labels, risk-frame labels or reasoning comments were intentionally cropped for the reader version"
+    },
+    {
+      "id": "U042",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U043",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U044",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U045",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U046",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U047",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U048",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U050",
+      "semantic": "dropped",
+      "note": "Standalone table header was replaced by prose/list structure"
+    },
+    {
+      "id": "U051",
+      "semantic": "kept",
+      "note": "Acceptance 1 merges both entrances and still requires receipt of identifier and string 5"
+    },
+    {
+      "id": "U052",
+      "semantic": "kept",
+      "note": "Acceptance 1 still covers settlement receipt of the same source information"
+    },
+    {
+      "id": "U053",
+      "semantic": "changed",
+      "note": "Acceptance narrowed to platform result consistency",
+      "difference": "Double-newcomer versus non-newcomer eligibility acceptance was removed"
+    },
+    {
+      "id": "U054",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U055",
+      "semantic": "dropped",
+      "note": "Extra boundary or failure rule/acceptance removed following user scope correction; genuine rework, not only formatting"
+    },
+    {
+      "id": "U056",
+      "semantic": "kept",
+      "note": "Acceptance remains confined to platform pass-through and returned-result consistency"
+    },
+    {
+      "id": "U057",
+      "semantic": "kept",
+      "note": "Dependencies are preserved as a shorter section 3"
+    },
+    {
+      "id": "U058",
+      "semantic": "dropped",
+      "note": "Standalone table header was replaced by prose/list structure"
+    },
+    {
+      "id": "U059",
+      "semantic": "kept",
+      "note": "Caller still supplies the identifier and access source"
+    },
+    {
+      "id": "U060",
+      "semantic": "changed",
+      "note": "SOA dependency narrowed to receiving source and returning product/price",
+      "difference": "Channel isolation, returned identity enumeration and source-allocation confirmation were removed from this dependency list"
+    },
+    {
+      "id": "U061",
+      "semantic": "dropped",
+      "note": "Other-team UI or order identity-recording work was removed from platform scope exposition"
+    },
+    {
+      "id": "U062",
+      "semantic": "dropped",
+      "note": "Other-team UI or order identity-recording work was removed from platform scope exposition"
+    },
+    {
+      "id": "U063",
+      "semantic": "dropped",
+      "note": "Technical confirmation section removed rather than renamed"
+    },
+    {
+      "id": "U064",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U065",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U066",
+      "semantic": "dropped",
+      "note": "Input/current-production verification text moved out of the reader version; retained internally"
+    },
+    {
+      "id": "U067",
+      "semantic": "changed",
+      "note": "Latest launch date specified by user",
+      "difference": "Conflicting-date confirmation changed to planned launch on 2026-11-24"
+    },
+    {
+      "id": "U068",
+      "semantic": "kept",
+      "note": "Provenance link and review status are compressed into the footer"
+    },
+    {
+      "id": "U069",
+      "semantic": "kept",
+      "note": "Original BRD is accessible from the header rather than a source-folder pointer"
+    },
+    {
+      "id": "U070",
+      "semantic": "kept",
+      "note": "Same process/evidence.md reference in footer"
+    },
+    {
+      "id": "U071",
+      "semantic": "dropped",
+      "note": "Knowledge-write policy retained only in internal process records"
+    },
+    {
+      "id": "U072",
+      "semantic": "dropped",
+      "note": "Latest header identifies a draft, but does not identify main-flow fallback authorship"
+    },
+    {
+      "id": "U073",
+      "semantic": "dropped",
+      "note": "The footer does not retain the explicit failed writer/design/logic/reality stage enumeration"
+    },
+    {
+      "id": "U074",
+      "semantic": "kept",
+      "note": "Draft still awaits independent PRD review"
+    },
+    {
+      "id": "U075",
+      "semantic": "kept",
+      "note": "Draft is not represented as formally reviewed or delivered"
+    }
+  ]
+}

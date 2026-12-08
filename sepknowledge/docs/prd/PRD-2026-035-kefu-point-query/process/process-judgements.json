@@ -1,0 +1,89 @@
+{
+ "prd_id": "PRD-2026-035-kefu-point-query",
+ "judgements": [
+  {
+   "kind": "env_failure",
+   "summary": "S1 两次流式中断自动重试（L49、L485）",
+   "evidence": "42e76585 L49 / L485「Your response above was cut off mid-stream」",
+   "id": "P01"
+  },
+  {
+   "kind": "missed_ask",
+   "summary": "开工未确认「本方是否真的需要改造」：四项能力 C 端已在用、调用方可直接调，这一前提既未问 PM 也未查证，直接按本方做中间层开工",
+   "evidence": "42e76585 L3 首条需求后未提出该确认；至 93b3fed7 L907 才由 PM 给出事实",
+   "id": "P02"
+  },
+  {
+   "kind": "wrong_decision",
+   "summary": "职责三分类判错：把「本方三仓零引用」当成「本方必须新接」，extract 将 R1 定为要改底层/本方新增适配",
+   "evidence": "extract/v2.md R1 gap 判定行；draft/v1.md U015 本方职责",
+   "id": "P03"
+  },
+  {
+   "kind": "structure_wrong",
+   "summary": "套用「本方要做功能」骨架写纯联调需求：字段来源表/业务规则表/25 条验收/代拍决策表全部不适用，draft v1 达 376 行",
+   "evidence": "draft/v1.md §3.1-§4 + 附录；最终交付版 54 行",
+   "id": "P04"
+  },
+  {
+   "kind": "should_not_ask",
+   "summary": "待确认事项列入多条本可自查或属研发联调自解决的项（接口开放鉴权、兑换单批量查询、出参字段表、豆种构成）",
+   "evidence": "93b3fed7 L1039「待确认的 345 我为啥要确认？6 你自己应该能查现状查到」",
+   "id": "P05"
+  },
+  {
+   "kind": "verbose_after_correction",
+   "summary": "PM 连续指「太啰嗦」后才逐步裁剪：422→193→105→92→54 行",
+   "evidence": "93b3fed7 L861 / L870 / L933 / L979",
+   "id": "P06"
+  },
+  {
+   "kind": "ai_expression_corrected",
+   "summary": "正文写成研发实现语言（分片键、业务单号两种承载、硬编码 3 个月），PM 判「不是人话、看不懂」",
+   "evidence": "93b3fed7 L993「我还是看不懂你说什么，说人话好吗」",
+   "id": "P07"
+  },
+  {
+   "kind": "wrong_decision",
+   "summary": "下游订单号范围四轮判错：SKU 类→实物类→按字段有无值→字段语义，均在「哪些权益类型有订单号」的错误问题框架内",
+   "evidence": "draft/v1.md U145；draft/corrections.md F-02；draft/v2.md §3.4；draft/corrections-v2-pending.md P-01",
+   "id": "P08"
+  },
+  {
+   "kind": "wrong_decision",
+   "summary": "过期查询范围三次结论互相矛盾（够用→要改造→配置可解），每次只查一个接口即下结论",
+   "evidence": "93b3fed7 L1084 / L1119 / L1135 三轮 PM 质疑",
+   "id": "P09"
+  },
+  {
+   "kind": "ai_expression_corrected",
+   "summary": "自拟 42 条验收标准，但页面在 PLUS 侧、本方无法验收",
+   "evidence": "93b3fed7 L979「验收标准我能验收吗？你写这个有几把用？」",
+   "id": "P10"
+  },
+  {
+   "kind": "env_failure",
+   "summary": "S2 一次安全分类器中断 + 八次流式中断自动重试",
+   "evidence": "93b3fed7 L123 安全分类器；L133/135/163/259/284/301/309/581 自动重试",
+   "id": "P11"
+  },
+  {
+   "kind": "wrong_decision",
+   "summary": "用「用户是看到提醒才来问」的场景假设把覆盖缺口解释为不存在，未回到「客服要回答什么」校验",
+   "evidence": "93b3fed7 L1119「你看看我的问题和用户需求？这个可能是一个改造点」",
+   "id": "P12"
+  },
+  {
+   "kind": "missed_ask",
+   "summary": "复盘请求未匹配 prd-process-analyzer 技能，凭记忆口述代替带证据的报告",
+   "evidence": "93b3fed7 L1170 复盘请求；L1228 PM 指出该技能未用",
+   "id": "P13"
+  },
+  {
+   "kind": "should_not_ask",
+   "summary": "替 PLUS 侧代定页面文案、导出规则、异常展示等不属本方的决策",
+   "evidence": "93b3fed7 L933「不做的不用写」；L1016「这个对 prd 有什么帮助吗」",
+   "id": "P14"
+  }
+ ]
+}

@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRD 流水线监控报告</title><style>
+:root{--bg:#faf8f3;--card:#fff;--ink:#2b2b2b;--mut:#6b6b6b;--line:#e6e1d6;--accent:#c1440e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+header h1{font-size:26px;margin:0 0 4px}
+header .sub{color:var(--mut);font-size:14px;margin-bottom:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .n{font-size:28px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+.kpi .h{font-size:11px;color:#a08c6a;margin-top:6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:22px}
+section h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+section h2 .tag{font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px}
+section .desc{color:var(--mut);font-size:13px;margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.row .col{flex:1;min-width:240px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar-lab{width:150px;text-align:right;color:var(--mut);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;background:#f0ece2;border-radius:6px;height:16px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:6px;transition:width .4s}
+.bar-val{width:56px;font-variant-numeric:tabular-nums;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--mut)}
+.lg{display:inline-flex;align-items:center;gap:5px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);cursor:pointer;user-select:none}
+tbody tr:hover{background:#faf7f0}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px}
+.L0{background:#f4d6cf;color:#8a2b12}.L1{background:#f3e6c4;color:#7a5a10}.L2{background:#d6ebd6;color:#2f6b2f}
+.none{background:#eee;color:#888}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 14px;font-size:12px;color:#7a5a10;margin-top:14px}
+.skip{background:#f3f1ea;border:1px dashed #cfc7b5;border-radius:10px;padding:12px 16px;font-size:13px;color:#8a8172}
+details{margin-top:6px}summary{cursor:pointer;font-size:12px;color:var(--accent)}
+.fnd{font-size:12px;color:#444;padding:4px 0 4px 14px;border-left:2px solid var(--line);margin:4px 0}
+.fix{color:#2f6b2f;font-size:11px;margin-left:14px}
+footer{color:var(--mut);font-size:11px;text-align:center;margin-top:24px}
+.center{display:flex;flex-direction:column;align-items:center;gap:6px}
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.srccard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px}
+.srccard.on{background:#f2f8f2;border-color:#cfe3cf}.srccard.off{background:#f7f5f0}
+.srccard .nm{font-weight:600;font-size:13px}.srccard .dt{color:var(--mut);margin-top:3px}
+.gate{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff}
+</style></head>
+<body><div class="wrap">
+<header><h1>AI 生成 PRD 流水线 · 监控报告</h1>
+<div class="sub">项目根：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge ｜ 28 篇 PRD ｜ 数据来自 collect.py 真实产出（probe 自适应 + review-report + 会话文件）</div></header>
+<div class="kpis"><div class="kpi"><div class="n">28</div><div class="l">PRD 总数</div><div class="h">16 篇有审查报告</div></div><div class="kpi"><div class="n">65</div><div class="l">纠错总数</div><div class="h">🔴5 🟡23 🟢37</div></div><div class="kpi"><div class="n">24</div><div class="l">交付闸门失败</div><div class="h">3 过 / 1 跳过</div></div><div class="kpi"><div class="n">1.5</div><div class="l">平均 W-R 轮次</div><div class="h">6 篇有记录</div></div><div class="kpi"><div class="n">$2,903</div><div class="l">总成本 (估)</div><div class="h">15/16 篇有 session 可计价</div></div><div class="kpi"><div class="n">66.0M</div><div class="l">总 token (in+out)</div><div class="h">73 个 session / 16 篇有归属</div></div></div>
+
+    <section>
+      <h2><span class="tag">探测</span>数据源探测 — 用前先扫描</h2>
+      <p class="desc">本报告按项目实际拥有的数据源自适应渲染：7/8 个源可用。缺失的源对应指标会显式标"跳过"，绝不假装有数据。</p>
+      <div class="srcgrid"><div class="srccard on"><div class="nm">✅ 交付目录 (deliver 目录/终版文档)</div><div class="dt">27 deliver/ dirs, 26 final.md</div></div><div class="srccard on"><div class="nm">✅ Git 历史</div><div class="dt">.git present</div></div><div class="srccard on"><div class="nm">✅ 元数据 (meta.yaml)</div><div class="dt">12 meta.yaml files</div></div><div class="srccard off"><div class="nm">— OTEL 遥测</div><div class="dt">not enabled (no env / settings / landed files) — falls back to transcript parsing</div></div><div class="srccard on"><div class="nm">✅ PRD 目录</div><div class="dt">28 PRD directories under docs/prd/</div></div><div class="srccard on"><div class="nm">✅ 过程指标 (metrics.md)</div><div class="dt">20 process/metrics.md files</div></div><div class="srccard on"><div class="nm">✅ 审查报告 (review-report)</div><div class="dt">20 review-report files under docs/prd/*/draft/</div></div><div class="srccard on"><div class="nm">✅ 会话文件</div><div class="dt">session files: Claude 74, Codex 6</div></div></div>
+    </section>
+        <section>
+          <h2><span class="tag">质量</span>Quality — 纠错率 & 质量层级</h2>
+          <p class="desc">每篇 PRD 的 Reviewer 纠错数（按严重度分档）与最终质量层级 L0/L1/L2。数据源：docs/prd/*/draft/review-report-v*.md；单篇缺 review-report 显示为“缺报告”，报告存在但未解析出可信 finding 显示为“解析告警”，二者都不按 0 纠错计算。</p>
+          <div class="row">
+            <div class="col center"><svg viewBox="0 0 180 180" width="180" height="180" role="img"><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#eee" stroke-width="28"/><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#e9c46a" stroke-width="28" stroke-dasharray="204.65 272.87" stroke-dashoffset="-0.00" transform="rotate(-90 90.0 90.0)"><title>L1: 12</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#5a8f5a" stroke-width="28" stroke-dasharray="68.22 409.30" stroke-dashoffset="-204.65" transform="rotate(-90 90.0 90.0)"><title>L2: 4</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#6c757d" stroke-width="28" stroke-dasharray="204.65 272.87" stroke-dashoffset="-272.87" transform="rotate(-90 90.0 90.0)"><title>缺报告: 12</title></circle><text x="90.0" y="88.0" text-anchor="middle" font-size="26" font-weight="700" fill="#222">28</text></svg><div style="font-size:12px;color:var(--mut)">质量层级分布（16 篇有报告 / 12 篇缺报告 / 0 篇解析告警）</div><div class="legend"><span class="lg"><span class="sw" style="background:#e9c46a"></span>L1 <b>12</b></span><span class="lg"><span class="sw" style="background:#5a8f5a"></span>L2 <b>4</b></span><span class="lg"><span class="sw" style="background:#6c757d"></span>缺报告 <b>12</b></span></div></div>
+            <div class="col"><div class="bar-row"><span class="bar-lab">red 严重度</span><span class="bar-track"><span class="bar-fill" style="width:13.5%;background:#c1440e"></span></span><span class="bar-val">5</span></div><div class="bar-row"><span class="bar-lab">yellow 严重度</span><span class="bar-track"><span class="bar-fill" style="width:62.2%;background:#e9c46a"></span></span><span class="bar-val">23</span></div><div class="bar-row"><span class="bar-lab">green 严重度</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:#5a8f5a"></span></span><span class="bar-val">37</span></div><div class="bar-row"><span class="bar-lab">unknown 严重度</span><span class="bar-track"><span class="bar-fill" style="width:0.0%;background:#adb5bd"></span></span><span class="bar-val">0</span></div>
+              <div style="font-size:12px;color:var(--mut);margin-top:8px">纠错严重度总量（🔴red / 🟡yellow / 🟢green）</div></div>
+          </div>
+        </section>
+        <section>
+          <h2><span class="tag">采纳</span>Adoption — 采纳状态（代理信号）</h2>
+          <p class="desc">历史 PRD 无机器可读采纳字段，用代理信号近似：deliver/final.md 或 meta.yaml status 含 deliver → 已交付；存在 &lt;PRD&gt;-final/ 目录 → 终版重跑。<b>二版建议 meta.yaml 加 adoption 字段做精确统计。</b></p>
+          <div class="row">
+            <div class="col center"><svg viewBox="0 0 180 180" width="180" height="180" role="img"><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#eee" stroke-width="28"/><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#5a8f5a" stroke-width="28" stroke-dasharray="443.41 34.11" stroke-dashoffset="-0.00" transform="rotate(-90 90.0 90.0)"><title>已交付: 26</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#e9c46a" stroke-width="28" stroke-dasharray="17.05 460.47" stroke-dashoffset="-443.41" transform="rotate(-90 90.0 90.0)"><title>进行中: 1</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#adb5bd" stroke-width="28" stroke-dasharray="17.05 460.47" stroke-dashoffset="-460.47" transform="rotate(-90 90.0 90.0)"><title>未知: 1</title></circle><text x="90.0" y="88.0" text-anchor="middle" font-size="26" font-weight="700" fill="#222">28</text></svg><div class="legend"><span class="lg"><span class="sw" style="background:#5a8f5a"></span>已交付 <b>26</b></span><span class="lg"><span class="sw" style="background:#e9c46a"></span>进行中 <b>1</b></span><span class="lg"><span class="sw" style="background:#adb5bd"></span>未知 <b>1</b></span></div></div>
+            <div class="col"><div class="bar-row"><span class="bar-lab">已交付</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:#5a8f5a"></span></span><span class="bar-val">26</span></div><div class="bar-row"><span class="bar-lab">进行中</span><span class="bar-track"><span class="bar-fill" style="width:3.8%;background:#e9c46a"></span></span><span class="bar-val">1</span></div><div class="bar-row"><span class="bar-lab">未知</span><span class="bar-track"><span class="bar-fill" style="width:3.8%;background:#adb5bd"></span></span><span class="bar-val">1</span></div></div>
+          </div>
+        </section>
+        <section>
+          <h2><span class="tag">效率</span>Efficiency — token / 耗时 / 成本</h2>
+          <p class="desc">按 PRD 编号归属的 session 累加。成本 = model×token×价目表（opus $5/$25, sonnet $3/$15, haiku $1/$5 每 1M；缓存读 0.1×，写 1.25×）；Codex/GPT 等未匹配模型只统计 token/耗时，成本留空并标注。数据源：~/.claude/projects transcript + ~/.codex/sessions 会话。OTEL 未开时此为文件解析兜底。</p>
+          <div class="row">
+            <div class="col"><div class="bar-row"><span class="bar-lab">输入</span><span class="bar-track"><span class="bar-fill" style="width:1.7%;background:#457b9d"></span></span><span class="bar-val">48710249</span></div><div class="bar-row"><span class="bar-lab">输出</span><span class="bar-track"><span class="bar-fill" style="width:0.6%;background:#c1440e"></span></span><span class="bar-val">17305852</span></div><div class="bar-row"><span class="bar-lab">缓存读</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:#8ab0c4"></span></span><span class="bar-val">2850994768</span></div><div class="bar-row"><span class="bar-lab">缓存写</span><span class="bar-track"><span class="bar-fill" style="width:39.2%;background:#e9c46a"></span></span><span class="bar-val">1117059953</span></div>
+              <div style="font-size:12px;color:var(--mut);margin-top:8px">token 构成（总 4034.1M）</div></div>
+            <div class="col">
+              <div class="bar-row"><span class="bar-lab">总成本(估)</span><span class="bar-val" style="width:auto">$2,903.16</span></div>
+              <div class="bar-row"><span class="bar-lab">总耗时(session跨度)</span><span class="bar-val" style="width:auto">161.2 天</span></div>
+              <div class="bar-row"><span class="bar-lab">session 总数</span><span class="bar-val" style="width:auto">73</span></div>
+            </div>
+          </div>
+          <div class="warn">⚠️ 成本口径：5969 个 turn 使用未定价 model <b>mco-6</b>，已排除出成本（假设未验证）。</div><div class="warn">⚠️ 成本口径：24 个 turn 使用未定价 model <b>&lt;synthetic&gt;</b>，已排除出成本（假设未验证）。</div><div class="warn">⚠️ 成本口径：7158 个 turn 使用未定价 model <b>GPT-5.5</b>，已排除出成本（假设未验证）。</div>
+          <div class="warn">⚠️ 效率覆盖：16/28 篇有 session；12 篇无独立 session 归属（含 canonical owner 去重后的变体），1 篇有 session 但成本不可计价。总 token/耗时/成本只覆盖有 session 的样本，未知样本未按 0 计算。</div>
+        </section>
+        <section>
+          <h2><span class="tag">归因</span>6 类纠错归因分布</h2>
+          <p class="desc">每条纠错归且仅归一类。⑤ PM 偏好变化不计 AI 错。单篇缺 review-report 或报告未解析时归因为未知，不按 0 纠错纳入分布。判据详见 references/metrics-spec.md §2。</p>
+          <div class="row">
+            <div class="col center"><svg viewBox="0 0 180 180" width="180" height="180" role="img"><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#eee" stroke-width="28"/><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#c1440e" stroke-width="28" stroke-dasharray="124.89 352.63" stroke-dashoffset="-0.00" transform="rotate(-90 90.0 90.0)"><title>② skill/harness 弱: 17</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#e9c46a" stroke-width="28" stroke-dasharray="22.04 455.48" stroke-dashoffset="-124.89" transform="rotate(-90 90.0 90.0)"><title>③ 知识库缺: 3</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#457b9d" stroke-width="28" stroke-dasharray="323.25 154.28" stroke-dashoffset="-146.93" transform="rotate(-90 90.0 90.0)"><title>④ 规划弱: 44</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#8d99ae" stroke-width="28" stroke-dasharray="7.35 470.18" stroke-dashoffset="-470.18" transform="rotate(-90 90.0 90.0)"><title>⑤ PM 偏好变化(不扣分): 1</title></circle><text x="90.0" y="88.0" text-anchor="middle" font-size="26" font-weight="700" fill="#222">65</text></svg></div>
+            <div class="col"><div class="bar-row"><span class="bar-lab">② skill/harness 弱</span><span class="bar-track"><span class="bar-fill" style="width:38.6%;background:#c1440e"></span></span><span class="bar-val">17  (26%)</span></div><div class="bar-row"><span class="bar-lab">③ 知识库缺</span><span class="bar-track"><span class="bar-fill" style="width:6.8%;background:#e9c46a"></span></span><span class="bar-val">3  (5%)</span></div><div class="bar-row"><span class="bar-lab">④ 规划弱</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:#457b9d"></span></span><span class="bar-val">44  (68%)</span></div><div class="bar-row"><span class="bar-lab">⑤ PM 偏好变化(不扣分)</span><span class="bar-track"><span class="bar-fill" style="width:2.3%;background:#8d99ae"></span></span><span class="bar-val">1  (2%)</span></div></div>
+          </div>
+          <div class="legend"><span class="lg"><span class="sw" style="background:#c1440e"></span>② skill/harness 弱 <b>17</b></span><span class="lg"><span class="sw" style="background:#e9c46a"></span>③ 知识库缺 <b>3</b></span><span class="lg"><span class="sw" style="background:#457b9d"></span>④ 规划弱 <b>44</b></span><span class="lg"><span class="sw" style="background:#8d99ae"></span>⑤ PM 偏好变化(不扣分) <b>1</b></span></div>
+          <div class="warn">⚠️ 归因覆盖：16 篇可归因，12 篇缺 review-report；未知样本不进入 6 类分布。</div>
+        </section>
+    <section>
+      <h2><span class="tag">重复坑</span>重复出错指纹 — Sentry 式</h2>
+      <p class="desc">指纹 = 维度码+归因类别（不是易变的文案）。同一 base PRD 多轮 review-report 间同指纹重现 = 闸门反复漏的那类错。重复出错率 = 重现数/总数，回归率 = 重现指纹/唯一指纹。判据见 references/metrics-spec.md。</p>
+      <table><thead><tr><th>base PRD</th><th>评审版本数</th><th>finding 总</th>
+        <th>重现类</th><th>重复出错率</th><th>回归率</th><th>重现明细</th></tr></thead>
+        <tbody><tr>
+          <td>PRD-2026-008</td>
+          <td class="num">2</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="num">25.0%</td>
+          <td class="num">33.3%</td>
+          <td><details><summary>1 类重现</summary><div class="fnd"><b>s:D8|planning_weak</b> — 2 轮评审重现 (008-iso-b/review-report-v1.md、008/review-report-v1.md)<br><span style="color:#888">[SEVERE / D8] 补&quot;整批事务回滚对称性&quot;落点（§6 待产研 或 §4 验收）：批量建单部分插入失败须整批回滚，避免半批+批次号不全。</span></div></details></td>
+        </tr><tr>
+          <td>PRD-2026-003</td>
+          <td class="num">6</td>
+          <td class="num">17</td>
+          <td class="num">1</td>
+          <td class="num">5.9%</td>
+          <td class="num">6.2%</td>
+          <td><details><summary>1 类重现</summary><div class="fnd"><b>s:D7|planning_weak</b> — 2 轮评审重现 (003-rerun2/review-report-v1.md、003-rerun/review-report-v1.md)<br><span style="color:#888">批量写防重已标待研发，合规降级</span></div></details></td>
+        </tr><tr>
+          <td>PRD-2026-001</td>
+          <td class="num">2</td>
+          <td class="num">6</td>
+          <td class="num">0</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.0%</td>
+          <td>—</td>
+        </tr><tr>
+          <td>PRD-2026-004</td>
+          <td class="num">2</td>
+          <td class="num">6</td>
+          <td class="num">0</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.0%</td>
+          <td>—</td>
+        </tr></tbody></table>
+      <div class="warn">⚠️ repeat_error 覆盖：12 个 base_id 有 review-report，5 个 base_id 缺 review-report；未知样本不按 0 复发计算。</div>
+    </section>
+    <section>
+      <h2><span class="tag">判分</span>质量打分 — LLM-as-Judge（契约+样例）</h2>
+      <p class="desc">4 维加权 rubric（来源标注率/字段覆盖/业务语言/风险闭环）。本期为契约+样例判分（换模型硬要求），28 篇待接真判模型。overall 由权重重算，不信 fixture 自报。</p>
+      <div class="row"><div class="col">
+          <div style="font-weight:600">PRD-2026-004 — 总分 89 <span class="pill L2">L2</span></div>
+          <div style="font-size:11px;color:#888;margin:2px 0 8px">judge=claude-sonnet-5 ｜ generator=claude-opus-4-8 ｜ ✅换模型判</div>
+          <div class="bar-row"><span class="bar-lab">source_annotation</span><span class="bar-track"><span class="bar-fill" style="width:88.0%;background:#457b9d"></span></span><span class="bar-val">88</span></div><div class="bar-row"><span class="bar-lab">field_coverage</span><span class="bar-track"><span class="bar-fill" style="width:90.0%;background:#457b9d"></span></span><span class="bar-val">90</span></div><div class="bar-row"><span class="bar-lab">business_language</span><span class="bar-track"><span class="bar-fill" style="width:96.0%;background:#457b9d"></span></span><span class="bar-val">96</span></div><div class="bar-row"><span class="bar-lab">risk_closure</span><span class="bar-track"><span class="bar-fill" style="width:82.0%;background:#457b9d"></span></span><span class="bar-val">82</span></div></div></div>
+    </section>
+    <section>
+      <h2><span class="tag">密度</span>缺陷密度 + 质量门禁 — SonarQube 式</h2>
+      <p class="desc">加权密度 = (🔴×3+🟡×1+🟢×0.3) / final.md 行数 × 100。门禁：任意🔴→FAIL，密度超阈值→WARN；无 final.md 且无🔴→SKIP，不假装 PASS。阈值见 references/severity-gate.json。</p>
+      <div class="row"><div class="col center"><svg viewBox="0 0 180 180" width="180" height="180" role="img"><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#eee" stroke-width="28"/><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#5a8f5a" stroke-width="28" stroke-dasharray="136.43 341.09" stroke-dashoffset="-0.00" transform="rotate(-90 90.0 90.0)"><title>PASS: 8</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#e9a92e" stroke-width="28" stroke-dasharray="68.22 409.30" stroke-dashoffset="-136.43" transform="rotate(-90 90.0 90.0)"><title>WARN: 4</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#c1440e" stroke-width="28" stroke-dasharray="68.22 409.30" stroke-dashoffset="-204.65" transform="rotate(-90 90.0 90.0)"><title>FAIL: 4</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#999" stroke-width="28" stroke-dasharray="204.65 272.87" stroke-dashoffset="-272.87" transform="rotate(-90 90.0 90.0)"><title>SKIP: 12</title></circle><text x="90.0" y="88.0" text-anchor="middle" font-size="26" font-weight="700" fill="#222">28</text></svg><div class="legend"><span class="lg"><span class="sw" style="background:#5a8f5a"></span>PASS <b>8</b></span><span class="lg"><span class="sw" style="background:#e9a92e"></span>WARN <b>4</b></span><span class="lg"><span class="sw" style="background:#c1440e"></span>FAIL <b>4</b></span><span class="lg"><span class="sw" style="background:#999"></span>SKIP <b>12</b></span></div></div>
+      <div class="col"><table><thead><tr><th>PRD</th><th>行数</th><th>加权密度</th><th>原始密度</th><th>门禁</th><th>原因</th></tr></thead>
+      <tbody><tr>
+          <td>PRD-2026-003</td>
+          <td class="num">250</td>
+          <td class="num">4.24</td>
+          <td class="num">3.2</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td style="font-size:12px;color:#888">2 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)</td>
+        </tr><tr>
+          <td>PRD-2026-008</td>
+          <td class="num">192</td>
+          <td class="num">2.083</td>
+          <td class="num">1.042</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td style="font-size:12px;color:#888">1 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)</td>
+        </tr><tr>
+          <td>PRD-2026-004</td>
+          <td class="num">217</td>
+          <td class="num">2.074</td>
+          <td class="num">2.765</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td style="font-size:12px;color:#888">1 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)</td>
+        </tr><tr>
+          <td>PRD-2026-005</td>
+          <td class="num">160</td>
+          <td class="num">2.062</td>
+          <td class="num">1.25</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td style="font-size:12px;color:#888">1 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)</td>
+        </tr><tr>
+          <td>PRD-2026-001</td>
+          <td class="num">152</td>
+          <td class="num">3.026</td>
+          <td class="num">3.947</td>
+          <td><span class="gate" style="background:#e9a92e">WARN</span></td>
+          <td style="font-size:12px;color:#888">加权密度 3.026 &gt; WARN 阈值 2.0</td>
+        </tr><tr>
+          <td>PRD-2026-002</td>
+          <td class="num">133</td>
+          <td class="num">2.932</td>
+          <td class="num">4.511</td>
+          <td><span class="gate" style="background:#e9a92e">WARN</span></td>
+          <td style="font-size:12px;color:#888">加权密度 2.932 &gt; WARN 阈值 2.0</td>
+        </tr><tr>
+          <td>PRD-2026-007-iso</td>
+          <td class="num">156</td>
+          <td class="num">2.5</td>
+          <td class="num">3.846</td>
+          <td><span class="gate" style="background:#e9a92e">WARN</span></td>
+          <td style="font-size:12px;color:#888">加权密度 2.5 &gt; WARN 阈值 2.0</td>
+        </tr><tr>
+          <td>PRD-2026-016</td>
+          <td class="num">130</td>
+          <td class="num">2.231</td>
+          <td class="num">3.846</td>
+          <td><span class="gate" style="background:#e9a92e">WARN</span></td>
+          <td style="font-size:12px;color:#888">加权密度 2.231 &gt; WARN 阈值 2.0</td>
+        </tr><tr>
+          <td>PRD-2026-006</td>
+          <td class="num">117</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-007</td>
+          <td class="num">105</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-007-batch-175206</td>
+          <td class="num">208</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-009-c</td>
+          <td class="num">135</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-009-cold</td>
+          <td class="num">210</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-009-final</td>
+          <td class="num">228</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-010</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-010-iso</td>
+          <td class="num">153</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-012</td>
+          <td class="num">173</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-012-iso</td>
+          <td class="num">161</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-013</td>
+          <td class="num">151</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-014</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td class="num">—</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td style="font-size:12px;color:#888">no review-report — quality findings unknown, density not computed</td>
+        </tr><tr>
+          <td>PRD-2026-003-rerun</td>
+          <td class="num">189</td>
+          <td class="num">1.534</td>
+          <td class="num">2.646</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-003-rerun2</td>
+          <td class="num">105</td>
+          <td class="num">1.143</td>
+          <td class="num">3.81</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-009</td>
+          <td class="num">187</td>
+          <td class="num">1.016</td>
+          <td class="num">2.139</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-011</td>
+          <td class="num">181</td>
+          <td class="num">0.884</td>
+          <td class="num">1.657</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-008-iso-b</td>
+          <td class="num">149</td>
+          <td class="num">0.872</td>
+          <td class="num">1.342</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-017</td>
+          <td class="num">226</td>
+          <td class="num">0.841</td>
+          <td class="num">1.77</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-015</td>
+          <td class="num">208</td>
+          <td class="num">0.288</td>
+          <td class="num">0.962</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr><tr>
+          <td>PRD-2026-003-final</td>
+          <td class="num">244</td>
+          <td class="num">0.0</td>
+          <td class="num">0.0</td>
+          <td><span class="gate" style="background:#5a8f5a">PASS</span></td>
+          <td style="font-size:12px;color:#888">无🔴且密度在阈值内</td>
+        </tr></tbody></table></div></div>
+    </section>
+    <section>
+      <h2><span class="tag">交付闸门</span>final.md + final.docx 当前合规性</h2>
+      <p class="desc">逐篇用当前 common/hooks/validate-prd-write.sh 重放终版 PRD，并检查 Word 双版是否存在、§3A 有图时 docx 是否嵌入且覆盖唯一原型图数、每张原型 PNG 是否有同名 HTML 存证。它暴露“历史产物通过旧流程、但不符合当前交付闸门”的假绿，不参与旧 review-report 纠错数。</p>
+      <div class="row"><div class="col center"><svg viewBox="0 0 180 180" width="180" height="180" role="img"><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#eee" stroke-width="28"/><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#5a8f5a" stroke-width="28" stroke-dasharray="51.16 426.36" stroke-dashoffset="-0.00" transform="rotate(-90 90.0 90.0)"><title>PASS: 3</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#c1440e" stroke-width="28" stroke-dasharray="409.30 68.22" stroke-dashoffset="-51.16" transform="rotate(-90 90.0 90.0)"><title>FAIL: 24</title></circle><circle cx="90.0" cy="90.0" r="76.0" fill="none" stroke="#999" stroke-width="28" stroke-dasharray="17.05 460.47" stroke-dashoffset="-460.47" transform="rotate(-90 90.0 90.0)"><title>SKIP: 1</title></circle><text x="90.0" y="88.0" text-anchor="middle" font-size="26" font-weight="700" fill="#222">28</text></svg><div class="legend"><span class="lg"><span class="sw" style="background:#5a8f5a"></span>PASS <b>3</b></span><span class="lg"><span class="sw" style="background:#c1440e"></span>FAIL <b>24</b></span><span class="lg"><span class="sw" style="background:#999"></span>SKIP <b>1</b></span></div></div><div class="col"><div style="margin-bottom:14px"><h3 style="margin:0 0 8px">失败类型分布</h3><div class="bar-row"><span class="bar-lab">原型缺同名 HTML</span><span class="bar-track"><span class="bar-fill" style="width:100.0%;background:#e9a92e"></span></span><span class="bar-val">31  prototype_html_missing</span></div><div class="bar-row"><span class="bar-lab">缺 final.docx</span><span class="bar-track"><span class="bar-fill" style="width:25.8%;background:#e9a92e"></span></span><span class="bar-val">8  missing_docx</span></div><div class="bar-row"><span class="bar-lab">final.md 残留产品待确认</span><span class="bar-track"><span class="bar-fill" style="width:16.1%;background:#c1440e"></span></span><span class="bar-val">5  final_md_product_pending</span></div><div class="bar-row"><span class="bar-lab">final.md 残留代拍口吻</span><span class="bar-track"><span class="bar-fill" style="width:12.9%;background:#c1440e"></span></span><span class="bar-val">4  final_md_draft_decision_markers</span></div><div class="bar-row"><span class="bar-lab">final.md 含技术细节</span><span class="bar-track"><span class="bar-fill" style="width:9.7%;background:#c1440e"></span></span><span class="bar-val">3  final_md_technical_terms</span></div><div class="bar-row"><span class="bar-lab">final.md 缺 §3A</span><span class="bar-track"><span class="bar-fill" style="width:6.5%;background:#c1440e"></span></span><span class="bar-val">2  final_md_missing_3a</span></div><div class="bar-row"><span class="bar-lab">final.md 残留推断标记</span><span class="bar-track"><span class="bar-fill" style="width:3.2%;background:#c1440e"></span></span><span class="bar-val">1  final_md_inference_markers</span></div><div class="bar-row"><span class="bar-lab">deliver 缺 final.md</span><span class="bar-track"><span class="bar-fill" style="width:3.2%;background:#c1440e"></span></span><span class="bar-val">1  missing_final</span></div></div><table><thead><tr><th>PRD</th><th>门禁</th><th>状态</th><th>摘要</th><th>详情</th></tr></thead>
+        <tbody><tr>
+          <td>PRD-2026-001</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版缺 §3A「交互与页面」章节。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_missing_3a: BLOCK: 交付版缺 §3A「交互与页面」章节。
+missing_docx: deliver/final.docx 不存在
+BLOCK: 交付版缺 §3A「交互与页面」章节。
+交付版必须含交互与页面（现状入口 + 各功能点页面/控件/流转 + 真实渲染截图）。
+纯后端无页面需求请在 §3A 显式标注「本需求无页面变更」。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-002</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版缺 §3A「交互与页面」章节。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_missing_3a: BLOCK: 交付版缺 §3A「交互与页面」章节。
+missing_docx: deliver/final.docx 不存在
+BLOCK: 交付版缺 §3A「交互与页面」章节。
+交付版必须含交互与页面（现状入口 + 各功能点页面/控件/流转 + 真实渲染截图）。
+纯后端无页面需求请在 §3A 显式标注「本需求无页面变更」。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-003</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 5 张原型 PNG 缺少同名 HTML 存证
+missing_docx: deliver/final.docx 不存在
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-003/real-02-goodtable.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-02-goodtable.html）
+  - ../../../prototypes/PRD-2026-003/real-03-stocktask.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-03-stocktask.html）
+  - ../../../prototypes/PRD-2026-003/real-04-addtask.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-04-addtask.html）
+  - ../../../prototypes/PRD-2026-003/real-05-batch-entry.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-05-batch-entry.html）
+  - ../../../prototypes/PRD-2026-003/real-06-batch-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowl</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-003-final</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: PRD中包含技术细节，请使用业务语言重写：</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_technical_terms: BLOCK: PRD中包含技术细节，请使用业务语言重写：
+final_md_inference_markers: final.md 残留推断/推测标记（9 处）
+prototype_html_missing: §3A 引用 7 张原型 PNG 缺少同名 HTML 存证
+missing_docx: deliver/final.docx 不存在
+BLOCK: PRD中包含技术细节，请使用业务语言重写：
+
+❌ 业务伪装技术词(改写为业务后果/处理规则，如保留历史记录、后台任务、对应处理步骤):
+34:### 3.2 追加库存任务状态机（执行 / 撤销 / 过期）
+174:  - 状态下拉：全部 / 待执行 / 执行成功 / 执行失败 / 已撤销 / 已过期（全枚举，对齐 §3.2 状态机）；默认&quot;全部&quot;。
+188:- **撤销按钮可用条件**：仅&quot;待执行&quot;状态可点；执行成功/执行失败/已撤销/已过期一律置灰不可点（对齐 §3.2 状态机——终态不可再流转）。
+209:- **各状态标记颜色语义** ⚠️[推断具体色值，语义对齐 §3.2 状态机；沿用现状表格&quot;可兑=绿/不可兑=红&quot;的配色习惯]：
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-003-rerun</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 7 张原型 PNG 缺少同名 HTML 存证
+missing_docx: deliver/final.docx 不存在
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-003-rerun/real-01-goodtable.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-01-goodtable.html）
+  - ../../../prototypes/PRD-2026-003-rerun/real-02-stocktask.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-02-stocktask.html）
+  - ../../../prototypes/PRD-2026-003-rerun/real-03-batch-entry.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-03-batch-entry.html）
+  - ../../../prototypes/PRD-2026-003-rerun/real-04-batch-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-04-batch-dialog.html）
+  - ../../../prototypes/PRD-2026-003-rerun/r</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-003-rerun2</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: PRD中包含技术细节，请使用业务语言重写：</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_technical_terms: BLOCK: PRD中包含技术细节，请使用业务语言重写：
+prototype_html_missing: §3A 引用 7 张原型 PNG 缺少同名 HTML 存证
+BLOCK: PRD中包含技术细节，请使用业务语言重写：
+
+❌ 业务伪装技术词(改写为业务后果/处理规则，如保留历史记录、后台任务、对应处理步骤):
+39:- 功能简述：聚合展示批量建出的任务，支持筛选、单条/批量撤销。撤销 = 将任务置为无效（不再被执行），非物理删除。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-004</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 4 张原型 PNG 缺少同名 HTML 存证
+missing_docx: deliver/final.docx 不存在
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-004/real-01-config-normal.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-01-config-normal.html）
+  - ../../../prototypes/PRD-2026-004/real-02-config-modified.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-02-config-modified.html）
+  - ../../../prototypes/PRD-2026-004/real-03-confirm-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-03-confirm-dialog.html）
+  - ../../../prototypes/PRD-2026-004/real-04-confirm-no-refprice.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-04-confirm-no-refprice.html）
+须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-005</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-005/01-current.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-005/deliver/../../../prototypes/PRD-2026-005/01-current.html）
+  - ../../../prototypes/PRD-2026-005/02-batch-create.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-005/deliver/../../../prototypes/PRD-2026-005/02-batch-create.html）
+  - ../../../prototypes/PRD-2026-005/03-manage-result.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-005/deliver/../../../prototypes/PRD-2026-005/03-manage-result.html）
+须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-006</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 1 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-006/00-现状-活动商品列表.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-006/deliver/../../../prototypes/PRD-2026-006/00-现状-活动商品列表.html）
+须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-007</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+prototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证
+missing_docx: deliver/final.docx 不存在
+BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+deliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：
+92:- **Q1 — 批量撤销是否需覆盖&quot;已成功任务→回收已补库存&quot;？** 默认**只撤等待中、不回收**。依据：撤销=停未执行计划；回收=库存逆向（归还/为负/超卖），破坏半径大、属独立能力。不对就改（若需回收，本期范围整体扩一圈）。
+101:### 代拍决策（不对就改）
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-007-batch-175206</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 5 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-007-batch-175206/01-current-single-task-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/01-current-single-task-dialog.html）
+  - ../../../prototypes/PRD-2026-007-batch-175206/02-current-single-add-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/02-current-single-add-dialog.html）
+  - ../../../prototypes/PRD-2026-007-batch-175206/04-batch-add-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/04-batch-add-dialog.html）
+  - ../../../prototypes/PRD-2026-007-batch-175206/05-batch-add-filled.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-007-iso</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含产品待确认项。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_product_pending: BLOCK: 交付版仍含产品待确认项。
+prototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证
+BLOCK: 交付版仍含产品待确认项。
+deliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：
+156:**待产品确认（唯一）**：批量撤销对**已执行成功**的任务是否需&quot;撤销并回收已补库存&quot;？**当前方案：不回收**——撤销只对&quot;等待中&quot;生效，已补入的库存不撤回（建错走&quot;立即手动调整库存&quot;另处理）。若运营确需&quot;补错能撤回库存&quot;，本期需整体扩围（涉及库存逆向回收，风险大得多），须单独设计。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-008</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 6 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-008/p0-baseline-single.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p0-baseline-single.html）
+  - ../../../prototypes/PRD-2026-008/p1-batch-create-form.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p1-batch-create-form.html）
+  - ../../../prototypes/PRD-2026-008/p2-batch-create-result.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p2-batch-create-result.html）
+  - ../../../prototypes/PRD-2026-008/p4-cancel-confirm.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p4-cancel-confirm.html）
+  - ../../../prototypes/PRD-2026-008/p3-task-list-results.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-008-iso-b</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含产品待确认项。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_product_pending: BLOCK: 交付版仍含产品待确认项。
+prototype_html_missing: §3A 引用 5 张原型 PNG 缺少同名 HTML 存证
+BLOCK: 交付版仍含产品待确认项。
+deliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：
+33:  - 追加量语义：⚠️[待确认:产品] 默认「每个时刻各追加该商品的每日追加量」（每条任务的计划量=该商品每日追加量），待确认。
+142:- ⚠️[待确认:产品] **Q1（唯一需当场确认）**：「每商品每日追加量」是&quot;每个时刻各追加该量&quot;还是&quot;当日总量分摊到各时刻&quot;？默认按&quot;每个时刻各追加该量&quot;，选错会导致入库库存量成倍差异（资损敏感），请确认。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-009</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: PRD中包含技术细节，请使用业务语言重写：</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_technical_terms: BLOCK: PRD中包含技术细节，请使用业务语言重写：
+prototype_html_missing: §3A 引用 8 张原型 PNG 缺少同名 HTML 存证
+BLOCK: PRD中包含技术细节，请使用业务语言重写：
+
+❌ 业务伪装技术词(改写为业务后果/处理规则，如保留历史记录、后台任务、对应处理步骤):
+53:  - 撤销 = 标记为作废（记录保留、不物理删除），**不回退已追加的库存**（本期不做逆向扣回）。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-009-c</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含产品待确认项。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_product_pending: BLOCK: 交付版仍含产品待确认项。
+prototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证
+BLOCK: 交付版仍含产品待确认项。
+deliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：
+132:- ⚠️[待确认:规模上限]（产品+研发）单批批量创建规模上限取值：默认商品≤100×天≤90×时刻≤8、总数≤5000，最终取决于运营真实批量规模 + 执行链路承载能力。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-009-cold</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+final_md_product_pending: final.md 残留产品待确认项（待确认:产品/需确认:产品）（1 处）
+prototype_html_missing: §3A 引用 8 张原型 PNG 缺少同名 HTML 存证
+BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+deliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：
+200:- **批量单次展开上限定多少？** 候选：500 / 1000 / 不设硬上限但超 N 条二次确认。**当前取默认 500 条**（不对就改）。破坏半径最大（无上限压垮定时执行）× 最不可自决（取决于运营真实批量规模）。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-009-final</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+prototype_html_missing: §3A 引用 10 张原型 PNG 缺少同名 HTML 存证
+missing_docx: deliver/final.docx 不存在
+BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+deliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：
+220:### 代拍决策（不对就改）
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-010</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>missing_final</td>
+          <td>deliver/ 目录存在但 final.md 不存在</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">missing_final: deliver/ 目录存在但 final.md 不存在</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-010-iso</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含产品待确认项。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_product_pending: BLOCK: 交付版仍含产品待确认项。
+prototype_html_missing: §3A 引用 9 张原型 PNG 缺少同名 HTML 存证
+BLOCK: 交付版仍含产品待确认项。
+deliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：
+151:1. **每商品追加量在日期范围内的语义**：每天补相同量（默认按此实现）还是允许按天设不同量。默认「每天相同量」可支撑上线，若运营需要按天差异（如工作日/周末不同）再调整批量表单。（待产品确认）
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-011</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 9 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-011/00-现状-入口页-查看活动商品.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/00-现状-入口页-查看活动商品.html）
+  - ../../../prototypes/PRD-2026-011/01-现状-设置库存任务弹窗-单条版.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/01-现状-设置库存任务弹窗-单条版.html）
+  - ../../../prototypes/PRD-2026-011/02-现状-新增单条任务弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/02-现状-新增单条任务弹窗.html）
+  - ../../../prototypes/PRD-2026-011/03a-新能力-入口上下文-批量页签位置.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/03a-新能力-入口上下文-批量页签位置.html）
+  - ../../../prototypes/PRD-2026-011/03-新能力-批量设置弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-012-iso</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+prototype_html_missing: §3A 引用 2 张原型 PNG 缺少同名 HTML 存证
+BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。
+deliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：
+150:### 我替你定的（不对就改）
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-013</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 9 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-013/00-真实入口-活动商品列表.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/00-真实入口-活动商品列表.html）
+  - ../../../prototypes/PRD-2026-013/07-单条现状弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/07-单条现状弹窗.html）
+  - ../../../prototypes/PRD-2026-013/01-帧1-入口发起.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/01-帧1-入口发起.html）
+  - ../../../prototypes/PRD-2026-013/02-帧2-批量填写向导.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/02-帧2-批量填写向导.html）
+  - ../../../prototypes/PRD-2026-013/03-帧3-异常态.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/03-帧3-异常态.html）
+  - ../../</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-016</td>
+          <td><span class="gate" style="background:#c1440e">FAIL</span></td>
+          <td>fail</td>
+          <td>BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+prototype_html_missing: §3A 引用 1 张原型 PNG 缺少同名 HTML 存证
+BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。
+检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：
+  - ../../../prototypes/PRD-2026-016/_baseline-京豆通两方.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-016/deliver/../../../prototypes/PRD-2026-016/_baseline-京豆通两方.html）
+须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。
+</pre></details></td>
+        </tr><tr>
+          <td>PRD-2026-014</td>
+          <td><span class="gate" style="background:#999">SKIP</span></td>
+          <td>missing_final</td>
+          <td>deliver/final.md 不存在</td>
+          <td><details><summary>日志</summary><pre style="white-space:pre-wrap;font-size:12px">deliver/final.md 不存在</pre></details></td>
+        </tr></tbody></table></div></div>
+    </section>
+    <section>
+      <h2><span class="tag">插件</span>指标模块登记表</h2>
+      <p class="desc">每个指标是 scripts/metrics/ 下一个模块。新增指标=丢一个文件，自动出现在此表——本表不硬编码任何指标名。</p>
+      <table><thead><tr><th>指标</th><th>模块</th><th>需要数据源</th><th>状态</th></tr></thead>
+      <tbody><tr><td>✅ 质量 (纠错/层级)</td><td>quality</td><td>审查报告 (review-report)</td><td>可用</td></tr><tr><td>✅ 6 类归因</td><td>attribution</td><td>审查报告 (review-report)</td><td>可用</td></tr><tr><td>✅ Writer-Reviewer 轮次</td><td>rounds</td><td>过程指标 (metrics.md)</td><td>可用</td></tr><tr><td>✅ 采纳状态</td><td>adoption</td><td>PRD 目录</td><td>可用</td></tr><tr><td>✅ 效率 (token/成本)</td><td>efficiency</td><td>会话文件</td><td>可用</td></tr><tr><td>✅ 重复出错 (Sentry 指纹)</td><td>repeat_error</td><td>审查报告 (review-report)</td><td>可用</td></tr><tr><td>⚠️ 质量打分 (LLM-as-Judge)</td><td>quality_score</td><td>交付目录 (deliver 目录/终版文档)</td><td>LLM-as-Judge real judge is not wired; only the sample fixture is scored</td></tr><tr><td>✅ 交付版当前闸门合规</td><td>deliver_validation</td><td>交付目录 (deliver 目录/终版文档)</td><td>可用</td></tr><tr><td>✅ 缺陷密度+门禁 (SonarQube)</td><td>severity_density</td><td>交付目录 (deliver 目录/终版文档)、审查报告 (review-report)</td><td>可用</td></tr></tbody></table>
+    </section>
+    <section>
+      <h2>每篇 PRD 明细</h2>
+      <p class="desc">点表头排序。悬停归因色点看类别。展开 finding 可见完整"改法/建议"（非截断）。</p>
+      <table id="tbl"><thead><tr>
+        <th>PRD</th><th>层级</th><th>纠错</th><th>严重度</th><th>轮次</th><th>采纳</th>
+        <th>token(in/out)</th><th>成本</th><th>归因</th><th>findings</th>
+      </tr></thead><tbody><tr>
+          <td>PRD-2026-001</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="6">6</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>4 <span class="dot" style="background:#5a8f5a"></span>2</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="110">110/65.9k</td>
+          <td class="num" data-sort="5.2567">$5.26</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>4 <span class="dot" style="background:#e9c46a" title="③ 知识库缺"></span>1 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>1</td>
+          <td><details><summary>6 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 发券接口白名单为「正向枚举」，但 PLUS异业(type=29)第三方 code 透传为 P-29-{thirdCode}（命中清单透传、其余兜底 P-3168）——**动态码族无法预先逐一登记**，正向枚举如何覆盖需说明</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 发券结果含 PayCouponResultEnum=3「未知/发放中/超时」非确定失败态；exchange.md:81 该态走「重试发放而非取消」。失败路由表只枚举确定失败终态，**未含「发放未知/重试中」对外码归并**（归风控？保持原码？</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> LR-001：兑换失败自动触发下架监控告警并**记录错误码**。归并改对外码后：①监控记录新风控码还是原码？②风控拦截（用户级、非商品问题）被计入失败是否**误触发商品自动下架**？§5.1 已覆盖客服查询口径，但漏了同构的「监控/下架」关</div><div class="fnd"><span class="dot" style="background:#e9c46a"></span><b>③</b> XM-5「风控仅在 jd-sep」是与 migration-status:17 同源的**第二处过期 KB 记录**（均早于 2026-06-23 capability-map「两套并存」更新）。PRD 只提议订正 migration-st</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 验资接口归属 fin-point-mall：error-codes P-xxx 验资码（P-3057/P-8202/P-3031）支持此归属，但 capability-map:42 风控行只枚举「ERP订单/优惠券/PLUS异业/科技券4类</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> 正文出现「（P-xxx）」码空间标记，属业务化消歧（非类名/HTTP/表名），不算泄露；如追求零痕可改为「新架构错误码体系」</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-002</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="6">6</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>3 <span class="dot" style="background:#5a8f5a"></span>3</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="375900">375.9k/812.6k</td>
+          <td class="num" data-sort="23.7447">$23.74</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>5 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>1</td>
+          <td><details><summary>6 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> 必修①【中·D2】执行引擎 `[已确认]` 过度声明，方向可能反。</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 必修②【中·D7/STK4】补执行时状态复核追问。</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 必修③【中·D5/STK8】补三层写对称性追问。</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 建议 A【轻·P8】</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 建议 B【轻·D6】</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 建议 C【轻·D7/AUTH】</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-003</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="8">8</td>
+          <td><span class="dot" style="background:#c1440e"></span>2 <span class="dot" style="background:#e9c46a"></span>4 <span class="dot" style="background:#5a8f5a"></span>2</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="79213">79.2k/5.3M</td>
+          <td class="num" data-sort="947.7789">$947.78</td>
+          <td><span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>4 <span class="dot" style="background:#457b9d" title="④ 规划弱"></span>3 <span class="dot" style="background:#8d99ae" title="⑤ PM 偏好变化(不扣分)"></span>1</td>
+          <td><details><summary>8 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> HIGH-1 — 规则4&quot;复用现状防重&quot;是 code-fact 误读（D1）<div class="fix">→ 改法：改判为**新增校验**——创建落库前需 query 该活动商品在该 supplement_time 是否已有 Processing 任务，有则跳过。删除&quot;复用现状 uuId 防重&quot;的溯源，改标 `🆕 新增去重校验`。这也应回流修正 3.1 的&quot;消费写 overlay E6 命中&quot;论证。</div></div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> HIGH-2 — T3/规则116 与执行侧代码矛盾（D1/D6）<div class="fix">→ 改法：修正 T3 前提（上限校验已存在于执行侧，问题应改问&quot;是否需要在创建时前置提示&quot;而非&quot;是否需要加上限&quot;）；规则116 补注&quot;实际追加 = min(设定量, 到点时可用库存)&quot;。</div></div><div class="fnd"><span class="dot" style="background:#8d99ae"></span><b>⑤</b> MEDIUM-3 — 现状已知的拒绝条件被当 [需确认:产品] 甩出（D4/D5）<div class="fix">→ 改法：把上述代码已知条件补进 §3.1&quot;不生成条件&quot;表并标 `[from:jd-sep代码]`，将规则3 的 ⚠️ 收窄到真正未知的部分。</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> MEDIUM-4 — 批量&quot;结构性制造&quot;最坏执行场景，创建侧打散缺失（D5，见特别审查#1）<div class="fix">→ 改法：见特别审查#1，至少把&quot;创建侧时刻打散/同分钟条数上限&quot;作为本期入口层内的可选缓解（不碰执行侧），并把监控告警从&quot;可忽略&quot;提为建议必做。</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> MEDIUM-5 — 撤销×执行并发竞态未覆盖（D5/D6，CN10）<div class="fix">→ 改法：验收8 补注&quot;撤销与到点执行的并发窗口内可能仍执行一次&quot;，或在执行前二次校验 yn；作为 [需确认:研发] 抛出。</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> LOW-6 — 现状 bySpuId 批量路径未 diff（D5，M16）<div class="fix">→ 改法：§3.1 复用声明补一句&quot;现状 bySpuId 批量仅限积分加价购活动、按 spuId 维度；本需求是日期范围×多商品维度，二者不复用&quot;，把&quot;查全&quot;坐实。</div></div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> LOW-7 — 溯源注解泄漏字段名（D2）<div class="fix">→ 改法：正文注解改业务语言&quot;[from:jd-sep代码 库存增量累加]&quot;，代码 token 收进 reasoning。 ---</div></div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> MEDIUM-N1 — 规则5「青绿/父子」+规则4「业务组差异」误attribution 到本功能路径（D1/D6）<div class="fix">→ 改法：本期对齐`。规则3（商品状态·执行侧）、规则4-日期（活动窗·创建侧）保持 `[from:代码]` 不动。§8 溯源第 10 行同步收窄。 ---</div></div></details></td>
+        </tr><tr>
+          <td>PRD-2026-003-final</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="0">0</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>0 <span class="dot" style="background:#5a8f5a"></span>0</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-003&#x27;">—</span></td>
+          <td>—</td>
+          <td>—</td>
+        </tr><tr>
+          <td>PRD-2026-003-rerun</td>
+          <td><span class="pill L2">L2</span></td>
+          <td class="num" data-sort="5">5</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>2 <span class="dot" style="background:#5a8f5a"></span>3</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-003&#x27;">—</span></td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>3 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>2</td>
+          <td><details><summary>5 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> 过期未执行任务停留&quot;待执行&quot;成僵尸态，与&quot;无悬空中间态&quot;矛盾。建议增&quot;已过期&quot;终态或显式标注处置<div class="fix">→ 改法：增&quot;已过期&quot;终态或显式标注处置</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 分片商品批量追加未确认；common-risks：分片走不同路径且不可归还。已列青绿/父子却漏分片</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 批量追加是否对全部商品类型一视同仁未明（R083 预占仅自定义+优惠券）</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> cron/QPS 可换纯业务语言</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 批量写防重已标待研发，合规降级</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-003-rerun2</td>
+          <td><span class="pill L2">L2</span></td>
+          <td class="num" data-sort="4">4</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>0 <span class="dot" style="background:#5a8f5a"></span>4</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-003&#x27;">—</span></td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>3 <span class="dot" style="background:#e9c46a" title="③ 知识库缺"></span>1</td>
+          <td><details><summary>4 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> &quot;历史无实际补入→&#x27;—&#x27;&quot;标 DISP4 偏松，实为 P9 历史空值兼容；语义已处理，仅锚点标注需改</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> &quot;可用库存=商品库存−预占&quot;归 STK4 偏松，实为盈余算出量/STK8；PRD 正文表述准确</div><div class="fnd"><span class="dot" style="background:#e9c46a"></span><b>③</b> 分片热点商品批量追加执行路径一致性 KB 未表态（仅&quot;归还&quot;有硬限制），作 §7 一句提醒</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 批量落库部分失败口径建议给产品默认倾向<div class="fix">→ 改法：给产品默认倾向</div></div></details></td>
+        </tr><tr>
+          <td>PRD-2026-004</td>
+          <td><span class="pill L2">L2</span></td>
+          <td class="num" data-sort="6">6</td>
+          <td><span class="dot" style="background:#c1440e"></span>1 <span class="dot" style="background:#e9c46a"></span>0 <span class="dot" style="background:#5a8f5a"></span>5</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="99196">99.2k/806.7k</td>
+          <td class="num" data-sort="245.3996">$245.40</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>4 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>2</td>
+          <td><details><summary>6 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> [D5/D4] 精细化规则改写成黑名单并穷尽分区：明确&quot;仅当活动类型为{指定价格订单,0元单}时替换文案；其余所有会创促类型（普通/加价购/营销等）一律保留原三条提示&quot;。删除&quot;判断是否属于会创促的类型&quot;白名单式措辞。§3.1 表补一行&quot;其他</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> [D4] 明确&quot;0元单&quot;判定为复合条件（特定活动类型 + 0元开关），提醒前端判定与后端复合条件一致。</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> [D6] §3.1 补回&quot;非ERP订单不创促&quot;并注&quot;提示区本就隐藏、无需处理&quot;，与 extract 对齐。</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> [措辞] &quot;普通活动订单&quot;注明含义=除指定价格/0元单外的会创促 ERP 类型，避免当成单一枚举。</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 划清与&quot;保存并返回&quot;按钮边界：本页有第二个提交型按钮&quot;保存并返回&quot;(:709，已自带 $confirm)，与&quot;确定&quot;互斥、不冲突，但 §3.3 只提&quot;确定&quot;，建议补一句边界说明防研发误改/漏改。<div class="fix">→ 改法：补一句边界说明防研发误改/漏改。</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 京东参考价红字宜产品复核：该项是只读参考值（非用户所设），标红字是否合适，并入 P-c 一起确认。</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-005</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="2">2</td>
+          <td><span class="dot" style="background:#c1440e"></span>1 <span class="dot" style="background:#e9c46a"></span>0 <span class="dot" style="background:#5a8f5a"></span>1</td>
+          <td class="num" data-sort="1">1</td>
+          <td>已交付</td>
+          <td class="num" data-sort="58876">58.9k/1.3M</td>
+          <td class="num" data-sort="95.3644">$95.36</td>
+          <td><span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>2</td>
+          <td><details><summary>2 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> ⚠️ must-fix（已修）：v1 §3.1 &quot;创建时校验库存+可用库存为0创建跳过&quot; 标 [from:现状] 是造假——代码核实现状创建仅校验数量/时刻，库存只在执行时校验。v2 已改为&quot;执行时校验、创建不拦&quot;</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> ⚠️ should（已修）：v1 §5.2/§8 泄漏 worker/handler/表 → v2 改业务语言</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-006</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="1237">1.2k/21.8k</td>
+          <td class="num" data-sort="0"><span title="26 assistant turns on unpriced models excluded from cost (assumption unverified)">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-007</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="29652769">29.7M/1.9M</td>
+          <td class="num" data-sort="9.0643">$9.06</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-007-batch-175206</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="2">2</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-007&#x27;">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-007-iso</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="6">6</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>3 <span class="dot" style="background:#5a8f5a"></span>3</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-007&#x27;">—</span></td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>5 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>1</td>
+          <td><details><summary>6 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> &quot;撤销=软删保留可见&quot;存疑：现状软删=对所有查询不可见、状态枚举无&quot;已撤销&quot;值，要保留可见须新增状态+放开查询</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 全文无 §3A 字段级交互规格</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 分片热点商品批量追加未扫（走不同扣减路径）</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 3.1 未点名 T6 定时调度因子，&quot;周期化每日/每月&quot;未正面回答</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> §8 溯源含技术词（DAO/SQL/worker/id）</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> (a) §3.3 状态枚举漏&quot;已撤销&quot; (b) 入口衔接未交代</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-008</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="2">2</td>
+          <td><span class="dot" style="background:#c1440e"></span>1 <span class="dot" style="background:#e9c46a"></span>1 <span class="dot" style="background:#5a8f5a"></span>0</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="111600">111.6k/533.5k</td>
+          <td class="num" data-sort="16.1019">$16.10</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>1 <span class="dot" style="background:#e9c46a" title="③ 知识库缺"></span>1</td>
+          <td><details><summary>2 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> [SEVERE / D8] 补&quot;整批事务回滚对称性&quot;落点（§6 待产研 或 §4 验收）：批量建单部分插入失败须整批回滚，避免半批+批次号不全。</div><div class="fnd"><span class="dot" style="background:#e9c46a"></span><b>③</b> [MEDIUM / D1+D5] 改写 §3.1 规则4：现状代码无记录级去重（`repeatCheck` 仅 uuId 缓存），(活动商品+时刻)键是 design 提案非&quot;沿用&quot;。</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-008-iso-b</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="2">2</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>1 <span class="dot" style="background:#5a8f5a"></span>1</td>
+          <td class="num" data-sort="2">2</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-008&#x27;">—</span></td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>2</td>
+          <td><details><summary>2 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> D8：design&quot;放开查询会改变单条版列表行为、需确认&quot;未落 → 已补 §3.3 ⚠️[需确认:研发] 确认项。</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> §8&quot;见 design file:line&quot;元指向 → 已去 file:line 字样；design&quot;加列 DDL 窗口&quot;→ 已并入 §6。</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-009</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="4">4</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>1 <span class="dot" style="background:#5a8f5a"></span>3</td>
+          <td class="num" data-sort="1">1</td>
+          <td>已交付</td>
+          <td class="num" data-sort="26463">26.5k/1.5M</td>
+          <td class="num" data-sort="290.6467">$290.65</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>2 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>2</td>
+          <td><details><summary>4 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> §3A 批量创建表单的字段级交互规格未写到控件粒度——**这是 deliver §3A 的职责**，draft 阶段列到功能点+字段来源即可，deliver 时投影到控件。不阻塞进 deliver。</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> 可显式点名 T6 定时触发因子（到点执行的失败重试/幂等），当前已在 §6 覆盖机制，措辞可补</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 防重键粒度（整批一个 vs 每条）宜收敛为确定值，当前标 ⚠️ 待研发</div><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> §8 溯源排在 §11 后，顺序可调；§9 知识库变更提议缺（draft 阶段可空）</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-009-c</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="2">2</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-009&#x27;">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-009-cold</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-009&#x27;">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-009-final</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-009&#x27;">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-010</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>进行中</td>
+          <td class="num" data-sort="4244">4.2k/889.0k</td>
+          <td class="num" data-sort="59.5677">$59.57</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-010-iso</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="1">1</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-010&#x27;">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-011</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="3">3</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>1 <span class="dot" style="background:#5a8f5a"></span>2</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="65">65/32.0k</td>
+          <td class="num" data-sort="11.1138">$11.11</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>2 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>1</td>
+          <td><details><summary>3 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> `[from:代码 现状建单值域]` 溯源稍弱——extract 记录了 `addStock` 单值参数但无 file:line 实锤值域 1~99999999。是 Weak Match（非 Mismatch）。建议补 extract 代码<div class="fix">→ 改法：补 extract 代码实锤或标 `⚠️[待验证]`</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> **§3A 字段级交互规格缺失**。本需求涉及大量前端表单交互（商家后台 PC），需补充：①批量设置表单各输入项的控件类型/格式/必填/默认值/取值范围/校验提示（日期范围选择器格式与约束；每日追加时刻精度与上限；每商品每日追加量输入控件上</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 软遗漏：任务建立后到执行时，若活动已进入「完成」或「终止」状态，执行行为未显式说明。现状 worker 按精确时刻等值+status=Processing 捞任务，不另校验活动状态——这意味着活动结束后仍会执行追加，可能不符运营预期。靠&quot;复<div class="fix">→ 改法：在边界条件补一句：&quot;活动在任务等待期间结束的，到点执行行为与现状单条一致（复用现状，运营可通过执行结果可见判断）&quot;</div></div></details></td>
+        </tr><tr>
+          <td>PRD-2026-012</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="419">419/398.0k</td>
+          <td class="num" data-sort="72.624">$72.62</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-012-iso</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="session metrics counted under canonical owner &#x27;PRD-2026-012&#x27;">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-013</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="150572">150.6k/51.9k</td>
+          <td class="num" data-sort="1.1735">$1.17</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-014</td>
+          <td><span class="pill none">缺报告</span></td>
+          <td class="num" data-sort="-1">—</td>
+          <td>—</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>未知</td>
+          <td class="num" data-sort="0">—/—</td>
+          <td class="num" data-sort="0"><span title="no session file attributed to this PRD">—</span></td>
+          <td><span class="pill none">缺报告</span></td>
+          <td><span class="pill none">缺报告</span></td>
+        </tr><tr>
+          <td>PRD-2026-015</td>
+          <td><span class="pill L2">L2</span></td>
+          <td class="num" data-sort="2">2</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>0 <span class="dot" style="background:#5a8f5a"></span>2</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="18147319">18.1M/2.6M</td>
+          <td class="num" data-sort="323.6205">$323.62</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>2</td>
+          <td><details><summary>2 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 建议补 §9 知识库变更提议(双架构双枚举口径/滚动计数结构/青绿第二计数器)或标&quot;无&quot;。非阻塞、非回归<div class="fix">→ 改法：补 §9 知识库变更提议(双架构双枚举口径/滚动计数结构/青绿第二计数器)或标&quot;无&quot;。非阻塞、非回归</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> §0.5 维度分解未单列(§0.6 蓝图已覆盖意图)，可忽略</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-016</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="5">5</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>2 <span class="dot" style="background:#5a8f5a"></span>3</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="1816">1.8k/867.8k</td>
+          <td class="num" data-sort="726.2238">$726.22</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>5</td>
+          <td><details><summary>5 条 finding</summary><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 三方金额精度(元/分)、上限、京东价手改格式未给字段级取值范围；配置区前端无档</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 手改价≤系统价属资损口径产品判定，甩&quot;产研拍板&quot;；已给默认倾向候选，故降一般</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 金额校验缺数值举例（C 计算三件套仅公式，无 example）</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 新增能力 overlay 的 M16 复用逐条精确无独立 trace 行；PRD 正文已闭合，属记录颗粒度非跳步</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> 三方 JSON 透传 design 已实锤，PRD 保守标&quot;待研发实测&quot;，可下调</div></details></td>
+        </tr><tr>
+          <td>PRD-2026-017</td>
+          <td><span class="pill L1">L1</span></td>
+          <td class="num" data-sort="4">4</td>
+          <td><span class="dot" style="background:#c1440e"></span>0 <span class="dot" style="background:#e9c46a"></span>1 <span class="dot" style="background:#5a8f5a"></span>3</td>
+          <td class="num" data-sort="-1">—</td>
+          <td>已交付</td>
+          <td class="num" data-sort="450">450/260.5k</td>
+          <td class="num" data-sort="75.4789">$75.48</td>
+          <td><span class="dot" style="background:#457b9d" title="④ 规划弱"></span>3 <span class="dot" style="background:#c1440e" title="② skill/harness 弱"></span>1</td>
+          <td><details><summary>4 条 finding</summary><div class="fnd"><span class="dot" style="background:#c1440e"></span><b>②</b> [一般] BR-3.3 &quot;实际量复用现有任务备注承载&quot;措辞需精确。 代码里 worker 成功分支回写只带 id/yn/status=SUCCESS、不写 remark（remark 仅在失败分支写）[ServiceImpl.java:22</div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> [提醒] 批量创建&quot;0 条可展开&quot;空态未在正文显式（reasoning §1 提到&quot;0条不给建&quot;但未落 BR/异常表）。建议异常表补一行&quot;展开结果为 0 条：不落库并提示&quot;。<div class="fix">→ 改法：异常表补一行&quot;展开结果为 0 条：不落库并提示&quot;。</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> [提醒] BR-2.5「撤销为软删」的&quot;软删&quot;是技术黑话（soft delete）。 建议改为业务语言&quot;撤销后任务标记为已撤销并从列表隐去、不物理删除、不再执行&quot;。&quot;整分钟&quot;作为时间口径可接受。<div class="fix">→ 改法：改为业务语言&quot;撤销后任务标记为已撤销并从列表隐去、不物理删除、不再执行&quot;。&quot;整分钟&quot;作为时间口径可接受。</div></div><div class="fnd"><span class="dot" style="background:#457b9d"></span><b>④</b> [提醒] 空态（无任务/筛选无结果）在 3.3 未显式（仅 reasoning 归为常规）。轻微，可补可不补。</div></details></td>
+        </tr></tbody></table>
+    </section>
+<footer>由 prd-metrics skill 生成 · 价目表来源 claude-api skill(cached 2026-06-24) · 指标口径见 references/metrics-spec.md</footer>
+</div>
+    <script>
+    document.querySelectorAll('#tbl th').forEach((th,i)=>{th.addEventListener('click',()=>{
+      const tb=document.querySelector('#tbl tbody');const rows=[...tb.rows];
+      const asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+      rows.sort((a,b)=>{const x=a.cells[i],y=b.cells[i];
+        const xv=x.dataset.sort!==undefined?parseFloat(x.dataset.sort):x.innerText;
+        const yv=y.dataset.sort!==undefined?parseFloat(y.dataset.sort):y.innerText;
+        if(typeof xv==='number'&&!isNaN(xv))return asc?xv-yv:yv-xv;
+        return asc?String(xv).localeCompare(yv):String(yv).localeCompare(xv);});
+      rows.forEach(r=>tb.appendChild(r));});});
+    </script></body></html>

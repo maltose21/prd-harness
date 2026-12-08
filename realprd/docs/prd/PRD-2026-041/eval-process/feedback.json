@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.1",
+  "scope": {
+    "topic": "PRD-2026-041 港澳地址下单禁用福粒（卡中台）生成过程复盘",
+    "coverage": "partial",
+    "gaps": [
+      "未写入知识库；action 均为 candidate 未应用"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/prd-process-analyzer-snapshots-_z8pgl44/1-3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6/3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl",
+      "sha256": "0c4bbbfb91c82c11ea00b5c614a206d234173adacbc60b407b0ae9f71b93ca07",
+      "kind": "transcript",
+      "scope": "本会话 L1-L985（PRD生成范围）"
+    },
+    {
+      "id": "S2",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/extract/original-input.md",
+      "sha256": "6d5543810e5768e68e31a4ec35297e75ee7f963259f7475e6edf1352ba01fab0",
+      "kind": "artifact",
+      "scope": "BRD 原始输入"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          423,
+          423
+        ]
+      },
+      "quote": "本次下传的是哪个地址字段？BRD 用词「收货地址/履约地址」，但代码里有两个地址字段"
+    },
+    {
+      "id": "E2",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          444,
+          444
+        ]
+      },
+      "quote": "这些问题你都该问我吗？ 继续吧"
+    },
+    {
+      "id": "E3",
+      "source_id": "S2",
+      "locator": {
+        "lines": [
+          33,
+          33
+        ]
+      },
+      "quote": "对于锦礼福粒这类由锦礼控品的福粒：礼品卡调锦礼传地址，锦礼告知是否可以用卡。"
+    }
+  ],
+  "events": [
+    {
+      "id": "C1",
+      "kind": "correction",
+      "before": "把「福粒屏蔽生效环节」「下传哪个地址字段」当作产品决策问 PM",
+      "signal": "用户答「看不懂，为啥这么问」「这些问题你都该问我吗」",
+      "resolution": "收敛为卡中台只透传地址、出参直接不返回福粒",
+      "status": "verified",
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "result_evidence_ids": [
+        "E2"
+      ],
+      "root_cause": {
+        "label": "提问前未穷尽 BRD 原文与代码，把输入已有答案/研发侧 DTO 当产品决策抛给 PM",
+        "certainty": "supported",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      "disposition": "F1"
+    },
+    {
+      "id": "C2",
+      "kind": "correction",
+      "before": "初稿把锦礼福粒写成「卡中台下传地址给锦礼」（卡中台直连锦礼）",
+      "signal": "独立审核第1轮退回（归口写反）",
+      "resolution": "v2 改为「礼品卡调锦礼」，锦礼不再是卡中台直接下游",
+      "status": "verified",
+      "evidence_ids": [
+        "E3"
+      ],
+      "result_evidence_ids": [
+        "E3"
+      ],
+      "root_cause": {
+        "label": "未按 BRD 原文主谓「礼品卡调锦礼」落账，把「锦礼控品」误读成「卡中台对接锦礼」",
+        "certainty": "supported",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      "disposition": "F2"
+    }
+  ],
+  "actions": [
+    {
+      "id": "F1",
+      "event_ids": [
+        "C1"
+      ],
+      "category": "workflow",
+      "status": "candidate",
+      "content": "需求提取阶段提问前，先穷尽 BRD 原文、代码现状与职责边界；原文已写、代码能查、属研发实现的事先自答并跳过，只把真实产品取舍留给 PM",
+      "applies_when": "生成 PRD 的 extract 追问环节",
+      "exceptions": "已有明确统一授权规则或真实业务取舍时按规则处理",
+      "target": {
+        "path": null,
+        "mode": "unresolved",
+        "section": "提问前自检",
+        "rationale": "待定位到 card-extract-pipeline 的追问环节具体章节"
+      },
+      "comparison": {
+        "state": "not_checked",
+        "evidence_ids": [],
+        "note": "未检索目标 skill 现有规则"
+      },
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "checks": [
+        {
+          "given": "BRD 已写「进入结算页时不可使用」",
+          "expect": "AI 不再把「生效环节」当产品决策问"
+        }
+      ],
+      "disposition_reason": "candidate 未应用"
+    },
+    {
+      "id": "F2",
+      "event_ids": [
+        "C2"
+      ],
+      "category": "writing_rule",
+      "status": "candidate",
+      "content": "BRD 写「A 调 B」时严格按原文主谓落账，区分谁调谁，不把「B 由 X 控品」转写成「卡中台对接 B」",
+      "applies_when": "写 PRD 现状能力与功能表，涉及跨系统调用链时",
+      "exceptions": "原文明确写卡中台对接时按原文",
+      "target": {
+        "path": null,
+        "mode": "unresolved",
+        "section": "调用链落账",
+        "rationale": "待定位到 card-prd-writer 的调用链写法章节"
+      },
+      "comparison": {
+        "state": "not_checked",
+        "evidence_ids": [],
+        "note": "未检索目标 skill 现有规则"
+      },
+      "evidence_ids": [
+        "E3"
+      ],
+      "checks": [
+        {
+          "given": "BRD「礼品卡调锦礼传地址」",
+          "expect": "终稿写「礼品卡调锦礼」，不写「卡中台下传地址给锦礼」"
+        }
+      ],
+      "disposition_reason": "candidate 未应用"
+    }
+  ]
+}

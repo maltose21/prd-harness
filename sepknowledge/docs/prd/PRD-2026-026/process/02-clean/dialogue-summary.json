@@ -1,0 +1,67 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-026",
+  "counts": {
+    "对话总次数": 6,
+    "纠偏次数": 3,
+    "合理对话": 3,
+    "澄清次数": 0,
+    "其他对话次数": 3
+  },
+  "rounds": [
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "放行进 deliver（draft v2 审查通过后你说继续吧）",
+      "evidence": "L485「继续吧」→ L492 触发 sep-deliver-pipeline"
+    },
+    {
+      "round": 4,
+      "bucket": "correction",
+      "summary": "纠偏第一轮：交付版太啰嗦——103 行砍到 65 行仍不符你期望",
+      "evidence": "L625「太啰嗦了」→ L631 重写 65 行"
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "放行：你拦下一次工具调用后说继续，AI 改道重跑成功",
+      "evidence": "L643「继续」（tool use interrupted 后放行）"
+    },
+    {
+      "round": 6,
+      "bucket": "correction",
+      "summary": "纠偏第二轮：还是啰嗦——再砍到 50 行，AI 自评这版是下限仍不符",
+      "evidence": "L662「还是啰嗦」→ L668 重写 50 行"
+    },
+    {
+      "round": 7,
+      "bucket": "correction",
+      "summary": "纠偏第三轮：你亲授核心字段框架（5 个下发字段），按框架重写 33 行才对",
+      "evidence": "L688「感觉写的还是复杂，核心就是…」→ L698 重写 33 行"
+    },
+    {
+      "round": 8,
+      "bucket": "other",
+      "summary": "讨论：你追问『兑换限制开关是什么』——AI 表述压得太紧引发，已单独计入过程扣分账",
+      "evidence": "L719 追问 → AI 当场解答开关=商家配置开关（控制位第8位）"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求（joyclaw 拉慧记+输出 PRD 的一句话指令），按口径不计入互动回合"
+    },
+    {
+      "round": 2,
+      "reason": "skill 注入文档（Workflow authoring reference），非真人互动——上一轮清洗已判为假阳性纠错候选"
+    },
+    {
+      "round": 9,
+      "reason": "评估指令（复盘任务输入，非 PRD 生成本身的互动）；首次处理遇环境故障未成"
+    },
+    {
+      "round": 10,
+      "reason": "与第 9 轮同一评估指令的重发（环境故障后），非新生成互动"
+    }
+  ]
+}

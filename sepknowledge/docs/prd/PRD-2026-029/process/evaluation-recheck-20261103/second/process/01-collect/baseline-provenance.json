@@ -1,0 +1,27 @@
+{
+  "initial_write_line": 2410,
+  "first_user_delivery_line": 2563,
+  "user_recognition_line": 2570,
+  "last_delivery_line": 2661,
+  "initial_sha256": "defca9e23dc18b7c0c369898ba47c0fd4ac60d2a59588bee2f359ee4f14cc40a",
+  "final_sha256": "723f8c49444ebe3169d3602df922ec49a6b2810227e4827f3c38ad95f2704f08",
+  "changes": [
+    [
+      9,
+      "## 3. 字段与返回规则",
+      "## 2. 字段与返回规则"
+    ],
+    [
+      11,
+      "### 3.1 随活动商品返回人群信息",
+      "### 2.1 随活动商品返回人群信息"
+    ],
+    [
+      33,
+      "## 4. 验收",
+      "## 3. 验收"
+    ]
+  ],
+  "body_verbatim_equal": true,
+  "warning": "旧events的first-delivery混入10月27日803行，不能作为本轮首交付依据；本次按真实Write和交付消息核定。"
+}

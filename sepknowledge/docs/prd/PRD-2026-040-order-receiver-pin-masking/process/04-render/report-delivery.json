@@ -1,0 +1,23 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-process-analyzer",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/process-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.claude/skills/prd-eval/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "a11cd3df7557c72b1a8a5c2d31bcade95aaf445ce75cd08c826766175197adc6",
+  "html_sha256": "4b259f613a6a25fdaedfe93577ba9b7169156f75dabebdcd98def37b1d50ebe5",
+  "publish_status": "failed",
+  "publisher_invoked": true,
+  "error": "{\"status\": \"failed\", \"error\": \"远程正文与 Markdown 转换结果不一致\", \"state_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/04-render/joyspace-upload.json\", \"error_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/04-render/joyspace-upload-error.json\", \"local_report_preserved\": true, \"updated_at\": \"2026-11-27T15:40:46.161643+08:00\"}",
+  "delivery_complete": false
+}

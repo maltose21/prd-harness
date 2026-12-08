@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>订单引导条×超市卡权益：需求提取（受阻、未收敛）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">订单引导条×超市卡权益：需求提取（受阻、未收敛）</h1>
+</header>
+<h1 id="订单引导条超市卡权益需求提取-v1">订单引导条×超市卡权益：需求提取
+V1</h1>
+<p>日期：2026-10-30。执行入口：Zero
+当前会话；流程：RealPRD。本方：卡中台。</p>
+<p><strong>状态：提取受阻，未收敛。</strong>
+已有有效独立逻辑审查；独立现状核验已回传部分知识证据，但一次恢复后再次429终止，职责过滤尚未完成。不得据本文件直接进入
+design、draft 或宣称 L1/L2 通过。</p>
+<h2 id="一需求点七维度">一、需求点（七维度）</h2>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>编号</th>
+<th>要做什么</th>
+<th>谁/场景</th>
+<th>为什么</th>
+<th>约束</th>
+<th>应验证结果</th>
+<th>未明确内容</th>
+<th>矛盾/差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>在既有全局推卡已选中超市卡后细化权益</td>
+<td>浏览订单列表，订单商品适用超市卡</td>
+<td>保持订单相关性，细化超市卡引导</td>
+<td>不重写品牌卡及其他品类卡选卡；只处理超市卡结果</td>
+<td>不适用或已选其他卡不进入本期</td>
+<td>专属权益能否成为全局候选、点位准入和当前全局版本</td>
+<td>原文左表有外层歧义；与旧评审方案需对照，不任选一份当现网</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>有余额用户按五级优先级选择权益</td>
+<td>超市卡有有效余额的用户</td>
+<td>优先提醒资产，兼顾有资格充值</td>
+<td>到期赠金→限时充→新到账未使用→存钱罐→余额使用</td>
+<td>五条分别命中及重叠命中时结果正确</td>
+<td>到期/到账时间语义、金额汇总、未使用证明、任务与人群资格</td>
+<td>合并单元格可能把都无余额行挂到有余额组；按实际余额分组的依据待闭环</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>无余额用户按四级优先级选择权益</td>
+<td>已明确超市卡余额为零的用户</td>
+<td>引导有资格充值或拉新抽奖</td>
+<td>限时充→存钱罐→L1历史未充抽奖→普通充值</td>
+<td>四条分别命中；抽奖不被当成普通充值</td>
+<td>普通充值按钮未填，任务/活动可享结果和专属候选准入</td>
+<td>无普通充值活动不能直接推出无专属权益；现行候选规则待核</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>下发与选中权益一致的文案、按钮、金额、入口和展示信息</td>
+<td>卡中台返回，订单/挽单承接</td>
+<td>不让下游仅按余额猜动作</td>
+<td>一条所选权益；原文绿色背景、单处标红；限时充另有限量说明</td>
+<td>文案数值、动作、入口一致</td>
+<td>各权益准确入口和订单承载能力；原文仅统一链接</td>
+<td>有余额也可能去充值，无余额也可能去抽奖</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>评估可行性、数据供给和直接外部依赖</td>
+<td>本期卡中台接入及产研评审</td>
+<td>避免把字段线索当已实现或把标签当可享承诺</td>
+<td>文档、源码、生产结果分开；外部团队不代设计</td>
+<td>每项依赖注明已有证据/未取得/供给方</td>
+<td>当前任务、人群、权益、完整资产、容量结果未取得</td>
+<td>验资不是历史峰值，激活/更新时间不是到账，剩余余额不是整笔未使用</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>保留历史顶部通栏整合和点位关联协同项</td>
+<td>订单/商超及历史入口</td>
+<td>避免遗漏原文整合要求</td>
+<td>不默认迁移、共存、去重已完成；激励后返另拆</td>
+<td>依赖有记录，不混成本期交易方案</td>
+<td>历史文档明确无权限，未得整合结论</td>
+<td>未读正文，不能判断历史能力/方案</td>
+</tr>
+</tbody>
+</table>
+<p>来源：R1–R4、R6来自本轮主需求原文；R5来自用户要求。背景与现状线索使用整体BRD、已评订单PRD、迁移和小金库原始业务材料；不是生产实现证明。</p>
+<h2 id="二九条原文策略保留">二、九条原文策略保留</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>分支</th>
+<th>优先级</th>
+<th>原文条件</th>
+<th>文案</th>
+<th>按钮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有余额</td>
+<td>P0</td>
+<td>48小时内即将过期赠金，金额≥1元</td>
+<td>您有X元超市卡赠金即将到期</td>
+<td>去使用</td>
+</tr>
+<tr>
+<td>有余额</td>
+<td>P1</td>
+<td>用户触发限时充任务</td>
+<td>恭喜您获得充X赠Y限时加磅优惠</td>
+<td>去充值；另有限量说明</td>
+</tr>
+<tr>
+<td>有余额</td>
+<td>P2</td>
+<td>72小时内新到账本金或赠金，金额≥1元，且还未使用</td>
+<td>您有X元超市卡新到账</td>
+<td>去使用</td>
+</tr>
+<tr>
+<td>有余额</td>
+<td>P3</td>
+<td>超市卡充值高价值，或小金库历史最高持仓金额分段≥1000元</td>
+<td>超市存钱罐充值享3%赠金比例</td>
+<td>去充值</td>
+</tr>
+<tr>
+<td>有余额</td>
+<td>P4</td>
+<td>账户中有超市卡余额</td>
+<td>您有X元超市卡余额待使用</td>
+<td>去使用</td>
+</tr>
+<tr>
+<td>无余额</td>
+<td>P0</td>
+<td>用户触发限时充任务</td>
+<td>恭喜您获得充X赠Y限时加磅优惠</td>
+<td>去充值</td>
+</tr>
+<tr>
+<td>无余额</td>
+<td>P1</td>
+<td>超市卡充值高价值，或小金库历史最高持仓金额分段≥1000元</td>
+<td>超市存钱罐充值享3%赠金比例</td>
+<td>去充值</td>
+</tr>
+<tr>
+<td>无余额</td>
+<td>P2</td>
+<td>商超L1且历史未充值超市卡</td>
+<td>碰好运！点击抽至高50元超市卡</td>
+<td>去抽奖</td>
+</tr>
+<tr>
+<td>无余额</td>
+<td>P3</td>
+<td>用户无余额</td>
+<td>充X赠Y，先充再买更优惠</td>
+<td>原文缺失；“去充值”为待采用提案，非用户确认</td>
+</tr>
+</tbody>
+</table>
+<p>本提取没有删去专属权益，也没有扩入抽免单、消费挑战赛、充值履约、扣款、退款或发奖交易。</p>
+<h2 id="三需求类型改动点与现状状态">三、需求类型、改动点与现状状态</h2>
+<ul>
+<li>R1–R3：决策类，重点是场景/分群、优先级择一、金额及资格；不是交易状态流转。</li>
+<li>R4：展示聚合类，定义所选权益的业务输出；不代订单前台设计。</li>
+<li>R5–R6：本期可行性与依赖证据，不单拆外部团队功能模块。</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>本方改动对象</th>
+<th>初步处理</th>
+<th>已有依据</th>
+<th>独立核验状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超市卡权益决策</td>
+<td>有/无余额分组内扩展九条策略</td>
+<td>主需求</td>
+<td>待现状闸，不硬判全套真新增</td>
+</tr>
+<tr>
+<td>余额、到期、到账/使用数据</td>
+<td>查现有资产/流水复用基础及接入差异</td>
+<td>Core和本地子资产结构线索</td>
+<td>完整性、时间语义、未使用关联及高频接入待独立核验</td>
+</tr>
+<tr>
+<td>任务、人群、历史峰值与可享权益</td>
+<td>接入本期必要命中/金额/资格，不代外部实施</td>
+<td>原文、原始小金库材料、现有活动查询线索</td>
+<td>具体本期供给尚未验证；不能判对方不存在能力</td>
+</tr>
+<tr>
+<td>权益展示结果</td>
+<td>扩展既有订单返回信息以承载多种动作</td>
+<td>原文、已评订单业务材料</td>
+<td>当前版本和入口承载待核，不宣称字段已上线</td>
+</tr>
+</tbody>
+</table>
+<p>正式“复用/配置扩展/真新增”逐项定性必须以有效独立现状闸回传为准；本表暂不代其下结论。</p>
+<h2 id="四候选问题与自主确认方向">四、候选问题与自主确认方向</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>事项</th>
+<th>处理方向（尚待正式路由/过滤）</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有/无余额组如何选择</td>
+<td>原文两个明确分组＋余额口径复核后自决；不按合并单元格猜用户资产</td>
+<td>Core产品层余额为本金＋赠金，原文已有两组</td>
+</tr>
+<tr>
+<td>单店交叉行、排序候选范围、无匹配、优惠力度口径</td>
+<td>核验现行全局规则；不转成本期重写其他卡的主观决策</td>
+<td>本期仅超市卡命中后细化，外层疑点须保留但不扩范围</td>
+</tr>
+<tr>
+<td>48/72小时边界、窗口内多笔与整笔未使用</td>
+<td>可明确写口径提案，数据能否支撑由资产/研发核实</td>
+<td>原文未细化，不冒充用户确认</td>
+</tr>
+<tr>
+<td>限时任务、3%、抽奖、历史峰值与标签</td>
+<td>对应业务/数据供给依赖，不由用户代答生产结果</td>
+<td>标签与余额不能证明实际可享资格</td>
+</tr>
+<tr>
+<td>普通充值按钮</td>
+<td>依据原文充值文案给“去充值”补齐提案，保留未确认状态</td>
+<td>不是已获文案确认</td>
+</tr>
+<tr>
+<td>点位准入、历史整合、准确目的页、容量</td>
+<td>外部业务/研发协同依赖</td>
+<td>文档资料不是承诺或联调结果</td>
+</tr>
+</tbody>
+</table>
+<p>当前未创建
+<code>answers.md</code>，没有真人回答，不将先前草案提案当成 PM
+决策。当前“待核”不等于最终全部需要向用户追问；须经自主确认闸和独立职责过滤。</p>
+<h2 id="五合理性判断与可行性暂结">五、合理性判断与可行性暂结</h2>
+<p>有效独立逻辑审查：0致命、5个外层中等疑点，九条内部优先级在首命中解释下自洽。主流程已回看合并表格及相关原句。详见<a
+href="file://../process/logic-review-v1.md">独立逻辑报告</a>。</p>
+<p><strong>现阶段只能判断有条件可行，不能判断全部已具备上线条件。</strong>
+已获得主需求和整体BRD原文、三份原始业务材料以及部分本地代码/知识线索；未取得生产资产/任务/人群/活动可享样例、历史峰值命中或性能实测。独立现状核验未完成，不能把“有字段”当作本需求能直接复用。</p>
+<h2 id="六子任务与读取留痕">六、子任务与读取留痕</h2>
+<ul>
+<li>独立逻辑审查：已有效回传；只明确读取Skill指引与主需求原文，具体清单在上述独立报告。</li>
+<li>独立现状核验：初次429后等待65秒恢复一次；已回传部分知识事实及具体读取范围，随后再次429终止。详见<a
+href="file://../process/gap-evidence-partial.md">部分证据</a>。没有最终三档表或本次独立源码核验，不能称通过，也不把索引检索当全文加载。</li>
+<li>独立职责过滤：尚未执行，不能标passed。</li>
+<li>主流程本轮已完整读取extract、knowledge-loader、logic-critic、reality-gap-checker、question-router、scope-filter、solution-design指引，以及Core
+global、PM_AGENT；已回看主需求125–367行。此前读取的材料不冒充独立子任务读取。</li>
+</ul>
+<h2 id="七迭代状态">七、迭代状态</h2>
+<p>需求点6；原文策略9。尚未完成独立现状闸、疑点消解及职责过滤，剩余阻塞追问数量尚未定。<strong>不可进入
+design/draft/deliver。</strong>
+原生引擎仍真实blocked，当前Zero执行路径独立留痕，不篡改其checkpoint。</p>
+</body>
+</html>

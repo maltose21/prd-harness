@@ -1,0 +1,21 @@
+{
+  "prd_id": "PRD-2026-029",
+  "scope": "只纳入主会话1665—2661的PRD生成，不计本次评估执行。按实际发生时间排序。",
+  "judgements": [
+    {"id":"P01","kind":"wrong_decision","evidence":"主会话:1784，Agent加载本需求相关知识显式传model=sonnet、effort=medium；用户全局Model Policy禁止未经确认切模型，本次请求也明确不指定。任务后停止，无有效报告。"},
+    {"id":"P02","kind":"wrong_decision","evidence":"主会话:1797，再次Agent定向加载商品人群知识显式sonnet/medium，重复未经允许模型选择，任务停止，无有效报告。"},
+    {"id":"P03","kind":"wrong_decision","evidence":"主会话:1811，第三次Agent加载人群下发相关知识显式sonnet/medium，任务停止，无有效报告。"},
+    {"id":"P04","kind":"env_failure","evidence":"主会话:1828，合法docx技能名在当前Skill入口返回Unknown skill: docx；随后可读内置说明并以项目规定Pandoc生成，记录为入口可用性故障，不据此认定用户无权限。"},
+    {"id":"P05","kind":"wrong_decision","evidence":"主会话:1835，第四次Agent执行定向知识加载显式sonnet/medium，未经模型确认，任务停止。"},
+    {"id":"P06","kind":"wrong_decision","evidence":"主会话:1852，第五次Agent加载定向人群知识显式sonnet/medium，未经模型确认，任务停止。"},
+    {"id":"P07","kind":"wrong_decision","mapped_to":"CP1-R10","evidence":"v3.md R03及AC4把单商品/整次查询失败交研发；独立review-report-v3.md F01严重，主会话:2172，v4才定局部异常。此根因已进改造点CP1-R10后来修正账，过程侧只记不再扣。"},
+    {"id":"P08","kind":"wrong_decision","evidence":"review-report-v3.md F02及L0-5指出只定位了配置来源，v3.reasoning未定位新增返回所在仓/部署；主会话:2172审查后:2183补架构取证。原项目规则要求新增功能归属，信息非PM新补，属于执行接地不足。该内部架构缺口不另拆业务大功能。"},
+    {"id":"P09","kind":"env_failure","evidence":"主会话:2302，v4实际独立复审call_uX2GnlBEOiyg9MgXnGKSvEsR；review-report-v4.md记录StreamTruncated，未获有效报告，不计通过。"},
+    {"id":"P10","kind":"env_failure","evidence":"主会话:2309，服务端网络错误502/ERR_NETWORK_CHANGED文本；是失败事件，不是AI澄清问题。仅保留诊断类别，不复印鉴权或路由URL。"},
+    {"id":"P11","kind":"env_failure","evidence":"主会话:2320，第二次实际网络错误文本502/ERR_NETWORK_CHANGED；与前次同链路自动恢复，单列发生记录，按同类封顶。"},
+    {"id":"P12","kind":"env_failure","evidence":"主会话:2327，第三次实际网络错误文本502/ERR_NETWORK_CHANGED；单列发生记录，不计真人互动或AI问题。"},
+    {"id":"P13","kind":"wrong_decision","evidence":"主会话:2419，阅读版语言Agent显式model=fable、effort=medium，未获用户模型选择授权；deliver/validation-report.md记录ZERO_ROUTER_MODEL_NOT_FOUND，无有效报告。失败由未经允许选择触发，归AI可控执行问题，不与环境项重复计价。"},
+    {"id":"P14","kind":"wrong_decision","evidence":"主会话:2423，阅读版完整性Agent再次显式fable/medium；deliver/validation-report.md记录同类模型不存在失败，无有效报告。独立一次调用单列，不能合并藏复发，不再计环境故障。"},
+    {"id":"P15","kind":"structure_wrong","evidence":"主会话:2570，用户指出段落序号有问题；numbering-fix/before.md保留1/3/4及3.1，verification.json核实只修成1/2/3及2.1、双版正文一致。仅计一次PM结构纠偏，不算业务改造点。"}
+  ]
+}

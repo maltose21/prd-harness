@@ -1,0 +1,25 @@
+{
+  "status": "blocked",
+  "completed_behavior_runs": 0,
+  "planned_behavior_runs": 6,
+  "independent_comparison_completed": false,
+  "model_changed": false,
+  "errors": [
+    {
+      "executor": "fork-worktree",
+      "phase": "launch",
+      "error": "Failed to resolve base branch HEAD: git rev-parse failed"
+    },
+    {
+      "executor": "claude-sdk",
+      "phase": "launch",
+      "task_id": "b0f864a9-ef93-4c29-83a6-f5cc2a6a200b",
+      "duration_ms": 87,
+      "error": "No enabled provider found for model: gpt-6.1-sol[1m]",
+      "can_resume": false
+    }
+  ],
+  "grading_status": "not_applicable_without_generated_outputs",
+  "aggregation_status": "not_run_without_grading_data",
+  "viewer_purpose": "查看固定输入、规则快照索引与未执行状态；不是效果对比结果"
+}

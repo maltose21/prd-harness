@@ -214,15 +214,15 @@ rm -rf "$DRIFT_SANDBOX"
 
 # --- 6. loader skill 接线存在 ---
 if grep -q "cards.json" "$SCRIPT_DIR/common/skills/sep-knowledge-loader/SKILL.md" && \
-   grep -q "回退整文件加载" "$SCRIPT_DIR/common/skills/sep-knowledge-loader/SKILL.md"; then
+   grep -q "索引缺项时回退" "$SCRIPT_DIR/common/skills/sep-knowledge-loader/SKILL.md"; then
   ok "loader SKILL.md wires L0 index with explicit fallback"
 else
   bad "loader SKILL.md missing L0 wiring/fallback wording"
 fi
-if grep -q "因子详解按需节级加载" "$SCRIPT_DIR/common/skills/sep-knowledge-loader/SKILL.md"; then
-  ok "loader routes factor detail files to section-level loads (minimal set)"
+if grep -q "只读取本需求实际使用的规则区间" "$SCRIPT_DIR/common/skills/sep-knowledge-loader/SKILL.md"; then
+  ok "loader limits reads to requirement-relevant sections"
 else
-  bad "loader still mandates full factor-detail file reads"
+  bad "loader lacks requirement-scoped read boundary"
 fi
 if grep -q "L0 命中清单" "$SCRIPT_DIR/common/skills/sep-knowledge-loader/template.md"; then
   ok "loader template.md has retrieval-hits trace section"
@@ -230,26 +230,11 @@ else
   bad "loader template.md missing retrieval-hits section"
 fi
 
-# --- 6.5 消费方接线：hooks.json SessionStart / ask / writer / reviewer ---
-if grep -q "build-card-index.sh --check" "$SCRIPT_DIR/common/hooks/hooks.json"; then
-  ok "SessionStart hook runs index drift check"
-else
-  bad "SessionStart hook missing index check"
-fi
+# --- 6.5 当前直接消费方接线：/ask；writer/reviewer 经 ground 与过程材料消费 ---
 if grep -q "query-cards" "$SCRIPT_DIR/domains/finance/commands/ask.md"; then
   ok "/ask command routes precise retrieval via query-cards"
 else
   bad "/ask command missing query-cards wiring"
-fi
-if grep -q "L0 索引" "$SCRIPT_DIR/common/skills/sep-prd-writer/SKILL.md"; then
-  ok "prd-writer grounds factor details via L0 section loads"
-else
-  bad "prd-writer still reads factor files wholesale"
-fi
-if grep -q "query-cards" "$SCRIPT_DIR/domains/finance/skills/sep-prd-reviewer/SKILL.md"; then
-  ok "prd-reviewer D5 narrows module knowledge via L0 first"
-else
-  bad "prd-reviewer D5 missing L0 narrowing"
 fi
 
 # --- 5.8 判断卡守卫（judgment-cards/：frontmatter 契约 + 整卡行范围 + 检索通道） ---

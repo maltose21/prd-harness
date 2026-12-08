@@ -1,0 +1,10 @@
+prd_id: PRD-2026-004
+title: 即买即用E卡&品牌卡&品类卡推卡策略优化
+status: draft
+created: 2026-06-15
+domain: 推荐域
+sources_count: 1
+last_updated: 2026-06-15
+versions:
+  - V1: E卡（优先）
+  - V2: 品牌卡/品类卡

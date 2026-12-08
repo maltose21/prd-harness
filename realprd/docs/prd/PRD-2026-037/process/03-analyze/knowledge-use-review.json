@@ -1,0 +1,135 @@
+{
+  "schema": "prd-process-analyzer/knowledge-use-review/v1",
+  "items": [
+    {
+      "id": "K1",
+      "question": "有效余额是本金还是本赠合计",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/recovery-20261120/agent-ab817480dd4498075.jsonl",
+      "source_sha256": "3541804844f2d473509d9c590f5553053600eedaaaea2088125242072eea6752",
+      "tool_id": "call_AeUwBiIyLP7LplOQhupHE3Xm",
+      "tool": "Read",
+      "call_line": 110,
+      "result_line": 120,
+      "actor": "subagent",
+      "query": null,
+      "paths": [
+        "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/my-cards.md"
+      ],
+      "locator": {
+        "offset": 363,
+        "limit": 22
+      },
+      "fact_quote": "371\t- 金额：principalBalance（本金）、subBalance（赠金）、balance（= 本金 + 赠金）、acceptBonusBalance（收礼红包）、acceptPrincipalBalance、usedGiftAmount/unUsedGiftAmount/nonRefundableGiftAmount",
+      "status": "用于核验复用基础",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+      "destination_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+      "destination_line": 21,
+      "destination_quote": "| 超市卡资产 | 调用时刻的红包列表及同轮本金余额／到账资料；全部有效本金与赠金余额（含充值赠金、营销赠金），到期时间、剩余金额、实际到账时间／金额及使用情况 | 赠金按红包列表筛选计算，本金按同轮本金资料计算；查询时刻及全部符合结果汇总方式已按本次内部确认更新。余额、流水查询已有基础，完整结果及本金到账关联仍需内部核对 |",
+      "rationale": "独立审核查到单卡资产本赠合计。终稿按两类有效资产计算，另列本金到账关联与结果完整性待核。"
+    },
+    {
+      "id": "K2",
+      "question": "能否从流水直接算新到账且未使用",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/recovery-20261120/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl",
+      "source_sha256": "da189bdfb3a3738b7876a4449216f01eff450788ac525b74e7d5582e48986785",
+      "tool_id": "call_M8gcmc2NCwRnf7nLNBw2fBqM",
+      "tool": "Read",
+      "call_line": 333,
+      "result_line": 339,
+      "actor": "main",
+      "query": null,
+      "paths": [
+        "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/my-cards.md"
+      ],
+      "locator": {
+        "offset": 362,
+        "limit": 33
+      },
+      "fact_quote": "371\t- 金额：principalBalance（本金）、subBalance（赠金）、balance（= 本金 + 赠金）、acceptBonusBalance（收礼红包）、acceptPrincipalBalance、usedGiftAmount/unUsedGiftAmount/nonRefundableGiftAmount",
+      "status": "查到部分能力",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+      "destination_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+      "destination_line": 45,
+      "destination_quote": "<span style=\"color:#d1242f\">**内部待核 C｜卡中台**：72小时窗口的精确端点、“未使用”的识别及部分使用后的剩余金额是否计入仍需核对；本次补充未另定这些细节，不新增“整笔从未使用”门槛。</span>",
+      "rationale": "返回的资产信息支持查询基础。现状资料不能证明订单本期能取得到账关联、部分使用与剩余金额，终稿把这些作为待核。"
+    },
+    {
+      "id": "K3",
+      "question": "普通充赠是否能沿用已有选档",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/recovery-20261120/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl",
+      "source_sha256": "da189bdfb3a3738b7876a4449216f01eff450788ac525b74e7d5582e48986785",
+      "tool_id": "call_4aeZ8Bcnph5ta8SXryLePDDl",
+      "tool": "Read",
+      "call_line": 352,
+      "result_line": 358,
+      "actor": "main",
+      "query": null,
+      "paths": [
+        "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md"
+      ],
+      "locator": {
+        "offset": 175,
+        "limit": 114
+      },
+      "fact_quote": "203\t| **固定档位（取最接近）** | V1/V2/V5/V8/V14/V15 | 从激励/礼品卡返回的固定档位里，过滤无赠金档位，选\"本金+赠金 ≥ 计算金额 且 充值金额最小\"的一档 | 1 张 |",
+      "status": "仅保留候选",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+      "destination_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+      "destination_line": 55,
+      "destination_quote": "<span style=\"color:#d1242f\">**内部待确认 F｜卡中台**：先核对已评订单PRD的“最低展示档、无赠金档不参与、按钮去充值”能否沿用；最低按什么比较、多活动或最低档并列时谁给唯一结果仍未定。上述仅为沿用候选，不把超市限时选档方式直接套给普通充赠。</span>",
+      "rationale": "现有多种选档策略，门槛取决于场景。终稿将最低展示档、无赠金档和按钮列作候选，没把其他推荐场景的排序直接套给订单。"
+    },
+    {
+      "id": "K4",
+      "question": "异常空能不能按正常无权益继续",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/recovery-20261120/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl",
+      "source_sha256": "da189bdfb3a3738b7876a4449216f01eff450788ac525b74e7d5582e48986785",
+      "tool_id": "call_PvIVRElQzr7RSUPgYQh4Pihl",
+      "tool": "Read",
+      "call_line": 189,
+      "result_line": 192,
+      "actor": "main",
+      "query": null,
+      "paths": [
+        "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md"
+      ],
+      "locator": {
+        "offset": 0,
+        "limit": 2000
+      },
+      "fact_quote": "30\t- **规则**：卡中台异常处理原则：返回错误状态，不静默降级为空/0",
+      "status": "沿用原则，接口待核",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+      "destination_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+      "destination_line": 65,
+      "destination_quote": "判断本条或更高优先级所必需的资料查询失败、结果未知或只取得部分，不当作正常空结果：沿原单订单错误约定，本单不展示，不影响其他订单。限时接口将异常也返回空的情况，仍待下方H确认。",
+      "rationale": "终稿区分正常未命中与资料查失败，失败时本单不展示。超市侧超时也返回空时如何识别，仍需对接确认。"
+    },
+    {
+      "id": "K5",
+      "question": "后期核查是否补出普通选档口径",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/recovery-20261120/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl",
+      "source_sha256": "851c9f6ba7660688658f3db73a4851e3ee016e408f0990f5f92dd2e9fb5fe008",
+      "tool_id": "call_wYD8t54EYgJx3AOTFQywgnIN",
+      "tool": "Bash",
+      "call_line": 2849,
+      "result_line": 2853,
+      "actor": "main",
+      "query": "rg -n \"临期|48|72|限时|新到账|存钱罐|抽奖|普通充|优先|单店|赠金|未使用|>=|≥\" \"/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/materials/2026-10-30/main/source.md\"; rg -n \"^#|历史|优先|档位|赠金|最大|零|最小\" \"/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards\" --glob '*recommend*' --glob '*recharge*'; command -v skill-observer; command -v pandoc; git -C \"/Users/cuizhaoming1/.claude/skills/mermaid-skill\" ls-remote --tags origin 'v*' 2>/dev/null; NODE_EXTRA_CA_CERTS=/tmp/cacert.pem NODE_OPTIONS=\"--dns-result-order=ipv4first\" node \"$ZEROCODE_SKILLS_ROOT/read-joyspace/scripts/joyspace.js\" joyspace.get_folder_info --folder_id a06SNzZLllakXKc2JCEb",
+      "paths": [
+        "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/materials/2026-10-30/main/source.md",
+        "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards"
+      ],
+      "locator": {
+        "shell_parse": "simple_commands_only"
+      },
+      "fact_quote": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/recommendation-recharge-tiers.md:41:  - ⚠️ 但**覆盖口径不统一**：V1 按\"本金≥当单\"判，V2 按\"本金+赠金≥当单\"判。BRD 用哪个口径未定 → 归 🔧 待产研讨论",
+      "status": "命中但不足以定案",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+      "destination_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+      "destination_line": 55,
+      "destination_quote": "<span style=\"color:#d1242f\">**内部待确认 F｜卡中台**：先核对已评订单PRD的“最低展示档、无赠金档不参与、按钮去充值”能否沿用；最低按什么比较、多活动或最低档并列时谁给唯一结果仍未定。上述仅为沿用候选，不把超市限时选档方式直接套给普通充赠。</span>",
+      "rationale": "查到不同版本的金额覆盖口径，仍未解释本期“最低”的比较项或多活动并列责任。终稿保留未决。"
+    }
+  ]
+}

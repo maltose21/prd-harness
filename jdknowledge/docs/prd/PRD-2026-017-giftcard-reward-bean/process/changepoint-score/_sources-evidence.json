@@ -1,0 +1,272 @@
+{
+ "sources": [
+  {
+   "id": "SRC",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/extract/original-input.md",
+   "sha256": "f637f4b629efeb1211ef7b80b385263e17de4ba3e48d0ee1ada65b94802acc52",
+   "role": "requirements"
+  },
+  {
+   "id": "INIT",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v1.md",
+   "sha256": "14e26ed02847bfa5a5a99013e46dcd7d2ef50c27cf7a895bd62f681c18e843aa",
+   "role": "initial"
+  },
+  {
+   "id": "MID",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v4.md",
+   "sha256": "51cfaf3c135d1557e4e301a094e61adf6c5790eac96cc55e1329117bf9c5dbd7",
+   "role": "intermediate"
+  },
+  {
+   "id": "FINAL",
+   "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean/deliver/final.md",
+   "sha256": "0c2782277d41aba22dfd0a519968e627b288c145ec91a109051a69d686188716",
+   "role": "final"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E-SRC1",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     16,
+     16
+    ]
+   },
+   "quote": "> 京豆：采销申请豆池；商家提前采买。"
+  },
+  {
+   "id": "E-SRC2",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     21,
+     21
+    ]
+   },
+   "quote": "> 京豆、优惠券：在申请时已确认成本分摊方"
+  },
+  {
+   "id": "E-SRC3",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     44,
+     44
+    ]
+   },
+   "quote": "> 采销端「京豆」：回收方式：硬回收 | 资产未使用：回收至统一豆池（非原京豆发放的豆池） | 资产已使用：扣货款"
+  },
+  {
+   "id": "E-SRC4",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     45,
+     45
+    ]
+   },
+   "quote": "> 商家端「京豆」：回收方式：不回收 | 资产未使用：不回收 | 资产已使用：不扣货款"
+  },
+  {
+   "id": "E-SRC5",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     83,
+     83
+    ]
+   },
+   "quote": "> 京豆：与京豆中台崔兆明交互，校验京豆池有效性。校验商家venderid是否开通了京豆账户、商家京豆账户余额。点击可新增页面跳转至商家端京豆充值页面"
+  },
+  {
+   "id": "E-SRC6",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     96,
+     96
+    ]
+   },
+   "quote": "> 2. 支持品牌购物卡的用卡有礼活动场景，查询京豆池余额查询（采销/商家）、预占"
+  },
+  {
+   "id": "E-SRC7",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     97,
+     97
+    ]
+   },
+   "quote": "> 3. 支持品牌购物卡的用卡有礼活动场景，创建相应京豆计划"
+  },
+  {
+   "id": "E-SRC8",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     103,
+     103
+    ]
+   },
+   "quote": "> 2. 商家端：针对商家京豆计划，先调京豆中台崔兆明进行库存追加后再进行京豆预占"
+  },
+  {
+   "id": "E-SRC9",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     124,
+     124
+    ]
+   },
+   "quote": "> 1. 支持用卡有礼场景下，被激励调用发放"
+  },
+  {
+   "id": "E-SRC10",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     125,
+     125
+    ]
+   },
+   "quote": "> 2. C端京豆明细页支持展示用卡有礼明细页的收支明细，展示文案为：xx品牌购物卡用卡有礼活动（活动id：XXXXXX）"
+  },
+  {
+   "id": "E-SRC11",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     113,
+     113
+    ]
+   },
+   "quote": "> 发放的京豆：点击京豆可跳转至通过\"我的-京豆\"查看。刘畅需要跳过去"
+  },
+  {
+   "id": "E-SRC12",
+   "source_id": "SRC",
+   "locator": {
+    "lines": [
+     57,
+     57
+    ]
+   },
+   "quote": "> 2.1 商家京豆（豆池跟随活动档位创建，不需要商家提前创建）：不回收。"
+  },
+  {
+   "id": "E-FIN1",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     12,
+     12
+    ]
+   },
+   "quote": "- **采销端走豆池**：采销提前申请豆池，从豆池发豆。豆池在申请时就确认了成本分摊方。"
+  },
+  {
+   "id": "E-FIN2",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     13,
+     13
+    ]
+   },
+   "quote": "- **商家端走计划**：商家提前采买京豆，创建京豆计划，豆池跟随活动档位创建（不需要商家提前创建），从计划发豆。"
+  },
+  {
+   "id": "E-FIN3",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     12,
+     12
+    ]
+   },
+   "quote": "- **采销端走豆池**：采销提前申请豆池，从豆池发豆。豆池在申请时就确认了成本分摊方。"
+  },
+  {
+   "id": "E-FIN4",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     39,
+     39
+    ]
+   },
+   "quote": "采销豆逆向硬回收：已使用扣货款；未使用回收至通用豆池（非原发放豆池）。"
+  },
+  {
+   "id": "E-FIN5",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     52,
+     52
+    ]
+   },
+   "quote": "| 逆向回收 | 不回收 | — | 不回收、不扣货款 |"
+  },
+  {
+   "id": "E-FIN6",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     1,
+     1
+    ]
+   },
+   "quote": "校验商家 venderid 是否开通京豆账户"
+  },
+  {
+   "id": "E-FIN7",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     50,
+     50
+    ]
+   },
+   "quote": "| 创建京豆计划 | 计划创建 | 档位、单次发豆数、总次数、回收方式（不回收） | 京豆计划 |"
+  },
+  {
+   "id": "E-FIN8",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     41,
+     41
+    ]
+   },
+   "quote": "追加档位库存时，追加动作在业务侧（DMS）做，京豆中台只提供查豆池余额，不接追加。"
+  },
+  {
+   "id": "E-FIN9",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     36,
+     36
+    ]
+   },
+   "quote": "| 发奖 | 发放 | 用户、豆数 | 发放结果 |"
+  },
+  {
+   "id": "E-FIN10",
+   "source_id": "FINAL",
+   "locator": {
+    "lines": [
+     1,
+     1
+    ]
+   },
+   "quote": "C 端京豆明细页"
+  }
+ ]
+}

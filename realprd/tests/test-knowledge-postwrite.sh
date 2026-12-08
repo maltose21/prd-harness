@@ -45,6 +45,24 @@ print(json.dumps({"file_path": sys.argv[1]}))
 PY
 }
 
+PATCH_TMP="$(mktemp -d)"
+trap 'rm -rf "$PATCH_TMP"' EXIT
+mkdir -p "$PATCH_TMP/hooks"
+cp "$SCRIPT_DIR/hooks/check-knowledge-postwrite.sh" "$SCRIPT_DIR/hooks/lib-hook-input.sh" "$PATCH_TMP/hooks/"
+for stub in check-knowledge-format.sh check-knowledge-boundary.sh check-knowledge-session.sh validate-knowledge-graph.sh validate-card-schema.sh; do
+  cat > "$PATCH_TMP/hooks/$stub" <<'SH'
+#!/usr/bin/env bash
+printf 'stub %s\n' "$(basename "$0")"
+SH
+  chmod +x "$PATCH_TMP/hooks/$stub"
+done
+cat > "$PATCH_TMP/hooks/build-card-index.sh" <<'SH'
+#!/usr/bin/env bash
+printf 'rebuild\n' >> "$PATCH_INDEX_LOG"
+SH
+chmod +x "$PATCH_TMP/hooks/build-card-index.sh"
+PATCH_HOOK="$PATCH_TMP/hooks/check-knowledge-postwrite.sh"
+
 echo "=== Test Suite: knowledge postwrite hook ==="
 
 check "hook exists" 'test -x "$HOOK"'
@@ -59,6 +77,32 @@ check "product-fact write avoids unrelated format findings" 'out=$(CLAUDE_FILE_P
 check "JSON hook payload is supported" 'out=$(run_json "knowledge/product-facts/recharge.md"); [[ "$out" == *"knowledge/product-facts/recharge.md"* ]]'
 check "camelCase toolInput payload is supported" 'out=$(run_json_camel "knowledge/product-facts/recharge.md"); [[ "$out" == *"knowledge/product-facts/recharge.md"* ]]'
 check "top-level JSON payload is supported" 'out=$(run_json_top_level "knowledge/product-facts/recharge.md"); [[ "$out" == *"knowledge/product-facts/recharge.md"* ]]'
+check "apply_patch handles multiple knowledge files and rebuilds once" ': > "$PATCH_TMP/rebuild.log"; out=$(python3 - <<'"'"'PY'"'"' | PATCH_INDEX_LOG="$PATCH_TMP/rebuild.log" "$PATCH_HOOK"
+import json
+patch = """*** Begin Patch
+*** Update File: knowledge/product-facts/recharge.md
+@@
+-old
++new
+*** Update File: knowledge/product-facts/meal-card.md
+@@
+-old
++new
+*** End Patch"""
+print(json.dumps({"tool_name": "apply_patch", "tool_input": {"command": ["apply_patch", patch]}}))
+PY
+); [[ "$out" == *"knowledge/product-facts/recharge.md"* && "$out" == *"knowledge/product-facts/meal-card.md"* && "$out" == *"合并为一次重建"* ]]; test "$(wc -l < "$PATCH_TMP/rebuild.log" | tr -d " ")" -eq 1'
+check "apply_patch ignores non-knowledge files without index rebuild" ': > "$PATCH_TMP/rebuild.log"; out=$(python3 - <<'"'"'PY'"'"' | PATCH_INDEX_LOG="$PATCH_TMP/rebuild.log" "$PATCH_HOOK"
+import json
+patch = """*** Begin Patch
+*** Update File: README.md
+@@
+-old
++new
+*** End Patch"""
+print(json.dumps({"tool_name": "apply_patch", "tool_input": {"patch": patch}}))
+PY
+); test -z "$out" && test ! -s "$PATCH_TMP/rebuild.log"'
 check "advisory summaries preserve routing lines" 'grep -q "告警分流" "$HOOK" && grep -q "建议：" "$HOOK"'
 check "advisory summaries expose scan exit status" 'grep -q "状态：exit" "$HOOK" && out=$(CLAUDE_FILE_PATH="knowledge/product-facts/recharge.md" "$HOOK"); [[ "$out" == *"[boundary] 状态：exit"* ]]'
 check "findings remain advisory exit 0" 'CLAUDE_FILE_PATH="knowledge/product-facts/recharge.md" "$HOOK" >/dev/null'

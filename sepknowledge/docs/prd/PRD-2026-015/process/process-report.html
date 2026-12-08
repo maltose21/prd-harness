@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD 生成过程质量报告 — PRD-2026-015</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1a1d24; --muted: #6b7280;
+    --line: #e5e7eb; --accent: #2563eb; --accent-soft: #eff4ff;
+    --good: #16a34a; --warn: #d97706; --bad: #dc2626;
+    --b1:#eff6ff; --b2:#fef3c7; --b3:#fce7f3; --b4:#f3e8ff; --b5:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --card:#171a21; --ink:#e6e8ec; --muted:#9aa2af;
+      --line:#2a2e37; --accent:#60a5fa; --accent-soft:#1e293b;
+      --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+      --b1:#1e293b; --b2:#3f2f0f; --b3:#3f1f2f; --b4:#2f1f3f; --b5:#1c2027;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6; font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.rpt {
+    background: linear-gradient(135deg, var(--accent-soft), var(--card));
+    border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin-bottom: 28px;
+  }
+  header.rpt h1 { margin: 0 0 12px; font-size: 22px; }
+  header.rpt .meta { color: var(--muted); font-size: 13.5px; }
+  header.rpt .meta div { margin: 3px 0; }
+  h2 {
+    font-size: 17px; margin: 34px 0 14px; padding-left: 11px;
+    border-left: 4px solid var(--accent);
+  }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 12px; margin: 8px 0 4px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .card .k { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .card .v { font-size: 26px; font-weight: 700; }
+  .card .v.small { font-size: 17px; font-weight: 600; }
+  .card .sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+          border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 6px 0 4px; }
+  .scroll { overflow-x: auto; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13.5px; }
+  th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  code { background: var(--b5); padding: 1.5px 6px; border-radius: 5px;
+         font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; word-break: break-all; }
+  .bucket { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .bk1 { background: var(--b1); color: var(--accent); }
+  .bk2 { background: var(--b2); color: var(--warn); }
+  .bk3 { background: var(--b3); color: var(--bad); }
+  .bk4 { background: var(--b4); color: #9333ea; }
+  .bk5 { background: var(--b5); color: var(--muted); }
+  .tag-good { color: var(--good); font-weight: 600; }
+  .tag-warn { color: var(--warn); font-weight: 600; }
+  .quote { background: var(--b5); border-left: 3px solid var(--accent); padding: 10px 14px;
+           border-radius: 0 8px 8px 0; color: var(--ink); margin: 10px 0; font-size: 14px; }
+  ol.opt { margin: 6px 0; padding-left: 22px; }
+  ol.opt li { margin: 8px 0; }
+  .honest { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 18px; }
+  .honest li { margin: 6px 0; }
+  footer.rpt { margin-top: 40px; color: var(--muted); font-size: 12px; text-align: center; }
+  .diff { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .big0 { color: var(--good); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rpt">
+    <h1>PRD 生成过程质量报告</h1>
+    <div class="meta">
+      <div><b>复盘对象:</b>PRD-2026-015 — 在现有活动/活动商品限购规则基础上,增加"每 x 天兑换 n 件"(要求逻辑完整、有真实交互)</div>
+      <div><b>流水线:</b>extract→design→draft→prototype→deliver(五阶段全走)</div>
+      <div><b>分析日期:</b>2026-08-13</div>
+      <div><b>数据源:</b>transcript 2 个 session(d94c04ce / fff99410)+ 产物 <code>docs/prd/PRD-2026-015/</code></div>
+    </div>
+  </header>
+
+  <h2>一、指标摘要</h2>
+  <div class="cards">
+    <div class="card"><div class="k">收敛后真实提问数</div><div class="v">3</div><div class="sub">原始调用 5 次 / 子问题 8 个</div></div>
+    <div class="card"><div class="k">纠错轮次</div><div class="v">1</div><div class="sub">原型方向返工(L742)</div></div>
+    <div class="card"><div class="k">走过阶段</div><div class="v">5</div><div class="sub">extract→…→deliver 全走</div></div>
+    <div class="card"><div class="k">输入完整度</div><div class="v small">2/10</div><div class="sub">≈ 20%(极简需求)</div></div>
+    <div class="card"><div class="k">覆盖 session</div><div class="v">2</div><div class="sub">跨会话合并</div></div>
+  </div>
+  <div class="diff">两源差异:产物 <code>metrics.md</code> 记"PM 提问 2/3"(仅 extract 产品名额),transcript 双源核出属015真实提问 <b>3 个</b>——metrics 漏记 prototype 阶段问的"原型入口页基线"。口径不同,非对错。</div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>指标</th><th>值</th><th>可复算命令 / 证据</th></tr></thead>
+    <tbody>
+      <tr><td>覆盖 session 数</td><td>2</td><td><code>grep -l "每x天兑n件|PRD-2026-015" ~/.claude/projects/-Users-*sepknowledge/*.jsonl</code> 后按首条消息判定</td></tr>
+      <tr><td>AskUserQuestion 原始调用</td><td>5</td><td><code>python3 scripts/scan_transcript.py d94c04ce*.jsonl fff99410*.jsonl</code> → call_count:5;结构化键名对照 3+2。会高估的是更裸的 <code>grep AskUserQuestion</code></td></tr>
+      <tr><td>收敛后真实提问(属015)</td><td><b>3</b></td><td>合并1次失败重试 + 剔除4个跨任务子问题(见§三)</td></tr>
+      <tr><td>子问题总数</td><td>8</td><td>脚本 subquestion_count:8(其中4个非015)</td></tr>
+      <tr><td>纠错轮次</td><td>1</td><td>修脚本前缀误判后捕获 L742,详见§四</td></tr>
+      <tr><td>走过阶段数</td><td>5</td><td>脚本 phases_seen 两会话合并</td></tr>
+      <tr><td>输入完整度</td><td>2/10≈20%</td><td>§二 10 项中 2 项初始覆盖;证据逐项挂到 transcript/产物行号</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>二、输入完整度</h2>
+  <div class="quote"><b>输入基线(最初真人需求):</b><br>基于需求输出 prd:在现在活动和活动商品已有限购规则的基础上,增加每 x 天兑换 n 件。要求逻辑完整,有真实交互。 <code>d94c04ce L5 / human_messages[0]</code></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>关键项</th><th>初始给了吗</th><th>怎么补的</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>已有限购规则(每天/活动期/门店)</td><td>✅ 给了</td><td>—</td><td><code>d94c04ce L5;extract/v1.md L3</code></td></tr>
+      <tr><td>要"逻辑完整+真实交互"</td><td>✅ 给了</td><td>—</td><td><code>d94c04ce L5;extract/v1.md L3</code></td></tr>
+      <tr><td>周期起算点语义</td><td>❌ 没给</td><td>追问 PM</td><td><code>d94c04ce L146;HANDOFF.md L20</code></td></tr>
+      <tr><td>到期机制(整窗/逐笔滑窗)</td><td>❌ 没给</td><td>追问 PM</td><td><code>d94c04ce L199;HANDOFF.md L21</code></td></tr>
+      <tr><td>x/n 值域</td><td>❌ 没给</td><td>模型自决</td><td><code>extract/v1.md L91;HANDOFF.md L27</code></td></tr>
+      <tr><td>x=1 是否复用现有"每天"</td><td>❌ 没给</td><td>自决(独立枚举)</td><td><code>extract/v1.md L92</code></td></tr>
+      <tr><td>C 端超限展示形态</td><td>❌ 没给</td><td>自决(置灰+提示)</td><td><code>extract/v1.md L93</code></td></tr>
+      <tr><td>shop 端控件形态</td><td>❌ 没给</td><td>自决(下拉展开)</td><td><code>extract/v1.md L94;HANDOFF.md L35</code></td></tr>
+      <tr><td>落哪个架构(新+老双写)</td><td>❌ 没给</td><td>查代码自决</td><td><code>HANDOFF.md L26</code></td></tr>
+      <tr><td>反作弊约束</td><td>❌ 没给</td><td>模型自决</td><td><code>HANDOFF.md L25</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <pre><code>python3 - &lt;&lt;'PY'
+from pathlib import Path
+p = Path('docs/prd/PRD-2026-015/process/process-report.md')
+rows = [line for line in p.read_text().splitlines() if line.startswith('| ') and ('✅ 给了' in line or '❌ 没给' in line)]
+covered = sum('✅ 给了' in row for row in rows)
+print(f'{covered}/{len(rows)} = {covered/len(rows):.0%}')
+PY</code></pre>
+  <p><b>结论:</b>初始输入是<b>一句话式极简需求</b>,10 项关键决策里仅 2 项初始覆盖,其余 8 项全靠后补——追问补 2 项(起算点、到期机制)、自决补 6 项。输入完整度 ≈20%,主要缺口在<b>周期语义</b>(必须问 PM)和<b>值域/展示/架构</b>(模型可自决)两块。</p>
+
+  <h2>三、提问盘点与溯源</h2>
+  <p><b>收敛过程</b>(原始 5 次 → 属015真实 3 个):</p>
+  <ol class="opt">
+    <li><b>合并失败重试</b>:d94c04ce L196 的"到期机制"调用 question 文本为空(工具失败),L199 重发同一问题成功 → 合并为 1 个。</li>
+    <li><b>剔除跨任务</b>:fff99410 L1098 的一次调用含 4 个子问题(数据来源/根因归类法/产出形态/适用范围),是"设计本 skill"的提问,<b>不属015</b>,剔除。</li>
+    <li><b>保留</b>:L146 起算点 + L199 到期机制 + L766 原型入口页 = 属015真实 3 个。</li>
+  </ol>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>#</th><th>问题(header)</th><th>基于什么才不得不问</th><th>根因桶</th><th>合理必问?</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>周期起算点</td><td>首兑起算 vs 自然周期,两种都合理、代码无默认、无行业唯一标准,纯运营主观;选错整套算法推倒重来</td><td><span class="bucket bk1">① 输入不全</span></td><td><span class="tag-good">✅ 合理必问</span></td><td><code>d94c04ce L146</code></td></tr>
+      <tr><td>2</td><td>到期机制</td><td>整窗重置 vs 逐笔滑窗,决定整套计数算法,两种体验不同,纯 PM 主观</td><td><span class="bucket bk1">① 输入不全</span></td><td><span class="tag-good">✅ 合理必问</span></td><td><code>d94c04ce L199</code></td></tr>
+      <tr><td>3</td><td>原型入口页基线</td><td>老版限购配置有两处入口,以哪个为原型基线取决于运营习惯</td><td><span class="bucket bk1">① 输入不全</span></td><td><span class="tag-good">✅ 合理必问</span></td><td><code>fff99410 L766</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">三个提问全部是"① 输入不全 + 合理必问"——答案纯属运营/PM 主观意图,代码无默认、知识库无定论。是<b>好的产品判断</b>,不是该消除的浪费。优化指向不是"少问",而是"需求模板里预留这些位"。</p>
+
+  <h2>四、纠错盘点与根因</h2>
+  <div class="quote"><b>1 轮 PM 纠错。</b>修正:此前误报"零纠错"——旧版脚本把带 <code>&lt;ide_opened_file&gt;</code> 前缀的真人消息误判成非真人,漏掉了 L742;脚本修复后捕获。其余真人消息("继续"L520、"工具出错给个继续方式"L538)非纠错。</div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>#</th><th>纠错内容</th><th>根因桶</th><th>为什么会错</th><th>证据</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>原型方向错:模型做成独立弹窗,PM 要求在老版活动页基础上改</td><td><span class="bucket bk1">① 输入不全</span></td><td>初始只说"有真实交互",没交代原型基线是"老版页上改"还是"新做"。PM 原话"这是我的问题,我应该说明"——信息初始没给,非模型误处理</td><td><code>fff99410 L742</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">那次返工根在输入不全(原型基线没交代),与三个提问同源(初始一句话没覆盖到),印证根因高度集中在①。这条纠错也是后来 prototype 阶段又问"入口页基线"(L766)的前因。</p>
+
+  <h2>五、优化方向</h2>
+  <ol class="opt">
+    <li><b>限购类需求收集模板补 3 个必问位</b> — 把"周期起算点语义""到期/名额释放机制""配置入口基线"加进限购类 BRD checklist。依据:§三三个提问全是"合理必问但初始没给",PM 提需求时若模板提示到,可一次给全,省下全流程 3 次来回。</li>
+    <li><b>改进点在需求收集,不在模型处理</b> — 根因 100% 集中在"① 输入不全":extract/design/draft 未见 PM 纠错,prototype 的 1 轮返工也因原型基线初始没给;自决 6 项全对。说明本次主流程执行质量高,瓶颈在上游需求粒度。不必优先改 extract/design/draft 的提示。</li>
+    <li><b>自决项可考虑固化默认</b> — 6 个自决项都对齐既有做法,高频复现的(值域对齐现有 limitCount、C端超限展示对齐现有态)可沉淀成 learned-rules,下次连自决都省。</li>
+    <li><b>metrics 记录口径统一</b> — <code>metrics.md</code> 只记 extract 产品名额(2个),漏了 prototype 阶段提问。建议 metrics 记全流程真实提问数,与本报告对齐。</li>
+  </ol>
+
+  <h2>六、诚实标注</h2>
+  <ul class="honest">
+    <li>两源提问数差异已如实报(§一):metrics 记 2、transcript 核 3,差在 prototype 阶段的入口页提问,口径不同非对错。</li>
+    <li>输入基线首条消息带 IDE 注入前缀,已剥离取需求正文;行号为 d94c04ce L5(该 session 首条 role:user 消息)。</li>
+    <li>第6帧 C 端超限态未真实渲染(HANDOFF 记载):shop 仓渲染不了 C 端(移动端另仓 jdreact-client),§3A.2 用文字+说明豁免。属⑤其他(环境限制),非过程质量缺陷。</li>
+    <li>015 的 design 阶段有独立对抗验证(design/*.adversary.md 致命洞0),本报告未展开对抗过程质量,如需可另做。</li>
+  </ul>
+
+  <footer class="rpt">
+    由 prd-process-analyzer 生成 · 数字均可复算 · 双源(transcript+产物)交叉 · 2026-08-13
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "schema": "prd-evaluation/report-review/v1",
+  "verdict": "supported",
+  "report_body_sha256": "35c061508a3d7ae369ebf50d709a29c4a13b0e9afa00fd7c03b13f3572254d5e",
+  "process_sha256": "ea8dc3d9089aafe1cac21c0f34fa55616898eef260608a9438de10b0b5906344",
+  "changepoints_sha256": "2e986399f6bb4d489ab832a6be9fbd89850d91fdba4a397bce22d5e7c2c05b56",
+  "rationale": "逐节回原文复核：①八项指标按 scan.json（token/活跃时长）、dialogue-buckets.json（20=14+0+6）、adoption-judgements.json（3/197 与 95/197）核到原账，partial 口径与缺口已在正文披露；②过程扣分 54 的 6 类判定逐条回 transcript 冻结快照（L1-2627）对读用户原话与 AI 前后稿，封顶与 must_ask_credit 按 process-weights.json 核算；③改造点 100/100 与 19 条 requirement_coverage 回 BPRD 原文.md 与 deliver/final.md 对读，2 条 needs_human 导致净分与综合参考分不可算，正文已写明不可算而非给 0；④五条知识回流候选与 feedback.json 的 events/actions 一一对应，A1 判重复、A3 判与现状冲突均回知识库原文（core/recommendation.md:134、core/shop-display.md §17.1/§17.4）确认；⑤6 场会议慧记未取得、v8~v12 未独立复验两处缺口如实保留，未以推断补齐。",
+  "evidence_refs": [
+    "process:E-R8",
+    "process:E-R9",
+    "changepoint:E-B1",
+    "changepoint:E-B2"
+  ]
+}

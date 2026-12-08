@@ -1,0 +1,35 @@
+{
+  "desktop": {
+    "metrics": 8,
+    "folds": 2,
+    "tldr": 1,
+    "pageWidth": 1200,
+    "pageHeight": 15651,
+    "tableOverflows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      78
+    ],
+    "externalAssets": 0
+  },
+  "narrow": {
+    "metrics": 8,
+    "folds": 2,
+    "tldr": 1,
+    "pageWidth": 500,
+    "pageHeight": 20510,
+    "tableOverflows": [
+      0,
+      120,
+      120,
+      120,
+      120,
+      580
+    ],
+    "externalAssets": 0
+  },
+  "scope": "offline full HTML structural checks and desktop/narrow first-screen screenshots; not full-page or print visual approval"
+}

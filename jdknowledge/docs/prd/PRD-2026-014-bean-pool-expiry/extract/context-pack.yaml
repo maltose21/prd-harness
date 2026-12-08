@@ -1,0 +1,70 @@
+task: 豆池查询接口支持发豆有效期
+prd_id: PRD-2026-014
+workflow: A-P5-extract-ground-check-draft-review-deliver
+demand_type: 存量查询能力完善
+domain: finance
+supporting_domains: []
+filling_mode: M1
+route_id: ROUTE-FIN-003
+route_reason: 查询豆池有效期口径，归京豆通用查询能力；不涉及预算审批、发放写账或历史发豆明细。
+review_lane: full
+review_lane_reason: 存量接口兼容且存在同题旧稿范围冲突。
+main_capability: p2-jifen-soa-001
+must_read:
+  - CLAUDE.md
+  - README.md
+  - commands/extract.md
+  - commands/ground-check.md
+  - commands/draft.md
+  - commands/deliver.md
+  - docs/PROGRESS.md
+  - product-prd-framework/PM_AGENT.md
+  - product-prd-framework/00_global/route_index.yaml
+  - product-prd-framework/_meta/source-registry.yaml
+  - product-prd-framework/01_input_intake/brd_clarification_checklist.md
+  - product-prd-framework/02_requirement_taxonomy/requirement_types.md
+  - product-prd-framework/02_requirement_taxonomy/domain_routing_rules.md
+  - product-prd-framework/02_requirement_taxonomy/filling_modes.md
+  - product-prd-framework/06_prd_templates/main_prd_template.md
+  - product-prd-framework/06_prd_templates/context_pack_template.yaml
+  - product-prd-framework/06_prd_templates/delivery_prd_template.md
+  - product-prd-framework/06_prd_templates/prd_artifact_layout.md
+  - product-prd-framework/output_style_rules.md
+  - product-prd-framework/evidence_and_confidence_rules.md
+  - capability-map/capability-index.yaml#p2-jifen-soa-001
+  - product-prd-framework/03_domain_packs/finance/README.md
+  - product-prd-framework/03_domain_packs/finance/01_scope_and_boundary.md
+  - product-prd-framework/03_domain_packs/finance/03_requirement_taxonomy.md
+  - product-prd-framework/03_domain_packs/finance/04_process_and_flows.md
+  - product-prd-framework/03_domain_packs/finance/05_decision_trees.md
+  - product-prd-framework/03_domain_packs/finance/06_prd_writing_rules.md
+  - product-prd-framework/03_domain_packs/finance/07_review_checklist.md
+  - product-prd-framework/03_domain_packs/finance/08_golden_cases_index.md
+  - product-prd-framework/03_domain_packs/finance/09_common_mistakes.md
+  - product-prd-framework/03_domain_packs/finance/10_system_fact_links.md
+system_facts:
+  - applications/marketingbeans/system_facts/business-rules.md#marketingbeans-R028
+  - applications/points-expire/system_facts/business-rules.md
+  - applications/jbeanAccount/system_facts/business-rules.md
+  - applications/jingbean_erp/system_facts/data-model.md#E003
+golden_cases:
+  - product-prd-framework/05_golden_cases/GC-FIN-001/03-standard-elements.md
+  - product-prd-framework/05_golden_cases/GC-FIN-001/04-decision-log.md
+golden_use: 只参考现状与增量分开、边界和异常审查写法，不迁入SKU抵扣业务。
+reviewers:
+  - product-prd-framework/07_reviewers/common_prd_reviewer.md
+  - product-prd-framework/03_domain_packs/finance/07_review_checklist.md
+  - product-prd-framework/07_reviewers/domain_reviewers/finance_prd_reviewer.md
+  - product-prd-framework/07_reviewers/output_compressor.md
+claim_ledger_contract:
+  required: true
+  template: product-prd-framework/06_prd_templates/main_prd_template.md
+blocked_repos: []
+excluded_repos: [asset, asset-shop]
+forbidden:
+  - 将PRD-2026-013旧稿当作本轮产品确认
+  - 补齐普通豆有效期
+  - 扩展到历史逐笔或批次过期查询
+  - 把活动结束时间当作京豆过期时间
+  - 复制legacy规则或编造新字段枚举
+  - 全量加载无关知识或修改知识库事实

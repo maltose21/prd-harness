@@ -1,0 +1,32 @@
+{
+  "interaction_counts": [
+    5,
+    3,
+    1,
+    1
+  ],
+  "adoption_counts": [
+    60,
+    2,
+    16
+  ],
+  "kb_rows": 45,
+  "net_reference": null,
+  "pages": {
+    "process-report": {
+      "bytes": 42885,
+      "anchors_valid": true,
+      "remote_resources": false,
+      "folds": 0,
+      "max_md_line_chars": 80
+    },
+    "eval-report": {
+      "bytes": 57593,
+      "anchors_valid": true,
+      "remote_resources": false,
+      "folds": 2,
+      "max_md_line_chars": 200
+    }
+  },
+  "gate_and_dialogue_exit": 0
+}

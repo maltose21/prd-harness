@@ -1,0 +1,334 @@
+{
+  "prd_id": "PRD-2026-035",
+  "scope_note": "第3次执行(2026-11-05 06:59 起)及其后续修订(11-12/11-13/11-16)。transcript=5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl 第1~2627行；2628行起为本次复盘，属污染已排除。10-27 的 run-1 不在本次范围。",
+  "rounds": [
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "用户发“继续”推进，未提出新要求",
+      "evidence": "5903fab2.jsonl:L375",
+      "classification": {
+        "prior_ai": { "stance": "none", "text": null, "evidence": null },
+        "user_effect": "progresses",
+        "reason": "原始记录 L374 为 queue-operation、L375 为 type=user 的纯文本“继续”，不带自动重试 system-reminder（真正的自动重试消息见 L293/L301/L309，扫描器已另行排除）。用户只是放行，未否定任何 AI 立场。"
+      }
+    },
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "用户发“继续”推进",
+      "evidence": "5903fab2.jsonl:L472",
+      "classification": {
+        "prior_ai": { "stance": "none", "text": null, "evidence": null },
+        "user_effect": "progresses",
+        "reason": "同 round 3，纯放行，无新增要求、无纠正。"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "用户发“继续”推进",
+      "evidence": "5903fab2.jsonl:L648",
+      "classification": {
+        "prior_ai": { "stance": "none", "text": null, "evidence": null },
+        "user_effect": "progresses",
+        "reason": "同 round 3，纯放行。"
+      }
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "用户发“继续”推进",
+      "evidence": "5903fab2.jsonl:L736",
+      "classification": {
+        "prior_ai": { "stance": "none", "text": null, "evidence": null },
+        "user_effect": "progresses",
+        "reason": "同 round 3，纯放行。"
+      }
+    },
+    {
+      "round": 8,
+      "bucket": "correction",
+      "summary": "否决 AI 按“查询维度合并功能点”的拆分轴，要求按每个触点一个功能需求写，并删除啰嗦、不涉本需求、臆造的内容",
+      "evidence": "5903fab2.jsonl:L1263",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "design/feature-list-v2.md 与 draft/v4.md 已按“三个查询维度合并”拆分功能点并交付（AI 自行选定的拆分轴，非用户指定）",
+          "evidence": "docs/prd/PRD-2026-035/design/feature-list-v2.md; docs/prd/PRD-2026-035/draft/v4.md"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户撤回 AI 已采用并已落到交付稿的功能点拆分轴，同时否定已写入正文的臆造内容。属修正已采用的判断，不是补空白。",
+        "issue_id": "split-axis"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "correction",
+      "summary": "否决“七个触点共用的规则”集中章写法，要求每个触点单独成节、规则+图例说明，理由是“你这么写没法开发”",
+      "evidence": "5903fab2.jsonl:L1595",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "draft/v5.md 与交付版第 2 章写成“2. 七个触点共用的规则”集中章 + 各触点只写差异",
+          "evidence": "docs/prd/PRD-2026-035/draft/v5.md; 用户消息内 Selected text 指向交付版 line 27「2. 七个触点共用的规则」"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "round 8 已要求按触点写，AI 改成“共用规则集中+各节引用”，用户第二次把 AI 从同一错误形态拉回。同一问题链的第二个实质纠偏回合，按判据逐回合计数。",
+        "issue_id": "split-axis"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "other",
+      "summary": "用户确认“格式对了”",
+      "evidence": "5903fab2.jsonl:L1864",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "draft/v6.md 按触点自包含重写后的交付版",
+          "evidence": "docs/prd/PRD-2026-035/draft/v6.md"
+        },
+        "user_effect": "progresses",
+        "reason": "正向确认已采用的形态，未否定、未限制、未提新要求。与 11-06 的 round 12 相隔约 9 小时，非相邻重复发送，按独立回合计。"
+      }
+    },
+    {
+      "round": 12,
+      "bucket": "correction",
+      "summary": "肯定形态但指出仍啰嗦、且“多个条件添加时看不出来先判断哪个再判断哪个”，要求判断顺序显式",
+      "evidence": "5903fab2.jsonl:L1986",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "draft/v6.md 各触点节以散文式规则叙述交付，未给出显式判断次序",
+          "evidence": "docs/prd/PRD-2026-035/draft/v6.md"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "限制并修正已交付的表达形态：AI 采用的叙述式规则被判定为不可实施。虽以“格式对了”开头，但实质是对已采用写法的否定与收窄。",
+        "issue_id": "rule-form"
+      }
+    },
+    {
+      "round": 13,
+      "bucket": "correction",
+      "summary": "指出交付稿里的图例打不开，要求给一个可见的",
+      "evidence": "5903fab2.jsonl:L2022",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "交付 Markdown 用相对路径引用本地 PNG（![触点N …](图示/…png)），AI 据此认为图例已随稿可读",
+          "evidence": "docs/prd/PRD-2026-035/draft/v6.md 图片引用; 交付目录 购物卡触点拓展-卡中台子PRD.md"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户否定 AI 已采用的交付形式可用性前提（相对路径图片在其预览器不解析）。属修正已采用判断，不是填空白。",
+        "issue_id": "figure-delivery"
+      }
+    },
+    {
+      "round": 14,
+      "bucket": "correction",
+      "summary": "贴回 AI 写的第 1 节“本期卡中台要改三件事”+“不做”+口径变更表，批示“这部分不用写”",
+      "evidence": "5903fab2.jsonl:L2053",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "第 1 节写入“本期卡中台要改三件事”三条、“不做”清单与“与上一版口径变更”对照表",
+          "evidence": "docs/prd/PRD-2026-035/draft/v6.md §1; 用户消息原样回贴该节正文"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户整段撤回 AI 已写入交付稿的章节，明确“这部分不用写”。是对已采用内容范围的否定。",
+        "issue_id": "scope-trim"
+      }
+    },
+    {
+      "round": 15,
+      "bucket": "correction",
+      "summary": "纠正触点 1 的命名：“搜后-商卡-店招”应为“搜后-商卡”",
+      "evidence": "5903fab2.jsonl:L2103",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "各稿一律把触点 1 命名为“搜后-商卡-店招”",
+          "evidence": "docs/prd/PRD-2026-035/draft/v6.md 触点 1 标题"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "修正 AI 已采用并贯穿全稿的触点名称（错误事实），非新增需求。",
+        "issue_id": "touchpoint-naming"
+      }
+    },
+    {
+      "round": 16,
+      "bucket": "correction",
+      "summary": "指出 BRD 给的是“超市卡 VS 图书/家装/健康”三条两两规则，AI 写成五卡固定全序“图书>家装>健康>超市>E卡”，质疑“这个不对吧”",
+      "evidence": "5903fab2.jsonl:L2128",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "触点 3 写成“按固定优先级取一个卡种：图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡”",
+          "evidence": "docs/prd/PRD-2026-035/draft/v6.md 触点 3 选卡规则"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户用 BRD 原文否定 AI 已采用的优先级口径（把三条两两规则扩成五卡全序）。典型的纠正已采用错误规则。",
+        "issue_id": "category-card-priority"
+      }
+    },
+    {
+      "round": 17,
+      "bucket": "correction",
+      "summary": "贴触点 4 步骤表截图，指出“这个有疑问，应该写明白，没有余额时再看活动”",
+      "evidence": "5903fab2.jsonl:L2171",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "触点 4 的步骤表未把“有余额即结束、不看活动”的分支次序写清，余额与活动分支混在同一层条件里",
+          "evidence": "docs/prd/PRD-2026-035/draft/v7.md 触点 4 步骤表"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户附 AI 交付稿截图为证，否定已采用的分支表达。截图在此是举证材料，不是单纯补资料，按判据“用户补充资料可能正是在举证纠错”计 correction。",
+        "issue_id": "balance-activity-branch"
+      }
+    },
+    {
+      "round": 19,
+      "bucket": "correction",
+      "summary": "贴 BPRD 触点 4 原文截图，要求“可以技术化写，但要能写清楚……不能写的两边不靠”",
+      "evidence": "5903fab2.jsonl:L2203",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "round 17 后 AI 改出的 v8 写法仍被判为既非业务语言也非技术口径（“两边不靠”）",
+          "evidence": "docs/prd/PRD-2026-035/draft/v8.md 触点 4 查询/选择两段式写法"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "同一分支表达问题链上的第二次纠正，AI 修改后仍未达标，用户再次限定表达口径。逐回合计数。",
+        "issue_id": "balance-activity-branch"
+      }
+    },
+    {
+      "round": 21,
+      "bucket": "correction",
+      "summary": "贴 BPRD 触点 5 原文截图，要求“按这思路整体把各个触点改一遍”",
+      "evidence": "5903fab2.jsonl:L2241",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "AI 仅就被点名的触点局部返工，其余触点仍沿用“两边不靠”的旧表达",
+          "evidence": "docs/prd/PRD-2026-035/draft/v8.md 触点 5/6/7"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户把纠正范围从单个触点扩到全部触点，否定 AI“只改被指出处”的处置。仍属同一问题链的实质纠偏回合。",
+        "issue_id": "balance-activity-branch"
+      }
+    },
+    {
+      "round": 23,
+      "bucket": "correction",
+      "summary": "直接给定小节结构：“1、查出什么。2、怎么比较。”",
+      "evidence": "5903fab2.jsonl:L2270",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "v8 用“查询/选择”分写但未固定小节标题与粒度",
+          "evidence": "docs/prd/PRD-2026-035/draft/v8.md"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户第三次收紧同一表达形态，以给定结构替代 AI 自选结构。属限制并修正已采用写法。",
+        "issue_id": "rule-form"
+      }
+    },
+    {
+      "round": 25,
+      "bucket": "correction",
+      "summary": "指出 3/4/5/6 章啰嗦、不必硬套 PRD 模板只留必要内容；并要求核查规则是否穷举，未穷举处标红给兜底",
+      "evidence": "5903fab2.jsonl:L2353",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "§3~§6 按 PRD 模板补齐（含与正文重复的承接列、逐条复述规则的 21 条验收用例、“只读查询不发生扣减”等无信息量条目）",
+          "evidence": "docs/prd/PRD-2026-035/draft/v9.md §3~§6"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "否定 AI 已采用的“照模板补齐”处置；同回合另提出穷举性核查要求。按 correction 优先，明细保留第二项为新增要求。",
+        "issue_id": "chapter-bloat"
+      }
+    },
+    {
+      "round": 26,
+      "bucket": "correction",
+      "summary": "逐条答复触点 3 待确认项（有余额=本金+赠金、follow 商详可再享为准、E卡备注是错别字），同时推翻已交付的“比活动标识”兜底与“最低的有赠金档位”力度口径，要求第 4、5 步合并",
+      "evidence": "5903fab2.jsonl:L2456",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "触点 4~7 第 4 步“力度 = 该卡最低的有赠金档位的「赠金 ÷ 充值金额」；力度相同 → 比活动标识，取字典序较大者”；第 5 步“选中的卡有多个进行中活动 → 比活动标识，取较大者”",
+          "evidence": "docs/prd/PRD-2026-035/draft/v10.md 触点 4~7 比较表"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "同一回合既回答了 AI 留的三项待确认（answers_gap），又撤回了两条已写入交付表的操作性规则（活动标识兜底、力度档位口径）。按判据“同时纠正错误并回答新问题，按 correction 优先”，明细保留两种作用。",
+        "issue_id": "activity-tier-rule"
+      }
+    },
+    {
+      "round": 27,
+      "bucket": "correction",
+      "summary": "逐条裁决 §6 依赖与未决 12 项；其中第六项“sku 维度的查询都要支持 sku 可用”推翻 AI 按 BPRD 字面写入触点 6/7 的“可充值候选不要求当前商品可用”，并要求改到文档各处而非只改未决表",
+      "evidence": "5903fab2.jsonl:L2496",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "触点 6/7 第 1 步“可充值候选 = 该展示商家创建的卡中有进行中活动、且至少一个档位赠金可得的，不要求当前商品可用”",
+          "evidence": "docs/prd/PRD-2026-035/draft/v10.md 触点 6/7 比较表第 1 步"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "12 项中 10 项是回答 AI 显式留白（answers_gap），但第六项撤回了已写入交付比较表、开发会据此实施的操作性规则。AI 虽附了待确认注，正文仍采用了该规则，按“输入不足不使自行定下的错误变成澄清”判 correction 优先；明细保留 answers_gap 作用。",
+        "issue_id": "sku-availability-boundary"
+      }
+    },
+    {
+      "round": 28,
+      "bucket": "other",
+      "summary": "要求在指定 JoySpace 个人空间目录创建图文版 PRD",
+      "evidence": "5903fab2.jsonl:L2534",
+      "classification": {
+        "prior_ai": { "stance": "none", "text": null, "evidence": null },
+        "user_effect": "progresses",
+        "reason": "新增交付动作，未否定任何已采用判断，也不是在填 AI 的提问空白。"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求（2026-11-05T06:59，L3），按判据首条需求不计入三桶。"
+    },
+    {
+      "round": 2,
+      "reason": "L155 为 type=user 但内容仅 '[Image: original 1179x2556…]' 字符串，时间戳与前后 tool_result 群（07:05:46）完全相同且夹在其中，是图片附件的渲染伴随记录，非独立真人回合。"
+    },
+    {
+      "round": 7,
+      "reason": "L1166 isCompactSummary=true，系统注入的上下文压缩摘要，非用户输入。"
+    },
+    {
+      "round": 11,
+      "reason": "L1867 'Your response above was cut off mid-stream. Resume directly…' 为助手输出被截断后的系统自动续写提示（父记录 L1866 为 assistant thinking），非用户输入。"
+    },
+    {
+      "round": 18,
+      "reason": "L2174 与 round 17（L2171）时间戳同为 2026-11-13T03:32:51，是同一条用户消息所附图片的 '[Image: source:…]' 伴随记录，重复计数会虚增回合。"
+    },
+    {
+      "round": 20,
+      "reason": "L2206 与 round 19（L2203）时间戳同为 2026-11-13T03:35:28，同一消息的图片伴随记录。"
+    },
+    {
+      "round": 22,
+      "reason": "L2244 与 round 21（L2241）时间戳同为 2026-11-13T03:39:28，同一消息的图片伴随记录。"
+    },
+    {
+      "round": 24,
+      "reason": "L2321 isCompactSummary=true，系统注入的上下文压缩摘要，非用户输入。"
+    }
+  ]
+}

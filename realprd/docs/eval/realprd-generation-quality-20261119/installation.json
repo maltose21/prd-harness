@@ -1,0 +1,63 @@
+{
+  "root_environment": "ZEROCODE_SKILLS_ROOT=SKILLS_ROOT",
+  "all_complete_directories": true,
+  "skills": [
+    {
+      "id": "card-prd-writer",
+      "version": "1.0.0",
+      "source": "skills/card-prd-writer",
+      "installed_folder": "card-prd-writer",
+      "verified": true,
+      "file_sha256": {
+        "SKILL.md": "8bc75f641b830f94d907df3b86bf5a9dd50d9ef1e3f2cc5b37d034c8b02d178e"
+      }
+    },
+    {
+      "id": "card-prd-reviewer",
+      "version": "1.0.0",
+      "source": "skills/card-prd-reviewer",
+      "installed_folder": "card-prd-reviewer",
+      "verified": true,
+      "file_sha256": {
+        "SKILL.md": "86e4640a9a84a0e6cda56d1bf8ed318b069e3f9332cf8993ecf9fe6e14caffa2"
+      }
+    },
+    {
+      "id": "card-draft-pipeline",
+      "version": "1.0.0",
+      "source": "skills/card-draft-pipeline",
+      "installed_folder": "card-draft-pipeline",
+      "verified": true,
+      "file_sha256": {
+        "SKILL.md": "b28fb543f0259e3aa3eb879c573933a8e3caa07359348484bb654f0a7ce677da"
+      }
+    },
+    {
+      "id": "card-deliver-pipeline",
+      "version": "1.0.0",
+      "source": "skills/card-deliver-pipeline",
+      "installed_folder": "card-deliver-pipeline",
+      "verified": true,
+      "file_sha256": {
+        "SKILL.md": "1688ff0750b8e35506db4c0c23ec96bf99ff3bb5f38b639cf0b9a1601ff948fa"
+      }
+    },
+    {
+      "id": "card-extract-pipeline",
+      "version": "1.0.0",
+      "source": "skills/card-extract-pipeline",
+      "installed_folder": "card-extract-pipeline",
+      "verified": true,
+      "file_sha256": {
+        "SKILL.md": "736fd69ca81bcd4fa8f5b4418058aa88bf1b10d6add0c2ba6f8df0637ac2e1e8"
+      }
+    }
+  ],
+  "refresh_reason": "源文件发生并发变化，保留源内容并核对安装目标属于此前安装版本后刷新",
+  "refreshed_skills": [
+    "card-prd-writer",
+    "card-prd-reviewer",
+    "card-draft-pipeline",
+    "card-deliver-pipeline"
+  ]
+}

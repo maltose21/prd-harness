@@ -1,0 +1,400 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-10-24",
+  "excluded_non_content_count": 5,
+  "initial": "docs/prd/PRD-2026-037-toc-bizorder-query/draft/v1.md",
+  "final": "docs/prd/PRD-2026-037-toc-bizorder-query/deliver/final.md",
+  "comparison_scale": {
+    "initial_units": 47,
+    "final_units": 29,
+    "initial_bytes": 4305,
+    "final_bytes": 2894,
+    "unit_count_ratio": 0.617,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.0213,
+  "语义采纳率": 0.5319,
+  "总单元": 47,
+  "逐字保留": 1,
+  "语义保留": 24,
+  "改写": 5,
+  "删掉": 17,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 增加 to c 接口：业务订单 id 查询兑换信息 — 产品版 PRD",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "标题换说法：产品版PRD→产品需求文档，含义一致",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "> PRD ID：PRD-2026-037-toc-bizorder-query",
+      "status": "删掉",
+      "final_location": null,
+      "note": "PRD ID 元信息，deliver 不保留",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "> 阶段：Phase 2 draft v1",
+      "status": "删掉",
+      "final_location": null,
+      "note": "阶段标记，deliver 不保留",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "> 形态：feature（本方新增对外接口层，底层能力复用）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "形态分析，deliver 不保留",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "## 1. 背景与本期改动",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景章节标题，终版§1 背景与目标",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "调用方手里只有「业务订单 id」（如某笔兑换关联的外部业务单号），没有兑换单 id，无法用现有兑换单查询入口反查这笔兑换对应的…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景正文，终版§1 保留换说法",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "本期新增一个 to c 查询接口：凭「业务订单 id + 用户身份」查回对应的兑换单信息。",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版§1/§2.1",
+      "difference": "入参从「用户身份」精确为「用户账号（PIN）」，是用户追问后坐实的术语"
+    },
+    {
+      "id": "U008",
+      "snippet": "本期改动范围：仅新增对外查询接口层。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "改动范围仅接口层，终版§1 保留",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "兑换单数据模型、状态流转、计费口径均不改动；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "数据模型/状态流转/计费口径不改，终版§1 保留",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "底层「凭用户+业务订单号查兑换单」的数据能力已存在，本次复用 [from:代码]（process/gap-evidence-v…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "底层能力复用，终版§1 保留",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "## 3. 功能需求",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "功能需求章节，终版§2",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "### 3.1 新增 to c 查询接口：凭业务订单 id 查询兑换信息",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "功能点名，终版§2.1",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "调用方以「业务订单 id」为入参发起查询，接口返回该业务订单对应的兑换单信息。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "核心逻辑，终版§2.1 保留",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "| 条件/动作 | 业务处理与结果 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "规则表头，deliver 改 bullet 形态",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "| 入参含业务订单 id + 用户身份，且能查到唯一一笔对应兑换单 | 返回该笔兑换单信息（兑换单详情，与现有兑换单详情查询返…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "查唯一返回兑换单，终版§2.1",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "| 入参含业务订单 id，但查不到对应兑换单 | 返回「无兑换记录」提示，不报系统错误（对齐现有兑换单查询「查无订单」的处理）…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "查无返回无兑换记录，终版§2.1",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "| 入参缺业务订单 id 或用户身份 | 校验拦截，返回入参不完整提示 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "缺入参拦截，终版§2.1",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "| 查询鉴权 | 仅允许查发起人本人名下的兑换单（业务订单 id 与用户身份两者都匹配才返回），防跨用户越权查询 [from:…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "防越权鉴权，终版§2.1",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "> 业务订单 id 说明：每笔兑换在创建/履约时记录了关联的业务侧单号，其具体取值随兑换商品类型不同而不同（如实物类为物流/订…",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版§2.1 边界",
+      "difference": "业务订单id说明从「多义、研发对齐」改写为「按商品类型取值 + 寄件/问诊/体检三类不回填」，是用户追问「普通兑换单有没有业务订单id」后补齐的覆盖范围事实"
+    },
+    {
+      "id": "U020",
+      "snippet": "调用方传入的是哪种口径、能否唯一命中一笔兑换单，由研发联调时与调用方对齐，本期不写死解析规则。",
+      "status": "改写",
+      "final_location": null,
+      "note": "并入终版§2.1",
+      "difference": "原「由研发联调对齐、不写死解析规则」并入 U019 重写，不再单列"
+    },
+    {
+      "id": "U021",
+      "snippet": "## 4. 验收标准（业务语言）",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "验收章节，终版§3",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "| 测试条件 | 可观察结果 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "验收表头，终版§3",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "| 用一笔真实兑换的业务订单 id 查询 | 返回该笔兑换的兑换单信息，且兑换单与业务订单 id 对应正确 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "真实订单查询验收，终版§3",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "| 用一笔不存在的业务订单 id 查询 | 返回「无兑换记录」，不返回系统错误 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "不存在订单验收，终版§3",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "| 用本人业务订单 id 查询 | 正常返回 |",
+      "status": "逐字保留",
+      "final_location": "终版第26行",
+      "note": "本人订单查询验收，逐字保留",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "| 用他人业务订单 id 查询 | 查不到/被拒（不返回他人兑换单信息） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "他人订单查询验收，终版§3",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "| 缺业务订单 id 或缺用户身份 | 返回入参不完整提示 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "缺入参验收，终版§3",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "## 6. 待产研讨论",
+      "status": "删掉",
+      "final_location": null,
+      "note": "待产研讨论整节，内容迁入终版待确认事项",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "| 编号 | 事项 | 说明 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "待产研讨论表头",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "| RD-1 | 业务订单 id 的口径 | 同一字段在不同商品类型下取值不同，调用方传入口径与唯一命中规则需研发对齐 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "RD-1 业务订单id口径，终版§4 待确认",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "| RD-2 | 覆盖范围 | 新链路兑换单底层可查；老链路（jd-sep）兑换单是否同口径可查需研发确认 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版§4",
+      "difference": "覆盖范围从「新链路可查、老链路待确认」更新为「多数可查 + 寄件/问诊/体检三类查不到 + 老链路待确认」"
+    },
+    {
+      "id": "U032",
+      "snippet": "| RD-3 | 接口鉴权与防越权 | 调用方身份、鉴权方式、防跨用户越权的实现 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "RD-3 鉴权防越权，终版§4",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "| RD-4 | 查询性能 | 若高频调用，性能与缓存策略需评估 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "RD-4 性能，终版§4",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "## 7. 待确认事项",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "待确认事项章节，终版§4",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "### 代拍决策（产品已定，不对就改）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "代拍决策标题，deliver 去掉代拍标记",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "| 决策 | 默认值 | 依据 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "代拍决策表头",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "| 「兑换信息」指什么 | 返回兑换单详情（与现有兑换单详情查询返回一致） | 需求词「兑换信息」最自然指兑换单详情；无独立页面 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "返回兑换单详情，改写为确定规则进入终版§2.1",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "| 查询范围 | 仅查发起人本人兑换单 | 现有兑换单查询入口均带用户身份校验，底层查询本身是「用户+业务订单号」双条件 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版§2.1",
+      "difference": "查询范围从「代拍：仅查本人」改写为确定业务规则「只能查发起人本人名下」，去掉代拍标记"
+    },
+    {
+      "id": "U039",
+      "snippet": "### [研发] 项",
+      "status": "删掉",
+      "final_location": null,
+      "note": "[研发]项小标题",
+      "difference": ""
+    },
+    {
+      "id": "U040",
+      "snippet": "RD-1~RD-4 见 §6，不阻塞，研发联调阶段对齐。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "引用§6的过渡句",
+      "difference": ""
+    },
+    {
+      "id": "U041",
+      "snippet": "## 8. 溯源记录",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录整节，deliver 去除来源标注",
+      "difference": ""
+    },
+    {
+      "id": "U042",
+      "snippet": "| 结论 | 来源 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录行",
+      "difference": ""
+    },
+    {
+      "id": "U043",
+      "snippet": "| 底层「凭用户+业务订单号查兑换单」能力已存在且在用 | process/gap-evidence-v1.md GE-1-1 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录行",
+      "difference": ""
+    },
+    {
+      "id": "U044",
+      "snippet": "| 现有对外查询接口入参无业务订单 id | process/gap-evidence-v1.md GE-1-2 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录行",
+      "difference": ""
+    },
+    {
+      "id": "U045",
+      "snippet": "| 业务订单 id 多义（不同商品类型取值不同） | process/gap-evidence-v1.md GE-1-3 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录行",
+      "difference": ""
+    },
+    {
+      "id": "U046",
+      "snippet": "| 兑换单权威源迁移中、架构跨 jd-sep/fin-point-mall | domains/finance/knowled…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录行",
+      "difference": ""
+    },
+    {
+      "id": "U047",
+      "snippet": "| 业务订单 id ≠ 兑换单 id | docs/prd/PRD-2026-031/draft/v1.md |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "溯源记录行",
+      "difference": ""
+    }
+  ]
+}

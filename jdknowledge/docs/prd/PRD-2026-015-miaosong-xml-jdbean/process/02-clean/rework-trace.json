@@ -1,0 +1,81 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v2",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean",
+  "versions": [
+    {
+      "stage": "extract",
+      "file": "v1.md",
+      "lines": 52,
+      "relative_path": "extract/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "extract/v1.md"
+    },
+    {
+      "stage": "design",
+      "file": "v1.md",
+      "lines": 23,
+      "relative_path": "design/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "design/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v1.md",
+      "lines": 77,
+      "relative_path": "draft/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v2.md",
+      "lines": 77,
+      "relative_path": "draft/v2.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v2.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v3.md",
+      "lines": 78,
+      "relative_path": "draft/v3.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v3.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v4.md",
+      "lines": 119,
+      "relative_path": "draft/v4.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v4.md"
+    },
+    {
+      "stage": "deliver",
+      "file": "final-validation.md",
+      "lines": 66,
+      "relative_path": "deliver/final-validation.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "deliver/final-validation.md"
+    },
+    {
+      "stage": "deliver",
+      "file": "final.md",
+      "lines": 65,
+      "relative_path": "deliver/final.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "deliver/final.md"
+    }
+  ],
+  "gaps": [],
+  "scan_provided": true,
+  "note": "仅清点阶段目录中可识别的Markdown版本;其他布局须人工补清单。in_dialogue只表示文件名在线索中被明确提及,不证明写入、纠错或返工;未匹配/歧义/无扫描数据均须复核原始对话。"
+}

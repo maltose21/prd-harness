@@ -1,0 +1,315 @@
+{
+  "scope": "本次评估目录，不扫描全库或持久记忆",
+  "files": [
+    {
+      "file": "01-collect/README.md",
+      "bytes": 649,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/artifact-hashes.json",
+      "bytes": 3526,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/artifact-inventory.md",
+      "bytes": 1474,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/content-code-evidence.md",
+      "bytes": 12928,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/content-code-inventory.json",
+      "bytes": 2286,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/invocation-metadata.json",
+      "bytes": 3854,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/protected-baseline.json",
+      "bytes": 1517,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/raw-scan-notes.md",
+      "bytes": 977,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/scan.json",
+      "bytes": 1523186,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/scope.json",
+      "bytes": 1056,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "01-collect/source-inventory.md",
+      "bytes": 910,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/README.md",
+      "bytes": 687,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/cleaned-signals.md",
+      "bytes": 1146,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/cleaning-log.md",
+      "bytes": 1154,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/dialogue-buckets.json",
+      "bytes": 1137,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/dialogue-summary.json",
+      "bytes": 1478,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/dialogue-summary.md",
+      "bytes": 1243,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/rework-trace.json",
+      "bytes": 1898,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/rework-trace.md",
+      "bytes": 907,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/scope-decisions.md",
+      "bytes": 912,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/usage-dedup.json",
+      "bytes": 67459,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "02-clean/usage-records.json",
+      "bytes": 137663,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/README.md",
+      "bytes": 1060,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/adoption-judgements.json",
+      "bytes": 5496,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/adoption-summary.json",
+      "bytes": 12634,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/adoption-summary.md",
+      "bytes": 4704,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/adoption-units.json",
+      "bytes": 6880,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/analysis-log.md",
+      "bytes": 1273,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/build_records.py",
+      "bytes": 22652,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/evidence-map.md",
+      "bytes": 1171,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/flow-analysis.md",
+      "bytes": 5061,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/interaction-analysis.md",
+      "bytes": 2570,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/kb-inventory.json",
+      "bytes": 23123,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/kb-inventory.md",
+      "bytes": 22307,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/process-extras.md",
+      "bytes": 2193,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/recommendations.md",
+      "bytes": 6616,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "03-analyze/root-cause-table.md",
+      "bytes": 1662,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "04-render/README.md",
+      "bytes": 601,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "04-render/build_reports.py",
+      "bytes": 17948,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/merge-check.json",
+      "bytes": 271,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/process-gate.txt",
+      "bytes": 345,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/render-log.md",
+      "bytes": 3912,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/report-checklist.md",
+      "bytes": 2518,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/screenshots/desktop-rules.png",
+      "bytes": 412293,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/screenshots/desktop-summary.png",
+      "bytes": 262124,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/screenshots/narrow-metrics-390.png",
+      "bytes": 219905,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/screenshots/narrow-summary-390.png",
+      "bytes": 216356,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/standard-format.md",
+      "bytes": 1821,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/static-verification.json",
+      "bytes": 2556,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "04-render/verify_reports.py",
+      "bytes": 6234,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1641,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "changepoint-score/changepoint-score.md",
+      "bytes": 6304,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "changepoint-score/changepoints.json",
+      "bytes": 7467,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "changepoint-score/content-analysis.md",
+      "bytes": 4053,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "changepoint-score/scored.json",
+      "bytes": 10096,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "eval-report.html",
+      "bytes": 54887,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "eval-report.md",
+      "bytes": 34136,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "process-judgements.json",
+      "bytes": 3744,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "process-report.html",
+      "bytes": 41071,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "process-report.md",
+      "bytes": 20998,
+      "decision": "本次收尾已更新或生成"
+    },
+    {
+      "file": "process-score.md",
+      "bytes": 5084,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    },
+    {
+      "file": "process-scored.json",
+      "bytes": 7100,
+      "decision": "已评估；源账与过程证据保留，无需修改"
+    }
+  ]
+}

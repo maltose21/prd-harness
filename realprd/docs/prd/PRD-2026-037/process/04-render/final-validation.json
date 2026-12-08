@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-16",
+  "metric_consistency": {
+    "process-report": {
+      "19.48": true,
+      "429.56": true,
+      "524455": true,
+      "614747": true,
+      "0.38%": true,
+      "27.59%": true
+    },
+    "eval-report": {
+      "19.48": true,
+      "429.56": true,
+      "524455": true,
+      "614747": true,
+      "0.38%": true,
+      "27.59%": true
+    }
+  },
+  "net_score": 31,
+  "reference_only": true,
+  "max_md_line_bytes": 197,
+  "render": {
+    "desktop": {
+      "metrics": 8,
+      "folds": 2,
+      "tldr": 1,
+      "pageWidth": 1200,
+      "pageHeight": 15651,
+      "tableOverflows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        78
+      ],
+      "externalAssets": 0
+    },
+    "narrow": {
+      "metrics": 8,
+      "folds": 2,
+      "tldr": 1,
+      "pageWidth": 500,
+      "pageHeight": 20510,
+      "tableOverflows": [
+        0,
+        120,
+        120,
+        120,
+        120,
+        580
+      ],
+      "externalAssets": 0
+    },
+    "scope": "offline full HTML structural checks and desktop/narrow first-screen screenshots; not full-page or print visual approval"
+  },
+  "prd_unchanged": true,
+  "local_complete": true,
+  "publication_blocked": false,
+  "actual_visual": "desktop/narrow first screens opened via Read; no full-page/print visual claim",
+  "publication_verified": true,
+  "joyspace_url": "https://joyspace.jd.com/pages/0rO0f24DcCo8nUb9ZNLS",
+  "uploaded_md_sha256": "db23c2955fb3d9232cd8f621616d691a6f32777052fa3b4364cbe0edc45dd668",
+  "uploaded_html_sha256": "92e1d3b206adcd5ffc7a3100c1a9b39d7b854b8d27a821dc5972301afbd9e929"
+}

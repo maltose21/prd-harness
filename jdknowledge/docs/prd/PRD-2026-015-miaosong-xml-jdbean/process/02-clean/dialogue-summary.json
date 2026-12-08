@@ -1,0 +1,121 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-015-miaosong-xml-jdbean",
+  "counts": {
+    "对话总次数": 15,
+    "纠偏次数": 4,
+    "合理对话": 4,
+    "澄清次数": 0,
+    "其他对话次数": 11
+  },
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "other",
+      "summary": "“继续吧，直到给我最终的 prd”——流程放行，要求交付到最终版",
+      "evidence": "line 480 继续吧，直到给我最终的 prd"
+    },
+    {
+      "round": 4,
+      "bucket": "correction",
+      "summary": "“多余了”——删除他方范围说明，AI 之前写了不属于本方范围的卡中台/其他系统内容",
+      "evidence": "line 741 多余了（选中 final.md 他方范围句）"
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "用户主动追问：识别条件主PRD有没有写；并指出准确性不足、补“计费商品还要取店铺”",
+      "evidence": "line 760 主 prd 里写识别条件了吗…计费商品有了是不是还要取计费商品对应的店铺"
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "用户追问新XML下取数节点的具体位置",
+      "evidence": "line 926 新 xml 下，主 prd 有描述是哪个节点吗"
+    },
+    {
+      "round": 7,
+      "bucket": "other",
+      "summary": "“你要写完整，还有类似信息吗”——方向决策：一次补齐必要信息",
+      "evidence": "line 962 嗯，所以你要写完整，还有类似信息吗"
+    },
+    {
+      "round": 8,
+      "bucket": "correction",
+      "summary": "“有一点绕”——表达纠错，AI 把识别条件/位置/范围混写，要求收敛",
+      "evidence": "line 1174 有一点绕（选中 2.1 三段）"
+    },
+    {
+      "round": 9,
+      "bucket": "correction",
+      "summary": "“这段有些看不懂”——表达纠错，AI 把字段/列表/关联节点混排，用户追问是否结构相同",
+      "evidence": "line 1304 这段有些看不懂，是不是每个节点都是对应的字段"
+    },
+    {
+      "round": 11,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行（长对话续跑）",
+      "evidence": "line 1704 继续"
+    },
+    {
+      "round": 12,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行",
+      "evidence": "line 1869 继续"
+    },
+    {
+      "round": 13,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行",
+      "evidence": "line 2069 继续"
+    },
+    {
+      "round": 14,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行",
+      "evidence": "line 2158 继续"
+    },
+    {
+      "round": 15,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行",
+      "evidence": "line 2231 继续"
+    },
+    {
+      "round": 16,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行",
+      "evidence": "line 2320 继续"
+    },
+    {
+      "round": 17,
+      "bucket": "other",
+      "summary": "“继续”无信息量放行",
+      "evidence": "line 2410 继续"
+    },
+    {
+      "round": 18,
+      "bucket": "correction",
+      "summary": "代码实锤纠正：计费消息用 venderId，根本没有 shopId 字段，纠正 AI 的计费字段认知",
+      "evidence": "line 2500 用 venderId，计费消息里根本没有 shopId 字段"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求"
+    },
+    {
+      "round": 3,
+      "reason": "系统上下文压缩摘要注入，非真人消息"
+    },
+    {
+      "round": 10,
+      "reason": "系统上下文压缩摘要注入，非真人消息"
+    },
+    {
+      "round": 19,
+      "reason": "“重试”为自动重试触发，非用户实质输入"
+    }
+  ]
+}

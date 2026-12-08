@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "context": {
+    "schema_version": 1,
+    "prd_id": "PRD-2026-008-plus-shop-blacklist-e2e",
+    "phase": "draft",
+    "requested_engine": "claude-self",
+    "selected_engine": "claude-self",
+    "artifact": {
+      "path": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/draft/v1.md",
+      "exists": true,
+      "size": 23309,
+      "sha256": "26bb008e7c36a2752040d8819d2dda7ac114ee128335210d7f6d9e1c13018d9b"
+    },
+    "answers": [],
+    "prompt_sha256": "f4c6efb10fbdf7b5274ec8bbdaeba7e07d1d7e9246ecd2322772c2c4e58a5a17"
+  },
+  "requested_engine": "claude-self",
+  "selected_engine": "claude-self",
+  "actual_engine": "claude-self",
+  "started_at": "2026-08-31T06:56:38+00:00",
+  "started_epoch": 1788159398.999774,
+  "timeout_seconds": 600,
+  "finished_at": "2026-08-31T06:59:46+00:00",
+  "finished_epoch": 1788159586.812591,
+  "duration_seconds": 187.813,
+  "report": {
+    "pass": true,
+    "level": "提醒",
+    "review_path": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/draft/v1.md",
+    "goal_progress": "draft 目标闭合(后台批量加黑→预返四页面+实返均屏蔽,与风控取并集)、做/不做/不变边界清晰、关键结论逐条带来源锚点(A1/A2/BLOCKED 核对属实,无编造)、异常按环节分组、逆向语义辨别(非退豆)、在途历史处置齐全、shoppingbeans 三大域高发错误(漏预返/停用混写/Plus 大盘越界)均已覆盖。产物足以推进到 review,仅两处提醒级标注问题建议记录。",
+    "findings": [
+      {
+        "id": "N1",
+        "severity": "提醒",
+        "title": "并集规则同一分支两处标注不一致(§4.1 已确认 vs §4.4/§9 待确认)",
+        "location": "draft/v1.md §4.1 来源并集行 / §4.4 真值表\"人工解除但风控仍启用→黑\"行 / §9 OQ-D6",
+        "evidence": "§4.1 将\"人工黑∪风控黑、均解除才恢复\"标 [PM 已确认](A_ans-D6),而 §4.4 真值表把其直接推论\"人工解除但风控仍启用→黑\"标 [需确认] 引 OQ-D6\"需与风控确认闭合\",§9 又列 OQ-D6(研发)。同一并集规则一处已确认、一处待确认,读者无法判断规则是否闭合。answers OQ-D6 原文已明确并集,该分支结论(风控仍命中即黑)在产品规则层已定。",
+        "suggestion": "统一口径:并集规则本身已由 PM 确认,§4.4 该行改标 [PM 已确认];若确有待确认,把 OQ-D6 的问题重述为\"风控侧黑名单状态能否被实返侧正确读取\"这类技术可见性确认,而非规则本身待定,避免读者误以为规则未闭合。不阻塞推进。",
+        "resolved": false
+      },
+      {
+        "id": "N2",
+        "severity": "提醒",
+        "title": "决策类需求 ROI 仅定性,缺规模数据无法定级",
+        "location": "draft/v1.md §1.3 货币化口径行 / OQ-B1",
+        "evidence": "本需求定位 S 级决策类(finance reviewer 要求决策类必产 ROI 货币化)。§1.3 诚实标注\"当前无店铺规模数据、无单店铺敞口金额,无法定量定级\"并透传 OQ-B1,原文 1.8 亿收益已正确剥离为活动侧非本需求 KPI。标注合规不阻塞起草,但评审会大概率追问定级依据。",
+        "suggestion": "review/design 阶段优先向业务索取\"每日预计生效店铺规模+单店铺平均套利返豆金额\"补齐 §1.3 敞口货币化,否则 ROI 停留在定性。当前不阻塞 draft 推进。",
+        "resolved": false
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "OQ-P4",
+        "owner": "产品",
+        "text": "命中后预返四页面(商详/购物车/结算/支付完成)是\"完全不展示返豆\"还是\"展示不可返提示\",口径未定;直接影响用户可见行为与 §10 验收文案,需产品拍板。design 阶段收敛。",
+        "blocking": false
+      }
+    ],
+    "_session_id": "e64d89a9-2f50-483f-9437-f6a94c369d0f"
+  }
+}

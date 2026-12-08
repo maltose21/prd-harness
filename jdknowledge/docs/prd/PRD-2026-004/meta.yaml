@@ -1,0 +1,21 @@
+prd_id: PRD-2026-004
+title: POP 京豆计划余额阈值预警
+created: 2026-07-16
+phase: draft
+domain: finance
+apps:
+  - pop-bean
+  - pop-bean-man
+req_type: 运营预警治理类（配置治理 + 决策类阈值触发 + 展示聚合类消息模板）
+skeleton: A
+status: draft-v1 待PM回答[产品]Q1-Q4
+expected_online: 2026-07 内
+pm_decisions:
+  - 口径: POP发放计划(BeanPlan)
+  - 阈值语义: 业务自定义档支持百分比+绝对值两种
+  - 配置入口: 京东业务运营在pop-bean-man后台设
+  - 多档裁决: 只发命中的最严档
+open_questions:
+  product: [Q1绝对值/百分比统一裁决口径, Q2短信默认触达人, Q3计划类型覆盖范围, Q4文案取整/短信精简版]
+  business: [短信费用承担]
+  rd: [短信通道接入, 监测驱动方式, 频次计时去重, 状态重置, 触达失败处置]

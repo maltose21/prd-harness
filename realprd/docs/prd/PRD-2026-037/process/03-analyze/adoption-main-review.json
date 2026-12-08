@@ -1,0 +1,175 @@
+{
+  "review_scope": "Initial full draft, final V7, full nonverbatim units and existing fulltext review; preserve fixed v2 denominator. No attachment expansion.",
+  "changed_judgements": [
+    {
+      "id": "U079",
+      "before": "kept",
+      "after": "changed",
+      "reason": "正常未中与必要查询异常仍保留；初稿还规定所选下发信息缺失统一走错误，终稿未直接保留该完整规定。"
+    },
+    {
+      "id": "U083",
+      "before": "kept",
+      "after": "changed",
+      "reason": "有余额仍可能去充值；抽奖暂停后，无余额不一定去充值这一例外不再属于本期。"
+    },
+    {
+      "id": "U085",
+      "before": "kept",
+      "after": "changed",
+      "reason": "普通活动为空不提前排除限时充仍保留；存钱罐、抽奖已退出本期，完整列举范围变化。"
+    },
+    {
+      "id": "U100",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "复合风险单元仍有资产有效性意义；但3%暂停以及整笔未用候选回退，不能把原完整规定算全部删除或保留。"
+    },
+    {
+      "id": "U102",
+      "before": "kept",
+      "after": "changed",
+      "reason": "资产完整供给仍需核对；原Q3所指存钱罐供给因暂停退出本期。"
+    },
+    {
+      "id": "U116",
+      "before": "kept",
+      "after": "changed",
+      "reason": "普通兜底与同活动同档保留；最低档、唯一结果的责任及按钮从具体代拍回到待核，不能按全文语义保留。"
+    },
+    {
+      "id": "U118",
+      "before": "kept",
+      "after": "changed",
+      "reason": "本期不执行交易仍成立；抽奖承诺与发奖已不在本期范围。"
+    },
+    {
+      "id": "U119",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "未知不冒充0和充赠同档仍在；3%、抽奖资格及奖池相关规定退出本期。"
+    },
+    {
+      "id": "U120",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "当前订单准确入口及所选档位金额一致仍在；抽奖上限等暂停部分从本期退出。"
+    },
+    {
+      "id": "U128",
+      "before": "kept",
+      "after": "changed",
+      "reason": "文案金额按钮入口对应同一权益仍在；推理中抽奖动作及多专属入口已随范围暂停裁剪。"
+    },
+    {
+      "id": "U131",
+      "before": "kept",
+      "after": "changed",
+      "reason": "资产金额汇总和充赠同档仍在；3%和抽奖上限供给随本期暂停退出。"
+    },
+    {
+      "id": "U133",
+      "before": "kept",
+      "after": "changed",
+      "reason": "活跃权益的文案按钮与匹配入口保留；去抽奖及原全部专属入口的完整核对范围已变化。"
+    },
+    {
+      "id": "U140",
+      "before": "kept",
+      "after": "changed",
+      "reason": "必要供给失败不冒充正常空仍保留；人群、财富及暂停权益资格的具体范围退出本期。"
+    },
+    {
+      "id": "U149",
+      "before": "kept",
+      "after": "changed",
+      "reason": "有效唯一限时档与普通择一待核保留；3%/抽奖资格及原全部Q2至Q5范围已变化。"
+    },
+    {
+      "id": "U160",
+      "before": "dropped",
+      "after": "kept",
+      "reason": "全局未推出超市卡不进入新规则、推出后才进入及其他卡不改仍保留；入余额判定改为连续判断是表达变化，未另新增商品准入。"
+    },
+    {
+      "id": "U161",
+      "before": "dropped",
+      "after": "kept",
+      "reason": "有效本赠合计、失效赠金不计、仅赠金也有余额及余额使用X均保留；0.60+0.40样例虽不逐字列出，业务含义仍在。"
+    },
+    {
+      "id": "U162",
+      "before": "dropped",
+      "after": "kept",
+      "reason": "完整余额为0仍可走限时或普通；赠金必要资料失败不是0，不出低优先级成功结果，终稿未命中与兜底保留该含义。"
+    },
+    {
+      "id": "U163",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "首个命中、一单一条、不按赠金重排仍在；九分支及两组全命中预期随暂停范围改为五条。"
+    },
+    {
+      "id": "U164",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "所有符合红包合计及1元门槛保留；48小时含端点原为候选，终稿精确端点待核，完整边界用例不再成立。"
+    },
+    {
+      "id": "U165",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "本赠实际到账合计和1元门槛保留；72小时精确端点及整笔未用/部分使用不计的候选已退回待核。"
+    },
+    {
+      "id": "U166",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "有效可享限时充不受余额限制、同档金额保留；超市选一档已后补，限量是否必需仍未定，旧全部异常样例不能完整保留。"
+    },
+    {
+      "id": "U169",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "普通兜底、同活动同档及全空无权益保留；最低50/1和去充值仍是待核候选，不再作为确定可观察结果。"
+    },
+    {
+      "id": "U170",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "普通活动空不阻断限时充仍保留；存钱罐抽奖退出本期，整条可达用例范围变化。"
+    },
+    {
+      "id": "U172",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "同权益金额按钮入口不混用保留；抽奖暂停，标红方式与限量均待核，旧全部展示用例不再成立。"
+    },
+    {
+      "id": "U173",
+      "before": "dropped",
+      "after": "kept",
+      "reason": "必要资料只取部分不能当正常空，本单不展示而不影响其他订单，终稿第2.3节完整保留；不是因测试表裁掉就判语义删除。"
+    },
+    {
+      "id": "U176",
+      "before": "dropped",
+      "after": "changed",
+      "reason": "正常空、失败及本单影响粒度保留；原完整样例核验任务和Q1/Q8容量前置未在终稿全文保留，只有部分含义存活。"
+    },
+    {
+      "id": "U196",
+      "before": "kept",
+      "after": "dropped",
+      "reason": "初稿并列的礼品卡、红包、激励及营销标签现状声明未在终稿全文保留；标签退出本期，不用附件指针替代正文留存。"
+    },
+    {
+      "id": "U201",
+      "before": "kept",
+      "after": "dropped",
+      "reason": "完整的上线顺序与容量验证说明从阅读正文裁剪；红字未闭合不是该整段顺序的完整保留。"
+    }
+  ],
+  "reviewer": "AI复核，未经业务人核",
+  "not_quality_score": true
+}

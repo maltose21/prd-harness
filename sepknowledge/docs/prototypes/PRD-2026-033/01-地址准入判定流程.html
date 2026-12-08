@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Helvetica Neue",sans-serif;background:#fff;padding:28px 32px;width:1180px}
+h3{font-size:19px;color:#111;margin-bottom:4px}
+h4{font-size:15px;color:#222;margin:0 0 12px}
+.sub{font-size:13px;color:#888;margin-bottom:22px;line-height:1.7}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.box{border-radius:7px;padding:9px 13px;font-size:14px;line-height:1.45;white-space:nowrap}
+.start{background:#f4f4f5;border:1.5px solid #b4b4b8;color:#333;font-weight:600}
+.cond{background:#e8f1fd;border:1.5px solid #4a90d9;color:#13457e;font-weight:600}
+.pass{background:#e9f7ec;border:1.5px solid #46a05a;color:#1c5f2c}
+.block{background:#fdecec;border:1.5px solid #d9534f;color:#9b2a26}
+.gray{background:#fafafa;border:1.5px dashed #c4c4c8;color:#666}
+.ext{background:#fff7e8;border:1.5px solid #dfa441;color:#7a5410;font-weight:600}
+.lbl{font-size:12.5px;color:#666;white-space:nowrap}
+.arrow{color:#9a9aa0;font-size:16px}
+.i1{margin-left:32px}.i2{margin-left:64px}
+.note{font-size:12.5px;color:#777;margin:14px 0 0 2px;line-height:1.75}
+.sec{margin-top:24px;padding-top:16px;border-top:1px dashed #ddd}
+.warn{border:1.5px solid #d9534f;background:#fff6f6;border-radius:8px;padding:12px 15px;font-size:13.5px;line-height:1.85;color:#8a2f2b;max-width:1060px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:4px;background:#eef3fb;border:1px solid #9bbbe3;color:#2b5c96;margin-left:6px;vertical-align:middle}
+</style></head><body>
+
+<h3>洗衣兑换 TOP5 地址限制 · 积分商城侧流程</h3>
+<div class="sub">方案已定：复用家政现有地址校验。命中清单的洗衣免费兑换，拿「用户 + 当前取件地址」调家政那套已有的地址验资，按返回结果放行或拦截。<br>这个校验是业务无关的（只看人和地址），业务范围靠本地清单控制 —— 所以洗衣把自己的「店铺_商品」配进清单就能走同一套，不用新接接口。</div>
+
+<div class="row"><div class="box start">① 用户提单</div><span class="arrow">→</span><div class="box cond">② 该商品在清单内？<br><span style="font-weight:400;font-size:12.5px">清单格式：店铺ID_业务商品ID</span></div><span class="arrow">→</span><span class="lbl">否（含加价购）</span><div class="box gray">不校验，按现状兑换</div></div>
+
+<div class="row i1"><span class="lbl">是 ↓</span></div>
+
+<div class="row i1"><div class="box ext">③ 调地址验资（家政现用的同一个）<br><span style="font-weight:400;font-size:12.5px">传：用户账号 + 省/市/区/镇</span></div></div>
+
+<div class="row i2"><div class="box pass">通过</div><span class="arrow">→</span><div class="box pass">放行，进入活动 / 库存 / 积分等后续准入（不变）</div></div>
+<div class="row i2"><div class="box block">不通过 · 地址不符合要求</div><span class="arrow">→</span><div class="box block">拦截：请切换为常用收货地址后再兑换</div></div>
+<div class="row i2"><div class="box block">不通过 · 近期未消费</div><span class="arrow">→</span><div class="box block">拦截：沿用现有文案（该维度随接口带入，BRD 未要求）</div></div>
+<div class="row i2"><div class="box gray">调不通 / 超时</div><span class="arrow">→</span><div class="box gray">放行（与家政现状一致）</div></div>
+
+<div class="note">拦截发生在活动、库存、积分等准入之前，所以不扣积分、不占库存。文案运营可配。</div>
+
+<div class="sec">
+<h4>唯一待确认的：BRD 要的「区域未覆盖洗衣」这条，复用后出不来</h4>
+<div class="warn">
+现有校验返回的拒绝原因只有两类：<b>地址不符合要求</b>、<b>近期未消费</b>，<b>没有「区域未覆盖」</b>。BRD 要「地址超出服务范围 → 提示该区域尚未覆盖京东洗衣」，复用后未覆盖区域的地址会落入「地址不符合要求」提示，或者直接放行——具体落到哪种，需研发核实后告知业务（正文 §4 待确认 1）。
+</div>
+<div class="row" style="margin-top:14px"><div class="box ext">要不要给洗衣单独再拉一个覆盖范围判断，属超出「直接复用」的额外改造，本次不做；由业务拍板是否接受该缺口。</div></div>
+</div>
+
+</body></html>

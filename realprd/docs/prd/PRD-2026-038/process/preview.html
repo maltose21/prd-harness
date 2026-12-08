@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PRD-卡中台-简洁初稿</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 id="外卖-app-1分钱月卡即买即用--卡中台-prd">外卖 APP
+1分钱月卡即买即用 — 卡中台 PRD</h1>
+<p>版本：V0.3 初稿｜日期：2026-10-30｜卡中台产品：崔兆明</p>
+<p>BRD：<a
+href="https://joyspace.jd.com/pages/KddHVEdC7G43WIDIZhHd">外卖APP
+1分钱月卡即买即用链路</a></p>
+<h2 id="1-背景">1. 背景</h2>
+<p>外卖 APP
+将1分钱月卡即买即用接入门详、结算下单场景。卡中台在查询月卡权益时传递外卖
+APP 来源，让月卡 SOA 返回对应的月卡商品及价格。</p>
+<h2 id="2-卡中台改动">2. 卡中台改动</h2>
+<p><strong>外卖 APP
+的购物车、结算查询月卡权益时，卡中台将收到的应用标识和月卡访问来源一并传给月卡
+SOA。</strong></p>
+<table>
+<thead>
+<tr>
+<th>信息</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外卖 APP 应用标识</td>
+<td>取调用方外卖 APP 网关参数</td>
+</tr>
+<tr>
+<td>月卡访问来源</td>
+<td>字符串“5”，按 BRD 截图接入</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>购物车请求月卡权益</td>
+<td>带上述信息查询月卡 SOA，结果按原链路返回，供门详使用</td>
+</tr>
+<tr>
+<td>结算请求月卡权益</td>
+<td>带上述信息查询月卡 SOA，结果按原链路返回，供结算使用</td>
+</tr>
+</tbody>
+</table>
+<p>新客资格、月卡商品及价格由月卡 SOA 确定，卡中台不新增判断或改价。</p>
+<h2 id="3-对接依赖">3. 对接依赖</h2>
+<ul>
+<li><strong>购物车、结算调用方</strong>：向卡中台传入上述应用标识和月卡访问来源。</li>
+<li><strong>月卡
+SOA</strong>：接收来源信息，按月卡规则返回对应商品及价格。</li>
+</ul>
+<h2 id="4-验收">4. 验收</h2>
+<ol type="1">
+<li>外卖 APP 的购物车、结算两入口，月卡 SOA
+都能收到正确应用标识及字符串“5”。</li>
+<li>卡中台沿原链路返回月卡查询结果，商品及价格与月卡 SOA 返回一致。</li>
+</ol>
+<h2 id="5-上线时间">5. 上线时间</h2>
+<p>计划上线：<strong>2026年11月24日（11.24）</strong>。</p>
+<blockquote>
+<p>本稿为初稿，独立审查尚未完成。原始字段与截图取值见<a
+href="../process/evidence.md#2-截图提供的传参契约">对接依据</a>。</p>
+</blockquote>
+</body>
+</html>

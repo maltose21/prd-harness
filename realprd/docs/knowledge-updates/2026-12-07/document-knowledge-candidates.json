@@ -1,0 +1,536 @@
+{
+  "schema_version": "document-knowledge-candidates/v1",
+  "generated_at": "2026-12-07",
+  "projects": {
+    "realprd": {
+      "inventory": {
+        "total_noncode_documents": 2102,
+        "bucket_counts": {
+          "other_noncode_doc": 704,
+          "progress_review_governance": 15,
+          "draft_or_draft_evidence": 147,
+          "methodology_or_framework": 83,
+          "training_eval": 62,
+          "prd": 1051,
+          "legacy": 40
+        },
+        "read_errors": []
+      },
+      "eligible_confirmed": [],
+      "tentative_candidates": [
+        {
+          "prd": "PRD-2026-007",
+          "evidence_file": "docs/prd/PRD-2026-007/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-007/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-007",
+          "evidence_file": "docs/prd/PRD-2026-007/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-007/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-031",
+          "evidence_file": "docs/prd/PRD-2026-031/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-031/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-008",
+          "evidence_file": "docs/prd/PRD-2026-008/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-008/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-037",
+          "evidence_file": "docs/prd/PRD-2026-037/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-037/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-024",
+          "evidence_file": "docs/prd/PRD-2026-024/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-024/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-014",
+          "evidence_file": "docs/prd/PRD-2026-014/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-014/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-032",
+          "evidence_file": "docs/prd/PRD-2026-032/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-032/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-032",
+          "evidence_file": "docs/prd/PRD-2026-032/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-032/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-033",
+          "evidence_file": "docs/prd/PRD-2026-033/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-033/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-005",
+          "evidence_file": "docs/prd/PRD-2026-005/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-005/deliver/final.md",
+            "docs/prd/PRD-2026-005/output.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-027V",
+          "evidence_file": "docs/prd/PRD-2026-027V/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-027V/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-027",
+          "evidence_file": "docs/prd/PRD-2026-027/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-027/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-018",
+          "evidence_file": "docs/prd/PRD-2026-018/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-018/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-011",
+          "evidence_file": "docs/prd/PRD-2026-011/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-011/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-010",
+          "evidence_file": "docs/prd/PRD-2026-010/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-010/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-026",
+          "evidence_file": "docs/prd/PRD-2026-026/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-026/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-026",
+          "evidence_file": "docs/prd/PRD-2026-026/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-026/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        }
+      ],
+      "excluded": [
+        {
+          "prd": "PRD-2026-018V",
+          "evidence_file": "docs/prd/PRD-2026-018V/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-018V/deliver/final.md"
+          ],
+          "synthetic_or_test": true,
+          "reason": "引擎/端到端测试或明确代填，不是 PM 真实业务确认"
+        },
+        {
+          "prd": "PRD-2026-038",
+          "evidence_file": "docs/prd/PRD-2026-038/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        },
+        {
+          "prd": "PRD-2026-036",
+          "evidence_file": "docs/prd/PRD-2026-036/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        },
+        {
+          "prd": "PRD-2026-039",
+          "evidence_file": "docs/prd/PRD-2026-039/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        },
+        {
+          "prd": "PRD-2026-023",
+          "evidence_file": "docs/prd/PRD-2026-023/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        },
+        {
+          "prd": "PRD-2026-022",
+          "evidence_file": "docs/prd/PRD-2026-022/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        },
+        {
+          "prd": "PRD-2026-016",
+          "evidence_file": "docs/prd/PRD-2026-016/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        },
+        {
+          "prd": "PRD-2026-023_manual-draft-deprecated",
+          "evidence_file": "docs/prd/PRD-2026-023_manual-draft-deprecated/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-023_manual-draft-deprecated/deliver/final.md"
+          ],
+          "synthetic_or_test": true,
+          "reason": "引擎/端到端测试或明确代填，不是 PM 真实业务确认"
+        },
+        {
+          "prd": "PRD-2026-021",
+          "evidence_file": "docs/prd/PRD-2026-021/extract/answers.md",
+          "final_files": [],
+          "synthetic_or_test": false,
+          "reason": "有答复/纠错，但未找到终版文件；不入库"
+        }
+      ],
+      "summary": {
+        "documents": 2102,
+        "answer_or_correction_files": 27,
+        "candidate_records": 18,
+        "excluded_answer_records": 9,
+        "confirmed_writes": 0
+      }
+    },
+    "jdknowledge": {
+      "inventory": {
+        "total_noncode_documents": 2543,
+        "bucket_counts": {
+          "other_noncode_doc": 1292,
+          "draft_or_draft_evidence": 49,
+          "progress_review_governance": 3,
+          "training_eval": 294,
+          "prd": 388,
+          "legacy": 345,
+          "methodology_or_framework": 172
+        },
+        "read_errors": []
+      },
+      "eligible_confirmed": [],
+      "tentative_candidates": [
+        {
+          "prd": "PRD-2026-003",
+          "evidence_file": "docs/prd/PRD-2026-003/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-003/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-002",
+          "evidence_file": "docs/prd/PRD-2026-002/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-002/output.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        }
+      ],
+      "excluded": [
+        {
+          "prd": "PRD-2026-008-plus-shop-blacklist-e2e",
+          "evidence_file": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/input_intake/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/deliver/final.md"
+          ],
+          "synthetic_or_test": true,
+          "reason": "引擎/端到端测试或明确代填，不是 PM 真实业务确认"
+        },
+        {
+          "prd": "PRD-2026-008-plus-shop-blacklist-e2e",
+          "evidence_file": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/review/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/deliver/final.md"
+          ],
+          "synthetic_or_test": true,
+          "reason": "引擎/端到端测试或明确代填，不是 PM 真实业务确认"
+        },
+        {
+          "prd": "PRD-2026-007-plus-shop-blacklist-engine",
+          "evidence_file": "docs/prd/PRD-2026-007-plus-shop-blacklist-engine/input_intake/answers.md",
+          "final_files": [],
+          "synthetic_or_test": true,
+          "reason": "引擎/端到端测试或明确代填，不是 PM 真实业务确认"
+        },
+        {
+          "prd": "PRD-2026-007-plus-shop-blacklist-engine",
+          "evidence_file": "docs/prd/PRD-2026-007-plus-shop-blacklist-engine/routing/answers.md",
+          "final_files": [],
+          "synthetic_or_test": true,
+          "reason": "引擎/端到端测试或明确代填，不是 PM 真实业务确认"
+        }
+      ],
+      "summary": {
+        "documents": 2543,
+        "answer_or_correction_files": 6,
+        "candidate_records": 2,
+        "excluded_answer_records": 4,
+        "confirmed_writes": 0
+      }
+    },
+    "sepknowledge": {
+      "inventory": {
+        "total_noncode_documents": 2251,
+        "bucket_counts": {
+          "other_noncode_doc": 373,
+          "training_eval": 101,
+          "progress_review_governance": 5,
+          "draft_or_draft_evidence": 200,
+          "prd": 1474,
+          "legacy": 98
+        },
+        "read_errors": []
+      },
+      "eligible_confirmed": [],
+      "tentative_candidates": [
+        {
+          "prd": "PRD-2026-035-kefu-point-query",
+          "evidence_file": "docs/prd/PRD-2026-035-kefu-point-query/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-035-kefu-point-query/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-035-kefu-point-query",
+          "evidence_file": "docs/prd/PRD-2026-035-kefu-point-query/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-035-kefu-point-query/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-001",
+          "evidence_file": "docs/prd/PRD-2026-001/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-001/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-001",
+          "evidence_file": "docs/prd/PRD-2026-001/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-001/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-024",
+          "evidence_file": "docs/prd/PRD-2026-024/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-024/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-023",
+          "evidence_file": "docs/prd/PRD-2026-023/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-023/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-003",
+          "evidence_file": "docs/prd/PRD-2026-003/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-003/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-004",
+          "evidence_file": "docs/prd/PRD-2026-004/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-004/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-032",
+          "evidence_file": "docs/prd/PRD-2026-032/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-032/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-003-rerun",
+          "evidence_file": "docs/prd/PRD-2026-003-rerun/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-003-rerun/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-005",
+          "evidence_file": "docs/prd/PRD-2026-005/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-005/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-005",
+          "evidence_file": "docs/prd/PRD-2026-005/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-005/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-002",
+          "evidence_file": "docs/prd/PRD-2026-002/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-002/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-018",
+          "evidence_file": "docs/prd/PRD-2026-018/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-018/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-016",
+          "evidence_file": "docs/prd/PRD-2026-016/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-016/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-029",
+          "evidence_file": "docs/prd/PRD-2026-029/draft/corrections.md",
+          "final_files": [
+            "docs/prd/PRD-2026-029/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-017",
+          "evidence_file": "docs/prd/PRD-2026-017/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-017/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-039-pop-bean-validate-income",
+          "evidence_file": "docs/prd/PRD-2026-039-pop-bean-validate-income/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-039-pop-bean-validate-income/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        },
+        {
+          "prd": "PRD-2026-040-order-receiver-pin-masking",
+          "evidence_file": "docs/prd/PRD-2026-040-order-receiver-pin-masking/extract/answers.md",
+          "final_files": [
+            "docs/prd/PRD-2026-040-order-receiver-pin-masking/deliver/final.md"
+          ],
+          "synthetic_or_test": false,
+          "reason": "仅作回采候选；当前任务没有该需求“人工终版且已上线”的完整确认，不写业务事实"
+        }
+      ],
+      "excluded": [],
+      "summary": {
+        "documents": 2251,
+        "answer_or_correction_files": 19,
+        "candidate_records": 19,
+        "excluded_answer_records": 0,
+        "confirmed_writes": 0
+      }
+    }
+  }
+}

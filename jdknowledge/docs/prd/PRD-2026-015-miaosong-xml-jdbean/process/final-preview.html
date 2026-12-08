@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>自营秒送 XML 架构升级 — 京豆 PRD</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">自营秒送 XML 架构升级 — 京豆 PRD</h1>
+</header>
+<h1 id="自营秒送-xml-架构升级-京豆-prd">自营秒送 XML 架构升级 — 京豆
+PRD</h1>
+<h2 id="背景与目标">1. 背景与目标</h2>
+<p>自营秒送订单由组套 XML 升级为单品结构：O2O 销品移至主节点，B2C
+商品信息移至扩展节点。京豆适配商品取数变化，确保<strong>返豆流水记录 O2O
+销品，计费用对应的 B2C 供品</strong>，返豆业务规则不变。</p>
+<h2 id="功能需求">2. 功能需求</h2>
+<h3 id="识别新旧订单结构">2.1 识别新旧订单结构</h3>
+<p>京豆读取主 SKU 扩展字段 <code>checkOutTags</code>：<strong>包含
+<code>zyO2OSingle</code>
+时按新结构取数，未切量订单沿用旧结构。</strong>原有
+<code>sendpay1348=1</code> 和 <code>zyoTo=1</code>
+保留，不参与新旧结构判断。</p>
+<p>适用于自营秒送与 B2C
+商品混合父单、自营秒送子单、纯自营秒送订单；同单自营秒送商品不混用新旧结构。</p>
+<h3 id="调整返豆流水与计费商品取数">2.2 调整返豆流水与计费商品取数</h3>
+<p>用户购买自营秒送商品，订单完成后，京豆在既有下单返豆流程中读取订单商品信息，生成返豆流水并衔接计费。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>对象</th>
+<th>旧结构</th>
+<th>新结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>返豆流水商品</td>
+<td>通过旧扩展信息中的 <code>compositeMainSkuUuid</code> 关联取 O2O
+销品</td>
+<td>直接取主商品节点的 O2O 销品，不再依赖旧扩展关联；CartXML 示例为
+<code>SKU.Id</code></td>
+</tr>
+<tr>
+<td>计费商品</td>
+<td>按现有结构读取 B2C 供品</td>
+<td>一品多供结构下，按销供关系读取
+<code>stockDomainSnapshotData.vendorSkuList</code> 中对应的 B2C 供品
+<code>id</code>，并按该供品获取商品资料；尚未切一品多供的承载见第3节</td>
+</tr>
+</tbody>
+</table>
+<p><strong>供销一体和供销分离均按订单提供的销供关系关联：</strong> -
+<strong>供销分离：</strong>库存商品记录中，<code>supplyType=1</code> 为
+B2C 销品，<code>supplyType=2</code> 为 B2C
+供品；计费取对应供品，不能误用 B2C 销品或 O2O 销品。 -
+<strong>供销一体：</strong>B2C 销品与供品可为同一 SKU，示例中该记录为
+<code>supplyType=1</code>。按销供一体关系取得计费商品，不能统一只筛选
+<code>supplyType=2</code>。</p>
+<p>本次只调整结构识别及上述商品取数，不改变既有返豆对象、资格、计算口径、返豆金额和发放时机。</p>
+<h3 id="商品记录中的字段">2.3 商品记录中的字段</h3>
+<p><strong>先按 2.2 选对商品，再取该条商品记录的字段。</strong>在主 SKU
+扩展信息的 <code>stockDomainSnapshotData.vendorSkuList</code>
+中，销品和供品记录有相同的主要字段：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义 / 用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>该 B2C 商品的编号，计费使用所选供品的编号</td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td>该商品记录的标识，用于销供关联</td>
+</tr>
+<tr>
+<td><code>supplyType</code></td>
+<td>该记录是销品还是供品，按 2.2 的规则选择</td>
+</tr>
+<tr>
+<td><code>shopId</code></td>
+<td>该记录对应的秒送平台门店</td>
+</tr>
+<tr>
+<td><code>siteId</code></td>
+<td>该记录对应的秒送仓</td>
+</tr>
+<tr>
+<td><code>venderSource</code>、<code>saleVenderSource</code></td>
+<td>库存门店来源、销售门店来源；示例分别为
+<code>10</code>、<code>11</code></td>
+</tr>
+</tbody>
+</table>
+<p>以下信息在其他位置，不属于上面这条库存商品记录： -
+<code>stockDomainSnapshotData.skuRelation</code>：销供关联信息，具体格式仍暂定。
+- 主 SKU 扩展层的独立 <code>vendorSkuList</code>：B2C 商品明细，包含
+<code>id</code>、<code>uuid</code>、<code>num</code>，与上述库存列表不是同一结构。
+- 主 SKU 扩展属性 <code>skuProductProperty.zyoTo=1</code>：CartXML
+示例中的原业务标记。</p>
+<p><strong>表内 <code>shopId</code>
+是平台门店，不是计费商家。</strong>商品资料按供品取得，计费商家按既有口径衔接，实际映射见第3节。</p>
+<h2 id="对接依赖">3. 对接依赖</h2>
+<p>京豆研发与订单、计费侧在联调前核实以下承载，保持既有计费口径： -
+订单查询服务中新结构标识、O2O 主商品及 B2C
+商品记录的字段；<code>skuRelation</code> 的最终结构，以及商品
+<code>id</code> / <code>uuid</code> 的销供对应关系。 - B2C
+商品尚未切一品多供时的最终承载方案。配套示例仍有供销结构、统一一品多供结构两种方案（建议后者），不能把示例当成全量已生效契约。
+- 自营秒送实际计费入口、计费商家取值及其与供品的对应关系；不直接把 XML
+的 <code>shopId</code> 或商品资料中的店铺标识作为计费商家标识。</p>
+<h2 id="验收标准">4. 验收标准</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>场景</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新结构的混合父单、自营秒送子单、纯自营秒送订单</td>
+<td>按新增标识识别；既有返豆流程实际处理的商品，流水记主节点 O2O
+销品，计费用对应 B2C 供品</td>
+</tr>
+<tr>
+<td>新结构的供销分离商品</td>
+<td>区分两层 <code>vendorSkuList</code>，按销供关系取得供品
+<code>id</code> 及对应商品资料，不误用销品 <code>id</code> 或商品
+<code>uuid</code></td>
+</tr>
+<tr>
+<td>新结构的供销一体商品</td>
+<td>按同一 B2C SKU 的销供关系承接计费，不因示例记录为
+<code>supplyType=1</code> 而误筛掉计费商品</td>
+</tr>
+<tr>
+<td>供品商品资料与计费信息</td>
+<td>商品资料与计费供品对应，计费商家按既有口径和联调确认的映射承接，不把
+XML 平台门店 ID 直接当作计费商家标识</td>
+</tr>
+<tr>
+<td>未切量的旧结构订单、普通 B2C 订单</td>
+<td>保持既有返豆规则与处理方式，不受本次取数适配影响</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

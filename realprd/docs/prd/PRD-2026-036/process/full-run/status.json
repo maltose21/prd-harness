@@ -1,0 +1,85 @@
+{
+  "prd_id": "PRD-2026-036",
+  "project_root": "/Users/cuizhaoming1/Documents/trae_projects/realprd",
+  "input": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/brd.md",
+  "status": "blocked",
+  "current_stage": "Phase 1: independent logic gate startup blocked; module requirement-dimension slices still pending",
+  "last_observed_at_utc": "2026-10-28T08:15:25Z",
+  "parent_selected_model": "gpt-6.1-sol",
+  "model_changed": null,
+  "model_change_note": "Parent model was not changed. Independent SDK initialized an unexpected model; its actual API model was not verified and no valid business output was produced.",
+  "successful_skill_loads": ["card-extract-pipeline", "card-knowledge-loader"],
+  "completed_skill_tasks": [],
+  "retry_batch": {
+    "date": "2026-10-28",
+    "authorized_limit": 10,
+    "attempts_started": 5,
+    "rate_limit_failures": 2,
+    "interrupted_without_completion": 2,
+    "authentication_and_runtime_model_failure": 1,
+    "attempts_6_to_10_executed": false,
+    "stop_reason": "The fifth recovery reached an independent SDK request rejected with 403 budget/authentication error and an unexpected model initialization. Stop this execution path; do not retry the rejection or change model/permissions to bypass it.",
+    "log": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/retry-batch-2026-10-28.md"
+  },
+  "artifacts": [
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/skill-calls.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/status.json",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/parent-attempts.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/retry-batch-2026-10-28.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/phase1-reads-recovery-05.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/phase1-sdk-logic-recovery-05.jsonl",
+    "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/full-run/phase1-sdk-logic-recovery-05-error.json"
+  ],
+  "blockers": [
+    {
+      "type": "AUTHENTICATION_FAILED_BUDGET_ERROR",
+      "code": 403,
+      "message": "Failed to authenticate. API Error: 403 个人本月预算总额已用尽",
+      "observed_at_utc": "2026-10-28T08:10:17.912Z",
+      "request_id": null,
+      "sdk_session_id": "e08281f2-3162-4c63-ae6f-609d9a0ff02e",
+      "stage": "Independent card-brd-logic-critic SDK first request, before any Skill invocation or document Read",
+      "executor_stopped": true,
+      "evidence": "phase1-sdk-logic-recovery-05.jsonl:11",
+      "note": "This diagnostic is specific to the independent SDK path; it does not establish the current parent-model account budget state."
+    },
+    {
+      "type": "UNEXPECTED_SDK_MODEL",
+      "expected_inherited_model": "gpt-6.1-sol",
+      "sdk_init_reported_model": "GLM-5.3-joybuilder[1m]",
+      "actual_api_model_verified": false,
+      "user_authorized_model_change": false,
+      "evidence": "phase1-sdk-logic-recovery-05.jsonl:9-11"
+    }
+  ],
+  "previous_blockers": [
+    {"type": "RATE_LIMIT", "code": 429, "request_id": "1793110194299e9024d7966494d13897266d0bc752519", "stage": "Prior knowledge preparation recovery"},
+    {"type": "RATE_LIMIT", "code": 429, "request_id": "1793111150414ec446b37905644a4a714dce6a5d2b5f1", "stage": "Prior executor first request"},
+    {"type": "RATE_LIMIT", "code": 429, "request_id": "1793173658597f413451208f54895acdf2001560b96ad", "retry_batch_attempt": 1, "actual_api_model": "gpt-6.1-sol"},
+    {"type": "RATE_LIMIT", "code": 429, "request_id": "1793174622948d81f30c1bab84abaa4c3d4e87824a1b2", "retry_batch_attempt": 4, "actual_api_model": "gpt-6.1-sol"}
+  ],
+  "last_delegate": {
+    "agent_id": "afe6ed7cc9352673a",
+    "handler_status": "completed_with_blocked_report",
+    "workflow_complete": false,
+    "attempt": 5,
+    "independent_logic_skill_calls": [],
+    "independent_logic_read_manifest": [],
+    "independent_logic_report_generated": false
+  },
+  "remaining": [
+    "Read only the pending module requirement-dimension slices; retain already loaded knowledge.",
+    "Restore a valid authorized independent execution environment consistent with the selected model.",
+    "Complete independent logic, reality-gap, question-routing and scope-filter gates before new extract output.",
+    "Complete design, independent review, write-review, clean-context verification, delivery and delivery checks in order."
+  ],
+  "notes": [
+    "Skill loading and task-handler completion do not mean workflow gates passed.",
+    "No new extract/design/draft v2 or deliver final was generated; no failed stage was replaced by a handwritten business artifact.",
+    "The executor reported the nine existing input/meta/v1/answer/metric/manifest/review files matched their baselines; parent performs final structural and preservation validation separately.",
+    "The first, second and fourth dispatch parameters included an unauthorized opus override; observed API failures in attempts one and four still reported gpt-6.1-sol. This does not authorize any model change.",
+    "No native Zero child-session creation was reattempted and no directory authorization, configuration, code, knowledge base or permission settings were changed.",
+    "Already loaded neat-freak guidance is used for blocked-state reconciliation; no duplicate Skill invocation and no delivery cleanup pass.",
+    "No harvest, accept, complete, human approval, release, commit, push or external delivery event was recorded."
+  ]
+}

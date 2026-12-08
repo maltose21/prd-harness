@@ -1,0 +1,152 @@
+{
+  "jd-sep": {
+    "sha": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "files": [
+      {
+        "release_path": "jd-sep-dao/src/main/resources/mappers/ExchangeMapper.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-dao/src/main/resources/mappers/ExchangeMapper.xml",
+        "sha256": "e309ce089c697d4e0934bf700fe13448533398619dc07dc921eb7e72785a0696"
+      },
+      {
+        "release_path": "jd-sep-domain/src/main/java/com/jd/sep/domain/enums/ExchangeWareTypeEnum.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/enums/ExchangeWareTypeEnum.java",
+        "sha256": "6eb50b20b58c67c4e13ce48c40fb340f170e4cbb9439ec3ae40622b5178de2ee"
+      },
+      {
+        "release_path": "jd-sep-domain/src/main/java/com/jd/sep/domain/enums/TaskTypeEnum.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/enums/TaskTypeEnum.java",
+        "sha256": "95f3fa56e05e17f372f6fe026900c6e49e4383ccd5b5f6f4f7c59851d58870c2"
+      },
+      {
+        "release_path": "jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/service/impl/ExchangeWareStandardServiceImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/service/impl/ExchangeWareStandardServiceImpl.java",
+        "sha256": "417628419efb09919514562d22ba4c174e9d94f888fef17c18b8cb628a903d5b"
+      },
+      {
+        "release_path": "jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/checkmixpay/ExchangeCheckMixPayExtStandardHorzService.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/checkmixpay/ExchangeCheckMixPayExtStandardHorzService.java",
+        "sha256": "faa6a89a79943225795376719d7533018429d6e54bec6c738b289f7dca76eba2"
+      },
+      {
+        "release_path": "jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/createorder/ExchangeCreateOrderExtStandardHorzService.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/createorder/ExchangeCreateOrderExtStandardHorzService.java",
+        "sha256": "219018f4e70a6560c7cad15adf7090d4fd1e8e97e3c1ba52fe8282c689804aa1"
+      },
+      {
+        "release_path": "jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/CancelExchangeServiceImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/CancelExchangeServiceImpl.java",
+        "sha256": "c132940837c54b81710de56a5a6a26d86de8082f26c230cc266607488d57ea07"
+      },
+      {
+        "release_path": "jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/ExchangeServiceImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/ExchangeServiceImpl.java",
+        "sha256": "3b36d9fd36a8d3288889de976bb53a0062995e4498ace75d99406232d4311cab"
+      },
+      {
+        "release_path": "jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/JdErpExchangeTimeoutStrategy.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/JdErpExchangeTimeoutStrategy.java",
+        "sha256": "8164b62106dd90cbd0a3ea4a1d53516f6702b6c81ba697438bab15d38d8160ed"
+      },
+      {
+        "release_path": "jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/ExchangeTimeoutTaskHandler.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/ExchangeTimeoutTaskHandler.java",
+        "sha256": "f278f103c7b6e7338da81f36a138f0e429fb889bca778c5eea104f04ae72a790"
+      },
+      {
+        "release_path": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+        "sha256": "abe629d3c310db1f40c8b2f14a0da5434dcf67072be5f105d17328ff9edfc086"
+      },
+      {
+        "release_path": "jd-sep-web-client/src/main/resources/spring-config-jmq.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-client/src/main/resources/spring-config-jmq.xml",
+        "sha256": "9ceb55235948d1fe5e3491416e711ea68d5eb6f7c5bfc6493ee6929f1d1777a1"
+      },
+      {
+        "release_path": "jd-sep-web-man/src/main/resources/spring-config-jmq.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-man/src/main/resources/spring-config-jmq.xml",
+        "sha256": "f672a6b9df4188e3543ac3ffcb4abd31041c0d3ae607c41d18a29cf73c19d565"
+      },
+      {
+        "release_path": "jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/RightExpireConsumeHandler.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/RightExpireConsumeHandler.java",
+        "sha256": "1c8ad9053ba73c92e9e244691742cc16139c3c09518742c953683283f8422fb1"
+      },
+      {
+        "release_path": "jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/common/ErpOrderHandler.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/common/ErpOrderHandler.java",
+        "sha256": "d672ab1b7d079af9faaddf9cc951d39d2448651eafb0c4835399cefdc85ba6f2"
+      },
+      {
+        "release_path": "jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/task/TaskTypeEnum.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/task/TaskTypeEnum.java",
+        "sha256": "9b72715ce450ff1f3b3d8a1d56b967c42d42d262e0571b0ec66523c19f96a982"
+      },
+      {
+        "release_path": "jd-sep-web-mq/src/main/resources/spring-config-jmq.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-mq/src/main/resources/spring-config-jmq.xml",
+        "sha256": "de8f97844bdcf724c2358589efffa05d94a266fefddf36dd296c7d47f9667961"
+      },
+      {
+        "release_path": "jd-sep-web-soa/src/main/resources/spring-config-jmq.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-soa/src/main/resources/spring-config-jmq.xml",
+        "sha256": "a0f30d64117881ec8b23a9b5d900dba2733acd045f8ddfa1be85586de317f1fd"
+      },
+      {
+        "release_path": "jd-sep-web-worker/src/main/resources/spring-config-jmq.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/jd-sep/jd-sep-web-worker/src/main/resources/spring-config-jmq.xml",
+        "sha256": "967afdacb25be1d6c49c9d09030920d0996ca28644866b41e4816ed9122a8fc4"
+      }
+    ]
+  },
+  "fin-point-mall": {
+    "sha": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "files": [
+      {
+        "release_path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/submit/action/impl/CreateExchangeOrderActionImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/submit/action/impl/CreateExchangeOrderActionImpl.java",
+        "sha256": "d3c34be226003cb582020957a2e7406f7da2e18d5b3e32fcc2241d1954230a02"
+      },
+      {
+        "release_path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderUpdateService.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderUpdateService.java",
+        "sha256": "ed81f8f53ce17e90972112e9944f037d7d03d17f224b1fdb1d20611b28198719"
+      },
+      {
+        "release_path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/rights/handler/impl/ERPOrderHandlerImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/rights/handler/impl/ERPOrderHandlerImpl.java",
+        "sha256": "ab34d8c8193e747a1c06d9cb6fbca2bee2025b9a84e04e72e4f7c6b1ca3c0a45"
+      },
+      {
+        "release_path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/repository/impl/ExchangeOrderRepositoryImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/repository/impl/ExchangeOrderRepositoryImpl.java",
+        "sha256": "e13055ea24f770d7028c22954f76b3f59d284add1cd0a1de710250497a1782fa"
+      },
+      {
+        "release_path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderCancelGatewayImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderCancelGatewayImpl.java",
+        "sha256": "4a1708a11587307870f516b1e0152f486a3279695b0440b931c536dbabe22eb6"
+      },
+      {
+        "release_path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderCompleteGatewayImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderCompleteGatewayImpl.java",
+        "sha256": "39f788bd71e391dd0d4b5765babb30abae81a1f2c7a5937b2b47cb2264e7a5ae"
+      },
+      {
+        "release_path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+        "sha256": "663ea55807ef9a40cddc4bea16c562110f6393f613d1b16b82fb7307cc849c5b"
+      },
+      {
+        "release_path": "fin-pointmall-infra-impl/src/main/resources/com/jd/fin/pointmall/infra/exchange/mapper/FinExchangeOrderMapper.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-infra-impl/src/main/resources/com/jd/fin/pointmall/infra/exchange/mapper/FinExchangeOrderMapper.xml",
+        "sha256": "4286d1146bf761e06fa68462bc12fcf5c2b99bc3c07b969cee1561bf5466b228"
+      },
+      {
+        "release_path": "fin-pointmall-main/src/main/resources/spring-config-jmq.xml",
+        "snapshot": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-028-release-20261030.3g_dadas/fin-point-mall/fin-pointmall-main/src/main/resources/spring-config-jmq.xml",
+        "sha256": "1bd38f7d2ea698ab849e6a8c85b94ec8d072d8d6c6ae72169844ba9e677eef0f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 私有积分创建/编辑（G30 兑换比例 confirm 不回显）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G30</span>
+    <h1>私有积分创建/编辑 — 兑换比例裸输入，确认弹窗只说"是否创建"不回显数值</h1>
+    <span class="route">积分管理/私有积分 · integrationCreateOrEdit.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：纯 CSS 表单示意（表单 + 确认弹窗） -->
+    <div class="proto">
+      <div class="proto-label">页面原型（表单示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 创建积分 表单示意，非整页真图 · 聚焦「兑换比例」</span>
+        <div class="mock-title">创建积分 · 兑换比例</div>
+        <div class="mock-fld">
+          <label><span class="req">*</span>兑换比例</label>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input class="fld bad" style="flex:1;" value="100000" readonly>
+            <span style="font-size:12px; color:#606266; white-space:nowrap;">积分 = 1 元</span>
+          </div>
+          <div class="mock-hint">← 裸输入仅带后缀，无 :max、无量级校验，少填/多填个 0 也放行</div>
+        </div>
+        <span class="mock-cta">提交</span>
+        <!-- 确认弹窗示意：只问"是否创建"，不回显比例数值 -->
+        <div style="margin-top:16px; background:#fff; border:1px solid #e3e8ef; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,.1); padding:16px; position:relative;">
+          <div style="font-size:12.5px; font-weight:600; color:#1f2329; margin-bottom:6px;">提示</div>
+          <div style="font-size:12.5px; color:#4a5058;">是否确认创建积分？</div>
+          <div class="mock-hint">← 弹窗文案写死，<strong>不显示比例到底填了多少</strong> → 二次确认拦不住计价填错</div>
+          <div style="margin-top:12px; text-align:right;">
+            <span style="font-size:12px; color:#606266; border:1px solid #dcdfe6; border-radius:4px; padding:4px 14px; margin-right:8px;">取消</span>
+            <span style="font-size:12px; color:#fff; background:#3568ff; border-radius:4px; padding:5px 15px;">确定</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p><strong>兑换比例 <code>valuationMoney</code> / <code>valuationScore</code></strong>：裸 <code>&lt;el-input&gt;</code>（仅带"积分"/"元"后缀），<strong>无 <code>:max</code>、无量级校验</strong>，是积分计价的核心资金参数。<span class="loc">integrationCreateOrEdit.vue:45-52</span></p>
+        <ul>
+          <li><strong>确认弹窗不回显（P3）：</strong>提交走 <code>submit</code> → <code>$confirm</code>，但文案写死 <code>是否确认创建积分？</code>/<code>是否确认修改积分？</code>，<strong>不显示比例到底填了多少</strong>。<span class="loc">integrationCreateOrEdit.vue:296</span></li>
+          <li>确认页看不到关键数值，二次确认拦不住计价填错。</li>
+        </ul>
+        <span class="impact">兑换比例填错量级（如少个 0）→ 确认弹窗只问"是否确认创建积分"看不出异常 → 积分计价错乱，资损</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>① 比例字段改 <code>el-input-number</code>（带小数）+ rules 加 <code>type:'number'</code>；② <strong>把 <code>$confirm</code> 文案改成回显比例数值</strong>，让人在确认时核对。带小数范式照抄 <code>MoneySetDialog/index.vue:37-47</code>。</p>
+        <div class="fix-box">
+          <div class="std">✓ 标杆写法（本仓已存在，直接复用）</div>
+<pre><span class="c">&lt;!-- 兑换比例：正数，最多2位小数 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"form.valuationMoney"</span>
+  <span class="k">:min</span>=<span class="v">"0.01"</span> <span class="k">:max</span>=<span class="v">"999999"</span> <span class="k">:precision</span>=<span class="v">"2"</span>
+  <span class="k">:step</span>=<span class="v">"1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+
+<span class="c">&lt;!-- $confirm 回显比例数值，不再是空洞的"是否创建" --&gt;</span>
+this.$confirm(
+  `兑换比例：${form.valuationMoney} 积分 = 1 元，确认${isEdit?'修改':'创建'}？`,
+  '', { confirmButtonText:<span class="v">'继续'</span>, cancelButtonText:<span class="v">'取消'</span> }
+).then(() =&gt; { <span class="c">/* 原提交逻辑 */</span> })</pre>
+        </div>
+        <p style="margin-top:12px;">关键：跟 G24 一个病——有二次确认但不回显数值 = 白确认。资金参数确认页必须把比例摆出来给人复核。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

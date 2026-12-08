@@ -1,0 +1,673 @@
+[
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/prd-writing-contract.md",
+    "locations": [
+      "全文；唯一正文、验收",
+      "全文",
+      "全文；唯一正文、验收、语义复述"
+    ],
+    "findings": [
+      "三章、一个字段/规则表、语义去重",
+      "唯一正文、验收增量、保留异常/兼容，不按篇幅判质量",
+      "当前方法约定；最先读取。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:149",
+      "draft/v4.reasoning.md:161",
+      "draft/review-report-v3.md:214",
+      "主会话1731直接Read",
+      "主会话2369直接Read"
+    ],
+    "alias": "知识01",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/templates/prd-draft-template.md",
+    "locations": [
+      "1—269；return-fields、蓝图、reasoning schema",
+      "1—269；return-fields、蓝图、reasoning schema"
+    ],
+    "findings": [
+      "正文与推理分开，FP-3.1对齐",
+      "三章单功能，架构/分析放reasoning"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:151",
+      "draft/v4.reasoning.md:163"
+    ],
+    "alias": "知识02",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/templates/prd-domain-blocks.md",
+    "locations": [
+      "全文；触发适用性"
+    ],
+    "findings": [
+      "不强套库存/写操作/权限结构块"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:152"
+    ],
+    "alias": "知识03",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/prd-standard.md",
+    "locations": [
+      "全文；L0/L1、return-fields、来源",
+      "全文；return-fields、L0—L2、可开工度"
+    ],
+    "findings": [
+      "不凭标题数量判完整，不虚标审核通过",
+      "当前质量判据。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:153",
+      "draft/review-report-v3.md:215"
+    ],
+    "alias": "知识04",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/source-annotation-standard.md",
+    "locations": [
+      "全文；draft来源、新鲜度、强事实词",
+      "沿用v3来源/代拍分级；本轮不新增“已确认”"
+    ],
+    "findings": [
+      "原材料/源码/拟定规则分离",
+      "本轮自报读取；影响未逐项说明"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:154",
+      "draft/v4.reasoning.md:239"
+    ],
+    "alias": "知识05",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/business-language-guide.md",
+    "locations": [
+      "全文；业务语言",
+      "沿用v3业务语言约定；代码标识只进本文"
+    ],
+    "findings": [
+      "代码标识只进本文证据区",
+      "本轮自报读取；影响未逐项说明"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:155",
+      "draft/v4.reasoning.md:238"
+    ],
+    "alias": "知识06",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/_meta/kb-status.md",
+    "locations": [
+      "全文；TTL到期、汇总/明细",
+      "全文",
+      "状态表至应用文件清单；TTL检索"
+    ],
+    "findings": [
+      "新鲜度告警如下，不单凭更新时间采信",
+      "架构TTL到期及模块/索引汇总明细冲突",
+      "实际新鲜度告警及汇总／明细冲突依据。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:156",
+      "draft/v4.reasoning.md:165",
+      "draft/review-report-v3.md:230"
+    ],
+    "alias": "知识07",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/system-overview.md",
+    "locations": [
+      "全文；活动商品、商户/店铺",
+      "1—155",
+      "前155行；系统、活动商品、主数据"
+    ],
+    "findings": [
+      "系统边界导航，过期不当现状证据",
+      "活动商品、商户/店铺及系统边界导航；过期不当当前入口证据",
+      "TTL到期，仅补边界导航，不改独立判定。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:157",
+      "draft/v4.reasoning.md:167",
+      "draft/review-report-v3.md:231",
+      "主会话1868直接Read"
+    ],
+    "alias": "知识08",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/learned-rules.md",
+    "locations": [
+      "全文；LR-001—004",
+      "沿用v3 LR-001—004；weak，不移植交易失败到商品查询",
+      "全文；LR-001—004"
+    ],
+    "findings": [
+      "交易规则不能套为商品查询异常",
+      "本轮自报读取；影响未逐项说明",
+      "weak；核关联触发，不移植交易异常。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:158",
+      "draft/v4.reasoning.md:234",
+      "draft/review-report-v3.md:223",
+      "主会话1870直接Read"
+    ],
+    "alias": "知识09",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/constitution.md",
+    "locations": [
+      "全文；C1—C4",
+      "全文C1—C4",
+      "全文；C1—C4"
+    ],
+    "findings": [
+      "本期不更改交易硬约束",
+      "无新增兑换写、库存写或取消，不改交易硬约束",
+      "不过期标准；本期不变更其交易动作。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:159",
+      "draft/v4.reasoning.md:166",
+      "draft/review-report-v3.md:220",
+      "主会话1871直接Read"
+    ],
+    "alias": "知识10",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/business-rules.md",
+    "locations": [
+      "全文；兑换/商品",
+      "沿用v3兑换/商品边界；本轮不新增交易规则",
+      "全文及关键词检索；活动、商品、兑换"
+    ],
+    "findings": [
+      "不从原交易规则衍生本方新增交易",
+      "本轮自报读取；影响未逐项说明",
+      "既有交易规则，不扩成本期功能。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:160",
+      "draft/v4.reasoning.md:235",
+      "draft/review-report-v3.md:224",
+      "主会话1872直接Read"
+    ],
+    "alias": "知识11",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/glossary.md",
+    "locations": [
+      "全文；活动商品、部署/仓库、商铺",
+      "沿用v3活动商品/商户/仓库与部署区分",
+      "全文；活动商品、商铺、仓库／部署"
+    ],
+    "findings": [
+      "活动商品≠SKU，仓库≠部署单元",
+      "本轮自报读取；影响未逐项说明",
+      "用于术语边界。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:161",
+      "draft/v4.reasoning.md:236",
+      "draft/review-report-v3.md:222",
+      "主会话1931直接Read"
+    ],
+    "alias": "知识12",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/product-scope.md",
+    "locations": [
+      "全文；不做范围",
+      "沿用v3不做范围；AI推断不作当前用户确认",
+      "全文；不做范围"
+    ],
+    "findings": [
+      "外部系统不扩写；AI推断条目不作事实",
+      "本轮自报读取；影响未逐项说明",
+      "AI推断不当确认事实。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:162",
+      "draft/v4.reasoning.md:237",
+      "draft/review-report-v3.md:221",
+      "主会话1869直接Read"
+    ],
+    "alias": "知识13",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/applications/ware-stock/knowledge/responsibilities.md",
+    "locations": [
+      "全文；主数据、消费查询",
+      "全文；模块概述/系统归属",
+      "全文；管理主数据、消费查询"
+    ],
+    "findings": [
+      "归属导航",
+      "主数据与只读消费边界；来源不等于本期新增归属",
+      "同上；区分来源与功能归属。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:163",
+      "draft/v4.reasoning.md:168",
+      "draft/review-report-v3.md:226",
+      "主会话1933直接Read"
+    ],
+    "alias": "知识14",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/applications/ware-stock/knowledge/business-rules.md",
+    "locations": [
+      "1—119；只读、活动商品、伊藤",
+      "1—119",
+      "全文；商品、人群、缓存、伊藤、批量"
+    ],
+    "findings": [
+      "本期库存不变；后文未通读",
+      "商品/活动边界、只读关系及特殊路径；不引入库存/批量写规则",
+      "汇总更新2026-11-03；明细TTL冲突下只作导航，关键事实另取源码。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:164",
+      "draft/v4.reasoning.md:170",
+      "draft/review-report-v3.md:225",
+      "主会话1934直接Read"
+    ],
+    "alias": "知识15",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/applications/ware-stock/knowledge/common-risks.md",
+    "locations": [
+      "全文；缓存、外部库存、动态配置",
+      "全文",
+      "全文；历史坑、缓存、分片、归还"
+    ],
+    "findings": [
+      "不假设实时一致或全量无影响",
+      "不假设实时一致、动态配置或伊藤全量影响已核",
+      "2026-06-26旧知识；不假设缓存强一致。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:165",
+      "draft/v4.reasoning.md:169",
+      "draft/review-report-v3.md:227",
+      "主会话1935直接Read"
+    ],
+    "alias": "知识16",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/requirement-judgment-cases.md",
+    "locations": [
+      "全文索引；职责/展示"
+    ],
+    "findings": [
+      "方案与目标分开，不展开未命中案例卡"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:166",
+      "主会话1962直接Read"
+    ],
+    "alias": "知识17",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/requirement-analysis-spines.md",
+    "locations": [
+      "全文；数据源、越界、集合化"
+    ],
+    "findings": [
+      "数据源/越界命中；无集合化写"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:167",
+      "主会话1960直接Read"
+    ],
+    "alias": "知识18",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/requirement-type-spines.md",
+    "locations": [
+      "全文；DISPLAY、§四A级",
+      "108—120、188—205；另检索标题/展示锚点",
+      "全文；DISPLAY、overlay、§四"
+    ],
+    "findings": [
+      "主类型及锚点单一来源",
+      "展示聚合判型，A级锚点只取§四对应行，不自评达到A级",
+      "类型及A级公式单一来源。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:168",
+      "draft/v4.reasoning.md:173",
+      "draft/review-report-v3.md:216",
+      "主会话1959直接Read"
+    ],
+    "alias": "知识19",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/factor-index.md",
+    "locations": [
+      "全文；高频/概念触发",
+      "69—93；另检索目录/展示行"
+    ],
+    "findings": [
+      "先适用后加载，不扫全部详解",
+      "M10/DISP高频，TR和协同概念触发"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:169",
+      "draft/v4.reasoning.md:174",
+      "主会话1961直接Read"
+    ],
+    "alias": "知识20",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/gap-judgment.md",
+    "locations": [
+      "全文；复用/字段扩展"
+    ],
+    "findings": [
+      "不造新实体或交易模型"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:170",
+      "主会话1932直接Read"
+    ],
+    "alias": "知识21",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/requirements-dimensions.md",
+    "locations": [
+      "全文；关系、触发、异常"
+    ],
+    "findings": [
+      "输入充分性适用扫描"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:171",
+      "主会话1963直接Read"
+    ],
+    "alias": "知识22",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/requirements-dimensions-domain.md",
+    "locations": [
+      "全文；类型、架构"
+    ],
+    "findings": [
+      "商品范围与架构分别判断"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:172",
+      "主会话1964直接Read"
+    ],
+    "alias": "知识23",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/thinking-factors-generic.md",
+    "locations": [
+      "148—194、232—256；TR/E/DISP",
+      "148—194、232—256；另检索目录/展示行"
+    ],
+    "findings": [
+      "透传、缺值、异常、新鲜度",
+      "透传缺值、异常影响范围及新鲜度；不新增页面策略"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:173",
+      "draft/v4.reasoning.md:175"
+    ],
+    "alias": "知识24",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/thinking-factors.md",
+    "locations": [
+      "48—77；E8/E9"
+    ],
+    "findings": [
+      "判适用，不新增错误码/文案加工"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:174"
+    ],
+    "alias": "知识25",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/thinking-patterns-framework.md",
+    "locations": [
+      "191—274；M9—M14"
+    ],
+    "findings": [
+      "职责、来源、依赖和就地不确定"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:175"
+    ],
+    "alias": "知识26",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/common/knowledge/backend-logic-checklists.md",
+    "locations": [
+      "全文；五形态触发、诚实不建",
+      "沿用v3五形态适用性扫描，不重新通读、不强套批任务/外部写骨架",
+      "全文；五形态触发、诚实不建"
+    ],
+    "findings": [
+      "return-fields不套外部写/批处理",
+      "本轮自报读取；影响未逐项说明",
+      "判适用性，不机械套后端形态。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:176",
+      "draft/v4.reasoning.md:233",
+      "draft/review-report-v3.md:217",
+      "主会话1995直接Read"
+    ],
+    "alias": "知识27",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/thinking-model-checklist.md",
+    "locations": [
+      "78—84；展示聚合",
+      "展示聚合等级表；相关标题检索"
+    ],
+    "findings": [
+      "返回来源与失败语义核对",
+      "辅助复核，不替代已锁定D7-A。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:177",
+      "draft/review-report-v3.md:218"
+    ],
+    "alias": "知识28",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/thinking-model-grading.md",
+    "locations": [
+      "71—103、153—160；M9—M14/DISP",
+      "M9—M14、DISP展示治理；相关标题检索"
+    ],
+    "findings": [
+      "不把未闭合失败形式虚标完整",
+      "辅助判据；多源降级按实际触发。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:178",
+      "draft/review-report-v3.md:219"
+    ],
+    "alias": "知识29",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/writer-step-checklist.md",
+    "locations": [
+      "全文；Step/G1—G9",
+      "全文；Step/G1—G9"
+    ],
+    "findings": [
+      "交稿前构造检查",
+      "失败结果职责、架构与现状声明分开"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:179",
+      "draft/v4.reasoning.md:164"
+    ],
+    "alias": "知识30",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/overview.md",
+    "locations": [
+      "8—42；部署/仓库"
+    ],
+    "findings": [
+      "架构导航，不定商超入口"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:180"
+    ],
+    "alias": "知识31",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/capability-map.md",
+    "locations": [
+      "50—60；商品/活动/库存",
+      "1—65，尤其§二",
+      "图例、部署及商品／活动／库存章节；归属关键词检索"
+    ],
+    "findings": [
+      "配置主数据/消费方导航",
+      "soa及商品主数据架构导航；TTL到期须用release补证",
+      "TTL到期，仅导航。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:181",
+      "draft/v4.reasoning.md:171",
+      "draft/review-report-v3.md:228"
+    ],
+    "alias": "知识32",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/cross-calls.md",
+    "locations": [
+      "65—81；只读获取",
+      "65—81，§3",
+      "前175行及商品／调用关系检索"
+    ],
+    "findings": [
+      "不把导航当新同步方案",
+      "既有只读获取关系，不新增跨仓同步",
+      "TTL到期，仅导航；不证明商超实际入口。"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:182",
+      "draft/v4.reasoning.md:172",
+      "draft/review-report-v3.md:229"
+    ],
+    "alias": "知识33",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/migration-status.md",
+    "locations": [
+      "7—45；主数据权威",
+      "沿用v3已读7—45，仅导航；新增规划以本轮A4补证，不新增迁移"
+    ],
+    "findings": [
+      "本期不迁移",
+      "本轮自报读取；影响未逐项说明"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:183",
+      "draft/v4.reasoning.md:232"
+    ],
+    "alias": "知识34",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/capability-graph.yaml",
+    "locations": [
+      "893—915、942—1253；user-permission/indexes/disambiguation"
+    ],
+    "findings": [
+      "合并节点不证明六字段查询贯通"
+    ],
+    "sources": [
+      "draft/v3.reasoning.md:184"
+    ],
+    "alias": "知识35",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/code-context/index.md",
+    "locations": [
+      "grep命中两仓release基线"
+    ],
+    "findings": [
+      "索引存在TTL冲突；基线另以本地Git核对。"
+    ],
+    "sources": [
+      "draft/review-report-v3.md:233"
+    ],
+    "alias": "知识36",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/domains/finance/knowledge/architecture/code-context/jd-sep.md",
+    "locations": [
+      "商品／人群关键词检索，命中新增消费方条目"
+    ],
+    "findings": [
+      "仅导航，未声称整份已读。"
+    ],
+    "sources": [
+      "draft/review-report-v3.md:234"
+    ],
+    "alias": "知识37",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  },
+  {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/applications/exchange/knowledge/common-risks.md",
+    "locations": [
+      "全文件通读（主流程请求；未分节）"
+    ],
+    "findings": [
+      "风险与不变范围参考；非新增功能"
+    ],
+    "sources": [
+      "主会话1994直接Read"
+    ],
+    "alias": "知识38",
+    "query": "未留痕（主题词存在，但未逐文件记录独立检索命令）"
+  }
+]

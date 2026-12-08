@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T10:11:42+08:00",
+  "event_count": 68,
+  "cards": {
+    "SEP-RULE-001": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-002": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-003": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-004": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-005": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-006": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-007": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-008": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-009": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-010": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-011": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-012": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-013": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-014": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-015": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-016": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-017": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-018": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-019": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-020": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-021": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-022": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-023": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-024": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-025": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-026": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-027": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-028": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-029": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-030": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-031": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-032": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-033": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-034": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-035": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-036": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-037": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-038": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-039": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-040": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-041": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-042": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-043": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-044": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-RULE-045": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-001": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-002": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-003": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-004": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-005": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-006": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-007": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-008": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-009": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-010": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-011": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-012": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-013": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-014": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-INT-015": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-001": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-002": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-003": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-004": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-005": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-006": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-007": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "SEP-OQ-008": {
+      "events": 1,
+      "priority_score": 50
+    }
+  },
+  "note": "分数仅用于修复优先级，不是知识质量或考核指标"
+}

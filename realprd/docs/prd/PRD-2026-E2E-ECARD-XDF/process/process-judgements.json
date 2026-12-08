@@ -1,0 +1,231 @@
+{
+  "prd_id": "PRD-2026-E2E-ECARD-XDF",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/prd-process-analyzer-snapshots-a1m7gwmu/1-21519e75-cf9c-4bd1-9b1c-f18c005137f4/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl",
+      "sha256": "920d851934a2f333b1376dcc1ed04b8c7780c72760e1f8ce766818cd5abc9962"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1386,
+          1386
+        ]
+      },
+      "quote": "主 prd 就一定是对的吗？ 你可以问我的！ 这次预占说的是新后返权益的预占，这个是结算中台做。"
+    },
+    {
+      "id": "E2",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1134,
+          1134
+        ]
+      },
+      "quote": "写的太啰嗦了，那些事卡中台有做的？即买即用改不改？结算流程改不改？你要知道有几次调用，看看到底咋样。"
+    },
+    {
+      "id": "E3",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1459,
+          1459
+        ]
+      },
+      "quote": "“那「查卡接口加入参（场景标识/mid/卡种）」这条，也是透传吗？还是线上查卡接口现在就没有这几个入参、这次才要加？” 为什么要问我？"
+    },
+    {
+      "id": "E4",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1411,
+          1411
+        ]
+      },
+      "quote": "卡权益路由（落地页路由 + 查卡接口加入参） 为什么要写，和线上比有什么区别"
+    },
+    {
+      "id": "E5",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1558,
+          1558
+        ]
+      },
+      "quote": "说明即买即用不需要改，按没有激励的 默认档位计算。"
+    },
+    {
+      "id": "E6",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          771,
+          771
+        ]
+      },
+      "quote": "我要的不是这种流程图，是主 prd 里的交互"
+    },
+    {
+      "id": "E7",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          709,
+          709
+        ]
+      },
+      "quote": "打不开啊，给我一个可点的链接"
+    }
+  ],
+  "judgements": [
+    {
+      "id": "P1",
+      "kind": "wrong_decision",
+      "prior_state": "incorrect",
+      "evidence": "AI 盲信主 PRD，明知「即买即用预占」与代码矛盾仍写进卡中台 PRD，未质疑也未问人",
+      "evidence_refs": [
+        "E1"
+      ],
+      "before_evidence_refs": [
+        "E1"
+      ],
+      "after_evidence_refs": [
+        "E1"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E1 用户明确主 PRD 不是绝对权威、预占是结算中台做，证明 AI 此前把预占当卡中台动作是错误定性",
+        "binding": "b7ee42cb6f2bdf1e6b78a69da275709e203d96d88173033b06cda24dae7892a6"
+      }
+    },
+    {
+      "id": "P2",
+      "kind": "wrong_decision",
+      "prior_state": "incorrect",
+      "evidence": "AI 把结算中台的并行预占编排、回滚、快照越界写进卡中台 PRD",
+      "evidence_refs": [
+        "E2"
+      ],
+      "before_evidence_refs": [
+        "E2"
+      ],
+      "after_evidence_refs": [
+        "E2"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E2 用户质问哪些是卡中台做的、即买即用改不改、结算改不改，证明 AI 越界写入了结算职责",
+        "binding": "585b8ab3dd8b4e1c40f52cb7a4a8df2cbb25508cf9b28e213247963495e9f596"
+      }
+    },
+    {
+      "id": "P3",
+      "kind": "should_not_ask",
+      "prior_state": "incorrect",
+      "evidence": "AI 反问用户查卡接口入参是透传还是新增，而这是代码能查证的",
+      "evidence_refs": [
+        "E3"
+      ],
+      "before_evidence_refs": [
+        "E3"
+      ],
+      "after_evidence_refs": [
+        "E3"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E3 用户反问「为什么要问我」，证明该问题代码可答，不该问人",
+        "binding": "25613fcaf2cc97700599cce920a36b9a1206fe22b406abed68af6e3aabe51302"
+      }
+    },
+    {
+      "id": "P4",
+      "kind": "wrong_decision",
+      "prior_state": "incorrect",
+      "evidence": "AI 把明细页类型标签、落地页路由、查卡接口入参都写成卡中台新增/修改，实际是透传/复用",
+      "evidence_refs": [
+        "E4"
+      ],
+      "before_evidence_refs": [
+        "E4"
+      ],
+      "after_evidence_refs": [
+        "E4"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E4 用户要求区分真改与透传复用、和线上比，证明 AI 把透传/复用误判为新增",
+        "binding": "8b7b8428c9440c0aba5af508b96b9d81d6bad84169fac5724871183c9b407cc3"
+      }
+    },
+    {
+      "id": "P5",
+      "kind": "ai_expression_corrected",
+      "prior_state": "correct_but_not_presented",
+      "evidence": "AI 写选中刷新逻辑没讲清为何结算直接调激励，且漏写即买即用不改",
+      "evidence_refs": [
+        "E5"
+      ],
+      "before_evidence_refs": [
+        "E5"
+      ],
+      "after_evidence_refs": [
+        "E5"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E5 用户说看不懂选中刷新 + 要求补即买即用不改，属表达失配纠正",
+        "binding": "541e171d4c12f49222ec093ba9e267b326125dd1501fc36dba3bdaa8444adf44"
+      }
+    },
+    {
+      "id": "P6",
+      "kind": "wrong_decision",
+      "prior_state": "incorrect",
+      "evidence": "AI 用 mermaid 自绘流程图冒充主 PRD 真实原型图",
+      "evidence_refs": [
+        "E6"
+      ],
+      "before_evidence_refs": [
+        "E6"
+      ],
+      "after_evidence_refs": [
+        "E6"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E6 用户明确要主 PRD 交互原图，不是 AI 自绘流程图",
+        "binding": "09abf2cf861369deb9c0d8d79d63a049595df03e2102e8640a2946a16a239a38"
+      }
+    },
+    {
+      "id": "P7",
+      "kind": "env_failure",
+      "prior_state": "incorrect",
+      "evidence": "图片获取 401、JoySpace 写凭据未配置等环境故障，拖慢交付",
+      "evidence_refs": [
+        "E7"
+      ],
+      "before_evidence_refs": [
+        "E7"
+      ],
+      "after_evidence_refs": [
+        "E7"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E7 用户要可点链接，而图片/发布链路的环境障碍（401、无写凭据）非 AI 可控",
+        "binding": "58c7735c75f2d6fa91da106f51d29996a31319202228c282cb03e000b770987f"
+      }
+    }
+  ]
+}

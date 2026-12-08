@@ -1,0 +1,76 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-015-miaosong-xml-jdbean",
+  "pricing": "incremental",
+  "total_deduction": 14.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 2,
+      "raw": 9.0,
+      "applied": 9.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "E1",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "round4 line741 “多余了”：初版把卡中台/E卡等他方范围写进本方范围，主PRD已明确京豆不负责卡中台(归因①输入有答案没接住)",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "E4",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round8 line1174 “有一点绕”：识别条件/位置/范围混写，内容对但表达绕，被PM纠",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": false
+    },
+    {
+      "id": "E5",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "round9 line1304 “这段有些看不懂”：字段/列表/关联节点混排，被PM纠后按商品记录重组",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": [
+    {
+      "id": "E2",
+      "kind": "wrong_decision",
+      "mapped_to": "CP1",
+      "evidence": "round5 line760 用户追问识别条件才补：主PRD:37已有checkOutTags=zyO2OSingle，初版漏纳入(归因①输入有)"
+    },
+    {
+      "id": "E3",
+      "kind": "wrong_decision",
+      "mapped_to": "CP3",
+      "evidence": "round6 line926 用户追问取数节点才补：主PRD:559已有stockDomainSnapshotData.vendorSkuList，初版只写“扩展信息”(归因①输入有)"
+    },
+    {
+      "id": "E6",
+      "kind": "wrong_decision",
+      "mapped_to": "CP4",
+      "evidence": "round18 line2500 用户代码实锤：计费消息用venderId无shopId，AI之前未查准本地OrderJpeasMqWorkServiceImpl的venderId证据(归因②代码有没查到)"
+    }
+  ]
+}

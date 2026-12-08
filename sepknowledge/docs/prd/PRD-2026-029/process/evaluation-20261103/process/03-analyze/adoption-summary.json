@@ -1,0 +1,256 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-10-24",
+  "excluded_non_content_count": 3,
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v3.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+  "comparison_scale": {
+    "initial_units": 29,
+    "final_units": 39,
+    "initial_bytes": 6342,
+    "final_bytes": 3839,
+    "unit_count_ratio": 1.3448,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.1034,
+  "语义采纳率": 0.931,
+  "总单元": 29,
+  "逐字保留": 3,
+  "语义保留": 24,
+  "改写": 2,
+  "删掉": 0,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 汪贝抵钱：商品查询下发人群信息",
+      "status": "逐字保留",
+      "final_location": "终版第1行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "PRD-2026-029｜v3｜2026-11-03｜待评审",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版第3行保留编号、日期和待评审状态，仅v3改为v4阅读版；没有实质业务变更。",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "## 1. 背景与本期改动",
+      "status": "逐字保留",
+      "final_location": "终版第5行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "商超需要获取活动商品的人群配置信息。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版第7行：商超需要获取活动商品人群配置信息；终版第7行加汪贝抵钱场景，原义保留。",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "本期由积分中台补齐商品查询返回内容，供商超使用；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版第7行仍由积分中台补齐商品查询返回供商超使用，合并背景句，主体与职责未变。",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "不新增角标配置、人群匹配或前台展示功能。",
+      "status": "逐字保留",
+      "final_location": "终版第7行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "## 3. 字段与返回规则",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版第9行仍为字段与返回规则，章节3改为2是编号修复，不是业务变化。",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "### 3.1 随活动商品下发人群信息",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版第11行小节2.1随活动商品返回人群信息，与下发同义，编号同步修复。",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "| 编号 | 字段或规则 | 业务含义及来源 | 返回条件、结果与边界 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版四列表头改为终版第15行两列；业务含义与返回要求仍由字段表和其下状态规则承载，来源概括在第13行。表形变化不算业务删除。",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "| R01 | 商品关联 | 使用查询已有的商户、活动、活动商品关联信息。[from:jd-sep代码推断·C4] [ref:…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版R01全行对比终版第13行：商户、活动、活动商品关联和同SKU不同活动不串用均保留，删来源标签。",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "| F1 | 人群限制启用状态 | 取该活动商品的独立人群限制开关。[from:jd-sep代码·C1] | 明确返回开启或关…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版F1全行对比终版第17行与第13行：既有独立开关、明确启停、不能由空包推定、不代表实时资格均保留。",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "| F2 | 人群包ID集合 | 取该活动商品已保存的包ID，多包用英文逗号分隔。[from:jd-sep代码·C1/C2] …",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版F2全行对比终版第18、26—28行：既有包ID、英文逗号、全量不按5包裁剪、正常/异常区分均保留；仅删除代拍和出处标记。",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "| F3 | 兑换限制类型 | 取已配置的限制类型。[from:jd-sep代码·C1] | 本期只下发人群包限制，不开放预留…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版F3全行对比终版第19行：只下发既有人群包限制、不开放预留其他类型，原义保留。",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "| F4 | 人群限制方向 | 取已配置的“仅人群包可兑换”或“人群包用户不可兑换”。[from:jd-sep代码·C1；fi…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版F4全行对比终版第20行：两种相反方向原样返回，不能将人群包用户不可兑换当关闭。",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "| F5 | 不可兑标题 | 取该活动商品既有的不可兑标题。[from:jd-sep代码·C1] [ref:慧记13:23—1…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版F5全行对比终版第21行：既有不可兑标题原样返回，不改写拼接。",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "| F6 | 不可兑描述 | 取该活动商品既有的不可兑描述。[from:jd-sep代码·C1] [ref:慧记13:23—1…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版F6全行对比终版第22行：既有不可兑描述与标题分别返回，不合并。",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "| R02 | 共同状态与空值 | 启用状态与五项配置分别读取；原兑换检查关闭时跳过人群限制。[from:jd-sep代码·C…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版R02全行对比终版第26、27、31行：开启完整返回、关闭旧包不生效、空值表示待双方核定均保留；原兑换检查依据移出，不是新增业务规则被删。",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "| R03 | 启用但配置异常 | 原配置校验可识别缺失、不完整或不可识别内容；它不证明商品查询的失败形式。[from:jd-…",
+      "status": "改写",
+      "final_location": null,
+      "note": "完整核对初版第23行和终版第28、31行：异常可识别与不得假关闭均保留，但失败业务范围已实质收敛。",
+      "difference": "初版将单商品或整次查询失败交双方研发选择；终版明确只该活动商品的人群信息异常，其他人群信息及所有原字段保留，不移除商品、不改总数/排序/分页、不导致整次原查询失败，并保留原查询自身失败。只有异常承载格式待核。"
+    },
+    {
+      "id": "U019",
+      "snippet": "| R04 | 配置联调前置 | 会议曾提出汪贝需要使用既有人群配置能力，不代表当前已就绪。[ref:慧记24:41—25:3…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版R04全行对比终版第31行：既有配置能力与就绪由商超业务及中台运营确认，未就绪不能验收；不新增配置/白名单方案被背景第7行职责与既有配置第13行承接。",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "| R05 | 配置更新后的返回时效 | 已取得的商品读取代码存在缓存与回源路径，但尚未取得商超实际查询入口。[from:jd…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版R05全行对比终版第31行：实际入口、返回更新时效、起算点、观察方式待研发核定，不承诺立即可见或固定时间；缓存/回源来源分析移出。",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "| R06 | 兼容与不变范围 | 本期为返回内容增量，原兑换继续复用既有检查。[from:用户职责纠偏；本期scope-v2…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版R06全行对比终版第29行：原字段、筛选、排序、分页、配置保存、兑换检查、库存不变，旧调用方可继续查询。",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "## 4. 可执行验收",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版第28行可执行验收改为终版第33行验收，仍承载可测条件与结果，编号修复无业务变化。",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "| 编号/对应规则 | 测试条件与动作 | 可观察结果 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版三列验收表头改成终版第35行两列，测试条件、动作和可观察结果保留；删除内部编号不是业务变化。",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "| AC1｜F1—F6、R04 | 准备已成功保存的开启配置：六个不同且合法的人群包ID，标题“标题甲”、描述“描述乙”；从双…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版AC1全行对比终版第37行：成功保存开启配置、六个合法包、标题甲/描述乙、核定入口、与保存逐项一致及全六包英文逗号均保留。",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "| AC2｜R01、F4—F6 | 同SKU绑定两个不同活动：甲为“仅人群包可兑换”，乙为“人群包用户不可兑换”，使用不同包I…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版AC2全行对比终版第38行：同SKU两个活动、不同包和两文案、相反方向及两个开关开启、不串用均保留。",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "| AC3｜F1、R02 | 分别查询“关闭且残留旧包/文案”和“关闭且无包”的活动商品；空值表示已由双方核定。 | 两者均可…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版AC3全行对比终版第39行：关闭残留旧配置与关闭无包两场景、明确关闭、不生效、五项按核定空值表示均保留。",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "| AC4｜R03 | 构造开启但缺失配置的测试数据，再逐项缺失五项之一；一次查询同时包含合法商品与异常商品，按双方已核定失败…",
+      "status": "改写",
+      "final_location": null,
+      "note": "完整核对初版第35行和终版第40行：测试从未定粒度改成明确局部隔离断言，不是单纯压缩。",
+      "difference": "初版预期单品/整次结果按双方待核口径；终版要求异常商品保留、人群信息异常可识别，其他商品及原字段/总数/顺序/分页不变，并新增原查询自身失败对照。"
+    },
+    {
+      "id": "U028",
+      "snippet": "| AC5｜R06 | 原调用方忽略新增信息，对同一批商品比较改动前后查询；共享活动商品路径覆盖伊藤，并回归原配置保存与兑换检…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版AC5全行对比终版第41行：旧调用方忽略新信息、前后回归、共享路径含伊藤、配置/检查/库存不变，未全量回归不能宣布伊藤全量无影响均保留。",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "| AC6｜R05 | 双方先确定更新时效、起算点及观察方式；修改包ID、方向、标题和描述后，从核定入口持续查询并记录保存/返…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "初版AC6全行对比终版第31、42行：双方先定时效/起算点/观察法，改包ID/方向/两文案并记录保存查询时间，限内新值、超界旧值验收失败均保留。",
+      "difference": ""
+    }
+  ]
+}

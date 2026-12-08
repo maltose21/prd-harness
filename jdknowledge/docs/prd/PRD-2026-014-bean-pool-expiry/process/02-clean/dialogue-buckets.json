@@ -1,0 +1,10 @@
+{
+  "prd_id": "PRD-2026-014-bean-pool-expiry",
+  "rounds": [
+    {"round": 2, "bucket": "correction", "summary": "用户更正任务意图：这是需求，要用jdknowledge生成PRD，而不是只核实接口字段", "evidence": "01-collect/safe-message-projection.jsonl:2；用户原话‘这个是需求，我要生成 prd，你可以使用 jdknowledge 这个项目跑一遍’；01-collect/api-demand-user-candidates.json"},
+    {"round": 3, "bucket": "other", "summary": "用户主动补充普通豆有效期允许查不到；不是AI问答，不算纠错", "evidence": "01-collect/safe-message-projection.jsonl:3；input/request.md:13-14；用户原话‘另外普通豆可以查不到’"}
+  ],
+  "excluded": [
+    {"round": 1, "reason": "首次需求输入，不计互动回合；其时间仍用于生成范围的日历跨度"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "552d1b4175c440a89be1979b4b8e86c2",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-25",
+  "started_at": "2026-11-25T17:54:45.682892+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "这次 PRD 是怎么做出来的 — PLUS 客服后台积分查询增强（生活服务包）",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-035-kefu-point-query/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-035-kefu-point-query/process/process-report.html",
+  "md_sha256": "59ec285ea4c403dfc2f31206f98431b145238880f5509fb744c683977e4dfcc4",
+  "html_sha256": "d99238aae64cefc7d589d34cdd22b525ce4e791271a06f8564ff5c7145b6df26",
+  "updated_at": "2026-11-25T17:54:55.554921+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "4mwi5Rv32nLnsLuUy86l",
+    "fileName": "process-report.html",
+    "size": 51459,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "qtcassOgEBsr3WXFxcuu",
+  "body_sha256": "9da23662edb90d59a489c75fcc23340ab19e5af03144bb41583eeec0b5ff0b88",
+  "page_id": "5hEVgCKIS1zo3A0ZJe53",
+  "url": "https://joyspace.jd.com/pages/5hEVgCKIS1zo3A0ZJe53",
+  "scratch_removed": true
+}

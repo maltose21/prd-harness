@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD-2026-024 生成质量评估</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#1a1d24; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --accent-soft:#eff4ff;
+    --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --card:#171a21; --ink:#e6e8ec; --muted:#9aa2af;
+      --line:#2a2e37; --accent:#60a5fa; --accent-soft:#1e293b;
+      --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:16px; }
+  .wrap { max-width:860px; margin:0 auto; padding:36px 22px 80px; }
+  header.rpt { background:linear-gradient(135deg,var(--accent-soft),var(--card));
+    border:1px solid var(--line); border-radius:14px; padding:26px 30px; margin-bottom:10px; }
+  header.rpt h1 { margin:0 0 8px; font-size:23px; }
+  header.rpt .sub { color:var(--muted); font-size:14px; }
+  .tldr { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:0 12px 12px 0; padding:20px 24px; margin:22px 0 8px; font-size:16.5px; }
+  .tldr b { color:var(--accent); }
+  .tldr ul { margin:8px 0 0; padding-left:20px; }
+  .tldr li { margin:6px 0; }
+  h2 { font-size:19px; margin:38px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  h2 .idx { color:var(--muted); font-weight:400; font-size:15px; margin-right:6px; }
+  h3 { font-size:16px; margin:22px 0 8px; }
+  p { margin:12px 0; }
+  .stat-score { display:inline-block; font-size:40px; font-weight:800; color:var(--accent); line-height:1; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 20px; margin:14px 0; }
+  .item .why { color:var(--muted); font-size:14.5px; }
+  .chip { display:inline-block; font-size:12.5px; font-weight:700; padding:2px 10px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+  .c-input { background:#eff6ff; color:#2563eb; }
+  .c-me { background:#fce7f3; color:#db2777; }
+  .c-minor { background:#f1f5f9; color:#64748b; }
+  @media (prefers-color-scheme: dark) {
+    .c-input{background:#1e293b;color:#60a5fa;} .c-me{background:#3f1f2f;color:#f472b6;} .c-minor{background:#1c2027;color:#94a3b8;}
+  }
+  .hl { background:linear-gradient(transparent 62%, #fde68a 62%); font-weight:700; }
+  @media (prefers-color-scheme: dark){ .hl{ background:linear-gradient(transparent 62%, #78591c 62%);} }
+  html { scroll-behavior:smooth; }
+  h2 { scroll-margin-top:20px; }
+  nav.toc { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+  nav.toc a { font-size:13px; color:var(--muted); text-decoration:none; padding:5px 12px;
+    border:1px solid var(--line); border-radius:20px; background:var(--card); transition:all .15s; }
+  nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+  .scroll { overflow-x:auto; margin:12px 0; border-radius:12px; border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; background:var(--card); font-size:14px; min-width:520px; }
+  th,td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--accent-soft); font-weight:600; white-space:nowrap; position:sticky; top:0; z-index:1; }
+  tbody tr:nth-child(even) td { background:color-mix(in srgb, var(--card) 96%, var(--muted)); }
+  tbody tr:last-child td { border-bottom:none; }
+  td:first-child { font-weight:500; }
+  code { background:color-mix(in srgb,var(--card) 90%,var(--muted)); padding:1.5px 6px; border-radius:5px;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; word-break:break-all; }
+  .src { color:var(--muted); font-size:13px; margin-top:24px; }
+  .note { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:14px 20px; color:var(--muted); font-size:14px; }
+  ol.fix { padding-left:0; list-style:none; counter-reset:f; }
+  ol.fix li { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 20px 14px 52px; margin:12px 0; position:relative; }
+  ol.fix li::before { counter-increment:f; content:counter(f); position:absolute; left:16px; top:14px;
+    width:24px; height:24px; background:var(--accent); color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  footer.rpt { margin-top:44px; color:var(--muted); font-size:13px; text-align:center; }
+  @media print { body{background:#fff;font-size:12px;} nav.toc{display:none;} .item,.tldr,header.rpt,.scroll{break-inside:avoid;} h2{break-after:avoid;} }
+  @media (max-width:600px) { .wrap{padding:24px 14px 60px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rpt">
+    <h1>PRD-2026-024 生成质量评估</h1>
+    <div class="sub">品牌购物卡余额搜推资源露出 · 合成于 2026-09-20 · 由 prd-eval 总入口合成:改造点评分来自 ③prd-changepoint-scorer,生成过程来自 ②prd-process-analyzer。入口只搬不改,总评分=③算的分。</div>
+  </header>
+
+  <nav class="toc">
+    <a href="#tldr">总评</a>
+    <a href="#s1">一、改造点评分</a>
+    <a href="#s2">二、生成过程</a>
+  </nav>
+
+  <div class="tldr" id="tldr">
+    <span class="stat-score">100</span> <span style="font-size:15px;color:var(--muted);">/ 100　改造点质量分（来自③,含 AI 初判,最终以人复核为准）</span>
+    <ul>
+      <li><b>过程概览</b>:弹窗提问 0 次 / 正文追问 3 组、真人回话 7 条、传统内容纠错 0 次;最大的坑——<span class="hl">PRD 被完整做了两遍</span>,第一遍图省事手写(没调 skill)漏了 BRD 致命歧义、把 2 处"新增"当"现成",一句"为什么 Grafana 没采集到"戳破后用 skill 重走才兜住。</li>
+      <li><b>还需人核</b>:③有 1 条 needs_human(店铺位多卡聚合页链接是否由卡中台拼,终版自标待产品确认);②数据天花板——subagent 未自报读取清单(知识库查询表代码行为还原)、8 个 skill 分步耗时/token 无计量。</li>
+    </ul>
+  </div>
+
+  <h2 id="s1"><span class="idx">一、</span>改造点评分（产物对不对）</h2>
+  <p class="note">全搬 ③ changepoint-score.md。评分口径:<b>只看改造点对/错/漏/多余,不含任何文本采纳率</b>。判定和扣分均可人工改后重算(改 changepoints.json 重跑 score.py)。</p>
+
+  <h3>总分表</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td><b>改造点质量分</b></td><td><b>100 / 100</b></td></tr>
+      <tr><td>AI 被扣总分</td><td>0</td></tr>
+      <tr><td>评估模式</td><td>有独立初版,评改造点 + 初版→终版演进</td></tr>
+      <tr><td>大改造点数</td><td>6</td></tr>
+      <tr><td>依据表总行数</td><td>19</td></tr>
+      <tr><td>需人工核</td><td>1 条</td></tr>
+      <tr><td>输入不足(不扣AI)</td><td>0 条</td></tr>
+      <tr><td>复核状态</td><td>⏳ 含 AI 初判项,<b>最终分以人复核后为准</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>依据表（逐条,可改后重算）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>改造点</th><th>大/细</th><th>状态</th><th>演进</th><th>扣分</th><th>依据</th><th>置信</th><th>复核</th></tr></thead>
+    <tbody>
+      <tr><td>只露品牌会员购物卡(非品牌会员卡不进候选、不展示)</td><td>大</td><td>对</td><td>后来改对</td><td>0</td><td>终版 §3.1 露出范围明确"只对品牌会员购物卡露出余额;非品牌会员购物卡即使有余额也不进候选、不展示"。初版 extract/v1 改动点表未含会员过滤,只在问题清单列为开放问题 Q9。review-log Finding1(严重/L1)坐实:品牌会员过滤被当能力A现有透传字段,实为真新增。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 非品牌会员购物卡即使有余额也不进候选、不展示</td><td>细</td><td>对</td><td>后来改对</td><td>0</td><td>终版 §3.1 露出范围 + 选取规则表"候选范围=品牌会员购物卡且余额>0";AC3。初版仅 Q9 开放,终版 Q9=b 收窄。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 品牌会员判定按单卡独立</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1"品牌会员判定按单卡独立"。留痕未记此条底层代码核查,依终版文本判其规则自洽,置信中。</td><td>medium</td><td>AI初判</td></tr>
+      <tr><td>└ 会员标读取+按范围过滤是查余额链路新增(非能力A现成透传)</td><td>细</td><td>对</td><td>后来改对</td><td>0</td><td>review-log Finding1 坐实能力A不读/不输出会员标;修后终版字段来源表标为"🆕加工"、新增研发项T5。初版误当现成透传。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>搜后-商卡:在余额>0的品牌会员卡里选总余额最多的一张</td><td>大</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1 选取规则表。初版改动点③"选余额最多=真新增(口径可复用推卡域)"已识别;Round1 主张3 坐实。定性从手写版"新增规则"修正为"口径复用推卡域+接入是新增"(去虚增),非错判。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 比该店该用户各品牌会员卡总余额(本金+赠金)取最大</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1 选取规则表;Round1 主张1 坐实能力A出参含每卡本金/赠金明细。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 候选限余额>0(余额=0不进候选)</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1"候选范围=品牌会员卡且余额>0";AC2。初版 AI 代拍(依据BRD规则3),终版保留。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 并列(余额相同)取较新的一张</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1"并列取较新的一张"、AC4。但 review-log Finding2 明标底层"标识越大=越新"单调性假设未坐实,风险低不阻塞——方案完整但留研发实现风险,置信中。</td><td>medium</td><td>AI初判</td></tr>
+      <tr><td>└ 无满足(无品牌会员卡/全余额=0)不返该店、资源位不露出</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1 选取规则表"无满足→不返该店";AC6。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>异常任一路失败即整体返错误、端不露出(改现状"静默按0少算仍返成功")</td><td>大</td><td>对</td><td>后来改对</td><td>0</td><td>终版 §3.1 异常场景表 + §6"异常处理行为改造"。review-log Round1 证伪级问题坐实:draft v2 误把"异常返错误"当现状,代码实锤能力A本金/赠金查询 catch 返空仍 setSUCCESS,本条为真改造。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 本金/赠金/查品牌任一路异常→整体返错误状态,端不露出该资源位</td><td>细</td><td>对</td><td>后来改对</td><td>0</td><td>终版 §3.1 异常场景表 + AC9;Round1 代码实锤现状为静默返空+SUCCESS,本条为改造。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 某商家无卡/无品牌会员卡→该商家无结果,不阻断其他商家</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1 异常场景表末行 + AC10"各商家结果独立,单商家无卡不影响其他"。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 共享同一查询能力的场景(店铺会员中心/直播间)须场景开关隔离</td><td>细</td><td>对</td><td>后来改对</td><td>0</td><td>终版 §6"与店铺会员中心/直播间等共享同一查询能力的场景按场景配置隔离"。review-log Finding3 由"仅供参考"升为正式待产研T6。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>跳转链接卡中台拼装+渠道来源标记(查余额链路新增,非复用能力B)</td><td>大</td><td>对</td><td>后来改对</td><td>0</td><td>终版 §3.1 跳转链接 + 展示信息来源表"充值落地页跳转链接=卡中台拼装"。初版④已识别;Round1 揪出 v2 曾主张"复用能力B的buildRechargeUrl"被证伪,修为卡中台拼。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 商卡位:拼充值落地页链接+渠道来源标记(卡中台拼)</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.1 跳转链接 + AC7;初版 PM Q2 已确认卡中台拼。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 店铺位:多卡聚合页链接是否由卡中台拼</td><td>细</td><td><b>需人工核</b></td><td>—</td><td>0</td><td>终版 §6 待产品确认"店铺位多卡聚合页链接是否由卡中台拼:暂按卡中台拼假设;若由端拼请指出"——终版自标未拍板,AI 判不了其最终对错,需人核。</td><td>low</td><td>AI初判</td></tr>
+      <tr><td>搜后-店铺:查该店品牌会员购物卡总余额(复用能力A vendor级聚合)</td><td>大</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.2 业务规则 + AC5。初版②已识别,Round1 主张1 坐实出参含vendor级balance。差异仅展示粒度。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>└ 总余额=0或无品牌会员卡时不返该店</td><td>细</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §3.2 业务规则 + AC6;与 §3.1 露出范围过滤同口径。</td><td>high</td><td>AI初判</td></tr>
+      <tr><td>按商家维度批量查用户品牌购物卡余额(复用能力A QueryGiftCardBalanceByVendorStrategy)</td><td>大</td><td>对</td><td>一次做对</td><td>0</td><td>终版 §2 卡中台角色 + §3 处理流程①②。初版①已识别;Round1 主张1 坐实 assembleVendorPropertyVO L207-263 + 接口文档§2 出参含每商家总余额+每卡明细。</td><td>high</td><td>AI初判</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>需人工核（AI 判不了,未计入扣分）</h3>
+  <div class="item"><p class="why"><b>店铺位:多卡聚合页链接是否由卡中台拼</b>(细):终版 §6 待产品确认"店铺位多卡聚合页链接是否由卡中台拼:暂按卡中台拼假设;若由端拼请指出"——终版自标未拍板,AI 判不了其最终对错,需人核(缺:产品对聚合页链接归属的最终决策)。</p></div>
+
+  <h3>输入不足（不扣AI）</h3>
+  <div class="item"><p class="why">无。本次 0 条 input_gap——所有"漏"要么不存在,要么已在追问/查代码中补齐。</p></div>
+
+  <h2 id="s2"><span class="idx">二、</span>生成过程（过程好不好）</h2>
+  <p class="note">全搬 ② process-report.md 核心章节。数据源:本次生成 session transcript + docs/prd/PRD-2026-024/ 落盘产物,复盘于 2026-08-17。</p>
+
+  <h3>数字一眼看</h3>
+  <p><b>一句话</b>:这份 PRD 被完整做了两遍。第一遍图省事手写(没调 skill),出了 v1-v3 看着挺完整;你一句"为什么 Grafana 没采集到"戳破——手写不仅采集不到,还漏了一个 BRD 致命歧义、把两处"新增"当成了"现成"。第二遍老老实实用 skill 重走,每一环都独立兜住了手写漏的坑。全程只打断你 6 次问答、0 次传统纠错,但有 1 次"路线返工",这次返工才是最大的过程教训。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>指标</th><th>数</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>打断你提问</td><td>弹窗 0 次 / 正文追问 3 组</td><td>追问都写在正文和文档里,没用弹窗</td></tr>
+      <tr><td>你的回话</td><td>7 条</td><td>3 条答问 + 1 条发现问题 + 1 条指令 + 2 条答暂定</td></tr>
+      <tr><td>传统纠错(你说"改回来")</td><td>0 次</td><td>你没纠正过任何产出内容</td></tr>
+      <tr><td>路线返工</td><td>1 次(大)</td><td>手写全程 → 你发现没采集 → 改用 skill 重走</td></tr>
+      <tr><td>真正走完的流程</td><td>extract→draft→deliver,8 个 skill 全调用成功</td><td>但这是第二遍;第一遍全手写</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>我问了什么 / 你纠正了什么</h3>
+  <p><b>提问(3 组追问,全是"只有你能定"的合理提问)</b>:一次弹窗工具都没用,追问都写在正文里让你答。去重后 3 组:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>追问</th><th>问的什么</th><th>为什么非问不可</th><th>根因桶</th></tr></thead>
+    <tbody>
+      <tr><td>第1组(Q1-Q4) <span class="chip c-input">该问</span></td><td>卡类型/链接谁拼/选哪张/过滤口径</td><td>都是"只有产品能拍"的业务取舍,代码给不出答案</td><td>①输入不全(合理必问)</td></tr>
+      <tr><td>第2组(Q8/Q9) <span class="chip c-input">该问</span></td><td>异常怎么展示/非品牌会员卡露不露</td><td>Q9 是 BRD 自相矛盾、Q8 是现状有坑,两个都得你定方向</td><td>①输入不全(合理必问)</td></tr>
+      <tr><td>第3组(Q7等轻确认) <span class="chip c-minor">不阻塞</span></td><td>店铺位链接归属</td><td>BRD 没写清,但不阻塞</td><td>①输入不全</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why">全部归"输入不全"桶,但都是合理必问——没有一个是"本可避免"的冗余提问。Q1-Q4 是成组问的,符合"同类问题成套问全"。</p>
+  <p><b>纠错(0 次内容纠错,1 次路线返工——最大教训)</b>:你没有纠正过任何 PRD 内容。但有 1 次路线级返工:</p>
+  <div class="item">
+    <p style="margin-top:0;font-weight:700;">返工:手写全程 → 发现没采集 → skill 重走 <span class="chip c-me">路线返工</span></p>
+    <p class="why">
+      · <b>你的原话大意</b>(L407):"为什么用 skill 没被 Grafana 采集到?"<br>
+      · <b>本质</b>:对我工作方式的纠正——我从 L3 到 L400 全程用 Read/Write/Edit 手写 PRD,一次 Skill 工具都没调。<br>
+      · <b>根因</b>:③模型处理问题。项目规则列了命令但(当时)没硬性规定"必须通过 Skill 工具调用"。手写导致:①采集埋点只认 Skill 工具调用→Grafana 零数据;②跳过 skill 内建闸门→漏了 Q9 致命歧义、把 2 处新增当现成。<br>
+      · <b>讽刺</b>:记忆里早有一条"realprd 做 PRD 必须走 skill 不手动",这次还是犯了——说明光靠记忆拦不住。<br>
+      · <b>修复</b>:加硬规则到 CLAUDE.md + AGENTS.md,然后 skill 重走一遍。
+    </p>
+  </div>
+
+  <h3>生成流程重建（用了哪些 skill、走没走流程）</h3>
+  <p><b>第一遍(手写,L3-L400)——没走 skill</b>:读BRD → 手写加载知识库 → 手写extract分析 → 手写draft v1 → 你答Q1-4 → 手写v2 → 手写起1个验证subagent(L203) → 手写v3。这一段只有 L203 一个 Agent 调用,没有任何 pipeline skill。</p>
+  <p><b>第二遍(skill 重走,L428 后)——8 个 skill 全调用</b>:card-extract-pipeline → card-brd-logic-critic → card-reality-gap-checker → card-draft-pipeline → card-prd-reviewer → card-deliver-pipeline → card-language-compliance。8 次调用全部成功,0 失败。</p>
+  <p class="why"><b>理想流程 vs 实际的最大偏差</b>:第一遍完全绕过 skill 工具。产物是有的(v1-v3 落盘了),但 skill 内建的闸门(逻辑批判、现状深查、独立评审、语言合规)一个没跑——这正是手写漏坑的直接原因。</p>
+  <p><b>skill 兜住了手写漏的三个坑</b>(同一 PRD 做两遍,天然成了对照实验):</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>#</th><th>skill</th><th>抓到什么</th><th>手写版的状态</th><th>根因桶</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>card-brd-logic-critic</td><td>BRD 规则1/2/3 对"非品牌会员卡露不露"自相矛盾(Q9)</td><td>手写 v1-v3 全程把所有卡一视同仁,完全没发现</td><td>③模型处理</td></tr>
+      <tr><td>2</td><td>card-reality-gap-checker</td><td>"余额最多"选优口径推卡域早有,不是新口径</td><td>手写 v3 判成"新增规则",虚增了改动面</td><td>③模型处理</td></tr>
+      <tr><td>3</td><td>card-prd-reviewer</td><td>Q9 品牌会员过滤是真新增(现状能力没读会员标),不是"透传现成字段"</td><td>手写思路里当成现成</td><td>③模型处理</td></tr>
+      <tr><td>4</td><td>card-language-compliance</td><td>QPS/UV/入参出参/透传/链路等业务伪装型技术词</td><td>自己 grep 只拦类名,漏了这些</td><td>③模型处理</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why"><b>共同根因</b>:都是③模型处理问题——不是知识库缺,是手写时一个人既当写手又当审查,审不出自己的盲区。skill 把"写"和"独立审"拆成不同上下文才兜得住。</p>
+
+  <h3>查了哪些知识库</h3>
+  <p class="why">这次知识库够用,代码兜底 2 次。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>文件全名</th><th>怎么找到</th><th>查到什么</th><th>采纳</th></tr></thead>
+    <tbody>
+      <tr><td><code>knowledge/process/requirement-type-spines.md</code></td><td>流程必读</td><td>判定展示聚合类骨架</td><td>✅</td></tr>
+      <tr><td><code>knowledge/process/reality-grounding.md</code></td><td>流程必读</td><td>两道闸门方法</td><td>✅</td></tr>
+      <tr><td><code>knowledge/core/shop-display.md</code></td><td>关键词检索(余额/店铺/搜推)</td><td>§17 按商家查余额能力已有</td><td>✅ 核心复用依据</td></tr>
+      <tr><td><code>knowledge/modules/shop-display.md</code></td><td>关键词检索</td><td>现有选优"比例最高"、历史坑"不做业务过滤"</td><td>✅</td></tr>
+      <tr><td><code>knowledge/core/global.md</code></td><td>流程必读</td><td>卡类型体系(1082=时尚卡)、宪法</td><td>✅</td></tr>
+      <tr><td><code>knowledge/domain/cross-module-rules.md</code></td><td>流程必读</td><td>跨模块边界</td><td>✅ 部分</td></tr>
+      <tr><td><code>knowledge/templates/draft-template.md</code></td><td>流程必读</td><td>draft 结构</td><td>✅</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why"><b>代码查询(2 次下钻,都是知识库不够、代码兜底)</b>:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>查什么疑问</th><th>具体文件</th><th>查到什么</th><th>采纳</th></tr></thead>
+    <tbody>
+      <tr><td>按商家查余额出参有没有跳转链接/选优/异常怎么处理</td><td><code>QueryGiftCardBalanceByVendorStrategy.java</code>(全文)</td><td>无选优、无余额过滤、无链接、异常静默返空仍成功</td><td>✅ 关键,纠正了手写的多处误判</td></tr>
+      <tr><td>"余额最多"口径是不是新的</td><td><code>RechargeHelper.decideNoMixStrictOnlyOneCard</code> + 接口文档</td><td>推卡域已有"取余额较大"口径</td><td>✅ 去虚增</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="item" style="border-left:4px solid var(--warn);"><p class="why"><b>⚠️ 知识库健康度</b>:够用——shop-display 的 core+module 两层把"能力现状"覆盖了。一个缺口:判断卡目录没有"按商家查余额"这张卡,所以这次全靠下钻源码。建议终版上线后 /harvest 时新建 <code>judgment-cards/vendor-balance-query.md</code>。</p></div>
+
+  <h3>hooks 与 memory</h3>
+  <div class="item"><p class="why">
+    · <b>hooks</b>:<code>UserPromptSubmit</code> 生效 9 次(每轮注入"说人话"硬规则)、<code>Stop</code> 8 次(收尾校验)。<b>真拦截 0 次</b>——没有 hook 把我 block/deny 过。有 16 次非阻断错误(环境/辅助脚本层面,不是拦截)。<br>
+    · <b>memory</b>:只有 1 条被点名——<code>use-project-skills-not-manual-for-prd</code> 提及 2 次。这条恰恰是这次翻车的规则:它早存在,却没拦住我手写。印证"记忆是软提醒,拦不住行为,得靠 CLAUDE.md 硬规则"。
+  </p></div>
+
+  <h3>数据天花板</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>项</th><th>值</th><th>准不准</th></tr></thead>
+    <tbody>
+      <tr><td>时间跨度</td><td>8/16 07:20 → 8/17 06:44(隔夜)</td><td>准,但含等你回话,≠净工时</td></tr>
+      <tr><td>output token</td><td>35.4 万</td><td>准</td></tr>
+      <tr><td>input token(含缓存)</td><td>6633 万</td><td>准,但大部分是缓存复用不真花钱</td></tr>
+      <tr><td>单个 skill 各花多少</td><td>拿不到</td><td>主流程无分步计量,不编</td></tr>
+      <tr><td>那个验证 subagent</td><td>约 354 秒 / 55 token</td><td>准(token 计量偏小,可能只算返回)</td></tr>
+      <tr><td>subagent 自报读取清单</td><td>缺</td><td>知识库查询表的代码行为还原,非自报</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>下次怎么少走弯路</h3>
+  <ol class="fix">
+    <li><b>[已做] 把"必须走 skill"从记忆升级为 CLAUDE.md+AGENTS.md 硬规则</b> — 根因是记忆拦不住,已补硬规则表。下次验证:冷启动"帮我写PRD"时,第一个动作应是 <code>Skill(card-extract-pipeline)</code> 而非动文件。</li>
+    <li><b>[建议] 加一道 hook 兜底</b> — 配 UserPromptSubmit hook:检测到"写PRD/BRD"关键词时注入提醒"先调 card-extract-pipeline"。让闸门从"软规则"变"硬拦截"。</li>
+    <li><b>[建议] 补判断卡</b> — 终版上线后 /harvest 时建 <code>vendor-balance-query.md</code>,把这次下钻源码的结论固化。</li>
+    <li><b>[建议] 补 subagent 自报读取清单</b> — 这次知识库查询表的代码行是还原的,subagent 没自报读了哪些文件。</li>
+  </ol>
+
+  <p class="src">数据来源:改造点评分 = <code>process/changepoint-score/scored.json</code>(score.py 推导);生成过程 = <code>process/process-report.md</code>(transcript+产物双源)。入口只搬不改,如需改判改造点请改 changepoints.json 重跑 score.py。</p>
+
+  <footer class="rpt">PRD-2026-024 生成质量评估 · prd-eval 总入口合成 · 2026-09</footer>
+
+</div>
+</body>
+</html>

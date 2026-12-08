@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRD-2026-014｜活动商品定时追加库存任务批量化原型</title>
+  <style>
+    :root {
+      --bg:#f5f7fa; --panel:#fff; --line:#e5e7eb; --text:#1f2937; --muted:#6b7280;
+      --blue:#1677ff; --blue-bg:#eaf3ff; --green:#16a34a; --red:#dc2626; --orange:#f59e0b; --gray:#9ca3af;
+      --shadow:0 6px 20px rgba(15,23,42,.08);
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text)}
+    .top{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}
+    .brand{font-size:18px;font-weight:700}.tenant{color:var(--muted);font-size:13px}.layout{display:flex}.side{width:168px;background:#fff;border-right:1px solid var(--line);min-height:calc(100vh - 56px);padding-top:12px}.nav{padding:13px 22px;color:#4b5563;font-size:14px}.nav.active{background:var(--blue-bg);color:var(--blue);border-right:3px solid var(--blue);font-weight:600}.main{flex:1;padding:24px;max-width:1360px}.frame{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:26px;box-shadow:var(--shadow);overflow:hidden}.cap{background:#f8fafc;border-bottom:1px solid var(--line);padding:12px 18px;color:#475569;font-size:13px}.body{padding:20px}.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}.spacer{flex:1}.btn{border:1px solid #cfd7e3;background:#fff;border-radius:6px;height:34px;padding:0 14px;cursor:pointer;color:#334155}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{background:#fff;border-color:#fecaca;color:var(--red)}.btn.disabled{opacity:.45;cursor:not-allowed}.hint{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0}.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412}.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534}.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}.label{font-size:12px;color:var(--muted);margin-bottom:6px}.value{font-weight:600}.field{border:1px solid #d1d5db;border-radius:6px;height:34px;padding:7px 10px;background:#fff;color:#374151}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:5px 10px;font-size:12px}.chip.gray{background:#f3f4f6;color:#374151;border-color:#d1d5db}.chip.red{background:#fef2f2;color:#991b1b;border-color:#fecaca}.chip.green{background:#f0fdf4;color:#166534;border-color:#bbf7d0}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--line);padding:10px 12px;font-size:13px;text-align:left;vertical-align:middle}th{background:#f8fafc;color:#475569;font-weight:600}.num{text-align:right}.status{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:12px}.s-pending{background:#eff6ff;color:#1d4ed8}.s-success{background:#f0fdf4;color:#15803d}.s-fail{background:#fef2f2;color:#b91c1c}.s-cancel{background:#f3f4f6;color:#4b5563}.s-overdue{background:#fff7ed;color:#c2410c}.modal{border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 48px rgba(15,23,42,.18);max-width:560px;background:#fff;margin:14px auto}.modal-title{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:700}.modal-body{padding:18px}.modal-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}.kpi{display:flex;gap:12px;margin:14px 0}.kpi .box{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.kpi .n{font-size:24px;font-weight:800}.small{font-size:12px;color:var(--muted)}.section-title{font-weight:700;margin:0 0 12px}.flow-note{font-size:12px;color:#64748b;margin-top:8px}.split{display:grid;grid-template-columns:360px 1fr;gap:18px}.stepper{display:flex;gap:8px;margin-bottom:16px}.step{height:28px;border-radius:999px;background:#f3f4f6;color:#6b7280;padding:6px 12px;font-size:12px}.step.on{background:var(--blue);color:#fff}.x{color:var(--red);font-weight:700}.check{color:var(--green);font-weight:700}.gear{color:var(--blue);font-weight:700}.footer-note{padding:18px 24px;color:#64748b;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="brand">积分商城管理后台</div><div class="tenant">商家后台｜活动商品管理</div></div>
+  <div class="layout">
+    <aside class="side"><div class="nav">商品管理</div><div class="nav active">活动管理</div><div class="nav">订单管理</div><div class="nav">数据中心</div><div class="nav">商家设置</div></aside>
+    <main class="main">
+      <section class="frame" id="frame-entry">
+        <div class="cap">帧 1｜入口发起：页面级批量入口与单条齿轮并存</div>
+        <div class="body">
+          <div class="crumb">活动管理 / 健康 818 大促 / 活动商品管理</div>
+          <div class="toolbar"><button class="btn primary">+ 批量追加库存计划</button><button class="btn">追加计划管理</button><button class="btn">导出任务结果</button><div class="spacer"></div><span class="small">原单条入口仍在「活动库存」列齿轮</span></div>
+          <table><thead><tr><th>活动商品</th><th>兑换状态</th><th class="num">活动库存</th><th class="num">已兑数量</th><th>单条库存任务</th></tr></thead><tbody>
+            <tr><td>PLUS 健康问诊权益</td><td><span class="status s-success">可兑换</span></td><td class="num">1,280</td><td class="num">320</td><td><span class="gear">⚙ 设置库存任务</span></td></tr>
+            <tr><td>京东支付满减券</td><td><span class="status s-success">可兑换</span></td><td class="num">860</td><td class="num">140</td><td><span class="gear">⚙ 设置库存任务</span></td></tr>
+            <tr><td>体检套餐权益</td><td><span class="status s-pending">待开始</span></td><td class="num">500</td><td class="num">0</td><td><span class="gear">⚙ 设置库存任务</span></td></tr>
+          </tbody></table>
+          <div class="hint">设计要点：批量操作跨多个活动商品，不能塞进某一行齿轮；齿轮只保留单条现状能力。</div>
+        </div>
+      </section>
+
+      <section class="frame" id="frame-create">
+        <div class="cap">帧 2｜批量创建：日期范围 × 每日时刻 × 多商品 × 每商品每时刻追加量</div>
+        <div class="body">
+          <div class="stepper"><span class="step on">1 填写计划</span><span class="step">2 预览校验</span><span class="step">3 创建结果</span></div>
+          <div class="split">
+            <div class="card">
+              <p class="section-title">基础配置</p>
+              <div class="label">所属活动</div><div class="field">健康 818 大促（自动带入）</div><br>
+              <div class="label">日期范围</div><div class="field">2026-08-18 至 2026-08-24</div><br>
+              <div class="label">每日执行时刻</div><div class="chips"><span class="chip">10:00</span><span class="chip">14:00</span><span class="chip">20:00</span><span class="chip gray">+ 添加时刻</span></div><br>
+              <div class="label">批次备注</div><div class="field">818 大促三段补货</div>
+            </div>
+            <div>
+              <p class="section-title">选择活动商品与追加量</p>
+              <table><thead><tr><th>选择</th><th>活动商品</th><th class="num">当前库存</th><th class="num">每时刻追加量</th><th class="num">预计每日追加</th></tr></thead><tbody>
+                <tr><td>☑</td><td>PLUS 健康问诊权益</td><td class="num">1,280</td><td class="num">200</td><td class="num">600</td></tr>
+                <tr><td>☑</td><td>京东支付满减券</td><td class="num">860</td><td class="num">150</td><td class="num">450</td></tr>
+                <tr><td>☑</td><td>体检套餐权益</td><td class="num">500</td><td class="num">80</td><td class="num">240</td></tr>
+              </tbody></table>
+              <div class="hint">数量口径：这里填写的是「每个执行时刻追加量」，不是每日总量。页面同步计算每日预计追加，防误解。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="frame" id="frame-preview">
+        <div class="cap">帧 3｜预览与异常态：提交前把展开数量、冲突和超限讲清楚</div>
+        <div class="body">
+          <div class="kpi"><div class="box"><div class="n">63</div><div class="small">预计创建任务数</div></div><div class="box"><div class="n">7</div><div class="small">有效日期</div></div><div class="box"><div class="n">3</div><div class="small">每日时刻</div></div><div class="box"><div class="n">3</div><div class="small">活动商品</div></div></div>
+          <div class="hint ok"><span class="check">✓</span> 当前未超过单批 500 条、同一时刻 100 条上限，可提交创建。</div>
+          <table><thead><tr><th>校验项</th><th>结果</th><th>页面反馈</th></tr></thead><tbody>
+            <tr><td>活动可兑时间窗</td><td><span class="status s-success">通过</span></td><td>所有日期均在活动可兑时间内</td></tr>
+            <tr><td>同一商品同一时刻重复</td><td><span class="status s-success">通过</span></td><td>同批内未发现重复组合</td></tr>
+            <tr><td>存量待执行任务冲突</td><td><span class="status s-fail">1 项冲突</span></td><td>京东支付满减券 2026-08-18 10:00 已有待执行任务，需调整后提交</td></tr>
+          </tbody></table>
+          <div class="hint err"><span class="x">×</span> 异常态示例：存在存量冲突时，「确认创建」按钮置灰；用户调整商品/时刻或删除冲突后再提交。</div>
+        </div>
+      </section>
+
+      <section class="frame" id="frame-result">
+        <div class="cap">帧 4｜创建结果反馈：成功、跳过、失败都要能被带走</div>
+        <div class="body">
+          <div class="hint ok"><strong>创建成功：</strong>批次 B202608180001 已生成。成功 62 条，失败 1 条。</div>
+          <div class="toolbar"><button class="btn primary">查看批次详情</button><button class="btn">继续新建计划</button></div>
+          <table><thead><tr><th>结果类型</th><th class="num">数量</th><th>说明</th></tr></thead><tbody>
+            <tr><td>创建成功</td><td class="num">62</td><td>已归入同一批次，等待到点执行</td></tr>
+            <tr><td>创建失败</td><td class="num">1</td><td>京东支付满减券 2026-08-18 10:00 存在待执行任务，未覆盖</td></tr>
+            <tr><td>自动剔除</td><td class="num">0</td><td>无超活动可兑时间窗日期</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <section class="frame" id="frame-manage">
+        <div class="cap">帧 5｜批次管理与执行结果：每条任务补了没、实际补了多少</div>
+        <div class="body">
+          <div class="toolbar"><button class="btn">批次列表</button><button class="btn primary">批次 B202608180001 详情</button><div class="spacer"></div><button class="btn danger">撤销未执行任务</button></div>
+          <div class="kpi"><div class="box"><div class="n">62</div><div class="small">任务总数</div></div><div class="box"><div class="n" style="color:var(--green)">18</div><div class="small">执行成功</div></div><div class="box"><div class="n" style="color:var(--orange)">41</div><div class="small">待执行</div></div><div class="box"><div class="n" style="color:var(--red)">3</div><div class="small">执行失败</div></div></div>
+          <table><thead><tr><th>活动商品</th><th>计划执行时间</th><th>状态</th><th class="num">预设追加量</th><th class="num">实际追加量</th><th>失败/提示原因</th></tr></thead><tbody>
+            <tr><td>PLUS 健康问诊权益</td><td>08-18 10:00</td><td><span class="status s-success">执行成功</span></td><td class="num">200</td><td class="num">200</td><td>—</td></tr>
+            <tr><td>京东支付满减券</td><td>08-18 14:00</td><td><span class="status s-success">执行成功</span></td><td class="num">150</td><td class="num">120</td><td>可追加库存不足，按实际可追加量补入</td></tr>
+            <tr><td>体检套餐权益</td><td>08-18 20:00</td><td><span class="status s-fail">执行失败</span></td><td class="num">80</td><td class="num">0</td><td>活动商品状态不可操作</td></tr>
+            <tr><td>PLUS 健康问诊权益</td><td>08-19 10:00</td><td><span class="status s-overdue">逾期未执行</span></td><td class="num">200</td><td class="num">—</td><td>已超过计划时间，等待系统执行或人工处理</td></tr>
+            <tr><td>体检套餐权益</td><td>08-20 14:00</td><td><span class="status s-pending">待执行</span></td><td class="num">80</td><td class="num">—</td><td>—</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <section class="frame" id="frame-cancel">
+        <div class="cap">帧 6｜批量撤销二次确认：只撤待执行，不回退已追加库存</div>
+        <div class="body">
+          <div class="modal">
+            <div class="modal-title">确认撤销未执行任务？</div>
+            <div class="modal-body">
+              <p>本次将撤销批次 <strong>B202608180001</strong> 中的 <strong>41</strong> 条待执行任务。</p>
+              <div class="hint warn">已执行成功的 18 条库存已追加，不会回退；执行失败的 3 条保持失败状态。撤销后不可恢复，如需补货请重新创建计划。</div>
+              <table><thead><tr><th>状态</th><th class="num">数量</th><th>撤销影响</th></tr></thead><tbody><tr><td>待执行</td><td class="num">41</td><td>变为已撤销，不再执行</td></tr><tr><td>执行成功</td><td class="num">18</td><td>不变化，库存不回退</td></tr><tr><td>执行失败</td><td class="num">3</td><td>不变化</td></tr></tbody></table>
+            </div>
+            <div class="modal-foot"><button class="btn">取消</button><button class="btn danger">确认撤销</button></div>
+          </div>
+          <div class="hint ok">撤销后列表刷新：41 条待执行任务显示「已撤销」，批次进度同步更新。</div>
+        </div>
+      </section>
+      <div class="footer-note">PRD-2026-014 草案原型：用于评审交互与信息结构，不代表最终视觉样式。</div>
+    </main>
+  </div>
+</body>
+</html>

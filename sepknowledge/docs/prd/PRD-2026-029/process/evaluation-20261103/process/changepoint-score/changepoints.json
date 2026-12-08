@@ -1,0 +1,27 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-029",
+  "final_path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+  "first_path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/draft/v3.md",
+  "boundary": "仅评2026-11-03重生成；自行核认输入而非collector真人确认；全部AI初判，不补SEP独审，不宣称线上实现。一个大功能，不把字段或验收凑为大功能。",
+  "changepoints": [
+    {
+      "id": "CP1", "title": "活动商品查询补齐六项人群配置信息", "level": "big", "status": "correct", "evolution": "fixed_later", "confidence": "medium", "verdict": "ai_initial",
+      "evidence": "原始职责见extract/original-input.md:29—35，慧记07:16—07:58、13:23—13:29明确商品查询需下发包ID及既有标题描述；本地release配置与枚举已核。终版§2仅补六项信息及其规则，未恢复角标/匹配/页面功能。演进：v3.md R03及AC4未定单品/整次查询失败；独立review-report-v3.md F01判严重，v4与终版第28行才给局部隔离的确定业务结果。因此整个功能并非初稿一次闭合，判后来修正，不是被PM纠业务后才改。当前方案自洽且与限定增量职责一致，但新增返回及异常行为未上线验证，v4独审中断，不能把本评估当独审通过。",
+      "rules": [
+        {"id":"CP1-R1","title":"配置与活动商品绑定，同SKU不同活动不串用","level":"rule","status":"correct","evolution":"once_right","confidence":"high","verdict":"ai_initial","evidence":"v3 R01、终版第13行一致；慧记07:16按商家查询每个商品配置，附件第90行商户编码不能当店铺ID。jd-sep本地release QueryActivityWareByActivityIdHandler.java:40—55按业务、活动取活动商品并逐商品转换；不以SKU单独关联。证据支持产品关联约束，不证明商超实际入口已核。"},
+        {"id":"CP1-R2","title":"独立启用状态，不由空包推定，不等于实时资格","level":"rule","status":"correct","evolution":"once_right","confidence":"high","verdict":"ai_initial","evidence":"v3 F1、终版第17行一致。jd-sep origin/release ActivityWareFlagBitEnum.java:31—33独立启用位，ActivityWareDto.java:285—294独立0/1开关和配置扩展。原需求只返回配置，不调用用户命中判断，不能变成实时可兑结论。"},
+        {"id":"CP1-R3","title":"全部包ID英文逗号分隔，不按商超5包预算截断","level":"rule","status":"correct","evolution":"once_right","confidence":"medium","verdict":"ai_initial","evidence":"v3 F2、终版第18行一致。ExchangeRestrictionDTO.java:13—16定义英文逗号多包；ActivityWareExtInfoCheckUtil.java:39—43仅原保存最多10包。附件第48—50行5包是前台按商品序预算，不能自动移成中台截断；全量透传为有依据的产品默认，避免改变配置范围，未证明既有查询已经全量返回，也未获真人逐项批准。"},
+        {"id":"CP1-R4","title":"只下发人群包限制，不开放预留类型","level":"rule","status":"correct","evolution":"once_right","confidence":"high","verdict":"ai_initial","evidence":"v3 F3、终版第19行一致。两仓origin/release ExchangeRestrictionTypeEnum.java:3—9均定义人群包限制及预留黑白名单，注释限定本期仅人群包。此次未要求开放预留类型。"},
+        {"id":"CP1-R5","title":"两种相反限制方向原样返回，禁止方向不等于关闭","level":"rule","status":"correct","evolution":"once_right","confidence":"high","verdict":"ai_initial","evidence":"v3 F4、终版第20行一致。两仓origin/release ExchangeCrowdPolicyTypeEnum.java:6—8明确仅包内可兑和包内不可兑；开关另在独立配置位，不能把后者当关闭。"},
+        {"id":"CP1-R6","title":"既有不可兑标题原样返回，不加工角标文案","level":"rule","status":"correct","evolution":"once_right","confidence":"high","verdict":"ai_initial","evidence":"v3 F5、终版第21行一致。慧记12:22—13:29说明既有失败弹窗标题并同意一起下发；ExchangeRestrictionDTO.java:23—26有独立标题。用户排除角标职责，终版未将其加工为角标配置。"},
+        {"id":"CP1-R7","title":"既有不可兑描述与标题分别返回","level":"rule","status":"correct","evolution":"once_right","confidence":"high","verdict":"ai_initial","evidence":"v3 F6、终版第22行一致。慧记13:23—13:29要求标题和描述一起下发；ExchangeRestrictionDTO.java:28—31独立描述，与标题分开。"},
+        {"id":"CP1-R8","title":"开启且配置完整有效时返回六项","level":"rule","status":"correct","evolution":"once_right","confidence":"medium","verdict":"ai_initial","evidence":"v3 R02、终版第26行一致。ActivityWareExtInfoCheckUtil.java:22—37保存校验五项完整及合法枚举，独立开关构成第六项；产品规定成功返回完整六项，与字段诉求一致。保存校验只作来源依据，不证明消费查询已实现此规则。"},
+        {"id":"CP1-R9","title":"关闭时五项不生效，历史旧包不改变关闭状态","level":"rule","status":"correct","evolution":"once_right","confidence":"medium","verdict":"ai_initial","evidence":"v3 R02、终版第27、31行一致。独立启用位与配置分离，v3独审D1确认原检查关闭跳过；本期沿此语义给返回约定，不把包非空当开启。具体空值或省略表达留工程联调，未伪称现状已确认。"},
+        {"id":"CP1-R10","title":"配置异常只影响该商品人群信息，原列表与原查询失败规则保留","level":"rule","status":"correct","evolution":"fixed_later","confidence":"medium","verdict":"ai_initial","evidence":"v3 R03/AC4将单品还是整次失败留给研发，review-report-v3.md F01严重指出测试预期不可独立确定。v4 R03/AC4及终版第28行改定：其他商品人群信息、所有原字段与列表保留，不移除、不改总数排序分页、不因新增配置异常整次失败；原查询自身失败仍按旧规则。这是基于仅补返回的职责和既有列表转换作产品默认，不是旧兑换异常代码已实现的新查询行为；表达格式仍待联调。局部范围及保留原失败同属一次异常影响裁决，只计一条修复规则，验收不重复计分。"},
+        {"id":"CP1-R11","title":"异常可识别，不能伪装成关闭或无限制成功","level":"rule","status":"correct","evolution":"once_right","confidence":"medium","verdict":"ai_initial","evidence":"v3 R03已要求不得当关闭、无限制或缺项正常成功，终版第28行保留此底线；配置完整性原校验可作异常识别来源，但这仍是新增返回的产品约定，实际异常承载待工程核定。此项不与后来补定的失败影响范围重复收费。"},
+        {"id":"CP1-R12","title":"增量返回不改既有查询、配置、兑换和库存处理","level":"rule","status":"correct","evolution":"once_right","confidence":"medium","verdict":"ai_initial","evidence":"v3 R06、终版第29行一致。用户只负责返回信息，慧记07:58原兑换流程不变。本期限定原字段、筛选排序分页、配置保存、兑换资格及库存不变，旧调用方可忽略新信息；这是一项可验收兼容约束，不是已经跑完回归，伊藤全量影响未验证。"}
+      ]
+    }
+  ]
+}

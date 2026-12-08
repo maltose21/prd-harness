@@ -1,0 +1,295 @@
+{
+  "prd_id": "PRD-2026-032",
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "correction",
+      "summary": "用户纠正：穿越是身份豁免，不是带标识的独立通道",
+      "evidence": "conv.jsonl:L292",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "PRD 已生成，范围严格限定在「穿越验证及年度/月度无缝切换」",
+          "evidence": "conv.jsonl:L291"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户撤回已采用的方向性方案，改为'活动未开始这条限制对白名单身份不生效'",
+        "issue_id": "whitelist-mechanism"
+      }
+    },
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "文档打不开（deliver 目录被删）",
+      "evidence": "conv.jsonl:L405",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "环境/文件问题反馈，非纠正 AI 判断"
+      }
+    },
+    {
+      "round": 4,
+      "bucket": "correction",
+      "summary": "用户纠正：看不懂太啰嗦，要核心需求",
+      "evidence": "conv.jsonl:L425",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "文件不是打不开，是被删了",
+          "evidence": "conv.jsonl:L424"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户否定已采用的表达形态（啰嗦），要求先说核心",
+        "issue_id": "verbosity"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "correction",
+      "summary": "用户纠正：该查系统逻辑的不是问用户，且写废话没用",
+      "evidence": "conv.jsonl:L428",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "核心就两件事：一、白名单用户能提前兑未来活动",
+          "evidence": "conv.jsonl:L427"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正'能查代码的结论却当决策抛给人'，并再次否定冗余",
+        "issue_id": "ask-what-should-check"
+      }
+    },
+    {
+      "round": 6,
+      "bucket": "correction",
+      "summary": "用户质疑为什么纠结两个活动",
+      "evidence": "conv.jsonl:L463",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "核心需求两句话：白名单账号能提前兑未来活动",
+          "evidence": "conv.jsonl:L462"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正把已由代码支持的过渡态当核心难点",
+        "issue_id": "over-engineering"
+      }
+    },
+    {
+      "round": 7,
+      "bucket": "correction",
+      "summary": "用户质疑长期活动章节没意义，核心就是白名单",
+      "evidence": "conv.jsonl:L471",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "你说得对，不该纠结。原因是我把它当难点了",
+          "evidence": "conv.jsonl:L470"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正把现有配置能力写成需开发的功能",
+        "issue_id": "over-engineering"
+      }
+    },
+    {
+      "round": 8,
+      "bucket": "correction",
+      "summary": "用户连问：账号为何批量/什么维度/落哪/验收要关注吗",
+      "evidence": "conv.jsonl:L480",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "2.4 已删，挪到附录「切换执行清单」",
+          "evidence": "conv.jsonl:L479"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正过度设计，指出维度与落点未定、验收不该给产品看",
+        "issue_id": "over-engineering"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "correction",
+      "summary": "用户要求简单交互和描述，man 不用太复杂但要完整",
+      "evidence": "conv.jsonl:L514",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "四个问题逐一回你：批量——删了",
+          "evidence": "conv.jsonl:L513"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正原型复杂度，要求可交互但不堆能力",
+        "issue_id": "over-engineering"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "correction",
+      "summary": "用户纠正：维度错，应放租户管理一个菜单+对话框，ERP 没用",
+      "evidence": "conv.jsonl:L535",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "原型重做成真能点的",
+          "evidence": "conv.jsonl:L534"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正落点(租户管理)、维度(租户级)与多余字段",
+        "issue_id": "over-engineering"
+      }
+    },
+    {
+      "round": 11,
+      "bucket": "correction",
+      "summary": "用户纠正：应是租户列表点进去的具体 tab",
+      "evidence": "conv.jsonl:L560",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "三个问题都是你对：ERP 没用、维度错了",
+          "evidence": "conv.jsonl:L559"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正落点：租户详情的一个 tab",
+        "issue_id": "placement"
+      }
+    },
+    {
+      "round": 12,
+      "bucket": "correction",
+      "summary": "用户纠正：就是一个输入框，没那么多能力",
+      "evidence": "conv.jsonl:L561",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "三个问题都是你对：ERP 没用、维度错了",
+          "evidence": "conv.jsonl:L559"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正复杂度，收敛为一个输入框",
+        "issue_id": "over-engineering"
+      }
+    },
+    {
+      "round": 13,
+      "bucket": "correction",
+      "summary": "用户纠正：不要新tab，放权限配置里",
+      "evidence": "conv.jsonl:L607",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "JS 已经干净。现在同步修改页面底部的说明表格",
+          "evidence": "conv.jsonl:L602"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正落点：并入权限配置 tab",
+        "issue_id": "placement"
+      }
+    },
+    {
+      "round": 14,
+      "bucket": "clarification",
+      "summary": "用户问重复的、不存在的账号要不要处理",
+      "evidence": "conv.jsonl:L637",
+      "classification": {
+        "prior_ai": {
+          "stance": "open_question",
+          "text": "已经改好了：不新增 tab，穿越白名单放在租户详情的「权限配置」tab 里",
+          "evidence": "conv.jsonl:L636"
+        },
+        "user_effect": "answers_gap",
+        "reason": "真实未决的处理口径，用户在补空白而非纠正",
+        "question_needed": true
+      }
+    },
+    {
+      "round": 15,
+      "bucket": "other",
+      "summary": "用户要图文版 html",
+      "evidence": "conv.jsonl:L655",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "adds_context",
+        "reason": "新增交付形态要求"
+      }
+    },
+    {
+      "round": 16,
+      "bucket": "other",
+      "summary": "用户说继续",
+      "evidence": "conv.jsonl:L665",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "推进指令"
+      }
+    },
+    {
+      "round": 17,
+      "bucket": "correction",
+      "summary": "用户纠正：缓存1分钟/重新登录这类技术问题不该写",
+      "evidence": "conv.jsonl:L680",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "图文版 HTML 做好了，已在侧栏打开",
+          "evidence": "conv.jsonl:L679"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正把技术实现细节写进产品文档",
+        "issue_id": "product-dev-boundary"
+      }
+    },
+    {
+      "round": 18,
+      "bucket": "other",
+      "summary": "用户指令发布图文版并分析生成质量",
+      "evidence": "conv.jsonl:L702",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "交付指令(发布+质量分析)"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求(任务入口)",
+      "evidence": "conv.jsonl:L1"
+    },
+    {
+      "round": 19,
+      "reason": "本次复盘追问(不计入PRD生成回合)",
+      "evidence": "conv.jsonl:L809"
+    },
+    {
+      "round": 20,
+      "reason": "本次复盘追问(不计入PRD生成回合)",
+      "evidence": "conv.jsonl:L812"
+    },
+    {
+      "round": 21,
+      "reason": "本次复盘指令(不计入PRD生成回合)",
+      "evidence": "conv.jsonl:L815"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+prd_id: PRD-2026-005
+title: 活动商品追加库存任务——批量创建/管理/执行结果
+created: 2026-07-23
+phase: extract
+status: in_progress
+requirement_source: PM 口述需求（三点诉求：批量创建 / 批量管理含撤销 / 执行结果可见）
+requirement_side: 运营 / 商家（商家后台操作）
+note: 按"全新任务"处理——不复用历史 PRD 结论与结构，仅以代码事实+系统架构为地基

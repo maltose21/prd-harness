@@ -1,0 +1,11 @@
+{
+  "profile": "return-fields",
+  "modules": ["ware-stock"],
+  "requirement_type": "展示聚合",
+  "design_required": false,
+  "prototype_required": false,
+  "design_skip_reason": "只扩充商品查询返回契约，复用既有人群配置，未发现新增底层实体或交易模型需求；旧角标方案已被用户职责纠偏废止",
+  "prototype_skip_reason": "无本方新增或修改的页面交互",
+  "scope_source": "process/scope-v2.json",
+  "evidence_source": "process/gap-evidence-v2.md"
+}

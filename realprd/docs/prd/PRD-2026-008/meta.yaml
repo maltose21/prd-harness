@@ -1,0 +1,16 @@
+prd_id: PRD-2026-008
+title: 小金库接入超市卡充值
+source_document: 【PRDing】小金库接入超市卡充值v26.7.7.pdf
+source_author: 肖赞玉（Jade）
+source_version: v26.7.7（修订记录 V0.1，2025-05-21）
+analysis_scope: 卡中台（上下游标注：营销/保险/小金库风控、小金库、激励中台、礼品卡、超市、聚宝盆退款、消息系统）
+created: 2026-06-18
+status: phase-3-deliver-done-L1plus
+requirement_types:
+  - 小金库转充超市卡-充值流程适配（状态流转类 + 新增能力 overlay）
+  - 无赠金充值超市卡（状态流转类·赠金预占有无分支）
+  - 逆向退款（状态流转类，CN5③退款路径—聚宝盆，卡中台域不展开，仅残余职责）
+note: |
+  本 session 为全新任务（基于同一 PDF 重跑升级后 pipeline）。
+  PRD-2026-006 为旧结构(output.md, 停在 phase-0)同源分析，本次不复用其任何结论，从零识别问题。
+related: PRD-2026-006（同源，旧结构，做效果对比，不复用结论）

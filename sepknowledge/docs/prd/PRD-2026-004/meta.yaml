@@ -1,0 +1,21 @@
+prd_id: PRD-2026-004
+title: 活动商品配置页创促提示精细化 + 提示醒目度优化
+phase: deliver
+created: 2026-07-22
+draft_status: v2（Reviewer L1→必修已修）
+deliver_status: final.md 已出（语言合规通过）；原型 docs/prototypes/PRD-2026-004/price-tips-refine.html
+pending: 待PM终审 → /harvest 采集（创促规则此前未入库）
+repo:
+  primary: fed.shop-brand（商家后台前端，改动主体：提示文案区）
+  reference: jd-sep（创促决策树逻辑源，本需求不改，仅作文案正确性依据）
+one_liner: 活动商品配置页那句"兑换价低于京东价将创建促销"是所有 ERP 订单共用的统一文案，但代码里创促是分情况的——指定价格订单、0元单实际都不创促，文案对它们是错的；需按活动类型精细化 + 把价格提示区做醒目。
+requirement_nature: 展示文案精细化（按活动类型分支渲染）+ UX 醒目度优化
+gap_verdict: 配置/展示档（前端已能拿到 activityType/zeroOrder，新增条件分支+改文案，不改后端创促逻辑、不改数据模型、不走 /design）
+code_evidence:
+  - 创促决策树 jd-sep ActivityWareServiceImpl.checkNeedSkipCreatePromotion:735（跳过创促4条件）
+  - 跳过创促·指定价格订单 ActivityTypeEnum.isSpecPriceActivity:748（activityType=8 SPEC_PRICE_ORDER_ACTIVITY）
+  - 跳过创促·0元单 ZeroOrderEnum.zeroOrderActivity:740
+  - 创促价格判断 payAmountGteSalePrice:761/766（兑换价<京东价才创促，仅普通ERP）
+  - 三条提示文案（前端写死，同文件两处）fed.shop-brand activityShopManage/index.vue:244-251 + :432-439
+  - 提示显隐条件 isErpActivityOrder=activityOrderType===1 :936-938（不区分 activityType）
+  - 前端已具备判断依据 activityConfigData.activityType===8 :911-918（当前未用于本段分支）

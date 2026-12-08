@@ -1,0 +1,35 @@
+[
+  {
+    "conversation_title": "豆池查询接口支持发豆有效期",
+    "conversation_id": "0bf67bb8-dc1c-41a8-906d-246055ce78f7",
+    "message": {
+      "id": "70705759-8e2f-49dc-95cd-26976caf95ca",
+      "role": "user",
+      "content": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期",
+      "timestamp": 1793106311415,
+      "sequence": 1
+    }
+  },
+  {
+    "conversation_title": "豆池查询接口支持发豆有效期",
+    "conversation_id": "0bf67bb8-dc1c-41a8-906d-246055ce78f7",
+    "message": {
+      "id": "300cfc05-e021-43cf-a258-03172ba8e810",
+      "role": "user",
+      "content": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期 这个是需求，我要生成 prd，你可以使用 jdknowledge 这个项目跑一遍",
+      "timestamp": 1793108949641,
+      "sequence": 41
+    }
+  },
+  {
+    "conversation_title": "豆池查询接口支持发豆有效期",
+    "conversation_id": "0bf67bb8-dc1c-41a8-906d-246055ce78f7",
+    "message": {
+      "id": "774ffc7c-29ff-486a-9c79-cc0a2582f1af",
+      "role": "user",
+      "content": "另外普通豆可以查不到",
+      "timestamp": 1793109852533,
+      "sequence": 193
+    }
+  }
+]

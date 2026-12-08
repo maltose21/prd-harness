@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD-2026-040 订单列表收件人 pin 脱敏与导出限制</title>
+<style>
+  :root { --blue:#35a7ff; --ink:#272831; --sub:#8c8c8c; --bg:#f0f2f5; --line:#e5e6eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1120px; margin:0 auto; padding:24px 20px 80px; }
+  header { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px 28px; margin-bottom:20px; }
+  header h1 { margin:0 0 6px; font-size:22px; }
+  header .meta { color:var(--sub); font-size:13px; }
+  .tag { display:inline-block; background:var(--blue); color:#fff; border-radius:4px; padding:1px 8px; font-size:12px; margin-left:8px; vertical-align:2px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px 28px; margin-bottom:20px; }
+  h2 { font-size:17px; margin:0 0 4px; }
+  h2 .no { color:var(--blue); margin-right:6px; }
+  .desc { color:var(--sub); font-size:13px; margin:0 0 14px; }
+  .frame { margin-bottom:26px; }
+  .frame:last-child { margin-bottom:0; }
+  .frame h3 { font-size:15px; margin:0 0 8px; font-weight:600; }
+  .frame h3 .badge { font-size:12px; font-weight:normal; border-radius:4px; padding:0 6px; margin-left:8px; }
+  .badge.cur { background:#fff1f0; color:#f5222d; border:1px solid #ffccc7; }
+  .badge.new { background:#e6f7ff; color:#1890ff; border:1px solid #91d5ff; }
+  .frame img { width:100%; border:1px solid var(--line); border-radius:8px; display:block; }
+  .frame .note { color:var(--sub); font-size:12px; margin-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#fafafa; font-weight:600; }
+  .warn { background:#fffbe6; border:1px solid #ffe58f; border-radius:8px; padding:12px 16px; font-size:13px; margin-top:14px; }
+  .warn b { color:#d48806; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>订单列表收件人 pin 脱敏与导出限制<span class="tag">PRD-2026-040</span></h1>
+  <div class="meta">积分商城 · 商家后台（shop 端）· 形态 feature · 4 个需求点均配置/展示档 · 原型基于真实页面渲染</div>
+</header>
+
+<section>
+  <h2>一、需求与结论</h2>
+  <p class="desc">「收件人 pin」= 订单里的「用户 ID」字段（下单用户京东账号）。本期做隐私收口。</p>
+  <table>
+    <tr><th style="width:60px">#</th><th>需求点</th><th>改动</th><th>gap 档</th></tr>
+    <tr><td>R1</td><td>订单管理 tab 列表收件人 pin</td><td>「用户 ID」脱敏展示后两位（搜索保留）</td><td>配置/展示</td></tr>
+    <tr><td>R2</td><td>兑换优惠价订单 tab 列表收件人 pin</td><td>「用户 ID」脱敏展示后两位（搜索保留）</td><td>配置/展示</td></tr>
+    <tr><td>R3</td><td>兑换优惠价订单详情加小眼睛看真实 pin</td><td>默认脱敏 + 点击切换</td><td>配置/展示</td></tr>
+    <tr><td>R4</td><td>订单管理 tab 导出仅限兑换中</td><td>后端真实过滤 + 空结果提示</td><td>配置/展示</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>二、订单列表「用户 ID」脱敏展示后两位（R1/R2）</h2>
+  <p class="desc">两个列表 tab 都保留「用户 ID」列，值脱敏显示为 <code>****</code> + 后 2 位；搜索框保留，搜索仍支持。现状已是此口径，本期确认保持。</p>
+  <div class="frame">
+    <h3>订单管理 tab</h3>
+    <img src="01-订单管理列表-现状.png" alt="订单管理列表">
+    <div class="note">「用户 ID」列显示 <code>****23</code>（脱敏后 2 位），搜索区「用户 ID」输入框保留。</div>
+  </div>
+  <div class="frame">
+    <h3>兑换优惠价订单 tab</h3>
+    <img src="03-兑换优惠价订单列表-现状.png" alt="兑换优惠价订单列表">
+    <div class="note">「用户 ID」列显示脱敏后 2 位。</div>
+  </div>
+</section>
+
+<section>
+  <h2>三、兑换优惠价订单详情加小眼睛（R3）</h2>
+  <p class="desc">「用户 ID」默认脱敏，右侧加小眼睛；点击显示真实账号，再点切回。复用页面内「联系方式/地址」已有的明文查看交互。</p>
+  <div class="frame">
+    <h3>现状<span class="badge cur">改动前</span></h3>
+    <img src="05-兑换优惠价订单详情-现状.png" alt="详情现状">
+    <div class="note">「用户 ID」显示 <code>****23</code>，无小眼睛。</div>
+  </div>
+  <div class="frame">
+    <h3>改动后 · 默认脱敏<span class="badge new">加小眼睛</span></h3>
+    <img src="06-兑换优惠价订单详情-加小眼睛-默认脱敏.png" alt="详情加小眼睛默认脱敏">
+    <div class="note">「用户 ID」默认脱敏 <code>****23</code>，右侧蓝色小眼睛。</div>
+  </div>
+  <div class="frame">
+    <h3>点击小眼睛后 · 显示真实 pin<span class="badge new">明文</span></h3>
+    <img src="07-兑换优惠价订单详情-点小眼睛后显示真实pin.png" alt="点小眼睛后显示真实pin">
+    <div class="note">点击后显示真实账号 <code>jduser_abc123</code>；再次点击切回脱敏。</div>
+  </div>
+</section>
+
+<section>
+  <h2>四、订单管理 tab 导出仅限兑换中（R4）</h2>
+  <p class="desc">导出后端真实过滤，只导出「兑换中」订单；不再跟随状态筛选。若当前无「兑换中」订单（如筛选了一批其他状态后点导出），不生成空文件，提示「当前无可导出的兑换中订单」。10 分钟间隔照旧、导出字段不变；兑换优惠价订单 tab 导出本次不改。</p>
+  <div class="frame">
+    <h3>导出弹窗 · 现状<span class="badge cur">改动前</span></h3>
+    <img src="08-订单管理导出弹窗-现状.png" alt="导出弹窗现状">
+    <div class="note">第 1 条：可导出条件筛选后的且仅为商家自有实物类型的订单记录。</div>
+  </div>
+  <div class="frame">
+    <h3>导出弹窗 · 改动后<span class="badge new">仅兑换中</span></h3>
+    <img src="09-订单管理导出弹窗-仅兑换中.png" alt="导出弹窗仅兑换中">
+    <div class="note">安全提示第 1 条改为「仅导出「兑换中」状态的订单记录」。</div>
+  </div>
+  <div class="warn"><b>后端处理</b>：导出查询强制加「兑换中」状态过滤（不只改文案）；过滤结果为空时返回提示，不生成空文件夹。</div>
+</section>
+
+</div>
+</body>
+</html>

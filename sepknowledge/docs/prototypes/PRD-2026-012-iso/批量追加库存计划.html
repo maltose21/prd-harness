@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- PRD-2026-012-iso 批量定时追加库存任务 原型 · 真实 element-ui 组件 (Vue2 + element-ui 2.10, 与 fed.shop-brand 同版本) · 路径B: 在真实组件上构建 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>批量定时追加库存任务 · 原型</title>
+  <link rel="stylesheet" href="./vendor/element.css">
+  <script src="./vendor/vue.js"></script>
+  <script src="./vendor/element.js"></script>
+  <style>
+    body { margin:0; background:#F0F2F5; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#333; }
+    .app-header { height:56px; background:#fff; display:flex; align-items:center; padding:0 24px; font-size:18px; font-weight:600; border-bottom:1px solid #eee; }
+    .app-header .biz { margin-left:auto; font-size:14px; font-weight:400; color:#333; }
+    .app-header .biz a { color:#35a7ff; margin-left:6px; }
+    .page-wrap { padding:24px; }
+    .page-card { background:#fff; border-radius:4px; padding:24px 30px; }
+    .page-title { font-size:16px; font-weight:600; border-left:3px solid #35a7ff; padding-left:10px; margin:0 0 20px; }
+    .toolbar { margin-bottom:16px; }
+    .state-label { position:fixed; right:16px; bottom:16px; background:rgba(0,0,0,.72); color:#fff; padding:6px 12px; border-radius:4px; font-size:12px; z-index:9999; }
+    .stat-num { font-weight:600; }
+    .stat-ok { color:#67c23a; } .stat-skip { color:#e6a23c; } .stat-fail { color:#f56c6c; }
+    .sub-tip { color:#909399; font-size:12px; margin:4px 0 14px; }
+    .batch-meta { color:#606266; font-size:13px; margin-bottom:8px; }
+    .el-table .cell { font-size:13px; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="app-header">积分商城管理后台 <span class="biz">京东健康 <a>切换</a></span></div>
+  <div class="page-wrap">
+    <div class="page-card">
+      <div class="page-title">活动管理</div>
+
+      <!-- ===== 帧1 入口发起帧: 页面级工具栏(真实活动管理页) + 新增的批量入口按钮 ===== -->
+      <template v-if="state==='entry'">
+        <div class="toolbar">
+          <el-button type="primary">新建</el-button>
+          <el-button type="primary">查看活动商品</el-button>
+          <el-button type="primary" plain icon="el-icon-plus">批量新建追加计划</el-button>
+          <el-button plain icon="el-icon-tickets">追加计划管理</el-button>
+        </div>
+        <el-table :data="activityRows" border style="width:100%">
+          <el-table-column prop="id" label="活动ID" width="120" align="center"></el-table-column>
+          <el-table-column prop="name" label="活动名称" align="center"></el-table-column>
+          <el-table-column prop="statusStr" label="活动状态" width="120" align="center"></el-table-column>
+          <el-table-column prop="exchangeTime" label="活动可兑时间" align="center"></el-table-column>
+        </el-table>
+        <div class="sub-tip" style="margin-top:12px;">★ 现状「活动库存」列内齿轮按钮 = 单条版入口（对某一行单个商品设任务），保留不动；本期批量能力从上方页面级按钮「批量新建追加计划 / 追加计划管理」进入（入口形态升级，见 §3A）。</div>
+      </template>
+
+      <!-- ===== 帧2 填写帧: 批量创建表单(日期范围×每日时刻×多商品×每商品每日量) ===== -->
+      <template v-if="state==='fill'">
+        <div class="page-title" style="font-size:15px;">批量新建追加计划</div>
+        <el-form :model="form" label-width="130px" style="max-width:900px;">
+          <el-form-item label="选择活动商品" required>
+            <el-select v-model="form.wares" multiple placeholder="从活动商品中勾选（可多选）" style="width:100%;">
+              <el-option v-for="w in wareOptions" :key="w.id" :label="w.label" :value="w.id"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="日期范围" required>
+            <el-date-picker v-model="form.dateRange" type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd"></el-date-picker>
+            <span class="sub-tip" style="margin-left:12px;">须落在活动可兑时间窗内；单批 ≤ 31 天</span>
+          </el-form-item>
+          <el-form-item label="每日追加时刻" required>
+            <el-time-select v-model="form.time1" :picker-options="{start:'00:00',step:'00:30',end:'23:30'}" placeholder="时刻1" style="width:140px;"></el-time-select>
+            <el-time-select v-model="form.time2" :picker-options="{start:'00:00',step:'00:30',end:'23:30'}" placeholder="时刻2(可选)" style="width:160px;margin-left:8px;"></el-time-select>
+            <span class="sub-tip" style="margin-left:12px;">可加多个时刻，每个时刻每天各生成一条任务</span>
+          </el-form-item>
+          <el-form-item label="每商品每日追加量" required>
+            <el-input-number v-model="form.dailyStock" :min="1" :max="99999999" controls-position="right"></el-input-number>
+            <span class="sub-tip" style="margin-left:12px;">范围 1~99999999 件（对齐单条版限购数量口径）</span>
+          </el-form-item>
+          <el-form-item label="预计生成任务数">
+            <span class="stat-num">{{ previewCount }}</span> 条
+            <span class="sub-tip" style="margin-left:8px;">= 商品数 {{ form.wares.length }} × 天数 {{ dayCount }} × 时刻数 {{ timeCount }}（上限 5000 条）</span>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary">确认生成</el-button>
+            <el-button>取消</el-button>
+          </el-form-item>
+        </el-form>
+      </template>
+
+      <!-- ===== 帧3 异常态帧: 校验失败/超上限 ===== -->
+      <template v-if="state==='error'">
+        <div class="page-title" style="font-size:15px;">批量新建追加计划</div>
+        <el-alert title="展开任务数 6200 条，超过单批上限 5000 条" type="error" description="请缩小日期范围、减少商品或时刻数量后重试；或拆分为多批提交。" show-icon :closable="false" style="margin-bottom:16px;max-width:900px;"></el-alert>
+        <el-form :model="form" label-width="130px" style="max-width:900px;">
+          <el-form-item label="选择活动商品" required>
+            <el-select v-model="errForm.wares" multiple style="width:100%;">
+              <el-option label="已选 25 个商品" :value="1"></el-option>
+            </el-select>
+            <div style="color:#f56c6c;font-size:12px;">超上限贡献项：商品数 25</div>
+          </el-form-item>
+          <el-form-item label="日期范围" required>
+            <el-date-picker v-model="errForm.dateRange" type="daterange" range-separator="至" start-placeholder="开始" end-placeholder="结束"></el-date-picker>
+            <div style="color:#f56c6c;font-size:12px;">31 天</div>
+          </el-form-item>
+          <el-form-item label="每日追加时刻" required>
+            <el-tag>08:00</el-tag> <el-tag style="margin-left:4px;">20:00</el-tag>
+            <div style="color:#f56c6c;font-size:12px;">时刻数 8（含其它 6 个）→ 25×31×8=6200 > 5000</div>
+          </el-form-item>
+          <el-form-item label="每商品每日追加量" required>
+            <el-input v-model="errForm.stock" style="width:220px;" placeholder="请输入"></el-input>
+            <div style="color:#f56c6c;font-size:12px;">追加量必填，需为 1~99999999 的整数</div>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" disabled>确认生成</el-button>
+            <el-button>取消</el-button>
+          </el-form-item>
+        </el-form>
+      </template>
+
+      <!-- ===== 帧4 提交结果反馈帧: 成功N/跳过M ===== -->
+      <template v-if="state==='result'">
+        <div class="page-title" style="font-size:15px;">批量创建结果</div>
+        <el-result icon="success" title="批量追加计划已创建" sub-title="批次号 P20260731-018">
+          <template slot="extra">
+            <div style="font-size:14px;line-height:2;">
+              共展开 <span class="stat-num">960</span> 条任务：
+              成功创建 <span class="stat-num stat-ok">920</span> 条，
+              跳过 <span class="stat-num stat-skip">40</span> 条（时刻超出活动可兑时间窗）
+            </div>
+            <el-button type="primary" style="margin-top:12px;">查看该批次</el-button>
+            <el-button style="margin-top:12px;">再建一批</el-button>
+          </template>
+        </el-result>
+      </template>
+
+      <!-- ===== 帧5 主体列表帧(批次管理 + 批次内任务含执行状态/实际量) ===== -->
+      <template v-if="state==='list'">
+        <div class="page-title" style="font-size:15px;">追加计划管理</div>
+        <div class="batch-meta">当前批次 <b>P20260720-006</b>：覆盖 3 个商品 × 5 天 × 2 时刻，共 30 条任务 · 创建人 jd_health · 创建于 2026-07-19</div>
+        <el-table :data="taskRows" border style="width:100%">
+          <el-table-column prop="ware" label="活动商品" align="center"></el-table-column>
+          <el-table-column prop="time" label="追加时刻" align="center"></el-table-column>
+          <el-table-column prop="plan" label="计划追加量" width="110" align="center"></el-table-column>
+          <el-table-column label="实际追加量" width="120" align="center">
+            <template slot-scope="s">
+              <span :class="{'stat-fail': s.row.actual!=null && s.row.actual < s.row.plan}">{{ s.row.actual==null ? '—' : s.row.actual }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="执行状态" width="130" align="center">
+            <template slot-scope="s">
+              <el-tag v-if="s.row.status==='待执行'" type="info" size="small">待执行</el-tag>
+              <el-tag v-else-if="s.row.status==='成功'" type="success" size="small">已执行成功</el-tag>
+              <el-tag v-else type="danger" size="small">执行失败</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column label="失败原因" align="center">
+            <template slot-scope="s"><span style="color:#909399;">{{ s.row.remark || '—' }}</span></template>
+          </el-table-column>
+          <el-table-column label="操作" width="90" align="center">
+            <template slot-scope="s">
+              <el-button v-if="s.row.status==='待执行'" type="text" style="color:#f56c6c;">删除</el-button>
+              <span v-else style="color:#c0c4cc;">—</span>
+            </template>
+          </el-table-column>
+        </el-table>
+        <div style="margin-top:16px;">
+          <el-button type="danger" plain icon="el-icon-delete">撤销本批未执行任务</el-button>
+        </div>
+      </template>
+
+      <!-- ===== 帧5b 空态 ===== -->
+      <template v-if="state==='empty'">
+        <div class="page-title" style="font-size:15px;">追加计划管理</div>
+        <el-table :data="[]" border style="width:100%" empty-text="暂无追加计划，点击「批量新建追加计划」创建">
+          <el-table-column label="批次号" align="center"></el-table-column>
+          <el-table-column label="覆盖商品数" align="center"></el-table-column>
+          <el-table-column label="任务总数" align="center"></el-table-column>
+          <el-table-column label="执行进度" align="center"></el-table-column>
+          <el-table-column label="操作" align="center"></el-table-column>
+        </el-table>
+      </template>
+
+      <!-- ===== 帧6 二次确认帧(批量撤销) ===== -->
+      <template v-if="state==='confirm'">
+        <div class="page-title" style="font-size:15px;">追加计划管理</div>
+        <el-table :data="taskRows.slice(0,3)" border style="width:100%;opacity:.5;">
+          <el-table-column prop="ware" label="活动商品" align="center"></el-table-column>
+          <el-table-column prop="time" label="追加时刻" align="center"></el-table-column>
+          <el-table-column prop="status" label="执行状态" align="center"></el-table-column>
+        </el-table>
+        <div class="msgbox-mock">
+          <el-card style="max-width:440px;margin:24px auto;box-shadow:0 2px 12px rgba(0,0,0,.15);">
+            <div style="font-size:16px;font-weight:600;margin-bottom:12px;"><i class="el-icon-warning" style="color:#e6a23c;"></i> 确认撤销本批未执行任务？</div>
+            <div style="font-size:13px;color:#606266;line-height:1.9;">
+              本批 30 条任务中，<b>18 条待执行</b>将被撤销（作废，不再到点追加）；<br>
+              <b>12 条已执行</b>（成功/失败）不受影响，<b class="stat-fail">已追加的库存不会回滚</b>。<br>
+              撤销后不可恢复。
+            </div>
+            <div style="text-align:right;margin-top:16px;">
+              <el-button size="small">取消</el-button>
+              <el-button size="small" type="danger">确认撤销</el-button>
+            </div>
+          </el-card>
+        </div>
+      </template>
+
+      <!-- ===== 帧7 确认后结果帧(撤销成功提示 + 列表刷新: 待执行→已撤销) ===== -->
+      <template v-if="state==='postconfirm'">
+        <div class="page-title" style="font-size:15px;">追加计划管理</div>
+        <el-alert title="撤销成功：本批 18 条待执行任务已撤销" type="success" show-icon :closable="false" style="margin-bottom:16px;max-width:900px;"></el-alert>
+        <div class="batch-meta">当前批次 <b>P20260720-006</b>：18 条已撤销，12 条已执行保持不变</div>
+        <el-table :data="postRows" border style="width:100%">
+          <el-table-column prop="ware" label="活动商品" align="center"></el-table-column>
+          <el-table-column prop="time" label="追加时刻" align="center"></el-table-column>
+          <el-table-column prop="plan" label="计划追加量" width="110" align="center"></el-table-column>
+          <el-table-column label="实际追加量" width="120" align="center">
+            <template slot-scope="s"><span>{{ s.row.actual==null ? '—' : s.row.actual }}</span></template>
+          </el-table-column>
+          <el-table-column label="执行状态" width="130" align="center">
+            <template slot-scope="s">
+              <el-tag v-if="s.row.status==='已撤销'" type="info" size="small">已撤销</el-tag>
+              <el-tag v-else-if="s.row.status==='成功'" type="success" size="small">已执行成功</el-tag>
+              <el-tag v-else type="danger" size="small">执行失败</el-tag>
+            </template>
+          </el-table-column>
+        </el-table>
+      </template>
+
+    </div>
+  </div>
+  <div class="state-label">帧: {{ state }}</div>
+</div>
+<script>
+window.__app = new Vue({
+  el: '#app',
+  data: {
+    state: 'entry',
+    activityRows: [
+      { id:10231, name:'618 健康品类积分兑换活动', statusStr:'进行中', exchangeTime:'2026-06-01 ~ 2026-06-30' },
+      { id:10232, name:'暑期营养品追加库存活动', statusStr:'进行中', exchangeTime:'2026-07-01 ~ 2026-08-31' },
+    ],
+    wareOptions: [
+      { id:88101, label:'汤臣倍健蛋白粉 600g (SKU 100012043211)' },
+      { id:88102, label:'Swisse 钙片 150粒 (SKU 100008765432)' },
+      { id:88103, label:'养生堂维生素C 60片 (SKU 100019283746)' },
+    ],
+    form: { wares:[88101,88102,88103], dateRange:['2026-07-01','2026-07-05'], time1:'10:00', time2:'20:00', dailyStock:200 },
+    errForm: { wares:[1], dateRange:[], stock:'' },
+    taskRows: [
+      { ware:'汤臣倍健蛋白粉 600g', time:'2026-07-20 10:00', plan:200, actual:200, status:'成功', remark:'' },
+      { ware:'汤臣倍健蛋白粉 600g', time:'2026-07-20 20:00', plan:200, actual:150, status:'成功', remark:'可追加库存不足，部分追加' },
+      { ware:'Swisse 钙片 150粒', time:'2026-07-20 10:00', plan:100, actual:0, status:'失败', remark:'可追加库存为 0' },
+      { ware:'Swisse 钙片 150粒', time:'2026-07-21 10:00', plan:100, actual:null, status:'待执行', remark:'' },
+      { ware:'养生堂维生素C 60片', time:'2026-07-21 20:00', plan:300, actual:null, status:'待执行', remark:'' },
+    ],
+    postRows: [
+      { ware:'汤臣倍健蛋白粉 600g', time:'2026-07-20 10:00', plan:200, actual:200, status:'成功' },
+      { ware:'汤臣倍健蛋白粉 600g', time:'2026-07-20 20:00', plan:200, actual:150, status:'成功' },
+      { ware:'Swisse 钙片 150粒', time:'2026-07-20 10:00', plan:100, actual:0, status:'失败' },
+      { ware:'Swisse 钙片 150粒', time:'2026-07-21 10:00', plan:100, actual:null, status:'已撤销' },
+      { ware:'养生堂维生素C 60片', time:'2026-07-21 20:00', plan:300, actual:null, status:'已撤销' },
+    ],
+  },
+  computed: {
+    dayCount(){ if(!this.form.dateRange||this.form.dateRange.length<2) return 0; var a=new Date(this.form.dateRange[0]),b=new Date(this.form.dateRange[1]); return Math.round((b-a)/86400000)+1; },
+    timeCount(){ return [this.form.time1,this.form.time2].filter(Boolean).length; },
+    previewCount(){ return this.form.wares.length * this.dayCount * this.timeCount; },
+  }
+});
+</script>
+</body>
+</html>

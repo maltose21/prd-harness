@@ -1,0 +1,26 @@
+[
+  {
+    "path": "skills/card-extract-pipeline/SKILL.md",
+    "sha256": "afe0a9ac8362caf5b6f9c0d6d51931567e55fd9fcdd58f2ee1abff0dbfac9e1e",
+    "mode": "local_file",
+    "at": "2026-12-03T05:52:36.074056+00:00"
+  },
+  {
+    "path": "skills/card-knowledge-loader/SKILL.md",
+    "sha256": "16ae6f8807de19c41f16457b2e55ddd963c1fe9bfb6e10d69f3792b347533a74",
+    "mode": "local_file",
+    "at": "2026-12-03T05:52:36.077224+00:00"
+  },
+  {
+    "path": "skills/card-prd-writer/SKILL.md",
+    "sha256": "0e83c0fae67208fe09e176edfbb844dc1b5b6c398a151c2205b37ee4b5ebaa75",
+    "mode": "local_file",
+    "at": "2026-12-03T07:14:05.691961+00:00"
+  },
+  {
+    "path": "skills/card-prd-reviewer/SKILL.md",
+    "sha256": "dfe878c4f41527818cfb2535436ff29f4b594f6263d563c21903d6f9c27773c7",
+    "mode": "local_file",
+    "at": "2026-12-03T07:16:58.667062+00:00"
+  }
+]

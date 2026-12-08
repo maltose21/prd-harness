@@ -1,0 +1,38 @@
+prd_id: PRD-2026-012
+title: 小金库接入超市卡充值 — 卡中台部分子PRD
+source_document: 【PRDing】小金库接入超市卡充值v26.7.7.pdf（主PRD，肖赞玉 V0.1 2025-05-21）
+source_author: 肖赞玉(Jade)
+source_version: v26.7.7 / V0.1
+analysis_scope: 卡中台充值域（小金库转充超市卡：提单充值主流程 + 无赠金充值CN6对账 + 包礼品卡风控接口 + 逆向退款残余职责）。上下游标注：小金库/激励中台/礼品卡系统/营销风控/收银台-统一代扣网关/聚宝盆退款系统/超市
+created: 2026-06-30
+status: phase-3-deliver-done
+quality_level: 待Reviewer判定
+draft_version: v1
+deliver_version: final
+requirement_types:
+  - 小金库转充超市卡提单充值主流程（状态流转类 + 新增能力 overlay）
+  - 无赠金充值判定 + 科技MQ↔卡中台赠金一致性对账（消费写类 CN6）
+  - 包礼品卡营销风控/验资接口（决策类-非选取型，配合透传）
+  - 逆向退款（CN5/XM-9 越界 — 卡中台仅残余职责，显式不做声明）
+note: |
+  本 session 为全新任务，不复用历史 session 结论（遵循 feedback_no_prior_session_bleed）。
+  主PRD「小金库接入超市卡充值」涉及7个产品系统（营销风控/超市/保险/小金库/激励中台/卡中台/礼品卡），
+  本子PRD仅分析【卡中台（崔兆明）】负责的部分，其余系统作为上下游依赖标注，不展开。
+  卡中台 P0 职责（主PRD 涉及系统表）：①调用激励赠金估算接口 ②包礼品卡风控接口（已有）③提单接口屏蔽收银台链接。
+  逆向退款应用 CN5/XM-9 越界辨别闸：退款由聚宝盆退款系统+礼品卡/红包系统承担，不经卡中台，仅残余订单状态同步待确认。
+key_facts:
+  - 超市卡=subTypeId 1081，购物卡路径（非E卡路径）：查档位→激励系统、赠品→赠金(红包)、预占→走激励预占、抵扣→按卡种[core:global.md/cross-module-rules §五]
+  - 充值走现有状态机（RechargeActivityTypeEnum 需新增"小金库转充超市卡"活动类型code）[core:recharge.md §8/§10]
+  - 提单屏蔽收银台链接=extMap BLOCK_PAY_URL_MARK=true，doGetPayUrl 跳过获取支付链接（因小金库代扣替代收银台支付）[core:recharge.md §5 step4]
+  - 无赠金充值=旧链路本就支持"有本金无赠金"，checkNeedPreAllocate：orderGiftInfos为空→不预占[core:recharge.md §5]
+  - 无赠金激励不下发激励活动id会导致卡中台流转后续流程异常（无赠金激励下发激励活动id待激励排期改造）[主PRD 上线沟通]
+  - CN6对账：科技MQ赠金 vs 卡中台查询激励赠金，须一致为空校验；不一致(MQ有赠金但卡中台返空)→短信提醒转充失败[主PRD 3.5无赠金case]
+  - 充值来源记录：E卡/购物卡充值来源记录（小金库），卡中台&礼品卡记录[主PRD 3.3]
+  - 渠道标识透传：卡中台提单透传渠道标识给礼品卡，礼品卡新增业务枚举+渠道编码拆分小金库写入订单xml[主PRD 涉及系统表 礼品卡]
+pm_confirmations:
+  Q1_活动类型: 新增独立活动类型"小金库转充超市卡"（卡中台有自己的活动类型体系RechargeActivityTypeEnum，position已有"4=退款转超市卡"先例）
+  Q2_无赠金充值: 接受本金照充+后台开关兜底（客诉风险用赔付/话术/可关入口缓解，CN6对账拦异常返空）
+  Q3_来源记录粒度: 来源标识=小金库+小金库交易流水号（卡中台已有来源卡信息/扩展落库字段承载，便于退款追溯/对账）
+  Q4_退款路径: 退款不经卡中台（CN5/XM-9），卡中台无状态同步残余职责
+  确认时间: 2026-06-30 第1轮
+  剩余依赖: 激励排期改造(PD-1无赠金下发活动id) + 研发RQ-2/3/4(代扣回流/CN6对账归属/风控入参)，产研评审对齐

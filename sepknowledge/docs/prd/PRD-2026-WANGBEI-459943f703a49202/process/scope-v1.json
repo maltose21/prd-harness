@@ -1,0 +1,10 @@
+{
+  "source": "meeting:459943f703a49202 + attached upstream PRD 9MS8HP65Q4Q3OC4CDIfe",
+  "items": [
+    {"id":"R1","requirement":"商品查询按商品下发已启用的人群限制类别、包ID、策略、不可兑标题与描述","owner":"积分中台","classification":"本方新增","authorization":"会议00:07:16–00:11:05、00:13:23–00:13:29；上游PRD接口下发字段","current_status":"现有配置模型含字段，当前公共商品查询返回模型未包含；代码索引及本地源码已核，未核origin/release"},
+    {"id":"R2","requirement":"目标店铺开通现有商品人群限制配置","owner":"积分中台/业务运营","classification":"本方复用","authorization":"会议00:24:41–00:25:39","current_status":"按会议沿用现有开通路径，不新增白名单管理UI"},
+    {"id":"R3","requirement":"兑换时人群资格与失败提示","owner":"积分中台","classification":"本方复用","authorization":"会议00:07:58、00:12:22–00:13:05","current_status":"两仓已有配置模型；新架构已见资格校验、策略和不可兑文案；本次不改兑换写链路"},
+    {"id":"D1","requirement":"用户人群命中判定、商品筛选、标签展示及降级开关","owner":"商超前台","classification":"外部依赖","authorization":"会议00:07:58、00:16:10、00:18:09–00:18:22、00:20:20–00:23:59；上游PRD","current_status":"不作为本方新增功能，不设计CMS、标签生产与前台过滤算法"},
+    {"id":"D2","requirement":"前台按商品顺序最多处理5个人群包ID、物料生产与展示空页处理","owner":"商超前台/业务运营","classification":"外部依赖","authorization":"上游PRD前台样式；会议00:20:52–00:23:59","current_status":"该上限不作用于积分中台返回，不截断本方包ID或商品"}
+  ]
+}

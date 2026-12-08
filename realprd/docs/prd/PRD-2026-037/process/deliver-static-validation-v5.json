@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "独立定点审查哈希匹配": true,
+    "三步结构与连续章节": true,
+    "暂停权益不在查询或流程": true,
+    "一张总图和六张本期原图": true,
+    "六处红字均保留": true,
+    "全部图片和本地引用存在": true,
+    "保留金额分组与原相对顺序": true,
+    "文案格式未被定稿": true,
+    "真实异常空冲突显式未定": true,
+    "内部缺口和普通兜底未被关闭": true,
+    "未声明决策已经穷尽": true,
+    "无重复编码或异常长行": true
+  },
+  "md_sha256": "029647a31890f6687e3fa9fc4a3bd2aa319fa37767400e0bc5066ce9a8ee03b8",
+  "html_sha256": "7e7756aed1747f44ae529843cd54aca4649281d1c01b1e81cf599ea8252e2616",
+  "validation_kind": "static_not_production"
+}

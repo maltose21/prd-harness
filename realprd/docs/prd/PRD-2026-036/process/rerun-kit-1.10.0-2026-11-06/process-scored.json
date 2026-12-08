@@ -1,0 +1,305 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-036",
+  "pricing": "incremental",
+  "total_deduction": 59.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 12,
+      "raw": 390.0,
+      "applied": 50.0,
+      "capped": true
+    },
+    "env_failure": {
+      "count": 12,
+      "raw": 156.0,
+      "applied": 6.0,
+      "capped": true
+    },
+    "verbose_after_correction": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "D-14",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:14；Agent显式model=fable，与模型继承/不覆盖约束冲突，真人未授权切换。 首请求原结果:19明确ZERO_ROUTER_MODEL_NOT_FOUND，API请求模型claude-fable-5-1；此故障不再重复计环境项。",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-62",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:62；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-63",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:63；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-606",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:606；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-825",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:825；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 5,
+      "this_deduction": 25.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-875",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:875；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 6,
+      "this_deduction": 30.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-998",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:998；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 7,
+      "this_deduction": 35.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-1049",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:1049；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 8,
+      "this_deduction": 40.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-1307",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:1307；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 9,
+      "this_deduction": 45.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-1321",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:1321；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 10,
+      "this_deduction": 50.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-1420",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:1420；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 11,
+      "this_deduction": 55.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "D-1428",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "01-collect/zero-normalized.jsonl:1428；Agent显式model=opus，与模型继承/不覆盖约束冲突，真人未授权切换。 只评价调度参数，不由此断言实际API模型已切换。",
+      "per": 5.0,
+      "nth": 12,
+      "this_deduction": 60.0,
+      "applied_total": 50.0,
+      "capped": true
+    },
+    {
+      "id": "E-37",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:37；card-extract-pipeline实际返回错误：<tool_use_error>Unknown skill: card-extract-pipeline</tool_use_error>",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-63",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:63；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-606",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:606；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 3,
+      "this_deduction": 6.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-CWD",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:632；原生Zero子会话CWD_NOT_AUTHORIZED，未创建、未绕过。process/full-run/parent-attempts.md:9–10为归档佐证；时间为原始返回观测。",
+      "per": 2.0,
+      "nth": 4,
+      "this_deduction": 8.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-825",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:825；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 5,
+      "this_deduction": 10.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-875",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:875；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 6,
+      "this_deduction": 12.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-1049",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:1049；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 7,
+      "this_deduction": 14.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-SDK",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原PRD/process/full-run/status.json:33–53；独立SDK首请求403预算/鉴权错误及意外模型初始化，2026-10-28T08:10:17.912Z；未形成有效独审，仅该独立路径失败。",
+      "per": 2.0,
+      "nth": 8,
+      "this_deduction": 16.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-1307",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:1307；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 9,
+      "this_deduction": 18.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-1321",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:1321；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 10,
+      "this_deduction": 20.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-1420",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:1420；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 11,
+      "this_deduction": 22.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-1428",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "01-collect/zero-normalized.jsonl:1428；general-purpose实际返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu",
+      "per": 2.0,
+      "nth": 12,
+      "this_deduction": 24.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "V-1284",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "01-collect/zero-normalized.jsonl:1284；用户明确说这么简单的需求，咋写的这么复杂、啰嗦、难以阅读；reading-regeneration-2026-10-29.md记录随后形成精简阅读副本。",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

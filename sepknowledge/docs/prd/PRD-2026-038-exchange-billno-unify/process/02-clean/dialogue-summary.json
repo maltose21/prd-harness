@@ -1,0 +1,49 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-038-exchange-billno-unify",
+  "counts": {
+    "对话总次数": 5,
+    "纠偏次数": 4,
+    "合理对话": 4,
+    "澄清次数": 0,
+    "其他对话次数": 1
+  },
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "other",
+      "summary": "发布到 JoySpace + 标题加前缀 + 要求评估生成质量（三项执行指令）",
+      "evidence": "line 567"
+    },
+    {
+      "round": 3,
+      "bucket": "correction",
+      "summary": "纠偏：指出评估质量时没用对应的 skill 分析",
+      "evidence": "line 622"
+    },
+    {
+      "round": 4,
+      "bucket": "correction",
+      "summary": "纠偏：点出有专门的归因分析 skill，指出 AI 用错了 skill",
+      "evidence": "line 635"
+    },
+    {
+      "round": 5,
+      "bucket": "correction",
+      "summary": "纠偏：点名正确的 skill 是 prd-process-analyzer",
+      "evidence": "line 644"
+    },
+    {
+      "round": 6,
+      "bucket": "correction",
+      "summary": "纠偏：要求回答为什么没直接用、问题在哪",
+      "evidence": "line 666"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求"
+    }
+  ]
+}

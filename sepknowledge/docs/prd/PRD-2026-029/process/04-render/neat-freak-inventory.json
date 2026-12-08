@@ -1,0 +1,362 @@
+[
+  {
+    "path": "draft/corrections.md",
+    "bytes": 1066,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "draft/汪贝抵钱人群定投与身份专享角标-待评审.docx",
+    "bytes": 16812,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "draft/汪贝抵钱人群定投与身份专享角标-待评审.md",
+    "bytes": 9641,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "draft/v2.md",
+    "bytes": 1925,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "draft/v1.md",
+    "bytes": 18006,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "draft/汪贝抵钱商品人群信息下发-v2.docx",
+    "bytes": 12447,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "draft/v1.reasoning.md",
+    "bytes": 6206,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "design/下发与角标-方案边界.md",
+    "bytes": 2192,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/v1.md",
+    "bytes": 7802,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/original-input.md",
+    "bytes": 1701,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/attachment-joyclaw.json",
+    "bytes": 6430,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/会议读取结果.md",
+    "bytes": 27404,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/meeting-joyclaw.json",
+    "bytes": 27963,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/meeting-detail.json",
+    "bytes": 14843,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/附件读取结果.md",
+    "bytes": 6227,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/images/积分中台配置.png",
+    "bytes": 414791,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/images/商户编码.png",
+    "bytes": 324316,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "extract/sources/images/CMS配置.png",
+    "bytes": 357063,
+    "decision": "原始材料或已接受PRD，不修改"
+  },
+  {
+    "path": "process/process-report.md",
+    "bytes": 20398,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/word-readback-v2.md",
+    "bytes": 2197,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/gap-evidence-v1.md",
+    "bytes": 9880,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/validation.md",
+    "bytes": 3539,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/process-scored.json",
+    "bytes": 9036,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/process-report.html",
+    "bytes": 40244,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/README.md",
+    "bytes": 1069,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/word-readback.md",
+    "bytes": 10023,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/process-score.md",
+    "bytes": 6074,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/eval-report.html",
+    "bytes": 47040,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/eval-report.md",
+    "bytes": 27090,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/process-judgements.json",
+    "bytes": 4696,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/word-preview.png",
+    "bytes": 434583,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/changepoint-score/extraction-notes.md",
+    "bytes": 1062,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/changepoint-score/scored.json",
+    "bytes": 13528,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/changepoint-score/changepoints.json",
+    "bytes": 10176,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/changepoint-score/changepoint-score.md",
+    "bytes": 7858,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/api-errors.json",
+    "bytes": 1001,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/retrieval-events.json",
+    "bytes": 6277,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/raw-scan-notes.md",
+    "bytes": 709,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/source-inventory.md",
+    "bytes": 767,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/README.md",
+    "bytes": 649,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/artifact-inventory.md",
+    "bytes": 1763,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/01-collect/scan.json",
+    "bytes": 1123096,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/dialogue-summary.json",
+    "bytes": 1192,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/rework-trace.json",
+    "bytes": 1124,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/dialogue-summary.md",
+    "bytes": 1038,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/dialogue-buckets.json",
+    "bytes": 899,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/rework-trace.md",
+    "bytes": 515,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/README.md",
+    "bytes": 687,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/scope-decisions.md",
+    "bytes": 645,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/token-usage.json",
+    "bytes": 66264,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/cleaned-signals.md",
+    "bytes": 654,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/02-clean/cleaning-log.md",
+    "bytes": 1032,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/04-render/render-log.md",
+    "bytes": 186,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/04-render/report-checklist.md",
+    "bytes": 1156,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/04-render/README.md",
+    "bytes": 601,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/04-render/merge-check.json",
+    "bytes": 344,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/04-render/standard-format.md",
+    "bytes": 788,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/04-render/visual-check.json",
+    "bytes": 2913,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/adoption-review-units.md",
+    "bytes": 18696,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/flow-analysis.md",
+    "bytes": 2051,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/adoption-summary.md",
+    "bytes": 35859,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/adoption-units.json",
+    "bytes": 45585,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/adoption-judgements.json",
+    "bytes": 73159,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/README.md",
+    "bytes": 1060,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/analysis-log.md",
+    "bytes": 1593,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/root-cause-table.md",
+    "bytes": 1262,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/adoption-summary.json",
+    "bytes": 109593,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/interaction-analysis.md",
+    "bytes": 1665,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/evidence-map.md",
+    "bytes": 1096,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/process-extras.md",
+    "bytes": 906,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/kb-inventory.md",
+    "bytes": 3631,
+    "decision": "本轮评估产物，检查一致性"
+  },
+  {
+    "path": "process/03-analyze/recommendations.md",
+    "bytes": 4841,
+    "decision": "本轮评估产物，检查一致性"
+  }
+]

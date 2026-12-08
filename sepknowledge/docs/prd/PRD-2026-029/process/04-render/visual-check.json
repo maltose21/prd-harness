@@ -1,0 +1,124 @@
+{
+  "qa_directory": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk",
+  "method": "Zero自动浏览器连接失败，使用本机无头Chrome；独立空白临时配置，不读取用户浏览器数据。交付HTML无脚本，测量脚本仅在QA副本。",
+  "results": [
+    {
+      "name": "eval-report-1440",
+      "image": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk/eval-report-1440.png",
+      "layout": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "metricCount": 8,
+        "labels": [
+          "耗时",
+          "token 消耗",
+          "对话次数",
+          "纠错次数",
+          "澄清次数",
+          "其他对话次数",
+          "文本终版/初版采纳率",
+          "语义采纳率"
+        ],
+        "foldSummaries": [
+          "证据备查 · 22 条(点击展开)",
+          "公式全文(点击展开)"
+        ],
+        "literalStars": false
+      }
+    },
+    {
+      "name": "eval-report-500",
+      "image": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk/eval-report-500.png",
+      "layout": {
+        "width": 500,
+        "documentWidth": 500,
+        "metricCount": 8,
+        "labels": [
+          "耗时",
+          "token 消耗",
+          "对话次数",
+          "纠错次数",
+          "澄清次数",
+          "其他对话次数",
+          "文本终版/初版采纳率",
+          "语义采纳率"
+        ],
+        "foldSummaries": [
+          "证据备查 · 22 条(点击展开)",
+          "公式全文(点击展开)"
+        ],
+        "literalStars": false
+      }
+    },
+    {
+      "name": "process-report-1440",
+      "image": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk/process-report-1440.png",
+      "layout": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "metricCount": 8,
+        "labels": [
+          "耗时",
+          "token 消耗",
+          "对话次数",
+          "纠错次数",
+          "澄清次数",
+          "其他对话次数",
+          "文本终版/初版采纳率",
+          "语义采纳率"
+        ],
+        "foldSummaries": [],
+        "literalStars": false
+      }
+    },
+    {
+      "name": "process-report-500",
+      "image": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk/process-report-500.png",
+      "layout": {
+        "width": 500,
+        "documentWidth": 500,
+        "metricCount": 8,
+        "labels": [
+          "耗时",
+          "token 消耗",
+          "对话次数",
+          "纠错次数",
+          "澄清次数",
+          "其他对话次数",
+          "文本终版/初版采纳率",
+          "语义采纳率"
+        ],
+        "foldSummaries": [],
+        "literalStars": false
+      }
+    }
+  ],
+  "final_merged_table_check": [
+    {
+      "width": 1440,
+      "image": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk/eval-report-1440.png",
+      "layout": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "metricCount": 8,
+        "folds": [
+          "证据备查 · 22 条(点击展开)",
+          "公式全文(点击展开)"
+        ]
+      }
+    },
+    {
+      "width": 500,
+      "image": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/zero/tmp/zero-prd-eval-final-qa.63qqd0hk/eval-report-500.png",
+      "layout": {
+        "width": 500,
+        "documentWidth": 500,
+        "metricCount": 8,
+        "folds": [
+          "证据备查 · 22 条(点击展开)",
+          "公式全文(点击展开)"
+        ]
+      }
+    }
+  ]
+}

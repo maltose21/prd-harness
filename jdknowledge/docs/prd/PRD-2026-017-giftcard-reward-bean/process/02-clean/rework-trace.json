@@ -1,0 +1,117 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v2",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-017-giftcard-reward-bean",
+  "versions": [
+    {
+      "stage": "extract",
+      "file": "v1.md",
+      "lines": 17,
+      "relative_path": "extract/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "extract/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v1.md",
+      "lines": 88,
+      "relative_path": "draft/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v2.md",
+      "lines": 100,
+      "relative_path": "draft/v2.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v2.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v3.md",
+      "lines": 105,
+      "relative_path": "draft/v3.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v3.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v4.md",
+      "lines": 139,
+      "relative_path": "draft/v4.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v4.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v5.md",
+      "lines": 124,
+      "relative_path": "draft/v5.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v5.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v6.md",
+      "lines": 50,
+      "relative_path": "draft/v6.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v6.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v7.md",
+      "lines": 70,
+      "relative_path": "draft/v7.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v7.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v8.md",
+      "lines": 69,
+      "relative_path": "draft/v8.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v8.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v9.md",
+      "lines": 58,
+      "relative_path": "draft/v9.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v9.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v10.md",
+      "lines": 58,
+      "relative_path": "draft/v10.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v10.md"
+    },
+    {
+      "stage": "deliver",
+      "file": "final.md",
+      "lines": 58,
+      "relative_path": "deliver/final.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "deliver/final.md"
+    }
+  ],
+  "gaps": [],
+  "scan_provided": true,
+  "note": "仅清点阶段目录中可识别的Markdown版本;其他布局须人工补清单。in_dialogue只表示文件名在线索中被明确提及,不证明写入、纠错或返工;未匹配/歧义/无扫描数据均须复核原始对话。"
+}

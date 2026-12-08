@@ -1,0 +1,34 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "409c21ec91a0448aa90f8286b85a1ad3",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-06",
+  "started_at": "2026-11-06T17:58:17.573947+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "这次 PRD 是怎么做出来的 — 月卡未购卡权益查询迁移",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06/process-report.html",
+  "md_sha256": "375614bffd10d4be450168ecc628886ddfc38f0d31ee5028b621b69f5a097ca6",
+  "html_sha256": "611ce1a0d507e9b71f4e0cf8359d19e872ec859fbbbf06307748be7ef3219a3d",
+  "updated_at": "2026-11-06T18:00:03.308034+08:00",
+  "folder": {
+    "id": "7WqARMTwC6dS2OjiaGiI",
+    "name": "2026.11.02-2026.11.08"
+  },
+  "ignored_folder_names": [
+    "2026.11.09-2026.15"
+  ],
+  "attachment": {
+    "fileId": "g5koj5SOEHTD4cs6orky",
+    "fileName": "process-report.html",
+    "size": 116961,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "MbHzhNDXV3HlaGgq45Z2",
+  "body_sha256": "4c826225ecd1683171b65358893e94c2b96bf76fd1c420c63b9d7a768ab90132",
+  "page_id": "fDRkfYRuek3Fkq6Fiilu",
+  "url": "https://joyspace.jd.com/pages/fDRkfYRuek3Fkq6Fiilu",
+  "scratch_removed": true
+}

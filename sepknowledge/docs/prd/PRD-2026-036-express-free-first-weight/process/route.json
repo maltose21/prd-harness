@@ -1,0 +1,9 @@
+{
+  "profile": "rules",
+  "shape": "feature",
+  "modules": ["exchange"],
+  "design_required": false,
+  "prototype_required": false,
+  "design_skip_reason": "gap三档：复用现有×3、配置/字段级可解×3、要改底层×0，无底层gap，无需/design",
+  "prototype_skip_reason": "本方无新增UI：页面在快递侧与PLUS前台，本方仅运营后台配置项新增，无新页面/控件/弹窗/表单/入口"
+}

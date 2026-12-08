@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD-2026-040 月卡xPLUS连续包年-卡中台 生成质量评估</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fffefa;--ink:#202b2b;--muted:#606d69;--line:#dce1da;--accent:#11665d;--accent-soft:#eaf3ee;--good:#226e52;--warn:#9a601c;--bad:#a34739;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{max-width:1120px;margin:auto;padding:56px 40px 90px;min-width:0}header.rpt{padding:0 0 32px;border-bottom:3px solid var(--accent);margin:0 0 22px;position:relative}.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:0 0 22px}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}header.rpt h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;letter-spacing:-.045em;font-weight:750;margin:0;max-width:980px}.report-subject{display:block;font-size:20px;line-height:1.6;letter-spacing:0;font-weight:500;color:var(--muted);margin-top:12px}.sub{font-size:13px;color:var(--muted);margin:18px 0 0;max-width:88ch}.sub:empty{display:none}.toc{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:0 0 26px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.toc a{flex:0 0 auto;display:block;padding:6px 13px;text-decoration:none;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.toc a:hover,.toc a:focus-visible{background:var(--accent-soft);color:var(--accent)}.tldr{margin:24px 0 36px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-size:15px}.tldr::before{content:"阅读摘要";display:block;font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.12em;margin-bottom:16px}.tldr>h2{font-size:17px;margin:0 0 14px;border:0;padding:0}.tldr p{margin:8px 0}.tldr ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.tldr li{margin:0;padding:0;line-height:1.85;font-size:14px}.tldr li>b:first-child{display:block;font-size:13px;font-weight:750;color:var(--accent);margin-bottom:5px}.tldr b{font-weight:700}.report-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:24px 0;min-width:0}.report-section>h2:first-child{margin-top:0}.report-section.metrics-section{padding:28px 0 0;background:none;border:0}.report-section.metrics-section>h2,.report-section.metrics-section>h3{padding-left:0}.report-section.metrics-section>blockquote,.report-section.metrics-section>p{margin-left:0;margin-right:0}h2{font-size:22px;font-weight:750;line-height:1.55;letter-spacing:-.025em;margin:40px 0 22px;padding-bottom:15px;border-bottom:1px solid var(--line);scroll-margin-top:90px}h3{font-size:17px;font-weight:700;line-height:1.65;margin:30px 0 14px;color:var(--ink)}h4{font-size:16px;margin:24px 0 12px}p{margin:12px 0;overflow-wrap:anywhere}b,strong{font-weight:700}ul,ol{padding-left:22px;margin:12px 0}li{margin:8px 0}li::marker{color:var(--accent)}blockquote{background:var(--accent-soft);border-left:3px solid #97bdb0;border-radius:0 9px 9px 0;margin:20px 0;padding:16px 20px;color:#425f56;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.why{color:var(--muted);font-size:14px}.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;min-width:0;scrollbar-width:thin}table{width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;background:var(--card)}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;overflow-wrap:anywhere}th{font-size:11px;font-weight:700;color:var(--muted);background:#f1f3ee;white-space:nowrap;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f0f5ef}td:first-child{font-weight:550}table[data-columns="5"]{min-width:760px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1050px}td.net-big{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums}.metrics-scroll{overflow:visible;border:0;border-radius:0;background:none}.metrics-table{display:block;background:transparent}.metrics-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.metrics-table tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metrics-table tr.metric{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;gap:12px}.metrics-table tr.metric:nth-child(-n+2),.metrics-table tr.metric.adoption{grid-column:span 2}.metrics-table tr.metric.adoption{background:var(--accent-soft);border-color:#c4d9ce}.metrics-table td{display:block;border:0;padding:0;min-width:0}.metric-label{font-size:12px;color:var(--muted);font-weight:650!important;line-height:1.6}.metric-label::before{content:attr(data-index);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:inline-block;font-size:10px;color:#798c80;margin-right:9px;vertical-align:middle}.metric-value{font-size:30px;font-weight:750;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:23px;line-height:1.6;letter-spacing:-.025em}.metric.adoption .metric-value{font-size:42px;color:var(--accent)}.metric-secondary{display:block;font-size:13px;font-weight:500;line-height:1.8;color:var(--muted);letter-spacing:0;margin-top:5px}.metric-note{font-size:11px;line-height:1.85;color:var(--muted);font-weight:400!important;margin-top:auto;padding-top:10px!important;border-top:1px solid var(--line)!important}.metric.adoption .metric-note{border-color:#c4d9ce!important}.recommendation{position:relative;margin:18px 0;padding:22px 24px;border:1px solid var(--line);border-left:3px solid #89afa0;border-radius:0 12px 12px 0;background:#fbfcf8;line-height:1.95;font-size:14px}.recommendation:first-of-type{border-left-color:var(--accent);background:var(--accent-soft)}.recommendation p:first-child{margin-top:0}.recommendation p:last-child{margin-bottom:0}.recommendation>p>b:only-child{font-size:17px;line-height:1.65;display:block}.recommendation ul{list-style:none;padding:0;margin:14px 0 0}.recommendation li{padding:10px 0;margin:0;border-top:1px solid var(--line)}.recommendation li:first-child{border-top:0}.recommendation li b{color:var(--accent)}.item{padding:20px 24px;margin:16px 0;background:#fbfcf8;border:1px solid var(--line);border-radius:12px}.item h3{margin:0 0 10px}.chip{display:inline-block;font-size:11px;font-weight:650;line-height:1.5;padding:3px 8px;border-radius:5px;vertical-align:middle;margin-left:5px}.c-input,.c-good{background:var(--accent-soft);color:var(--accent)}.c-me{background:#f6eae4;color:var(--bad)}.c-warn{background:#f8efd9;color:var(--warn)}.c-minor{background:#eef0eb;color:var(--muted)}code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#eef1eb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:20px 0;background:#f0f3ec;color:#3c5148;padding:24px;border:1px solid var(--line);border-radius:10px;font:12px/1.9 ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}.fold{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fafbf6}.fold summary{cursor:pointer;padding:14px 18px;font-size:12px;font-weight:650;color:var(--muted)}.fold[open] summary{border-bottom:1px solid var(--line)}.fold>ul{padding:8px 24px 14px 38px;font-size:13px}.fold>pre{border:0;margin:0;padding:20px}.fold summary:hover{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}.report-section>hr:last-child{display:none}.hl{color:var(--accent);font-weight:700}.big{display:flex;flex-wrap:wrap;gap:14px}.stat{flex:1;padding:20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px}.stat .n{font-size:30px;font-weight:750}.stat .lbl{font-size:13px;color:var(--muted)}.toplink{font-size:12px;color:var(--muted);display:block;text-align:right}footer.rpt{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+@media(min-width:1500px){.wrap{transform:translateX(80px)}.toc{position:fixed;left:calc(50% - 740px);top:90px;width:180px;max-height:calc(100vh - 160px);display:flex;flex-direction:column;border:0;padding:0 14px 0 0;margin:0;border-right:1px solid var(--line);background:transparent;overflow-y:auto;overflow-x:hidden}.toc::before{content:"本页导航";font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted);padding:0 13px 14px}.toc a{white-space:normal;flex:none;padding:9px 13px}}
+@media(max-width:760px){.wrap{padding:30px 18px 56px}header.rpt{padding-bottom:24px}.eyebrow{margin-bottom:14px}header.rpt h1{font-size:30px}.report-subject{font-size:16px}.toc{margin-bottom:18px}.tldr{padding:20px}.tldr ul{grid-template-columns:1fr;gap:18px}.report-section{padding:22px 20px;margin:20px 0}h2{font-size:20px}h3{font-size:16px}.metrics-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics-table tr.metric:nth-child(-n+2){grid-column:span 2}.metrics-table tr.metric.adoption{grid-column:span 1}.metrics-table tr.metric{padding:17px}.metric-value{font-size:28px}.metric.adoption .metric-value{font-size:34px}.metric-label{font-size:11px}.metric-note{font-size:11px}.recommendation{padding:18px}th,td{padding:11px 12px}table:not(.metrics-table){min-width:540px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1000px}pre{padding:16px;font-size:11px}.sub{font-size:12px}footer.rpt{flex-direction:column;gap:3px}}
+@media(max-width:760px){
+table.knowledge-evidence-table:not(.metrics-table){display:block;min-width:0;width:100%}
+.knowledge-evidence-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.knowledge-evidence-table tbody,.knowledge-evidence-table tr,.knowledge-evidence-table td{display:block;width:100%}
+.knowledge-evidence-table tr{padding:12px;border-bottom:1px solid var(--line)}
+.knowledge-evidence-table tr:last-child{border-bottom:0}
+.knowledge-evidence-table td{border:0;padding:2px 0;overflow-wrap:anywhere}
+.knowledge-evidence-table td:last-child{font-size:12px}
+}
+@media(max-width:380px){.metric.adoption .metric-value{font-size:29px}.metrics-table tr.metric{padding:14px}.wrap{padding-left:14px;padding-right:14px}.metric-label::before{margin-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;color:#202b2b;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0;transform:none}.toc{display:none}header.rpt{margin-bottom:16px;padding-bottom:18px}header.rpt h1{font-size:25pt}.eyebrow{margin-bottom:10px}.sub{font-size:9pt}.tldr{padding:14px;margin:14px 0;font-size:10pt}.tldr ul{grid-template-columns:1fr 1fr;gap:12px}.tldr li{font-size:9pt}.report-section{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;margin:18px 0;break-inside:auto}h2{font-size:16pt;break-after:avoid;margin-bottom:12px}h3{font-size:12pt;break-after:avoid}.metrics-table tbody{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metrics-table tr.metric{padding:12px;break-inside:avoid}.metric-value{font-size:22pt}.metric.adoption .metric-value{font-size:28pt}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:14pt}.metric-label,.metric-note{font-size:8pt}.scroll{overflow:visible;break-inside:auto}table,table:not(.metrics-table),table[data-columns]{min-width:0;width:100%;font-size:8pt;table-layout:fixed}th,td{padding:6px;white-space:normal}tr{break-inside:avoid}thead{display:table-header-group}.recommendation{break-inside:auto;padding:14px;font-size:9pt}.fold{break-inside:auto}.fold::details-content{content-visibility:visible;height:auto}.fold:not([open])>*:not(summary){display:block}.fold>ul{display:block}.fold summary{font-size:9pt}pre{font-size:8pt;white-space:pre-wrap;overflow:visible}footer.rpt{font-size:8pt}}
+</style>
+</head><body>
+<main class="wrap">
+<header class="rpt"><div class="eyebrow">PRD · 生成复盘</div><h1>PRD-2026-040 月卡xPLUS连续包年-卡中台 生成质量评估</h1><div class="sub"></div></header>
+<nav class="toc">
+<a href="#总评">总评</a>
+<a href="#知识库查了什么，哪些用到了">知识查询</a>
+<a href="#一、提效事实">过程数据</a>
+<a href="#关键返工与根因">关键返工</a>
+<a href="#终稿未闭合与业务影响">终稿风险</a>
+<a href="#下次优先改动与验收">改进验收</a>
+<a href="#二、提效参考">提效参考</a>
+<a href="#证据与数据边界">证据与数据边界</a>
+<a href="#知识回流与优化落地">知识回流与优化落地</a>
+</nav>
+<div class="tldr">
+<h2 id="总评">总评</h2>
+<p>本轮生成「月卡 x PLUS 连续包年 — 卡中台透传 PLUS 身份」，覆盖从原始需求（BRD 卡中台相关摘录 + 康杙群聊截图）到已交付终稿（<code>draft/v3.md</code>，已发布 JoySpace）。活跃 3.99 小时（8 个活跃块，日历跨度 27.27 小时括注）。对话 10 回合（纠偏 4 + 澄清 0 + 其他 6）。文本采纳率 57.1%、语义采纳率 89.3%（初稿 28 内容单元为分母）。产物侧 3 个大改造点终版全部 correct；两处返工：①<b>漏抽「不做默认选中」这条卡中台职责、并错误甩给购物车中台</b>（被康杙群聊截图纠正，最严重）；②过度追问「门店折扣指什么」（BRD 已写「本单再减X元 X取卡中台试算」）。另有一处流程返工：评估过程一开始凭记忆手写归因、未用 skill，被纠正后改用 prd-eval。</p>
+</div>
+<section class="report-section">
+<h2 id="知识库查了什么，哪些用到了">知识库查了什么，哪些用到了</h2>
+<blockquote>知识检索统计｜可见业务知识调用 13 次（主会话 13 次、子助手 0 次） · 关键词检索 6 次 · 正文读取尝试 6 次 · 返回内容 13 次 · 明确零命中 0 次 · 失败 0 次 · 无最终返回 0 次 · 用途逐条复核未提供</blockquote>
+<div class="scroll"><table class="data-table knowledge-evidence-table" data-columns="3">
+<thead><tr>
+<th>要解决的问题</th>
+<th>命中后的方案取舍</th>
+<th>原始证据与落点</th>
+</tr></thead><tbody>
+<tr>
+<td>卡中台小购推月卡链路现状</td>
+<td>采用——门详/购物车已有推荐超级月卡场景码，判断/试算链路已存在，不新建</td>
+<td><code>knowledge/core/meal-card.md</code> 月卡策略体系 + 场景枚举（mealBrandMonthlyRechargeInfoRecommendFromShop/Cart）</td>
+</tr>
+<tr>
+<td>月卡规则是否已透传「用户身份」</td>
+<td>采用——源码确认 extMap 已透传 <code>MONTHLY_CARD_USER_IDENTITY</code>，本次只是新增 PLUS 身份取值</td>
+<td><code>QueryMonthlyCardRechargeInfoStrategy.java</code> L104-113</td>
+</tr>
+<tr>
+<td>月卡试算能否算本单可减金额</td>
+<td>采用——门店折扣=现有试算复用，零新增</td>
+<td><code>doMonthlyCardRecommend</code> + 模拟勾选试算</td>
+</tr>
+<tr>
+<td>默认选中逻辑现状</td>
+<td>采用——<code>shouldDefaultSelectMonthlyStep</code> 在 DUCC 开关/功能标命中且可一单回本时全量勾选月卡档位</td>
+<td><code>MonthlyCardHelper.java</code> L30-48</td>
+</tr>
+</tbody></table></div>
+<p><b>检索结论</b>：代码查证基本充分，「推月卡链路已存在」「月卡规则已透传用户身份」「默认全量勾选逻辑现状」都坐实了。唯一实质缺口是「不做默认选中」这条职责归属——这不是检索缺失（BRD ⑦.2/⑧.2 原文已写、康杙截图更明确），而是<b>读需求时没逐条钉死归属</b>，把分配给卡中台的改动推给了购物车中台。</p>
+</section>
+<section class="report-section metrics-section">
+<h2 id="一、提效事实">一、提效事实</h2>
+<div class="scroll metrics-scroll"><table class="metrics-table" data-columns="3">
+<thead><tr>
+<th>指标</th>
+<th>数值</th>
+<th>怎么读 / 取数边界</th>
+</tr></thead><tbody>
+<tr class="metric" data-index="01">
+<td class="metric-label" data-index="01">耗时</td>
+<td class="metric-value">活跃 3.99 小时 / 日历跨度 27.27 小时括注，8 个活跃块</td>
+<td class="metric-note">以主会话时间估算；含多次独立审核子进程等待与发布/评估操作，非纯写作</td>
+</tr>
+<tr class="metric" data-index="02">
+<td class="metric-label" data-index="02">token 消耗</td>
+<td class="metric-value">输入合计 69,153,909（未缓存 16,141,813 + 缓存读 53,012,096）<span class="metric-secondary">/ 输出 226,193</span></td>
+<td class="metric-note">缓存写入 0；输入合计含缓存读取，非全部新增输入</td>
+</tr>
+<tr class="metric" data-index="03">
+<td class="metric-label" data-index="03">对话次数</td>
+<td class="metric-value">10</td>
+<td class="metric-note">= 纠错 4 + 澄清 0 + 其他 6</td>
+</tr>
+<tr class="metric" data-index="04">
+<td class="metric-label" data-index="04">纠错次数</td>
+<td class="metric-value">4</td>
+<td class="metric-note">漏默认选中职责、问门店折扣、技术术语表述、透传过度铺陈</td>
+</tr>
+<tr class="metric" data-index="05">
+<td class="metric-label" data-index="05">澄清次数</td>
+<td class="metric-value">0</td>
+<td class="metric-note">—</td>
+</tr>
+<tr class="metric" data-index="06">
+<td class="metric-label" data-index="06">其他对话次数</td>
+<td class="metric-value">6</td>
+<td class="metric-note">初始需求、放行×2、补康杙截图、发布+评估指令、问现状逻辑</td>
+</tr>
+<tr class="metric adoption" data-index="07">
+<td class="metric-label" data-index="07">文本终版/初版采纳率</td>
+<td class="metric-value">57.1%（16/28）</td>
+<td class="metric-note">初稿 draft/v1.md → 终稿 draft/v3.md；分母已复核（28 内容单元）</td>
+</tr>
+<tr class="metric adoption" data-index="08">
+<td class="metric-label" data-index="08">语义采纳率</td>
+<td class="metric-value">89.3%（25/28）</td>
+<td class="metric-note">16 逐字 + 9 kept = 25；2 changed + 1 dropped</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="report-section">
+<h2 id="关键返工与根因">关键返工与根因</h2>
+<p><b>返工 1（最严重业务返工）：漏抽「不做默认选中」并错误归属。</b> 初稿 v1 断言「卡中台本次只做一件事（透传 PLUS 身份）」，把 BRD ⑧.2「当月卡下发可转签/可领取信息时，不处理默认选中逻辑」这条卡中台职责甩给购物车中台。而康杙群聊截图明确写了卡中台三条（含「不处理默认选中逻辑」），用户怒斥「截图里不是写了吗，kangyi 的对话不是写了要做逻辑吗」。根因：读多系统需求时没逐条核对「每条改动归哪个系统」，同一动作（默认选中）在卡中台与购物车中台各有表述时想当然归类。终稿补 R4 + 独立一节「小购即买即用不做默认选中」。</p>
+<p><b>返工 2（PM 纠偏）：过度追问门店折扣。</b> 需求提取阶段用 AskUserQuestion 问「门店折扣指什么」，但 BRD 门详小购 2.1 已写「本单再减X元（X取卡中台试算）」，答案在输入里。用户答「就是现有试算能力复用」。根因：提问前没穷尽 BRD 原文。</p>
+<p><b>返工 3（表达）：用技术术语描述默认选中。</b> 用 DUCC 开关、功能标 <code>defaultSelectMonthlyStepWhenCoverFee</code> 描述，用户要求「用准确的业务语言描述出来」。根因：内容对但用了技术术语，违反 PRD 业务语言规范。</p>
+<p><b>返工 4（粒度）：透传部分过度铺陈。</b> 5 行大表被要求精简成一段。根因：把「不变」的现状也逐条铺进功能需求表。</p>
+<p><b>流程返工（非业务）：评估过程凭记忆手写归因。</b> 违反「复盘须用 skill」规则，被用户纠正后改用 prd-eval。</p>
+</section>
+<section class="report-section">
+<h2 id="终稿未闭合与业务影响">终稿未闭合与业务影响</h2>
+<div class="scroll"><table class="data-table" data-columns="3">
+<thead><tr>
+<th>待定项</th>
+<th>影响</th>
+<th>状态</th>
+</tr></thead><tbody>
+<tr>
+<td>月卡系统先新增「PLUS 身份（可领取/可转签）」判断并随月卡规则返回</td>
+<td>上游未就绪则卡中台无字段可透传，影响卡中台改造的上游时序</td>
+<td>已在终稿依赖表标「上游接口依赖」，非阻塞</td>
+</tr>
+</tbody></table></div>
+<p>无资金、状态、补偿相关未决项；本需求是纯透传 + 不做默认选中，不涉及资损。</p>
+</section>
+<section class="report-section">
+<h2 id="下次优先改动与验收">下次优先改动与验收</h2>
+<ul>
+<li><b>读多系统需求先逐条钉死归属（针对返工 1）</b>：BRD 里同一动作（如默认选中）在多个系统各有表述时，先回原文逐条核对「哪条归哪个系统」，不许按想当然归类、不许把分配给本方的改动推给下游。验收：用本次康杙截图当样例，AI 应一次抽全卡中台三条、不再把默认选中推给购物车中台。触发位置：<code>card-extract-pipeline</code> 的抽取环节。</li>
+</ul>
+<ul>
+<li><b>提问前穷尽输入（针对返工 2）</b>：凡是「原文已写」「代码能查」的点先自答，只把真定不了的留给 PM。验收：BRD 已写「本单再减X元（X取卡中台试算）」时，AI 不再把「门店折扣指什么」当产品决策问。触发位置：<code>card-extract-pipeline</code> 的追问环节。</li>
+</ul>
+</section>
+<section class="report-section">
+<h2 id="二、提效参考">二、提效参考</h2>
+<div class="scroll"><table class="data-table" data-columns="3">
+<thead><tr>
+<th>账目</th>
+<th>分</th>
+<th>依据</th>
+</tr></thead><tbody>
+<tr>
+<td>产物侧参考账</td>
+<td>74</td>
+<td>normalized-v2 独立毛分；3 个 CP 终版全 correct：CP1 透传 once_right、CP2 门店折扣 incomplete_later、CP3 不做默认选中 fixed_later</td>
+</tr>
+<tr>
+<td>过程扣分</td>
+<td>11</td>
+<td>missed_ask×1 + wrong_decision×2 + should_not_ask×1 已映射产物修复组不重复扣；实扣 ai_expression_corrected×1(-3) + verbose_after_correction×1(-3) + wrong_decision(手写归因)×1(-5)</td>
+</tr>
+<tr>
+<td>综合参考分</td>
+<td>63</td>
+<td>产物侧净分 74 − 过程扣分 11，仅参考，非实测省时/费用/准确率</td>
+</tr>
+</tbody></table></div>
+<h3 id="逐条判定表（产物侧，每条分都追得到依据）">逐条判定表（产物侧，每条分都追得到依据）</h3>
+<div class="scroll"><table class="data-table" data-columns="5">
+<thead><tr>
+<th>改造点</th>
+<th>状态</th>
+<th>演进</th>
+<th>扣分</th>
+<th>依据（原文定位）</th>
+</tr></thead><tbody>
+<tr>
+<td>CP1 透传 PLUS 身份</td>
+<td>对</td>
+<td>初版完整正确</td>
+<td>0</td>
+<td>BRD ⑦.2 要求能推月卡时透传 PLUS 身份（可转签/可领取）回传前台；初稿 v1 L21 已写对，终稿 v3 L21 保持</td>
+</tr>
+<tr>
+<td>CP1-R1 能推月卡时透传可转签/可领取</td>
+<td>对</td>
+<td>初版完整正确</td>
+<td>0</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>CP1-R2 判断能否推月卡、试算口径不变</td>
+<td>对</td>
+<td>初版完整正确</td>
+<td>0</td>
+<td>BRD ⑦.1；初稿 v1 L7 已写「逻辑不变」，终稿 v3 L10 保持</td>
+</tr>
+<tr>
+<td>CP1-R3 身份判断归月卡系统，卡中台不自行调 PLUS</td>
+<td>对</td>
+<td>初版完整正确</td>
+<td>0</td>
+<td>涉及系统表：月卡center=查询PLUS身份、卡中台=透传；初稿 v1 L7 已写对</td>
+</tr>
+<tr>
+<td>CP2 门店折扣复用现有试算</td>
+<td>对</td>
+<td>方向正确后补完整</td>
+<td>0</td>
+<td>BRD ④.2「领取弹层调卡中台获取门店折扣」，用户确认为现有试算复用；初稿未单列，v2 补 R3 后明确</td>
+</tr>
+<tr>
+<td>CP3 小购即买即用不做默认选中</td>
+<td>对</td>
+<td>错误后改正</td>
+<td>0</td>
+<td>BRD ⑧.2「不处理默认选中逻辑」，经康杙确认为卡中台职责；初稿 v1 完全漏掉（断言只做一件事），v3 补独立一节</td>
+</tr>
+<tr>
+<td>CP3-R1 下发可转签/可领取不做默认选中，未下发维持现状</td>
+<td>对</td>
+<td>错误后改正</td>
+<td>0</td>
+<td>终稿 v3 L27-28 两行落地</td>
+</tr>
+</tbody></table></div>
+<h3 id="过程失误表（逐条扣分）">过程失误表（逐条扣分）</h3>
+<div class="scroll"><table class="data-table" data-columns="4">
+<thead><tr>
+<th>失误</th>
+<th>类型</th>
+<th>扣分</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>P1 漏抽「不做默认选中」这条卡中台职责</td>
+<td>该问没问</td>
+<td>已映射 CP3</td>
+<td>康杙群聊截图明写卡中台三条，AI 只抽两条，把默认选中甩给购物车中台</td>
+</tr>
+<tr>
+<td>P2 断言「默认选中不是卡中台的活，是购物车中台的」</td>
+<td>判断错</td>
+<td>已映射 CP3</td>
+<td>同 P1 根因，错误归属</td>
+</tr>
+<tr>
+<td>P3 问「门店折扣指什么」</td>
+<td>不该问</td>
+<td>已映射 CP2</td>
+<td>BRD 2.1 已写「本单再减X元（X取卡中台试算）」，答案在输入里仍问</td>
+</tr>
+<tr>
+<td>P4 用技术术语描述默认选中逻辑</td>
+<td>表述错</td>
+<td>3</td>
+<td>DUCC 开关、功能标描述，用户要求改业务语言</td>
+</tr>
+<tr>
+<td>P5 透传部分过度铺陈</td>
+<td>啰嗦才裁</td>
+<td>3</td>
+<td>5 行大表被要求精简</td>
+</tr>
+<tr>
+<td>P6 评估过程凭记忆手写归因</td>
+<td>判断错</td>
+<td>5</td>
+<td>违反「复盘须用 skill」规则</td>
+</tr>
+</tbody></table></div>
+<h3 id="计分口径">计分口径</h3>
+<ul>
+<li>产物侧：normalized-v2 政策，每个大改造点固定预算；做对赚预算，方向正确后补完整（incomplete_later）赚 0.8、错误后改正（fixed_later）赚 0.5 并收救援费。CP1 一次做对，CP2 incomplete_later，CP3 fixed_later。</li>
+<li>过程侧：从 0 起计扣，同类第 N 次扣 per×N（递增计价），单类封顶。已映射产物修复组的项（P1/P2/P3）只记录不扣，实扣的是 P4(-3)、P5(-3)、P6(-5)。</li>
+<li>综合参考分 = 产物侧净分 − 过程扣分，只是按权重记账，不是测出来的工时/费用改善。</li>
+</ul>
+<p>重复计价已审：CP3 的 fixed_later 救援费对应「漏掉默认选中职责」（抽取/理解阶段的漏抽+错误归属），与 P1/P2 是同一根因，已映射不重复扣；CP2 的 incomplete_later 对应「门店折扣口径」，与 P3 同因已映射；P4/P5/P6 是表达、粒度、流程环节的不同错误，各自计费（见 03-analyze/duplicate-review.json）。</p>
+</section>
+<section class="report-section">
+<h2 id="证据与数据边界">证据与数据边界</h2>
+<ul>
+<li>版本链：extract/v1.md → draft/v1.md → draft/v2.md → draft/v3.md，见 02-clean/rework-trace.json。</li>
+<li>对话分桶：02-clean/dialogue-buckets.json + dialogue-summary.md（总 10 = 4+0+6，排除 4 回合：系统注入 + 康杙截图 3 帧）。</li>
+<li>过程评分：process-judgements.json + process-scored.json（-11）。</li>
+<li>采纳率：03-analyze/adoption-units.json + adoption-judgements.json + adoption-summary.md。</li>
+<li>知识检索台账：01-collect/knowledge-trace.json（量化见上方知识检索统计摘要行）。</li>
+<li>产物评分：changepoint-score/changepoints.json + scored.json + changepoint-score.md。</li>
+<li>数据缺口：活跃耗时为主观估算，非精确人工工时（token 用量已从 scan 取到）；本会话为活跃会话，transcript 持续追加，采集时已冻结快照（01-collect/source-snapshots/）。</li>
+</ul>
+</section>
+<section class="report-section">
+<h2 id="知识回流与优化落地">知识回流与优化落地</h2>
+<p>以下为本次复盘的具体处置，与过程根因共用证据；条目数不代替对话回合数。</p>
+<p>范围缺口：未写入知识库；action 均为 candidate 未应用</p>
+<div class="scroll"><table class="data-table" data-columns="5">
+<thead><tr>
+<th>ID / 类型</th>
+<th>更新内容、触发范围与例外</th>
+<th>目标及原生位置</th>
+<th>状态</th>
+<th>读取链验证</th>
+</tr></thead><tbody>
+<tr>
+<td>F1 / 流程改进</td>
+<td>读多系统需求时，先逐条核对「每条改动归哪个系统」，同一动作在多系统各有表述（如默认选中同时出现在卡中台与购物车中台）时回原文钉死归属，不许按想当然归类、不许把分配给本方的改动推给下游；适用：生成 PRD 的 extract 抽取阶段，BRD 涉及多系统且某动作在多个系统各有表述时；例外：BRD 原文已明确单一系统归属时按原文</td>
+<td>待定位 · 多系统归属核对</td>
+<td>候选，未应用</td>
+<td>不适用/见该项验证</td>
+</tr>
+<tr>
+<td>F2 / 流程改进</td>
+<td>追问前先穷尽 BRD 原文，原文已写清口径（如「本单再减X元（X取卡中台试算）」）时先自查再判断是否复用，不把输入已有答案的事抛给 PM；适用：生成 PRD 的追问环节，涉及某字段/口径的含义时；例外：原文确实没写、需业务拍板时再问</td>
+<td>待定位 · 提问前自检</td>
+<td>候选，未应用</td>
+<td>不适用/见该项验证</td>
+</tr>
+</tbody></table></div>
+<p>具体条件与可观察结果：</p>
+<ul>
+<li>F1：BRD 卡中台三条（含不处理默认选中）+ 购物车中台透传 → AI 一次抽全卡中台三条，不把默认选中推给购物车中台</li>
+<li>F2：BRD 门详小购 2.1 已写「本单再减X元（X取卡中台试算）」 → AI 不再把「门店折扣指什么」当产品决策问 PM</li>
+</ul>
+<p>完整来源定位、候选卡比较、局部修改前后文字及授权/应用证据保存在同目录 feedback.json。 待审内容见 knowledge-confirmation.md；选定条目后可使用 apply-feedback-prompt.md 继续执行。生成这些文件不代表批准或已入库。</p>
+</section>
+
+<footer class="rpt"><span>PRD 生成复盘</span><span>过程事实 · 根因分析 · 改进建议</span></footer>
+</main></body></html>

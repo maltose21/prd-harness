@@ -1,0 +1,742 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 2092,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "build_recheck_reports.py",
+    "bytes": 17985,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/README.md",
+    "bytes": 649,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/artifact-inventory.md",
+    "bytes": 1268,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/baseline-provenance.json",
+    "bytes": 721,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/cross-session-audit.json",
+    "bytes": 34714,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/first-visible.md",
+    "bytes": 5336,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/human-audit.json",
+    "bytes": 5902,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/kb-read-evidence.json",
+    "bytes": 49580,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/last-delivered.md",
+    "bytes": 1337,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/raw-scan-notes.md",
+    "bytes": 1147,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/recovered-prd/0f54509eaeb9.md",
+    "bytes": 4791,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/recovered-prd/99829b9e3ed3.md",
+    "bytes": 22800,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/recovered-prd/f685de43f1a3.md",
+    "bytes": 24425,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/recovered-prd/feba85f08032.md",
+    "bytes": 5336,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/recovered-versions.json",
+    "bytes": 9911,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/scan.json",
+    "bytes": 1305788,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/scope-recheck.json",
+    "bytes": 776,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/source-inventory.md",
+    "bytes": 732,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/01-collect/usage-audit.json",
+    "bytes": 146985,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/README.md",
+    "bytes": 687,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/cleaned-signals.md",
+    "bytes": 1116,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/cleaning-log.md",
+    "bytes": 344,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/correction-issues.json",
+    "bytes": 1224,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/dialogue-buckets.json",
+    "bytes": 1686,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/dialogue-summary.json",
+    "bytes": 2087,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/dialogue-summary.md",
+    "bytes": 1362,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/rework-trace.json",
+    "bytes": 621,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/rework-trace.md",
+    "bytes": 230,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/scope-decisions.md",
+    "bytes": 241,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/02-clean/usage-dedup.json",
+    "bytes": 142892,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/README.md",
+    "bytes": 1060,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/accounting-audit.json",
+    "bytes": 1372,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/adoption-judgements.json",
+    "bytes": 9656,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/adoption-summary.json",
+    "bytes": 19957,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/adoption-summary.md",
+    "bytes": 7305,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/adoption-units.json",
+    "bytes": 12414,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/analysis-log.md",
+    "bytes": 1490,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/comparison-note.md",
+    "bytes": 535,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/evidence-map.md",
+    "bytes": 848,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/evolution-note.md",
+    "bytes": 287,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/flow-analysis.md",
+    "bytes": 3332,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/interaction-analysis-recheck.md",
+    "bytes": 1927,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/interaction-analysis.md",
+    "bytes": 2403,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/kb-inventory.json",
+    "bytes": 69100,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/kb-inventory.md",
+    "bytes": 7724,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/process-extras.md",
+    "bytes": 1888,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/recommendations.md",
+    "bytes": 5335,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/report-fragments.json",
+    "bytes": 26020,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/03-analyze/root-cause-table.md",
+    "bytes": 1765,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/README.md",
+    "bytes": 601,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/merge-check.json",
+    "bytes": 353,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/process-gate.txt",
+    "bytes": 358,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/recheck-render-log.md",
+    "bytes": 629,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/render-log.md",
+    "bytes": 1061,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/report-checklist.md",
+    "bytes": 1184,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/screenshots/desktop-accounting.png",
+    "bytes": 393139,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/screenshots/desktop-recommendations.png",
+    "bytes": 423437,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/screenshots/desktop-summary.png",
+    "bytes": 277291,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/screenshots/narrow-process-390.png",
+    "bytes": 351039,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/screenshots/narrow-summary-390.png",
+    "bytes": 238487,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/standard-format.md",
+    "bytes": 848,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/04-render/static-verification.json",
+    "bytes": 525,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/README.md",
+    "bytes": 1049,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/changepoint-score/changepoint-score.md",
+    "bytes": 6208,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/changepoint-score/changepoints.json",
+    "bytes": 8946,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/changepoint-score/scored.json",
+    "bytes": 9378,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/eval-report.html",
+    "bytes": 57593,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/eval-report.md",
+    "bytes": 36553,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/process-judgements.json",
+    "bytes": 6757,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/process-report.html",
+    "bytes": 42885,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/process-report.md",
+    "bytes": 21955,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/process-score.md",
+    "bytes": 6595,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "first/process/process-scored.json",
+    "bytes": 10597,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "prepare_recheck.py",
+    "bytes": 10438,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "preview_reports.py",
+    "bytes": 1300,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "protected-baseline.json",
+    "bytes": 28915,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/README.md",
+    "bytes": 649,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/accepted-numbering-fix.md",
+    "bytes": 3839,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/artifact-hashes.json",
+    "bytes": 3526,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/artifact-inventory.md",
+    "bytes": 1474,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/baseline-provenance.json",
+    "bytes": 789,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/content-code-evidence.md",
+    "bytes": 12928,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/content-code-inventory.json",
+    "bytes": 2286,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/first-visible.md",
+    "bytes": 3839,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/invocation-metadata.json",
+    "bytes": 3854,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/protected-baseline.json",
+    "bytes": 1517,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/raw-scan-notes.md",
+    "bytes": 977,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/scan.json",
+    "bytes": 1523186,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/scope-recheck.json",
+    "bytes": 684,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/scope.json",
+    "bytes": 1056,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/01-collect/source-inventory.md",
+    "bytes": 640,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/README.md",
+    "bytes": 687,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/cleaned-signals.md",
+    "bytes": 1146,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/cleaning-log.md",
+    "bytes": 344,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/dialogue-buckets.json",
+    "bytes": 1137,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/dialogue-summary.json",
+    "bytes": 1478,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/dialogue-summary.md",
+    "bytes": 1243,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/rework-trace.json",
+    "bytes": 1898,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/rework-trace.md",
+    "bytes": 907,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/scope-decisions.md",
+    "bytes": 236,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/usage-dedup.json",
+    "bytes": 67459,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/02-clean/usage-records.json",
+    "bytes": 137663,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/README.md",
+    "bytes": 1060,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/adoption-judgements.json",
+    "bytes": 649,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/adoption-summary.json",
+    "bytes": 11243,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/adoption-summary.md",
+    "bytes": 3393,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/adoption-units.json",
+    "bytes": 8684,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/analysis-log.md",
+    "bytes": 1625,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/comparison-note.md",
+    "bytes": 670,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/evidence-map.md",
+    "bytes": 1171,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/evolution-note.md",
+    "bytes": 249,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/flow-analysis.md",
+    "bytes": 5061,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/interaction-analysis-recheck.md",
+    "bytes": 563,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/interaction-analysis.md",
+    "bytes": 2570,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/internal-evolution/adoption-judgements.json",
+    "bytes": 5496,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/internal-evolution/adoption-summary.json",
+    "bytes": 12634,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/internal-evolution/adoption-summary.md",
+    "bytes": 4704,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/internal-evolution/adoption-units.json",
+    "bytes": 6880,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/kb-inventory.json",
+    "bytes": 23123,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/kb-inventory.md",
+    "bytes": 22307,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/process-extras.md",
+    "bytes": 2193,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/recommendations.md",
+    "bytes": 6616,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/03-analyze/root-cause-table.md",
+    "bytes": 1662,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/README.md",
+    "bytes": 601,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/merge-check.json",
+    "bytes": 342,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/process-gate.txt",
+    "bytes": 361,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/recheck-render-log.md",
+    "bytes": 629,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/render-log.md",
+    "bytes": 969,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/report-checklist.md",
+    "bytes": 1177,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/screenshots/desktop-eight-metrics.png",
+    "bytes": 312265,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/screenshots/narrow-summary-390.png",
+    "bytes": 216087,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/standard-format.md",
+    "bytes": 873,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/04-render/static-verification.json",
+    "bytes": 528,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/README.md",
+    "bytes": 1153,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/changepoint-score/changepoint-score.md",
+    "bytes": 6304,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/changepoint-score/changepoints.json",
+    "bytes": 8921,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/changepoint-score/scored.json",
+    "bytes": 10096,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/eval-report.html",
+    "bytes": 55698,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/eval-report.md",
+    "bytes": 34958,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/process-judgements.json",
+    "bytes": 3744,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/process-report.html",
+    "bytes": 41281,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/process-report.md",
+    "bytes": 21436,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/process-score.md",
+    "bytes": 5084,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "second/process/process-scored.json",
+    "bytes": 7100,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "source-map.json",
+    "bytes": 359,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "verification-summary.json",
+    "bytes": 1241,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  },
+  {
+    "path": "verify_recheck.py",
+    "bytes": 5455,
+    "decision": "评估过：本次报告、源账、复算脚本或核验记录；无需扩大改动"
+  }
+]

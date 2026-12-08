@@ -1,0 +1,57 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v2",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028",
+  "versions": [
+    {
+      "stage": "extract",
+      "file": "v1.md",
+      "lines": 128,
+      "relative_path": "extract/v1.md",
+      "in_dialogue": false,
+      "dialogue_status": "not_found",
+      "matched_hint": null
+    },
+    {
+      "stage": "extract",
+      "file": "v2.md",
+      "lines": 134,
+      "relative_path": "extract/v2.md",
+      "in_dialogue": false,
+      "dialogue_status": "not_found",
+      "matched_hint": null
+    },
+    {
+      "stage": "extract",
+      "file": "v3.md",
+      "lines": 88,
+      "relative_path": "extract/v3.md",
+      "in_dialogue": false,
+      "dialogue_status": "not_found",
+      "matched_hint": null
+    },
+    {
+      "stage": "deliver",
+      "file": "final.md",
+      "lines": 48,
+      "relative_path": "deliver/final.md",
+      "in_dialogue": false,
+      "dialogue_status": "not_found",
+      "matched_hint": null
+    }
+  ],
+  "gaps": [
+    {
+      "stage": "extract",
+      "version_count": 3,
+      "untracked": [
+        "v1.md",
+        "v2.md",
+        "v3.md"
+      ],
+      "line_delta": "128→88",
+      "note": "该阶段有3个版本,3个未能与扫描线索明确匹配;需核对原始对话。这不是AI改版未留痕或返工成本的证明。"
+    }
+  ],
+  "scan_provided": true,
+  "note": "仅清点阶段目录中可识别的Markdown版本;其他布局须人工补清单。in_dialogue只表示文件名在线索中被明确提及,不证明写入、纠错或返工;未匹配/歧义/无扫描数据均须复核原始对话。"
+}

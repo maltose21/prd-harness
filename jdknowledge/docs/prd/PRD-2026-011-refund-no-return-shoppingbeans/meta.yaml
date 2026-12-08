@@ -1,0 +1,14 @@
+prd_id: PRD-2026-011
+title: 退款不退货对购物返豆退款扣豆与计费的影响与改造
+status: draft-v4-pm-trimmed
+created: 2026-09-13
+online_target: 2026-10-22
+domain: 购物返豆（shoppingbeans）主 + 京豆逆向（finance）辅
+route: ROUTE-MALL-002 + ROUTE-FIN-001
+lane: full
+risk_tags: [资损, 逆向, 跨系统, 对账]
+sources_count: 2
+open_questions: 0
+last_updated: 2026-09-21
+scope_note: v4——MQ只推计费不扣豆(扣豆由退款侧调聚宝盆链路驱动);仅新增识别fromSource=31按n件推计费;字段沿用skuNum不新增、仅31一种;扣豆与查应退豆接口不改
+

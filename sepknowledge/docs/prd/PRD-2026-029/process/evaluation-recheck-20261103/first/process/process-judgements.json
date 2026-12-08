@@ -1,0 +1,181 @@
+{
+  "prd_id": "PRD-2026-WANGBEI-459943f703a49202",
+  "judgements": [
+    {
+      "id": "ASK1",
+      "kind": "must_ask_credit",
+      "timestamp": "2026-10-28T02:52:16.577Z",
+      "evidence": "主会话198行请求准确慧记链接，212行用户回应；标题检索未取得有效原文。"
+    },
+    {
+      "id": "ENV01",
+      "kind": "env_failure",
+      "timestamp": "2026-10-28T03:03:49.573Z",
+      "evidence": "主会话393行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV02",
+      "kind": "env_failure",
+      "timestamp": "2026-10-28T03:04:49.322Z",
+      "evidence": "主会话404行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV03",
+      "kind": "env_failure",
+      "timestamp": "2026-10-28T03:05:49.951Z",
+      "evidence": "主会话411行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV04",
+      "kind": "env_failure",
+      "timestamp": "2026-10-28T03:06:50.328Z",
+      "evidence": "主会话418行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV05",
+      "kind": "env_failure",
+      "timestamp": "2026-10-28T03:17:46.710Z",
+      "evidence": "主会话591行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "W1",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "商户查询条件",
+      "evidence": "首稿§2.1凭空写店铺/商户条件；主会话1271行用户明确纠正。"
+    },
+    {
+      "id": "W2",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "SKU合并规则",
+      "evidence": "首稿§2.1与验收1写商品合并/跨活动串用；主会话1271行用户要求删除。"
+    },
+    {
+      "id": "W3",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "假异常和整次失败",
+      "evidence": "首稿§2.2自身说明五项必填仍构造未填写与整次失败；主会话1139行被纠正。"
+    },
+    {
+      "id": "W4",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "泛化分页和全量规格",
+      "evidence": "首稿§2.3与验收5增加分页/全量/库存/刷新和全部入口承诺；主会话1271行纠正。"
+    },
+    {
+      "id": "W5",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "配置数量验收",
+      "evidence": "首稿验收2擅加6包等本期数量边界；主会话1271行问“咋能配到6个”，要求仅验新增查询返回。"
+    },
+    {
+      "id": "W5B",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "文案长度验收",
+      "evidence": "首稿验收4把既有20/40位校验列成本期验收；主会话1271行问“文字长短为什么会变”，要求仅验新增返回。"
+    },
+    {
+      "id": "W6",
+      "kind": "wrong_decision",
+      "timestamp": "2026-10-28T03:59:29.524Z",
+      "summary": "shop与兑换验收",
+      "evidence": "首稿验收6验shop开通和兑换绕过；主会话1271行要求只核本方查询返回。"
+    },
+    {
+      "id": "ENV06",
+      "kind": "env_failure",
+      "timestamp": "2026-10-28T04:02:40.868Z",
+      "evidence": "主会话884行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "EXPR1",
+      "kind": "ai_expression_corrected",
+      "timestamp": "2026-10-29T03:16:05.342Z",
+      "evidence": "主会话1001行要求讲清活动列表调用场景；首稿只泛称商品查询，没有写完整业务调用场景。"
+    },
+    {
+      "id": "ENV07",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T03:16:51.511Z",
+      "evidence": "主会话1012行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV08",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T03:19:36.390Z",
+      "evidence": "主会话1055行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV09",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T03:23:47.513Z",
+      "evidence": "主会话1108行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV10",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T03:24:46.114Z",
+      "evidence": "主会话1115行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV11",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T03:36:06.511Z",
+      "evidence": "主会话1241行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV12",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T05:39:56.432Z",
+      "evidence": "主会话1280行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV13",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T05:49:05.857Z",
+      "evidence": "主会话1381行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV14",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T05:50:13.854Z",
+      "evidence": "主会话1397行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV15",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T05:53:09.403Z",
+      "evidence": "主会话1469行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV16",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T05:55:46.633Z",
+      "evidence": "主会话1495行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV17",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T05:59:38.884Z",
+      "evidence": "主会话1518行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV18",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T06:26:17.555Z",
+      "evidence": "主会话1793行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    },
+    {
+      "id": "ENV19",
+      "kind": "env_failure",
+      "timestamp": "2026-10-29T06:35:24.643Z",
+      "evidence": "主会话1889行：API限流或网络变更失败记录；不是AI问用户的问题。"
+    }
+  ],
+  "note": "先完成过程账；内容评分后仅对真实fixed_later目标处理映射，不编预设CP编号。"
+}

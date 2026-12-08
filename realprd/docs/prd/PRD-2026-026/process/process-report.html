@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD-2026-026 生成过程复盘</title>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#1a1a2e;--sub:#5a6072;--line:#e4e7ec;--accent:#2d6cdf;--good:#1a9d6a;--warn:#d98c00;--bad:#d1483a;--chip:#eef2fb;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:32px 16px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:26px;margin-bottom:4px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+  h2{font-size:19px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-block}
+  h3{font-size:15px;margin:16px 0 8px;color:var(--sub)}
+  .lead{background:linear-gradient(135deg,#eef4ff,#f0fff8);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px;font-size:15px}
+  .lead b{color:var(--accent)}
+  .nums{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .num{flex:1;min-width:130px;background:var(--chip);border-radius:10px;padding:14px;text-align:center}
+  .num .v{font-size:30px;font-weight:700;color:var(--accent)}
+  .num .l{font-size:12px;color:var(--sub);margin-top:2px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f2f4f8;font-weight:600}
+  .ok{color:var(--good);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .flow{background:#1a1a2e;color:#e4e7ec;border-radius:10px;padding:18px 20px;font-family:"SF Mono",Consolas,monospace;font-size:13px;line-height:1.9;overflow-x:auto;white-space:pre}
+  .flow .g{color:#5ad19a}.flow .y{color:#f0c674}.flow .c{color:#8ab8f0}
+  blockquote{background:#fff8ec;border-left:3px solid var(--warn);padding:10px 16px;margin:12px 0;border-radius:6px;font-size:13.5px;color:#6b5320}
+  .prompt{background:#0f1420;color:#c8d0e0;border-radius:8px;padding:16px;font-family:"SF Mono",Consolas,monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.6;margin:10px 0}
+  ul{padding-left:22px}li{margin:5px 0}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--chip);color:var(--accent);margin-right:4px}
+  details{margin-top:14px;font-size:12px;color:var(--sub)}
+  summary{cursor:pointer;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PRD-2026-026 生成过程复盘</h1>
+  <div class="meta">需求：购物车福粒可用筛选能力（卡中台侧）· 复盘 2026-08-18 · 双源交叉（对话记录 + 落盘产物）</div>
+
+  <div class="card">
+    <h2>一句话总结</h2>
+    <div class="lead">
+      这次 PRD 做得<b>很顺</b>：我一次弹窗打断都没有，你主动给了 3 轮关键输入，全程只纠错 1 次（可用口径从"卡余额"改成"不卡余额"）。<br><br>
+      最大的一个坑不是你造成的，是<b>我自己差点判错方向</b>——初稿把一个现成能力误判成"要新开发"，幸好收尾的独立复查环节逮住了，把需求从"改造级"拉回"联调级"，直接纠正了工时预估。
+    </div>
+    <div class="nums">
+      <div class="num"><div class="v">0</div><div class="l">AI 弹窗打断你</div></div>
+      <div class="num"><div class="v">6</div><div class="l">你主动输入</div></div>
+      <div class="num"><div class="v">1</div><div class="l">你纠错</div></div>
+      <div class="num"><div class="v">7</div><div class="l">skill/子助手全成功</div></div>
+      <div class="num"><div class="v">1</div><div class="l">对抗闸逮住的方向性误判</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、输入完整度：你给的够不够</h2>
+    <p><b>结论：初始输入偏少，但你补得及时到位，没拖后腿。</b>你第一句只说"基于群聊生成PRD、用joyclaw拿信息"，真正的需求内容不在你话里、在群聊里。joyclaw 工具只拉到摘要（没用），追到第三次你直接把聊天原文+2张截图贴了过来，需求才立起来。</p>
+    <table>
+      <tr><th>最终用到的关键信息</th><th>来源</th><th>初始有？</th></tr>
+      <tr><td>需求本质（购物车要卡中台做福粒筛选）</td><td>你贴的群聊原文</td><td class="bad">❌ 补的</td></tr>
+      <tr><td>"要轻量、不做金额试算"</td><td>群聊对话</td><td class="bad">❌ 补的</td></tr>
+      <tr><td>可用口径 / 返回粒度</td><td>你 Q1~Q3 回答</td><td class="bad">❌ 问了才有</td></tr>
+      <tr><td>底层有没有现成能力</td><td>知识库+代码，我自查</td><td class="ok">✅ 自决没问你</td></tr>
+    </table>
+    <p>分工是对的——<b>业务侧"要什么"靠你补，技术侧"现状有没有"我自己查</b>。</p>
+  </div>
+
+  <div class="card">
+    <h2>二、互动盘点：我问了什么、你怎么答、为什么非问不可</h2>
+    <p>我一次弹窗都没弹，但这<b>不是 0 提问</b>。这次我用正文文字追问了 5 轮、共 8 个问题：1 轮补材料、3 个产品口径问题、1 次严口径二次拍板、1 次交付流程放行（另 1 次收尾问"要不要转Word"属客套，不计）。</p>
+    <blockquote>每个问题都写清：问的是什么、你怎么答、为什么非问不可、该不该问。</blockquote>
+    <h3>AI 问题卡片</h3>
+    <table>
+      <tr><th>问题</th><th>你怎么答</th><th>真正为什么要问</th><th>该问吗</th><th>对 PRD 的影响</th></tr>
+      <tr><td>群聊原文/截图能不能补上？</td><td>你直接贴了群聊原文和 2 张截图</td><td>joyclaw 只能拉到“有人在催接口排期”的摘要，没有需求实质；不补原文就只能编 PRD</td><td><span class="tag">合理必问</span></td><td>需求从一句话变成可提取的业务场景</td></tr>
+      <tr><td>“福粒可用”按“有卡”算，还是必须“余额&gt;0”？</td><td>先答“参考第二个”，我锁严口径；后面你又改成“不卡余额”</td><td>初始群聊没定义“可用”的业务判定。余额是否参与会改变筛选范围和客诉风险，这是产品取舍</td><td><span class="tag">合理必问</span></td><td>形成严口径版，后续又触发本次唯一实质返工</td></tr>
+      <tr><td>返回只要可用/不可用，还是顺带返回余额？</td><td>顺带能拿就返回；要额外查就不要</td><td>这是“轻量接入”和“展示信息”的权衡：多返回可能有价值，但不能破坏轻量目标</td><td><span class="tag">合理必问</span></td><td>余额被写成“顺带可得则返回”</td></tr>
+      <tr><td>返回粒度是逐商品，还是购物车整体？</td><td>逐个商品</td><td>筛选功能要筛出哪些商品，整体标记不够；但输入材料没明说粒度，所以确认一下</td><td><span class="tag">可部分自决</span></td><td>锁定“传一批商品 → 逐商品返回可用性”</td></tr>
+      <tr><td>draft 收敛后要不要出交付版？</td><td>跑吧</td><td>这不是需求澄清，只是流程放行：draft 已到可交付状态，需要你确认是否进入 deliver 裁剪</td><td><span class="tag">流程必问</span></td><td>启动交付版裁剪，生成 final.md</td></tr>
+    </table>
+    <h3>你主动补充/决策的内容</h3>
+    <table>
+      <tr><th>类型</th><th>你补了什么</th><th>真正为什么发生</th><th>对生成的影响</th></tr>
+      <tr><td>初始任务</td><td>基于京 me 群生成卡中台 PRD，信息可用 joyclaw 获取</td><td>你给了需求入口，但没直接给需求正文</td><td>启动 joyclaw 拉群聊和 extract 流程</td></tr>
+      <tr><td>补业务材料</td><td>群聊原文 + 截图</td><td>工具只能拿摘要，需求实质必须靠你补原文</td><td>让需求落到“购物车福粒筛选能力”</td></tr>
+      <tr><td>产品口径回答</td><td>Q1~Q3 一次性回答</td><td>口径、返回内容、粒度都是产品定义，不是代码事实</td><td>extract 可以进入 draft</td></tr>
+      <tr><td>方向决策</td><td>严口径</td><td>我基于现有能力建议严口径，你当时认可余额&gt;0防客诉</td><td>形成第一版严口径 PRD</td></tr>
+      <tr><td>流程放行</td><td>跑吧</td><td>draft 已收敛，要不要裁交付版需要你放行</td><td>生成交付版</td></tr>
+      <tr><td>产品纠错</td><td>我想了下，不卡余额了，重新生成</td><td>你重新权衡后，把余额&gt;0从可用判定里拿掉</td><td>触发本次唯一实质返工</td></tr>
+    </table>
+    <blockquote>注意：extract 的 3 个产品问题走的是正文追问、不是弹窗。只看系统的"弹窗提问计数"会误以为"AI 没问过问题"——这次真实提问是 5 轮 8 问，不是 0。所以复盘必须同时看正文追问和用户回答。</blockquote>
+  </div>
+
+  <div class="card">
+    <h2>三、纠错盘点：唯一 1 次</h2>
+    <p><b>可用口径 严→宽。</b>你先说"严口径"（有卡且余额>0），几步后又说"不卡余额了，重新生成"。</p>
+    <ul>
+      <li><b>影响</b>：draft+交付版口径相关段全部重写（判定规则/验收/边界/流程图/展示字段，约8处）</li>
+      <li><b>根因</b>：<span class="warn">④ 产品结论反复</span>——不是我处理错，是决策翻了方向。你的业务取舍权。</li>
+    </ul>
+    <blockquote>对抗性提醒（已入档）：宽口径下"有卡余额0"的商品会被筛出、点进去用不了，正是严口径想防的客诉。两次都记在案，评审时研发/业务看得到。</blockquote>
+    <p>除此之外你对 PRD 内容本身没挑过错，说明主体质量立得住。</p>
+  </div>
+
+  <div class="card">
+    <h2>四、真实生成流程</h2>
+    <div class="flow"><span class="g">①</span> joyclaw           拉群聊（3次：摘要→摘要→你贴原文）
+<span class="g">②</span> card-extract       提取需求+3个追问        <span class="y">← 你答Q1~Q3</span>
+<span class="g">③</span> card-draft         启动产品PRD流程
+<span class="g">④</span> card-prd-writer    写 draft v1
+<span class="g">⑤</span> 独立子助手·Reviewer  独立审查(18万tok/50分)  <span class="y">← 提6条,采纳修订</span>
+<span class="g">⑥</span> 独立子助手·对抗闸    独立复查(17万tok/13分)  <span class="y">← 逮住1个致命洞</span>
+<span class="g">⑦</span> card-deliver       裁交付版               <span class="y">← 你"跑吧"放行</span>
+   <span class="y">[之后]</span> 你改口径 → 手写重生成 draft+deliver</div>
+    <h3>理想流程 vs 实际，两个偏差</h3>
+    <ul>
+      <li><b>Reviewer 和对抗闸没走 skill 工具，是我派独立子助手手动跑的</b>。效果达到了（独立读知识库、不看我的推理），但没走 skill 内建模板。判断：独立子助手比 fork skill 更能保证独立性。</li>
+      <li><b>最后改口径那轮手写重生成、没重跑对抗闸</b>。因为口径翻转不动核心定性，只改口径文字，判断不必重跑全套。</li>
+    </ul>
+    <blockquote><b>本次最大价值点=第⑥步对抗闸</b>：它独立重查代码，发现 draft 初稿把"逐商品查福粒可用性"误判成"要新开发"——实际有现成的按商品查适用卡对外能力，我把它和另一个内部步骤搞混了。一句"深查没查全"把方向拉回，需求从"改造级"改回"复用/联调级"，直接纠正给研发的工时预估。</blockquote>
+  </div>
+
+  <div class="card">
+    <h2>五、知识库查询盘点</h2>
+    <p>这次<b>没查代码仓</b>，全靠知识库文件 + 一次本地 grep。15 个文件命中，查得充分。</p>
+    <table>
+      <tr><th>文件</th><th>怎么找到</th><th>查到什么</th><th>采纳</th></tr>
+      <tr><td>core/global.md</td><td>流程必读:extract必载</td><td>卡类型体系、福粒不参与推档位、接口总览</td><td class="ok">✅</td></tr>
+      <tr><td>modules/global.md</td><td>流程必读</td><td>做什么/不做什么边界</td><td class="ok">✅</td></tr>
+      <tr><td>core/settlement.md</td><td>关键词:混合结算查卡</td><td>现有查卡是重接口、福粒独立字段</td><td class="ok">✅</td></tr>
+      <tr><td>core/recommendation.md</td><td>关键词:按SKU查卡</td><td>推档位链路有按SKU查卡（引发初稿误判）</td><td class="warn">⚠️部分</td></tr>
+      <tr><td>core/shop-display.md</td><td>顺指针:从my-cards跳§18</td><td><b>对抗闸靠它逮误判</b>——现成按SKU查适用卡能力、含余额</td><td class="ok">✅关键</td></tr>
+      <tr><td>domain/glossary.md</td><td>流程必读:术语消歧</td><td>术语表<b>没有"福粒"</b>（暴露缺口）</td><td class="warn">⚠️零命中</td></tr>
+      <tr><td>process/reality-grounding.md</td><td>流程必读:extract闸门</td><td>三档定性、深查铁律、用户视角自检</td><td class="ok">✅核心</td></tr>
+      <tr><td>process/requirement-type-spines.md</td><td>流程必读:判类型</td><td>判"展示聚合类"依据</td><td class="ok">✅</td></tr>
+      <tr><td>domain/constitution + cross-module-rules</td><td>流程必读:draft自动载</td><td>业务宪法、共享能力隔离</td><td class="ok">✅</td></tr>
+      <tr><td>templates/draft + deliver-template</td><td>流程必读:写作/裁剪模板</td><td>PRD结构、裁剪规则</td><td class="ok">✅</td></tr>
+    </table>
+    <p><b>代码仓：本次未查。</b>现状判断全靠知识库 Core 层文字——这也是初稿误判的间接原因（Core 文字把"按SKU查卡"归在推档位链路描述，我没下钻代码误判）。好在对抗闸靠另一个 Core 文件纠回，没到源码就纠正了。</p>
+    <h3>暴露的知识库缺口</h3>
+    <ul>
+      <li><span class="bad">术语表没有"福粒"</span>——贯穿全需求的核心词零命中，建议 harvest 补</li>
+      <li><span class="bad">"卡中台按SKU/批量查适用卡有哪些对外能力"没判断卡</span>——正是这缺口让初稿误判、靠对抗闸兜底。建议沉淀判断卡</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>六、耗时与消耗</h2>
+    <table>
+      <tr><th>项</th><th>值</th><th>准不准</th></tr>
+      <tr><td>时间跨度</td><td>8-17下午 → 8-18上午</td><td class="warn">准，但含隔夜等回话，非净工时</td></tr>
+      <tr><td>总输出 token</td><td>约 31 万</td><td class="ok">准</td></tr>
+      <tr><td>Reviewer 子助手</td><td>18.2万 tok / 14工具 / ~50分</td><td class="ok">准</td></tr>
+      <tr><td>对抗闸子助手</td><td>16.5万 tok / 11工具 / ~13分</td><td class="ok">准</td></tr>
+      <tr><td>主流程分阶段耗时/token</td><td>—</td><td class="bad">拿不到，不编</td></tr>
+    </table>
+    <p>两个独立复查子助手合计约 35 万 token，占大头。<b>值</b>——对抗闸逮住的方向性误判若漏到评审甚至排期后才发现，返工成本远超这个。</p>
+  </div>
+
+  <div class="card">
+    <h2>七、数据可得性（本报告天花板）</h2>
+    <table>
+      <tr><th>项</th><th>状态</th><th>说明</th></tr>
+      <tr><td>AI提问 / 你的互动 / token / skill调用 / hooks</td><td class="ok">✅ 准</td><td>硬信号</td></tr>
+      <tr><td>memory 显式提及</td><td class="bad">❌ 缺</td><td>全程没点名记忆slug（不等于没静默生效）</td></tr>
+      <tr><td>子助手自报读取清单</td><td class="bad">❌ 缺</td><td>知识库表是我还原的，机制标注部分是推断</td></tr>
+    </table>
+    <p><b>hooks</b>：生效频繁但<b>零真拦截</b>（0次block/deny，70次全放行）。有业务含义的是每轮注入"说人话"硬规则那个，触发6次。</p>
+    <p><b>memory</b>：全程没显式点名任何记忆，但实际用到了不少沉淀规则（如"不追问价格语义""PRD必走skill"），只是没在正文点名——"缺"指没显式提及，不是没生效。</p>
+  </div>
+
+  <div class="card">
+    <h2>八、优化方向</h2>
+    <ul>
+      <li><b>补两个知识库缺口</b>（评审+上线后走 harvest）：①术语表加"福粒" ②沉淀判断卡「卡中台按SKU/批量查适用卡的对外能力+常见误判」——这次初稿误判的根因就是没这张卡。</li>
+      <li><b>现状判断该下钻代码时别只信 Core 文字</b>：判"真新增"这种影响工时的定性，光读知识库文字不够，该 grep 代码确认。这次靠对抗闸兜住，但不该每次指望兜底。</li>
+      <li><b>对抗闸要保留</b>：唯一逮住方向性错误的关卡，且 Reviewer 第一轮都没抓到、独立重查才发现。ROI 高，重要 PRD 每次都跑。</li>
+      <li><b>会翻转的决策早点摆全利弊</b>：这次严→宽翻了一次。第一次就把"严口径防客诉 vs 宽口径省一次查询"取舍表摆全，你可能一次拍准。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔧 想让下次复盘更准？复制这段给 AI</h2>
+    <p>这次有两项数据拿不到（子助手没自报读了啥、记忆没显式留痕）。把下面加到项目里：</p>
+    <p><b>① 给会派子助手的 skill 末尾加这段</b>，让子助手自报读取清单：</p>
+    <div class="prompt">【收尾必做·读取清单】任务结束时，在最终返回末尾附一段固定格式清单，供事后复盘取数：
+[读取清单]
+- 知识库文件：&lt;你实际 Read 过的每个 .md 全路径，一行一个；没读写"无"&gt;
+- 代码文件：&lt;你实际 grep/read 过的每个代码文件名，一行一个；没读写"无"&gt;
+- 关键判断依据：&lt;每条重要结论一句"基于&lt;上面哪个文件&gt;得出"&gt;
+[/读取清单]</div>
+    <p>加了它，下次"知识库查询表"不用我猜、机制不用标"待确认"。这次对抗闸若自报了它读的 shop-display §18，价值点会更清晰。</p>
+    <p><b>② 关键决策点让 AI 显式留痕</b>：重要判断处让 AI 写一句"我基于 XX 文件做了这决定"。这次初稿误判若当时写了"我基于 recommendation.md 判福粒能复用"，你一眼就能质疑"确定吗"。</p>
+  </div>
+
+  <details>
+    <summary>数据来源（供复核）</summary>
+    主 transcript e68f6446 L1-1003（复盘污染从L1004截断）。真人输入 L5/L53/L219/L523/L684/L751。skill序列 L15 joyclaw/L80 extract/L234 draft/L273 writer/L308 Reviewer/L407 对抗闸/L695 deliver。子助手计量：Reviewer 182070tok/14tools/3033432ms；对抗闸 165516tok/11tools/788863ms。纠错 L751 严→宽（L53纠错候选=群聊排期原文，剔除）。复算：python3 scan_transcript.py &lt;主transcript&gt; --exclude-contamination
+  </details>
+</div>
+</body>
+</html>

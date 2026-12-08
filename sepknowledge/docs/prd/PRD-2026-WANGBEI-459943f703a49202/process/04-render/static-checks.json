@@ -1,0 +1,39 @@
+{
+  "validated_on": "2026-11-06",
+  "reports": {
+    "eval-report": {
+      "long_lines": [],
+      "key_values_missing": [],
+      "remote_assets": [],
+      "bold_markers_leaked": false,
+      "details": 1,
+      "tables": 6,
+      "print_css": true,
+      "responsive_css": true,
+      "local_scroll": true,
+      "md_bytes": 36200,
+      "html_bytes": 56718,
+      "md_sha256": "3749bbc2b24f2a2a9bf549ebd22eabbbf40a87786b9cfa2dd89344b9650ec400",
+      "html_sha256": "3e1bf7f4cc2f507152532a19bad3306b0cdd57943449061f359a15607be9e86c"
+    },
+    "process-report": {
+      "long_lines": [],
+      "key_values_missing": [],
+      "remote_assets": [],
+      "bold_markers_leaked": false,
+      "details": 0,
+      "tables": 6,
+      "print_css": true,
+      "responsive_css": true,
+      "local_scroll": true,
+      "md_bytes": 30266,
+      "html_bytes": 51730,
+      "md_sha256": "3bbea4906123cfd7580fccb0a8626e3409543080dff52898f7c775eeb0dfe6f5",
+      "html_sha256": "e49380499982468bad3ef87647780afa4fa78fa9e9535b206a1bd88d3e225c3d"
+    }
+  },
+  "prd_hash_unchanged": "23f6a13ff0d5498cfefd4d49cec12382bac0919be9f3b4831ddc08b1002f14bd",
+  "visual_checks": "未完成：浏览器file导航被阻；不改URL入口或另起服务器绕过。静态CSS检查不等于桌面、窄屏或打印实测。",
+  "reference_score": "降级，不合算，见accounting-audit.json",
+  "checker_correction": "初次错误要求过程报告也必须有details；当前无公式的过程报告不强制该标签，已修正测试要求，未修改报告或官方脚本。"
+}

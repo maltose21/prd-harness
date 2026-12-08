@@ -1,0 +1,15 @@
+{
+  "schema": "prd-process-analyzer/capture/v1",
+  "sources": [
+    {
+      "path": "source-snapshots/1-4c855755-54e8-4861-8ef0-fc216b23f23f/4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl",
+      "role": "main",
+      "from_line": 1,
+      "until_line": 1461,
+      "sha256": "e292628e9e04fb22b33ffc26470b4ff3654f3827a340687b97bd97c1a6cc0552"
+    }
+  ],
+  "spawn_events": [],
+  "limits": "仅显式主会话范围和可关联原生子日志，未知后台记录不声称已覆盖"
+}

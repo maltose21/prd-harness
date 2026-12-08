@@ -1,0 +1,37 @@
+{
+  "prd_id": "PRD-2026-031",
+  "profile": "rules",
+  "modules": ["exchange"],
+  "primary_type": "决策类",
+  "overlay": ["成功回跳策略变更"],
+  "route_reasoning": {
+    "decision": "rules，无本方新增UI，正文只保留一个成功回跳功能",
+    "why": "本期不仅补查询返回，还接收结算入口returnUrl并选择成功回跳地址/组装参数；核心输出是往哪里跳的决策，字段来源作为该决策必要输入输出核验",
+    "alt_rejected": "return-fields仅适合只补查询返回，本期不符合；不因选择rules就扩出兑换写入、库存或全状态机",
+    "confidence": "依据BRD动作明确；具体当前前端版本仍受master快照证据边界约束"
+  },
+  "status": "generation-complete-pending-acceptance-and-prod-review",
+  "design_required": false,
+  "design_skip_reason": "BRD与主流程GE-1/2/3证明三个字段已有同笔兑换详情能力，提单结果仅含exchangeId；本期为C端成功回跳字段级改造，没有新数据模型或新服务gap证据，不走底层design。前端仅master旧快照，当前线上成功回跳仍需研发联调核验",
+  "prototype_required": false,
+  "prototype_skip_reason": "本期积分商城没有新增页面、控件、表单或入口，只改既有结算成功回跳；BRD背景所述成功页改造由PLUS承担，不展开为本方原型",
+  "current_code_verified": false,
+  "gap_adversary_completed": true,
+  "extract_independent_review_completed": true,
+  "draft_allowed": true,
+  "architecture": {
+    "target": "C端结算成功回跳；jd-sep client/soa与fin-point-mall既有兑换详情支撑",
+    "backend_snapshot_verified": true,
+    "frontend_current_release_verified": false,
+    "evidence": "process/gap-evidence-v1.md（主流程证据版）",
+    "refs": {
+      "jd-sep": "origin/release@4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+      "fin-point-mall": "origin/release@d0e737787f8c1833053946e21ae08db188eb62f2",
+      "jdreact-jsbundle-JDReactSEP": "origin/master@f2d664472fb8922b2368eb71866ca54cda943134",
+      "jdreact-jsbundle-JDReactSEP_workspace": "HEAD@f2d93892033e00a359c2bce8c2b18ee04f1536a2"
+    },
+    "note": "本上下文读取主流程证据汇总，未自行读取源码；前端没有origin/release，不将master快照当当前线上事实。非零元单先收银台，不把提单成功等同可回跳完成页"
+  },
+  "knowledge_write": false,
+  "publication_authorized": false
+}

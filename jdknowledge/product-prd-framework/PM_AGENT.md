@@ -7,7 +7,7 @@
 1. 先提纯输入，再写 PRD。
 2. 先判需求类型和业务域，再选择最小知识包。
 3. 先选匹配的业务域和模板，再按本次问题查系统事实。涉及历史先例时查相应 Golden Case。
-4. 所有关键结论必须进入 `Claim Ledger`，区分已确认事实、源码事实、历史类比、AI 推断、待确认。
+4. 所有关键结论必须能在本需求 `process/` 的来源与决策记录中追溯，区分已确认事实、源码事实、历史类比、AI 推断、待确认；项目需要 Claim Ledger 时也留在 `process/`，不强制写入正文。
 5. PM 入口全业务语言；代码符号只允许出现在 `applications/<仓>/system_facts/`。
 6. 涉及 `asset` 或 `asset-shop` 的需求在源码补齐前必须标记 `BLOCKED`。
 
@@ -21,7 +21,7 @@
 
 ## 输出标注
 
-- `Claim Ledger`：关键结论统一登记 `claim_id/source/confidence/human_confirm_required`；`derived_claim` 必填推理链和反例检查。
+- `process/` 来源与决策记录：关键结论统一留下来源、原话和确认状态；项目需要 Claim Ledger 时登记 `claim_id/source/confidence/human_confirm_required`，`derived_claim` 必填推理链和反例检查。
 - `[已确认]`：PM 评审或明确资料已确认。
 - `[源码事实]`：P2 从 `~/jd-repos` 重提并可回溯到仓库。
 - `[历史类比]`：仅作为参考，不得写成结论。

@@ -1,0 +1,240 @@
+package com.jd.sep.soa.api.handler.api.utilService;
+
+import com.jd.sep.api.result.po.Exchange;
+import com.jd.sep.dao.ExchangeCouponMapper;
+import com.jd.sep.domain.config.SepConfig;
+import com.jd.sep.domain.enums.*;
+import com.jd.sep.domain.po.*;
+import com.jd.sep.domain.third.rights.entity.VirCardEntity;
+import com.jd.sep.domain.third.rights.entity.VirCardExtMapEntity;
+import com.jd.sep.domain.third.rights.query.OrderDetailQuery;
+
+import com.jd.sep.paas.core.infras.service.statuscause.StatusCauseHelper;
+import com.jd.sep.service.activity.ActivityService;
+import com.jd.sep.service.business.BusinessService;
+import com.jd.sep.service.counter.BusinessCounterService;
+import com.jd.sep.service.exchange.CancelExchangeService;
+import com.jd.sep.service.third.RightsService;
+import com.jd.sep.service.third.ThirdCarrierService;
+import com.jd.sep.util.BeanUtil;
+import com.jd.sep.util.DateUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.Resource;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Calendar;
+import java.util.Objects;
+
+/**
+ * Created by wangxiaodi1 on 2019/2/18.
+ */
+@Service
+public class ApiHandlerUtilService {
+
+    private final static Logger logger = LoggerFactory.getLogger(ApiHandlerUtilService.class);
+
+    @Autowired
+    ThirdCarrierService thirdCarrierService;
+
+    @Autowired
+    ExchangeCouponMapper exchangeCouponMapper;
+
+    @Autowired
+    BusinessService businessService;
+
+    @Autowired
+    ActivityService activityService;
+    @Autowired
+    SepConfig sepConfig;
+
+    @Autowired
+    private RightsService rightsService;
+
+    @Autowired
+    private BusinessCounterService businessCounterService;
+
+    @Autowired
+    private CancelExchangeService cancelExchangeService;
+
+    @Resource
+    private StatusCauseHelper statusCauseHelper;
+
+    /**
+     * 构造返回参数(Exchange)
+     * @param exchange
+     * @return
+     */
+    public Exchange copyExchangeProperties(com.jd.sep.domain.po.Exchange exchange){
+        logger.info("ApiHandlerUtilService.copyExchangeProperties start!");
+        Exchange vo = new Exchange();
+        BeanUtils.copyProperties(exchange, vo);
+        vo.setExchangeId(exchange.getId());
+        vo.setExchangeTime(exchange.getCreated());
+        // 兑换单类型  1:普通单  2：核销单
+        vo.setExchangeOrderType(1);
+
+        if (PayTypeEnum.SCORE_AND_MONEY.getCode().equals(exchange.getPayType())) {
+            //混合支付的，且兑换单状态为兑换中+支付单状态为待支付的 可取消
+            vo.setRevokeFlag(0);
+            if (ProduceStatusEnum.WAIT_PRODUCE.getCode() == exchange.getStatus()
+                    && PayStatusEnum.WAIT_PAY.getCode().equals(exchange.getPayOrderStatus())) {
+                vo.setRevokeFlag(1);
+            }
+            //金额 单位分转换为元
+            if (Objects.nonNull(exchange.getPayAmount())) {
+                BigDecimal molecule = new BigDecimal(exchange.getPayAmount());
+                BigDecimal denominator = new BigDecimal(100);
+                BigDecimal resultAmount = molecule.divide(denominator, 2, RoundingMode.HALF_UP);
+                vo.setPayAmountStr(resultAmount.toString());
+            }
+        }
+
+        //兼容老接口设置实物兑换的skuId 和skuName
+        if (ExchangeWareTypeEnum.isNeedSku(exchange.getExchangeWareType())) {
+            vo.setSkuId(Long.parseLong(exchange.getWareBusinessId()));
+            vo.setSkuShowName(exchange.getWareShowName());
+        }
+        if (Objects.nonNull(exchange.getLogisticsCompanyCode())) {
+            ThirdCarrier thirdCarrier = thirdCarrierService.getThirdCarrierByThirdId(Long.parseLong(exchange.getLogisticsCompanyCode()));
+            if (Objects.nonNull(thirdCarrier)) {
+                vo.setLogisticsCompanyName(thirdCarrier.getName());
+            }
+        } else {
+            vo.setLogisticsCompanyName(exchange.getLogisticsCompanyName());
+        }
+        //需要增加扩展字段  目前 是   优惠券和权益虚拟卡密
+        if (ExchangeWareTypeEnum.needExt(exchange.getExchangeWareType())) {
+            // 优惠券
+            if (exchange.getExchangeWareType() == ExchangeWareTypeEnum.COUPON.getCode()) {
+                // 兼容父子店模式，只根据id查询 。exchange.getBusinessType()可不传
+                ExchangeWareCoupon exchangeWareCoupon = exchangeCouponMapper.selectByExchangeId(exchange.getId(), null);
+                if (!(Objects.isNull(exchangeWareCoupon) || Objects.isNull(exchangeWareCoupon.getStartTime()) || Objects.isNull(exchangeWareCoupon.getEndTime()))) {
+                    exchangeWareCoupon.setStartTimeStr(DateUtil.getDate2Str(DateUtil.DATE_FORMAT_2, exchangeWareCoupon.getStartTime()));
+                    exchangeWareCoupon.setEndTimeStr(DateUtil.getDate2Str(DateUtil.DATE_FORMAT_2, exchangeWareCoupon.getEndTime()));
+                    vo.setWareExtMap(BeanUtil.beanToMap(exchangeWareCoupon));
+                }
+            } else {
+                // 权益  虚拟卡-商品 要拓展字段   【手机号 卡密  有效期】
+                OrderDetailQuery query = new OrderDetailQuery();
+                query.setEquityOrderId(exchange.getErpOrderId());
+                // 实时获取权益的卡密信息
+                VirCardExtMapEntity virCardExtMapEntity = new VirCardExtMapEntity();
+                //手机号
+                virCardExtMapEntity.setSecretCodePhone(exchange.getSecretCodePhone());
+                //前端要求 就算是没有 也要给这三个字段和默认值
+                virCardExtMapEntity.setActived(null);
+                virCardExtMapEntity.setPwdKey(null);
+                //卡密和有效期
+                VirCardEntity virCardEntity = rightsService.getGiftCard(query, exchange.getBusinessType());
+                if (!(Objects.isNull(virCardEntity) || Objects.isNull(virCardEntity.getPwdKey())
+                        || Objects.isNull(virCardEntity.getActived()))) {
+                    BeanUtils.copyProperties(virCardEntity, virCardExtMapEntity);
+                }
+                //加密在 传前端时用  为了不导入依赖
+                vo.setWareExtMap(BeanUtil.beanToMap(virCardExtMapEntity));
+            }
+        }
+        buildBusiness(vo);
+        boolean enableModifyAddress = checkEnableModifyAddress(exchange);
+        vo.setEnableModifyAddress(enableModifyAddress);
+        boolean enableCancel = checkEnableCancel(exchange);
+        vo.setEnableCancel(enableCancel);
+        vo.setNeedOptScore(!Objects.equals(exchange.getScoreOptStatus(), ScoreOptStatusEnum.NO_NEED_REDUCE.getCode()));
+        vo.setStatusCauseDesc(statusCauseHelper.parseShowDesc(vo.getStatusCauseCode(), vo.getStatusCauseDesc()));
+        return vo;
+    }
+
+    private void buildBusiness(Exchange vo) {
+        if (Objects.isNull(vo)) {
+            return;
+        }
+        Business business = businessService.getBusinessByType(vo.getBusinessType());
+        //Activity activity = activityService.getActivityById(vo.getBusinessType(), vo.getActivityId());
+        Activity activity = activityService.getActivityByIdWithCache(vo.getBusinessType(), vo.getActivityId());
+
+        if (Objects.isNull(business) || Objects.isNull(business.getBusinessGroup()) || Objects.isNull(activity)) {
+            logger.error("根据订单信息未查询到business信息或activity信息，将不设置UseReminderDesc，vo={}，business={}，activity={}", vo, business, activity);
+            return;
+        }
+        /**
+         * 万家精挑好货渠道，若没有这个配置则全部用按老逻辑用固定值，否则活动创建时间小于该配置的用固定值，打于该配置的用新的useTips
+         * 其余均用新的useTips
+         * useTips是对接健康渠道时新加的活动级别的提示，而为了兼容阿波罗使用UseReminderDesc字段，所以订单详情页这里要将useTips转为UseReminderDesc
+         * 对于订单列表页仍然使用的是新的useTips字段
+         */
+        Long wanJiaUseReminderDescTime = sepConfig.getWanJiaUseReminderDescTime();
+        if (Objects.equals(business.getBusinessGroup(), CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getCode())) {
+            vo.setBusinessGroup(business.getBusinessGroup());
+            if (wanJiaUseReminderDescTime == null || wanJiaUseReminderDescTime == 0L) {
+                vo.setUseReminderDesc(CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getDesc());
+            } else if (activity.getCreated() != null && activity.getCreated().getTime() < wanJiaUseReminderDescTime) {
+                vo.setUseReminderDesc(CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getDesc());
+            } else {
+                vo.setUseReminderDesc(activity.getUseTips());
+            }
+        } else {
+            vo.setUseReminderDesc(activity.getUseTips());
+        }
+
+        // 核销需求领取方式：1-快递；2-自提
+        if (Objects.equals(vo.getDeliveryMode(), DeliveryModeEnum.SELF_MENTION.getCode())) {
+            if (activity.getWriteOffEndTime() != null) {
+                // 兑换单类型  1:普通单  2：核销单
+                vo.setExchangeOrderType(2);
+                //待核销，展示核销截止时间
+                if (WriteOffStatusEnum.WAIT_WRITE_OFF.getCode().equals(vo.getWriteOffStatus())) {
+                    vo.setWriteOffEndTime(activity.getWriteOffEndTime());
+
+                    // 核销截止时间小于当前时间，设置核销状态为无法核销
+                    if (activity.getWriteOffEndTime().getTime() < Calendar.getInstance().getTime().getTime()) {
+                        vo.setWriteOffStatus(WriteOffStatusEnum.UNABLE_WRITE_OFF.getCode());
+                        vo.setWriteOffEndTime(null);
+                    }
+                }
+            }
+            //如果活动是门店版，并且兑换单上的核销门店code 不为空，那么补全自提地址
+            //注意，只补全该情况下的 自提地址，其他非门店版的 自提目前先不进行补充地址,后续有需求再补充
+            if(ActivityTypeEnum.isCounterActivity(activity.getActivityType()) && vo.getWriteOffCounterCode()!=null){
+                String writeOffCounterCode = vo.getWriteOffCounterCode();
+                BusinessCounter businessCounter = businessCounterService.getBusinessCounterByCounterCodeWithCache(
+                        business.getBusinessType(), writeOffCounterCode);
+                if(businessCounter!=null){
+                    vo.setSelfMentionAddress(businessCounter.getAddress());
+                    vo.setWriteOffCounterPhone(businessCounter.getPhone());
+                }
+                //兑换详情 中的活动规则，华冠兑换实物需求新增
+                vo.setActivityRuleDesc(activity.getRuleDesc());
+            }
+        }
+    }
+
+    private boolean checkEnableModifyAddress(com.jd.sep.domain.po.Exchange exchange) {
+        Integer exchangeWareType = exchange.getExchangeWareType();
+        if (ExchangeWareTypeEnum.SKU.getCode() != exchangeWareType
+            && ExchangeWareTypeEnum.notCustomWareTypes(exchangeWareType)){
+            return false;
+        }
+        Integer status = exchange.getStatus();
+        if (ProduceStatusEnum.WAIT_PRODUCE.getCode() != status){
+            return false;
+        }
+        Integer addressModifyNum = exchange.getAddressModifyNum();
+        if (addressModifyNum != null && addressModifyNum > 0){
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkEnableCancel(com.jd.sep.domain.po.Exchange exchange) {
+        PayOperateSourceEnum operateSourceEnum = PayOperateSourceEnum.USER;
+        boolean checkCanCance =  cancelExchangeService.isCanCancel(operateSourceEnum,exchange);
+        logger.info("checkEnableCancel exchangeId={},checkCanCance={}",exchange.getId(),checkCanCance);
+        return checkCanCance;
+    }
+
+}

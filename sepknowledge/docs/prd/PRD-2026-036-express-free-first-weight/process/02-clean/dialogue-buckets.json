@@ -1,0 +1,233 @@
+{
+  "prd_id": "PRD-2026-036-express-free-first-weight",
+  "rounds": [
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "催促继续（前序请求超时中止）",
+      "evidence": "normalized.jsonl:L252",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "纯催促，不改变方案"
+      }
+    },
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "催促继续",
+      "evidence": "normalized.jsonl:L286",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "纯催促，不改变方案"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "correction",
+      "summary": "方案方向纠错①：文案不用本方运营配置，让调用方传，留待办和研发讨论字段语义；同时批「太啰嗦」",
+      "evidence": "normalized.jsonl:L556",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "§2.1 调用方级兑换来源配置：运营维护一份配置，兑换时按配置写入文案",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "积分中台运营维护一份「调用方 → 兑换来源」的配置",
+            "version_note": "draft v1 运营配置方案"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户撤回已采用的『运营配置文案』方案方向，改为调用方传字段",
+        "issue_id": "copy-source"
+      }
+    },
+    {
+      "round": 7,
+      "bucket": "correction",
+      "summary": "方案方向纠错②：改为兑换接口加两个字段（场景标、兑换原因/商品名称）；再次批「太啰嗦」",
+      "evidence": "normalized.jsonl:L851",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "调用方传入文案字段的过渡方案",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "积分扣减文案",
+            "version_note": "draft v1 把文案当配置项，而非接口字段"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户再次修正方案：明确是接口加两个字段，场景标落表+大数据",
+        "issue_id": "copy-source"
+      }
+    },
+    {
+      "round": 8,
+      "bucket": "correction",
+      "summary": "结构+内容纠错：章节标题不对；验收标准是否必要；剔除未查知识库、自己编的内容",
+      "evidence": "normalized.jsonl:L891",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "§1 背景与目标/§2 功能需求/§4 验收标准/§6 待确认 + 30 条验收",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "## 4. 验收标准",
+            "version_note": "draft v1 交付结构"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "纠正交付章节结构与编造内容",
+        "issue_id": "structure-and-fabrication"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "correction",
+      "summary": "编造内容纠错：取值方式没写清；「失败退回/取消退分口径一致」无信息传；「面向用户业务语言」和「现状写死文案」都是编的",
+      "evidence": "normalized.jsonl:L932",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "「须是面向用户的业务语言」「保持现状写死的文案」「三个环节用同一个值口径一致」",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "面向用户的业务语言",
+            "version_note": "draft v1 编造业务语言约束"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户逐条指出 AI 编造的事实（现状写死/业务语言约束/口径一致均无依据）",
+        "issue_id": "fabrication"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "correction",
+      "summary": "质疑白名单资损风险段落是什么意思",
+      "evidence": "normalized.jsonl:L948",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "2.2 白名单资损风险段落",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "店铺标识在过期自动退回白名单内",
+            "version_note": "draft v1 白名单资损段"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户质疑 AI 写的一段自己表述不清、且前提存疑的内容，是编造纠错链的起点",
+        "issue_id": "fabrication"
+      }
+    },
+    {
+      "round": 11,
+      "bucket": "correction",
+      "summary": "质疑「新的店铺标识」是什么",
+      "evidence": "normalized.jsonl:L956",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "「快递场域若用新店铺标识未加白」",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "快递场域若走新的店铺标识且未加白",
+            "version_note": "draft v1 新店铺标识前提"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户质疑 AI 采用的错误前提「新店铺标识」",
+        "issue_id": "fabrication"
+      }
+    },
+    {
+      "round": 12,
+      "bucket": "correction",
+      "summary": "质疑这次是否新加了 shop id",
+      "evidence": "normalized.jsonl:L964",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "「新店铺标识」",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "快递场域若走新的店铺标识且未加白",
+            "version_note": "draft v1 新店铺标识前提"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户验证错误前提（新店铺标识/新加 shop id）",
+        "issue_id": "fabrication"
+      }
+    },
+    {
+      "round": 13,
+      "bucket": "correction",
+      "summary": "根本性前提纠错：这次还是 plus 业务，没新增店铺、连商品都没新增，只是新增调用方；白名单资损风险前提不成立",
+      "evidence": "normalized.jsonl:L974",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "2.2 白名单资损风险 + 「新店铺标识」",
+          "artifact": {
+            "path": "../draft/v1.md",
+            "sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+            "quote": "店铺标识在过期自动退回白名单内",
+            "version_note": "draft v1 白名单资损段"
+          },
+          "evidence": "draft/v1.md（冻结初稿，artifact 绑定 sha256+quote）"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "用户纠正 AI 采用的错误前提，根本原因是 AI 未从需求本身读出「无新增店铺/商品，只是新增调用方」",
+        "issue_id": "fabrication"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求（接手任务说明，本 PRD 生成范围起点）",
+      "evidence": "normalized.jsonl:L3"
+    },
+    {
+      "round": 2,
+      "reason": "自动重试触发，非真人实质输入",
+      "evidence": "normalized.jsonl:L213"
+    },
+    {
+      "round": 6,
+      "reason": "系统截断自动重试触发（cut off mid-stream），非真人实质输入",
+      "evidence": "normalized.jsonl:L681"
+    },
+    {
+      "round": 14,
+      "reason": "本次复盘任务起点（发布图文版+prd-process-analyzer），不属于 PRD 生成",
+      "evidence": "normalized.jsonl:L999"
+    }
+  ]
+}

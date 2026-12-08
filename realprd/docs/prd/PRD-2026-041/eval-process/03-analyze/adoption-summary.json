@@ -1,0 +1,1053 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-11-12",
+  "source_verification": "sha256_verified",
+  "source_binding": {
+    "schema": "prd-process-analyzer/adoption-sources/v1",
+    "path_base": "units_file_parent",
+    "initial": {
+      "path": "../../draft/v1.md",
+      "sha256": "7e110de68ad5fa7d6a825c0b3b82bb48d5c7afa34713ccb5cdbcff20073f4422"
+    },
+    "final": {
+      "path": "../../deliver/final.md",
+      "sha256": "9f88d275bd4b53c5b2a93b8a4e121cdb9c16b45617b8d82576cf12d1d9d2b74e"
+    }
+  },
+  "units_sha256": "8dfa3309d36a0933c8ac27a3d58f16eed1b618834c5ef24f331d9f941c6dcac8",
+  "judgements_sha256": "62fa0c92c0a161f7b9f5ab5e6fad05e19358534661507f9d3463690fd3660859",
+  "excluded_non_content_count": 3,
+  "excluded_builtin_count": 3,
+  "excluded_profile_count": 0,
+  "raw_unit_count": 42,
+  "raw_unit_inventory": [
+    {
+      "text": "# 港澳地址下单禁用福粒 — 卡中台透传地址",
+      "lines": [
+        1,
+        1
+      ],
+      "raw_unit": 1,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U001"
+    },
+    {
+      "text": "## 背景与本期改动",
+      "lines": [
+        3,
+        3
+      ],
+      "raw_unit": 2,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U002"
+    },
+    {
+      "text": "集团税务反馈：履约地址在香港、澳门的封闭场订单未做报关处理，不能开增值税发票（只能开形式发票），若客户要求开增值税发票会有虚开与入账错误风险。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 3,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U003"
+    },
+    {
+      "text": "因报关流程未打通、且年至今港澳地址封闭场订单 GMV 仅约 500 万，先做屏蔽、减少风险敞口——用福粒下单都要对福粒采购方开票，所以礼品卡在用卡场景里，对港澳地址订单让福粒不可用。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 4,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U004"
+    },
+    {
+      "text": "本次改动链路是 **结算 → 卡中台 → 礼品卡**，各方下传地址，屏蔽动作在礼品卡侧完成。",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 5,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U005"
+    },
+    {
+      "text": "卡中台只做两件事：",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 6,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U006"
+    },
+    {
+      "text": "1. 把结算下传的收货地址，透传给下游福粒查询链路；",
+      "lines": [
+        9,
+        9
+      ],
+      "raw_unit": 7,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U007"
+    },
+    {
+      "text": "2. 下游（礼品卡控品的福粒由礼品卡系统、锦礼控品的福粒由锦礼）识别港澳地址后返回不可用，卡中台**直接不返回该福粒**给结算/前台。",
+      "lines": [
+        10,
+        10
+      ],
+      "raw_unit": 8,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U008"
+    },
+    {
+      "text": "卡中台不自行判断港澳、不做屏蔽逻辑、不改地址。",
+      "lines": [
+        12,
+        12
+      ],
+      "raw_unit": 9,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U009"
+    },
+    {
+      "text": "判断「是不是港澳地址」和「福粒是否可用」都在下游，卡中台只透传地址和结果。",
+      "lines": [
+        12,
+        12
+      ],
+      "raw_unit": 10,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U010"
+    },
+    {
+      "text": "## 现状能力（对接基线）",
+      "lines": [
+        14,
+        14
+      ],
+      "raw_unit": 11,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U011"
+    },
+    {
+      "text": "- 福粒是卡中台结算核销域的一种资产，查福粒、选福粒试算的链路现状已有，结果统一走福粒这一档。",
+      "lines": [
+        16,
+        16
+      ],
+      "raw_unit": 12,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U012"
+    },
+    {
+      "text": "- 福粒分两类控品：**礼品卡控品**（司龄福粒、员工卡积分、京东集团饭卡等内部福粒，以及卡券福粒）和**锦礼控品**（锦礼福粒）。",
+      "lines": [
+        17,
+        17
+      ],
+      "raw_unit": 13,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U013"
+    },
+    {
+      "text": "锦礼福粒现状通过「场域活动（mid）」关联到锦礼，锦礼据此查主体信息。",
+      "lines": [
+        17,
+        17
+      ],
+      "raw_unit": 14,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U014"
+    },
+    {
+      "text": "- 卡中台入参已有收货地址、定位地址等地址信息，但福粒查询链路现状**没有把地址透传给下游**。",
+      "lines": [
+        18,
+        18
+      ],
+      "raw_unit": 15,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U015"
+    },
+    {
+      "text": "- 现状「不可用福粒」是另一套既有语义（用户有福粒但因其他原因不可用）。",
+      "lines": [
+        19,
+        19
+      ],
+      "raw_unit": 16,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U016"
+    },
+    {
+      "text": "本期港澳屏蔽是新增的可用性判断，触发后直接不返回该福粒，与既有「不可用福粒」分页是两回事。",
+      "lines": [
+        19,
+        19
+      ],
+      "raw_unit": 17,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U017"
+    },
+    {
+      "text": "## 功能需求",
+      "lines": [
+        21,
+        21
+      ],
+      "raw_unit": 18,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U018"
+    },
+    {
+      "text": "### 福粒查询/试算下传地址并屏蔽港澳（对接型）",
+      "lines": [
+        23,
+        23
+      ],
+      "raw_unit": 19,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U019"
+    },
+    {
+      "text": "| 条件或操作 | 处理和可观察结果 |",
+      "lines": [
+        25,
+        25
+      ],
+      "raw_unit": 20,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U020"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        26,
+        26
+      ],
+      "raw_unit": 21,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 结算下单、进入结算页查福粒/试算福粒 | 卡中台把结算下传的收货地址透传给下游福粒查询链路（不区分渠道和终端） |",
+      "lines": [
+        27,
+        27
+      ],
+      "raw_unit": 22,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U021"
+    },
+    {
+      "text": "| 收货地址是香港/澳门，礼品卡控品的福粒 | 礼品卡系统识别港澳后判定不可用，卡中台不返回该福粒 |",
+      "lines": [
+        28,
+        28
+      ],
+      "raw_unit": 23,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U022"
+    },
+    {
+      "text": "| 收货地址是香港/澳门，锦礼控品的福粒 | 卡中台下传地址给锦礼，锦礼返回不可用，卡中台不返回该福粒 |",
+      "lines": [
+        29,
+        29
+      ],
+      "raw_unit": 24,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U023"
+    },
+    {
+      "text": "| 收货地址非港澳 | 福粒查询与现状一致，正常返回可用福粒 |",
+      "lines": [
+        30,
+        30
+      ],
+      "raw_unit": 25,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U024"
+    },
+    {
+      "text": "| 港澳判断 | 由下游（礼品卡系统/锦礼）完成；卡中台只透传地址，不自行判断港澳 |",
+      "lines": [
+        31,
+        31
+      ],
+      "raw_unit": 26,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U025"
+    },
+    {
+      "text": "福粒之外的资产（E 卡、购物卡、领货码等）不在本期屏蔽范围，行为不变。",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 27,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U026"
+    },
+    {
+      "text": "## 验收",
+      "lines": [
+        35,
+        35
+      ],
+      "raw_unit": 28,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U027"
+    },
+    {
+      "text": "| 场景 | 输入 | 可观察结果 |",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 29,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U028"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        38,
+        38
+      ],
+      "raw_unit": 30,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 港澳地址、有内部福粒（司龄/员工卡/饭卡等礼品卡控品福粒） | 进结算页查福粒/试算 | 福粒不出现在返回结果里 |",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 31,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U029"
+    },
+    {
+      "text": "| 港澳地址、有锦礼福粒 | 进结算页查福粒/试算 | 锦礼判不可用后，福粒不出现在返回结果里 |",
+      "lines": [
+        40,
+        40
+      ],
+      "raw_unit": 32,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U030"
+    },
+    {
+      "text": "| 非港澳地址、有福粒 | 进结算页查福粒/试算 | 福粒正常返回，与改造前一致 |",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 33,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U031"
+    },
+    {
+      "text": "| 港澳地址、无福粒仅有 E 卡/购物卡 | 进结算页查卡 | E 卡/购物卡正常返回，不受本期影响 |",
+      "lines": [
+        42,
+        42
+      ],
+      "raw_unit": 34,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U032"
+    },
+    {
+      "text": "| 各渠道、各终端 | 港澳地址查福粒 | 统一下传地址、统一屏蔽，不区分渠道终端 |",
+      "lines": [
+        43,
+        43
+      ],
+      "raw_unit": 35,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U033"
+    },
+    {
+      "text": "## 依赖与待确认",
+      "lines": [
+        45,
+        45
+      ],
+      "raw_unit": 36,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U034"
+    },
+    {
+      "text": "| 事项 | 确认人 | 影响 | 阻塞范围 |",
+      "lines": [
+        47,
+        47
+      ],
+      "raw_unit": 37,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U035"
+    },
+    {
+      "text": "|---|---|---|---|",
+      "lines": [
+        48,
+        48
+      ],
+      "raw_unit": 38,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 结算需先下传收货地址给卡中台，卡中台才有地址可透传 | [结算] 陈何钰骁 | 上游不下传地址则无法判断港澳 | 上游接口依赖 |",
+      "lines": [
+        49,
+        49
+      ],
+      "raw_unit": 39,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U036"
+    },
+    {
+      "text": "| 礼品卡系统具备按地址识别港澳、对礼品卡控品福粒返回不可用的能力 | [礼品卡系统] | 下游未就绪则卡中台无不可用结果可透传 | 下游接口依赖 |",
+      "lines": [
+        50,
+        50
+      ],
+      "raw_unit": 40,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U037"
+    },
+    {
+      "text": "| 锦礼具备按地址判断锦礼福粒是否可用的能力 | [锦礼] | 下游未就绪则锦礼福粒无法屏蔽 | 下游接口依赖 |",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 41,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U038"
+    },
+    {
+      "text": "| 具体地址字段（收货地址/定位地址）、核销环节是否需兜底拦截 | 研发 TRD | 影响实现细节，产品层不定 | 研发侧 |",
+      "lines": [
+        52,
+        52
+      ],
+      "raw_unit": 42,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U039"
+    }
+  ],
+  "denominator_review": {
+    "status": "no_candidates_detected",
+    "candidate_raw_units": [],
+    "reviewed_raw_units": [],
+    "unreviewed_raw_units": [],
+    "profile_applied": false,
+    "review_scope": "selected_units",
+    "business_denominator_reviewed": false,
+    "denominator_kind": "raw_content_units",
+    "limits": "profile声明覆盖及引用一致性，不证明业务语义；候选提示不自动排除混合业务/来源行或阻塞项"
+  },
+  "denominator_kind": "raw_content_units",
+  "business_denominator_reviewed": false,
+  "profile_binding": null,
+  "comparison_context": {
+    "initial_role": "working",
+    "final_role": "delivery",
+    "layer_relation": "cross",
+    "cross_layer": true,
+    "status": "declared",
+    "limits": "层级来自显式声明；脚手架线索或体量比不能证明跨层"
+  },
+  "cross_layer": true,
+  "rate_calculation": "count_fraction_no_intermediate_rounding/v1",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/draft/v1.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/deliver/final.md",
+  "units_path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/03-analyze/adoption-units.json",
+  "comparison_scale": {
+    "initial_units": 39,
+    "final_units": 42,
+    "initial_bytes": 4289,
+    "final_bytes": 4695,
+    "unit_count_ratio": 1.0769230769230769,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.6666666666666666,
+  "语义采纳率": 0.8974358974358975,
+  "总单元": 39,
+  "逐字保留": 26,
+  "语义保留": 9,
+  "改写": 3,
+  "删掉": 1,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 港澳地址下单禁用福粒 — 卡中台透传地址",
+      "status": "逐字保留",
+      "final_location": "终版第1行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "## 背景与本期改动",
+      "status": "逐字保留",
+      "final_location": "终版第3行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "集团税务反馈：履约地址在香港、澳门的封闭场订单未做报关处理，不能开增值税发票（只能开形式发票），若客户要求开增值税发票会有虚开…",
+      "status": "逐字保留",
+      "final_location": "终版第5行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "因报关流程未打通、且年至今港澳地址封闭场订单 GMV 仅约 500 万，先做屏蔽、减少风险敞口——用福粒下单都要对福粒采购方开…",
+      "status": "逐字保留",
+      "final_location": "终版第5行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "本次改动链路是 **结算 → 卡中台 → 礼品卡**，各方下传地址，屏蔽动作在礼品卡侧完成。",
+      "status": "逐字保留",
+      "final_location": "终版第7行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "卡中台只做两件事：",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「卡中台只做两件事」改为v2「卡中台只做一件事」，因v2把锦礼分支也统一为透传礼品卡，合并成一条，业务含义(卡中台只透传)保留",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "1. 把结算下传的收货地址，透传给下游福粒查询链路；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「透传给下游福粒查询链路」改为v2「透传给礼品卡」，透传动作保留，仅明确透传对象",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "2. 下游（礼品卡控品的福粒由礼品卡系统、锦礼控品的福粒由锦礼）识别港澳地址后返回不可用，卡中台**直接不返回该福粒**给结算…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「下游(礼品卡控品/锦礼控品)识别港澳返回不可用」改为v2「礼品卡判定港澳福粒不可用」，不返回福粒的结果保留，识别方表述收敛",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "卡中台不自行判断港澳、不做屏蔽逻辑、不改地址。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「不自行判断港澳、不做屏蔽、不改地址」v2改为「只对接礼品卡，不自行判断港澳、不做屏蔽、不直接对接锦礼」，核心边界(卡中台不判断不屏蔽)保留",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "判断「是不是港澳地址」和「福粒是否可用」都在下游，卡中台只透传地址和结果。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「都在下游，卡中台只透传」v2保留同一含义",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "## 现状能力（对接基线）",
+      "status": "逐字保留",
+      "final_location": "终版第13行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "- 福粒是卡中台结算核销域的一种资产，查福粒、选福粒试算的链路现状已有，结果统一走福粒这一档。",
+      "status": "逐字保留",
+      "final_location": "终版第15行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "- 福粒分两类控品：**礼品卡控品**（司龄福粒、员工卡积分、京东集团饭卡等内部福粒，以及卡券福粒）和**锦礼控品**（锦礼福粒）。",
+      "status": "逐字保留",
+      "final_location": "终版第16行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "锦礼福粒现状通过「场域活动（mid）」关联到锦礼，锦礼据此查主体信息。",
+      "status": "改写",
+      "final_location": null,
+      "note": "v1「锦礼福粒现状通过mid关联到锦礼，锦礼据此查主体」暗示卡中台直连锦礼；v2改为「卡中台现状对福粒相关查询透传给礼品卡侧，由礼品卡处理两类控品差异，卡中台不直接对接锦礼」——归口从卡中台直连锦礼改为礼品卡调锦礼，是实质修正",
+      "difference": "锦礼福粒的查询/控品处理归口，从v1的卡中台直连锦礼，改为v2的卡中台只透传礼品卡、由礼品卡调锦礼"
+    },
+    {
+      "id": "U015",
+      "snippet": "- 卡中台入参已有收货地址、定位地址等地址信息，但福粒查询链路现状**没有把地址透传给下游**。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「福粒查询链路没把地址透传给下游」v2改为「没透传给礼品卡」，透传缺失的事实保留，对象收敛",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "- 现状「不可用福粒」是另一套既有语义（用户有福粒但因其他原因不可用）。",
+      "status": "逐字保留",
+      "final_location": "终版第18行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "本期港澳屏蔽是新增的可用性判断，触发后直接不返回该福粒，与既有「不可用福粒」分页是两回事。",
+      "status": "逐字保留",
+      "final_location": "终版第18行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "## 功能需求",
+      "status": "逐字保留",
+      "final_location": "终版第20行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "### 福粒查询/试算下传地址并屏蔽港澳（对接型）",
+      "status": "逐字保留",
+      "final_location": "终版第22行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "| 条件或操作 | 处理和可观察结果 |",
+      "status": "逐字保留",
+      "final_location": "终版第24行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "| 结算下单、进入结算页查福粒/试算福粒 | 卡中台把结算下传的收货地址透传给下游福粒查询链路（不区分渠道和终端） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「透传给下游福粒查询链路」v2「透传给礼品卡」，动作保留",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "| 收货地址是香港/澳门，礼品卡控品的福粒 | 礼品卡系统识别港澳后判定不可用，卡中台不返回该福粒 |",
+      "status": "逐字保留",
+      "final_location": "终版第27行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "| 收货地址是香港/澳门，锦礼控品的福粒 | 卡中台下传地址给锦礼，锦礼返回不可用，卡中台不返回该福粒 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "v1「卡中台下传地址给锦礼，锦礼返回不可用」v2改为「礼品卡调锦礼传地址，锦礼判定不可用」——调用锦礼的主体从卡中台改为礼品卡，归口实质修正",
+      "difference": "调锦礼的主体：v1卡中台下传地址给锦礼(卡中台直连锦礼)，v2礼品卡调锦礼(卡中台只透传礼品卡)"
+    },
+    {
+      "id": "U024",
+      "snippet": "| 收货地址非港澳 | 福粒查询与现状一致，正常返回可用福粒 |",
+      "status": "逐字保留",
+      "final_location": "终版第29行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "| 港澳判断 | 由下游（礼品卡系统/锦礼）完成；卡中台只透传地址，不自行判断港澳 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「港澳判断由下游(礼品卡/锦礼)完成」v2「由下游完成：礼品卡控品由礼品卡判、锦礼控品由礼品卡调锦礼判」，判断在下游的核心保留，仅补充锦礼分支调用链",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "福粒之外的资产（E 卡、购物卡、领货码等）不在本期屏蔽范围，行为不变。",
+      "status": "逐字保留",
+      "final_location": "终版第32行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "## 验收",
+      "status": "逐字保留",
+      "final_location": "终版第34行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "| 场景 | 输入 | 可观察结果 |",
+      "status": "逐字保留",
+      "final_location": "终版第36行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "| 港澳地址、有内部福粒（司龄/员工卡/饭卡等礼品卡控品福粒） | 进结算页查福粒/试算 | 福粒不出现在返回结果里 |",
+      "status": "逐字保留",
+      "final_location": "终版第38行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "| 港澳地址、有锦礼福粒 | 进结算页查福粒/试算 | 锦礼判不可用后，福粒不出现在返回结果里 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "v1验收「锦礼判不可用后福粒不返回」v2改为「礼品卡调锦礼判不可用后福粒不返回」，验收口径的调用主体同步修正",
+      "difference": "验收场景锦礼福粒的判定主体，从v1锦礼直接判，改为v2礼品卡调锦礼判"
+    },
+    {
+      "id": "U031",
+      "snippet": "| 非港澳地址、有福粒 | 进结算页查福粒/试算 | 福粒正常返回，与改造前一致 |",
+      "status": "逐字保留",
+      "final_location": "终版第40行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "| 港澳地址、无福粒仅有 E 卡/购物卡 | 进结算页查卡 | E 卡/购物卡正常返回，不受本期影响 |",
+      "status": "逐字保留",
+      "final_location": "终版第41行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "| 各渠道、各终端 | 港澳地址查福粒 | 统一下传地址、统一屏蔽，不区分渠道终端 |",
+      "status": "逐字保留",
+      "final_location": "终版第42行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "## 依赖与待确认",
+      "status": "逐字保留",
+      "final_location": "终版第44行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "| 事项 | 确认人 | 影响 | 阻塞范围 |",
+      "status": "逐字保留",
+      "final_location": "终版第46行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "| 结算需先下传收货地址给卡中台，卡中台才有地址可透传 | [结算] 陈何钰骁 | 上游不下传地址则无法判断港澳 | 上游接口…",
+      "status": "逐字保留",
+      "final_location": "终版第48行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "| 礼品卡系统具备按地址识别港澳、对礼品卡控品福粒返回不可用的能力 | [礼品卡系统] | 下游未就绪则卡中台无不可用结果可透…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v1「礼品卡系统具备按地址识别港澳、对礼品卡控品福粒返回不可用」v2改为「…并调锦礼判断锦礼福粒」，礼品卡能力保留，仅补上调锦礼能力",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "| 锦礼具备按地址判断锦礼福粒是否可用的能力 | [锦礼] | 下游未就绪则锦礼福粒无法屏蔽 | 下游接口依赖 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "v1把「锦礼」列为卡中台的直接下游依赖；v2删除该行，锦礼能力并入礼品卡系统依赖项，锦礼不再是卡中台直接下游",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "| 具体地址字段（收货地址/定位地址）、核销环节是否需兜底拦截 | 研发 TRD | 影响实现细节，产品层不定 | 研发侧 |",
+      "status": "逐字保留",
+      "final_location": "终版第50行",
+      "note": "",
+      "difference": ""
+    }
+  ]
+}

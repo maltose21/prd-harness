@@ -1,0 +1,69 @@
+{
+ "method": "按 message.id 去重;同一响应的多条 assistant 记录只计一次 usage。cache_creation 为 0 的段说明该段供应商 usage 未分列缓存写入，不代表没有缓存写入。",
+ "segments": {
+  "early_a7a6f013_full": {
+   "assistant_records": 229,
+   "records_with_usage": 229,
+   "unique_responses": 191,
+   "raw": {
+    "input_tokens_fresh": 5485498,
+    "input_tokens_cache_read": 28500992,
+    "input_tokens_cache_creation": 0,
+    "output_tokens": 172415
+   },
+   "dedup": {
+    "input_tokens_fresh": 3672538,
+    "input_tokens_cache_read": 25073536,
+    "input_tokens_cache_creation": 0,
+    "output_tokens": 58441
+   }
+  },
+  "main_b786c64f_L1_1497": {
+   "assistant_records": 396,
+   "records_with_usage": 396,
+   "unique_responses": 198,
+   "raw": {
+    "input_tokens_fresh": 39957,
+    "input_tokens_cache_read": 42745690,
+    "input_tokens_cache_creation": 3200356,
+    "output_tokens": 363981
+   },
+   "dedup": {
+    "input_tokens_fresh": 26525,
+    "input_tokens_cache_read": 18266009,
+    "input_tokens_cache_creation": 1177404,
+    "output_tokens": 138998
+   }
+  },
+  "main_b786c64f_L2116_4068": {
+   "assistant_records": 321,
+   "records_with_usage": 321,
+   "unique_responses": 273,
+   "raw": {
+    "input_tokens_fresh": 32378,
+    "input_tokens_cache_read": 16554232,
+    "input_tokens_cache_creation": 2176638,
+    "output_tokens": 110824
+   },
+   "dedup": {
+    "input_tokens_fresh": 17243,
+    "input_tokens_cache_read": 11034564,
+    "input_tokens_cache_creation": 860011,
+    "output_tokens": 65879
+   }
+  }
+ },
+ "dedup_total_028_related": {
+  "input_tokens_fresh": 3716306,
+  "input_tokens_cache_read": 54374109,
+  "input_tokens_cache_creation": 2037415,
+  "output_tokens": 263318
+ },
+ "dedup_028_exclusive": {
+  "input_tokens_fresh": 3689781,
+  "input_tokens_cache_read": 36108100,
+  "input_tokens_cache_creation": 860011,
+  "output_tokens": 124320
+ },
+ "shared_with_027": "main_b786c64f_L1_1497 段为 027/028 同批生成，token 与耗时为两篇共享，不可记为 028 独占。"
+}

@@ -1,0 +1,231 @@
+{
+  "checklist_path": "extract/v1.md",
+  "checklist_text": "# 京豆需求清单 v1\n\n> PRD-ID: PRD-2026-017-giftcard-reward-bean\n> 范围：品牌购物卡「用卡有礼」一期，京豆侧改动（涉及方：京豆中台 / 崔兆明）。优惠券、实物不在本清单范围。\n\n- R1：京豆作为用卡有礼活动赠品类型，本期支持发放；采销端由采销提前申请豆池，商家端由商家提前采买，京豆成本在申请/采买时确认成本分摊方。\n- R2：支持采销配置多方共同出资（采销、商家1、商家2、商家3、E卡侧），按采买时分摊设定。\n- R3：京豆中台支持品牌购物卡「用卡有礼」场景创建京豆计划；同一活动多个档位支持发京豆时，需要创建多个京豆计划。\n- R4：京豆中台支持「用卡有礼」场景查询京豆池余额（采销/商家）并预占；采销端活动创建时校验京豆池有效性。\n- R5：商家端活动创建时，京豆中台校验商家 venderid 是否开通京豆账户、商家京豆账户余额，并支持京豆预占；账户未开通时引导跳转商家端京豆充值页面。\n- R6：京豆中台支持「用卡有礼」场景被激励中台调用发放京豆。\n- R7：C 端京豆明细页展示「用卡有礼」收支明细，展示文案为「xx品牌购物卡用卡有礼活动（活动id：XXXXXX）」。\n- R8：追加档位库存时，京豆中台支持商家创建的京豆计划对应的京豆池追加京豆（当前不支持，本期需支持）。\n- R9：追加档位库存时，京豆中台支持查询采销提前申请的京豆池 ID 数量，充足则追加成功，不充足则追加失败。\n- R10：逆向回收——采销京豆硬回收：发奖订单逆向时，已使用扣货款；未使用回收至统一豆池（非原发放京豆的豆池）。\n- R11：逆向回收——商家京豆不回收：发奖订单逆向时，无论是否使用均不回收、不扣货款。\n- R12：售后——赠品发放后不支持系统回收；采销端特殊售后场景需支持「是否回收」选择。京豆回收：可扣用户豆，但回收的豆不会加回商家账户（符合现状）。\n",
+  "selected_evidence": [
+    {
+      "at": "2026-12-02T08:24:30.869651+00:00",
+      "file_count": 597,
+      "hit_count": 489,
+      "kind": "search",
+      "matches_sha256": "fdb57dcbba9f4dafddcfacb4cb62e1d1ed2d882f2338e3c65caa32ab4a84e422",
+      "quote": "检索 applications、product-prd-framework/03_domain_packs、product-prd-framework/05_golden_cases、capability-map、docs/prd-sources、docs/training 中 597 个文件，关键词 京豆 / 豆池，命中 489 个文件。\napplications/admin.shoppingbeans.jd.local/system_facts/README.md\napplications/admin.shoppingbeans.jd.local/system_facts/business-rules.md\napplications/admin.shoppingbeans.jd.local/system_facts/capabilities.md\napplications/admin.shoppingbeans.jd.local/system_facts/common-risks.md\napplications/admin.shoppingbeans.jd.local/system_facts/data-model.md\napplications/admin.shoppingbeans.jd.local/system_facts/events.md\napplications/admin.shoppingbeans.jd.local/system_facts/responsibilities.md\napplications/bean-deduction-rule/system_facts/README.md\napplications/bean-deduction-rule/system_facts/business-rules.md\napplications/bean-deduction-rule/system_facts/capabilities.md\napplications/bean-deduction-rule/system_facts/common-risks.md\napplications/bean-deduction-rule/system_facts/data-model.md",
+      "ref": "项目知识检索/京豆 / 豆池",
+      "requirement": "京豆作为用卡有礼活动赠品类型，本期支持发放；采销端由采销提前申请豆池，商家端由商家提前采买，京豆成本在申请/采买时确认成本分摊方。",
+      "rid": "R1",
+      "roots": [
+        "applications",
+        "product-prd-framework/03_domain_packs",
+        "product-prd-framework/05_golden_cases",
+        "capability-map",
+        "docs/prd-sources",
+        "docs/training"
+      ],
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "terms": [
+        "京豆",
+        "豆池"
+      ],
+      "unavailable": []
+    },
+    {
+      "at": "2026-12-02T08:26:53.970336+00:00",
+      "end": 8,
+      "kind": "read",
+      "quote": "- [jingbean_erp-R002] `JingbeanServiceImpl.queryBusinessAccounts`：业务账户可查询，涉及预算/豆池需求需先查账户(last_verified:2026-11-02)。",
+      "ref": "applications/jingbean_erp/system_facts/business-rules.md",
+      "requirement": "京豆作为用卡有礼活动赠品类型，本期支持发放；采销端由采销提前申请豆池，商家端由商家提前采买，京豆成本在申请/采买时确认成本分摊方。",
+      "rid": "R1",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 8,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.079639+00:00",
+      "end": 7,
+      "kind": "read",
+      "quote": "- [pop-bean-R001] `BeanGatewayService.consumeBeans`：商家京豆消费通过网关入口承接，业务需提供商家/计划/用户等完整上下文(last_verified:2026-11-02)。",
+      "ref": "applications/pop-bean/system_facts/business-rules.md",
+      "requirement": "京豆作为用卡有礼活动赠品类型，本期支持发放；采销端由采销提前申请豆池，商家端由商家提前采买，京豆成本在申请/采买时确认成本分摊方。",
+      "rid": "R1",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 7,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.220951+00:00",
+      "end": 7,
+      "kind": "read",
+      "quote": "- [jingbean_erp-R001] `JingbeanServiceImpl.createActivity`：财务/预算侧也可创建活动，PRD 要区分运营活动和财务活动资料(last_verified:2026-11-02)。",
+      "ref": "applications/jingbean_erp/system_facts/business-rules.md",
+      "requirement": "支持采销配置多方共同出资（采销、商家1、商家2、商家3、E卡侧），按采买时分摊设定。",
+      "rid": "R2",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 7,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.351035+00:00",
+      "end": 22,
+      "kind": "read",
+      "quote": "- [pop-bean-man-R008] `BeanPlanController`：POP大表治理涉及计划维度发豆统计和清理入口，管理端PRD需区分计划查询与核心发豆执行(来源:TRD-2025-其他-pop大表治理,代码已验证BeanPlanController,last_verified:2026-09-06)。",
+      "ref": "applications/pop-bean-man/system_facts/business-rules.md",
+      "requirement": "京豆中台支持品牌购物卡「用卡有礼」场景创建京豆计划；同一活动多个档位支持发京豆时，需要创建多个京豆计划。",
+      "rid": "R3",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 22,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.485767+00:00",
+      "end": 8,
+      "kind": "read",
+      "quote": "- [jingbean_erp-R002] `JingbeanServiceImpl.queryBusinessAccounts`：业务账户可查询，涉及预算/豆池需求需先查账户(last_verified:2026-11-02)。",
+      "ref": "applications/jingbean_erp/system_facts/business-rules.md",
+      "requirement": "京豆中台支持「用卡有礼」场景查询京豆池余额（采销/商家）并预占；采销端活动创建时校验京豆池有效性。",
+      "rid": "R4",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 8,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.626143+00:00",
+      "end": 7,
+      "kind": "read",
+      "quote": "- [pop-bean-R001] `BeanGatewayService.consumeBeans`：商家京豆消费通过网关入口承接，业务需提供商家/计划/用户等完整上下文(last_verified:2026-11-02)。",
+      "ref": "applications/pop-bean/system_facts/business-rules.md",
+      "requirement": "商家端活动创建时，京豆中台校验商家 venderid 是否开通京豆账户、商家京豆账户余额，并支持京豆预占；账户未开通时引导跳转商家端京豆充值页面。",
+      "rid": "R5",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 7,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.764155+00:00",
+      "end": 24,
+      "kind": "read",
+      "quote": "- [pop-bean-R010] `BeanManagerImpl`：POP发豆MQ首次失败、重试失败和商户余额回滚均有pop-bean.send.mq.alarm告警，发豆PRD需保留失败补偿路径(来源:TRD-2025-其他-pop监控治理,代码已验证BeanManagerImpl,last_verified:2026-09-06)。",
+      "ref": "applications/pop-bean/system_facts/business-rules.md",
+      "requirement": "京豆中台支持「用卡有礼」场景被激励中台调用发放京豆。",
+      "rid": "R6",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 24,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:54.947539+00:00",
+      "end": 53,
+      "kind": "read",
+      "quote": "- [marketingbeans-R028] `IncomeServiceImpl.setExpireDateAndAmount`：普通豆发放时即设过期时间为发放次年最后一刻（`endTime=DateUtil.getNextYear(date)`），不是\"无有效期\"；营销豆按豆池配置天数（`addDayLastSecond`）；2026-11 重构后该逻辑从 buildCustomerDetail 迁入本方法，口径不变(last_verified:2026-11-02)。",
+      "ref": "applications/marketingbeans/system_facts/business-rules.md",
+      "requirement": "C 端京豆明细页展示「用卡有礼」收支明细，展示文案为「xx品牌购物卡用卡有礼活动（活动id：XXXXXX）」。",
+      "rid": "R7",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 53,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:55.019212+00:00",
+      "end": 7,
+      "kind": "read",
+      "quote": "- [pop-bean-R001] `BeanGatewayService.consumeBeans`：商家京豆消费通过网关入口承接，业务需提供商家/计划/用户等完整上下文(last_verified:2026-11-02)。",
+      "ref": "applications/pop-bean/system_facts/business-rules.md",
+      "requirement": "追加档位库存时，京豆中台支持商家创建的京豆计划对应的京豆池追加京豆（当前不支持，本期需支持）。",
+      "rid": "R8",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 7,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:55.102192+00:00",
+      "end": 8,
+      "kind": "read",
+      "quote": "- [jingbean_erp-R002] `JingbeanServiceImpl.queryBusinessAccounts`：业务账户可查询，涉及预算/豆池需求需先查账户(last_verified:2026-11-02)。",
+      "ref": "applications/jingbean_erp/system_facts/business-rules.md",
+      "requirement": "追加档位库存时，京豆中台支持查询采销提前申请的京豆池 ID 数量，充足则追加成功，不充足则追加失败。",
+      "rid": "R9",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 8,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:55.194337+00:00",
+      "end": 10,
+      "kind": "read",
+      "quote": "- [jifen-soa-R003] `JingBeanRpcManagerServiceImpl.rollbackeBeans`：回滚与扣除分离处理，逆向需求必须说明原交易、用户和回滚原因，避免无原单冲正(last_verified:2026-11-02)。\n- [jifen-soa-R004] `JingBeanCommonRpcServiceImpl.reverseBeansQueryForOrderId`：按订单查询逆向可退京豆量，退款类需求要先查可退数量再发起回滚(last_verified:2026-11-02)。",
+      "ref": "applications/jifen-soa/system_facts/business-rules.md",
+      "requirement": "逆向回收——采销京豆硬回收：发奖订单逆向时，已使用扣货款；未使用回收至统一豆池（非原发放京豆的豆池）。",
+      "rid": "R10",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 9,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:26:57.634385+00:00",
+      "end": 11,
+      "kind": "read",
+      "quote": "- [pop-bean-R005] `BeanRecoverTaskJob.clearBeanRecoverPlan`：过期或关闭的回收计划会被清算，回收需求要区分计划状态(last_verified:2026-11-02)。",
+      "ref": "applications/pop-bean/system_facts/business-rules.md",
+      "requirement": "逆向回收——商家京豆不回收：发奖订单逆向时，无论是否使用均不回收、不扣货款。",
+      "rid": "R11",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 11,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-02T08:35:04.021612+00:00",
+      "blocking": true,
+      "kind": "ask",
+      "quote": "品牌购物卡用卡有礼，京豆（虚拟资产）在采销端特殊售后时，主PRD 标注「虚拟资产是否支持回收」待确认。本期京豆中台对京豆的回收怎么定？",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl#724f6494-2514-472e-b5f1-42f19541f1c1",
+      "requirement": "售后——赠品发放后不支持系统回收；采销端特殊售后场景需支持「是否回收」选择，虚拟资产回收能力及资产不足时从退款金额回扣需确认。",
+      "rid": "R12",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "session": "4c855755-54e8-4861-8ef0-fc216b23f23f",
+      "timestamp": "2026-12-02T08:28:10.365Z"
+    },
+    {
+      "at": "2026-12-02T08:35:04.133078+00:00",
+      "blocking": true,
+      "kind": "answer",
+      "question": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl#724f6494-2514-472e-b5f1-42f19541f1c1",
+      "quote": "业务方如果想扣用户豆，可以去扣，但是不会加回到商家账户里，这个应该是符合现状的。",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-jdknowledge/4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl#c7f3b7ce-7699-46e2-b4b3-ccea1b3a0410",
+      "reply_text": "业务方如果想扣用户豆，可以去扣，但是不会加回到商家账户里，这个应该是符合现状的。",
+      "requirement": "售后——赠品发放后不支持系统回收；采销端特殊售后场景需支持「是否回收」选择，虚拟资产回收能力及资产不足时从退款金额回扣需确认。",
+      "resolution": "decided",
+      "rid": "R12",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "session": "4c855755-54e8-4861-8ef0-fc216b23f23f",
+      "timestamp": "2026-12-02T08:32:59.257Z"
+    },
+    {
+      "at": "2026-12-02T08:42:42.600906+00:00",
+      "end": 9,
+      "kind": "read",
+      "quote": "- [jifen-soa-R003] `JingBeanRpcManagerServiceImpl.rollbackeBeans`：回滚与扣除分离处理，逆向需求必须说明原交易、用户和回滚原因，避免无原单冲正(last_verified:2026-11-02)。",
+      "ref": "applications/jifen-soa/system_facts/business-rules.md",
+      "requirement": "售后——赠品发放后不支持系统回收；采销端特殊售后场景需支持「是否回收」选择。京豆回收：可扣用户豆，但回收的豆不会加回商家账户（符合现状）。",
+      "rid": "R12",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04",
+      "start": 9,
+      "use": "business"
+    }
+  ],
+  "writer": {
+    "input": {
+      "checklist": "a2273edbc825dd1f4cc590e29c0ca5c85ab2b6e0fe219eca9e635f4680b61702",
+      "evidence": "2f7f7d317850d0564be42c0848accad55fff46e078adc92a594253ed96bdf326",
+      "original": "f637f4b629efeb1211ef7b80b385263e17de4ba3e48d0ee1ada65b94802acc52",
+      "run": "2056b560-bcf5-4117-b21e-71b603145c04"
+    },
+    "skills": {
+      "extract-pipeline": "c5139d1196ecd660028c650e4bf18b9fedc7fb6349b3489f265862de7c0758a4",
+      "knowledge-loader": "3054e30a4a54bd411a2da80b2de515f5fe65c863f768b683203232f8ed120f1b",
+      "prd-writer": "b8c0ba59354f93177a61ad117085ceae25b99f4a83907c3fc1effc50660559e2"
+    },
+    "template": {
+      "path": "product-prd-framework/06_prd_templates/prd-by-type.md",
+      "sha256": "d9805c2d99463ebf1ecb51c3d2ba21a914dd3a70835d70235469f7199c5c1d9b"
+    }
+  }
+}

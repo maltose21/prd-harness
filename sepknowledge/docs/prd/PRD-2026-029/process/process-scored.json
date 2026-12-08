@@ -1,0 +1,250 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-029",
+  "pricing": "incremental",
+  "total_deduction": 14.0,
+  "per_kind": {
+    "env_failure": {
+      "count": 18,
+      "raw": 342.0,
+      "applied": 6.0,
+      "capped": true
+    },
+    "wrong_decision": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "verbose_after_correction": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "ENV01",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第89行API错误提示（network_changed_502）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV02",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第93行API错误提示（other）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV03",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第152行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 3,
+      "this_deduction": 6.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV04",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第164行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 4,
+      "this_deduction": 8.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV05",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第279行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 5,
+      "this_deduction": 10.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV06",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第355行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 6,
+      "this_deduction": 12.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV07",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第425行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 7,
+      "this_deduction": 14.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV08",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第522行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 8,
+      "this_deduction": 16.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV09",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第550行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 9,
+      "this_deduction": 18.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV10",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第557行API错误提示（other）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 10,
+      "this_deduction": 20.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV11",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第564行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 11,
+      "this_deduction": 22.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV12",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第571行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 12,
+      "this_deduction": 24.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV13",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第615行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 13,
+      "this_deduction": 26.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV14",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第628行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 14,
+      "this_deduction": 28.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV15",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第637行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 15,
+      "this_deduction": 30.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV16",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第644行API错误提示（network_changed_502）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 16,
+      "this_deduction": 32.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV17",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第820行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 17,
+      "this_deduction": 34.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "ENV18",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原会话第880行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。",
+      "per": 2.0,
+      "nth": 18,
+      "this_deduction": 36.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "P-TYPE",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "原会话第747—750行将“促销活动”改为“自营营销活动”；当前枚举仅自营营销(6)受限，不能扩大到自营积分加价购(5)。发生于用户首次收到阅读稿前，未计真人纠偏。",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "P-VERBOSE",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "原会话第810行用户明确“太啰嗦了，反复出现内容”；首次阅读稿§1—3反复讲字段、角标、资格、预算与保障；第875行才收窄v2。范围外功能另进产物账，此处只计重复表达和交付体量。",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

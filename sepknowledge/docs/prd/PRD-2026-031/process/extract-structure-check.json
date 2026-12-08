@@ -1,0 +1,17 @@
+{
+  "stage": "extract-before-draft",
+  "target": "extract/v2.md",
+  "target_sha256": "88b19fe59abb657defa70369bcaf69d06ecde6e243a1338443d4e810089b9604",
+  "checked_on": "2026-11-12",
+  "original_output": {
+    "json_valid": true,
+    "brd_parameters_covered": 12,
+    "local_links_valid": true,
+    "max_line_length": 267,
+    "draft_written": false,
+    "route_profile": "rules",
+    "primary_type": "决策类"
+  },
+  "focus_check": "退出0，没有字面重复候选；不代表语义审核通过",
+  "disposable_script": "仅适用于draft尚未产生的初始提取阶段，已执行并保留输出后清理，不作为交付后的通用验证工具"
+}

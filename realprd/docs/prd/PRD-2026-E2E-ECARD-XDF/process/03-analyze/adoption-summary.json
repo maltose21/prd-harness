@@ -1,0 +1,3317 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-11-12",
+  "source_verification": "sha256_verified",
+  "source_binding": {
+    "schema": "prd-process-analyzer/adoption-sources/v1",
+    "path_base": "units_file_parent",
+    "initial": {
+      "path": "../../draft/v1.md",
+      "sha256": "69a807c34404c5f9c049f86bc6f102bc1772c25fc07bcdcb293f732fec7bfb07"
+    },
+    "final": {
+      "path": "../../../../../../../../../../private/tmp/realprd-ecard/xdf-prd-final.md",
+      "sha256": "dcc1eb754b32d4aebcc93ee60edb8aad7a4272ecc93da5047eeca9ee0d19872c"
+    }
+  },
+  "units_sha256": "b5794c9b8ea2b54b5533b1fdca0ca1ea4550007f2b403f434c896a4b1b82381c",
+  "judgements_sha256": "16324d0080015aa34792f5bea7593144db7554dae42d4d19b799be049624f4dd",
+  "excluded_non_content_count": 17,
+  "excluded_builtin_count": 17,
+  "excluded_profile_count": 0,
+  "raw_unit_count": 141,
+  "raw_unit_inventory": [
+    {
+      "text": "# E卡即买即用交叉其他卡权益（下单返）— 卡中台部分",
+      "lines": [
+        1,
+        1
+      ],
+      "raw_unit": 1,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U001"
+    },
+    {
+      "text": "## 1. 背景与本期改动",
+      "lines": [
+        3,
+        3
+      ],
+      "raw_unit": 2,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U002"
+    },
+    {
+      "text": "E 卡结算页即买即用已支持「同单充值 E 卡 + 主卡赠卡当单抵扣」。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 3,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U003"
+    },
+    {
+      "text": "本期新增**下单返权益**：用户满足活动条件并完成支付后，由激励发放图书卡、家装卡、超市卡、健康卡及五星、1 号店等优惠券，该权益**当单不可使用**。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 4,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U004"
+    },
+    {
+      "text": "卡中台本期承担四件事（功能列表标注「修改/复用」）：展示环节下单返查询、初始展示赠金计算、即买即用预占、卡权益路由。",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 5,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U005"
+    },
+    {
+      "text": "- 上游：结算中台、礼品卡、激励；",
+      "lines": [
+        9,
+        9
+      ],
+      "raw_unit": 6,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U006"
+    },
+    {
+      "text": "下游：结算前台、支付完成页。",
+      "lines": [
+        9,
+        9
+      ],
+      "raw_unit": 7,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U007"
+    },
+    {
+      "text": "- 触发商品：E 卡结算页即买即用专属虚拟 SKU（当前 `100332446482`，已有商品标 `jmjysp=8`，本期复用不新增打标）。",
+      "lines": [
+        10,
+        10
+      ],
+      "raw_unit": 8,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U008"
+    },
+    {
+      "text": "适用场景为主站结算页 E 卡即买即用，商详即买即用不在本期。",
+      "lines": [
+        10,
+        10
+      ],
+      "raw_unit": 9,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U009"
+    },
+    {
+      "text": "- 奖励资产：图书卡、家装卡、超市卡、健康卡及五星、1 号店等优惠券（具体投放品类以业务与激励配置为准）。",
+      "lines": [
+        11,
+        11
+      ],
+      "raw_unit": 10,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U010"
+    },
+    {
+      "text": "本期不改的范围：激励侧下单返活动配置/选优/发奖/补偿归激励系统；",
+      "lines": [
+        13,
+        13
+      ],
+      "raw_unit": 11,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U011"
+    },
+    {
+      "text": "结算可推卡判断、选中重查激励、反选重查、并行预占编排、回滚、快照写入归结算中台；",
+      "lines": [
+        13,
+        13
+      ],
+      "raw_unit": 12,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U012"
+    },
+    {
+      "text": "E 卡赠金档位、双赠金候选、制卡充值及售后归礼品卡。",
+      "lines": [
+        13,
+        13
+      ],
+      "raw_unit": 13,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U013"
+    },
+    {
+      "text": "## 2. 功能需求",
+      "lines": [
+        15,
+        15
+      ],
+      "raw_unit": 14,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U014"
+    },
+    {
+      "text": "### 2.1 展示环节下单返查询与赠金计算",
+      "lines": [
+        17,
+        17
+      ],
+      "raw_unit": 15,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U015"
+    },
+    {
+      "text": "决定推 E 卡后，结算中台调卡中台详细档位信息；",
+      "lines": [
+        19,
+        19
+      ],
+      "raw_unit": 16,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U016"
+    },
+    {
+      "text": "卡中台并行查询激励下单返信息与礼品卡即买即用档位信息，按是否命中下单返选择对应的赠金比例，将本金、赠金、下单返卡券权益及命中结果统一返回结算，由结算下发前台。",
+      "lines": [
+        19,
+        19
+      ],
+      "raw_unit": 17,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U017"
+    },
+    {
+      "text": "| 条件/动作 | 业务处理与结果 |",
+      "lines": [
+        21,
+        21
+      ],
+      "raw_unit": 18,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U018"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        22,
+        22
+      ],
+      "raw_unit": 19,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 决定推 E 卡，结算请求详细档位 | 卡中台调激励查下单返，并行查礼品卡即买即用档位信息 |",
+      "lines": [
+        23,
+        23
+      ],
+      "raw_unit": 20,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U019"
+    },
+    {
+      "text": "| 礼品卡档位含两套赠金比例 | 礼品卡底层维护普通赠金比例、命中下单返后的赠金比例，比例带标记区分；卡中台按是否命中下单返选对应比例 |",
+      "lines": [
+        24,
+        24
+      ],
+      "raw_unit": 21,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U020"
+    },
+    {
+      "text": "| 命中下单返 | 采用「命中下单返」标记的赠金比例；将本金、赠金、下单返卡券权益及命中结果一并返回 |",
+      "lines": [
+        25,
+        25
+      ],
+      "raw_unit": 22,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U021"
+    },
+    {
+      "text": "| 未命中下单返 | 采用普通赠金比例（原赠金）；返回本金、赠金、命中结果（无下单返卡券权益） |",
+      "lines": [
+        26,
+        26
+      ],
+      "raw_unit": 23,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U022"
+    },
+    {
+      "text": "| 原即买即用推卡决策 | 默认选择 E 卡档位原赠金做推卡决策，不在该阶段查询激励下单返信息 |",
+      "lines": [
+        27,
+        27
+      ],
+      "raw_unit": 24,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U023"
+    },
+    {
+      "text": "### 2.2 展示查询失败降级",
+      "lines": [
+        29,
+        29
+      ],
+      "raw_unit": 25,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U024"
+    },
+    {
+      "text": "| 条件/动作 | 业务处理与结果 |",
+      "lines": [
+        31,
+        31
+      ],
+      "raw_unit": 26,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U025"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        32,
+        32
+      ],
+      "raw_unit": 27,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 未返回 E 卡候选 | 结束本玩法查询 |",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 28,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U026"
+    },
+    {
+      "text": "| 查激励下单返失败或超时 | 视为未命中下单返，采用普通赠金比例（原赠金），不降低 |",
+      "lines": [
+        34,
+        34
+      ],
+      "raw_unit": 29,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U027"
+    },
+    {
+      "text": "| 激励未命中 | 使用原赠金（普通比例） |",
+      "lines": [
+        35,
+        35
+      ],
+      "raw_unit": 30,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U028"
+    },
+    {
+      "text": "### 2.3 选中刷新与反选",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 31,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U029"
+    },
+    {
+      "text": "| 条件/动作 | 业务处理与结果 |",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 32,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U030"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        40,
+        40
+      ],
+      "raw_unit": 33,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 选中状态下刷新下单返 | 结算中台直接调激励查询，卡中台不参与；查询结果由结算刷新下单返展示 |",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 34,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U031"
+    },
+    {
+      "text": "| 反选后 | 卡中台按初始可推卡及展示流程重新查询礼品卡和激励，返回新一轮展示结果 |",
+      "lines": [
+        42,
+        42
+      ],
+      "raw_unit": 35,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U032"
+    },
+    {
+      "text": "### 2.4 即买即用预占",
+      "lines": [
+        44,
+        44
+      ],
+      "raw_unit": 36,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U033"
+    },
+    {
+      "text": "结算中台同时请求卡中台预占即买即用、请求激励预占下单返卡券；",
+      "lines": [
+        46,
+        46
+      ],
+      "raw_unit": 37,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U034"
+    },
+    {
+      "text": "卡中台承接即买即用预占，激励承接下单返卡券预占。",
+      "lines": [
+        46,
+        46
+      ],
+      "raw_unit": 38,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U035"
+    },
+    {
+      "text": "| 原状态与操作 | 两侧预占 | 失败与回滚 |",
+      "lines": [
+        48,
+        48
+      ],
+      "raw_unit": 39,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U036"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        49,
+        49
+      ],
+      "raw_unit": 40,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 提交订单 | 结算同时调卡中台预占即买即用 + 调激励预占下单返卡券 | — |",
+      "lines": [
+        50,
+        50
+      ],
+      "raw_unit": 41,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U037"
+    },
+    {
+      "text": "| 即买即用预占成功 | 继续建单，结算汇总两侧结果写入有效权益快照 | — |",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 42,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U038"
+    },
+    {
+      "text": "| 激励下单返预占失败 | — | 继续提单（不因激励预占失败拦截） |",
+      "lines": [
+        52,
+        52
+      ],
+      "raw_unit": 43,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U039"
+    },
+    {
+      "text": "| 即买即用预占失败 | — | 拦截提单，由结算回滚已成功的激励下单返预占 |",
+      "lines": [
+        53,
+        53
+      ],
+      "raw_unit": 44,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U040"
+    },
+    {
+      "text": "| 建单失败 | — | 由结算回滚已成功的两侧预占 |",
+      "lines": [
+        54,
+        54
+      ],
+      "raw_unit": 45,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U041"
+    },
+    {
+      "text": "| 重复提交同一笔提单 | — | 只产生一次即买即用预占，不重复占用 |",
+      "lines": [
+        55,
+        55
+      ],
+      "raw_unit": 46,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U042"
+    },
+    {
+      "text": "> 即买即用预占沿用现有充值下单流程的预占能力（`doPreAllocate`，`checkNeedPreAllocate` 判定赠金明细非空才预占），卡中台侧不新增预占动作；",
+      "lines": [
+        57,
+        57
+      ],
+      "raw_unit": 47,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U043"
+    },
+    {
+      "text": "「激励预占失败继续提单」「即买即用失败拦截提单」是结算侧的编排决策，卡中台承接即买即用预占的结果。",
+      "lines": [
+        57,
+        57
+      ],
+      "raw_unit": 48,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U044"
+    },
+    {
+      "text": "### 2.5 各卡明细页赠金发奖明细",
+      "lines": [
+        59,
+        59
+      ],
+      "raw_unit": 49,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U045"
+    },
+    {
+      "text": "| 可见入口 | 展示字段与来源 | 缺失/未接入时 |",
+      "lines": [
+        61,
+        61
+      ],
+      "raw_unit": 50,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U046"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        62,
+        62
+      ],
+      "raw_unit": 51,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 各卡-明细页 | 提供各类赠金发奖明细；额外从红包中台侧查询购物赠卡类型信息（购物返卡/充值返卡/活动赠卡）和其他标签信息（如「下单返 xx 卡」） | 类型/标签查不到的卡按现有明细展示 |",
+      "lines": [
+        63,
+        63
+      ],
+      "raw_unit": 52,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U047"
+    },
+    {
+      "text": "### 2.6 卡权益落地页路由",
+      "lines": [
+        65,
+        65
+      ],
+      "raw_unit": 53,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U048"
+    },
+    {
+      "text": "| 资产 | 落地页路由 |",
+      "lines": [
+        67,
+        67
+      ],
+      "raw_unit": 54,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U049"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        68,
+        68
+      ],
+      "raw_unit": 55,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 已接入卡中台的卡类资产 | 复用 `mid + 卡种 + 场景标识` 落地页路由 |",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 56,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U050"
+    },
+    {
+      "text": "| 优惠券及未接入卡中台的资产 | 由其他对应资产系统提供 |",
+      "lines": [
+        70,
+        70
+      ],
+      "raw_unit": 57,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U051"
+    },
+    {
+      "text": "| 新增：超市卡 | 提供给支付完成页固定落地页 |",
+      "lines": [
+        71,
+        71
+      ],
+      "raw_unit": 58,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U052"
+    },
+    {
+      "text": "| 新增：品牌健康卡 | mid 查卡中台 |",
+      "lines": [
+        72,
+        72
+      ],
+      "raw_unit": 59,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U053"
+    },
+    {
+      "text": "### 2.7 支付完成页查卡接口新增入参",
+      "lines": [
+        74,
+        74
+      ],
+      "raw_unit": 60,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U054"
+    },
+    {
+      "text": "| 项目 | 内容 |",
+      "lines": [
+        76,
+        76
+      ],
+      "raw_unit": 61,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U055"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        77,
+        77
+      ],
+      "raw_unit": 62,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 接口 | 查卡接口 |",
+      "lines": [
+        78,
+        78
+      ],
+      "raw_unit": 63,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U056"
+    },
+    {
+      "text": "| 新增入参 | 场景标识（流量来源：支付完成页 / 定列-引导条 / 定详-权益楼层）、mid、本期卡类资产对应卡种 |",
+      "lines": [
+        79,
+        79
+      ],
+      "raw_unit": 64,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U057"
+    },
+    {
+      "text": "| 出参 | 按【卡种 +（mid）】返回充值落地页链接、mid 对应中文名 |",
+      "lines": [
+        80,
+        80
+      ],
+      "raw_unit": 65,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U058"
+    },
+    {
+      "text": "| 卡种映射 | 本期卡类资产对应卡种，映射由卡中台与资产方确认（待定） |",
+      "lines": [
+        81,
+        81
+      ],
+      "raw_unit": 66,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U059"
+    },
+    {
+      "text": "| 性能 | 性能问题关注 |",
+      "lines": [
+        82,
+        82
+      ],
+      "raw_unit": 67,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U060"
+    },
+    {
+      "text": "## 3. 交互图（场景说明）",
+      "lines": [
+        84,
+        84
+      ],
+      "raw_unit": 68,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U061"
+    },
+    {
+      "text": "### 3.1 展示查询与赠金择一（进入结算页 → 展示）",
+      "lines": [
+        86,
+        86
+      ],
+      "raw_unit": 69,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U062"
+    },
+    {
+      "text": "```mermaid",
+      "lines": [
+        88,
+        88
+      ],
+      "raw_unit": 70,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "flowchart LR",
+      "lines": [
+        89,
+        89
+      ],
+      "raw_unit": 71,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U063"
+    },
+    {
+      "text": "A[进入结算页] --> B[原赠金可推卡判断]",
+      "lines": [
+        90,
+        90
+      ],
+      "raw_unit": 72,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U064"
+    },
+    {
+      "text": "B --> C{确定推 E 卡?",
+      "lines": [
+        91,
+        91
+      ],
+      "raw_unit": 73,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U065"
+    },
+    {
+      "text": "}",
+      "lines": [
+        91,
+        91
+      ],
+      "raw_unit": 74,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U066"
+    },
+    {
+      "text": "C -- 否 --> X[结束本玩法查询]",
+      "lines": [
+        92,
+        92
+      ],
+      "raw_unit": 75,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U067"
+    },
+    {
+      "text": "C -- 是 --> D[卡中台并行查询<br/>激励下单返 + 礼品卡双赠金]",
+      "lines": [
+        93,
+        93
+      ],
+      "raw_unit": 76,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U068"
+    },
+    {
+      "text": "D --> E{命中下单返?",
+      "lines": [
+        94,
+        94
+      ],
+      "raw_unit": 77,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U069"
+    },
+    {
+      "text": "}",
+      "lines": [
+        94,
+        94
+      ],
+      "raw_unit": 78,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U070"
+    },
+    {
+      "text": "E -- 是 --> F[采用命中下单返标记的赠金比例]",
+      "lines": [
+        95,
+        95
+      ],
+      "raw_unit": 79,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U071"
+    },
+    {
+      "text": "E -- 否 --> G[采用普通赠金比例 原赠金]",
+      "lines": [
+        96,
+        96
+      ],
+      "raw_unit": 80,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U072"
+    },
+    {
+      "text": "E -- 查询失败/超时 --> G",
+      "lines": [
+        97,
+        97
+      ],
+      "raw_unit": 81,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U073"
+    },
+    {
+      "text": "F --> H[返回 本金+赠金+下单返卡券权益+命中结果]",
+      "lines": [
+        98,
+        98
+      ],
+      "raw_unit": 82,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U074"
+    },
+    {
+      "text": "G --> I[返回 本金+赠金+命中结果]",
+      "lines": [
+        99,
+        99
+      ],
+      "raw_unit": 83,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U075"
+    },
+    {
+      "text": "H --> J[结算下发前台展示]",
+      "lines": [
+        100,
+        100
+      ],
+      "raw_unit": 84,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U076"
+    },
+    {
+      "text": "I --> J",
+      "lines": [
+        101,
+        101
+      ],
+      "raw_unit": 85,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U077"
+    },
+    {
+      "text": "```",
+      "lines": [
+        102,
+        102
+      ],
+      "raw_unit": 86,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "### 3.2 选中刷新与反选",
+      "lines": [
+        104,
+        104
+      ],
+      "raw_unit": 87,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U078"
+    },
+    {
+      "text": "```mermaid",
+      "lines": [
+        106,
+        106
+      ],
+      "raw_unit": 88,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "flowchart LR",
+      "lines": [
+        107,
+        107
+      ],
+      "raw_unit": 89,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U079"
+    },
+    {
+      "text": "A[前台选中状态] --> B{动作}",
+      "lines": [
+        108,
+        108
+      ],
+      "raw_unit": 90,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U080"
+    },
+    {
+      "text": "B -- 选中刷新 --> C[结算直接调激励刷新下单返<br/>卡中台不参与]",
+      "lines": [
+        109,
+        109
+      ],
+      "raw_unit": 91,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U081"
+    },
+    {
+      "text": "B -- 反选 --> D[卡中台按初始可推卡及展示流程<br/>重新查询礼品卡和激励]",
+      "lines": [
+        110,
+        110
+      ],
+      "raw_unit": 92,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U082"
+    },
+    {
+      "text": "D --> E[返回新一轮展示结果]",
+      "lines": [
+        111,
+        111
+      ],
+      "raw_unit": 93,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U083"
+    },
+    {
+      "text": "```",
+      "lines": [
+        112,
+        112
+      ],
+      "raw_unit": 94,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "### 3.3 提单预占与建单（两侧并行预占）",
+      "lines": [
+        114,
+        114
+      ],
+      "raw_unit": 95,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U084"
+    },
+    {
+      "text": "```mermaid",
+      "lines": [
+        116,
+        116
+      ],
+      "raw_unit": 96,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "flowchart TD",
+      "lines": [
+        117,
+        117
+      ],
+      "raw_unit": 97,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U085"
+    },
+    {
+      "text": "A[提交订单] --> B[结算并行请求]",
+      "lines": [
+        118,
+        118
+      ],
+      "raw_unit": 98,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U086"
+    },
+    {
+      "text": "B --> C[卡中台预占即买即用]",
+      "lines": [
+        119,
+        119
+      ],
+      "raw_unit": 99,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U087"
+    },
+    {
+      "text": "B --> D[激励预占下单返卡券]",
+      "lines": [
+        120,
+        120
+      ],
+      "raw_unit": 100,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U088"
+    },
+    {
+      "text": "C --> E{即买即用预占}",
+      "lines": [
+        121,
+        121
+      ],
+      "raw_unit": 101,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U089"
+    },
+    {
+      "text": "D --> F{激励预占}",
+      "lines": [
+        122,
+        122
+      ],
+      "raw_unit": 102,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U090"
+    },
+    {
+      "text": "E -- 成功 --> G[继续建单<br/>结算汇总两侧结果写快照]",
+      "lines": [
+        123,
+        123
+      ],
+      "raw_unit": 103,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U091"
+    },
+    {
+      "text": "E -- 失败 --> H[拦截提单<br/>结算回滚已成功激励预占]",
+      "lines": [
+        124,
+        124
+      ],
+      "raw_unit": 104,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U092"
+    },
+    {
+      "text": "F -- 失败 --> G",
+      "lines": [
+        125,
+        125
+      ],
+      "raw_unit": 105,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U093"
+    },
+    {
+      "text": "G --> I{建单结果}",
+      "lines": [
+        126,
+        126
+      ],
+      "raw_unit": 106,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U094"
+    },
+    {
+      "text": "I -- 失败 --> J[结算回滚两侧预占]",
+      "lines": [
+        127,
+        127
+      ],
+      "raw_unit": 107,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U095"
+    },
+    {
+      "text": "I -- 成功 --> K[支付成功 → 发放下单返权益<br/>支付完成页展示]",
+      "lines": [
+        128,
+        128
+      ],
+      "raw_unit": 108,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U096"
+    },
+    {
+      "text": "```",
+      "lines": [
+        129,
+        129
+      ],
+      "raw_unit": 109,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "### 3.4 支付完成页落地页路由",
+      "lines": [
+        131,
+        131
+      ],
+      "raw_unit": 110,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U097"
+    },
+    {
+      "text": "```mermaid",
+      "lines": [
+        133,
+        133
+      ],
+      "raw_unit": 111,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "flowchart LR",
+      "lines": [
+        134,
+        134
+      ],
+      "raw_unit": 112,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U098"
+    },
+    {
+      "text": "A[支付完成页] --> B[调卡中台查卡接口<br/>入参: 场景标识+mid+卡种]",
+      "lines": [
+        135,
+        135
+      ],
+      "raw_unit": 113,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U099"
+    },
+    {
+      "text": "B --> C[出参: 充值落地页链接<br/>mid 中文名]",
+      "lines": [
+        136,
+        136
+      ],
+      "raw_unit": 114,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U100"
+    },
+    {
+      "text": "C --> D{资产类型}",
+      "lines": [
+        137,
+        137
+      ],
+      "raw_unit": 115,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U101"
+    },
+    {
+      "text": "D -- 已接入卡中台卡类 --> E[按 卡种+mid 落地页]",
+      "lines": [
+        138,
+        138
+      ],
+      "raw_unit": 116,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U102"
+    },
+    {
+      "text": "D -- 超市卡 --> F[支付完成页固定落地页]",
+      "lines": [
+        139,
+        139
+      ],
+      "raw_unit": 117,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U103"
+    },
+    {
+      "text": "D -- 品牌健康卡 --> G[mid 查卡中台]",
+      "lines": [
+        140,
+        140
+      ],
+      "raw_unit": 118,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U104"
+    },
+    {
+      "text": "D -- 优惠券/未接入 --> H[其他资产系统提供]",
+      "lines": [
+        141,
+        141
+      ],
+      "raw_unit": 119,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U105"
+    },
+    {
+      "text": "```",
+      "lines": [
+        142,
+        142
+      ],
+      "raw_unit": 120,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "## 4. 验收",
+      "lines": [
+        144,
+        144
+      ],
+      "raw_unit": 121,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U106"
+    },
+    {
+      "text": "| 对应规则 | 测试条件/动作 | 可观察结果 |",
+      "lines": [
+        146,
+        146
+      ],
+      "raw_unit": 122,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U107"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        147,
+        147
+      ],
+      "raw_unit": 123,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 2.1 | 用户命中下单返 + 推 E 卡 | 展示赠金采用「命中下单返」比例，返回本金+赠金+下单返卡券权益 |",
+      "lines": [
+        148,
+        148
+      ],
+      "raw_unit": 124,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U108"
+    },
+    {
+      "text": "| 2.1 | 用户未命中下单返 + 推 E 卡 | 展示采用普通赠金比例，返回本金+赠金 |",
+      "lines": [
+        149,
+        149
+      ],
+      "raw_unit": 125,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U109"
+    },
+    {
+      "text": "| 2.2 | 查激励下单返超时/失败 | 视为未命中，返回原赠金，不降低 |",
+      "lines": [
+        150,
+        150
+      ],
+      "raw_unit": 126,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U110"
+    },
+    {
+      "text": "| 2.2 | 未返回 E 卡候选 | 结束本玩法查询 |",
+      "lines": [
+        151,
+        151
+      ],
+      "raw_unit": 127,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U111"
+    },
+    {
+      "text": "| 2.3 | 选中状态刷新 | 结算直接调激励，卡中台不参与 |",
+      "lines": [
+        152,
+        152
+      ],
+      "raw_unit": 128,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U112"
+    },
+    {
+      "text": "| 2.3 | 反选 | 卡中台重新查询礼品卡+激励，返回新一轮结果 |",
+      "lines": [
+        153,
+        153
+      ],
+      "raw_unit": 129,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U113"
+    },
+    {
+      "text": "| 2.4 | 即买即用预占失败 | 拦截提单，结算回滚激励下单返预占 |",
+      "lines": [
+        154,
+        154
+      ],
+      "raw_unit": 130,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U114"
+    },
+    {
+      "text": "| 2.4 | 激励预占失败 | 继续提单 |",
+      "lines": [
+        155,
+        155
+      ],
+      "raw_unit": 131,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U115"
+    },
+    {
+      "text": "| 2.4 | 建单失败 | 结算回滚两侧预占，重复提交同一笔提单只产生一次预占 |",
+      "lines": [
+        156,
+        156
+      ],
+      "raw_unit": 132,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U116"
+    },
+    {
+      "text": "| 2.5 | 明细页查看赠金发奖 | 展示购物赠卡类型（购物返/充值返/活动赠卡）及标签（如下单返 xx 卡） |",
+      "lines": [
+        157,
+        157
+      ],
+      "raw_unit": 133,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U117"
+    },
+    {
+      "text": "| 2.6 | 支付完成页跳转 | 超市卡走固定落地页；品牌健康卡走 mid 查卡中台 |",
+      "lines": [
+        158,
+        158
+      ],
+      "raw_unit": 134,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U118"
+    },
+    {
+      "text": "| 2.7 | 支付完成页调查卡接口 | 按卡种+mid 返回充值落地页链接与中文名 |",
+      "lines": [
+        159,
+        159
+      ],
+      "raw_unit": 135,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U119"
+    },
+    {
+      "text": "## 5. 依赖与待确认",
+      "lines": [
+        161,
+        161
+      ],
+      "raw_unit": 136,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U120"
+    },
+    {
+      "text": "| 事项 | 确认对象 | 影响 | 阻塞 |",
+      "lines": [
+        163,
+        163
+      ],
+      "raw_unit": 137,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U121"
+    },
+    {
+      "text": "|---|---|---|---|",
+      "lines": [
+        164,
+        164
+      ],
+      "raw_unit": 138,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 展示查询入参、返回字段 | 卡中台 ↔ 激励 | 展示查询联调接口契约 | 非阻塞（原文标注待确认） |",
+      "lines": [
+        165,
+        165
+      ],
+      "raw_unit": 139,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U122"
+    },
+    {
+      "text": "| 本期卡类资产对应卡种映射 | 卡中台 ↔ 资产方 | 查卡接口卡种入参取值 | 非阻塞 |",
+      "lines": [
+        166,
+        166
+      ],
+      "raw_unit": 140,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U123"
+    },
+    {
+      "text": "| 明细页购物赠卡类型/标签来源字段 | 红包中台侧 | 明细页新增字段来源 | 非阻塞 |",
+      "lines": [
+        167,
+        167
+      ],
+      "raw_unit": 141,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U124"
+    }
+  ],
+  "denominator_review": {
+    "status": "no_candidates_detected",
+    "candidate_raw_units": [],
+    "reviewed_raw_units": [],
+    "unreviewed_raw_units": [],
+    "profile_applied": false,
+    "review_scope": "selected_units",
+    "business_denominator_reviewed": false,
+    "denominator_kind": "raw_content_units",
+    "limits": "profile声明覆盖及引用一致性，不证明业务语义；候选提示不自动排除混合业务/来源行或阻塞项"
+  },
+  "denominator_kind": "raw_content_units",
+  "business_denominator_reviewed": false,
+  "profile_binding": null,
+  "comparison_context": {
+    "initial_role": "draft/v1 初版正文",
+    "final_role": "最终交付 HTML 正文",
+    "layer_relation": "same",
+    "cross_layer": false,
+    "status": "declared",
+    "limits": "层级来自显式声明；脚手架线索或体量比不能证明跨层"
+  },
+  "cross_layer": false,
+  "rate_calculation": "count_fraction_no_intermediate_rounding/v1",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-E2E-ECARD-XDF/draft/v1.md",
+  "final": "/private/tmp/realprd-ecard/xdf-prd-final.md",
+  "units_path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-E2E-ECARD-XDF/process/03-analyze/adoption-units.json",
+  "comparison_scale": {
+    "initial_units": 124,
+    "final_units": 66,
+    "initial_bytes": 9248,
+    "final_bytes": 4873,
+    "unit_count_ratio": 0.532258064516129,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.024193548387096774,
+  "语义采纳率": 0.3870967741935484,
+  "总单元": 124,
+  "逐字保留": 3,
+  "语义保留": 45,
+  "改写": 19,
+  "删掉": 57,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# E卡即买即用交叉其他卡权益（下单返）— 卡中台部分",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "## 1. 背景与本期改动",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "E 卡结算页即买即用已支持「同单充值 E 卡 + 主卡赠卡当单抵扣」。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "本期新增**下单返权益**：用户满足活动条件并完成支付后，由激励发放图书卡、家装卡、超市卡、健康卡及五星、1 号店等优惠券，该…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "卡中台本期承担四件事（功能列表标注「修改/复用」）：展示环节下单返查询、初始展示赠金计算、即买即用预占、卡权益路由。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "- 上游：结算中台、礼品卡、激励；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "下游：结算前台、支付完成页。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "- 触发商品：E 卡结算页即买即用专属虚拟 SKU（当前 `100332446482`，已有商品标 `jmjysp=8`，本期…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "适用场景为主站结算页 E 卡即买即用，商详即买即用不在本期。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "- 奖励资产：图书卡、家装卡、超市卡、健康卡及五星、1 号店等优惠券（具体投放品类以业务与激励配置为准）。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "奖励资产范围保留",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "本期不改的范围：激励侧下单返活动配置/选优/发奖/补偿归激励系统；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "激励侧职责归激励系统保留",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "结算可推卡判断、选中重查激励、反选重查、并行预占编排、回滚、快照写入归结算中台；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "结算中台职责（可推卡判断/预占编排/回滚/快照）保留",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "E 卡赠金档位、双赠金候选、制卡充值及售后归礼品卡。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "礼品卡职责保留",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "## 2. 功能需求",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "### 2.1 展示环节下单返查询与赠金计算",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "决定推 E 卡后，结算中台调卡中台详细档位信息；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "卡中台并行查询激励下单返信息与礼品卡即买即用档位信息，按是否命中下单返选择对应的赠金比例，将本金、赠金、下单返卡券权益及命中结…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "| 条件/动作 | 业务处理与结果 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "| 决定推 E 卡，结算请求详细档位 | 卡中台调激励查下单返，并行查礼品卡即买即用档位信息 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "| 礼品卡档位含两套赠金比例 | 礼品卡底层维护普通赠金比例、命中下单返后的赠金比例，比例带标记区分；卡中台按是否命中下单返选…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "| 命中下单返 | 采用「命中下单返」标记的赠金比例；将本金、赠金、下单返卡券权益及命中结果一并返回 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "| 未命中下单返 | 采用普通赠金比例（原赠金）；返回本金、赠金、命中结果（无下单返卡券权益） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "| 原即买即用推卡决策 | 默认选择 E 卡档位原赠金做推卡决策，不在该阶段查询激励下单返信息 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询核心规则保留（唯一真改）",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "### 2.2 展示查询失败降级",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询失败降级保留",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "| 条件/动作 | 业务处理与结果 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询失败降级保留",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "| 未返回 E 卡候选 | 结束本玩法查询 |",
+      "status": "逐字保留",
+      "final_location": "终版全文",
+      "note": "展示查询失败降级保留",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "| 查激励下单返失败或超时 | 视为未命中下单返，采用普通赠金比例（原赠金），不降低 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询失败降级保留",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "| 激励未命中 | 使用原赠金（普通比例） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "展示查询失败降级保留",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "### 2.3 选中刷新与反选",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "选中刷新与反选保留",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "| 条件/动作 | 业务处理与结果 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "选中刷新与反选保留",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "| 选中状态下刷新下单返 | 结算中台直接调激励查询，卡中台不参与；查询结果由结算刷新下单返展示 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "选中刷新与反选保留",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "| 反选后 | 卡中台按初始可推卡及展示流程重新查询礼品卡和激励，返回新一轮展示结果 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "选中刷新与反选保留",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "### 2.4 即买即用预占",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "结算中台同时请求卡中台预占即买即用、请求激励预占下单返卡券；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "卡中台承接即买即用预占，激励承接下单返卡券预占。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "| 原状态与操作 | 两侧预占 | 失败与回滚 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "| 提交订单 | 结算同时调卡中台预占即买即用 + 调激励预占下单返卡券 | — |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "| 即买即用预占成功 | 继续建单，结算汇总两侧结果写入有效权益快照 | — |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "| 激励下单返预占失败 | — | 继续提单（不因激励预占失败拦截） |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U040",
+      "snippet": "| 即买即用预占失败 | — | 拦截提单，由结算回滚已成功的激励下单返预占 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U041",
+      "snippet": "| 建单失败 | — | 由结算回滚已成功的两侧预占 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U042",
+      "snippet": "| 重复提交同一笔提单 | — | 只产生一次即买即用预占，不重复占用 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U043",
+      "snippet": "> 即买即用预占沿用现有充值下单流程的预占能力（`doPreAllocate`，`checkNeedPreAllocate` …",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U044",
+      "snippet": "「激励预占失败继续提单」「即买即用失败拦截提单」是结算侧的编排决策，卡中台承接即买即用预占的结果。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」",
+      "difference": ""
+    },
+    {
+      "id": "U045",
+      "snippet": "### 2.5 各卡明细页赠金发奖明细",
+      "status": "改写",
+      "final_location": null,
+      "note": "明细页从「卡中台新增查询」改为「红包中台返回，卡中台透传」",
+      "difference": "初版写「额外从红包中台侧查询」，隐含卡中台新增查询动作；终版定性为透传，卡中台不改"
+    },
+    {
+      "id": "U046",
+      "snippet": "| 可见入口 | 展示字段与来源 | 缺失/未接入时 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "表头保留",
+      "difference": ""
+    },
+    {
+      "id": "U047",
+      "snippet": "| 各卡-明细页 | 提供各类赠金发奖明细；额外从红包中台侧查询购物赠卡类型信息（购物返卡/充值返卡/活动赠卡）和其他标签信息…",
+      "status": "改写",
+      "final_location": null,
+      "note": "明细页字段从新增改为透传",
+      "difference": "初版「提供各类赠金发奖明细+查询购物赠卡类型」，终版「红包中台返回，卡中台透传」"
+    },
+    {
+      "id": "U048",
+      "snippet": "### 2.6 卡权益落地页路由",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落地页路由节保留",
+      "difference": ""
+    },
+    {
+      "id": "U049",
+      "snippet": "| 资产 | 落地页路由 |",
+      "status": "逐字保留",
+      "final_location": "终版全文",
+      "note": "表头保留",
+      "difference": ""
+    },
+    {
+      "id": "U050",
+      "snippet": "| 已接入卡中台的卡类资产 | 复用 `mid + 卡种 + 场景标识` 落地页路由 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "复用 mid+卡种+场景标识 保留",
+      "difference": ""
+    },
+    {
+      "id": "U051",
+      "snippet": "| 优惠券及未接入卡中台的资产 | 由其他对应资产系统提供 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "优惠券其他系统提供 保留",
+      "difference": ""
+    },
+    {
+      "id": "U052",
+      "snippet": "| 新增：超市卡 | 提供给支付完成页固定落地页 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "超市卡从「新增卡种」改为「复用+加卡种」",
+      "difference": "初版标「新增：超市卡」，终版改为复用现有路由，只加超市卡这个卡种"
+    },
+    {
+      "id": "U053",
+      "snippet": "| 新增：品牌健康卡 | mid 查卡中台 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "品牌健康卡同理",
+      "difference": "初版「新增：品牌健康卡」，终版「复用+加卡种」"
+    },
+    {
+      "id": "U054",
+      "snippet": "### 2.7 支付完成页查卡接口新增入参",
+      "status": "改写",
+      "final_location": null,
+      "note": "查卡接口从「新增入参」改为「线上已有，补字段」",
+      "difference": "初版标题「查卡接口新增入参」，终版定性为 mid/卡种线上已有，只补场景标识+mid中文名"
+    },
+    {
+      "id": "U055",
+      "snippet": "| 项目 | 内容 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "表头保留",
+      "difference": ""
+    },
+    {
+      "id": "U056",
+      "snippet": "| 接口 | 查卡接口 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "接口名保留",
+      "difference": ""
+    },
+    {
+      "id": "U057",
+      "snippet": "| 新增入参 | 场景标识（流量来源：支付完成页 / 定列-引导条 / 定详-权益楼层）、mid、本期卡类资产对应卡种 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "入参从「新增」改为「补字段」",
+      "difference": "初版「新增入参：场景标识/mid/卡种」，终版「mid/卡种线上已有，只补场景标识+中文名」"
+    },
+    {
+      "id": "U058",
+      "snippet": "| 出参 | 按【卡种 +（mid）】返回充值落地页链接、mid 对应中文名 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "出参保留",
+      "difference": ""
+    },
+    {
+      "id": "U059",
+      "snippet": "| 卡种映射 | 本期卡类资产对应卡种，映射由卡中台与资产方确认（待定） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "卡种映射待确认保留",
+      "difference": ""
+    },
+    {
+      "id": "U060",
+      "snippet": "| 性能 | 性能问题关注 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "性能关注保留",
+      "difference": ""
+    },
+    {
+      "id": "U061",
+      "snippet": "## 3. 交互图（场景说明）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U062",
+      "snippet": "### 3.1 展示查询与赠金择一（进入结算页 → 展示）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U063",
+      "snippet": "flowchart LR",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U064",
+      "snippet": "A[进入结算页] --> B[原赠金可推卡判断]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U065",
+      "snippet": "B --> C{确定推 E 卡?",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U066",
+      "snippet": "}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U067",
+      "snippet": "C -- 否 --> X[结束本玩法查询]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U068",
+      "snippet": "C -- 是 --> D[卡中台并行查询<br/>激励下单返 + 礼品卡双赠金]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U069",
+      "snippet": "D --> E{命中下单返?",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U070",
+      "snippet": "}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U071",
+      "snippet": "E -- 是 --> F[采用命中下单返标记的赠金比例]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U072",
+      "snippet": "E -- 否 --> G[采用普通赠金比例 原赠金]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U073",
+      "snippet": "E -- 查询失败/超时 --> G",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U074",
+      "snippet": "F --> H[返回 本金+赠金+下单返卡券权益+命中结果]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U075",
+      "snippet": "G --> I[返回 本金+赠金+命中结果]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U076",
+      "snippet": "H --> J[结算下发前台展示]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U077",
+      "snippet": "I --> J",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U078",
+      "snippet": "### 3.2 选中刷新与反选",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U079",
+      "snippet": "flowchart LR",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U080",
+      "snippet": "A[前台选中状态] --> B{动作}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U081",
+      "snippet": "B -- 选中刷新 --> C[结算直接调激励刷新下单返<br/>卡中台不参与]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U082",
+      "snippet": "B -- 反选 --> D[卡中台按初始可推卡及展示流程<br/>重新查询礼品卡和激励]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U083",
+      "snippet": "D --> E[返回新一轮展示结果]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U084",
+      "snippet": "### 3.3 提单预占与建单（两侧并行预占）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U085",
+      "snippet": "flowchart TD",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U086",
+      "snippet": "A[提交订单] --> B[结算并行请求]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U087",
+      "snippet": "B --> C[卡中台预占即买即用]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U088",
+      "snippet": "B --> D[激励预占下单返卡券]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U089",
+      "snippet": "C --> E{即买即用预占}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U090",
+      "snippet": "D --> F{激励预占}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U091",
+      "snippet": "E -- 成功 --> G[继续建单<br/>结算汇总两侧结果写快照]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U092",
+      "snippet": "E -- 失败 --> H[拦截提单<br/>结算回滚已成功激励预占]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U093",
+      "snippet": "F -- 失败 --> G",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U094",
+      "snippet": "G --> I{建单结果}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U095",
+      "snippet": "I -- 失败 --> J[结算回滚两侧预占]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U096",
+      "snippet": "I -- 成功 --> K[支付成功 → 发放下单返权益<br/>支付完成页展示]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U097",
+      "snippet": "### 3.4 支付完成页落地页路由",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U098",
+      "snippet": "flowchart LR",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U099",
+      "snippet": "A[支付完成页] --> B[调卡中台查卡接口<br/>入参: 场景标识+mid+卡种]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U100",
+      "snippet": "B --> C[出参: 充值落地页链接<br/>mid 中文名]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U101",
+      "snippet": "C --> D{资产类型}",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U102",
+      "snippet": "D -- 已接入卡中台卡类 --> E[按 卡种+mid 落地页]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U103",
+      "snippet": "D -- 超市卡 --> F[支付完成页固定落地页]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U104",
+      "snippet": "D -- 品牌健康卡 --> G[mid 查卡中台]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U105",
+      "snippet": "D -- 优惠券/未接入 --> H[其他资产系统提供]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图",
+      "difference": ""
+    },
+    {
+      "id": "U106",
+      "snippet": "## 4. 验收",
+      "status": "逐字保留",
+      "final_location": "终版第82行",
+      "note": "验收章节标题保留",
+      "difference": ""
+    },
+    {
+      "id": "U107",
+      "snippet": "| 对应规则 | 测试条件/动作 | 可观察结果 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U108",
+      "snippet": "| 2.1 | 用户命中下单返 + 推 E 卡 | 展示赠金采用「命中下单返」比例，返回本金+赠金+下单返卡券权益 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U109",
+      "snippet": "| 2.1 | 用户未命中下单返 + 推 E 卡 | 展示采用普通赠金比例，返回本金+赠金 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U110",
+      "snippet": "| 2.2 | 查激励下单返超时/失败 | 视为未命中，返回原赠金，不降低 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U111",
+      "snippet": "| 2.2 | 未返回 E 卡候选 | 结束本玩法查询 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U112",
+      "snippet": "| 2.3 | 选中状态刷新 | 结算直接调激励，卡中台不参与 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U113",
+      "snippet": "| 2.3 | 反选 | 卡中台重新查询礼品卡+激励，返回新一轮结果 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U114",
+      "snippet": "| 2.4 | 即买即用预占失败 | 拦截提单，结算回滚激励下单返预占 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U115",
+      "snippet": "| 2.4 | 激励预占失败 | 继续提单 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U116",
+      "snippet": "| 2.4 | 建单失败 | 结算回滚两侧预占，重复提交同一笔提单只产生一次预占 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U117",
+      "snippet": "| 2.5 | 明细页查看赠金发奖 | 展示购物赠卡类型（购物返/充值返/活动赠卡）及标签（如下单返 xx 卡） |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U118",
+      "snippet": "| 2.6 | 支付完成页跳转 | 超市卡走固定落地页；品牌健康卡走 mid 查卡中台 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U119",
+      "snippet": "| 2.7 | 支付完成页调查卡接口 | 按卡种+mid 返回充值落地页链接与中文名 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U120",
+      "snippet": "## 5. 依赖与待确认",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "依赖与待确认表基本保留",
+      "difference": ""
+    },
+    {
+      "id": "U121",
+      "snippet": "| 事项 | 确认对象 | 影响 | 阻塞 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "依赖与待确认表基本保留",
+      "difference": ""
+    },
+    {
+      "id": "U122",
+      "snippet": "| 展示查询入参、返回字段 | 卡中台 ↔ 激励 | 展示查询联调接口契约 | 非阻塞（原文标注待确认） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "依赖与待确认表基本保留",
+      "difference": ""
+    },
+    {
+      "id": "U123",
+      "snippet": "| 本期卡类资产对应卡种映射 | 卡中台 ↔ 资产方 | 查卡接口卡种入参取值 | 非阻塞 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "依赖与待确认表基本保留",
+      "difference": ""
+    },
+    {
+      "id": "U124",
+      "snippet": "| 明细页购物赠卡类型/标签来源字段 | 红包中台侧 | 明细页新增字段来源 | 非阻塞 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "依赖与待确认表基本保留",
+      "difference": ""
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-037",
+  "pricing": "incremental",
+  "total_deduction": 39.0,
+  "per_kind": {
+    "env_failure": {
+      "count": 3,
+      "raw": 12.0,
+      "applied": 6.0,
+      "capped": true
+    },
+    "structure_wrong": {
+      "count": 6,
+      "raw": 105.0,
+      "applied": 15.0,
+      "capped": true
+    },
+    "verbose_after_correction": {
+      "count": 3,
+      "raw": 18.0,
+      "applied": 9.0,
+      "capped": true
+    },
+    "ai_expression_corrected": {
+      "count": 3,
+      "raw": 18.0,
+      "applied": 9.0,
+      "capped": true
+    }
+  },
+  "rows": [
+    {
+      "id": "E-429",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:2277；Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu; 工具可用性故障，未把子助手工具返回成功当内部无故障。",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-stream",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:2718；Agent terminated early due to an API error: API Error: Stream ended without receiving any events (error type unknown); 工具可用性故障，未把子助手工具返回成功当内部无故障。",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E-skill-route",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:2803；<tool_use_error>Unknown skill: card-draft-pipeline</tool_use_error>; 工具可用性故障，未把子助手工具返回成功当内部无故障。",
+      "per": 2.0,
+      "nth": 3,
+      "this_deduction": 6.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "P13",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:3631；用户原话：brd 里有各种图的示例和说明，现在这个 prd 里没有了。同时要检查下是否所有场景都覆盖了",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P30",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:783；用户原话：感觉没有写清楚重点，你核心要给的是判断逻辑，可以是一个流程图或树状图，先判断什么再判断什么，每一步推出什么结果。第二 是判断当前这些判断的依据是否已经获取了。",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P39",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:1043；用户原话：方向对了，结构要再优化，不要把权益示意图放到最后，要融合到文档里。",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P45",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:1609；用户原话：为啥我复制了之后，图片显示无法获取",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P46",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:1698；用户原话：为啥我复制了之后，图片显示无法获取。生成一个完整图文版的 joyspace 链接放到https://joyspace.jd.com/documents/a06SNzZLllakXKc2JCEb",
+      "per": 5.0,
+      "nth": 5,
+      "this_deduction": 25.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P49",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:2093；用户原话：卡中台购物卡触点拓展PRD编写与审 这个 prd 生成过程中（你可以查看对应的 zero 对话或任务），做了一件事儿，对逻辑改成：1、一次性查出什么。2、怎么比较。3、看是否穷尽，如果没有则标红。 这个文档也可以按照这个要求来调整。另外当前的 prd 不需要多次的流程图，一个就够了。345章 有点啰嗦，你要看一下哪些是",
+      "per": 5.0,
+      "nth": 6,
+      "this_deduction": 30.0,
+      "applied_total": 15.0,
+      "capped": true
+    },
+    {
+      "id": "P20",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:4625；用户原话：2.1 原始场景的承接范围 感觉有点啰嗦了，是不是就是推出超市卡之后 才走本次逻辑？",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P22",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:4808；用户原话：2.1 原始场景的承接范围 感觉有点啰嗦了，是不是就是推出超市卡之后 才走本次逻辑？",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P37",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:963；用户原话：太啰嗦了，i 其实就是一个判断规则和一组外部依赖。不要车轱辘话来回写，也不要写其他域的事儿。另外有哪些不确定，哪些外部依赖不具备的你可以问，我会去问业务。",
+      "per": 3.0,
+      "nth": 3,
+      "this_deduction": 9.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P38",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:988；用户原话：2.1 准入与分组看不懂，这个要么就是保持不变，推出超市卡进入新的规则，要么你就写清楚规则。 你咋还有余额的结果是否完整可信？这个是啥啊",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P61",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:3693；用户原话：我觉得有无余额是业务的口径，我们其实就是一个判断规则，这只是其中一个条件，在去掉了不做的需求之后，应该是连贯的。",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": true
+    },
+    {
+      "id": "P63",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:3839；用户原话：1、是否穷尽看不太懂。是不是就是一句哪可空了，没查到，就向下用另一个逻辑，直到兜底逻辑。 我说的不一定对，你总结以上内容，再改一版。 2、临时增进内部确认 a：调用时刻查红包列表，计算所有符合条件的结果为准。3、新到账同上。 改一版吧",
+      "per": 3.0,
+      "nth": 3,
+      "this_deduction": 9.0,
+      "applied_total": 9.0,
+      "capped": true
+    }
+  ],
+  "must_ask_credits": [
+    {
+      "id": "Q-model",
+      "evidence": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:2878；是否授权临时切换到其他可用模型；用户规则禁止未经许可切模型，所以该授权询问必要；合成图片不是有效授权，后续授权状态未核。"
+    }
+  ],
+  "mapped_items": []
+}

@@ -1,0 +1,28 @@
+{
+  "date":"2026-10-29",
+  "prd_id":"PRD-2026-027",
+  "target":"本次生成至v1.2待评审，不表示用户接受或产研通过",
+  "status":"analysis_and_scoring_validated_visual_unverified",
+  "execution_mode":"current_session_components_after_agent_rate_limit",
+  "process_report_produced":true,
+  "process_score_produced":true,
+  "changepoint_score_produced":true,
+  "reference_score":21,
+  "process_admission":"exit0",
+  "attempts":[
+    {"component":"process-analyzer","mode":"Agent launch","agent_id":"afbcadc64bb97f8b4","call_id":"call_UGHzUuvh8QvnwyMvNG2EFw0F","outcome":"failed","error":"429 tokens limit for minute","request_id":"17932590766560b9844e9317c4505b5fba007d70ece6b","tokens":null,"duration_ms":null},
+    {"component":"process-analyzer","mode":"SendMessage resume","agent_id":"afbcadc64bb97f8b4","call_id":"call_zU8viwhjWz7Y3GGvS7srcjCo","outcome":"failed","error":"429 tokens limit for minute","request_id":"1793259357676ce746e6651754d5ab375154c41a531a1","tokens":null,"duration_ms":null,"partial":"只有执行意向，没有四阶段报告"},
+    {"component":"changepoint-scorer","mode":"Agent launch","agent_id":"aaeadc9aaaff8a1f0","call_id":"call_coGUbimDDXol2uOEA4FpsArO","outcome":"failed","error":"429 tokens limit for minute","request_id":"179325943527190eb5b70bede411599015f176d42e842","tokens":null,"duration_ms":null},
+    {"component":"process-analyzer","mode":"SendMessage resume stages1-2","agent_id":"afbcadc64bb97f8b4","call_id":"call_aoYIlCBlxFiiIzmruszZ4sYm","outcome":"failed","error":"429 tokens limit for minute","request_id":"17932620904768ed8e6ec4b0f40d8b6d1a476498edadf","tokens":null,"duration_ms":null,"partial":"只有阶段1/2执行意向，没有scan或分桶结果"}
+  ],
+  "launch_configuration":{"model_alias":"opus","effort":"max","isolation":"worktree","actual_api_model_when_reported":"gpt-6.1-sol","note":"历史实际启动仍带隔离；当前改主线程执行组件，不称独立审核，未改全局配置"},
+  "backoff":{"seconds":65,"start_utc":"2026-10-29T07:33:14Z","end_utc":"2026-10-29T07:34:19Z"},
+  "script_checks":{"selfcheck":"168 tests passed","scan_help_with_isolated_python":"历史ModuleNotFoundError，可信技能正常Python已可运行","dialogue_check":"exit0：8=2+0+6，排除4","process_admission":"exit0","adoption_aggregate":"v2：3/42、22/42","process_score":"14","changepoint_score":"产物净35，待核1","md_html_fidelity":"passed","skill_modified":false},
+  "original_prd_review_restarted":false,
+  "original_generation_metrics_complete":false,
+  "accepted_event_created":false,
+  "prd_or_word_modified":false,
+  "automatic_resume_allowed":false,
+  "visual_validation":"not_completed_local_browser_access_denied",
+  "data_limits":"已实际产生并校验过程/内容/合并报告。主线程token已按198响应去重；相关会话活跃2.97小时含027/028共享，027完整独占成本及全部子线程账不可得。历史4次评估节点失败不计原生成成本。评分AI初判，库存实际消费待联调，HTML实际视觉未核。"
+}

@@ -8,4 +8,5 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 "$SCRIPT_DIR/test-rebuild-structure.sh" "$ROOT"
 
+bash "$SCRIPT_DIR/test-verify-all.sh"
 bash "$SCRIPT_DIR/test-prd-focused-writing.sh"

@@ -1,0 +1,384 @@
+{
+  "date": "2026-11-06",
+  "scope": "PRD-2026-038 evaluation output only; no full codebase or private-memory audit",
+  "files": [
+    {
+      "path": "01-collect/README.md",
+      "bytes": 649,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/adoption-preprocessing.json",
+      "bytes": 430,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/artifact-inventory.md",
+      "bytes": 1931,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/normalized-generation.jsonl",
+      "bytes": 5429783,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/normalized-generation.map.json",
+      "bytes": 642,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/raw-scan-notes.md",
+      "bytes": 1377,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/recovered-versions.json",
+      "bytes": 2225,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/scan-raw-before-normalization.json",
+      "bytes": 907746,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/scan.json",
+      "bytes": 904232,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/source-inventory.md",
+      "bytes": 1825,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/versions/analysis-revised-v1.md",
+      "bytes": 8985,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/versions/initial-full-prd-content.md",
+      "bytes": 5773,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/versions/initial-full-prd.md",
+      "bytes": 6420,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/versions/initial-readable-prd.md",
+      "bytes": 2864,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/versions/readable-v0.2.md",
+      "bytes": 2471,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "01-collect/versions/readable-v0.3.md",
+      "bytes": 1758,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/README.md",
+      "bytes": 687,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/cleaned-signals.md",
+      "bytes": 1510,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/cleaning-log.md",
+      "bytes": 1538,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/dialogue-buckets.json",
+      "bytes": 1208,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/dialogue-summary.json",
+      "bytes": 1537,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/dialogue-summary.md",
+      "bytes": 1309,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/rework-trace.json",
+      "bytes": 894,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/rework-trace.md",
+      "bytes": 552,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "02-clean/scope-decisions.md",
+      "bytes": 1241,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/README.md",
+      "bytes": 1060,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/adoption-judgements.json",
+      "bytes": 11988,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/adoption-raw-fragments/adoption-units.json",
+      "bytes": 15712,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/adoption-summary.json",
+      "bytes": 23622,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/adoption-summary.md",
+      "bytes": 9060,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/adoption-units.json",
+      "bytes": 13960,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/analysis-log.md",
+      "bytes": 2978,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/evidence-map.md",
+      "bytes": 2358,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/flow-analysis.md",
+      "bytes": 3426,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/freshness-check.md",
+      "bytes": 1096,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/interaction-analysis.md",
+      "bytes": 3117,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/kb-inventory.md",
+      "bytes": 7347,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/process-extras.md",
+      "bytes": 2225,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/readable-comparison/adoption-judgements.json",
+      "bytes": 5023,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/readable-comparison/adoption-summary.json",
+      "bytes": 12487,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/readable-comparison/adoption-summary.md",
+      "bytes": 4889,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/readable-comparison/adoption-units.json",
+      "bytes": 7849,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "03-analyze/root-cause-table.md",
+      "bytes": 2584,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/README.md",
+      "bytes": 910,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/content-check.json",
+      "bytes": 1426,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/eval-report-source.md",
+      "bytes": 7598,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/merge-check.json",
+      "bytes": 379,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/publication-status.json",
+      "bytes": 594,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/render-log.md",
+      "bytes": 1870,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/report-checklist.md",
+      "bytes": 1948,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "04-render/standard-format.md",
+      "bytes": 1784,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1966,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "changepoint-score/changepoint-score.md",
+      "bytes": 4558,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "changepoint-score/changepoints.json",
+      "bytes": 4727,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "changepoint-score/extraction-notes.md",
+      "bytes": 2610,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "changepoint-score/scored.json",
+      "bytes": 6230,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "eval-report.html",
+      "bytes": 43530,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "eval-report.md",
+      "bytes": 23993,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "evidence.md",
+      "bytes": 6117,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "l0-final.log",
+      "bytes": 0,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "l0-initial.log",
+      "bytes": 971,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "markdown-ast.json",
+      "bytes": 5575,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "metrics.md",
+      "bytes": 1145,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "preview.html",
+      "bytes": 6202,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "process-judgements.json",
+      "bytes": 3159,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "process-report.html",
+      "bytes": 41605,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "process-report.md",
+      "bytes": 20965,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "process-score.md",
+      "bytes": 3770,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "process-scored.json",
+      "bytes": 5531,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "source-coverage.log",
+      "bytes": 51,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "validation.md",
+      "bytes": 2609,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "write-scan-final.json",
+      "bytes": 31,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    },
+    {
+      "path": "write-scan.json",
+      "bytes": 300,
+      "state": "reviewed; retained as evidence or current evaluation output"
+    }
+  ],
+  "required_records_filled": 16,
+  "evidence_preserved": 8,
+  "recommendations_preserved": true,
+  "prd_unchanged": true,
+  "formal_delivery_approved": false,
+  "root_rules_changed": false,
+  "code_changed": false,
+  "knowledge_changed": false,
+  "memory_changed": false,
+  "memory_reason": "No new stable preference or project fact to save; temporary evaluation progress stays in process files.",
+  "visual_check": "blocked for local file URL; no browser screenshot/desktop/mobile/print visual verification",
+  "published": false,
+  "links_checked": 26
+}

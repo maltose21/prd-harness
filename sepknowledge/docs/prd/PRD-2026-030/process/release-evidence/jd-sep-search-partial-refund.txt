@@ -1,0 +1,210 @@
+origin/release:jd-sep-api/src/main/java/com/jd/sep/api/result/out/ExchangeDetail.java:322:    private Integer payRefundAmount;
+origin/release:jd-sep-api/src/main/java/com/jd/sep/api/result/out/ExchangeDetail.java:975:    public Integer getPayRefundAmount() {
+origin/release:jd-sep-api/src/main/java/com/jd/sep/api/result/out/ExchangeDetail.java:976:        return payRefundAmount;
+origin/release:jd-sep-api/src/main/java/com/jd/sep/api/result/out/ExchangeDetail.java:979:    public void setPayRefundAmount(Integer payRefundAmount) {
+origin/release:jd-sep-api/src/main/java/com/jd/sep/api/result/out/ExchangeDetail.java:980:        this.payRefundAmount = payRefundAmount;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/enums/TaskTypeEnum.java:79:    REFUND_AMOUNT(16, "退款任务", "refundAmountHandler", "refundAmountTask" , 4 , 0 ),
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Exchange.java:333:    private Integer payRefundAmount;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/Exchange.java:519:                Objects.equals(payRefundAmount, exchange.payRefundAmount) &&
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/ExchangeQuery.java:253:    private Integer payRefundAmount;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/ExchangeQueryTables.java:248:    private Integer payRefundAmount;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/ExchangeTables.java:305:    private Integer payRefundAmount;
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/po/MonitorTaskQuery.java:121://        exchangeQueryTables.setPayRefundAmount(0);
+origin/release:jd-sep-domain/src/main/java/com/jd/sep/domain/third/refund/RefundMqEntity.java:51:    private BigDecimal refundAmount;
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:144:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:288:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:416:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:492:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:644:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:720:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:846:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:922:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1035:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1111:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1233:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1329:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1425:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1538:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1627:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1729:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeManagerImpl.java:1829:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:425:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:522:       exchangeTablesData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:608:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:707:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:806:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:905:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:1020:       exchangeQueryTablesData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/exchange/impl/TestExchangeMapperWrapper.java:1129:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/pay/impl/TestExchangePayOrderManagerImpl.java:113:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/pay/impl/TestExchangePayOrderManagerImpl.java:210:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/pay/impl/TestExchangePayOrderManagerImpl.java:350:       exchangeData2.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/pay/impl/TestExchangePayTradeManagerImpl.java:101:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-manager/src/test/java/com/jd/sep/manager/pay/impl/TestExchangeUserTradeFlowManagerImpl.java:111:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeDetailParam.java:327:    private Integer payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeDetailParam.java:1024:    public Integer getPayRefundAmount() {
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeDetailParam.java:1025:        return payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeDetailParam.java:1028:    public void setPayRefundAmount(Integer payRefundAmount) {
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeDetailParam.java:1029:        this.payRefundAmount = payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeInfo.java:309:    private Integer payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeInfo.java:969:    public Integer getPayRefundAmount() {
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeInfo.java:970:        return payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeInfo.java:973:    public void setPayRefundAmount(Integer payRefundAmount) {
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeInfo.java:974:        this.payRefundAmount = payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeRecordParam.java:323:    private Integer payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeRecordParam.java:954:    public Integer getPayRefundAmount() {
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeRecordParam.java:955:        return payRefundAmount;
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeRecordParam.java:958:    public void setPayRefundAmount(Integer payRefundAmount) {
+origin/release:jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeRecordParam.java:959:        this.payRefundAmount = payRefundAmount;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityWareServiceImpl.java:1129:        int returnAmount = Objects.isNull(activityWareQuery.getAlreadyExchangeQty()) ? 0 : activityWareQuery.getAlreadyExchangeQty();
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/activity/impl/ActivityWareServiceImpl.java:1135:        giftReturnStock.setGiftExchangeAmount(returnAmount);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/CancelExchangeTaskHandler.java:104:        boolean isOnlyRollbackPoints = false;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/CancelExchangeTaskHandler.java:109:                isOnlyRollbackPoints = true;
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/CancelExchangeTaskHandler.java:114:        if (isOnlyRollbackPoints) {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java:35:@Service("refundAmountHandler")
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java:36:public class RefundAmountHandler extends AbstractTaskHandler {
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java:69:            TaskProcessResultEnum taskProcessResultEnum = refundAmount(exchange, task);
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java:92:        Preconditions.checkArgument(Objects.nonNull(exchange), "refundAmountHandler.doProcess exchange is null! exchangeId:" + task.getRfId());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java:96:        Preconditions.checkState(checkStateResult, "refundAmountHandler exchange payOrderStatus is not allow rollback! exchangeId:" + task.getRfId());
+origin/release:jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java:105:    private TaskProcessResultEnum refundAmount(Exchange exchange, Task task){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestHttpSupplier.java:170:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestHttpSupplier.java:386:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestHttpSupplier.java:602:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestHttpSupplier.java:758:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestHttpSupplier.java:991:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplier.java:161:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplier.java:376:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplier.java:591:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplier.java:746:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplier.java:978:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/TestJsfSupplierParam.java:235:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/base/TestAbstractSupplier.java:112:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/configProvider/base/TestAbstractSupplier.java:406:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/event/impl/TestStoreCouponOffShelfServiceImpl.java:116:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/TestCacheStockLimit.java:122:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:392:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:493:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:594:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:740:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:845:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:943:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1042:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1139:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1286:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1383:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1459:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1566:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1642:       exchangeQueryData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1751:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1835:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:1929:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2038:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2136:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2223:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2322:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2485:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2596:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2705:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2789:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:2950:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestExchangeServiceImpl.java:3050:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestQlLogisticsServiceImpl.java:115:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestQlLogisticsServiceImpl.java:212:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestQlLogisticsServiceImpl.java:310:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestQlLogisticsServiceImpl.java:408:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestRightsLogisticsServiceImpl.java:110:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestRightsLogisticsServiceImpl.java:208:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestRightsLogisticsServiceImpl.java:305:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestVopExchangeResultServiceImpl.java:103:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestVopLogisticsServiceImpl.java:111:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestVopLogisticsServiceImpl.java:222:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/exchange/impl/TestVopLogisticsServiceImpl.java:319:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/QianYuSupplierTest.java:240:        exchange.setPayRefundAmount(0);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestCardBagSupplier.java:238:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestCardBagSupplier.java:339:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestChinaMobileSupplier.java:251:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestChinaMobileSupplier.java:353:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestCrmShopSupplier.java:238:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestCrmShopSupplier.java:339:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestJdGreenSupplier.java:245:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestJdGreenSupplier.java:346:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestJiankangSupplier.java:238:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestJiankangSupplier.java:339:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestLogisticSupplier.java:241:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestSevenFreshSupplier.java:245:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestSevenFreshSupplier.java:346:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestWanJiaHaohuoSupplier.java:246:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestWanJiaHaohuoSupplier.java:348:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestWanJiaLedaoSupplier.java:246:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/TestWanJiaLedaoSupplier.java:348:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:131:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:442:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:545:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:860:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:965:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestAbstractSupplier.java:1145:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestSupplierHolder.java:187:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestSupplierHolder.java:407:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestSupplierHolder.java:565:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestSupplierHolder.java:864:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/provider/base/TestSupplierHolder.java:1084:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:40:public class RefundAmountHandlerTest {
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:43:    private RefundAmountHandler refundAmountHandler;
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:70:        TaskProcessResult result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "doBusiness", new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:97:        TaskProcessResult result1 = ReflectionTestUtils.invokeMethod(refundAmountHandler, "doBusiness", task);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:103:        TaskTypeEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "getTaskType");
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:108:    public void refundAmount1UnitTest(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:124:        TaskProcessResultEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "refundAmount", exchange, new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:129:    public void refundAmount2UnitTest(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:145:        TaskProcessResultEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "refundAmount", exchange, new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:150:    public void refundAmount3UnitTest(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:169:        TaskProcessResultEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "refundAmount", exchange, new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:174:    public void refundAmount4UnitTest(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:190:        TaskProcessResultEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "refundAmount", exchange, new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:195:    public void refundAmount5UnitTest(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:215:        TaskProcessResultEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "refundAmount", exchange, new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:220:    public void refundAmount6UnitTest(){
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:239:        TaskProcessResultEnum result = ReflectionTestUtils.invokeMethod(refundAmountHandler, "refundAmount", exchange, new Task());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:262:        ReflectionTestUtils.invokeMethod(refundAmountHandler, "dealProcessing", new ExchangePayOrder(), new Exchange(), refundPayOrderParam, new RefundPayOrderResult());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:285:        ReflectionTestUtils.invokeMethod(refundAmountHandler, "dealProcessing", new ExchangePayOrder(), new Exchange(), refundPayOrderParam, new RefundPayOrderResult());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:308:        ReflectionTestUtils.invokeMethod(refundAmountHandler, "dealProcessing", new ExchangePayOrder(), new Exchange(), refundPayOrderParam, new RefundPayOrderResult());
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/task/processor/handler/RefundAmountHandlerTest.java:323:        ReflectionTestUtils.invokeMethod(refundAmountHandler, "updatePayOrderStatus", new ExchangePayOrder(), new Exchange(), refundPayOrderParam, new RefundPayOrderResult(), PayStatusEnum.WAIT_PAY);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestJdSubmitOrderServiceImpl.java:110:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestPromotionManangerImpl.java:421:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestSendMailServiceImpl.java:136:       exchangeData1.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/third/impl/TestVscServiceImpl.java:127:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/userCenter/TestUserOrderProducer.java:103:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/ware/impl/TestWareRightsServiceImpl.java:510:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/ware/impl/TestWareRightsServiceImpl.java:608:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/ware/impl/TestWareRightsVirtualServiceImpl.java:510:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/ware/impl/TestWareRightsVirtualServiceImpl.java:608:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-service/src/test/java/com/jd/sep/service/ware/impl/TestWareVopProductServiceImpl.java:422:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/crm/TestCrmScoreController.java:107:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/dashboard/TestDashboardController.java:210:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/exchange/TestExchangeController.java:191:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/exchange/TestExchangeController.java:287:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/score/TestPrivateController.java:95:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-man/src/test/java/com/jd/sep/man/controller/score/TestUnionController.java:95:       exchangeQueryData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/service/third/impl/VscServiceTest.java:112:        exchange.setPayRefundAmount(0);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/api/utilService/TestApiHandlerUtilService.java:128:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/shop/TestExchangeQueryDetailHandler.java:141:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-soa/src/test/java/com/jd/sep/soa/api/handler/shop/utilService/TestShopHandlerUtilService.java:818:       exchangeData0.setPayRefundAmount(12);
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:3:import com.jd.sep.worker.task.RefundAmountWork;
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:18:@JobHandler(value="refundAmountJobHandler")
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:20:public class RefundAmountJobHandler extends IJobHandler {
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:23:    private RefundAmountWork refundAmountWork;
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:28:        log.info("xxljob:refundAmountJobHandler start");
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:29:        XxlJobLogger.log("XXL-JOB, RefundAmountWork.");
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:30:        refundAmountWork.doWorker();
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java:31:        log.info("xxljob:refundAmountJobHandler end");
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/RefundAmountWork.java:16:public class RefundAmountWork extends AbstractTaskWorker {
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/RefundAmountWork.java:24:     * @see com.jd.sep.service.task.processor.handler.RefundAmountHandler
+origin/release:jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/RefundAmountWork.java:34:        return RefundAmountWork.class.getName();
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/jobhandler/task/TestRefundAmountJobHandler.java:3:import com.jd.sep.worker.task.RefundAmountWork;
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/jobhandler/task/TestRefundAmountJobHandler.java:13:public class TestRefundAmountJobHandler {
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/jobhandler/task/TestRefundAmountJobHandler.java:21:    private RefundAmountJobHandler refundAmountJobHandler;
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/jobhandler/task/TestRefundAmountJobHandler.java:25:    private RefundAmountWork refundAmountWork;
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/jobhandler/task/TestRefundAmountJobHandler.java:34:       ReturnT returnResult = refundAmountJobHandler.execute(stringData0);
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/task/TestRefundAmountWork.java:10:public class TestRefundAmountWork {
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/task/TestRefundAmountWork.java:18:    private RefundAmountWork refundAmountWork;
+origin/release:jd-sep-web-worker/src/test/java/com/jd/sep/worker/task/TestRefundAmountWork.java:27:       refundAmountWork.doWorker();

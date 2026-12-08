@@ -1,0 +1,31 @@
+{
+  "source": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/process/runs/2026-11-04-v1.10.0/01-collect/safe-message-projection.jsonl",
+  "detected_format": "claude",
+  "line_map": [
+    {
+      "normalized_line": 1,
+      "source_file": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/process/runs/2026-11-04-v1.10.0/01-collect/safe-message-projection.jsonl",
+      "source_line": 1
+    },
+    {
+      "normalized_line": 2,
+      "source_file": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/process/runs/2026-11-04-v1.10.0/01-collect/safe-message-projection.jsonl",
+      "source_line": 2
+    },
+    {
+      "normalized_line": 3,
+      "source_file": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/process/runs/2026-11-04-v1.10.0/01-collect/safe-message-projection.jsonl",
+      "source_line": 3
+    },
+    {
+      "normalized_line": 4,
+      "source_file": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/process/runs/2026-11-04-v1.10.0/01-collect/safe-message-projection.jsonl",
+      "source_line": 4
+    }
+  ],
+  "notes": [
+    "未取得 Codex 累计token总账；原有Claude usage保留，缺失usage不得写成0消耗",
+    "工具统计仅覆盖已适配契约；其他工具和编排脚本原文保留。须对照原始工具记录核验，不把未识别计数当作实际0次"
+  ],
+  "scope": "已验证的Claude/Codex/Zero/JoyClaw/JoyCode/One记录结构；具体指标可得性见notes，未知变体需另验证"
+}

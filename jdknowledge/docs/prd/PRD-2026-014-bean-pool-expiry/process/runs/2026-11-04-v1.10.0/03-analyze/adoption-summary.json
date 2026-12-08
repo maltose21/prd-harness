@@ -1,0 +1,464 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-10-24",
+  "excluded_non_content_count": 3,
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/draft/v1.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/deliver/final.md",
+  "comparison_scale": {
+    "initial_units": 55,
+    "final_units": 17,
+    "initial_bytes": 6168,
+    "final_bytes": 1348,
+    "unit_count_ratio": 0.3091,
+    "large_contraction": true
+  },
+  "文本采纳率": 0.0182,
+  "语义采纳率": 0.5818,
+  "总单元": 55,
+  "逐字保留": 1,
+  "语义保留": 31,
+  "改写": 5,
+  "删掉": 18,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 豆池查询接口支持发豆有效期 — PRD 草稿 v1",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿标题保留同一需求名称，移除草稿版本标签，不改变主题。",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "## 1. 背景与目标",
+      "status": "逐字保留",
+      "final_location": "终版第3行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "在现有豆池信息查询中提供**营销豆有效期规则**，让调用方获得该池发出的京豆按什么规则过期。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿第4—6行仍让调用方通过原查询获得营销豆有效期天数。",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "普通豆允许不返回有效期。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿普通豆行明确允许不返回有效期。",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "本次不是查询历史发豆明细的实际到期时间。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿不做项明确排除历史逐笔或批次到期查询。",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "（详见 Claim Ledger C001）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "只含来源登记指针，终稿移除；无独立业务正文。",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "指定接口已有“京豆有效期天数”返回，源码只对营销豆赋值；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿第6行说明原查询已包含营销豆天数；普通豆行仍允许缺省。",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "不能因该字段存在就认定全部有效期规则已完整覆盖。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿仅确认按天能力、不新增模式，没有宣称所有有效期规则已覆盖。",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "（详见 C002、C003）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号，终稿无来源登记。",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "## 2. 本期范围",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "本期范围被终稿第二章需求范围与规则承接。",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "- 复用现有豆池信息查询入口；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿第4—6行明确复用原查询入口。",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "营销豆返回豆池现有有效期规则，普通豆允许缺省。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿营销豆和普通豆两行分别保留返回天数与允许缺省。",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "（C001、C003）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号，无独立业务内容。",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "- 保留已有按天有效期查询能力；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿营销豆行保留天数与单位天。",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "活动起止时间仍表示活动时间，不作为京豆有效期。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿第18行保留活动时间不能当到账豆有效期。",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "（C003、C004）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号从阅读稿移除。",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "- 不改有效期设置、发放或过期执行；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿不做项保留不改设置、发放和过期执行。",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "不扩展余额、收支明细、历史批次查询和用户端页面。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿将工作限定原豆池查询，排除历史明细和页面，没有新增余额或收支查询。",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "（C005）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源指针，业务边界由其他单元独立计。",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "## 3. 规则与异常",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "规则与异常并入终稿第二章，含规则表与异常行。",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "| 场景 | 业务要求 | 依据 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "这是含审计依据列的原表头，终稿换成两列表头；表内业务规则另逐条计。",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "| 营销豆已有按天配置 | 返回配置的有效期天数，沿用现有口径 | C003 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿营销豆行返回同池配置天数，起算行沿用既有口径。",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "| 普通豆 | 有效期允许不返回，不补普通豆过期规则；缺省不解释为零天或永久有效 | C001、C006 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿普通豆行及不做项承接可空、不补年度规则、不解释零天或永久。",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "| 营销豆非按天或自定义配置 | [需确认] 先核验现有配置和发放链路，再确定查询必须返回的规则类型 | C007 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "复读首稿第20行与终稿不做项，非天/自定义的待核验命题被关闭。",
+      "difference": "首稿保留核验后再决定返回规则类型的开放项；终稿明确不新增有效期模式，不再保留这一待定范围。不是已确认需求丢失。"
+    },
+    {
+      "id": "U025",
+      "snippet": "| 营销豆配置缺失或读取失败 | 明确未获取到规则，不返回猜测天数，也不将其解释为普通豆缺省 | C006 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "复读首稿第21行与终稿异常行：保留不伪造和原契约，但独立区分句未显式承接。",
+      "difference": "首稿要求明确未获取规则且不得当普通豆缺省解释；终稿只写不伪造并沿用原异常契约，省去这两个显式限定。此为文字承接差异，不据此判现有业务实现错误。"
+    },
+    {
+      "id": "U026",
+      "snippet": "| 存量调用方 | 保持现有输入及既有返回含义，不要求存量调用方为新增信息调整原逻辑 | C005 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿存量兼容行保留原输入、返回含义及调用逻辑。",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "## 4. 影响范围",
+      "status": "删掉",
+      "final_location": null,
+      "note": "独立影响范围章节标签被撤掉；其正文边界在U028—U030分别核对，不重复算标题。",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "本方仅调整或完善豆池信息查询的有效期返回与说明；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿第6行与最后不做项限定原查询结果及本方业务说明。",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "配置及发放链路维持现状。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿不做项明确配置和发放维持原状。",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "调用方按返回规则使用或展示信息，具体页面策略不在本期设计范围。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿说明调用方使用查询结果，本期不设计其页面。",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "（C005）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源指针从阅读稿移除。",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "## 5. 验收",
+      "status": "删掉",
+      "final_location": null,
+      "note": "独立验收章节标题被删除；实际验收规则另有内容单元，不能把删标题当删要求。",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "1. 营销豆按天有效期与豆池配置一致，不误用活动结束时间。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿营销豆行与活动日期说明保留配置一致及不误用活动结束时间。",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "（C003、C004）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号，无独立业务句。",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "2. 普通豆不返回有效期时，豆池信息查询仍可成功；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿普通豆行要求其他信息正常、不按查询失败处理。",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "不要求补齐普通豆有效期。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿不做项不补普通豆年度规则。",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "（C001）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号被裁剪。",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "3. 配置缺失或读取失败不输出臆测的有效期。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿异常行保留不得伪造营销豆天数。",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "（C006）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号被裁剪。",
+      "difference": ""
+    },
+    {
+      "id": "U040",
+      "snippet": "4. 存量调用逻辑及原有有效期设置、发放、过期规则不受影响。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终稿兼容行与不做项共同承接原逻辑和设置、发放、过期不受本期改变。",
+      "difference": ""
+    },
+    {
+      "id": "U041",
+      "snippet": "（C005）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号被裁剪。",
+      "difference": ""
+    },
+    {
+      "id": "U042",
+      "snippet": "5. [需确认] 非天或自定义规则是否存在、是否须补查询返回，等待源码核验。",
+      "status": "改写",
+      "final_location": null,
+      "note": "复读首稿第34行完整待定验收与终稿不做项。",
+      "difference": "首稿待源码核验后决定非天/自定义是否补返回；终稿关闭该待定验收、不新增模式。是核验后的范围收敛，不是PM打回。"
+    },
+    {
+      "id": "U043",
+      "snippet": "（C007）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "纯来源编号被裁剪。",
+      "difference": ""
+    },
+    {
+      "id": "U044",
+      "snippet": "## 9. Claim Ledger(可溯源结论表)",
+      "status": "删掉",
+      "final_location": null,
+      "note": "来源登记章标题是审计结构，终稿不保留。",
+      "difference": ""
+    },
+    {
+      "id": "U045",
+      "snippet": "| claim_id | prd_section | claim_text | claim_type | source | s…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "完整13列来源登记表头是审计结构，终稿不保留。",
+      "difference": ""
+    },
+    {
+      "id": "U046",
+      "snippet": "| C001 | 背景/范围 | 查询京豆有效期规则，普通豆允许不返回，不查询历史已发豆实际到期时间。 | fact | do…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "完整C001业务主张为规则查询、普通豆可空、非历史实际到期；终稿均承接，来源列删除不改其业务含义。",
+      "difference": ""
+    },
+    {
+      "id": "U047",
+      "snippet": "| C002 | 现状 | 页面定义已有有效期天数字段，并与活动起止时间分列；定义未给出完整规则。 | fact | docs…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "完整C002主张原天数字段和活动时间分离；终稿复用说明及活动日期句承接，未宣称全模式覆盖。",
+      "difference": ""
+    },
+    {
+      "id": "U048",
+      "snippet": "| C003 | 按天配置 | 本地查询代码仅在营销豆时读取活动规则的营销有效期天数，普通豆不赋该值。 | fact | /U…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "完整C003主张仅营销豆读配置天数、普通豆缺省；终稿两行承接。",
+      "difference": ""
+    },
+    {
+      "id": "U049",
+      "snippet": "| C004 | 时间定义 | 活动起止日期来自活动对象，不是用户到账京豆的实际到期日期。 | fact | /Users/c…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "完整C004区分活动起止与到账豆到期；终稿活动时间句承接。",
+      "difference": ""
+    },
+    {
+      "id": "U050",
+      "snippet": "| C005 | 边界与兼容 | 本期仅完善指定查询能力，保留现有输入/返回，不改配置、发放和过期执行，不扩展其他查询或页面。…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "完整C005的原输入/返回、查询边界及不改配置发放过期、不扩页面均在终稿承接。",
+      "difference": ""
+    },
+    {
+      "id": "U051",
+      "snippet": "| C006 | 异常语义 | 普通豆缺省不是零天或永久有效；营销豆取不到规则不得编造数值。 | recommendation…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "完整C006仅主张普通空值非零/永久与营销不造数；终稿分别承接。不同于U025更强的显式区分句。",
+      "difference": ""
+    },
+    {
+      "id": "U052",
+      "snippet": "| C007 | 规则完整性 | 非天或自定义规则是否为有效配置及其查询范围，需先独立核验。 | assumption | /…",
+      "status": "改写",
+      "final_location": null,
+      "note": "复读首稿完整C007行及终稿不新增模式项，不依截断snippet判断。",
+      "difference": "首稿登记非天/自定义生效及查询范围为待确认假设；终稿不保留该开放假设，收敛到现有按天复用。"
+    },
+    {
+      "id": "U053",
+      "snippet": "## 10. 待确认项",
+      "status": "删掉",
+      "final_location": null,
+      "note": "待确认项章节标签被撤掉，待核验业务命题另在U052/U055计。",
+      "difference": ""
+    },
+    {
+      "id": "U054",
+      "snippet": "| claim_id | 问题 | 影响 | 处理方式 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "待确认表头是管理结构，终稿不保留。",
+      "difference": ""
+    },
+    {
+      "id": "U055",
+      "snippet": "| C007 | 现有营销豆生效配置是否包含非天或自定义规则，目标接口缺少哪些表达？ | 决定仅复用按天能力还是补齐规则返回 …",
+      "status": "改写",
+      "final_location": null,
+      "note": "复读首稿第52行全文与终稿第6行及不做项。",
+      "difference": "首稿在仅复用按天或补规则表达之间保持开放，要求独立核验；终稿形成原能力复用且不新增模式的闭合裁决。"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "continuous_main_headings": true,
+    "no_technical_identifiers": true,
+    "no_broken_local_links": true,
+    "no_embedded_binary_in_markdown": true,
+    "no_long_line": true,
+    "no_double_encoding": true,
+    "scope_explicit": true,
+    "unreviewed_state_explicit": true,
+    "real_unresolved_items_marked": true
+  },
+  "passed": 9,
+  "total": 9,
+  "broken_links": [],
+  "technical_terms": [],
+  "markdown_bytes": 6632,
+  "longest_line": 143
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 兑换优惠价商品表（G14 兑换金额）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/表格内联，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:14px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:12px; display:inline-block; }
+  .mock-tbl { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e3e8ef; border-radius:6px; overflow:hidden; font-size:12px; }
+  .mock-tbl th { background:#f5f7fa; color:#606266; font-weight:600; padding:8px 10px; text-align:left; border-bottom:1px solid #e3e8ef; }
+  .mock-tbl td { padding:8px 10px; border-bottom:1px solid #eef0f3; color:#4a5058; }
+  .mock-tbl tr:last-child td { border-bottom:none; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:5px 8px; font-size:12px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:3px; }
+  .err-toast { font-size:11px; color:#f56c6c; margin-top:6px; background:#fef0f0; border:1px solid #fbc4c4; border-radius:4px; padding:3px 8px; display:inline-block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G14</span>
+    <h1>兑换优惠价 · 商品表格 — 兑换金额 超京东价只报错不回退</h1>
+    <span class="route">sepDiscountedPrice/components/DPGood/index.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：表格内联语义示意 -->
+    <div class="proto">
+      <div class="proto-label">页面原型（表格内联示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 表格内联示意，非整页真图 · 聚焦「兑换金额」列（京东价 ¥50）</span>
+        <table class="mock-tbl">
+          <tr><th style="width:40%">商品（京东价 ¥50）</th><th style="width:60%">兑换金额</th></tr>
+          <tr>
+            <td>某 POP 优惠价 SKU</td>
+            <td>
+              <input class="fld bad" value="200" readonly>
+              <div class="err-toast">✕ 兑换金额不可大于京东价</div>
+              <div class="mock-hint">← 弹了 error，但输入框里 200 <strong>没被清掉</strong>，照样能提交</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p><strong>兑换金额 <code>payAmount</code></strong>：裸 <code>&lt;el-input&gt;</code>，<code>oninput</code> 正则只限两位小数，<strong>无 max</strong>。SKU 超京东价时 <code>changeKey</code> 里 <code>Number(value) &gt; row.jdPrice</code> 命中，<strong>只弹 <code>$message.error('兑换金额不可大于京东价')</code>，从不重置输入值</strong>——错值留在框里，照样能提交。<span class="loc">DPGood/index.vue:178-185, 481-484</span></p>
+        <ul>
+          <li>价格 ≤50% 京东价时另有一条"金额较低，请注意"软提示，同样只提示不拦。</li>
+          <li>error 一闪而过，用户以为改好了；实际 model 仍是超价值。</li>
+        </ul>
+        <span class="impact">京东价 ¥50 填成 ¥200 → 只弹一句红字，200 留在框里直接提交 → 亏本兑换 / 价格倒挂</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>改 <code>el-input-number</code> 带范围精度；<strong>并且</strong>超京东价时不能只报错，要<strong>自动回退到上限值</strong>（京东价）。同文件 <code>MoneySetDialog/index.vue:37-47</code> 折扣字段（G17 标杆，全仓唯一做对的带小数字段）就在旁边，直接照抄。</p>
+        <div class="fix-box">
+          <div class="std">✓ 标杆写法（本仓同模块 MoneySetDialog 折扣字段，直接复用）</div>
+<pre><span class="c">&lt;!-- 兑换金额：金额2位小数，上限=京东价 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"scope.row.payAmount"</span>
+  <span class="k">:min</span>=<span class="v">"0.01"</span> <span class="k">:max</span>=<span class="v">"scope.row.jdPrice"</span>
+  <span class="k">:precision</span>=<span class="v">"2"</span> <span class="k">:step</span>=<span class="v">"0.1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+
+<span class="c">// 超价时不止报错，自动回退到上限值（京东价）--&gt;</span>
+changeKey(value, row, key) {
+  <span class="k">if</span> (key === <span class="v">'payAmount'</span> && Number(value) &gt; row.jdPrice) {
+    <span class="k">this</span>.$message.error(<span class="v">'兑换金额不可大于京东价，已重置为京东价'</span>)
+    <span class="k">this</span>.$set(row, <span class="v">'payAmount'</span>, row.jdPrice) <span class="c">// ← 关键：回退，别让错值留下</span>
+    <span class="k">return</span>
+  }
+}</pre>
+        </div>
+        <p style="margin-top:12px;">关键：① <code>:max="jdPrice"</code> 控件层就挡住超价；② 兜底逻辑里超价<strong>自动回退到上限值</strong>而不是只 error——现在的坑正是"报了错却把错值留在输入框"。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

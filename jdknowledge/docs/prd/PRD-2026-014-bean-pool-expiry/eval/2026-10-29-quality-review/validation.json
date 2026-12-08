@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "evaluation_date": "2026-10-29",
+  "report_links": 11,
+  "elapsed_seconds": 2047.49,
+  "original_artifact_count": 16,
+  "original_artifact_bytes": 51893,
+  "original_final_sha256": "440696adae123b36dbfc36efd3279e2f1867121c204e2c03a63bc7a3541a8aa9",
+  "objective_metrics_first": true,
+  "token_usage_not_fabricated": true,
+  "acceptance_not_assumed": true,
+  "neat_freak": {
+    "scope": "new evaluation artifacts only",
+    "existing_prd_modified": false,
+    "existing_project_docs_modified": false,
+    "memory_change_needed": false
+  }
+}

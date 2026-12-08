@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>批量设置库存任务弹窗（原型）</title>
+<style>
+  /* 样式来自 shop-brand design-tokens.md 真实值 + StockTaskSetting.vue 真实结构 */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif; background: rgba(248,248,248,1); color: #333; font-size: 14px; padding: 24px; }
+  .mask { background: rgba(0,0,0,.5); padding: 40px 0; }
+  .dialog { width: 900px; margin: 0 auto; background: #fff; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .dialog__hd { display:flex; align-items:center; justify-content:space-between; padding: 16px 20px 10px; border-bottom: 1px solid #EBEEF5; }
+  .dialog__hd .t { font-size: 16px; color:#303133; font-weight:500; }
+  .dialog__hd .tip { font-size: 12px; color:#999; }
+  .dialog__bd { padding: 20px; }
+  .form-row { display:flex; align-items:flex-start; margin-bottom: 18px; }
+  .form-row > label { width: 110px; text-align:right; padding-right:12px; color:#333; font-size:14px; line-height:32px; flex-shrink:0; }
+  .form-row > label .req { color:#f56c6c; margin-right:4px; }
+  .ctrl { flex:1; }
+  .inp, .sel { height:32px; border:1px solid #dcdfe6; border-radius:4px; padding:0 10px; font-size:14px; color:#333; background:#fff; }
+  .inp::placeholder { color:#c0c4cc; }
+  .date { width: 180px; }
+  .num { width: 120px; }
+  .hint { font-size:12px; color:#909399; margin-top:6px; line-height:1.6; }
+  .time-chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .chip { display:inline-flex; align-items:center; height:28px; padding:0 8px; background:#ecf5ff; color:#35a7ff; border:1px solid #d9ecff; border-radius:4px; font-size:13px; }
+  .chip .x { margin-left:6px; cursor:pointer; color:#8cc8ff; }
+  .add-time { height:28px; padding:0 10px; border:1px dashed #35a7ff; color:#35a7ff; background:#fff; border-radius:4px; font-size:13px; cursor:pointer; }
+  /* 商品多选表格 */
+  table { width:100%; border-collapse:collapse; margin-top:4px; }
+  th { background:#F2F4F9; color:#7C8394; font-size:12px; font-weight:normal; padding:8px 10px; text-align:left; border:1px solid #DBDEE7; }
+  td { padding:8px 10px; font-size:13px; color:#333; border:1px solid #DBDEE7; }
+  td .num-sm { width:90px; height:28px; border:1px solid #dcdfe6; border-radius:4px; padding:0 8px; }
+  .ck { width:16px; height:16px; accent-color:#35a7ff; }
+  .avail { color:#67c23a; }
+  .preview { margin-top:16px; padding:12px 16px; background:#f5f7fa; border-radius:4px; font-size:13px; color:#606266; line-height:1.8; }
+  .preview b { color:#35a7ff; font-size:15px; }
+  .preview .warn { color:#e6a23c; }
+  .dialog__ft { padding: 12px 20px 18px; text-align:right; border-top:1px solid #EBEEF5; }
+  .btn { height:32px; padding:0 18px; border-radius:4px; font-size:14px; cursor:pointer; border:1px solid #dcdfe6; background:#fff; color:#606266; }
+  .btn--primary { background:#35a7ff; border-color:#35a7ff; color:#fff; margin-left:10px; }
+  .sec-title { font-size:13px; color:#333; margin:6px 0 10px; font-weight:500; }
+</style>
+</head>
+<body>
+<div class="mask">
+  <div class="dialog">
+    <div class="dialog__hd">
+      <span class="t">批量设置库存任务</span>
+      <span class="tip">活动：示例活动·夏日补货（有效期 2026-07-01 ~ 2026-08-31）</span>
+    </div>
+    <div class="dialog__bd">
+      <!-- ① 日期范围 -->
+      <div class="form-row">
+        <label><span class="req">*</span>追加日期范围</label>
+        <div class="ctrl">
+          <input class="inp date" value="2026-07-28" placeholder="开始日期"> &nbsp;-&nbsp;
+          <input class="inp date" value="2026-08-10" placeholder="结束日期">
+          <div class="hint">仅对落在活动有效期内、且不早于当前时刻的日期生成任务；超出部分自动跳过并在下方提示。</div>
+        </div>
+      </div>
+      <!-- ② 每日时刻（可多个） -->
+      <div class="form-row">
+        <label><span class="req">*</span>每日追加时刻</label>
+        <div class="ctrl">
+          <div class="time-chips">
+            <span class="chip">09:00 <span class="x">×</span></span>
+            <span class="chip">20:00 <span class="x">×</span></span>
+            <button class="add-time">+ 添加时刻</button>
+          </div>
+          <div class="hint">每天可配置一个或多个时刻，每个时刻各生成一条任务（精确到分钟）。</div>
+        </div>
+      </div>
+      <!-- ③ 活动商品多选 + ④ 每商品每日追加量 -->
+      <div class="form-row">
+        <label><span class="req">*</span>选择活动商品</label>
+        <div class="ctrl">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:44px"><input type="checkbox" class="ck" checked></th>
+                <th>活动商品ID</th>
+                <th>兑换商品名称</th>
+                <th>商品类型</th>
+                <th>当前可追加库存</th>
+                <th style="width:130px">每日追加量 *</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="ck" checked></td>
+                <td>5001</td>
+                <td>示例商品A 京东京造保温杯</td>
+                <td>京东商品</td>
+                <td class="avail">150</td>
+                <td><input class="num-sm" value="100"> 件</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="ck" checked></td>
+                <td>5002</td>
+                <td>示例商品B 无线蓝牙耳机</td>
+                <td>京东商品</td>
+                <td class="avail">150</td>
+                <td><input class="num-sm" value="50"> 件</td>
+              </tr>
+              <tr style="color:#c0c4cc">
+                <td><input type="checkbox" class="ck" disabled></td>
+                <td>5003</td>
+                <td>示例商品C 青绿计划商品</td>
+                <td>京东商品</td>
+                <td>—</td>
+                <td>青绿业务不支持追加</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="hint">每个商品填一个"每日追加量"，该量在本批次每天每个时刻均生效；取值 1~99999999。青绿 / 使用父库存的子活动商品不可选。</div>
+        </div>
+      </div>
+      <!-- 展开预览 -->
+      <div class="preview">
+        <div class="sec-title">本批将生成任务预览</div>
+        14 个有效日期 × 2 个时刻 × 2 个商品 = 将生成 <b>56</b> 条定时任务
+        &nbsp;（上限 5000 条/批）<br>
+        <span class="warn">⚠ 其中 3 天（08-08~08-10 的部分时刻）已超出所选或过期，将跳过，实际生成 <b>56</b> 条。</span>
+      </div>
+    </div>
+    <div class="dialog__ft">
+      <button class="btn">取消</button>
+      <button class="btn btn--primary">确定生成</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

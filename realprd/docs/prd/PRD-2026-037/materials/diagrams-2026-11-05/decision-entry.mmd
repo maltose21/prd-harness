@@ -1,0 +1,11 @@
+flowchart TD
+  S["订单引导条的全局推卡结果"] --> A{"推出的是超市卡？"}
+  A -- "否：品牌卡、其他品类卡或没有推卡" --> X["保持原有引导，本期不变"]
+  A -- "是" --> B["查询该用户的超市卡完整有效余额<br/>有效本金余额 ＋ 全部有效赠金余额"]
+  B --> C{"余额合计"}
+  C -- "＞ 0" --> D["有余额组：按 P0→P4 择一"]
+  C -- "＝ 0" --> E["无余额组：按 P0→P3 择一"]
+  classDef stop fill:#f4f6f5,stroke:#9aa5a0,color:#20262d
+  classDef go fill:#e8f7f0,stroke:#00bb80,color:#20262d
+  class X stop
+  class D,E go

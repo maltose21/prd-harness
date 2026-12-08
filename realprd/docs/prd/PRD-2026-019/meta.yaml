@@ -1,0 +1,35 @@
+prd_id: PRD-2026-019
+title: 订单列表页增加品牌卡&品类卡推卡
+source_brd: "【BRD】订单列表页增加品牌卡&品类卡.pdf（桌面本地来源，路径已脱敏）"
+created: 2026-08-04
+owner_pm: 崔兆明（卡中台主产品，BRD 待办 9）
+modules:
+  - recommendation   # 推卡决策（主）
+  - shop-display     # 余额展示/选优/跳转链接/icon 下发
+requirement_types:
+  - 决策类-选取型     # 推卡决策矩阵
+  - 展示聚合类        # 引导条余额/文案/icon/跳转链接下发
+overlay: 新增能力     # 订单列表页新场景 + 事业部维度新拆分轴
+target_launch: 9.22 版本（BRD 要求 8/7 前完成 PRD 评审）
+scope_note: 只产出卡中台部分 PRD。前端展示布局/通栏vs引导条决策/活动配置等归其他系统。
+scope_split:
+  卡中台负责（BRD 待办 4/5/6/7/9）:
+    - 统一收口品牌卡+品类卡露出决策（推哪张、余额态vs充值态、跳转到哪）
+    - 文案由哪个系统返回（item5，待拍板）
+    - 跳转链接下发（item6）
+    - icon 下发（item7，素材设计归叶阳）
+  不展开（他人/他系统）:
+    - 点位通栏vs引导条决策（item1 张乃川/白杨）
+    - 推卡策略最终内容拍板（item3 张少华）
+    - 文案文字与标红（item8 朱铭/张少华）
+    - 前端展示布局、引流/唤端类需求（BRD 附注明确排除）
+core_conclusion: >
+  底层查询/选优/链接/icon 能力大部分复用现状（按商家查余额、按商家查活动+力度选优 pickBest、
+  按SKU查适用卡、充值/用卡链接拼接、icon 字段）；真 gap = "订单维度推卡统一收口场景"决策编排链
+  + 事业部维度选优（新拆分轴）+ 文案返回方拍板。
+stages:
+  extract: done          # extract/v1.md，两道闸门定性+代码坐实
+  draft: done            # draft/v1.md（含@reasoning+溯源），reviewer Round1对抗验证通过(L1)，F1/F2/F3已修
+  deliver: done          # deliver/final.md，2维验证通过(零技术术语+章节完整)
+review: prd-reviewer Round1 通过 L1；§8溯源9条源码抽查全属实；核心结论(复用/真新增定性)对抗验证维持不变
+open_questions: 6（Q1-Q6，全卡中台直接负责且KB无答案，deliver带推荐默认答案供8/7评审，PM纠偏后定稿）

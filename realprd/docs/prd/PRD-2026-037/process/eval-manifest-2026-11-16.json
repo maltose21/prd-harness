@@ -1,0 +1,96 @@
+{
+  "prd_id": "PRD-2026-037",
+  "date": "2026-11-16",
+  "status": "completed",
+  "entry_skill": "prd-eval",
+  "entry_version": "1.4.2",
+  "process_skill_version": "1.10.0",
+  "changepoint_skill_version": "1.0.1",
+  "toolchain_selfcheck": {
+    "passed": 371,
+    "failed": 0
+  },
+  "workflow_order": [
+    "process_analysis",
+    "changepoint_score",
+    "merge_and_validate"
+  ],
+  "current_final": "deliver/final.md",
+  "current_final_sha256": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+  "final_modified_by_evaluation": false,
+  "business_acceptance": "not_obtained",
+  "production_validation": "not_performed",
+  "publication": "success_verified",
+  "publication_auth_boundary": "Zero injected SSO only; no local credential extraction or fallback",
+  "metrics": {
+    "active_hours": 19.48,
+    "calendar_span_hours": 429.56,
+    "token": {
+      "input_tokens_fresh": 524455,
+      "input_tokens_cache_read": 100163739,
+      "input_tokens_cache_creation": 6119975,
+      "output_tokens_total": 614747,
+      "input_processing_total": 106808169
+    },
+    "dialogue": 42,
+    "correction": 12,
+    "clarification": 0,
+    "other": 30,
+    "text_retention": 0.0038,
+    "semantic_retention": 0.2759
+  },
+  "net_reference_score": 31,
+  "process_report": "process/process-report.md",
+  "artifact_report": "process/changepoint-score/changepoint-score.md",
+  "merged_report": "process/eval-report.md",
+  "html": "process/eval-report.html",
+  "reference_artifact_net": 70,
+  "reference_process_deduction": 39,
+  "assessment": "ai_initial_not_business_reviewed",
+  "validation": {
+    "process_admission": "passed",
+    "md_html_metrics": {
+      "process-report": {
+        "19.48": true,
+        "429.56": true,
+        "524455": true,
+        "614747": true,
+        "0.38%": true,
+        "27.59%": true
+      },
+      "eval-report": {
+        "19.48": true,
+        "429.56": true,
+        "524455": true,
+        "614747": true,
+        "0.38%": true,
+        "27.59%": true
+      }
+    },
+    "desktop_width": 1200,
+    "narrow_width": 500,
+    "figures_viewed": "desktop and narrow first-screen PNGs",
+    "full_page_visual": "not_performed",
+    "print_visual": "not_performed",
+    "production": "not_performed"
+  },
+  "remote_write_attempted": true,
+  "cloud_prd": "V4, not synchronized by evaluation",
+  "neat_freak": "process/04-render/neat-freak-eval.md",
+  "publication_report": "process/eval-report.md",
+  "publication_html": "process/eval-report.html",
+  "authorization_scope": "本次完整评估报告与同页HTML，流程预设JoySpace目录；用户通过确认选项授权，不覆盖原PRD，不延伸以后发布",
+  "joyspace_url": "https://joyspace.jd.com/pages/0rO0f24DcCo8nUb9ZNLS",
+  "joyspace_folder": {
+    "id": "RBGhIKH7BTjuCHity00I",
+    "name": "2026.11.16-2026.11.22"
+  },
+  "attachment": {
+    "fileId": "zuTzLolqNQIUZMXyMwII",
+    "fileName": "eval-report.html",
+    "size": 69993,
+    "mimeType": "text/html"
+  },
+  "creator_erp_verified": "cuizhaoming1",
+  "temporary_conversion_page_removed": true
+}

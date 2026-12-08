@@ -1,0 +1,10 @@
+=== PRD 来源覆盖校验: /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/draft/v2.md ===
+✅ Claim Ledger 段落存在
+✅ Claim Ledger 有 8 条 claim
+✅ 所有 claim 都有 source
+✅ source 路径存在性校验通过（库内路径都真实存在）
+✅ 稳定ID锚点内容比对通过（引用的Rxxx/Exxx都在source文件里）
+=== 结果: 告警 0 项，阻断 0 项 ===
+✅ 来源覆盖校验通过。
+
+exit_code=0

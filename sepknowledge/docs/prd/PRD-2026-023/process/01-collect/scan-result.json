@@ -1,0 +1,430 @@
+{
+  "schema": "prd-collector/scan-result/v1",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-023",
+  "prd_id": "PRD-2026-023",
+  "project_root": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge",
+  "status": "pending_confirmation",
+  "generated_at": "2026-09-17 16:58:27",
+  "final_version": {
+    "status": "found",
+    "confidence": "confirmed",
+    "primary": {
+      "rel": "deliver/final.md",
+      "mtime": "2026-09-14 16:38",
+      "lines": 50,
+      "ext": ".md"
+    },
+    "reasons": [
+      "文件名/路径含终版词 ['final', 'deliver']",
+      "正文带交付版/定稿标记",
+      "修改时间最晚",
+      "处于最靠后的交付阶段目录"
+    ],
+    "other_candidates": [
+      {
+        "rel": "deliver/final.docx",
+        "score": 6.0,
+        "basis": [
+          "文件名/路径含终版词 ['final', 'deliver']",
+          "处于最靠后的交付阶段目录",
+          ".docx 导出件,常为对外定稿"
+        ]
+      },
+      {
+        "rel": "draft/v2.md",
+        "score": -0.5,
+        "basis": [
+          "正文最完整(行数最多)",
+          "含初版词 ['draft'],降低终版可能"
+        ]
+      },
+      {
+        "rel": "draft/v1.md",
+        "score": -0.5,
+        "basis": [
+          "正文最完整(行数最多)",
+          "含初版词 ['v1', 'draft'],降低终版可能"
+        ]
+      },
+      {
+        "rel": "extract/v2.md",
+        "score": -2.0,
+        "basis": [
+          "含初版词 ['extract'],降低终版可能"
+        ]
+      }
+    ]
+  },
+  "first_version": {
+    "status": "found",
+    "confidence": "confirmed",
+    "primary": {
+      "rel": "extract/v1.md",
+      "mtime": "2026-09-13 00:59",
+      "lines": 164,
+      "ext": ".md"
+    },
+    "reasons": [
+      "处于流水线最靠前的阶段目录(阶段序比时间戳可靠)",
+      "文件名/路径含初版词 ['v1', 'extract']",
+      "版本号 v1",
+      "修改时间最早"
+    ],
+    "other_candidates": [
+      {
+        "rel": "extract/v2.md",
+        "score": 6.0,
+        "basis": [
+          "处于流水线最靠前的阶段目录(阶段序比时间戳可靠)",
+          "文件名/路径含初版词 ['extract']"
+        ]
+      },
+      {
+        "rel": "draft/v1.md",
+        "score": 4.5,
+        "basis": [
+          "文件名/路径含初版词 ['v1', 'draft']",
+          "版本号 v1"
+        ]
+      },
+      {
+        "rel": "draft/v2.md",
+        "score": 2.5,
+        "basis": [
+          "文件名/路径含初版词 ['draft']"
+        ]
+      },
+      {
+        "rel": "deliver/final.docx",
+        "score": -2.0,
+        "basis": [
+          "含终版词 ['final', 'deliver'],降低初版可能"
+        ]
+      }
+    ]
+  },
+  "version_chain": [
+    {
+      "rel": "extract/v1.md",
+      "version": 1,
+      "stage": "extract",
+      "mtime": "2026-09-13 00:59"
+    },
+    {
+      "rel": "extract/v2.md",
+      "version": 2,
+      "stage": "extract",
+      "mtime": "2026-09-13 01:02"
+    },
+    {
+      "rel": "draft/v1.md",
+      "version": 1,
+      "stage": "draft",
+      "mtime": "2026-09-13 09:45"
+    },
+    {
+      "rel": "draft/v2.md",
+      "version": 2,
+      "stage": "draft",
+      "mtime": "2026-09-13 10:31"
+    }
+  ],
+  "traces": [
+    {
+      "rel": "deliver/final.userdraft.bak.md",
+      "size": 500839,
+      "basis": [
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "draft/review-report-v1.md",
+      "size": 15925,
+      "basis": [
+        "文件名含留痕词 ['review']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "draft/v1.reasoning.md",
+      "size": 12342,
+      "basis": [
+        "文件名含留痕词 ['reasoning']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "draft/v2.reasoning.md",
+      "size": 12342,
+      "basis": [
+        "文件名含留痕词 ['reasoning']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "eval/decision-record.md",
+      "size": 53053,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['decision', 'eval', 'record']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "eval/judge-gen.json",
+      "size": 4537,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['judge', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/judge-v2.json",
+      "size": 8087,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['judge', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/judge.json",
+      "size": 6804,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['judge', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/observability.json",
+      "size": 1966,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['observability', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/original-input.md",
+      "size": 7844,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['eval']"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-dir/output.md",
+      "size": 3469,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['eval']"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-dir/process/decision-record.md",
+      "size": 53053,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'decision', 'eval', 'record']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-dir/sources/original-input.md",
+      "size": 7844,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['eval']"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-gen/output.md",
+      "size": 37091,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['eval']"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-gen/process/decision-record.md",
+      "size": 53053,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'decision', 'eval', 'record']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-gen/process/owner-final-baseline.md",
+      "size": 3469,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/pipeline-gen/sources/original-input.md",
+      "size": 7844,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['eval']"
+      ]
+    },
+    {
+      "rel": "eval/quality-card-gen.md",
+      "size": 5809,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['quality', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/quality-card-v2.md",
+      "size": 8968,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['quality', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/quality-card.md",
+      "size": 7722,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['quality', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/quality-report-gen.json",
+      "size": 8445,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['quality', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/quality-report-v2.json",
+      "size": 14036,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['quality', 'eval']"
+      ]
+    },
+    {
+      "rel": "eval/quality-report.json",
+      "size": 12737,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['quality', 'eval']"
+      ]
+    },
+    {
+      "rel": "extract/answers.md",
+      "size": 678,
+      "basis": [
+        "文件名含留痕词 ['answers']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "process/README.md",
+      "size": 1069,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process']"
+      ]
+    },
+    {
+      "rel": "process/gap-evidence-v1.md",
+      "size": 17521,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'gap']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "process/gap-evidence-v2.md",
+      "size": 20547,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'gap']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    },
+    {
+      "rel": "process/metrics.md",
+      "size": 2985,
+      "basis": [
+        "位于留痕/过程子目录",
+        "文件名含留痕词 ['process', 'metrics']",
+        "衍生留痕件(reasoning/备份/评审等次级后缀,非 PRD 正文)"
+      ]
+    }
+  ],
+  "transcripts": {
+    "local": [],
+    "candidates": [
+      {
+        "name": "bec262ee-f2fb-4df4-b912-38428b65f65e.jsonl",
+        "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/bec262ee-f2fb-4df4-b912-38428b65f65e.jsonl",
+        "role": "generation_subject",
+        "confidence": "confirmed",
+        "id_hits": 248,
+        "artifact_edits": 449,
+        "process_touches": 66,
+        "id_density": 0.1435,
+        "cwd_match": true,
+        "first_human": "基于以下沟通内容生成 prd：邱语韬\n08月19日 15:24\n@付萌 萌姐 可以群里对 我刚跟我们产品对了一下，风控策略应该会做在积分中台，cc@崔兆明 \n\n付萌\n08月19日 15:25\n回复邱语韬: @付萌 萌姐 可以群里对 我刚跟我们产品对了一下，风控策略应该会做在积分中台，cc@崔兆明 \n@邱语韬  嗯？风控",
+        "basis": [
+          "对话工作目录就在本 PRD 所在项目",
+          "大量编辑本 PRD 产物(449 处),是在'做'这份 PRD"
+        ]
+      },
+      {
+        "name": "ac2f4618-0fb1-4afd-b4c5-fdde68560567.jsonl",
+        "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ac2f4618-0fb1-4afd-b4c5-fdde68560567.jsonl",
+        "role": "needs_review",
+        "confidence": "guess",
+        "id_hits": 24,
+        "artifact_edits": 2,
+        "process_touches": 16,
+        "id_density": 0.0137,
+        "cwd_match": true,
+        "first_human": "目前有一个多币种的玩法，可以参考桌面文件：【已评】多币种-京豆+积分商城屏蔽.pdf。 这里写了京豆抵扣的屏蔽（这是另一系统的事儿）。目前要参考这个方案做本系统兑换的屏蔽。 基于以上内容生成 prd。",
+        "basis": [
+          "对话工作目录就在本 PRD 所在项目",
+          "提到编号 24 次(密度 0.014)、编辑产物 2 处,既非明显主体也非明显无关"
+        ]
+      },
+      {
+        "name": "fb522a57-5c5b-43df-a99e-157cd3ab0e8d.jsonl",
+        "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/fb522a57-5c5b-43df-a99e-157cd3ab0e8d.jsonl",
+        "role": "suspect_unrelated",
+        "confidence": "guess",
+        "id_hits": 1,
+        "artifact_edits": 0,
+        "process_touches": 0,
+        "id_density": 0.0006,
+        "cwd_match": true,
+        "first_human": "基于以下需求生成 prd：plus 生活服务包业务组，异业兑换增加一种模式：\n英雄联盟有一个发皮肤的权益要接入生活服务包，之前评审的时候没有识别到这块今晚刚暴露问题，这块涉及到积分中台改动。由于英雄联盟是需要联合登录，所以这块是通过openid给用户下发权益，所以需要你这边在异业商品内新增一个入参类型「京东pin-op",
+        "basis": [
+          "对话工作目录就在本 PRD 所在项目",
+          "仅零星提到编号(1 次)、无产物编辑"
+        ]
+      }
+    ]
+  },
+  "trace_subdirs": [
+    "eval",
+    "eval/pipeline-dir",
+    "eval/pipeline-dir/process",
+    "eval/pipeline-dir/sources",
+    "eval/pipeline-gen",
+    "eval/pipeline-gen/process",
+    "eval/pipeline-gen/sources",
+    "process",
+    "process/01-collect",
+    "process/02-clean",
+    "process/03-analyze",
+    "process/04-render"
+  ]
+}

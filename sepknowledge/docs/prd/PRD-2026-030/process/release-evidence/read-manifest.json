@@ -1,0 +1,498 @@
+[
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-api/src/main/java/com/jd/sep/api/param/ExchangeWareParam.java",
+    "lines": 665,
+    "sha256": "40dad3a00fea19bb9433ed2c8667ebef4bc7da2c7f8de1975a80b0b957bb4947",
+    "snapshot": "jd-sep/jd-sep-api/src/main/java/com/jd/sep/api/param/ExchangeWareParam.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-api/src/main/java/com/jd/sep/api/param/QueryUserExchangeWareParam.java",
+    "lines": 33,
+    "sha256": "b04a1d98d6cd5ed55366d4228bcac05b31260fa0c30cf56fae92f0de8e968482",
+    "snapshot": "jd-sep/jd-sep-api/src/main/java/com/jd/sep/api/param/QueryUserExchangeWareParam.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-api/src/main/java/com/jd/sep/api/param/UserExchangeWareParam.java",
+    "lines": 30,
+    "sha256": "af7b11cb1593303ba5f186bca8bed1466e9ec1f16f995aee9199d3f597c72b2a",
+    "snapshot": "jd-sep/jd-sep-api/src/main/java/com/jd/sep/api/param/UserExchangeWareParam.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/po/ExchangePayOrder.java",
+    "lines": 121,
+    "sha256": "52eeec0b2f78f5bd40a12d8a67bad3ae5be7e84ef7d13fc7441a8b803b82882a",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/po/ExchangePayOrder.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/RefundPayOrderParam.java",
+    "lines": 38,
+    "sha256": "7f4f1f22a4d8a3443b9407696fa5a43731bbece6e9fc826f8b6550415762bed5",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/RefundPayOrderParam.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/RefundPayOrderResult.java",
+    "lines": 39,
+    "sha256": "ecc83ae83d5fe1f6f8010ccace0246abaec044ea5516765378eb3d43e1e42c5f",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/RefundPayOrderResult.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/dto/RefundResponse.java",
+    "lines": 161,
+    "sha256": "c54f76db3ea1a3f4fa5f6875823ba0cb941e3b6551e9c8019624284041398647",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/dto/RefundResponse.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/dto/TradeRefundReqDto.java",
+    "lines": 284,
+    "sha256": "e3134a8b7fe600a04403afbddd52f0390c3f0dc71c5419f22e2777665ddc693d",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/dto/TradeRefundReqDto.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/enums/JdPayRefundStatus.java",
+    "lines": 47,
+    "sha256": "61d5d81b76d16534f083794e0a841fab59df4571accb9689bc9970aabf468733",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/third/jdpay/enums/JdPayRefundStatus.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/third/refund/RefundMqEntity.java",
+    "lines": 59,
+    "sha256": "2c177871f66cdb4101138bacf60eff408db99cf4e88dcfad65c7b1af4823c257",
+    "snapshot": "jd-sep/jd-sep-domain/src/main/java/com/jd/sep/domain/third/refund/RefundMqEntity.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/ability/ExchangeCancelAbility.java",
+    "lines": 33,
+    "sha256": "9634bacd7a23b14e6d3594e72d97e01a02417543c567cf28c3cc7c5529f38733",
+    "snapshot": "jd-sep/jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/ability/ExchangeCancelAbility.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/service/impl/ExchangeCancelServiceImpl.java",
+    "lines": 21,
+    "sha256": "c5878521c00313324e353f73f9954605d3276ac8262127c926fca0fe3df41fc0",
+    "snapshot": "jd-sep/jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/service/impl/ExchangeCancelServiceImpl.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/service/impl/ExchangeWareStandardServiceImpl.java",
+    "lines": 1771,
+    "sha256": "417628419efb09919514562d22ba4c174e9d94f888fef17c18b8cb628a903d5b",
+    "snapshot": "jd-sep/jd-sep-paas-core/jd-sep-core-service/src/main/java/com/jd/sep/paas/core/exchange/service/impl/ExchangeWareStandardServiceImpl.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeWareParam.java",
+    "lines": 609,
+    "sha256": "13354040aab567d3becd43b9735c0ad5f47454aff028c83ec2bf75ae8983595e",
+    "snapshot": "jd-sep/jd-sep-paas-ext/src/main/java/com/jd/sep/paas/extension/exchange/model/ExchangeWareParam.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java",
+    "lines": 225,
+    "sha256": "ccd79bd3c9b62c95ae3e1498fd8b2943d864f47ca666c4021508bd32cd017b4a",
+    "snapshot": "jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/ScoreRollBackHandler.java",
+    "lines": 239,
+    "sha256": "2c6eb1f90dbf65f305f3e0c2f312d06508fe03b43263399f8fb112d9a02dd9f8",
+    "snapshot": "jd-sep/jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/ScoreRollBackHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/ErpOrderRefundConsumeHandler.java",
+    "lines": 90,
+    "sha256": "a534c19de4394d16a6ffb8e7075a64a401aa23cd9635e5baedf12f4fdf0ff91d",
+    "snapshot": "jd-sep/jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/ErpOrderRefundConsumeHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java",
+    "lines": 32,
+    "sha256": "09042e739cf187803897c9c4442930c9c9f98764f8c66c8d359f8aa5f9f9b53b",
+    "snapshot": "jd-sep/jd-sep-web-soa/src/main/java/com/jd/sep/soa/util/ForwardUtil.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/ExchangeUserScopeScoreRollBackJobHandler.java",
+    "lines": 31,
+    "sha256": "305254e0869ea046b35d4f047bebf845ae64f2f997dcfcab1126a13dd35e105c",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/ExchangeUserScopeScoreRollBackJobHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java",
+    "lines": 34,
+    "sha256": "bbf11a790209b918cccaecd8328d1c9f2e0e1f923058a115ebd5f5222960f0ff",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/RefundAmountJobHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/ScoreRollBackJobHandler.java",
+    "lines": 31,
+    "sha256": "4249f5d0a0a410fce957b93a29dfae3afb66daec31f4719d13d3abc09fe3f886",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/task/ScoreRollBackJobHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/timetask/AddScoreRollBackJobHandler.java",
+    "lines": 36,
+    "sha256": "5238eda1c45d5fc08f5f0638724f1001cd32deb1250dcadae77647dd818c0c11",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/timetask/AddScoreRollBackJobHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/timetask/ExchangeOrderSyncSplitHandler.java",
+    "lines": 128,
+    "sha256": "089bba5031f9e1d32bf4951cf66bccd209d2c22fc081b7272de2342a8de5cd4d",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/jobhandler/timetask/ExchangeOrderSyncSplitHandler.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/ExchangeUserScopeScoreRollBackWorker.java",
+    "lines": 32,
+    "sha256": "d7e30f216686757787b61836400161981a886e6f65d6e608b2a1243d9addf4ee",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/ExchangeUserScopeScoreRollBackWorker.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/RefundAmountWork.java",
+    "lines": 37,
+    "sha256": "30f73bddd4d3886451f2672354dff4b6628ae61ae28a835482160885312319f2",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/RefundAmountWork.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/ScoreRollBackWorker.java",
+    "lines": 46,
+    "sha256": "ff2299f775f2b3b2619a15276f6ecfdbe8733dd9637801f8fc2ae30e1e52b2bc",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/task/ScoreRollBackWorker.java"
+  },
+  {
+    "repo": "jd-sep",
+    "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+    "path": "jd-sep-web-worker/src/main/java/com/jd/sep/worker/timetask/AddScoreRollBackWorker.java",
+    "lines": 88,
+    "sha256": "db9659e6c0d93dd917a012690296531d61431da870eb20cfb7c49cde4fc06967",
+    "snapshot": "jd-sep/jd-sep-web-worker/src/main/java/com/jd/sep/worker/timetask/AddScoreRollBackWorker.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/api/impl/ExchangeOrderCommandApiImpl.java",
+    "lines": 393,
+    "sha256": "bb09153568f3bfd6b856a0f9521706dc237169ffb570444b4a5b6a8458e78c88",
+    "snapshot": "fin-point-mall/fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/api/impl/ExchangeOrderCommandApiImpl.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/ErpOrderCancelListener.java",
+    "lines": 78,
+    "sha256": "3e9b5700c92512d1f2d4af4c28ca8c19a8848d0f34474eb23c9c3fc96ddd94c8",
+    "snapshot": "fin-point-mall/fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/ErpOrderCancelListener.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/ErpOrderRefundListener.java",
+    "lines": 91,
+    "sha256": "3bfe00e410e709a29addefdd557f69dd9f78c07e51de0a68ef4ed4c07cec8022",
+    "snapshot": "fin-point-mall/fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/ErpOrderRefundListener.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java",
+    "lines": 158,
+    "sha256": "6e71751350cf8409d3fcf356aa2afe838b832aea138b2ee3dcdf36f8aa2220a7",
+    "snapshot": "fin-point-mall/fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/listener/domain/RefundMqEntity.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/api/ExchangeOrderCommandApi.java",
+    "lines": 43,
+    "sha256": "d17c284cbe1fd1a4b6b6814d85b453e698a83a683bc9982a2499f2527be567f2",
+    "snapshot": "fin-point-mall/fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/api/ExchangeOrderCommandApi.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/api/ExchangeOrderQueryApi.java",
+    "lines": 33,
+    "sha256": "84781838ad8ae53d4aedaa11f51ab6ecf0efdd5b3b79a16cccbb12d16ba93eb4",
+    "snapshot": "fin-point-mall/fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/api/ExchangeOrderQueryApi.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/dto/ExchangeOrderDTO.java",
+    "lines": 816,
+    "sha256": "2e0e29286695070d3eedd4fcabc52d337be798734847462dd888765eb91c4daa",
+    "snapshot": "fin-point-mall/fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/dto/ExchangeOrderDTO.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/param/CacalExchangeApiParam.java",
+    "lines": 74,
+    "sha256": "cd0d5ce3a32399b03e29eb7add0374c02f977d214a1fcfa4f0f271816557f28e",
+    "snapshot": "fin-point-mall/fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/param/CacalExchangeApiParam.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/param/ExchangeApiParam.java",
+    "lines": 648,
+    "sha256": "d5b6e110880dad119c40efbabc4a4f9b0aba8484a9517eb83441a721de0b7604",
+    "snapshot": "fin-point-mall/fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchange/param/ExchangeApiParam.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-client/fin-pointmall-shop-api/src/main/java/com/jd/fin/pointmall/shop/exchange/api/ExchangeOrderQueryApi.java",
+    "lines": 47,
+    "sha256": "57b277afa7ad82076cdb7bdda8f772afdcde1d4361264fb777963717e37c707d",
+    "snapshot": "fin-point-mall/fin-pointmall-client/fin-pointmall-shop-api/src/main/java/com/jd/fin/pointmall/shop/exchange/api/ExchangeOrderQueryApi.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderBO.java",
+    "lines": 285,
+    "sha256": "53257caa9c50a2182244229149b7bd3eb55c80a0a7a634ccfdf28ba5afccc04a",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderBO.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderExtInfoBO.java",
+    "lines": 97,
+    "sha256": "b6c1fa0a37a37d4f9b0a7d5bcf2e14d0d47128bfcf0825c4370f72c83bd88956",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderExtInfoBO.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderLogisticsBO.java",
+    "lines": 413,
+    "sha256": "0b14b3b7614d031c8342d8e235fad68c69a687d9e7b95821f146a3f19b6f0017",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderLogisticsBO.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderOperateBO.java",
+    "lines": 276,
+    "sha256": "f8f2b6b886105e55746347f1de9008a8a69f3d2f1871af6dd47165aaf4297015",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderOperateBO.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderPayBO.java",
+    "lines": 288,
+    "sha256": "64764ed2ca13ef3e954ca8df14a6b5a3254f1da946ed74797f7f0acae3e4e6d6",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/bo/ExchangeOrderPayBO.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/param/SubmitExchangeParam.java",
+    "lines": 507,
+    "sha256": "6ba7352bb3f7c84c82fc66b7f96a507882a32d35245aecfff46814f38b806def",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/param/SubmitExchangeParam.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/CancelExchangeAction.java",
+    "lines": 12,
+    "sha256": "f8976c1b2d5f99e4e4095814afa35502d8c0dac13b4b9f932087d48b865f8f74",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/CancelExchangeAction.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/DealCancelExchangeAction.java",
+    "lines": 16,
+    "sha256": "b3044f10cf7e9ec047c80d61842b8ec963270179dd17f6dcffc71eb2288eb894",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/DealCancelExchangeAction.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/CancelExchangeActionImpl.java",
+    "lines": 58,
+    "sha256": "269eb35e349589dabb9caf45a0171775e361025009e4cffafc785566b9862994",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/CancelExchangeActionImpl.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/DealCancelExchangeActionImpl.java",
+    "lines": 111,
+    "sha256": "a2d99c469218c44f322320d59414644032b98bc8ca7d0079233c033bd7483d16",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/DealCancelExchangeActionImpl.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderDomainService.java",
+    "lines": 161,
+    "sha256": "52a346c7e30474aa3e237211727fcc36930dff0da04c1cc7d73f4e8bcb73ca4a",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderDomainService.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderQueryDomainService.java",
+    "lines": 375,
+    "sha256": "6bd44f3ecd13b7c1cbb99e01793d5fbe4a1444fbed8defbe04074ae9a34b73e5",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderQueryDomainService.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderUpdateService.java",
+    "lines": 325,
+    "sha256": "ed81f8f53ce17e90972112e9944f037d7d03d17f224b1fdb1d20611b28198719",
+    "snapshot": "fin-point-mall/fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderUpdateService.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrder.java",
+    "lines": 554,
+    "sha256": "222022f20af142d83258253d3c3155d00f276480bf9b7b64e9e9174bcb07ed0b",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrder.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderExtInfo.java",
+    "lines": 259,
+    "sha256": "a0cb7babb2ffcc63155bc1542663a90ab746b734e5322579aef1ad32d8e3108d",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderExtInfo.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderLogistics.java",
+    "lines": 473,
+    "sha256": "86850e6845b07154b49a6026e947af86673b7483b9652c8db438db2043c76b3d",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderLogistics.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderOperate.java",
+    "lines": 253,
+    "sha256": "a8f91980bdd7267613034ed4aa3c0cacbd3d01e33711ca2c766769b79b69e663",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderOperate.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderPay.java",
+    "lines": 306,
+    "sha256": "0efba7582b31541a3f39b60ba74d08fd1885dd8c8c87ffa24ba78e68c9b28cee",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/exchange/dataobject/FinExchangeOrderPay.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderCancelGatewayImpl.java",
+    "lines": 111,
+    "sha256": "4a1708a11587307870f516b1e0152f486a3279695b0440b931c536dbabe22eb6",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderCancelGatewayImpl.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+    "lines": 109,
+    "sha256": "d077039632c7d00c90b54a0290a0e02e43eb10121974db3d562c2ab60ff69d21",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/converter/ScoreParamConverter.java",
+    "lines": 86,
+    "sha256": "2e147ffb5d826a29aa4f64afcdd62cff945919f00a7a232ee0c2bf9113e7a9a9",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/converter/ScoreParamConverter.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/enums/ScoreParamBuilderEnum.java",
+    "lines": 58,
+    "sha256": "8c024dfa1012eeeb29d0875a0cfdc753b1167316005da5b929829f1267297860",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/enums/ScoreParamBuilderEnum.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/param/ScoreOperateParam.java",
+    "lines": 146,
+    "sha256": "a3b019bbc9bd3f4072e427aad57a9c124cd6a810d8818173ba092b623ec068e7",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/param/ScoreOperateParam.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/param/ScoreRollBackParam.java",
+    "lines": 171,
+    "sha256": "04dfe5bc14506afe56441b8cce8670738d14958c8961c5102997f71f32b4b20c",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/param/ScoreRollBackParam.java"
+  },
+  {
+    "repo": "fin-point-mall",
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "path": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/syncdata/dataobject/ExchangeOrderDTO.java",
+    "lines": 32,
+    "sha256": "919a59561339a04b2de4dee4bf737e8d66b89d216f3b2cf8e92136ba37ba650b",
+    "snapshot": "fin-point-mall/fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/syncdata/dataobject/ExchangeOrderDTO.java"
+  }
+]

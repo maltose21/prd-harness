@@ -1,0 +1,153 @@
+{
+  "judgements": [
+    {
+      "id": "U002",
+      "semantic": "changed",
+      "note": "Version/date changed",
+      "difference": "V0.1/2026-10-29 became V0.3/2026-10-30"
+    },
+    {
+      "id": "U005",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U006",
+      "semantic": "kept",
+      "note": "Same store-detail/settlement buy-and-use purpose and source pass-through"
+    },
+    {
+      "id": "U008",
+      "semantic": "kept",
+      "note": "Both entrances pass the same two business inputs to SOA"
+    },
+    {
+      "id": "U010",
+      "semantic": "kept",
+      "note": "Same caller gateway identifier; confirmation note removed"
+    },
+    {
+      "id": "U012",
+      "semantic": "kept",
+      "note": "Both inputs still reach SOA; payload-container wording removed"
+    },
+    {
+      "id": "U015",
+      "semantic": "kept",
+      "note": "Settlement still consumes original SOA query result"
+    },
+    {
+      "id": "U016",
+      "semantic": "kept",
+      "note": "No local eligibility judgement or price rewriting"
+    },
+    {
+      "id": "U017",
+      "semantic": "kept",
+      "note": "SOA remains authoritative for qualification/product/price"
+    },
+    {
+      "id": "U018",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U019",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U020",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U021",
+      "semantic": "kept",
+      "note": "Same dependency section, renamed direct integration dependencies"
+    },
+    {
+      "id": "U022",
+      "semantic": "kept",
+      "note": "Caller still supplies both inputs"
+    },
+    {
+      "id": "U023",
+      "semantic": "changed",
+      "note": "SOA dependency was narrowed",
+      "difference": "Removed channel isolation, identity-return enumeration and source confirmation from direct dependencies"
+    },
+    {
+      "id": "U024",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U025",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U028",
+      "semantic": "changed",
+      "note": "Acceptance narrowed to returned-result consistency",
+      "difference": "Removed double-newcomer eligibility test while retaining product/price consistency"
+    },
+    {
+      "id": "U029",
+      "semantic": "kept",
+      "note": "SOA price is preserved rather than forced to one-cent pricing"
+    },
+    {
+      "id": "U030",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U031",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U032",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U033",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U034",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U035",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U036",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U037",
+      "semantic": "changed",
+      "note": "Launch date specified",
+      "difference": "Multiple pending dates replaced by planned 2026-11-24"
+    },
+    {
+      "id": "U038",
+      "semantic": "dropped",
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log"
+    },
+    {
+      "id": "U039",
+      "semantic": "kept",
+      "note": "Independent review remains incomplete"
+    }
+  ]
+}

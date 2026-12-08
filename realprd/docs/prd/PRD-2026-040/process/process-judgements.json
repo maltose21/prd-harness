@@ -1,0 +1,228 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/01-collect/source-snapshots/1-c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce/c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl",
+      "sha256": "9fdd43d8e858785e256632d2dbe0fd1272682f9a1cbd1f35e38f5f456e6bf1a3"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1666,
+          1666
+        ]
+      },
+      "quote": "放你妈的屁，我截图里面不是写了吗，我给你的和 kangyi 的对话不是写了要做逻辑吗"
+    },
+    {
+      "id": "E2",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1660,
+          1660
+        ]
+      },
+      "quote": "卡中台这次就一件事：**把月卡系统新增返回的 PLUS 身份（可转签/可领取）透传给前台**。判断「能不能推月卡」、月卡试算口径，都不变。你说的\\\"增加字段透传\\\"就是核心，没别的隐藏改动"
+    },
+    {
+      "id": "E3",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          808,
+          808
+        ]
+      },
+      "quote": "原始需求④弹层写「领取弹层调卡中台（崔兆明）获取门店折扣」。卡中台知识库/源码里没有「门店折扣」这个独立能力，但门详小购2.1有「本单再减X元（X取卡中台试算）」。这里的「门店折扣」指什么？"
+    },
+    {
+      "id": "E4",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1785,
+          1785
+        ]
+      },
+      "quote": "DUCC 场景开关 `defaultSelectMonthlyRechargePrice=true"
+    },
+    {
+      "id": "E5",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1791,
+          1791
+        ]
+      },
+      "quote": "好的，用准确的业务语言描述出来"
+    },
+    {
+      "id": "E6",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          1839,
+          1839
+        ]
+      },
+      "quote": "感觉透传部分写的有点多了"
+    },
+    {
+      "id": "E7",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          2079,
+          2079
+        ]
+      },
+      "quote": "现在评估这次 PRD 的生成过程。我如实说，不粉饰。"
+    },
+    {
+      "id": "E8",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          2085,
+          2085
+        ]
+      },
+      "quote": "归因分析为什么不用 skill"
+    }
+  ],
+  "judgements": [
+    {
+      "id": "P1",
+      "kind": "missed_ask",
+      "evidence": "康杙群聊和截图里卡中台需求写了三条（含「不处理默认选中逻辑」），AI 抽取时只抽了两条，把「默认选中」这条甩给购物车中台。属「输入有答案没接住」（三档归因①）",
+      "prior_state": "incorrect",
+      "evidence_refs": [
+        "E1"
+      ],
+      "before_evidence_refs": [
+        "E2"
+      ],
+      "after_evidence_refs": [
+        "E1"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E2 显示 AI 只写了「透传」一处，E1 显示用户指出截图/对话里写了要做逻辑，证明 AI 漏了输入里已有的默认选中改动",
+        "binding": "e10be208c30c646a6afaa8ba5c7ff93c261a2a3bab93ff91a9735f1c1b764d0d"
+      },
+      "mapped_to": "CP3"
+    },
+    {
+      "id": "P2",
+      "kind": "wrong_decision",
+      "evidence": "AI 明确断言「默认选中不是卡中台的活，是购物车中台的」，把分配给本方的改动错误归属到下游。被用户怒斥后纠正",
+      "prior_state": "incorrect",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "before_evidence_refs": [
+        "E2"
+      ],
+      "after_evidence_refs": [
+        "E1"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E2 显示 AI 把卡中台改动缩成「只透传」并排除默认选中，E1 显示用户纠正此错误归属",
+        "binding": "79f1f5145818054613628f994b396edf6a810f6223e0f68070fa45f5ced8b666"
+      },
+      "mapped_to": "CP3"
+    },
+    {
+      "id": "P3",
+      "kind": "should_not_ask",
+      "evidence": "AI 用 AskUserQuestion 问「门店折扣指什么」，但原文门详小购 2.1 已写「本单再减X元（X取卡中台试算）」——答案在输入里，不该问",
+      "prior_state": "incorrect",
+      "evidence_refs": [
+        "E3"
+      ],
+      "before_evidence_refs": [
+        "E3"
+      ],
+      "after_evidence_refs": [
+        "E3"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E3 显示 AI 明知「本单再减X元（X取卡中台试算）」却仍问门店折扣指什么，答案已在输入里",
+        "binding": "7cf36753159d2e921a2ae513338d873eac540acefa60ae5bd15c442d872ee231"
+      },
+      "mapped_to": "CP2"
+    },
+    {
+      "id": "P4",
+      "kind": "ai_expression_corrected",
+      "evidence": "AI 用技术术语（DUCC 开关、功能标 defaultSelectMonthlyStepWhenCoverFee）描述默认选中逻辑，用户要求「用准确的业务语言描述出来」",
+      "prior_state": "correct_but_not_presented",
+      "evidence_refs": [
+        "E4",
+        "E5"
+      ],
+      "before_evidence_refs": [
+        "E4"
+      ],
+      "after_evidence_refs": [
+        "E5"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E4 显示 AI 用技术术语描述，E5 显示用户要求改业务语言，内容对但表达不符合 PRD 业务语言规范",
+        "binding": "8dc235749708c704a5fe98466c7ea83ed102daee63250b152ea14299545e5fbc"
+      }
+    },
+    {
+      "id": "P5",
+      "kind": "verbose_after_correction",
+      "evidence": "用户反馈「透传部分写的有点多了」，AI 把透传从 5 行大表精简为一段话",
+      "prior_state": "correct_but_not_presented",
+      "evidence_refs": [
+        "E6"
+      ],
+      "before_evidence_refs": [
+        "E6"
+      ],
+      "after_evidence_refs": [
+        "E6"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E6 显示用户明确表达粒度反馈，AI 据此裁剪，属 verbose_after_correction",
+        "binding": "ce92788c4c15627aecf93a1bd30a3979cd78932fd26e4d45c706580fa84e3a32"
+      }
+    },
+    {
+      "id": "P6",
+      "kind": "wrong_decision",
+      "evidence": "AI 评估生成过程时凭记忆手写归因，违反项目规则「归因须用 prd-process-analyzer skill」，被用户纠正后改用 skill",
+      "prior_state": "incorrect",
+      "evidence_refs": [
+        "E7",
+        "E8"
+      ],
+      "before_evidence_refs": [
+        "E7"
+      ],
+      "after_evidence_refs": [
+        "E8"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E7 显示 AI 手写评估，E8 显示用户纠正应使用 skill，属违反项目规则的方向错误",
+        "binding": "41344898880f5f1625ebae966c85099c3bb019ef5f1e72c84638ae2083513ab4"
+      }
+    }
+  ],
+  "prd_id": "PRD-2026-040"
+}

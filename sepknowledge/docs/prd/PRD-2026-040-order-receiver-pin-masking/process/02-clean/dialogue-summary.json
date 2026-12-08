@@ -1,0 +1,153 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-040-order-receiver-pin-masking",
+  "counts": {
+    "对话总次数": 8,
+    "纠偏次数": 2,
+    "合理对话": 2,
+    "澄清次数": 0,
+    "其他对话次数": 6
+  },
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "correction",
+      "summary": "标题不对+序号：用户指出标题格式不符、序号误用已被占用的 037",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L504",
+      "classification": {
+        "reason": "AI 已采用错误结构（误用 PRD-2026-037 且编号前缀塞进标题），用户纠正为已采用立场的错误",
+        "prior_ai": {
+          "stance": "settled",
+          "text": "用 PRD-2026-037 作为序号且标题含编号前缀",
+          "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L497"
+        },
+        "user_effect": "corrects_ai"
+      }
+    },
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "序号（对 round 2 纠错的重复补充）",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L511",
+      "classification": {
+        "reason": "对 round 2 的重复补充，无新纠错内容",
+        "prior_ai": {
+          "stance": "none"
+        },
+        "user_effect": "progresses"
+      }
+    },
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "序号（重复）",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L518",
+      "classification": {
+        "reason": "对 round 2 的重复补充",
+        "prior_ai": {
+          "stance": "none"
+        },
+        "user_effect": "progresses"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "补充需求：真实原型图 + html 可看图文档",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L588",
+      "classification": {
+        "reason": "新增原型图与 HTML 文档需求，属需求范围扩展",
+        "prior_ai": {
+          "stance": "none"
+        },
+        "user_effect": "changes_requirement",
+        "previous_user_decision_evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L588"
+      }
+    },
+    {
+      "round": 7,
+      "bucket": "correction",
+      "summary": "4 点澄清，其中 2 处方向纠错：「隐藏」应为脱敏后两位、「导出限制」应后端真实过滤；另 2 处确认（搜索保留、详情脱敏）",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L927",
+      "classification": {
+        "reason": "AI 已采用两个错误方向（移除列、改文案），用户纠正为已采用立场的错误，根因是方向判断错",
+        "prior_ai": {
+          "stance": "settled",
+          "text": "隐藏=移除用户ID列；导出限制=改弹窗文案",
+          "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L922"
+        },
+        "user_effect": "corrects_ai"
+      }
+    },
+    {
+      "round": 8,
+      "bucket": "other",
+      "summary": "新任务：发布图文版到 JoySpace + 分析生成质量",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L1087",
+      "classification": {
+        "reason": "新增发布与评估任务，非 PRD 生成纠错",
+        "prior_ai": {
+          "stance": "none"
+        },
+        "user_effect": "changes_requirement",
+        "previous_user_decision_evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L1087"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "other",
+      "summary": "评估方式质疑（为什么没用对应 skill）",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L1359",
+      "classification": {
+        "reason": "对评估环节的追问，属收尾任务",
+        "prior_ai": {
+          "stance": "none"
+        },
+        "user_effect": "progresses"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "other",
+      "summary": "评估方式质疑（补充）",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L1366",
+      "classification": {
+        "reason": "对评估环节的补充追问",
+        "prior_ai": {
+          "stance": "none"
+        },
+        "user_effect": "progresses"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求，不计入对话分桶",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L3"
+    },
+    {
+      "round": 6,
+      "reason": "系统注入的截断恢复提示，非真人消息",
+      "evidence": "d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl:L600"
+    }
+  ],
+  "input_bindings": [
+    {
+      "role": "buckets",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/02-clean/dialogue-buckets.json",
+      "sha256": "f665ee413a8b154ae564760187e118702cf6c75c0a26938dc57c2f13bcc67fbe"
+    },
+    {
+      "role": "scan",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-040-order-receiver-pin-masking/process/01-collect/scan.json",
+      "sha256": "b2265042ddf19ef05fd0a934538ac79ea766187a5b573e7de7caea63077d5247"
+    }
+  ],
+  "classification_check": {
+    "status": "declared_evidence_consistent",
+    "reviewed_rounds": 8,
+    "unreviewed_rounds": [],
+    "limits": "检查声明一致性，不证明原话定位、业务语义或归因正确"
+  }
+}

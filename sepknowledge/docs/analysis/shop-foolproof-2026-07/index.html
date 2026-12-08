@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>积分商城 shop 端防呆盘点 · 总览</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.65; padding:32px 24px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  h1 { font-size:26px; font-weight:700; margin-bottom:6px; }
+  .sub { color:#8a9099; font-size:14px; margin-bottom:28px; }
+  .hero { background:#fff; border-radius:14px; padding:28px 32px; box-shadow:0 2px 16px rgba(0,0,0,.06); margin-bottom:24px; }
+  .hero h2 { font-size:17px; margin-bottom:12px; color:#c0341d; }
+  .hero p { font-size:14.5px; color:#4a5058; margin-bottom:10px; }
+  .stat-row { display:flex; gap:16px; margin-top:18px; flex-wrap:wrap; }
+  .stat { flex:1; min-width:150px; background:#fafbfc; border:1px solid #eef0f3; border-radius:10px; padding:16px 20px; text-align:center; }
+  .stat .n { font-size:30px; font-weight:700; }
+  .stat .n.red { color:#f56c6c; } .stat .n.orange { color:#e6a23c; } .stat .n.green { color:#00b578; } .stat .n.blue { color:#3568ff; }
+  .stat .l { font-size:12.5px; color:#8a9099; margin-top:4px; }
+  .modes { background:#fff; border-radius:14px; padding:24px 32px; box-shadow:0 2px 16px rgba(0,0,0,.06); margin-bottom:24px; }
+  .modes h2 { font-size:17px; margin-bottom:16px; }
+  .mode { padding:14px 0; border-bottom:1px solid #f2f4f7; display:flex; gap:14px; align-items:flex-start; }
+  .mode:last-child { border-bottom:none; }
+  .mode .pid { flex-shrink:0; background:#fef0f0; color:#f56c6c; font-weight:700; font-size:13px; padding:4px 10px; border-radius:6px; width:38px; text-align:center; }
+  .mode .mc { flex:1; }
+  .mode .mt { font-weight:600; font-size:14.5px; margin-bottom:3px; }
+  .mode .md { font-size:13px; color:#606266; }
+  .grp { background:#fff; border-radius:14px; padding:22px 28px; box-shadow:0 2px 16px rgba(0,0,0,.06); margin-bottom:18px; }
+  .grp h3 { font-size:15.5px; margin-bottom:4px; display:flex; align-items:center; gap:10px; }
+  .grp .gc { background:#fef0f0; color:#f56c6c; font-size:12px; font-weight:600; padding:2px 9px; border-radius:12px; }
+  .grp .gd { font-size:12.5px; color:#8a9099; margin-bottom:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+  a.gcard { display:block; text-decoration:none; color:inherit; border:1px solid #e8ebef; border-radius:9px; padding:11px 14px; transition:.15s; background:#fff; }
+  a.gcard:hover { border-color:#3568ff; box-shadow:0 3px 12px rgba(53,104,255,.12); transform:translateY(-1px); }
+  a.gcard .gid { font-weight:700; font-size:13px; color:#3568ff; }
+  a.gcard .gt { font-size:12.5px; color:#4a5058; margin-top:3px; }
+  a.gcard .gp { display:inline-block; font-size:10.5px; color:#c0341d; background:#fdf1ee; border-radius:4px; padding:0 6px; margin-top:6px; }
+  .links { background:#fff; border-radius:14px; padding:20px 28px; box-shadow:0 2px 16px rgba(0,0,0,.06); }
+  .links h2 { font-size:15px; margin-bottom:10px; }
+  .links a { color:#3568ff; text-decoration:none; font-size:14px; margin-right:20px; }
+  .links a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>积分商城 shop 端防呆盘点</h1>
+  <div class="sub">2026-07-23 · 全扫 fed.shop-brand 全部 114 个 vue 文件 · 全口径（输入填错 + 误操作 + 误提交）</div>
+
+  <div class="hero">
+    <h2>一句话结论</h2>
+    <p><strong>shop 端防呆不是"没做"，是"做得又乱又假"。</strong>全仓 100+ 个数值字段，只有 3 处把数值防呆做对了（都用了 el-input-number 带范围+精度）；其余大面积裸输入，还藏着一批"看着做了其实没防住"的隐蔽缺陷。</p>
+    <p>你举的"想设 1 填成 100"，精准命中最大缺口——所有真金白银字段（积分计价/兑换比例/返利/预算/库存/价格）清一色裸输入无上限，量级填错一路畅通直达发放与扣款。</p>
+    <div class="stat-row">
+      <div class="stat"><div class="n red">40</div><div class="l">🔴 高危缺口（逐条配卡）</div></div>
+      <div class="stat"><div class="n orange">43</div><div class="l">🟡 中危缺口（按模式归类）</div></div>
+      <div class="stat"><div class="n green">3</div><div class="l">✓ 达标标杆（改进直接照抄）</div></div>
+      <div class="stat"><div class="n blue">114</div><div class="l">全扫 vue 文件数</div></div>
+    </div>
+  </div>
+
+  <div class="modes">
+    <h2>五类系统性模式（40 高危全部归入其一，按模式统一整改）</h2>
+    <div class="mode"><div class="pid">P1</div><div class="mc"><div class="mt">数值裸输入无上限（占高危约 2/3）</div><div class="md">数字字段用裸 el-input，无 min/max/precision。想设 1 填成天文数字/负数/小数全放行。改法：换 el-input-number + rules 带 type:'number'。</div></div></div>
+    <div class="mode"><div class="pid">P2</div><div class="mc"><div class="mt">min/max 被当字符长度（最隐蔽）</div><div class="md">rules 不带 type:'number' 时 min/max 校验的是字符位数。写 min:1,max:8 看着像范围，实则"1到8位字符"=可填 99999999。code review 会被骗过。</div></div></div>
+    <div class="mode"><div class="pid">P3</div><div class="mc"><div class="mt">确认弹窗不回显数值（二次确认形同虚设）</div><div class="md">改计价/发放/扣除有确认，但只说"是否确认"，不显示改成多少/发多少/给谁。用户没机会发现填错。改法：回显数值+影响范围。</div></div></div>
+    <div class="mode"><div class="pid">P4</div><div class="mc"><div class="mt">危险操作无确认 / 方向做反</div><div class="md">加黑冻权限（危害大）无确认，移出黑名单（危害小）反而有。改法：按危害大小定防护强度，不可逆操作一律二次确认+回显影响。</div></div></div>
+    <div class="mode"><div class="pid">P5</div><div class="mc"><div class="mt">校验写了但空转（代码级 bug）</div><div class="md">prop 拼成 porp、校验器没挂进 rules、净化函数写错变量。开发本想防呆，bug 让它空转。改法：修 bug 让既有校验生效。</div></div></div>
+  </div>
+
+  <!-- 活动新版 -->
+  <div class="grp">
+    <h3>活动管理（新版 event）<span class="gc">11 高危</span></h3>
+    <div class="gd">重灾区：建品/建活动全链路裸输入 + 3 处代码级空转</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G01.html"><span class="gid">G01</span><div class="gt">建活动一步 · 订单总金额</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G02.html"><span class="gid">G02</span><div class="gt">建活动一步 · 订单笔数</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G03.html"><span class="gid">G03</span><div class="gt">建品卡片 · 支付金额</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G04.html"><span class="gid">G04</span><div class="gt">建品卡片 · 划线价</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G05.html"><span class="gid">G05</span><div class="gt">建品卡片 · 活动商品库存</div><span class="gp">P2</span></a>
+      <a class="gcard" href="cards/G06.html"><span class="gid">G06</span><div class="gt">建品卡片 · 兑换积分</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G07.html"><span class="gid">G07</span><div class="gt">编辑商品 · 库存</div><span class="gp">P1+P2</span></a>
+      <a class="gcard" href="cards/G08.html"><span class="gid">G08</span><div class="gt">编辑商品 · 支付金额</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G09.html"><span class="gid">G09</span><div class="gt">编辑商品 · 划线价</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G10.html"><span class="gid">G10</span><div class="gt">门店库存 · 净化写错变量</div><span class="gp">P5</span></a>
+      <a class="gcard" href="cards/G11.html"><span class="gid">G11</span><div class="gt">门店库存 · 可超可用库存</div><span class="gp">P2</span></a>
+    </div>
+  </div>
+
+  <!-- 兑换优惠价 -->
+  <div class="grp">
+    <h3>兑换优惠价<span class="gc">7 高危</span></h3>
+    <div class="gd">钱/积分/库存/返利全裸输入；同模块折扣字段是全仓唯一标杆</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G12.html"><span class="gid">G12</span><div class="gt">优惠价商品表 · 活动库存</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G13.html"><span class="gid">G13</span><div class="gt">优惠价商品表 · 兑换消耗积分</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G14.html"><span class="gid">G14</span><div class="gt">优惠价商品表 · 兑换金额</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G15.html"><span class="gid">G15</span><div class="gt">补库存弹窗 · 新增库存</div><span class="gp">P1+P4</span></a>
+      <a class="gcard" href="cards/G16.html"><span class="gid">G16</span><div class="gt">设返利弹窗 · 承担返利金额</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G17.html"><span class="gid">G17</span><div class="gt">金额设置弹窗 · 批量兑换积分</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G18.html"><span class="gid">G18</span><div class="gt">优惠价建活动 · 兑换数量限制</div><span class="gp">P1</span></a>
+    </div>
+  </div>
+
+  <!-- 积分系统 -->
+  <div class="grp">
+    <h3>积分系统管理<span class="gc">6 高危</span></h3>
+    <div class="gd">资损字段裸输入；拉黑防护方向做反；发放/扣除不回显</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G19.html"><span class="gid">G19</span><div class="gt">积分配置 · 兑换比例(立即生效)</div><span class="gp">P1+P4</span></a>
+      <a class="gcard" href="cards/G20.html"><span class="gid">G20</span><div class="gt">黑名单 · pin上传批量拉黑</div><span class="gp">P4</span></a>
+      <a class="gcard" href="cards/G21.html"><span class="gid">G21</span><div class="gt">积分计划 · 总发放积分数</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G22.html"><span class="gid">G22</span><div class="gt">积分计划 · 总预算</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G23.html"><span class="gid">G23</span><div class="gt">积分计划 · 日发放积分数</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G24.html"><span class="gid">G24</span><div class="gt">发放/扣除 · 积分数值+不回显</div><span class="gp">P1+P3</span></a>
+    </div>
+  </div>
+
+  <!-- 商品订单 -->
+  <div class="grp">
+    <h3>商品 + 订单<span class="gc">5 高危</span></h3>
+    <div class="gd">库存/单价裸输入；min/max 当字符长度</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G25-G26.html"><span class="gid">G25·G26</span><div class="gt">新建自定义商品 · 单价/库存</div><span class="gp">P1+P2</span></a>
+      <a class="gcard" href="cards/G27.html"><span class="gid">G27</span><div class="gt">新建京东商品 · 商品库存</div><span class="gp">P1+P2</span></a>
+      <a class="gcard" href="cards/G28.html"><span class="gid">G28</span><div class="gt">编辑地址弹窗 · 收货手机号</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G29.html"><span class="gid">G29</span><div class="gt">商品/订单全模块 · 系统性</div><span class="gp">P2</span></a>
+    </div>
+  </div>
+
+  <!-- 积分管理 -->
+  <div class="grp">
+    <h3>积分管理（私有+联盟）<span class="gc">4 高危</span></h3>
+    <div class="gd">计价/返利/预算裸输入；确认弹窗不回显数值</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G30.html"><span class="gid">G30</span><div class="gt">私有积分创建 · 兑换比例</div><span class="gp">P1+P3</span></a>
+      <a class="gcard" href="cards/G31.html"><span class="gid">G31</span><div class="gt">渠道编辑 · 消费返利</div><span class="gp">P1+P3</span></a>
+      <a class="gcard" href="cards/G32.html"><span class="gid">G32</span><div class="gt">渠道编辑 · 总预算</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G33.html"><span class="gid">G33</span><div class="gt">渠道编辑 · 用户单次领取值</div><span class="gp">P1</span></a>
+    </div>
+  </div>
+
+  <!-- 活动旧版 -->
+  <div class="grp">
+    <h3>活动管理（旧版）<span class="gc">4 高危</span></h3>
+    <div class="gd">库存超卖；min/max 当字符长度；删补库存任务无确认</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G34.html"><span class="gid">G34</span><div class="gt">活动商品选品 · 活动商品库存</div><span class="gp">P1+P2</span></a>
+      <a class="gcard" href="cards/G35.html"><span class="gid">G35</span><div class="gt">活动商品选品 · rules集体误用</div><span class="gp">P2</span></a>
+      <a class="gcard" href="cards/G36.html"><span class="gid">G36</span><div class="gt">建活动 · 活动限购数量</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G37.html"><span class="gid">G37</span><div class="gt">补库存任务 · 删除无确认</div><span class="gp">P4</span></a>
+    </div>
+  </div>
+
+  <!-- 账号/购物返积分 -->
+  <div class="grp">
+    <h3>账号 / 购物返积分<span class="gc">3 高危</span></h3>
+    <div class="gd">更换主账号无确认；返积分比例走 Excel 前端零校验</div>
+    <div class="cards">
+      <a class="gcard" href="cards/G38.html"><span class="gid">G38</span><div class="gt">商家管理 · 更换主账号</div><span class="gp">P4</span></a>
+      <a class="gcard" href="cards/G39.html"><span class="gid">G39</span><div class="gt">购物返积分 · 返积分比例</div><span class="gp">P1</span></a>
+      <a class="gcard" href="cards/G40.html"><span class="gid">G40</span><div class="gt">购物返积分 · 删名单批量不可逆</div><span class="gp">P4</span></a>
+    </div>
+  </div>
+
+  <div class="links">
+    <h2>配套文档</h2>
+    <a href="REPORT.md">完整盘点报告</a>
+    <a href="gaps-ledger.md">缺口总台账（坐实行号）</a>
+    <a href="foolproof-spec.md">通用防呆设计规范</a>
+  </div>
+</div>
+</body>
+</html>

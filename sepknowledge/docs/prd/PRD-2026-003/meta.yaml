@@ -1,0 +1,16 @@
+prd_id: PRD-2026-003
+title: 活动商品追加库存任务批量设置
+phase: deliver
+created: 2026-07-21
+repo:
+  primary: jd-sep（单仓闭环：web-shop 入口 + web-worker 执行 + domain 库存写）
+one_liner: 现有"给单个活动商品建一条追加库存定时任务"能力，升级为"选日期范围+每日时刻+多活动商品+每日追加量"的批量创建；底层表/cron/库存累加全复用，仅扩展批量入口。
+requirement_nature: 已有能力的批量化扩展（overlay=新增批量入口，底层复用）
+supersedes: PRD-2026-003 重做同一需求；旧版 PRD-2026-002 架构定位误判（执行引擎误判为 fin-point-mall + 伪地基矛盾），本版经 codegraph 查全两仓订正为 jd-sep 单仓闭环
+gap_verdict: 底层复用 + 批量入口接口层扩展（不改数据模型/不新建服务/无架构决策）
+code_evidence:
+  - 表 se_activity_supplement_record（ActivitySupplementRecordMapper.xml）[jd-sep origin/release]
+  - 入口 jd-sep-web-shop ActivityWareController /inventory/job/addJob（现单条）
+  - 执行 activityWareInventoryJobHandler → ActivityWareInventoryWorker（XXL-JOB 定时）
+  - 库存写 WareMapper.xml addStock: pre_stock += addStock（增量累加）+ StockCacheImpl.appendStock
+  - fin-point-mall 查无该定时追加任务实体/cron（仅普通 addStock 字段）

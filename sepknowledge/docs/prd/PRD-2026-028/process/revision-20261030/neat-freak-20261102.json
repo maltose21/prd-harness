@@ -1,0 +1,429 @@
+{
+  "scope": "仅028本轮文档与状态，不是全项目知识整治",
+  "date": "2026-11-02",
+  "size_check": [
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/AGENTS.md",
+      "lines": 190,
+      "bytes": 32593,
+      "action": "无需修改：本轮不改变规则、全局配置或记忆"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/CLAUDE.md",
+      "lines": 190,
+      "bytes": 32593,
+      "action": "无需修改：本轮不改变规则、全局配置或记忆"
+    },
+    {
+      "path": "/Users/cuizhaoming1/.claude/CLAUDE.md",
+      "lines": 79,
+      "bytes": 5341,
+      "action": "无需修改：本轮不改变规则、全局配置或记忆"
+    },
+    {
+      "path": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1/memory/MEMORY.md",
+      "lines": 1,
+      "bytes": 62,
+      "action": "无需修改：本轮不改变规则、全局配置或记忆"
+    }
+  ],
+  "artifact_inventory": [
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/028-v1.2-修订留痕.docx",
+      "bytes": 23286,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/028-v1.2-阅读版.docx",
+      "bytes": 17603,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/README.md",
+      "bytes": 2575,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/baseline-hashes.json",
+      "bytes": 757,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/baseline-v1.1/final.md",
+      "bytes": 6623,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/baseline-v1.1/word-extracted.md",
+      "bytes": 6760,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/baseline-v1.1/通用下单异常后的提单结果确认.docx",
+      "bytes": 14795,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/candidate.md",
+      "bytes": 7156,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/candidate.reasoning.md",
+      "bytes": 11321,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/edit_word.py",
+      "bytes": 9796,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/execution-status.json",
+      "bytes": 2401,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/final-validation.json",
+      "bytes": 1373,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/source-index.json",
+      "bytes": 12541,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/[Content_Types].xml",
+      "bytes": 2407,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/_rels/.rels",
+      "bytes": 733,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/docProps/app.xml",
+      "bytes": 215,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/docProps/core.xml",
+      "bytes": 699,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/docProps/custom.xml",
+      "bytes": 213,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/_rels/document.xml.rels",
+      "bytes": 1325,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/_rels/endnotes.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/_rels/fontTable.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/_rels/footer1.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/_rels/footnotes.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/document.xml",
+      "bytes": 162400,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/endnotes.xml",
+      "bytes": 1913,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/fontTable.xml",
+      "bytes": 820,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/footer1.xml",
+      "bytes": 2139,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/footnotes.xml",
+      "bytes": 1923,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/numbering.xml",
+      "bytes": 4853,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/people.xml",
+      "bytes": 235,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/settings.xml",
+      "bytes": 1512,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/styles.xml",
+      "bytes": 10249,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-clean-unpacked/word/theme/theme1.xml",
+      "bytes": 11219,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-preview/028-v1.2-阅读版.docx.png",
+      "bytes": 480491,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/[Content_Types].xml",
+      "bytes": 2407,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/_rels/.rels",
+      "bytes": 733,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/docProps/app.xml",
+      "bytes": 215,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/docProps/core.xml",
+      "bytes": 854,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/docProps/custom.xml",
+      "bytes": 213,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/_rels/document.xml.rels",
+      "bytes": 1325,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/_rels/endnotes.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/_rels/fontTable.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/_rels/footer1.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/_rels/footnotes.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/document.xml",
+      "bytes": 283464,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/endnotes.xml",
+      "bytes": 1913,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/fontTable.xml",
+      "bytes": 820,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/footer1.xml",
+      "bytes": 2139,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/footnotes.xml",
+      "bytes": 1923,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/numbering.xml",
+      "bytes": 4853,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/people.xml",
+      "bytes": 235,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/settings.xml",
+      "bytes": 1531,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/styles.xml",
+      "bytes": 10249,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-redlined-unpacked/word/theme/theme1.xml",
+      "bytes": 11219,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-text-validation.json",
+      "bytes": 509,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/[Content_Types].xml",
+      "bytes": 2282,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/_rels/.rels",
+      "bytes": 733,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/docProps/app.xml",
+      "bytes": 215,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/docProps/core.xml",
+      "bytes": 854,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/docProps/custom.xml",
+      "bytes": 213,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/_rels/document.xml.rels",
+      "bytes": 1213,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/_rels/endnotes.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/_rels/fontTable.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/_rels/footer1.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/_rels/footnotes.xml.rels",
+      "bytes": 125,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/document.xml",
+      "bytes": 57562,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/endnotes.xml",
+      "bytes": 1913,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/fontTable.xml",
+      "bytes": 820,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/footer1.xml",
+      "bytes": 2139,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/footnotes.xml",
+      "bytes": 1923,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/numbering.xml",
+      "bytes": 4853,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/settings.xml",
+      "bytes": 1432,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/styles.xml",
+      "bytes": 10249,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/revision-20261030/word-unpacked/word/theme/theme1.xml",
+      "bytes": 11219,
+      "role": "修订/核验/原稿备份"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/deliver/final.md",
+      "bytes": 7156,
+      "role": "阅读稿或当前过程索引"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/deliver/通用下单异常后的提单结果确认.docx",
+      "bytes": 17603,
+      "role": "阅读稿或当前过程索引"
+    },
+    {
+      "path": "docs/prd/PRD-2026-028/process/log.md",
+      "bytes": 5606,
+      "role": "阅读稿或当前过程索引"
+    }
+  ],
+  "rules_equal": true,
+  "prd_027_unchanged": true,
+  "current_vs_history_reconciled": true,
+  "old_24h_marked_historical": true,
+  "independent_review_not_claimed": true,
+  "full_word_pagination_not_claimed": true,
+  "knowledge_or_memory_writes": false,
+  "remaining": [
+    "独立Writer/Reviewer及交付两维未通过",
+    "Word全分页未核",
+    "外部消息、容量与人工承接未联调"
+  ]
+}

@@ -1,0 +1,13 @@
+prd_id: PRD-2026-007
+title: 活动商品定时追加库存任务 — 批量化
+one_liner: 商家后台「活动商品定时追加库存任务」从单条手建升级为批量创建 + 批次管理/撤销 + 执行结果透出
+requester: 运营 / 商家
+created: 2026-07-27
+arch: [jd-sep]                       # 全在老架构商家后台 + web-worker 定时；fin-point-mall 仅只读消费库存
+modules: [ware-stock]
+phase: extract
+status: in-progress
+baseline:                            # 均由 origin/release 代码实读确认（file:line 见 extract/v1.reasoning.md）
+  scope: 单条建/查/单条删（软删 yn=0）+ 定时 worker 按分钟精确等值扫描执行、落 成功/失败/备注
+  missing: [批量创建展开, 批次归组+批量撤销, 执行结果透出（尤其"实际补了多少"当前物理不落库）]
+gap_summary: 三诉求均判"要改底层"（无批次字段/无批量展开/实际补充量更新路径写不进库）→ 走 /design

@@ -1,0 +1,644 @@
+{
+  "units_sha256": "b5794c9b8ea2b54b5533b1fdca0ca1ea4550007f2b403f434c896a4b1b82381c",
+  "judgements": [
+    {
+      "id": "U001",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U002",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U003",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U004",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U005",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U006",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U007",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U008",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U009",
+      "semantic": "kept",
+      "note": "背景/触发商品/奖励资产/上下游，终稿背景段保留"
+    },
+    {
+      "id": "U014",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U015",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U016",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U017",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U018",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U019",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U020",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U021",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U022",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U023",
+      "semantic": "kept",
+      "note": "展示查询核心规则保留（唯一真改）"
+    },
+    {
+      "id": "U024",
+      "semantic": "kept",
+      "note": "展示查询失败降级保留"
+    },
+    {
+      "id": "U025",
+      "semantic": "kept",
+      "note": "展示查询失败降级保留"
+    },
+    {
+      "id": "U026",
+      "semantic": "kept",
+      "note": "展示查询失败降级保留"
+    },
+    {
+      "id": "U027",
+      "semantic": "kept",
+      "note": "展示查询失败降级保留"
+    },
+    {
+      "id": "U028",
+      "semantic": "kept",
+      "note": "展示查询失败降级保留"
+    },
+    {
+      "id": "U029",
+      "semantic": "kept",
+      "note": "选中刷新与反选保留"
+    },
+    {
+      "id": "U030",
+      "semantic": "kept",
+      "note": "选中刷新与反选保留"
+    },
+    {
+      "id": "U031",
+      "semantic": "kept",
+      "note": "选中刷新与反选保留"
+    },
+    {
+      "id": "U032",
+      "semantic": "kept",
+      "note": "选中刷新与反选保留"
+    },
+    {
+      "id": "U033",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U034",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U035",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U036",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U037",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U038",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U039",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U040",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U041",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U042",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U043",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U044",
+      "semantic": "dropped",
+      "note": "越界内容——预占是结算中台职责，终稿删掉整节，改为「下单返卡券预占，结算中台做」"
+    },
+    {
+      "id": "U045",
+      "semantic": "changed",
+      "note": "明细页从「卡中台新增查询」改为「红包中台返回，卡中台透传」",
+      "difference": "初版写「额外从红包中台侧查询」，隐含卡中台新增查询动作；终版定性为透传，卡中台不改"
+    },
+    {
+      "id": "U046",
+      "semantic": "kept",
+      "note": "表头保留"
+    },
+    {
+      "id": "U047",
+      "semantic": "changed",
+      "note": "明细页字段从新增改为透传",
+      "difference": "初版「提供各类赠金发奖明细+查询购物赠卡类型」，终版「红包中台返回，卡中台透传」"
+    },
+    {
+      "id": "U048",
+      "semantic": "kept",
+      "note": "落地页路由节保留"
+    },
+    {
+      "id": "U049",
+      "semantic": "kept",
+      "note": "表头保留"
+    },
+    {
+      "id": "U050",
+      "semantic": "kept",
+      "note": "复用 mid+卡种+场景标识 保留"
+    },
+    {
+      "id": "U051",
+      "semantic": "kept",
+      "note": "优惠券其他系统提供 保留"
+    },
+    {
+      "id": "U052",
+      "semantic": "changed",
+      "note": "超市卡从「新增卡种」改为「复用+加卡种」",
+      "difference": "初版标「新增：超市卡」，终版改为复用现有路由，只加超市卡这个卡种"
+    },
+    {
+      "id": "U053",
+      "semantic": "changed",
+      "note": "品牌健康卡同理",
+      "difference": "初版「新增：品牌健康卡」，终版「复用+加卡种」"
+    },
+    {
+      "id": "U054",
+      "semantic": "changed",
+      "note": "查卡接口从「新增入参」改为「线上已有，补字段」",
+      "difference": "初版标题「查卡接口新增入参」，终版定性为 mid/卡种线上已有，只补场景标识+mid中文名"
+    },
+    {
+      "id": "U055",
+      "semantic": "kept",
+      "note": "表头保留"
+    },
+    {
+      "id": "U056",
+      "semantic": "kept",
+      "note": "接口名保留"
+    },
+    {
+      "id": "U057",
+      "semantic": "changed",
+      "note": "入参从「新增」改为「补字段」",
+      "difference": "初版「新增入参：场景标识/mid/卡种」，终版「mid/卡种线上已有，只补场景标识+中文名」"
+    },
+    {
+      "id": "U058",
+      "semantic": "kept",
+      "note": "出参保留"
+    },
+    {
+      "id": "U059",
+      "semantic": "kept",
+      "note": "卡种映射待确认保留"
+    },
+    {
+      "id": "U060",
+      "semantic": "kept",
+      "note": "性能关注保留"
+    },
+    {
+      "id": "U061",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U062",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U063",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U064",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U065",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U066",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U067",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U068",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U069",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U070",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U071",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U072",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U073",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U074",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U075",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U076",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U077",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U078",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U079",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U080",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U081",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U082",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U083",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U084",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U085",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U086",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U087",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U088",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U089",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U090",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U091",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U092",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U093",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U094",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U095",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U096",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U097",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U098",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U099",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U100",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U101",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U102",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U103",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U104",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U105",
+      "semantic": "dropped",
+      "note": "mermaid 自绘流程图，用户明确「我要的不是流程图，是主 prd 里的交互」，全部替换为主 PRD 真实原型图"
+    },
+    {
+      "id": "U106",
+      "semantic": "kept",
+      "note": "验收章节标题保留"
+    },
+    {
+      "id": "U107",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U108",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U109",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U110",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U111",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U112",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U113",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U114",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U115",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U116",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U117",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U118",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U119",
+      "semantic": "changed",
+      "note": "验收随功能改动变化，预占验收删除、透传项改定性",
+      "difference": "初版含 2.4 预占验收行，终版删除；明细页/落地页/查卡接口验收从「新增」改「透传/补字段」"
+    },
+    {
+      "id": "U120",
+      "semantic": "kept",
+      "note": "依赖与待确认表基本保留"
+    },
+    {
+      "id": "U121",
+      "semantic": "kept",
+      "note": "依赖与待确认表基本保留"
+    },
+    {
+      "id": "U122",
+      "semantic": "kept",
+      "note": "依赖与待确认表基本保留"
+    },
+    {
+      "id": "U123",
+      "semantic": "kept",
+      "note": "依赖与待确认表基本保留"
+    },
+    {
+      "id": "U124",
+      "semantic": "kept",
+      "note": "依赖与待确认表基本保留"
+    },
+    {
+      "id": "U010",
+      "semantic": "kept",
+      "note": "奖励资产范围保留"
+    },
+    {
+      "id": "U011",
+      "semantic": "kept",
+      "note": "激励侧职责归激励系统保留"
+    },
+    {
+      "id": "U012",
+      "semantic": "kept",
+      "note": "结算中台职责（可推卡判断/预占编排/回滚/快照）保留"
+    },
+    {
+      "id": "U013",
+      "semantic": "kept",
+      "note": "礼品卡职责保留"
+    }
+  ]
+}

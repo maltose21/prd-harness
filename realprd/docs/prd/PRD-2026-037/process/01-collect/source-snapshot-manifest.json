@@ -1,0 +1,20 @@
+[
+  {
+    "original_file": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl",
+    "snapshot": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl",
+    "from_line": 1,
+    "until_line": 4844,
+    "original_line_count": 4844,
+    "sha256": "da189bdfb3a3738b7876a4449216f01eff450788ac525b74e7d5582e48986785",
+    "scope": "original_generation"
+  },
+  {
+    "original_file": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl",
+    "snapshot": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl",
+    "from_line": 1,
+    "until_line": 4115,
+    "original_line_count": 4198,
+    "sha256": "851c9f6ba7660688658f3db73a4851e3ee016e408f0990f5f92dd2e9fb5fe008",
+    "scope": "recovery_and_V3_to_V7; ends before evaluation trigger at original line 4116"
+  }
+]

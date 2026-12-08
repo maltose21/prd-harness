@@ -1,0 +1,337 @@
+{
+  "domain": "points-mall",
+  "domain_pack_version": "fallback",
+  "domain_pack_status": "invalid",
+  "golden_count": 0,
+  "formula_versions": {
+    "scoring_rubric": "references/_fallback/scoring-rubric.md@2026-09-10",
+    "impact_radius_standard": "references/_fallback/impact-radius-standard.md@2026-09-10",
+    "quality_check_matrix": "references/_fallback/quality-check-matrix.md@2026-09-10",
+    "complexity_rules": "references/_fallback/complexity-rules.md@2026-09-10",
+    "script": "score.py:p1-p22-deterministic"
+  },
+  "degradation_label": "低置信/fallback/需建域包",
+  "score_policy": "diagnostic_only_no_overall_score",
+  "score_policy_text": "只允许低置信诊断，不输出可比较综合分",
+  "score_available": false,
+  "overall_score": null,
+  "grade": null,
+  "base_grade": null,
+  "grade_rules_applied": [],
+  "grade_signals": [
+    {
+      "id": "ISSUE-001",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "minor",
+      "reason": "命中文案环节残留研发口径（message/错误码映射）"
+    },
+    {
+      "id": "ISSUE-002",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "minor",
+      "reason": "正文直接贴接口云文档链接"
+    },
+    {
+      "id": "ISSUE-003",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "normal",
+      "reason": "决策型必检的验收标准章节在最终稿缺失"
+    },
+    {
+      "id": "ISSUE-004",
+      "layer": "result",
+      "severity": "yellow",
+      "impact_radius": "normal",
+      "reason": "店铺id区分Cplus/Bplus的功能点在最终稿被压缩"
+    },
+    {
+      "id": "ISSUE-005",
+      "layer": "result",
+      "severity": "green",
+      "impact_radius": "minor",
+      "reason": "PRD正文内嵌大体积base64图片，可读性受损"
+    }
+  ],
+  "layer_scores": {
+    "input": null,
+    "decision": null,
+    "result": 76.0
+  },
+  "raw_layer_scores_ignored": {
+    "input": 0,
+    "decision": 0,
+    "result": 78
+  },
+  "layer_status": {
+    "input": "not_evaluable",
+    "decision": "not_evaluable",
+    "result": "evaluable"
+  },
+  "score_breakdown": {
+    "input": {},
+    "decision": {},
+    "result": {
+      "base_score": 100,
+      "total_deduct": 24.0
+    }
+  },
+  "profile": {
+    "complexity": "complex",
+    "prd_type": "decision",
+    "collaboration_mode": "ai_led",
+    "source": "scoring_signals.profile"
+  },
+  "activated_checks": {
+    "prd_type": "decision",
+    "required": [
+      "范围准确、无遗漏",
+      "字段定义清晰",
+      "流程图",
+      "三流/风控",
+      "决策逻辑",
+      "过度设计",
+      "知识接地（没编造事实）",
+      "术语统一",
+      "来源标注",
+      "按模板输出",
+      "没出现研发内容"
+    ],
+    "optional": [],
+    "skipped_policy": "未激活项不进入扣分"
+  },
+  "result_deductions": [
+    {
+      "issue_id": "ISSUE-001",
+      "issue_type": "表述问题",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "minor",
+      "impact_radius_input": "minor",
+      "impact_weight": 0.5,
+      "base_deduct": 3.0,
+      "actual_deduct": 1.5,
+      "domain_overrides_applied": [],
+      "title": "命中文案环节残留研发口径（message/错误码映射）"
+    },
+    {
+      "issue_id": "ISSUE-002",
+      "issue_type": "表述问题",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "minor",
+      "impact_radius_input": "minor",
+      "impact_weight": 0.5,
+      "base_deduct": 3.0,
+      "actual_deduct": 1.5,
+      "domain_overrides_applied": [],
+      "title": "正文直接贴接口云文档链接"
+    },
+    {
+      "issue_id": "ISSUE-003",
+      "issue_type": "部分缺失",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "normal",
+      "impact_radius_input": "normal",
+      "impact_weight": 1.0,
+      "base_deduct": 10.0,
+      "actual_deduct": 10.0,
+      "domain_overrides_applied": [],
+      "title": "决策型必检的验收标准章节在最终稿缺失"
+    },
+    {
+      "issue_id": "ISSUE-004",
+      "issue_type": "部分缺失",
+      "issue_type_source": "judge_signal",
+      "severity": "yellow",
+      "severity_input": "yellow",
+      "impact_radius": "normal",
+      "impact_radius_input": "normal",
+      "impact_weight": 1.0,
+      "base_deduct": 10.0,
+      "actual_deduct": 10.0,
+      "domain_overrides_applied": [],
+      "title": "店铺id区分Cplus/Bplus的功能点在最终稿被压缩"
+    },
+    {
+      "issue_id": "ISSUE-005",
+      "issue_type": "格式问题",
+      "issue_type_source": "judge_signal",
+      "severity": "green",
+      "severity_input": "green",
+      "impact_radius": "minor",
+      "impact_radius_input": "minor",
+      "impact_weight": 0.5,
+      "base_deduct": 2.0,
+      "actual_deduct": 1.0,
+      "domain_overrides_applied": [],
+      "title": "PRD正文内嵌大体积base64图片，可读性受损"
+    }
+  ],
+  "impact_distribution": {
+    "critical": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "major": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "normal": {
+      "count": 2,
+      "percentage": 40.0
+    },
+    "minor": {
+      "count": 3,
+      "percentage": 60.0
+    }
+  },
+  "top_critical_issues": [],
+  "improvement_priority": "normal",
+  "correction_cost": {
+    "correction_count": 0,
+    "directional_correction_count": 0,
+    "critical_issue_count": 0,
+    "average_clarification_rounds": null,
+    "level": "low"
+  },
+  "issues": [
+    {
+      "id": "ISSUE-001",
+      "severity": "yellow",
+      "issue_type": "表述问题",
+      "title": "命中文案环节残留研发口径（message/错误码映射）",
+      "description": "交付版最终稿在风控命中文案处写“依赖接口是否下发对应的 message，如果没下发，需要积分商城根据错误码自己映射一个”，出现 message、错误码这类研发/接口口径，属交付版应避免的技术术语（业务语言应为“若风控未返回提示文案，则由积分商城按风险类型映射统一文案”）。",
+      "impact_radius": "minor",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "docs/prd/PRD-2026-023/deliver/final.md",
+          "anchor": "#L46",
+          "quote": "文案：依赖接口是否下发对应的 message，如果没下发，需要积分商城根据错误码自己映射一个",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-002",
+      "severity": "yellow",
+      "issue_type": "表述问题",
+      "title": "正文直接贴接口云文档链接",
+      "description": "交付版正文末尾直接贴出 joyspace 接口云文档 URL 作为“接口：”一节，属研发内容/接口协议入口，交付版 PRD 正文一般不直接放接口文档链接（可作为附录或研发联调材料）。",
+      "impact_radius": "minor",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "docs/prd/PRD-2026-023/deliver/final.md",
+          "anchor": "#L48",
+          "quote": "**接口：**<https://joyspace.jd.com/pages/mG4t2gmlojUyiGJ4758Z>",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-003",
+      "severity": "yellow",
+      "issue_type": "部分缺失",
+      "title": "决策型必检的验收标准章节在最终稿缺失",
+      "description": "按结果质量矩阵，决策型需求范围准确/决策逻辑为必检，且验收标准是可落地性的重要支撑。生成版曾含独立“验收标准”章节（含上线核实降级开关关闭、风控实际生效率监控等防偷懒达标项），最终交付稿精简后未保留独立验收标准章节，关键验收点（如风控是否真生效的监控口径）散落或缺失，下游据此验收会缺抓手。",
+      "impact_radius": "normal",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "docs/prd/PRD-2026-023/deliver/final.md",
+          "anchor": "§3 功能需求（无§4验收标准）",
+          "quote": "## 3. 功能需求 ... #### 降级与异常（涉资损，重点） ... **风控命中拦截文案** ... **接口：**",
+          "freshness": "current",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-004",
+      "severity": "yellow",
+      "issue_type": "部分缺失",
+      "title": "店铺id区分Cplus/Bplus的功能点在最终稿被压缩",
+      "description": "原始输入明确要求“新增必传店铺id、区分Cplus个人版与企业Bplus分别管控”，生成版有独立功能点（店铺id透传+按店铺id判C/B）。最终交付稿把它压进§3.1入参一句“店铺id（区分C/B）”，判定C/B的规则、店铺id为积分侧非主站、取值清单待业务方提供等要点在最终稿弱化，下游对“怎么区分C/B”缺可执行说明。",
+      "impact_radius": "normal",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "docs/prd/PRD-2026-023/deliver/final.md",
+          "anchor": "#L45 入参",
+          "quote": "店铺 id（区分 C/B）；风控的一些参数",
+          "freshness": "current",
+          "confidence": "medium"
+        }
+      ]
+    },
+    {
+      "id": "ISSUE-005",
+      "severity": "green",
+      "issue_type": "格式问题",
+      "title": "PRD正文内嵌大体积base64图片，可读性受损",
+      "description": "交付版把一张图片以约50万字符的base64内联进markdown正文，编辑器打开呈现大片乱码，影响正文可读性与版本diff；建议改为外链引用（png文件），Word导出照样嵌图。不影响业务内容正确性。",
+      "impact_radius": "minor",
+      "attribution": "unknown",
+      "evidence": [
+        {
+          "source_type": "prd",
+          "source": "docs/prd/PRD-2026-023/deliver/final.md",
+          "anchor": "#L36 内嵌图",
+          "quote": "data:image/...(约497369字符base64)",
+          "freshness": "current",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "evidence": [],
+  "unknowns": [
+    {
+      "item": "输入层（追问覆盖率/有效性/效率）无法评估",
+      "reason": "本次生成过程未落盘 transcript（对话记录 jsonl）与 execution_log，观测性体检判 input 层 not_evaluable；不得从 PRD 正文或事后合并的决策记录反推追问，避免作弊。",
+      "bypass": "如需评输入层，补录本轮对话为 .jsonl transcript + execution log 后重跑。"
+    },
+    {
+      "item": "决策层（代拍/纠正/方案采纳）无法评估",
+      "reason": "缺 transcript + execution_log + 独立决策记录三件套中的前两件（decision_record 有，但工具要求三者齐备才评决策层），故 not_evaluable。实际过程中AI有大量代拍决策与一次PM纠正范围（全异业），但无对话流水佐证，不硬评。",
+      "bypass": "补 transcript + execution log 后可评 ai_led 模式的代拍与纠正权重。"
+    },
+    {
+      "item": "issues 归因多为 unknown",
+      "reason": "最终交付稿被产品 owner 手工精简改写（用户明确说明“我手动改了一版定稿”），生成版与最终稿差异部分（章节精简、研发口径残留）无法确定是AI生成缺陷还是人工改写取向，故 attribution 保守标 unknown，不甩锅 writer_behavior。",
+      "bypass": "对比 draft/v2.md 与 deliver/final.md 的 diff + owner 确认改写意图，可区分生成缺陷与人工取向。"
+    }
+  ],
+  "anti_cheat_flags": [
+    "llm_judge_claim_without_evidence",
+    "raw_layer_scores_ignored"
+  ],
+  "contract_errors": [
+    "EVIDENCE_LIST_MISSING: scoring_signals.decision.evidence 缺少证据 evidence"
+  ],
+  "validation_errors": [
+    "DOMAIN_PACK_MISSING: 域包目录不存在: /Users/cuizhaoming1/Documents/trae_projects/ainative1/skills/prd-quality-judge/references/points-mall"
+  ],
+  "validation_warnings": [],
+  "comparison_policy": "not_comparable",
+  "comparison_policy_text": "不可比较",
+  "next_actions": [
+    "运行 prd-domain-standard-builder 建域包，并补产品 owner 确认与具体 source_refs",
+    "补齐可观测性缺失记录；缺失层保持 not_evaluable",
+    "让 LLM judge 按 output-schema.md 重出 JSON，并为每条 issue 与算分信号补完整证据字段"
+  ]
+}

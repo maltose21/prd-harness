@@ -1,0 +1,16 @@
+{
+  "period": "2026-10-28—29",
+  "transcript": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop/accde234-09e6-44ae-ab4e-160c843924e7.jsonl",
+  "lines": [
+    3,
+    1933
+  ],
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/evaluation-recheck-20261103/first/process/01-collect/first-visible.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/evaluation-recheck-20261103/first/process/01-collect/last-delivered.md",
+  "primary_adoption_basis": "首次给用户的阅读稿 → 同周期最后交付/确认稿",
+  "excluded_other_cycles": [
+    "2026-10-12—15 PRD-2026-026",
+    "2026-10-27 PRD-2026-029",
+    "其他周期及当前评估执行"
+  ]
+}

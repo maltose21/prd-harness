@@ -7,6 +7,8 @@
 - deliver-pipeline：`common/skills/sep-deliver-pipeline/SKILL.md`
 - knowledge-harvest：`domains/finance/skills/sep-knowledge-harvest/SKILL.md`
 
+评估「这次 PRD 生成质量」「复盘生成过程」不在上面六个写作文档 skill 里，走全局 `prd-eval`（综合评估：过程账 + 产物改造点账 + 发布，产物是 `process/eval-report.md`，发布位置由 `~/.claude/skills/prd-eval/reporting.json` 决定，用 `finalize_eval.py` 收尾，不要手动挑目录）。不要单独用 `prd-process-analyzer`（只有过程一半）或 `prd-changepoint-scorer`（只有产物一半）——它们是 prd-eval 的子技能。
+
 1. 保存原始输入，抽取编号需求清单，每项先查项目知识库，依据不足且影响方案或验收时向相应负责人提问。
 2. 根据项目类型写面向业务的 PRD，命中的原型、兼容与风险约束随功能交付。
 3. 由当前项目 review 命令启动新上下文 reviewer。首次通过即结束，需修改时一次集中修订和一次复审。

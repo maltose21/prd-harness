@@ -1,0 +1,78 @@
+{
+  "schema": "sep-flow-metrics/v1",
+  "prd_id": "PRD-2026-036-express-free-first-weight",
+  "human_interactions": null,
+  "human_categories": null,
+  "automatic_events": 3,
+  "review_failures": 3,
+  "internal_corrections": 1,
+  "elapsed_seconds": 92907.054398,
+  "content_acceptance": false,
+  "prod_review": "not-recorded",
+  "reviews": {
+    "extract": {
+      "valid": false,
+      "passed": false,
+      "unreviewed": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ]
+    },
+    "draft": {
+      "valid": true,
+      "passed": true,
+      "level": "L1",
+      "unreviewed": [],
+      "reason": null,
+      "target_sha256": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+      "reviewer_call_id": "review-58ffe5f26f3545eb"
+    },
+    "deliver": {
+      "valid": true,
+      "passed": true,
+      "level": "L1",
+      "unreviewed": [],
+      "reason": null,
+      "target_sha256": "7276902d422fc6ffee5080604dc212a4d6588f755529e4aa117c4b610c289a7d",
+      "reviewer_call_id": "lang-verify-a22c5a12+completeness-verify-a552a390"
+    }
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "cache_read": null,
+    "cache_creation": null
+  },
+  "usage_coverage": {
+    "usage_rows": 0,
+    "duplicates": 0,
+    "unique_responses": 0,
+    "unidentified_rows": 0,
+    "conflicting_snapshots": 0,
+    "dedup_complete": false
+  },
+  "artifacts": [
+    {
+      "source": "extract/v1.md",
+      "role": "base",
+      "sha256": "0379a3cf47347a5305e3418f3748da9a249fb2eb29ee01136c574f887aecb0b7",
+      "snapshot": "process/snapshots/a9668032dd0ab3286ee1.md"
+    }
+  ],
+  "adoption": {
+    "text": null,
+    "semantic": null,
+    "rule_version": "units-2026-10-24",
+    "skipped": "缺首次交付或真人接受稿"
+  },
+  "measurement_note": "文本/语义采纳率不是准确率或实测省时；语义含AI逐单元判定。",
+  "human_coverage": "missing-original-human-start",
+  "token_scope": {
+    "file": null,
+    "from_line": 1,
+    "until_line": null
+  }
+}

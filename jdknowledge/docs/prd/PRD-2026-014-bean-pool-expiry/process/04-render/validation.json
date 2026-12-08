@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-29",
+  "reports": {
+    "process-report": {
+      "max_line_bytes": 168,
+      "metric_cards": 8,
+      "default_closed_folds": 0,
+      "substantive_recommendation_cards": 7,
+      "total_card_elements_including_notes": 8,
+      "html_navigation_links_valid": true,
+      "markdown_source_link_targets_exist": true,
+      "markdown_source_links_rendered_as_plain_text": 5,
+      "self_contained_html": true,
+      "responsive_and_print_css_present": true,
+      "table_column_counts": [3, 4, 7]
+    },
+    "eval-report": {
+      "max_line_bytes": 198,
+      "metric_cards": 8,
+      "default_closed_folds": 15,
+      "substantive_recommendation_cards": 7,
+      "total_card_elements_including_notes": 9,
+      "html_navigation_links_valid": true,
+      "markdown_source_link_targets_exist": true,
+      "markdown_source_links_rendered_as_plain_text": 5,
+      "self_contained_html": true,
+      "responsive_and_print_css_present": true,
+      "table_column_counts": [3, 4, 5, 7]
+    }
+  },
+  "source_checks": {
+    "net_score": 94,
+    "unchanged_original_artifacts": 16,
+    "original_artifact_bytes": 51893,
+    "all_14_product_evidence_preserved": true,
+    "all_7_recommendations_copied_unchanged": true,
+    "no_duplicate_pricing": true,
+    "v2_rates_counts_consistent": true,
+    "core_stage_records_filled": true,
+    "no_terminal_product_quality_score_in_merged_report": true
+  },
+  "visual_check": "not_completed_browser_blocked_local_file",
+  "neat_freak_invocation": "unknown_skill_scoped_reconciliation_only",
+  "selfchecks": {
+    "collector": 25,
+    "process_analyzer": 168,
+    "changepoint_scorer": 38,
+    "eval": 51,
+    "total": 282
+  }
+}

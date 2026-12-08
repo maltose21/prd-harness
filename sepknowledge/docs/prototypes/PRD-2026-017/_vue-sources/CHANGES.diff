@@ -1,0 +1,174 @@
+=== 本期在真实仓库改动的 diff（git checkout 前留存作为真实渲染凭据）===
+diff --git a/src/router/index.js b/src/router/index.js
+index add7f30d..d952e56b 100644
+--- a/src/router/index.js
++++ b/src/router/index.js
+@@ -77,6 +77,15 @@ const routes = [
+         /* webpackChunkName: "activity" */ '../views/sepActivityManage/activityShopManage/index.vue'
+       )
+   },
++  // 活动管理(旧)-批量追加库存任务
++  {
++    path: '/batchStockTask',
++    name: 'batch-stock-task',
++    component: () =>
++      import(
++        /* webpackChunkName: "activity" */ '../views/sepActivityManage/components/BatchStockTask.vue'
++      )
++  },
+   // 订单管理-列表
+   {
+     path: '/exchange',
+diff --git a/vue.config.js b/vue.config.js
+index 1c7050ac..6562a80c 100644
+--- a/vue.config.js
++++ b/vue.config.js
+@@ -4,14 +4,17 @@ const CompressionPlugin = require('compression-webpack-plugin')
+ const prod = process.env.NODE_ENV === 'production'
+ 
+ const { FILE_Name, OSS_BUCKET, STATIC_URL, DATE } = require('./bash/const')
+-const getGitCommit = require("./bash/getGitCommit")
++const getGitCommit = require('./bash/getGitCommit')
+ let _GIT_COMMIT_ID = getGitCommit()
+ 
+ const { name, version } = require('./package')
+ process.env.VUE_APP_VERSION = version
+ const deployMode = process.env.DEPLOY_MODE
+ 
+-const publicPath = deployMode == 'production' || deployMode == 'pre' ? `${STATIC_URL}/${OSS_BUCKET}/${FILE_Name}/${process.env.DEPLOY_MODE}/${DATE}/${_GIT_COMMIT_ID}/sep/` : '/sep/'
++const publicPath =
++  deployMode == 'production' || deployMode == 'pre'
++    ? `${STATIC_URL}/${OSS_BUCKET}/${FILE_Name}/${process.env.DEPLOY_MODE}/${DATE}/${_GIT_COMMIT_ID}/sep/`
++    : '/sep/'
+ 
+ module.exports = {
+   // publicPath: prod ? '/sep/' : '/',
+@@ -19,27 +22,29 @@ module.exports = {
+   publicPath: publicPath,
+   outputDir: 'dist/sep',
+   productionSourceMap: false,
++  lintOnSave: false,
+   devServer: {
+-    open: true, //是否自动弹出浏览器页面，默认未开启
+-    https: true, //是否使用https协议 测试环境http
+-    host: 'local.jd.com', //表示启动的时候使用的域名，默认可以不写，则是使用localhost和本机IP，
++    open: false, //是否自动弹出浏览器页面，默认未开启
++    https: false, //是否使用https协议 测试环境http
++    host: '0.0.0.0', //表示启动的时候使用的域名，默认可以不写，则是使用localhost和本机IP，
++    port: 8099,
+     historyApiFallback: true,
+     watchOptions: { aggregateTimeout: 300, poll: 1000 },
+     compress: true,
+     disableHostCheck: true,
+     headers: {
+-      'Access-Control-Allow-Origin': '*'
+-    }
++      'Access-Control-Allow-Origin': '*',
++    },
+   },
+   css: {
+     extract: true, //是否使用css分离插件 ExtractTextPlugin
+     sourceMap: false, //开启 CSS source maps
+     loaderOptions: {
+       sass: {
+-        sassOptions: { outputStyle: 'expanded' }
+-      }
++        sassOptions: { outputStyle: 'expanded' },
++      },
+     },
+-    requireModuleExtension: true //启用CSS modules for all css / pre-processor files.
++    requireModuleExtension: true, //启用CSS modules for all css / pre-processor files.
+   },
+   // 自定义webpack配置
+   configureWebpack: {
+@@ -47,7 +52,7 @@ module.exports = {
+       // 把子应用打包成 umd 库格式
+       library: `${name}-[name]`,
+       libraryTarget: 'umd',
+-      jsonpFunction: `webpackJsonp_${name}`
++      jsonpFunction: `webpackJsonp_${name}`,
+     },
+     plugins: [
+       new CompressionPlugin({
+@@ -55,49 +60,49 @@ module.exports = {
+         threshold: 10240, //对超过10k的数据压缩
+         deleteOriginalAssets: false, //不删除源文件
+         minRatio: 0.8,
+-        algorithm: 'gzip'
++        algorithm: 'gzip',
+       }),
+       new UglifyJsPlugin({
+         uglifyOptions: {
+           output: {
+-            comments: false //去掉注释
++            comments: false, //去掉注释
+           },
+           warnings: false, //去除警告
+           //生产环境自动删除console
+           compress: {
+             drop_debugger: true,
+             drop_console: true,
+-            pure_funcs: ['console.log']
+-          }
++            pure_funcs: ['console.log'],
++          },
+         },
+         cache: false,
+         sourceMap: false,
+-        parallel: true
+-      })
++        parallel: true,
++      }),
+     ],
+     performance: {
+       maxEntrypointSize: 50000000, // 入口起点的最大体积
+       maxAssetSize: 30000000, // 生成文件的最大体积
+-      assetFilter: function(assetFilename) {
++      assetFilter: function (assetFilename) {
+         return assetFilename.endsWith('.js')
+-      }
++      },
+     },
+     optimization: {
+       splitChunks: {
+         chunks: 'all',
+         minSize: 20000,
+         maxSize: 500000,
+-        automaticNameDelimiter: '-'
++        automaticNameDelimiter: '-',
+       },
+-      runtimeChunk: false
+-    }
++      runtimeChunk: false,
++    },
+     // optimization:{
+     //   minimizer: [new TerserPlugin({ terserOptions: { compress: { drop_console: true } } })]
+     // }
+   },
+   // 以下配置可以修复一些字体文件加载路径问题
+-  chainWebpack: config => {
+-    config.plugin('html').tap(args => {
++  chainWebpack: (config) => {
++    config.plugin('html').tap((args) => {
+       args[0].name = name
+       return args
+     })
+@@ -107,13 +112,13 @@ module.exports = {
+       .test(/.(ttf|otf|eot|woff|woff2)$/)
+       .use('url-loader')
+       .loader('url-loader')
+-      .tap(options => {
++      .tap((options) => {
+         options = {
+           // limit: 10000,
+-          name: '/static/fonts/[name].[ext]'
++          name: '/static/fonts/[name].[ext]',
+         }
+         return options
+       })
+       .end()
+-  }
++  },
+ }
+=== 新增未跟踪文件 BatchStockTask.vue（含 createResult 部分跳过回报 el-alert）===
+?? src/views/sepActivityManage/components/BatchStockTask.vue

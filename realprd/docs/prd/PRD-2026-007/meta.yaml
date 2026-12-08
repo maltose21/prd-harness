@@ -1,0 +1,16 @@
+prd_id: PRD-2026-007
+title: 即买即用E卡推卡策略优化（第一期E卡）
+source_document: 【BRD】即买即用E卡&品牌卡&品类卡推卡策略优化.pdf
+source_author: 朱铭（BRD）
+source_version: BRD-06-09评审版
+source_date: 2026-06-09
+analysis_scope: 卡中台（上下游标注：激励/红包/E卡/品牌卡/品类卡各事业部产品/权益中心/聚宝盆退款）
+created: 2026-06-18
+status: phase-3-deliver-done-Ecard-only
+requirement_types:
+  - 拉新补贴策略配置（决策类 + 策略变更）
+  - 复购补贴策略配置（决策类 + 新增能力/策略变更）
+  - 赠卡有效期/过期回收/延期（状态流转类）
+  - 退款逆向（状态流转类，CN5逆向闸—疑似越界，待辨别）
+  - 品牌购物卡活动上线后编辑AI档位（决策类 + 配置变更）
+note: 本 session 为项目更新后效果验证，全新任务，不复用历史 session 结论。

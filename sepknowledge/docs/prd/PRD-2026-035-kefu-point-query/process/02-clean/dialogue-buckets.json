@@ -1,0 +1,251 @@
+{
+  "prd_id": "PRD-2026-035-kefu-point-query",
+  "rounds": [
+    {
+      "round": 3,
+      "bucket": "other",
+      "summary": "贴评审截图补材料",
+      "evidence": "42e76585 L207 图片"
+    },
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "贴评审截图补材料",
+      "evidence": "42e76585 L212 图片"
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "贴评审截图补材料",
+      "evidence": "42e76585 L236 图片"
+    },
+    {
+      "round": 7,
+      "bucket": "correction",
+      "summary": "指出没使用 sepknowledge 的 skill 和知识库",
+      "evidence": "42e76585 L609「感觉没使用sepknowledge 的 skill 和知识库啊？」"
+    },
+    {
+      "round": 8,
+      "bucket": "correction",
+      "summary": "同一问题第二次纠正：产出依然没走 skill 全流程；本回合内含 2 次弹窗提问，Q-P1 获答「用已有接口支持」",
+      "evidence": "42e76585 L743 + 弹窗回答 L880"
+    },
+    {
+      "round": 9,
+      "bucket": "other",
+      "summary": "新会话交接：给出 HANDOFF 入口与当前进度、七步清单",
+      "evidence": "93b3fed7 L3"
+    },
+    {
+      "round": 11,
+      "bucket": "other",
+      "summary": "催办「继续，完成 prd 输出」",
+      "evidence": "93b3fed7 L129"
+    },
+    {
+      "round": 20,
+      "bucket": "other",
+      "summary": "催办「继续」",
+      "evidence": "93b3fed7 L767"
+    },
+    {
+      "round": 22,
+      "bucket": "correction",
+      "summary": "纠偏：太啰嗦；并质疑需求定性——用不用改、不改是否就是联调",
+      "evidence": "93b3fed7 L861"
+    },
+    {
+      "round": 23,
+      "bucket": "correction",
+      "summary": "纠偏：纯联调为何写这么多，两句话能讲清",
+      "evidence": "93b3fed7 L870"
+    },
+    {
+      "round": 24,
+      "bucket": "correction",
+      "summary": "追问「为什么要改」，挑战改造结论",
+      "evidence": "93b3fed7 L880"
+    },
+    {
+      "round": 25,
+      "bucket": "correction",
+      "summary": "质疑系统耦合：积分就是积分、积分商城就是积分商城",
+      "evidence": "93b3fed7 L888"
+    },
+    {
+      "round": 26,
+      "bucket": "correction",
+      "summary": "纠偏：要求回到需求点本身列清单",
+      "evidence": "93b3fed7 L897"
+    },
+    {
+      "round": 27,
+      "bucket": "correction",
+      "summary": "决定性纠偏：逐条给出四项均已支持的事实，推翻「本方要改造」这一全局前提",
+      "evidence": "93b3fed7 L907"
+    },
+    {
+      "round": 28,
+      "bucket": "other",
+      "summary": "拍板：重写，且映射作为中台不关注",
+      "evidence": "93b3fed7 L916"
+    },
+    {
+      "round": 29,
+      "bucket": "correction",
+      "summary": "纠偏写法：不做的不用写，只写需求和要做什么",
+      "evidence": "93b3fed7 L933"
+    },
+    {
+      "round": 30,
+      "bucket": "correction",
+      "summary": "纠偏：订单号不该展开（我们都不改）；并质疑过期明细能否查全量",
+      "evidence": "93b3fed7 L956"
+    },
+    {
+      "round": 31,
+      "bucket": "correction",
+      "summary": "纠偏：写法混乱；待确认事项多条无意义；要求把查询范围写成待定",
+      "evidence": "93b3fed7 L979"
+    },
+    {
+      "round": 32,
+      "bucket": "correction",
+      "summary": "纠偏：看不懂、不是人话，指定片段要求重写",
+      "evidence": "93b3fed7 L993"
+    },
+    {
+      "round": 33,
+      "bucket": "other",
+      "summary": "问「这是啥意思」——本可避免：因我标题表述不清才需要问",
+      "evidence": "93b3fed7 L1005"
+    },
+    {
+      "round": 34,
+      "bucket": "correction",
+      "summary": "纠偏：该节对 PRD 无帮助，应删",
+      "evidence": "93b3fed7 L1016"
+    },
+    {
+      "round": 35,
+      "bucket": "correction",
+      "summary": "纠偏：要求按联调需求的正确写法整体重写",
+      "evidence": "93b3fed7 L1025"
+    },
+    {
+      "round": 36,
+      "bucket": "correction",
+      "summary": "纠偏：待确认 3/4/5 不该由 PM 确认，第 6 条我自己能查现状",
+      "evidence": "93b3fed7 L1039"
+    },
+    {
+      "round": 37,
+      "bucket": "other",
+      "summary": "补事实：现在是营销豆底层",
+      "evidence": "93b3fed7 L1071"
+    },
+    {
+      "round": 38,
+      "bucket": "correction",
+      "summary": "纠偏：逻辑混乱；并质疑 3 个月结论（过期提醒是 30 天）",
+      "evidence": "93b3fed7 L1084"
+    },
+    {
+      "round": 39,
+      "bucket": "correction",
+      "summary": "纠偏：没回到用户需求，指出这可能是改造点",
+      "evidence": "93b3fed7 L1119"
+    },
+    {
+      "round": 40,
+      "bucket": "correction",
+      "summary": "纠偏：质疑 3 个月结论来源，并指出可能配置即可解决",
+      "evidence": "93b3fed7 L1135"
+    },
+    {
+      "round": 41,
+      "bucket": "correction",
+      "summary": "纠偏：要求按产品视角重写，明确到底要和研发确认什么",
+      "evidence": "93b3fed7 L1155"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求"
+    },
+    {
+      "round": 2,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 6,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 10,
+      "reason": "安全分类器中断提示，系统消息"
+    },
+    {
+      "round": 12,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 13,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 14,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 15,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 16,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 17,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 18,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 19,
+      "reason": "系统自动重试提示，非实质真人消息"
+    },
+    {
+      "round": 21,
+      "reason": "跨任务：询问 JoyCode 部署，与本 PRD 无关"
+    },
+    {
+      "round": 42,
+      "reason": "复盘本身，非 PRD 生成过程"
+    },
+    {
+      "round": 43,
+      "reason": "复盘本身，非 PRD 生成过程"
+    },
+    {
+      "round": 44,
+      "reason": "复盘本身，非 PRD 生成过程"
+    },
+    {
+      "round": 45,
+      "reason": "复盘本身，非 PRD 生成过程"
+    },
+    {
+      "round": 46,
+      "reason": "复盘本身，非 PRD 生成过程"
+    },
+    {
+      "round": 47,
+      "reason": "复盘本身，非 PRD 生成过程"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-02",
+  "scope": "PRD-2026-028 v1.2 local document revision",
+  "original_ten_attempt_review_budget_reopened": false,
+  "status": "reading_draft_and_word_revised_independent_review_blocked",
+  "attempts": [
+    {"component": "source-facts", "agent_id": "a1cd90d221d7348b9", "call_id": "call_HvjrSszUQClOd4KREioeTjMV", "result": "failed", "error": "499 status code (no body)", "complete_report": false, "tokens": null, "duration_ms": null},
+    {"component": "writer", "agent_id": "a6ee8962d6acf6efd", "call_id": "call_5Jbmh4UuzuEw3K3LK9YmHSpN", "result": "failed", "error": "429 tokens limit for minute", "request_id": "1793604665745d2914217b18b46ffa1d4a661de6b94d3", "complete_report": false, "tokens": null, "duration_ms": null},
+    {"component": "reviewer", "agent_id": "acba0215af98da270", "call_id": "call_WrBVzw2dW4grobvP3QY4nngV", "result": "failed", "error": "429 tokens limit for minute", "request_id": "17936050115905ed83a84531f4123b8e1aded9659221b", "complete_report": false, "covered_dimensions": [], "tokens": null, "duration_ms": null}
+  ],
+  "actual_launch_parameters": {"model_alias": "opus", "effort": "max", "isolation": "worktree", "reported_api_model": "gpt-6.1-sol", "note": "实际启动仍带隔离，与prompt中不要worktree的限制不一致；不宣称已经改成非隔离，也没有证据归因为工具强制。节点均在形成结果前因API错误失败。"},
+  "current_session_execution": {"source_read": true, "candidate_written": true, "upstream_risk_mapping": true, "word_schema_redlining_validation": true, "word_md_body_match": true, "zip_xml_validation": true, "quicklook_preview_opened": true},
+  "word_export_errors": ["Word POSIX路径打开后active document为missing value，-1728", "Word HFS路径及等待后document仍为missing value，save as不理解，-1708"],
+  "word_full_pagination_validation": false,
+  "independent_deliver_language_validation": "not_started: independent draft review unavailable",
+  "independent_deliver_completeness_validation": "not_started: independent draft review unavailable",
+  "check_review": "not_executed: no complete independent report",
+  "full_pipeline_complete": false,
+  "canonical_final_docx_created": false,
+  "human_acceptance_or_prod_review_passed": false,
+  "business_code_or_knowledge_modified": false,
+  "prd_027_modified": false,
+  "automatic_old_review_resume_allowed": false
+}

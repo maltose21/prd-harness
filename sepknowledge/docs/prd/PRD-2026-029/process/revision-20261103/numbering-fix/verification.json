@@ -1,0 +1,15 @@
+{
+  "only_three_heading_numbers_changed": true,
+  "markdown_word_text_match": true,
+  "word_headings": [
+    "1. 背景与本期改动",
+    "2. 字段与返回规则",
+    "2.1 随活动商品返回人群信息",
+    "3. 验收"
+  ],
+  "table_rows": [
+    7,
+    7
+  ],
+  "paper_pagination_verified": false
+}

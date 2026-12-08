@@ -1,0 +1,79 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<title>C端达限提示（兜底档C·非真实渲染）</title>
+<!--
+  ⚠️ 非真实渲染（兜底档 C）。C 端为 JDReact RN 0.59.9 bundle（jdreact-jsbundle-JDReactSEP），
+  build-web 产物离线无法 bootstrap 兑换详情页（探针实测只渲染"当前访问的人有点多…点击重试"兜底页，
+  见 _render-notes.md）。本帧为按 C 端真实源码文案 + 结构复刻的高保真示意：
+  · 达限 CTA 文案 "可兑换次数已超限"（源码 btnText，exchangeAllowed=false 时按钮禁用态）
+  · 达限 toast 文案 "兑换次数已超限"（源码 Toast.MESSAGE）
+  · CTA 正常态 "立即兑换"（源码）
+  文案均从 build-web/main.*.js 提取，非编造；页面结构为示意，标注⚠️。
+-->
+<style>
+  html,body{margin:0;padding:0;background:#f5f5f5;font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;}
+  .phone{width:375px;margin:0 auto;background:#fff;min-height:812px;position:relative;overflow:hidden;}
+  .status-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:14px;font-weight:600;color:#111;}
+  .status-bar .right{display:flex;gap:5px;align-items:center;font-size:12px;}
+  .nav{height:44px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #f0f0f0;}
+  .nav .back{position:absolute;left:14px;font-size:20px;color:#333;}
+  .nav .title{font-size:17px;font-weight:600;color:#1a1a1a;}
+  .hero{width:375px;height:280px;background:linear-gradient(135deg,#ffe9d6,#ffd3b6);display:flex;align-items:center;justify-content:center;color:#c8845a;font-size:13px;}
+  .hero .ph{width:220px;height:220px;border:1px dashed #d9a878;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35);}
+  .card{padding:14px 16px;background:#fff;}
+  .price{display:flex;align-items:baseline;gap:6px;color:#e1251b;}
+  .price .num{font-size:26px;font-weight:700;}
+  .price .unit{font-size:13px;}
+  .price .old{margin-left:8px;color:#999;font-size:12px;text-decoration:line-through;}
+  .pname{font-size:16px;font-weight:600;color:#1a1a1a;margin:8px 0 4px;line-height:1.4;}
+  .tags{display:flex;gap:6px;margin-top:8px;}
+  .tag{font-size:11px;color:#e1251b;border:1px solid #f7c6c2;background:#fff5f4;border-radius:3px;padding:1px 6px;}
+  .rowline{height:8px;background:#f5f5f5;}
+  .info-row{display:flex;justify-content:space-between;padding:13px 16px;font-size:14px;border-bottom:1px solid #f5f5f5;}
+  .info-row .k{color:#999;}
+  .info-row .v{color:#333;}
+  .limit-hi{color:#e1251b;font-weight:600;}
+  .bottom-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:375px;height:60px;background:#fff;border-top:1px solid #f0f0f0;display:flex;align-items:center;padding:0 12px;box-sizing:border-box;gap:10px;}
+  .bar-icons{display:flex;gap:18px;padding:0 6px;}
+  .bar-icons .ic{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#666;gap:2px;}
+  .bar-icons .ic .d{width:22px;height:22px;border-radius:50%;background:#f0f0f0;}
+  /* 达限：CTA 禁用态，文案=源码 btnText */
+  .cta-disabled{flex:1;height:44px;border-radius:22px;background:#cfcfcf;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+  /* 达限 toast，文案=源码 Toast */
+  .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);color:#fff;font-size:14px;padding:12px 20px;border-radius:8px;z-index:99;white-space:nowrap;}
+  .banner{margin:10px 16px 0;background:#fff5f4;border:1px solid #f7c6c2;border-radius:6px;padding:9px 12px;font-size:12px;color:#e1251b;line-height:1.5;}
+  .watermark{position:absolute;top:52px;right:8px;background:#909399;color:#fff;font-size:10px;padding:2px 7px;border-radius:3px;z-index:100;}
+</style>
+
+<div class="phone">
+  <div class="watermark">⚠️ 兜底档C·非真实渲染</div>
+  <div class="status-bar"><span>9:41</span><span class="right">5G ▮▮▮ 100%</span></div>
+  <div class="nav"><span class="back">‹</span><span class="title">兑换商品详情</span></div>
+
+  <div class="hero"><div class="ph">商品主图（示意）</div></div>
+
+  <div class="card">
+    <div class="price"><span class="unit">积分</span><span class="num">2000</span><span class="unit">+ ¥9.9</span><span class="old">价值 ¥59</span></div>
+    <div class="pname">京东健康 plus 会员专享 · 精选好物月月兑</div>
+    <div class="tags"><span class="tag">plus 专享</span><span class="tag">每人每月限兑 5 个</span></div>
+  </div>
+
+  <div class="rowline"></div>
+  <div class="info-row"><span class="k">兑换规则</span><span class="v">每人每月限兑 5 个</span></div>
+  <div class="info-row"><span class="k">本月已兑</span><span class="v limit-hi">5 / 5（本周期已达上限）</span></div>
+  <div class="info-row"><span class="k">额度重置</span><span class="v">每月 1 号 00:00:00 自动重置</span></div>
+
+  <div class="banner">本月兑换额度已用完，下个周期（每月 1 号 00:00:00）自动恢复后可再次兑换。</div>
+
+  <!-- 达限 toast：文案 = C 端源码 Toast.MESSAGE "兑换次数已超限" -->
+  <div class="toast">兑换次数已超限</div>
+
+  <!-- 底部：达限时 CTA 禁用，按钮文案 = C 端源码 btnText "可兑换次数已超限" -->
+  <div class="bottom-bar">
+    <div class="bar-icons">
+      <div class="ic"><span class="d"></span>客服</div>
+      <div class="ic"><span class="d"></span>收藏</div>
+    </div>
+    <div class="cta-disabled">可兑换次数已超限</div>
+  </div>
+</div>

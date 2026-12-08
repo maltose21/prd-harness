@@ -1,0 +1,36 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "a8f39ed7c72d40f4a742d05fe16f6f1c",
+  "status": "failed",
+  "phase": "creating_report",
+  "report_date": "2026-11-27",
+  "started_at": "2026-11-27T11:29:25.850610+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-032 穿越验证 · 过程复盘",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/process/process-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "b5b87cd1fc675ea83bce2fbd0ecddf4430c4606b4ae2ef10f2666289f02eba3b",
+  "html_sha256": "3b8e86a934a12abe363df0edb3d4b484e4a05b37f63ff92dc055e1c7e7f3d485",
+  "updated_at": "2026-11-27T11:35:56.273634+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "EGsYHGLCUmQaIgwA013P",
+    "fileName": "process-report.html",
+    "size": 21248,
+    "mimeType": "text/html"
+  },
+  "scratch_title": "PRD Markdown 转换 a8f39ed7c72d40f4a742d05fe16f6f1c",
+  "scratch_id": "9iFOcSmUhn3HaClGazx6",
+  "body_sha256": "8ede1925f567132ad9f72dc38ad04b1f3385ebaba2f24176ef884cc977fc3482",
+  "page_id": "4N7ZD8QYCf6EgvNBGnB4",
+  "error": "远程正文与 Markdown 转换结果不一致"
+}

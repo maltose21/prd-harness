@@ -1,0 +1,61 @@
+{
+  "schema": "prd-process-analyzer/knowledge-use-review/v1",
+  "items": [
+    {
+      "id": "K1",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/01-collect/source-snapshots/1-fa19ff0f-38db-47cd-a4c5-96a6be981524/fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl",
+      "tool_id": "call_lrk96jaqe8gtogryy4tp1ab1",
+      "call_line": 727,
+      "result_line": 729,
+      "source_sha256": "6d490cc83be6f0f0d0d9d3e23c4c476a76cd363d7d7482e49d5019c8e4594ea0",
+      "fact_quote": "=== 域知识结构 ===",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.md",
+      "destination_line": 13,
+      "destination_quote": "## 知识库查了什么，哪些用到了",
+      "rationale": "system-overview 定位积分商城兑换域，确认 fin-point-mall/jd-sep 归属，报告知识节记录",
+      "destination_sha256": "95efa7d390bc154862534dd3bbc7080f5530ecdbf1fdeb69eddb8b7c02c09212"
+    },
+    {
+      "id": "K2",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/01-collect/source-snapshots/1-fa19ff0f-38db-47cd-a4c5-96a6be981524/fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl",
+      "tool_id": "call_preyrpoja08xflvw81j7ovth",
+      "call_line": 741,
+      "result_line": 743,
+      "source_sha256": "6d490cc83be6f0f0d0d9d3e23c4c476a76cd363d7d7482e49d5019c8e4594ea0",
+      "fact_quote": "兑换是积分商城的核心交易模块，覆盖兑换下单、查询、取消全流程。",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.md",
+      "destination_line": 13,
+      "destination_quote": "## 知识库查了什么，哪些用到了",
+      "rationale": "兑换模块职责确认地址/经纬度属兑换链路，报告知识节落点",
+      "destination_sha256": "95efa7d390bc154862534dd3bbc7080f5530ecdbf1fdeb69eddb8b7c02c09212"
+    },
+    {
+      "id": "K3",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/01-collect/source-snapshots/1-fa19ff0f-38db-47cd-a4c5-96a6be981524/fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl",
+      "tool_id": "call_hceah3usqdlpuogei21e5weh",
+      "call_line": 756,
+      "result_line": 758,
+      "source_sha256": "6d490cc83be6f0f0d0d9d3e23c4c476a76cd363d7d7482e49d5019c8e4594ea0",
+      "fact_quote": "| R051 | 仅快递配送方式需要收货地址 | [from:fin-point-mall代码] DeliveryModeEnum.needAddress | ✅ 代码验证 |",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.md",
+      "destination_line": 13,
+      "destination_quote": "## 知识库查了什么，哪些用到了",
+      "rationale": "R051 仅快递配送需地址，支撑范围收窄为含收货地址，报告知识节",
+      "destination_sha256": "95efa7d390bc154862534dd3bbc7080f5530ecdbf1fdeb69eddb8b7c02c09212"
+    },
+    {
+      "id": "K4",
+      "source": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/01-collect/source-snapshots/1-fa19ff0f-38db-47cd-a4c5-96a6be981524/fa19ff0f-38db-47cd-a4c5-96a6be981524.jsonl",
+      "tool_id": "call_pky85s1ckfc52oo31m1dlkgm",
+      "call_line": 915,
+      "result_line": 917,
+      "source_sha256": "6d490cc83be6f0f0d0d9d3e23c4c476a76cd363d7d7482e49d5019c8e4594ea0",
+      "fact_quote": "# 积分商城 PRD 正文模板",
+      "destination": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.md",
+      "destination_line": 13,
+      "destination_quote": "## 知识库查了什么，哪些用到了",
+      "rationale": "正文模板确定对接型需求写法，报告知识节",
+      "destination_sha256": "95efa7d390bc154862534dd3bbc7080f5530ecdbf1fdeb69eddb8b7c02c09212"
+    }
+  ]
+}

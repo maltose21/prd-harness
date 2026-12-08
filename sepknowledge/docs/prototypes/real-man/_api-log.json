@@ -1,0 +1,50 @@
+{
+  "01-商品列表": [
+    "/pm/list"
+  ],
+  "02-兑换活动": [
+    "/am/list"
+  ],
+  "03-优惠券类型": [
+    "/pm/coupon/list"
+  ],
+  "04-类目列表": [
+    "/pm/category/list"
+  ],
+  "05-积分渠道列表": [
+    "/system/integralchannel/list"
+  ],
+  "06-账号列表": [
+    "/account/list"
+  ],
+  "07-数据中心": [],
+  "08-租户列表": [
+    "/tenant/list"
+  ],
+  "09-业务组列表": [
+    "/tenant/business/list"
+  ],
+  "10-业务身份管理": [
+    "/tenant/business/identity"
+  ],
+  "11-权限列表": [
+    "/tenant/permission/list"
+  ],
+  "12-私有积分": [],
+  "13-系统配置": [
+    "/system/businessConfig"
+  ],
+  "14-一品多商白名单": [
+    "/system/whitelist"
+  ],
+  "15-订单日志查询": [],
+  "16-任务管理": [
+    "/system/tasklist"
+  ],
+  "17-营销模板列表": [
+    "/market/template/list"
+  ],
+  "18-活动类型列表": [
+    "/market/activity/list"
+  ]
+}

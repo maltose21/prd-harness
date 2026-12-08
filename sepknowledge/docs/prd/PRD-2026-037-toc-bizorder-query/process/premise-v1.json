@@ -1,0 +1,40 @@
+{
+  "prd_id": "PRD-2026-037-toc-bizorder-query",
+  "step": "Step 0.5 需求成立性四问",
+  "requirement": "增加 to c 接口，支持使用业务订单id 作为入参查询 兑换信息",
+  "premise_questions": [
+    {
+      "q": "成立性1 该能力是否已有现成接口（含其他端在用的）",
+      "conclusion": "无现成对外接口。数据层能力已存在但仅内部 MQ 消费方使用，从未对外暴露。",
+      "evidence": [
+        "fin-point-mall 数据层已有按业务订单id查询兑换单的能力：ExchangeOrderRepository.queryExchangeByBusinessOrderId(businessOrderId, userPin)，SQL 为 fin_exchange_order 表 user_pin + business_order_id 双条件（FinExchangeOrderMapper.xml:592-597，ExchangeOrderRepositoryImpl.java:1017-1025）",
+        "该方法 6 个调用方全部是 ERP 订单生命周期 MQ 消费端（OrderRefundGatewayImpl:88 / OrderReconciliationGatewayImpl:59 / OrderCompleteGatewayImpl:48 / OrderCancelGatewayImpl:84 / OrderSelfMarketOutStorageGatewayImpl:50 / OrderPopOutStorageGatewayImpl:47），即内部使用，非对外接口",
+        "fin-point-mall 对外 JSF 查询接口 ExchangeOrderQueryApi.queryExchangeOrderDetail 的入参 QueryExchangeOrderApiParam 只有 uuid/businessType/userPin/exchangeId/oldExchangeId/jdOrderClient/jdOrderIp，无 businessOrderId",
+        "jd-sep C 端入口 ExchangeInfoQueryController（/color/exchangeQuery/order/detail）入参 body 解析出 businessType + exchangeId + userPin，无 businessOrderId（jd-sep-web-client ExchangeInfoQueryController.java）"
+      ]
+    },
+    {
+      "q": "成立性2 调用方能否直接调而不经本方",
+      "conclusion": "不能。调用方持业务订单id、无兑换单id，现有对外查询接口只认兑换单id（exchangeId），无法直接满足。",
+      "evidence": [
+        "现有对外查询接口（fin-point-mall queryExchangeOrderDetail 与 jd-sep /color/exchangeQuery/order/detail）入参均只有 exchangeId/oldExchangeId，没有 businessOrderId 入口"
+      ]
+    },
+    {
+      "q": "成立性3 「本方代码零引用」是否等于「必须新接」",
+      "conclusion": "不是零引用。底层「按业务订单id查兑换单」能力已存在且有 6 个内部 MQ 调用方。缺的只是对外接口层，不是底层数据能力。",
+      "evidence": [
+        "queryExchangeByBusinessOrderId 有 6 个 MQ 消费端内部调用方（见成立性1 evidence 第2条），说明数据查询能力现成且在跑"
+      ]
+    },
+    {
+      "q": "成立性4 页面侧归谁",
+      "conclusion": "无页面侧。需求为纯后端 to c 接口，无页面变更。",
+      "evidence": [
+        "需求原文只有「增加 to c 接口」，无页面/交互描述；本需求按纯后端接口处理，§3A 显式豁免原型"
+      ]
+    }
+  ],
+  "shape": "feature",
+  "shape_reason": "本方确需改造（新增对外接口层），非「本方零改造/调用方直连」的 integration 形态；底层数据查询能力现成可复用。"
+}

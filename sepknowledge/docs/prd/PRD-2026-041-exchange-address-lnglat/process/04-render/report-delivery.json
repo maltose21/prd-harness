@@ -1,0 +1,23 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-eval",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.claude/skills/prd-eval/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "95efa7d390bc154862534dd3bbc7080f5530ecdbf1fdeb69eddb8b7c02c09212",
+  "html_sha256": "801c540661a313b318f83b4fc019b45d41a695cf3e60a751e1df9f0a5c2cf782",
+  "publish_status": "failed",
+  "publisher_invoked": true,
+  "error": "{\"status\": \"failed\", \"error\": \"远程正文与 Markdown 转换结果不一致\", \"state_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/04-render/joyspace-upload.json\", \"error_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/04-render/joyspace-upload-error.json\", \"local_report_preserved\": true, \"updated_at\": \"2026-12-04T17:45:07.040701+08:00\"}",
+  "delivery_complete": false
+}

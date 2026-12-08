@@ -1,0 +1,145 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-040",
+  "pricing": "incremental",
+  "total_deduction": 11.0,
+  "per_kind": {
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "verbose_after_correction": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "wrong_decision": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "P4",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "AI 用技术术语（DUCC 开关、功能标 defaultSelectMonthlyStepWhenCoverFee）描述默认选中逻辑，用户要求「用准确的业务语言描述出来」",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "P5",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "用户反馈「透传部分写的有点多了」，AI 把透传从 5 行大表精简为一段话",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "P6",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "AI 评估生成过程时凭记忆手写归因，违反项目规则「归因须用 prd-process-analyzer skill」，被用户纠正后改用 skill",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": [
+    {
+      "id": "P1",
+      "kind": "missed_ask",
+      "mapped_to": "CP3",
+      "evidence": "康杙群聊和截图里卡中台需求写了三条（含「不处理默认选中逻辑」），AI 抽取时只抽了两条，把「默认选中」这条甩给购物车中台。属「输入有答案没接住」（三档归因①）"
+    },
+    {
+      "id": "P2",
+      "kind": "wrong_decision",
+      "mapped_to": "CP3",
+      "evidence": "AI 明确断言「默认选中不是卡中台的活，是购物车中台的」，把分配给本方的改动错误归属到下游。被用户怒斥后纠正"
+    },
+    {
+      "id": "P3",
+      "kind": "should_not_ask",
+      "mapped_to": "CP2",
+      "evidence": "AI 用 AskUserQuestion 问「门店折扣指什么」，但原文门详小购 2.1 已写「本单再减X元（X取卡中台试算）」——答案在输入里，不该问"
+    }
+  ],
+  "input_sha256": "2aab4764f2c657f4d42fb32be5dbc338f5b372164964171ccb9e1dab2ff455a9",
+  "resolved_weights": {
+    "schema": "prd-process-analyzer/process-weights/v1",
+    "full_score": 100,
+    "base": "过程分不独立成总分,从 0 起计扣分,合并时从改造点分里减。理由:过程缺陷(不该问/啰嗦)不该把'产物全对'的加分淹没,也不该让'产物错但过程干净'显得完美。",
+    "deductions": {
+      "should_not_ask": {
+        "per": 5,
+        "cap": 15,
+        "label": "不该问(输入/知识库/代码足够仍问)"
+      },
+      "missed_ask": {
+        "per": 10,
+        "cap": 30,
+        "label": "该问没问(漏问)"
+      },
+      "wrong_decision": {
+        "per": 5,
+        "cap": 50,
+        "label": "AI 判断错(方向/口径/定性反了)"
+      },
+      "ai_expression_corrected": {
+        "per": 3,
+        "cap": 9,
+        "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)"
+      },
+      "verbose_after_correction": {
+        "per": 3,
+        "cap": 9,
+        "label": "PM 纠'啰嗦'后才裁(交付粒度失配)"
+      },
+      "structure_wrong": {
+        "per": 5,
+        "cap": 15,
+        "label": "交付结构不符模板(缺章/错位)"
+      },
+      "env_failure": {
+        "per": 2,
+        "cap": 6,
+        "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)"
+      }
+    },
+    "notes": "初值可调。改本文件或在 process-judgements.json 顶部放 weights 键覆盖,或 --weights 传入。每项扣分都必须挂依据(行号/文件),无依据脚本拒绝——与 score.py 同构的'依据闸'。计价为递增:同类 kind 第 N 次出现扣 per×N(判定文件必须按时间先后排条目),单类封顶 cap。wrong_decision cap=50 / missed_ask per=10 cap=30 按 PRD-2026-011 真实灾难案例校准(见 prd-eval/tests/scores-calibration.md)——'作废一版方向'不该被定价成'多问一个问题'。judgements 条目可带可选 mapped_to(映射到的改造点 id):方向错/该问没问若根因已映射到改造点(其 evolution=fixed_later,救援费在③产物账收),标了就只记录不扣,防同一根因两本账重复计价;递增计价对未映射项照旧。"
+  },
+  "weights_sha256": "1aea3f9921960c1bec9c9a993aa3615f7c3cad9bbfc878a304324638a732ee2b",
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 1,
+    "evidence_count": 8,
+    "bindings": {
+      "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/01-collect/source-snapshots/1-c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce/c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl": "9fdd43d8e858785e256632d2dbe0fd1272682f9a1cbd1f35e38f5f456e6bf1a3"
+    },
+    "reviewed_findings": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  }
+}

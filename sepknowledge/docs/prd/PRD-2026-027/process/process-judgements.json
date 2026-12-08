@@ -1,0 +1,60 @@
+{
+  "prd_id": "PRD-2026-027",
+  "scope": "只计027修订已验证表达/结构与专属主线程故障；共享审核/28故障只记录不混扣；内容改造点交后续组件",
+  "judgements": [
+    {
+      "id": "PE-EXPR-1",
+      "kind": "ai_expression_corrected",
+      "line": 1292,
+      "evidence": "原会话1292行：这部分看不懂，说白了不就是调通下的时候明确传入那个字段吗；03-analyze/root-cause-table.md RC1。只计表达不再同句重复计啰嗦。"
+    },
+    {
+      "id": "PE-STRUCT-1",
+      "kind": "structure_wrong",
+      "line": 1292,
+      "evidence": "原会话1292行：为什么标题是1246，35呢；完整初稿章节1/2/4/6，03-analyze/root-cause-table.md RC3。"
+    },
+    {
+      "id": "PE-ENV-1348",
+      "kind": "env_failure",
+      "line": 1348,
+      "evidence": "原会话1348行：API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minute\",\"code\":429,\"message\":\"访问限制\",\"status\":\"RATE_LIMIT\"},\"requestId\":\"17932435527683b67952124f9433b9f25e7a913975139\",\"result\":null}（https://zero-router.jd.com/llm/proxy/v1/responses?runId=467ce2e1-93ff-443a-93bd-0b7d88bf99b0&engine=claude）；仅027修订窗口的主线程故障，非AI可控。"
+    },
+    {
+      "id": "PE-ENV-1405",
+      "kind": "env_failure",
+      "line": 1405,
+      "evidence": "原会话1405行：API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minute\",\"code\":429,\"message\":\"访问限制\",\"status\":\"RATE_LIMIT\"},\"requestId\":\"1793243952686118bb30687d24e2aa7d4e2e5b29b980e\",\"result\":null}（https://zero-router.jd.com/llm/proxy/v1/responses?runId=ac68344c-afb8-4967-8f81-a761b70721d7&engine=claude）；仅027修订窗口的主线程故障，非AI可控。"
+    },
+    {
+      "id": "PE-ENV-1412",
+      "kind": "env_failure",
+      "line": 1412,
+      "evidence": "原会话1412行：API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minute\",\"code\":429,\"message\":\"访问限制\",\"status\":\"RATE_LIMIT\"},\"requestId\":\"1793243995191a1e35c74887246d288d8a90208a41b55\",\"result\":null}（https://zero-router.jd.com/llm/proxy/v1/responses?runId=ac68344c-afb8-4967-8f81-a761b70721d7&engine=claude）；仅027修订窗口的主线程故障，非AI可控。"
+    },
+    {
+      "id": "PE-ENV-1445",
+      "kind": "env_failure",
+      "line": 1445,
+      "evidence": "原会话1445行：API Error: 502 net::ERR_NETWORK_CHANGED（https://zero-router.jd.com/llm/proxy/v1/responses?runId=ac68344c-afb8-4967-8f81-a761b70721d7&engine=claude）. This is a server-side issue, usually temporary — try again in a moment. If it persists, check your inference gateway (127.0.0.1:61047).；仅027修订窗口的主线程故障，非AI可控。"
+    },
+    {
+      "id": "PE-ENV-1452",
+      "kind": "env_failure",
+      "line": 1452,
+      "evidence": "原会话1452行：API Error: Connection to the API was lost (StreamTruncated). This is usually temporary — try again.；仅027修订窗口的主线程故障，非AI可控。"
+    },
+    {
+      "id": "PE-ENV-1472",
+      "kind": "env_failure",
+      "line": 1472,
+      "evidence": "原会话1472行：API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minute\",\"code\":429,\"message\":\"访问限制\",\"status\":\"RATE_LIMIT\"},\"requestId\":\"1793244238339209ec20142a34a0a8d1dfa2258dbc237\",\"result\":null}（https://zero-router.jd.com/llm/proxy/v1/responses?runId=ac68344c-afb8-4967-8f81-a761b70721d7&engine=claude）；仅027修订窗口的主线程故障，非AI可控。"
+    },
+    {
+      "id": "PE-ENV-1480",
+      "kind": "env_failure",
+      "line": 1480,
+      "evidence": "原会话1480行：API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minute\",\"code\":429,\"message\":\"访问限制\",\"status\":\"RATE_LIMIT\"},\"requestId\":\"179324428192199a0fa15cf27484e99759543d1f992b3\",\"result\":null}（https://zero-router.jd.com/llm/proxy/v1/responses?runId=ac68344c-afb8-4967-8f81-a761b70721d7&engine=claude）；仅027修订窗口的主线程故障，非AI可控。"
+    }
+  ]
+}

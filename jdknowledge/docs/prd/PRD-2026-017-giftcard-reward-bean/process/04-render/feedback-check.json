@@ -1,0 +1,17 @@
+{
+  "status": "local_finalized",
+  "schema": "prd-process-analyzer/feedback-check/v2",
+  "mode": "full",
+  "md_sha256": "06ecde4cf885c0566cdb3c6a662ed3841ff4948b74e4a61ede58271aa4339ba0",
+  "html_sha256": "038c92d24476008e1beb0e94006c3c4b3226b0cef87d7dde2e142448f5e7f2e8",
+  "handoff_sha256": {
+    "knowledge-confirmation.md": "3e80baf578e2d6a78cfff1a28a440e0da359073d78967bf8fd44eff731405b53",
+    "apply-feedback-prompt.md": "cfd9ae743a526821b6614af20271bd1d30a4ec7d2c3b1afe095e58f9bb670df8"
+  },
+  "limits": "校验结构/引用/状态及渲染一致性；不证明语义、完整过程检查或远程上报已完成",
+  "feedback_schema": "1.1",
+  "events": 3,
+  "actions": 3,
+  "applied": 0,
+  "feedback_sha256": "f76337a42a32ab35a2fa18eae67e359dc3ad1ba472add55ea7f4f5c9f3fe95b5"
+}

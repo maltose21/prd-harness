@@ -1,0 +1,18 @@
+{
+  "prd_id": "PRD-2026-WANGBEI-459943f703a49202",
+  "status": "reference_score_degraded",
+  "mapped_to_fixed_later": [],
+  "content_gross_source": "changepoint-score/scored.json:independent_gross",
+  "process_source": "process-scored.json:total_deduction",
+  "overlaps": [
+    {"process_event":"W1","content_item":"CP1-R9","reason":"预设商户条件；内容账按删除型多余计费，过程账又计判断错误"},
+    {"process_event":"W2","content_item":"CP1-R10","reason":"SKU合并规则；同一个被删除的额外规格"},
+    {"process_event":"W3","content_item":"CP2","reason":"假异常与整次失败；同一个整块被删机制"},
+    {"process_event":"W4","content_item":"CP1-R11","reason":"全部商品读取入口承诺；过程事件还含不应额外拆内容点的兼容描述"}
+  ],
+  "decision": "不合算净提效分。现有mapped_to准入只允许真实evolution=fixed_later，而这些内容项是redundant且没有真实改对后又被删的演进证据。不能将删除冒充fixed_later、不能虚造映射，不能静默删过程事件或手改脚本净扣分。两本独立账保留，合并参考分明确标不可算。",
+  "net_efficiency": null,
+  "weights_modified": false,
+  "scripts_modified": false,
+  "generation_evaluation_status": "客观指标和内容初判已产出；参考分降级，不影响质量事实结论"
+}

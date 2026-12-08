@@ -7,7 +7,9 @@ golden_cases: []
 decision_trees: []
 system_facts: []
 claim_ledger_contract:
-  required: true
+  required: false
+  body_required: false
+  location: process/
   template: product-prd-framework/06_prd_templates/main_prd_template.md
   required_fields:
     - claim_id
@@ -23,7 +25,7 @@ claim_ledger_contract:
     - reasoning_note
     - counterexample_check
     - review_status
-  rule: "关键结论必须入 Claim Ledger；待确认项只承接需人工确认的 claim。"
+  rule: "关键结论在 process/ 留来源与决策记录；项目需要时才使用 Claim Ledger，正文不强制入表。"
 blocked_repos: []
 forbidden:
   - "全量召回无关知识"

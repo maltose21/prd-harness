@@ -1,0 +1,37 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-036",
+  "final_path": "draft/reading-v1.md",
+  "first_path": "draft/v1.md",
+  "assessment_scope": "仅以当前未审核阅读副本作为观察对象，与初稿比较；final_path为评分器字段名，不表示存在正式终版或用户采纳。只评需求目标描述，不评接入已经实现。",
+  "official_final_exists": false,
+  "changepoints": [
+    {
+      "id": "CP1", "title": "切换未购卡月卡权益查询来源", "level": "big", "status": "correct", "evolution": "once_right", "verdict": "ai_initial", "confidence": "high",
+      "evidence": "brd.md:5明确购物车、结算未购卡查询从旧黄流饭卡服务切至指定本地系统；draft/v1.md:71–90、140–154已写，draft/reading-v1.md:11–17保留。MealCardServiceRpcImpl.java:89–97核实当前旧月卡规则依赖与请求转换。只判迁移目标与职责方向正确，不宣称新服务接入、现网路由或新旧契约已验证。",
+      "rules": [
+        {"id":"CP1-R1","title":"覆盖购物车和结算的既有未购卡查询","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:5；draft/v1.md:36–41、81、150；reading-v1.md:11、26。未把未购卡改成从未购过卡，未扩已购卡、购卡或权益发放。"},
+        {"id":"CP1-R2","title":"保持原调用方入参不变","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:7；draft/v1.md:81、150；reading-v1.md:16。不新增调用方必传信息。旧RPC:91–95有下游请求转换；不以这条目标承诺新下游接收原始对象完全相同。"},
+        {"id":"CP1-R3","title":"保留原有权益信息及业务含义","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:9–17为出参新增，兼容旧出参是范围解释；draft/v1.md:89、172；reading-v1.md:17。没有声称新旧契约测试完成。"},
+        {"id":"CP1-R4","title":"两个场景相同规则的表达范围","level":"rule","status":"needs_human","verdict":"ai_initial","confidence":"medium","evidence":"reading-v1.md:11写两个场景采用相同规则；所在节为本次改动，可理解为迁移与新增信息共用，但应防误读成整套推荐/试算规则相同。ExportRecommendRechargeBizSceneEnum.java:38–50区分购物车和结算场景。没有足够证据判其业务目标错，保留为文案审查项，不扣分，不要求PM代答生产参数。"}
+      ]
+    },
+    {
+      "id": "CP2", "title": "新增四项月卡用户业务信息", "level": "big", "status": "correct", "evolution": "once_right", "verdict": "ai_initial", "confidence": "high",
+      "evidence": "brd.md:11–17逐项列出四项信息；draft/v1.md:100–111、154与reading-v1.md:18–20均完整保留。LR-002支持来源结果透传而不另定统计口径。评价字段目标完整，不把旧身份/预计省钱/有效期直接等同新口径，不宣称来源系统实际已可供数。",
+      "rules": [
+        {"id":"CP2-R1","title":"用户状态","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:11；draft/v1.md:106；reading-v1.md:18，信息名称未改。"},
+        {"id":"CP2-R2","title":"过期天数","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:13；draft/v1.md:107；reading-v1.md:18，未改成剩余有效天数。"},
+        {"id":"CP2-R3","title":"累计省钱金额数据","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:15；draft/v1.md:108；reading-v1.md:18，未用预计省钱或本单优惠替代。"},
+        {"id":"CP2-R4","title":"用户常购门店月卡覆盖比例","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"brd.md:17；draft/v1.md:109；reading-v1.md:18，没有自行定义常购识别或覆盖分母。"},
+        {"id":"CP2-R5","title":"由新来源提供结果，不在卡中台另算口径","level":"rule","status":"correct","evolution":"once_right","verdict":"ai_initial","confidence":"high","evidence":"reading-v1.md:20、24；draft/v1.md:102、111；knowledge/domain/learned-rules.md:36–40。来源口径和契约仍是依赖，不作为已实现事实。"}
+      ]
+    }
+  ],
+  "unscored_followups": [
+    {"id":"U1","title":"新系统接收原入参的指代","evidence":"reading-v1.md:24是必要对接项，不是已完成能力；RPC:91–95证明原链路有转换。建议明确不变的是购物车/结算传给卡中台的入参，不把新下游请求对象等同原对象。纯待确认依赖不另提大改造点。"},
+    {"id":"U2","title":"异常原则和现有行为的差异","evidence":"reading-v1.md:26有LR-001/PM_AGENT明确原则支持，不判为无依据或错误。QueryMonthlyCardRechargeInfoStrategy.java:55–75当前可能将失败转成功空结果；draft/v1.md:186早已留痕。适配此差异会影响返回行为，应明确本期接入范围；没有把原则写成已实现现状，不据此扣确定方案错。"},
+    {"id":"U3","title":"新系统契约与正式独立审核未完成","evidence":"draft/review-log.md、process/full-run/status.json；没有正式最终版、新系统实现或线上响应。不得把当前目标完整解释成可以直接上线。"}
+  ],
+  "extraction_notes": "该简单需求稳定提为2个大改造点，不为符合通常3–8个而凑点。背景、验收镜像、纯待确认、来源注释及内部流程状态不提为改造点；初稿这些分析文字被压缩不自动判冗余改造。篇幅返工在过程账记录，不重复扣产物规则。"
+}

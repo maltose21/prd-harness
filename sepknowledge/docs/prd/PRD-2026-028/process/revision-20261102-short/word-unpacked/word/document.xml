@@ -1,0 +1,4642 @@
+<?xml version="1.0" encoding="ascii"?>
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" mc:Ignorable="w14 w15 wp14">
+  <w:body>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Title"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">PRD-2026-028&#65372;&#36890;&#29992;&#19979;&#21333;&#24322;&#24120;&#21518;&#30340;&#25552;&#21333;&#32467;&#26524;&#30830;&#35748;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2CE08E74" w14:textId="410CE0E2">
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29256;&#26412;&#65306;v1.</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65372;&#26085;&#26399;&#65306;2026-1</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">1-</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">0</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65372;&#29366;&#24577;&#65306;&#24453;&#35780;&#23457;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">1. &#32972;&#26223;&#19982;&#30446;&#26631;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="40C1AAE5" w14:textId="2DE768A1">
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36890;&#29992;&#19979;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36820;&#22238;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24322;&#24120;&#26102;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20140;&#19996;&#35746;&#21333;&#21487;&#33021;&#24050;&#32463;&#21019;&#24314;&#12290;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31215;&#20998;&#21830;&#22478;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;&#33021;&#25454;&#27492;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21028;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36133;&#36864;&#20998;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20063;&#19981;&#33021;&#19968;&#30452;&#19981;&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="13E449F2" w14:textId="790CFFF1">
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#26399;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25345;&#32493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25509;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25910;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19979;&#21333;&#25104;&#21151;&#28040;&#24687;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24182;&#19982;&#29616;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26377;&#26597;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20849;&#21516;&#30830;&#35748;&#32467;&#26524;&#65307;&#21516;&#26102;&#20462;&#27491;&#35823;&#21028;&#22833;&#36133;&#30340;&#22788;&#29702;&#12290;&#35206;&#30422;&#31215;&#20998;&#21830;&#22478;&#25152;&#26377;&#23454;&#38469;&#35843;&#29992;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36890;&#29992;&#19979;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30340;&#20817;&#25442;&#35831;&#27714;&#65292;&#21253;&#25324;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32769;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31995;&#32479;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65288;jd-sep&#65289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21644;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26032;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31995;&#32479;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65288;fin-point-mall&#65289;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#27839;&#29992;&#29616;&#26377;&#20998;&#27969;&#12290;&#26412;&#26399;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25509;&#26368;&#32456;&#22833;&#36133;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2. &#21151;&#33021;&#38656;&#27714;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.1 &#25509;&#20837;&#26102;&#26426;&#19982;&#35746;&#21333;&#20851;&#32852;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4998E102" w14:textId="20A7AA25">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;&#21151;&#28040;&#24687;&#25509;&#25910;&#19982;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#26399;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32467;&#26524;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25913;&#36896;&#19968;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36215;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19978;&#32447;&#65292;&#25345;&#32493;&#25509;&#25910;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#19981;&#22312;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24322;&#24120;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21457;&#29983;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21518;&#20020;&#26102;&#35746;&#38405;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;&#27491;&#24120;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#27493;&#25104;&#21151;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31561;&#24453;&#28040;&#24687;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3E33D7D5" w14:textId="262B64D7">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25552;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21069;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20445;&#23384;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#27425;&#35831;&#27714;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26631;&#35782;&#19982;&#20817;&#25442;&#21333;&#30340;&#23545;&#24212;&#20851;&#31995;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#20248;&#20808;&#22797;&#29992;&#24050;&#26377;&#26631;&#35782;&#21644;&#35760;&#24405;&#12290;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20808;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#27493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36820;&#22238;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20063;&#24517;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#39035;&#33021;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#27491;&#30830;&#20851;&#32852;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p/>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:type="dxa" w:w="9706"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:color="auto" w:sz="4"/>
+          <w:left w:val="single" w:color="auto" w:sz="4"/>
+          <w:bottom w:val="single" w:color="auto" w:sz="4"/>
+          <w:right w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideH w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideV w:val="single" w:color="auto" w:sz="4"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:type="dxa" w:w="100"/>
+          <w:left w:type="dxa" w:w="130"/>
+          <w:bottom w:type="dxa" w:w="100"/>
+          <w:right w:type="dxa" w:w="130"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="3200"/>
+        <w:gridCol w:w="6506"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19994;&#21153;&#20449;&#24687;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#29992;&#36884;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="7CF79A8A" w14:textId="5BC28714">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25552;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35831;&#27714;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26631;&#35782;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3E037931" w14:textId="64940209">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#21807;&#19968;&#23450;&#20301;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26412;&#27425;&#20817;&#25442;&#35831;&#27714;&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19981;&#33021;&#25353;&#29992;&#25143;&#25110;&#21830;&#21697;&#20018;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#21333;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#29992;&#25143;&#26631;&#35782;&#65288;pin&#65289;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="308BB4AB" w14:textId="2ABD4EAD">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26680;&#23545;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24402;&#23646;&#65292;&#19981;&#33021;&#21333;&#29420;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23450;&#20301;&#20817;&#25442;&#21333;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19979;&#21333;&#26469;&#28304;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4CB76955" w14:textId="2231480F">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;&#35748;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23646;&#20110;&#31215;&#20998;&#21830;&#22478;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;&#24182;&#20132;&#30001;&#23545;&#24212;&#30340;&#26032;&#32769;&#31995;&#32479;&#22788;&#29702;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20140;&#19996;&#35746;&#21333;&#21495;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2CDDDB79" w14:textId="383C98CC">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#34917;&#40784;&#24050;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#21019;&#24314;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35746;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30340;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20449;&#24687;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65307;&#19981;&#23436;&#25972;&#26102;&#26597;&#21333;&#34917;&#40784;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:pPr>
+        <w:spacing w:after="80"/>
+      </w:pPr>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4F4D9CC5" w14:textId="28B2C7EB">
+      <w:pPr>
+        <w:rPr/>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20197;&#19978;&#26159;&#22788;&#29702;&#25152;&#38656;&#20449;&#24687;&#65292;&#19981;&#20195;&#34920;&#25104;&#21151;&#28040;&#24687;&#24050;&#26377;&#36825;&#20123;&#23383;&#27573;&#65307;&#28040;&#24687;&#19982;&#26412;&#26041;&#35760;&#24405;&#22914;&#20309;&#20851;&#32852;&#65292;&#39035;&#25353;&#30495;&#23454;&#28040;&#24687;&#32422;&#23450;&#33853;&#23454;&#12290;&#26126;&#30830;&#38750;&#26412;&#26041;&#28040;&#24687;&#19981;&#22788;&#29702;&#65307;&#30097;&#20284;&#26412;&#26041;&#20294;&#26242;&#26410;&#20851;&#32852;&#12289;&#20449;&#24687;&#19981;&#36275;&#25110;&#35746;&#21333;&#21495;&#20914;&#31361;&#30340;&#65292;&#20445;&#30041;&#35777;&#25454;&#12289;&#37325;&#35797;&#24182;&#21578;&#35686;&#65292;&#19981;&#35823;&#26356;&#26032;&#25110;&#38745;&#40664;&#20002;&#24323;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.2 &#36890;&#19979;&#24322;&#24120;&#21518;&#30340;&#31561;&#24453;&#19982;&#26597;&#21333;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="36E20A55" w14:textId="082169BB">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21482;&#20445;&#25252;&#24050;&#23581;&#35797;&#25552;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20294;&#25104;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32467;&#26524;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26126;&#30340;&#35831;&#27714;&#12290; &#25552;&#21333;&#21069;&#26657;&#39564;&#22833;&#36133;&#12289;&#35831;&#27714;&#26126;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30830;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26410;&#21457;&#20986;&#65292;&#20173;&#25353;&#21407;&#26377;&#22833;&#36133;&#35268;&#21017;&#22788;&#29702;&#65307;&#24050;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21518;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30340;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26412;&#26041;&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22833;&#36133;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#25353;2.3&#25509;&#32493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3CEECC19" w14:textId="315DF355">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36229;&#26102;&#12289;&#36890;&#20449;&#24322;&#24120;&#12289;&#26080;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26377;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25928;&#36820;&#22238;&#22343;&#36827;&#20837;&#8220;&#25552;&#21333;&#24453;&#30830;&#35748;&#8221;&#12290;&#20445;&#30041;&#21407;&#26377;&#8220;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20817;&#25442;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20013;&#8221;&#25110;&#8220;&#24453;&#25903;&#20184;&#8221;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29366;&#24577;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#20197;&#24453;&#30830;&#35748;&#26631;&#35782;&#21306;&#20998;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#19981;&#26032;&#22686;&#20817;&#25442;&#29366;&#24577;&#20540;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3E713145" w14:textId="1DCF744A">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24453;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#37325;&#22797;&#25552;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25187;&#20943;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65307;&#26410;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25910;&#21040;&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26597;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26080;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;&#21333;&#21495;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#26597;&#35810;&#22833;&#36133;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#37325;&#35797;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29992;&#23613;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#22343;&#19981;&#33021;&#20316;&#20026;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36864;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31215;&#20998;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24402;&#36824;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24211;&#23384;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#38480;&#36141;&#27425;&#25968;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30340;&#20381;&#25454;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21482;&#26377;&#26126;&#30830;&#26410;&#21463;&#29702;&#25110;&#24050;&#26368;&#32456;&#22833;&#36133;&#65292;&#25165;&#25353;&#21407;&#26377;&#34917;&#20607;&#35268;&#21017;&#24402;&#36824;&#23454;&#38469;&#24050;&#25187;&#36164;&#28304;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="0E5DB4DE" w14:textId="0F907774">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24322;&#24120;&#21457;&#29983;&#21518;&#21363;&#24320;&#22987;&#26597;&#21333;&#65292;&#19981;&#20808;&#31561;&#28040;&#24687;&#12290;&#26032;&#32769;&#31995;&#32479;&#30340;&#8220;&#20817;&#25442;&#20013;&#8221;&#21644;&#8220;&#24453;&#25903;&#20184;&#8221;&#37117;&#35201;&#35206;&#30422;&#65292;&#20462;&#27491;&#29616;&#26377;&#26597;&#26080;&#21333;&#25110;&#37325;&#35797;&#29992;&#23613;&#21518;&#30452;&#25509;&#34917;&#20607;&#30340;&#20998;&#25903;&#12290;&#27839;&#29992;&#29616;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26377;&#26597;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#38388;&#38548;&#21644;&#27425;&#25968;&#65307;&#33258;&#21160;&#37325;&#35797;&#29992;&#23613;&#20173;&#26410;&#30693;&#65292;&#31435;&#21363;&#21578;&#35686;&#36716;&#20154;&#24037;&#65292;&#20445;&#30041;&#24453;&#30830;&#35748;&#24182;&#32487;&#32493;&#25509;&#25910;&#21518;&#32493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="6306126A" w14:textId="3A2D0E7E">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20219;&#21153;&#20013;&#26029;&#25110;&#28431;&#36305;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25353;&#26410;&#23436;&#25104;&#35746;&#21333;&#25509;&#32493;&#65307;&#27599;&#31508;&#21333;&#29420;&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;&#21069;&#37325;&#35835;&#24403;&#21069;&#32467;&#26524;&#65292;&#24050;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;&#37325;&#22797;&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2D094805" w14:textId="6535A09B">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+        <w:rPr/>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29616;&#37329;&#25903;&#20184;&#26399;&#38480;&#19981;&#22240;&#24453;&#30830;&#35748;&#32780;&#24310;&#38271;&#12290;&#25903;&#20184;&#21040;&#26399;&#12289;&#21462;&#28040;&#36890;&#30693;&#21644;&#36164;&#28304;&#24402;&#36824;&#20173;&#39035;&#26680;&#23545;&#23454;&#38469;&#35746;&#21333;&#32467;&#26524;&#65292;&#19981;&#33021;&#25226;&#26412;&#22320;&#21040;&#26399;&#24403;&#20316;&#20140;&#19996;&#35746;&#21333;&#24050;&#21462;&#28040;&#30340;&#35777;&#26126;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.3 &#25910;&#21040;&#25104;&#21151;&#28040;&#24687;&#21518;&#30340;&#22788;&#32622;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="45EA70A9" w14:textId="13D8FED1">
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20140;&#19996;&#35746;&#21333;&#24050;&#21019;&#24314;&#65292;&#19981;&#31561;&#20110;&#29616;&#37329;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24050;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25903;&#20184;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#20063;&#19981;&#31561;&#20110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20817;&#25442;&#12289;&#21457;&#36135;&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#23653;&#32422;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24050;&#23436;&#25104;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#27493;&#25104;&#21151;&#12289;&#25104;&#21151;&#28040;&#24687;&#21644;&#26597;&#21333;&#30830;&#35748;&#37319;&#29992;&#21516;&#19968;&#35268;&#21017;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:type="dxa" w:w="9706"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:color="auto" w:sz="4"/>
+          <w:left w:val="single" w:color="auto" w:sz="4"/>
+          <w:bottom w:val="single" w:color="auto" w:sz="4"/>
+          <w:right w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideH w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideV w:val="single" w:color="auto" w:sz="4"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:type="dxa" w:w="100"/>
+          <w:left w:type="dxa" w:w="130"/>
+          <w:bottom w:type="dxa" w:w="100"/>
+          <w:right w:type="dxa" w:w="130"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="3200"/>
+        <w:gridCol w:w="6506"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26412;&#22320;&#20817;&#25442;&#21333;&#24773;&#20917;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#22788;&#29702;&#32467;&#26524;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="03155910" w14:textId="5D6530C3">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23578;&#26410;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;&#35748;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25104;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26080;&#29616;&#37329;&#24453;&#25903;&#20184;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2F62A96E" w14:textId="604EBA1B">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#34917;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#40784;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35746;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20449;&#24687;&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;&#35748;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25552;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25104;&#21151;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;&#25509;&#32493;&#35813;&#21333;&#27491;&#24120;&#25552;&#21333;&#21518;&#30340;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#22788;&#29702;&#65307;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19981;&#20973;&#21019;&#24314;&#28040;&#24687;&#25552;&#21069;&#32622;&#20026;&#20817;&#25442;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23436;&#25104;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25110;&#24050;&#21457;&#36135;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3923591C" w14:textId="232A4961">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23578;&#26410;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;&#35748;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25104;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#29616;&#37329;&#23578;&#26410;&#25903;&#20184;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="1E231B79" w14:textId="5FCCE08A">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#34917;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#40784;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35746;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#21450;&#25903;&#20184;&#25152;&#38656;&#20449;&#24687;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25353;&#21407;&#26377;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24453;&#25903;&#20184;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35268;&#21017;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#22788;&#29702;&#65307;&#19981;&#33021;&#30452;&#25509;&#32622;&#20026;&#20817;&#25442;&#25104;&#21151;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="7B4A6C65" w14:textId="0C6A8B36">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24050;&#30830;&#35748;&#25104;&#21333;&#65292;&#22788;&#20110;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20817;&#25442;&#20013;&#12289;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24453;&#25903;&#20184;&#12289;&#20817;&#25442;&#25104;&#21151;&#25110;&#24050;&#21457;&#36135;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="35CCB863" w14:textId="174A8563">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19981;&#22238;&#36864;&#29366;&#24577;&#65307;&#20165;&#25509;&#32493;&#23578;&#26410;&#23436;&#25104;&#30340;&#26412;&#26041;&#22788;&#29702;&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#37325;&#22797;&#28040;&#24687;&#19981;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#37325;&#22797;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#29983;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25928;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="770130A3" w14:textId="0C8F01C4">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24050;&#22833;&#36133;&#12289;&#24050;&#22238;&#28378;&#12289;&#21462;&#28040;&#20013;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#12289;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24050;&#21462;&#28040;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;&#25110;&#23384;&#22312;&#20854;&#20182;&#29366;&#24577;&#20914;&#31361;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="320A12B4" w14:textId="2A2A669C">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20808;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26680;&#23545;&#20140;&#19996;&#35746;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#12289;&#25903;&#20184;&#21644;&#36164;&#28304;&#35760;&#24405;&#12290;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#23454;&#38469;&#24050;&#21462;&#28040;&#30340;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25353;&#21407;&#26377;&#21462;&#28040;&#35268;&#21017;&#25509;&#32493;&#65307;&#35746;&#21333;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20173;&#26377;&#25928;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#12289;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#24050;&#23653;&#32422;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25110;&#32467;&#26524;&#19981;&#28165;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30340;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#31435;&#21363;&#21578;&#35686;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#36716;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20154;&#24037;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;&#19981;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#33258;&#21160;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#32763;&#25104;&#25104;&#21151;&#12289;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20108;&#27425;&#25187;&#20998;&#25110;&#37325;&#24314;&#35746;&#21333;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4ABDFDE2" w14:textId="416D4D65">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26126;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#30830;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19981;&#23646;&#20110;&#26412;&#26041;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65292;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#25110;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#26080;&#27861;&#21487;&#38752;&#20851;&#32852;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="14D6CB0C" w14:textId="5C3306DE">
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#38750;&#26412;&#26041;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#19981;&#26356;&#26032;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#65307;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20854;&#20313;&#25353;2.1</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#20445;&#30041;</w:t>
+            </w:r>
+            <w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">&#35777;&#25454;&#24182;&#22788;&#29702;</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:pPr>
+        <w:spacing w:after="80"/>
+      </w:pPr>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4BA3E61F" w14:textId="264F3F14">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#19968;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35831;&#27714;&#30340;&#25104;&#21151;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19982;&#22833;&#36133;&#34917;&#20607;&#19981;&#33021;&#21516;&#26102;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29983;&#25928;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;&#25104;&#21151;&#35777;&#25454;&#20808;&#21040;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21518;&#21040;&#24322;&#24120;&#19981;&#24471;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35206;&#30422;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65307;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#37325;&#22797;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;&#24182;&#21457;&#30340;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#27493;&#36820;&#22238;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26597;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#34917;&#20607;&#22343;&#25353;&#24403;&#21069;&#32467;&#26524;&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="090F5BE3" w14:textId="22B3C0B6">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;&#30830;&#35748;&#21518;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25509;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#23578;&#26410;&#23436;&#25104;&#30340;&#35746;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#25903;&#20184;&#12289;&#26085;&#24535;&#12289;&#38480;&#36141;&#21644;&#29289;&#27969;&#35760;&#24405;&#22788;&#29702;&#65292;&#24050;&#23436;&#25104;&#27493;&#39588;&#19981;&#37325;&#20570;&#12290;&#34917;&#35760;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22833;&#36133;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20445;&#30041;&#37325;&#35797;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#33021;&#20165;&#22240;&#8220;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24050;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26377;&#35746;&#21333;&#21495;&#8221;&#23601;&#20572;&#27490;&#65292;&#20063;&#19981;&#33021;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#37325;&#26032;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25552;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;&#36864;&#20998;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="71075C22" w14:textId="22DFF7D1">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25903;&#20184;&#12289;&#21462;&#28040;&#12289;&#20986;&#24211;&#12289;&#23436;&#25104;&#36890;&#30693;&#20808;&#21040;&#26102;&#65292;&#20808;&#26680;&#23454;&#23454;&#38469;&#32467;&#26524;&#65292;&#20877;&#34917;&#40784;&#25104;&#21333;&#20449;&#24687;&#24182;&#25353;&#21407;&#26377;&#35268;&#21017;&#25512;&#36827;&#65307;&#19981;&#20026;&#20102;&#31561;&#24453;&#21019;&#24314;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#38459;&#22622;&#27491;&#24120;&#21518;&#32493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20063;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25226;&#29616;&#37329;&#26410;&#25903;&#20184;&#35823;&#21028;&#20026;&#20817;&#25442;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21151;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.4 &#29992;&#25143;&#19982;&#20154;&#24037;&#22788;&#32622;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="51338239" w14:textId="7D58F0E8">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22797;&#29992;&#29616;&#26377;&#20817;&#25442;&#35760;&#24405;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19982;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35814;&#24773;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#19981;&#22686;&#21152;&#39029;&#38754;&#25110;&#20837;&#21475;&#12290;&#26410;&#30830;&#35748;&#26102;&#20445;&#25345;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;&#20013;&#30340;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20307;&#39564;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25253;&#21578;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30830;&#23450;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22833;&#36133;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#24050;&#36864;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31215;&#20998;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24050;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#23436;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="78A6327B" w14:textId="63E3106D">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21578;&#35686;&#38468;&#20817;&#25442;&#21333;&#21495;&#12289;&#35831;&#27714;&#26631;&#35782;&#12289;&#24050;&#30693;&#20140;&#19996;&#35746;&#21333;&#21495;&#12289;&#24403;&#21069;&#29366;&#24577;&#21450;&#24050;&#25187;/&#24050;&#36864;&#35760;&#24405;&#12290;&#36816;&#33829;&#25110;&#23458;&#26381;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26680;&#23545;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;&#21333;&#12289;&#25903;&#20184;&#12289;&#23653;&#32422;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19982;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#31215;&#20998;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35777;&#25454;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30740;&#21457;&#25215;&#25509;&#38169;&#24577;&#20462;&#22797;&#21644;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#37325;&#35797;&#65307;&#22788;&#32622;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32467;&#26524;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24517;&#39035;&#22238;&#35760;&#12290;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29616;&#37329;&#36864;&#27454;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20140;&#19996;&#35746;&#21333;&#21462;&#28040;&#21644;&#29289;&#27969;&#38382;&#39064;&#30001;&#30456;&#24212;&#19994;&#21153;&#26041;&#25215;&#25509;&#65292;&#26412;&#26399;&#19981;&#26032;&#22686;&#33258;&#21160;&#20108;&#27425;&#25187;&#20998;&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21462;&#28040;&#20140;&#19996;&#35746;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#33021;&#21147;&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="66EE30FC" w14:textId="54B411C0">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21382;&#21490;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#33021;&#21487;&#38752;&#20851;&#32852;&#30340;&#65292;&#37319;&#29992;&#21516;&#19968;&#35268;&#21017;&#65307;&#19981;&#33021;&#20851;&#32852;&#30340;&#36880;&#21333;&#26680;&#23545;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;&#25209;&#37327;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32763;&#29366;&#24577;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#37325;&#25552;&#25110;&#37325;&#25187;&#12290;&#19981;&#25913;&#20234;&#34276;&#31561;&#29420;&#31435;&#20817;&#25442;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21450;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24211;&#23384;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">3. &#39564;&#25910;&#26631;&#20934;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="1E46D200" w14:textId="7974FA0C">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#19968;&#29992;&#25143;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20004;&#31508;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#21830;&#21697;&#20817;&#25442;&#65292;&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26089;&#21040;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20081;&#24207;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;&#37325;&#22797;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21040;&#36798;&#65292;&#20173;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25353;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21508;&#33258;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35831;&#27714;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20851;&#32852;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65307;&#20449;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36275;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;&#21333;&#21495;&#20914;&#31361;&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20018;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#19981;&#20002;&#22833;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="35F8ECC3" w14:textId="24E15381">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25552;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21069;&#26126;&#30830;&#22833;&#36133;&#20173;&#27491;&#24120;&#34917;&#20607;&#65307;&#25552;&#21333;&#21518;&#36229;&#26102;&#12289;&#38750;&#36229;&#26102;&#36890;&#20449;&#24322;&#24120;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#26597;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26080;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#26597;&#35810;&#22833;&#36133;&#21450;&#37325;&#35797;&#29992;&#23613;&#22343;&#19981;&#35823;&#36864;&#36164;&#28304;&#12290;&#20004;&#31867;&#31561;&#24453;&#29366;&#24577;&#22343;&#26597;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#37325;&#35797;&#29992;&#23613;&#33021;&#36827;&#20837;&#20154;&#24037;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20013;&#26029;&#21518;&#21487;&#25509;&#32493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="33A51382" w14:textId="08CF6DFC">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20998;&#21035;&#39564;&#35777;&#38646;&#29616;&#37329;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21644;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29616;&#37329;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26410;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25903;&#20184;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;&#65306;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21482;&#30830;&#35748;&#23454;&#38469;&#25104;&#21333;&#24182;&#25509;&#32493;&#27491;&#24120;&#22788;&#29702;&#65292;&#19981;&#25552;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21069;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#23436;&#25104;&#20817;&#25442;&#12289;&#25903;&#20184;&#25110;&#21457;&#36135;&#65307;&#21516;&#27493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25104;&#21151;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20173;&#26080;&#38656;&#31561;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24453;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="306AE695" w14:textId="222DEC31">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19982;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21516;&#27493;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#26597;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#34917;&#20607;&#24182;&#21457;&#65292;&#20197;&#21450;&#25104;&#21333;&#21518;&#34917;&#35760;&#22833;&#36133;&#20877;&#37325;&#35797;&#65292;&#22343;&#19981;&#37325;&#22797;&#25552;&#21333;&#12289;&#25187;&#36864;&#36164;&#28304;&#25110;&#36951;&#28431;&#21097;&#20313;&#22788;&#29702;&#65307;&#21518;&#21040;&#24322;&#24120;&#19981;&#35206;&#30422;&#24050;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32467;&#26524;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="668FC029" w14:textId="5D5AC10C">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#39564;&#35777;&#24050;&#22238;&#28378;&#21518;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36831;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21040;&#25104;&#21151;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25903;&#20184;&#21040;&#26399;&#19982;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21462;&#28040;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20132;&#38169;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20986;&#24211;&#25110;&#23436;&#25104;&#36890;&#30693;&#20808;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21040;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65306;&#25353;&#23454;&#38469;&#35777;&#25454;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20914;&#31361;&#21487;&#21578;&#35686;&#12289;&#26680;&#23545;&#24182;&#22238;&#35760;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#19981;&#38745;&#40664;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24573;&#30053;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24378;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#34892;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22238;&#36864;&#29366;&#24577;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">4. &#32852;&#35843;&#19982;&#19978;&#32447;&#20107;&#39033;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3C828AEE" w14:textId="48123627">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28040;&#24687;&#25552;&#20379;&#26041;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#33853;&#23454;&#30495;&#23454;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21457;&#36865;&#26102;&#26426;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35831;&#27714;&#26631;&#35782;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#23545;&#24212;&#20851;&#31995;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26469;&#28304;&#19982;&#23436;&#25972;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;&#21333;&#21495;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30340;&#21462;&#24471;&#26041;&#24335;&#65292;&#20197;&#21450;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25480;&#26435;&#12289;&#21487;&#20449;&#24615;&#26657;&#39564;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24310;&#36831;&#12289;&#37325;&#22797;&#25237;&#36882;&#21644;&#34917;&#21457;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32422;&#23450;&#65307;&#19981;&#22871;&#29992;&#23578;&#26410;&#19978;&#32447;&#30340;&#22833;&#36133;&#28040;&#24687;&#23383;&#27573;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="54B49BCB" w14:textId="26D424DE">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20135;&#30740;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26680;&#23545;&#21738;&#20123;&#36820;&#22238;&#25110;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26597;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35810;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32467;&#26524;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30830;&#23454;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35777;&#26126;&#26368;&#32456;&#22833;&#36133;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#65292;&#24182;&#39564;&#35777;&#26032;&#32769;&#31995;&#32479;&#30340;&#21516;&#27493;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26597;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#34917;&#20607;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21450;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#35746;&#21333;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36890;&#30693;&#37117;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#36981;&#23432;&#26412;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26399;&#35268;&#21017;&#65307;&#26410;&#26680;&#23454;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#30340;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22833;&#36133;&#32467;&#26524;&#25353;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#24453;&#30830;&#35748;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#22788;&#29702;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3324D205" w14:textId="1EA6E0BE">
+      <w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19978;&#32447;&#21069;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#39564;&#35777;&#28040;&#24687;&#28040;&#36153;&#21644;&#26597;&#21333;&#19981;&#20250;&#25380;&#21344;&#29616;&#26377;&#22788;&#29702;&#33021;&#21147;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#33853;&#23454;&#24322;&#24120;&#21578;&#35686;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25509;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#25910;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#20154;&#12289;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#29616;&#26377;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#26680;&#23545;&#20837;&#21475;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12289;&#20462;&#22797;&#26435;&#38480;&#19982;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#32467;&#26524;&#22238;&#35760;&#26041;&#24335;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#28436;&#32451;&#19968;&#31508;&#20914;&#31361;&#21333;&#23436;&#25972;&#22788;&#32622;&#12290;&#19978;&#36848;&#20381;&#36182;&#26410;&#33853;&#23454;&#65292;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#19981;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#21551;&#29992;&#26412;&#26399;&#25913;&#36896;</w:t>
+      </w:r>
+      <w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">&#12290;</w:t>
+      </w:r>
+    </w:p>
+    <w:sectPr>
+      <w:footerReference w:type="default" r:id="rId6"/>
+      <w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>
+      <w:pgMar w:top="1100" w:right="1100" w:bottom="1100" w:left="1100" w:header="708" w:footer="708" w:gutter="0"/>
+      <w:pgNumType/>
+      <w:docGrid w:linePitch="360"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

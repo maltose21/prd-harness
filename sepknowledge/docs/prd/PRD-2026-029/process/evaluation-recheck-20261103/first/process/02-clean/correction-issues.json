@@ -1,0 +1,52 @@
+{
+  "counting_rule": "一条真人消息算一轮；同轮问题点另列，问题点不是独立回合或计分事件。",
+  "correction_round_count": 3,
+  "issue_count": 9,
+  "issues": [
+    {
+      "id": "P01",
+      "source_line": 1001,
+      "title": "调用场景未讲清"
+    },
+    {
+      "id": "P02",
+      "source_line": 1139,
+      "title": "必填配置却假设已开启未填写"
+    },
+    {
+      "id": "P03",
+      "source_line": 1139,
+      "title": "据假异常新增整次查询失败"
+    },
+    {
+      "id": "P04",
+      "source_line": 1271,
+      "title": "未核实的商户查询条件"
+    },
+    {
+      "id": "P05",
+      "source_line": 1271,
+      "title": "自行扩写商品编号合并规则"
+    },
+    {
+      "id": "P06",
+      "source_line": 1271,
+      "title": "全量、分页和全部入口等泛化承诺"
+    },
+    {
+      "id": "P07",
+      "source_line": 1271,
+      "title": "六个人群包及数量边界验收"
+    },
+    {
+      "id": "P08",
+      "source_line": 1271,
+      "title": "文案长度等既有校验被写成本期验收"
+    },
+    {
+      "id": "P09",
+      "source_line": 1271,
+      "title": "shop配置、开通和兑换流程越界验收"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "prd-process-analyzer/rework-trace/v2",
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035",
+  "versions": [
+    {
+      "stage": "extract",
+      "file": "v1.md",
+      "lines": 83,
+      "relative_path": "extract/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "extract/v1.md"
+    },
+    {
+      "stage": "extract",
+      "file": "v2.md",
+      "lines": 83,
+      "relative_path": "extract/v2.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "extract/v2.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v1.md",
+      "lines": 336,
+      "relative_path": "draft/v1.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v1.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v2.md",
+      "lines": 115,
+      "relative_path": "draft/v2.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v2.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v3.md",
+      "lines": 222,
+      "relative_path": "draft/v3.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v3.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v4.md",
+      "lines": 262,
+      "relative_path": "draft/v4.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v4.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v5.md",
+      "lines": 311,
+      "relative_path": "draft/v5.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v5.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v6.md",
+      "lines": 363,
+      "relative_path": "draft/v6.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v6.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v7.md",
+      "lines": 392,
+      "relative_path": "draft/v7.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v7.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v8.md",
+      "lines": 400,
+      "relative_path": "draft/v8.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v8.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v9.md",
+      "lines": 461,
+      "relative_path": "draft/v9.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v9.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v10.md",
+      "lines": 455,
+      "relative_path": "draft/v10.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v10.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v11.md",
+      "lines": 461,
+      "relative_path": "draft/v11.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v11.md"
+    },
+    {
+      "stage": "draft",
+      "file": "v12.md",
+      "lines": 481,
+      "relative_path": "draft/v12.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "draft/v12.md"
+    },
+    {
+      "stage": "deliver",
+      "file": "final.md",
+      "lines": 340,
+      "relative_path": "deliver/final.md",
+      "in_dialogue": true,
+      "dialogue_status": "mentioned",
+      "matched_hint": "deliver/final.md"
+    }
+  ],
+  "gaps": [],
+  "scan_provided": true,
+  "note": "仅清点阶段目录中可识别的Markdown版本;其他布局须人工补清单。in_dialogue只表示文件名在线索中被明确提及,不证明写入、纠错或返工;未匹配/歧义/无扫描数据均须复核原始对话。"
+}

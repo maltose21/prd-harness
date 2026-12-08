@@ -1,0 +1,31 @@
+origin/release:fin-pointmall-client/fin-pointmall-api/src/main/java/com/jd/fin/pointmall/client/exchangelog/api/ExchangeOrderLogQueryApi.java:25:     * 3. 根据两个条件组合查询：同时传入exchangeOrderId和userPin参数
+origin/release:fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/impl/ExchangeOrderLogServiceImpl.java:53:     * 3. 根据两个条件组合查询
+origin/release:fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/rights/handler/impl/ERPOrderHandlerImpl.java:377:        result.setOrderSubOrder(activityBo.getOrderSubType());
+origin/release:fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/statuscause/parser/JdErpOrderStatusCauseParser.java:21: * JdMainOrderStatusCauseBuild
+origin/release:fin-pointmall-domain/src/test/java/com/jd/fin/pointmall/domain/exchange/checkhandler/impl/ResetCycleGeneratorTest.java:99:        void parseInvalidComboThrows() {
+origin/release:fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/rights/erp/dataobject/SubmitPassOrderParam.java:36:    private String orderSubOrder;
+origin/release:fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/rights/erp/dataobject/SubmitPassOrderParam.java:130:        result.setOrderSubOrder(param.getOrderSubOrder());
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:27:import com.jd.trade2.base.export.relation.BundleRelation;
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:244:        BundleRelation bundle = new BundleRelation();
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:250:        relation.putBundleToBasket(basket, bundle);
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:265:        AbstractShoppingItemParam shoppingItemParam = addShoppingListParam(domainCollectionParams, relation, bundle);
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:425:    private AbstractShoppingItemParam addShoppingListParam(List<DomainCollectionParam> domainCollectionParams, Relation relation, BundleRelation bundle) {
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:429:        // 清单类型，1:单品；13:赠品；4：虚拟组套虚品
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:432:        relation.putShoppingItemToBundle(bundle, shoppingItemParam);
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:571:        String orderSubOrder = param.getOrderSubOrder();
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:576:        String orderSubType = param.getOrderSubOrder();
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:635:        if (StringUtils.isBlank(orderSubOrder)) {
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:636:            orderSubOrder = OrderSubTypeEnum.getCodeByStoreType(storeType);
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:638:        freightItemParam.setFreightType(freightTypeMap.get(orderSubOrder));
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java:867:        // 设置促销类型：1:单品促销；4:赠品促销；6:一般套装促销；10:总价促销
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/sep/dataobject/Category.java:32:    private Long parentId;
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/sep/dataobject/Category.java:102:    public Long getParentId() {
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/sep/dataobject/Category.java:103:        return parentId;
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/sep/dataobject/Category.java:106:    public void setParentId(Long parentId) {
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/sep/dataobject/Category.java:107:        this.parentId = parentId;
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/third/impl/UserActionExportGatewayImpl.java:22:import com.jd.trade2.base.export.relation.BundleRelation;
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/third/impl/UserActionExportGatewayImpl.java:190:        BundleRelation newBundle = new BundleRelation("BundleRelation_1011336256378339328");
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/third/impl/UserActionExportGatewayImpl.java:191:        relation.putBundleToBasket(basket, newBundle);
+origin/release:fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/third/impl/UserActionExportGatewayImpl.java:193:        relation.putShoppingItemToBundle(newBundle.obtainUUID(), abstractShoppingItemParam.obtainUUID());
+origin/release:fin-pointmall-web/src/main/java/com/jd/fin/pointmall/web/controller/ExchangeOrderLogController.java:26: * 4. 支持同时根据两个条件进行组合查询
+origin/release:fin-pointmall-web/src/main/java/com/jd/fin/pointmall/web/controller/ExchangeOrderLogController.java:47:     * 3. 根据两个条件组合查询：同时传入exchangeOrderId和userPin参数

@@ -1,0 +1,9 @@
+prd_id: PRD-2026-003
+title: 商家发豆计划支持追加（对激励中台开放追加能力）
+status: delivered
+created: 2026-07-10
+domain: POP商家京豆/发放计划
+app: pop-bean
+requirement_type: 消费写类 + 中台接入 overlay
+sources_count: 1
+last_updated: 2026-07-13

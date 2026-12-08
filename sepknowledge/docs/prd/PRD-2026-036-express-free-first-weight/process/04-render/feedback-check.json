@@ -1,0 +1,9 @@
+{
+  "status": "local_finalized",
+  "schema": "prd-process-analyzer/feedback-check/v2",
+  "mode": "process",
+  "md_sha256": "b0add1723384aa3663d760055ca5f224eb065d78efc9d0316bf58f1bd5ec4d02",
+  "html_sha256": "2bd9b49bdebba2769be1c580604c685292f38b513b690023c9a9d3c7f62ad059",
+  "handoff_sha256": {},
+  "limits": "校验结构/引用/状态及渲染一致性；不证明语义、完整过程检查或远程上报已完成"
+}

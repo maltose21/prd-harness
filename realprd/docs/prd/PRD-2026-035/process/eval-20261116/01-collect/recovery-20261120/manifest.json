@@ -1,0 +1,303 @@
+{
+  "schema": "prd-process-analyzer/source-recovery/v1",
+  "scope": "原报告冻结生成范围；只按父Agent/Task工具结果中的agentId找子日志，排除复盘自身",
+  "sources": [
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "role": "main",
+      "from_line": 1,
+      "until_line": 2627,
+      "sha256": "db98d4cb9a9837b69b82c2d45eae6fae07a2fc0324a55cf610716c7b7183d8e2"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-adc806ade9234ba56.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-adc806ade9234ba56.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 120,
+      "sha256": "a8337e2e47171d81e6ccb17d96679cea2187f9ff147224e5b64ee5efc25a2311",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "call_poIvxtnwxY23Co8JVCU1NNa0",
+      "parent_result_line": 55,
+      "agent_id": "adc806ade9234ba56"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-a3c99f8f361773578.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-a3c99f8f361773578.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 87,
+      "sha256": "183bce2a65603b4fa910114b8e13a13457e8c59942708e6d3d1b7d36520fe378",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "call_pc7Cm9nYhCkwMOG0ONHKKWD6",
+      "parent_result_line": 65,
+      "agent_id": "a3c99f8f361773578"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-af21560331ee2e391.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-af21560331ee2e391.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 226,
+      "sha256": "327914174d66fb2aa6bc4b1dcc5dfaee067acd88eb29bdc36d577a7374a5612a",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "call_dcA4FCAXgHFLwlC8798xMatD",
+      "parent_result_line": 177,
+      "agent_id": "af21560331ee2e391"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-af2cce84ed0e71ab8.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-af2cce84ed0e71ab8.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 74,
+      "sha256": "2c9a2c1d1e5f0f780b2c629bc5383d0adf1c16c245ee32489cb71aecaa892925",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "call_qAsDxayLwldAWUpTAe9T5KQB",
+      "parent_result_line": 191,
+      "agent_id": "af2cce84ed0e71ab8"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-a3c2f65aaa1a8bcb6.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-a3c2f65aaa1a8bcb6.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 242,
+      "sha256": "62da8e8eafe68ab658d8194b79337c7ce19af5ea481c527e44b33f94835b4a47",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "call_ISuQfkMmeV3bk8CUHfnfHYwc",
+      "parent_result_line": 194,
+      "agent_id": "a3c2f65aaa1a8bcb6"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-a4b13844154cf9735.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-a4b13844154cf9735.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 68,
+      "sha256": "d57a73548dd149a52d4b41be6974968e13a27201640ff52049651a1e44e31794",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "call_RLpRjNQpCJ1OwgWXVQ3cpbHx",
+      "parent_result_line": 252,
+      "agent_id": "a4b13844154cf9735"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-acfcfccab30eaaa1e.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-acfcfccab30eaaa1e.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 119,
+      "sha256": "1cd2fe0e65c7f7bed5a65f6fb27f9bd76b8ec671ce83dad738ca38baedbeaa55",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_01JDvGXAsn6xfNpzmYtemhhx",
+      "parent_result_line": 831,
+      "agent_id": "acfcfccab30eaaa1e"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-acf9ca524b7b44dde.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-acf9ca524b7b44dde.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 115,
+      "sha256": "6af49fc393258fa2edca4b478bf9a360e7601400606f630c81d0855189d1213f",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_0139GQb1esNDg4oKMmVYPgw9",
+      "parent_result_line": 949,
+      "agent_id": "acf9ca524b7b44dde"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-aff8d2b3133823e18.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-aff8d2b3133823e18.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 141,
+      "sha256": "1726c9ef3bf798d02e5f4f9448943215e89b3b15ff85103934713de9f18a1dfd",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_01QoX31PpsWn7d8by7qmZASn",
+      "parent_result_line": 1033,
+      "agent_id": "aff8d2b3133823e18"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-a38e0191cea6eec09.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-a38e0191cea6eec09.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 61,
+      "sha256": "86debe7ea8b3ab91db5c01a65922156ca4892d4ba4ae676dd0afbbbd0cfda2c3",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_01KYhtNxAqXFC4idKVsnJBmZ",
+      "parent_result_line": 1129,
+      "agent_id": "a38e0191cea6eec09"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-a7c2071bbe206e919.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-a7c2071bbe206e919.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 108,
+      "sha256": "f6372d98d5f12c777bb1ce43afbac608271fea0a730568b33238d204a7e04b6c",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_01B4qZcUpFNrZTrLwyx7mFaw",
+      "parent_result_line": 1368,
+      "agent_id": "a7c2071bbe206e919"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-ac40006266c22a5cf.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-ac40006266c22a5cf.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 85,
+      "sha256": "80b66b70da4f2f8dd980ef21b0d5d55eae436516865bdeb476bc8c215ec8b642",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_017jMVqdQ5NYdE9LytdWjnJC",
+      "parent_result_line": 1495,
+      "agent_id": "ac40006266c22a5cf"
+    },
+    {
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/agent-a761195ceb5bb0696.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/5903fab2-2b2b-4e70-b908-b12988d2a67b/subagents/agent-a761195ceb5bb0696.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 86,
+      "sha256": "6ba21a2f8074d97be1c41e1b7bdb29b7c04ef8913d8c4a9e44e977f2c69bcac3",
+      "parent_source": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "parent_tool_id": "toolu_01N8gnEehkB6WwCmr7fenNY6",
+      "parent_result_line": 1710,
+      "agent_id": "a761195ceb5bb0696"
+    }
+  ],
+  "spawn_events": [
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "call_poIvxtnwxY23Co8JVCU1NNa0",
+      "call_line": 51,
+      "name": "定位RealPRD与现状证据",
+      "result_line": 55,
+      "agent_ids": [
+        "adc806ade9234ba56"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "call_pc7Cm9nYhCkwMOG0ONHKKWD6",
+      "call_line": 64,
+      "name": "慧记检索与逐轮结论对账",
+      "result_line": 65,
+      "agent_ids": [
+        "a3c99f8f361773578"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "call_dcA4FCAXgHFLwlC8798xMatD",
+      "call_line": 175,
+      "name": "执行RealPRD提取与方案审核",
+      "result_line": 177,
+      "agent_ids": [
+        "af21560331ee2e391"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "call_qAsDxayLwldAWUpTAe9T5KQB",
+      "call_line": 189,
+      "name": "独立审核BRD逻辑与版本冲突",
+      "result_line": 191,
+      "agent_ids": [
+        "af2cce84ed0e71ab8"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "call_ISuQfkMmeV3bk8CUHfnfHYwc",
+      "call_line": 190,
+      "name": "独立核验卡查询现状与真实缺口",
+      "result_line": 194,
+      "agent_ids": [
+        "a3c2f65aaa1a8bcb6"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "call_RLpRjNQpCJ1OwgWXVQ3cpbHx",
+      "call_line": 251,
+      "name": "独立逻辑闸恢复执行",
+      "result_line": 252,
+      "agent_ids": [
+        "a4b13844154cf9735"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_01JDvGXAsn6xfNpzmYtemhhx",
+      "call_line": 830,
+      "name": "独立审查卡中台子PRD草稿",
+      "result_line": 831,
+      "agent_ids": [
+        "acfcfccab30eaaa1e"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_0139GQb1esNDg4oKMmVYPgw9",
+      "call_line": 948,
+      "name": "复验修订稿与交付版",
+      "result_line": 949,
+      "agent_ids": [
+        "acf9ca524b7b44dde"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_01QoX31PpsWn7d8by7qmZASn",
+      "call_line": 1032,
+      "name": "复验v4与交付版",
+      "result_line": 1033,
+      "agent_ids": [
+        "aff8d2b3133823e18"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_01KYhtNxAqXFC4idKVsnJBmZ",
+      "call_line": 1128,
+      "name": "第四轮复验收口",
+      "result_line": 1129,
+      "agent_ids": [
+        "a38e0191cea6eec09"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_01B4qZcUpFNrZTrLwyx7mFaw",
+      "call_line": 1367,
+      "name": "独立复验 v5 重排稿",
+      "result_line": 1368,
+      "agent_ids": [
+        "a7c2071bbe206e919"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_017jMVqdQ5NYdE9LytdWjnJC",
+      "call_line": 1494,
+      "name": "独立复验 v5（分段落盘）",
+      "result_line": 1495,
+      "agent_ids": [
+        "ac40006266c22a5cf"
+      ]
+    },
+    {
+      "parent": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/01-collect/recovery-20261120/5903fab2-2b2b-4e70-b908-b12988d2a67b.jsonl",
+      "tool_id": "toolu_01N8gnEehkB6WwCmr7fenNY6",
+      "call_line": 1709,
+      "name": "复验 v6 自包含稿",
+      "result_line": 1710,
+      "agent_ids": [
+        "a761195ceb5bb0696"
+      ]
+    }
+  ],
+  "gaps": []
+}

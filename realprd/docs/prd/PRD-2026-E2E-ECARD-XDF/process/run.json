@@ -1,0 +1,42 @@
+{
+  "run": "cc033491-67a6-40f8-a896-1dae98897031",
+  "contract": 2,
+  "fact_policy": 2,
+  "intake_schema": 2,
+  "round_answers": [],
+  "attachments": {},
+  "started": "2026-12-03T05:59:26.238613+00:00",
+  "input": "bca033c108d8d0c1a257e0d440da9aa7b0994e6012ffb845d359943bb19d89ce",
+  "reviews": [
+    {
+      "at": "2026-12-03T13:31:37.552392+00:00",
+      "host": "claude",
+      "target": "da06b39309c18833424d7f80c9beca5bb4bf987cf641d25aa4256749ce8d7f12",
+      "draft": "v1.md",
+      "epoch": [],
+      "status": "failed",
+      "followup": true,
+      "review_rules": 1,
+      "request_sha256": "bd2b5876f93cafcf2f73edbda4a06960218624c3ecc70dc672934980ea57c3cd",
+      "reviewer_sha256": "dfe878c4f41527818cfb2535436ff29f4b594f6263d563c21903d6f9c27773c7",
+      "error": "Command '['claude', '-p', '--tools', 'Read,Grep,Glob', '--permission-mode', 'dontAsk', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json']' timed out after 300 seconds",
+      "finished": "2026-12-03T13:36:37.580473+00:00"
+    },
+    {
+      "at": "2026-12-03T13:37:17.957153+00:00",
+      "host": "claude",
+      "target": "da06b39309c18833424d7f80c9beca5bb4bf987cf641d25aa4256749ce8d7f12",
+      "draft": "v1.md",
+      "epoch": [],
+      "status": "failed",
+      "followup": true,
+      "review_rules": 1,
+      "request_sha256": "bd2b5876f93cafcf2f73edbda4a06960218624c3ecc70dc672934980ea57c3cd",
+      "reviewer_sha256": "dfe878c4f41527818cfb2535436ff29f4b594f6263d563c21903d6f9c27773c7",
+      "error": "Command '['claude', '-p', '--tools', 'Read,Grep,Glob', '--permission-mode', 'dontAsk', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json']' timed out after 300 seconds",
+      "finished": "2026-12-03T13:42:18.025894+00:00"
+    }
+  ],
+  "writer_session": null,
+  "checkpointed": true
+}

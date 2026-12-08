@@ -1,0 +1,18 @@
+{
+  "prd_dir": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036",
+  "run_dir": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-036/process/rerun-kit-1.10.0-2026-11-06",
+  "archive": "/Users/cuizhaoming1/Desktop/prd-process-analyzer-kit-1.10.0-2026-11-04.zip",
+  "archive_sha256": "7b7dcea080c46d19666a59c40b4d94bb2465368f82c85a35cb01bf9cba4d1920",
+  "script_dir": "/Users/cuizhaoming1/Library/Application Support/Relay/Electron/resources/SKILLs/prd-process-analyzer/scripts",
+  "archive_files_matched": 49,
+  "selfcheck_tests": 257,
+  "selfcheck_passed": true,
+  "reinstalled": false,
+  "assessment_scope": "重跑同次生成尝试的过程分析，不重新生成业务PRD，不覆盖旧评估",
+  "date": "2026-11-06",
+  "publication_authorized": true,
+  "until_line": 1503,
+  "raw_source": "/Users/cuizhaoming1/.zero/sessions/2026.10.27/4c64daa9-07ed-4b1b-8be6-965aa6528448.jsonl",
+  "raw_source_sha256": "75694aa6d34ba726a5830abd87041e75d234999e7d313cd5fb437d441d6d9336",
+  "excluded_first_eval_line": 1504
+}

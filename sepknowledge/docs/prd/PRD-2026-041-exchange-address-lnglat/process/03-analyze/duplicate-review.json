@@ -1,0 +1,51 @@
+{
+  "schema": "prd-evaluation/duplicate-review/v1",
+  "process_sha256": "4ee4c006f00eefd145b6e4415c841d87270b3687959c3c8bd1554cc454fd3727",
+  "changepoints_sha256": "6dc6f35a068aedbfe5f503e73fb7c5119b9e65a25330b9435a44125a29637f01",
+  "groups": [
+    {
+      "repair_group": "CP3",
+      "member_ids": [
+        "CP3"
+      ],
+      "disposition": "no_process_counterpart",
+      "reason": "CP3（拦截改对）是用户 L1384 主动方案变更（照常下单→拦截报错），过程侧无对应扣分；方案变更在对话分桶记为 other，非纠错/漏问",
+      "process_ids": [],
+      "evidence_refs": [
+        "changepoint:E-V1-FALLBACK",
+        "changepoint:E-V4-BLOCK"
+      ]
+    },
+    {
+      "repair_group": "CP4",
+      "member_ids": [
+        "CP4"
+      ],
+      "disposition": "distinct",
+      "reason": "CP4（店铺-skuid 配置收窄）是用户 L1384 主动提出的配置化范围控制（方案变更）；J2 是 AI 漏 R051「仅快递配送需要地址」边界（知识库已有未接住）。两者根因不同，分别计价",
+      "process_ids": [
+        "J2"
+      ],
+      "evidence_refs": [
+        "process:E2",
+        "changepoint:E-V4-SCOPE"
+      ]
+    }
+  ],
+  "separate_process": [
+    {
+      "process_id": "J1",
+      "reason": "域归属判错（京豆→积分商城）是独立的过程错误，与任何产物 fixed_later 修复费不同因",
+      "evidence_refs": [
+        "process:E1"
+      ]
+    },
+    {
+      "process_id": "J3",
+      "reason": "评审子进程超时是环境故障，非 AI 可控，与产物修复费无同因关系",
+      "evidence_refs": [
+        "process:E2"
+      ]
+    }
+  ]
+}

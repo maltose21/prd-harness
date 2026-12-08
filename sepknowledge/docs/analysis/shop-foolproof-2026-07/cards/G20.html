@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 黑名单管理（G20 批量拉黑零确认）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .hot.ok { border-color:#00b578; background:rgba(0,181,120,.06); box-shadow:0 0 0 4px rgba(0,181,120,.1); }
+  .hot.ok .tag { background:#00b578; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+  .mock-cta.danger { background:#f56c6c; }
+  .mock-cta.ok { background:#00b578; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G20</span>
+    <h1>黑名单管理 — 批量拉黑（冻权限）零确认，移出黑名单反而有确认</h1>
+    <span class="route">积分系统管理/黑名单 · blackListManage/index.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：操作语义示意（纯 CSS，非整页真图）— 防护方向做反的对照 -->
+    <div class="proto">
+      <div class="proto-label">页面原型（操作示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 黑名单管理·工具栏 操作示意，非整页真图 · 聚焦「批量拉黑 vs 批量移出」防护方向</span>
+        <div class="mock-title">黑名单管理 · 批量操作</div>
+        <div class="mock-fld">
+          <label>危害大：pin 上传批量拉黑（冻结兑换/获取权限）</label>
+          <input class="fld bad" value="blacklist_pins.xlsx（含 1200 个 pin）" readonly>
+          <span class="mock-cta danger">pin上传 → 直接拉黑</span>
+          <div class="mock-hint">← 上传成功即冻结全部权限，零 $confirm，不回显"这批要拉黑多少人"</div>
+        </div>
+        <div class="mock-fld">
+          <label>危害小：批量移出黑名单（给用户解冻）</label>
+          <span class="mock-cta ok">批量移出</span>
+          <div class="mock-hint" style="color:#00875a;">← 反而弹了 $confirm("确定移出黑名单？")——防护装反：解冻要确认，冻结却一步到位</div>
+        </div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述（防护方向做反）</h2>
+        <p><strong>加黑（危害大）零确认：</strong>点"pin上传"选 Excel → <code>confirm()</code> 直接调 <code>batchAddBlacklist</code>，上传成功即冻结名单内所有用户的兑换/获取权限，<strong>中间没有任何 <code>$confirm</code>，也不显示这批要拉黑多少人</strong>。<span class="loc">blackListManage/index.vue:274-296</span></p>
+        <ul>
+          <li><strong>移出（危害小）反而有确认：</strong><code>batchRemove</code> 却弹了 <code>$confirm('确定移出黑名单？')</code>。<span class="loc">blackListManage/index.vue:312</span></li>
+        </ul>
+        <p style="margin-top:8px;">防护装反了：<strong>"给用户解冻"要点确认，"批量冻结用户"却一步到位</strong>。加黑是限制权限的高危动作，且走 Excel 批量，一次可能上千 pin。</p>
+        <span class="impact">传错一份 Excel（含正常用户 pin）→ 无提示无回显直接冻结上千人权限，事后只能一个个移出</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>把二次确认<strong>补到危害更大的"加黑"这一侧</strong>，并回显影响条数（解析 Excel 行数）。移出侧已有确认可保留。</p>
+        <div class="fix-box">
+          <div class="std">✓ 加黑前补确认 + 回显条数（对齐移出侧已有写法）</div>
+<pre><span class="c">// confirm()：上传前先确认，回显这批要拉黑多少人 --&gt;</span>
+this.$confirm(
+  `即将拉黑名单内 ${rowCount} 个用户，将冻结其兑换/获取权限，确认？`,
+  '批量拉黑确认',
+  { confirmButtonText:<span class="v">'确认拉黑'</span>, cancelButtonText:<span class="v">'取消'</span>,
+    <span class="k">type</span>:<span class="v">'warning'</span> }
+).then(() =&gt; {
+  this.$_apiService.batchAddBlacklist(formData)  <span class="c">// 原逻辑</span>
+})</pre>
+        </div>
+        <p style="margin-top:12px;">关键：① 危险度高的动作至少要有 <code>$confirm</code>；② Excel 批量务必<strong>回显条数</strong>，让人确认"是不是传错了名单"；③ 别让"解冻"比"冻结"还难。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

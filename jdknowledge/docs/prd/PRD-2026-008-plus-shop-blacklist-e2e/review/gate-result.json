@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "context": {
+    "schema_version": 1,
+    "prd_id": "PRD-2026-008-plus-shop-blacklist-e2e",
+    "phase": "review",
+    "requested_engine": "claude-self",
+    "selected_engine": "claude-self",
+    "artifact": {
+      "path": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/review/v2.md",
+      "exists": true,
+      "size": 13067,
+      "sha256": "5a9a62a0f8eefdb3aceb2c82ea676fad7a8d3c1fd8fdf63c7decdc654ae7d855"
+    },
+    "answers": [
+      {
+        "path": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/review/answers.md",
+        "exists": true,
+        "size": 551,
+        "sha256": "61c89af34dca5d7eedd927d280e2f1f00741aa3eb769cc31f8fbd4eb2d1fffc2"
+      }
+    ],
+    "prompt_sha256": "1d3d369e68f07e8d151b201d2b86ce4d4ffd109be0b4b46ba4ee9f76eb023b60"
+  },
+  "requested_engine": "claude-self",
+  "selected_engine": "claude-self",
+  "actual_engine": "claude-self",
+  "started_at": "2026-08-31T06:59:46+00:00",
+  "started_epoch": 1788159586.817854,
+  "timeout_seconds": 600,
+  "finished_at": "2026-08-31T07:04:58+00:00",
+  "finished_epoch": 1788159898.883713,
+  "duration_seconds": 312.066,
+  "report": {
+    "pass": true,
+    "level": "评审产物合格,可推进(review/v2.md 核心结论 R-1 已独立复现属实,且 PM 已在 answers.md 裁决)。注意:pass 指\"这份评审报告作为产物合格、流程可据它前进去修 draft\",非指 draft 已无缺陷。",
+    "review_path": "docs/prd/PRD-2026-008-plus-shop-blacklist-e2e/review/v2.md",
+    "evidence": "独立核验(读 reasoning 外,直接查 code-truth):①grep business-rules.md「1000|30分钟|365|每页|10人|生效天数|并集|停用」零命中→A_num 非源码坐实;②grep system_facts 全目录 +shoppingbeans 域包「010|110|scope|渠道范围|四位数字」零命中→A9 编码无源码/域包佐证;③draft 锚点表 line312 自证 A_num 来源=input_intake §七,而 §七(line128-145)来源列全为「原文§三/§五」=历史PRD原文(证据优先级3),A9(line305)/A13(line309)/A0(line298)同属原文层——溯源链自证 23 处 [源码事实] 系统性错级成立;④防误报核验:A4=calcPointsPlusScore、A7=Order/RefundFinishMqRepeatController、A11=saveAcfOrderAccount4PlusScore 均在 system_facts 命中,报告未把真源码事实误打回,也未把幻觉当真放过;A6/A10 挂域包标 [源码事实] 判为「域包是正式沉淀层可接受」边界正确;⑤review/answers.md 已接受 R-1,给出分档修复指令(A0→训练原文/PM已确认、A_num/A13→训练原文、A9→需确认关联OQ-D7),与报告 suggestion 一致。报告较 v1 深化(2处→23处)属真实漏洞补齐,非重复。",
+    "goal_progress": "独立评审目标(攻漏项/幻觉/业务边界)已闭合。报告识别的唯一阻塞项 R-1(23处来源错级)经我三条独立论据复现属实、无幻觉无误报;PM 已在 review/answers.md 拍板修复方向。评审这一步做得合格,流程可推进:Writer 据 R-1+answers 定向修 draft 标签(换标签+A9/A13少数降级,不改业务逻辑),预计一轮收敛。draft §9 的 9 项 OQ 标 design 阶段收敛、非本 gate 阻塞。",
+    "findings": [
+      {
+        "id": "G-1",
+        "severity": "提醒",
+        "title": "R-1 来源错级独立复现属实,PM 已裁决,记录供 Writer 定向修复",
+        "location": "review/v2.md R-1;draft/v1.md 23处 [源码事实](§1.3/2.1/3.1/4.3/7.x/8/10)",
+        "evidence": "business-rules.md 数值口径零命中、system_facts+域包渠道编码零命中、draft 锚点表自证 A_num/A9/A13/A0 均为历史原文层;A4/A7/A11 真源码事实已命中未误伤。answers.md 已接受结论。",
+        "suggestion": "按 answers.md 执行:A_num 数值口径→[训练原文];A13 文件格式→[训练原文];A0 需求动机/定位/管理能力→[需求原文]/[PM已确认](管理能力可改挂 A10 域包决策树2样本#12 以保 [源码事实]);A9 渠道编码 010/110→[需确认] 关联 OQ-D7。修后 draft/deliver 不得再把上述来源包装为 [源码事实]。",
+        "resolved": false
+      }
+    ],
+    "open_questions": [],
+    "_session_id": "bf0597ac-cd6c-4b3e-a36f-3db88236092c"
+  }
+}

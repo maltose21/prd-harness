@@ -1,0 +1,43 @@
+{
+  "schema": "prd-process-analyzer/capture/v1",
+  "sources": [
+    {
+      "path": "source-snapshots/1-d71fb5d9-b091-4658-849b-fa0507076e9f/d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl",
+      "role": "main",
+      "from_line": 1,
+      "until_line": 1394,
+      "sha256": "6bbd46d1e50a104b98293bae180b53bc8a1c0983e8704a9c44cdb8efa8cde342"
+    },
+    {
+      "path": "source-snapshots/1-d71fb5d9-b091-4658-849b-fa0507076e9f/agent-a38464fdf475fc654.jsonl",
+      "origin": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Desktop----/d71fb5d9-b091-4658-849b-fa0507076e9f/subagents/agent-a38464fdf475fc654.jsonl",
+      "role": "subagent",
+      "from_line": 1,
+      "until_line": 75,
+      "sha256": "a90b0cb79db88ac090206e75fe1848200df839082798eaca6e9518be77b72a1e",
+      "parent_source": "source-snapshots/1-d71fb5d9-b091-4658-849b-fa0507076e9f/d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl",
+      "parent_tool_id": "call_x1od78uiy2klp091olje08x1",
+      "parent_result_line": 392
+    }
+  ],
+  "spawn_events": [
+    {
+      "parent": "source-snapshots/1-d71fb5d9-b091-4658-849b-fa0507076e9f/d71fb5d9-b091-4658-849b-fa0507076e9f.jsonl",
+      "tool_id": "call_x1od78uiy2klp091olje08x1",
+      "call_line": 391,
+      "result_line": 392,
+      "status": "collected",
+      "child": "source-snapshots/1-d71fb5d9-b091-4658-849b-fa0507076e9f/agent-a38464fdf475fc654.jsonl"
+    },
+    {
+      "parent": "source-snapshots/1-d71fb5d9-b091-4658-849b-fa0507076e9f/agent-a38464fdf475fc654.jsonl",
+      "tool_id": "call_pxr2b28g3d9v691268qtqy0p",
+      "call_line": 35,
+      "result_line": 36,
+      "execution_failed": true,
+      "status": "failed_without_link"
+    }
+  ],
+  "limits": "仅显式主会话范围和可关联原生子日志，未知后台记录不声称已覆盖"
+}

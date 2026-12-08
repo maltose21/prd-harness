@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "summary": {
+    "status": "empty",
+    "userMessageCount": 0,
+    "conversationCount": 0,
+    "topConversationTitles": [],
+    "issues": []
+  },
+  "pagination": {
+    "truncated": false,
+    "truncationReasons": []
+  },
+  "conversations": []
+}

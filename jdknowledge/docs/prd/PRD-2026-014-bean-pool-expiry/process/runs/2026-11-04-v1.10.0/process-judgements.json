@@ -1,0 +1,13 @@
+{
+"schema":"prd-process-analyzer/process-judgements/v1",
+"prd_id":"PRD-2026-014-bean-pool-expiry",
+"judgements":[
+{"id":"N01","kind":"env_failure","evidence":"原qa/source-review.md:34有两个定位失败；原eval/2026-10-29-quality-review/process-evidence.md:23归档第一次400目录错误；不计核验完成"},
+{"id":"N02","kind":"env_failure","evidence":"同一归档process-evidence.md:23记录第二次429限流；原qa/source-review.md:34交叉指证；与第一次单列"},
+{"id":"N03","kind":"must_ask_credit","evidence":"原input/request.md:12用户选择有效期规则，非历史明细或活动窗口；新版03-analyze/interaction-analysis.md给完整决策链；原输入不能代用户决定查询对象"},
+{"id":"N04","kind":"env_failure","evidence":"原README:34及qa/source-coverage-v1.txt记录来源校验把待确认行当来源缺失；原draft/v1.md来源表已有C007依据，属于校验摩擦"},
+{"id":"N05","kind":"env_failure","evidence":"原README:35明确Python隔离环境缺PyYAML，随后Ruby解析完成；与来源误识别独立列记"},
+{"id":"N06","kind":"env_failure","evidence":"原README:36记独立审查499中断后沿相同模型恢复，原qa/prd-review有最终完成记录；不把失败调用当审查成功"}
+],
+"scope_note":"只计原2026-10-27生成中的可证事件，不计本次重跑、安装或评估互动。按阶段相对顺序列记，后段精确时序不可得；前两次同类事件已触封顶。单技能不填mapped_to，不硬判初始交付意图缺失为业务wrong_decision，不把首稿前普通豆补充当漏问，不扣无PM啰嗦纠正的主动裁剪。"
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>批次视图 / 执行结果 / 批量撤销（新能力原型）</title>
+<style>
+  /* ⚠️ 非真实渲染，样式来自真实 shop 后台 design-tokens（#35a7ff 主蓝 / #333 正文 / 表头 #F2F4F9 字#7C8394 / 14px / padding 30px） */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  body { background:rgba(248,248,248,1); color:#333; font-size:14px; }
+  .topbar { position:fixed; top:0; left:0; right:0; height:50px; background:#fff; border-bottom:1px solid #e3e3e3; display:flex; align-items:center; padding:0 20px; z-index:5; }
+  .topbar .title { font-size:18px; font-weight:600; color:#303133; }
+  .topbar .right { margin-left:auto; color:#606266; } .topbar .right a { color:#35a7ff; text-decoration:none; margin-left:6px; }
+  .app-shell { display:flex; min-height:100vh; }
+  .side { width:112px; background:#fff; border-right:1px solid #e3e3e3; margin-top:50px; }
+  .menu-item { padding:12px 16px; color:#606266; cursor:pointer; }
+  .menu-item.active { color:#35a7ff; background:#ecf5ff; }
+  .main { flex:1; margin-top:50px; position:relative; }
+  .mask { position:fixed; inset:50px 0 0 0; background:rgba(0,0,0,.4); z-index:10; }
+  .dialog { position:absolute; top:30px; left:50%; transform:translateX(-50%); width:960px; background:#fff; border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,.15); z-index:11; }
+  .dialog-hd { padding:18px 20px 12px; display:flex; align-items:center; border-bottom:1px solid #f0f0f0; }
+  .dialog-hd .dt { font-size:16px; color:#303133; font-weight:500; }
+  .dialog-hd .tips { margin-left:auto; font-size:12px; color:#909399; }
+  .dialog-hd .x { margin-left:16px; color:#909399; cursor:pointer; }
+  .dialog-bd { padding:16px 24px; min-height:360px; }
+  .toolbar { display:flex; align-items:center; margin-bottom:12px; }
+  .btn { height:32px; padding:0 16px; border-radius:4px; font-size:14px; cursor:pointer; border:1px solid transparent; }
+  .btn-primary { background:#35a7ff; color:#fff; }
+  .btn-default { background:#fff; color:#606266; border-color:#dcdfe6; }
+  .btn-danger-text { background:none; border:none; color:#f56c6c; cursor:pointer; font-size:13px; }
+  .btn-text { background:none; border:none; color:#35a7ff; cursor:pointer; font-size:13px; }
+  .btn-text.disabled { color:#c0c4cc; cursor:not-allowed; }
+  .seg { margin-left:auto; font-size:13px; color:#909399; }
+  /* batch group */
+  .batch { border:1px solid #ebeef5; border-radius:4px; margin-bottom:14px; }
+  .batch-hd { background:#F2F4F9; padding:10px 14px; display:flex; align-items:center; font-size:13px; color:#606266; }
+  .batch-hd .bid { font-weight:600; color:#333; }
+  .batch-hd .meta { margin-left:16px; color:#909399; }
+  .batch-hd .summary { margin-left:16px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:3px; font-size:12px; margin-left:6px; }
+  .tag-wait { background:#e6f2ff; color:#35a7ff; }
+  .tag-ok { background:#f0f9eb; color:#67c23a; }
+  .tag-fail { background:#fef0f0; color:#f56c6c; }
+  .tag-cancel { background:#f4f4f5; color:#909399; }
+  .batch-hd .ops { margin-left:auto; }
+  tbl, table { width:100%; border-collapse:collapse; }
+  .job-tbl th { background:#fafbfd; color:#7C8394; font-size:12px; font-weight:500; padding:8px 12px; text-align:left; border-bottom:1px solid #ebeef5; }
+  .job-tbl td { padding:9px 12px; border-bottom:1px solid #f5f5f5; font-size:13px; color:#333; }
+  .job-tbl tr:last-child td { border-bottom:none; }
+  .actual-less { color:#e6a23c; }
+  .dialog-ft { padding:12px 24px; text-align:right; border-top:1px solid #f0f0f0; }
+  .dialog-ft .btn { margin-left:10px; }
+  /* confirm modal */
+  .confirm-mask { position:fixed; inset:0; background:rgba(0,0,0,.3); z-index:20; display:none; }
+  .confirm { position:fixed; top:32%; left:50%; transform:translateX(-50%); width:420px; background:#fff; border-radius:4px; box-shadow:0 8px 24px rgba(0,0,0,.2); z-index:21; display:none; }
+  .confirm.show, .confirm-mask.show { display:block; }
+  .confirm-hd { padding:16px 20px 8px; font-size:16px; color:#303133; font-weight:500; }
+  .confirm-bd { padding:4px 20px 16px; font-size:14px; color:#606266; line-height:1.6; }
+  .confirm-bd .warn-ic { color:#e6a23c; margin-right:6px; }
+  .confirm-ft { padding:10px 20px 16px; text-align:right; } .confirm-ft .btn { margin-left:10px; }
+  /* toast */
+  .toast { position:fixed; top:70px; left:50%; transform:translateX(-50%); background:#f0f9eb; border:1px solid #e1f3d8; color:#67c23a; padding:10px 18px; border-radius:4px; font-size:14px; z-index:30; display:none; }
+  .toast.show { display:block; }
+  .empty { text-align:center; padding:60px 0; color:#909399; }
+  .empty .ic { font-size:40px; color:#dcdfe6; }
+  .empty .txt { margin-top:10px; font-size:14px; }
+  .watermark { position:fixed; bottom:8px; right:12px; font-size:11px; color:#c0c4cc; z-index:40; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="topbar"><span class="title">积分商城管理后台</span><span class="right">京东健康 <a>切换</a></span></div>
+<div class="app-shell">
+  <div class="side">
+    <div class="menu-item">商品管理</div><div class="menu-item">数据中心</div>
+    <div class="menu-item active">活动管理</div><div class="menu-item">订单管理</div><div class="menu-item">商家管理</div>
+  </div>
+  <div class="main">
+    <div class="mask"></div>
+    <div class="toast" id="toast">✔ 已撤销该批次 24 条未执行任务，2 条已执行不受影响</div>
+    <div class="dialog">
+      <div class="dialog-hd">
+        <span class="dt">设置库存任务</span>
+        <span class="tips">按批次查看 · 9.9健康超值兑换活动</span>
+        <span class="x">✕</span>
+      </div>
+      <div class="dialog-bd">
+        <div class="toolbar">
+          <button class="btn btn-primary">批量设置</button>
+          <span class="seg">共 2 个批次 · 33 条任务</span>
+        </div>
+
+        <!-- 批次1：混合状态（含执行结果列） -->
+        <div class="batch">
+          <div class="batch-hd">
+            <span class="bid">批次 BAT-20260731-001</span>
+            <span class="meta">创建于 2026-07-31 10:22 · 覆盖 3 商品 × 5 天 × 2 时刻 = 30 条 · 08-01~08-05 每日 09:00/18:00</span>
+            <span class="summary">
+              <span class="tag tag-ok">成功 6</span><span class="tag tag-fail">失败 2</span><span class="tag tag-wait">待执行 22</span>
+            </span>
+            <span class="ops"><button class="btn-danger-text" id="btnCancel">整批撤销</button></span>
+          </div>
+          <table class="job-tbl">
+            <thead><tr>
+              <th>活动商品</th><th>追加时刻</th><th>计划量</th><th>实际追加量</th><th>执行状态</th><th>执行时间</th><th>失败原因</th><th style="width:70px">操作</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>京东健康 维生素C含片</td><td>2026-08-01 09:00</td><td>50</td><td>50</td><td><span class="tag tag-ok">已执行·成功</span></td><td>2026-08-01 09:00</td><td>—</td><td><button class="btn-text disabled">撤销</button></td></tr>
+              <tr><td>京东健康 电子体温计</td><td>2026-08-01 09:00</td><td>30</td><td class="actual-less">12</td><td><span class="tag tag-ok">已执行·成功</span></td><td>2026-08-01 09:00</td><td>可用库存不足，截断至12</td><td><button class="btn-text disabled">撤销</button></td></tr>
+              <tr><td>汤臣倍健 蛋白粉 450g</td><td>2026-08-01 18:00</td><td>100</td><td class="actual-less">0</td><td><span class="tag tag-fail">已执行·失败</span></td><td>2026-08-01 18:00</td><td>可用库存为0不可追加</td><td><button class="btn-text disabled">撤销</button></td></tr>
+              <tr><td>京东健康 维生素C含片</td><td>2026-08-02 09:00</td><td>50</td><td>—</td><td><span class="tag tag-wait">待执行</span></td><td>—</td><td>—</td><td><button class="btn-text">撤销</button></td></tr>
+              <tr><td>京东健康 电子体温计</td><td>2026-08-02 18:00</td><td>30</td><td>—</td><td><span class="tag tag-wait">待执行</span></td><td>—</td><td>—</td><td><button class="btn-text">撤销</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 批次2：全待执行 -->
+        <div class="batch">
+          <div class="batch-hd">
+            <span class="bid">批次 BAT-20260731-002</span>
+            <span class="meta">创建于 2026-07-31 15:40 · 覆盖 1 商品 × 3 天 × 1 时刻 = 3 条</span>
+            <span class="summary"><span class="tag tag-wait">待执行 3</span></span>
+            <span class="ops"><button class="btn-danger-text">整批撤销</button></span>
+          </div>
+          <table class="job-tbl">
+            <thead><tr><th>活动商品</th><th>追加时刻</th><th>计划量</th><th>实际追加量</th><th>执行状态</th><th>执行时间</th><th>失败原因</th><th style="width:70px">操作</th></tr></thead>
+            <tbody>
+              <tr><td>云南白药 牙膏</td><td>2026-08-10 09:00</td><td>200</td><td>—</td><td><span class="tag tag-wait">待执行</span></td><td>—</td><td>—</td><td><button class="btn-text">撤销</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dialog-ft"><button class="btn btn-default">关闭</button></div>
+    </div>
+
+    <!-- 空态（切换显示） -->
+    <div class="dialog hidden" id="emptyDlg">
+      <div class="dialog-hd"><span class="dt">设置库存任务</span><span class="x">✕</span></div>
+      <div class="dialog-bd">
+        <div class="toolbar"><button class="btn btn-primary">批量设置</button><span class="seg">共 0 个批次</span></div>
+        <div class="empty"><div class="ic">▤</div><div class="txt">暂无库存任务，点「批量设置」为多个活动商品批量创建定时追加任务</div></div>
+      </div>
+      <div class="dialog-ft"><button class="btn btn-default">关闭</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 批量撤销二次确认 -->
+<div class="confirm-mask" id="cmask"></div>
+<div class="confirm" id="cdlg">
+  <div class="confirm-hd">确认整批撤销？</div>
+  <div class="confirm-bd"><span class="warn-ic">⚠</span>将撤销批次 <b>BAT-20260731-001</b> 下 <b>22 条未执行</b>任务；其中 <b>8 条已执行</b>（6 成功/2 失败）不受影响、不会回滚已追加的库存。撤销后不可恢复。</div>
+  <div class="confirm-ft"><button class="btn btn-default" id="cCancel">取消</button><button class="btn btn-primary" id="cOk">确认撤销</button></div>
+</div>
+<div class="watermark">⚠️ 非真实渲染，样式来自真实 shop 后台 design-tokens</div>
+<script>
+  // 供 playwright 触发不同状态
+  window.showConfirm = () => { document.getElementById('cmask').classList.add('show'); document.getElementById('cdlg').classList.add('show'); };
+  window.showToastAfterCancel = () => {
+    document.getElementById('cmask').classList.remove('show'); document.getElementById('cdlg').classList.remove('show');
+    document.getElementById('toast').classList.add('show');
+    // 列表刷新：批次1 待执行→已撤销
+    const batch1 = document.querySelectorAll('.batch')[0];
+    if (batch1) {
+      const rows = batch1.querySelectorAll('.job-tbl tbody tr');
+      rows.forEach(r => { const st = r.querySelector('.tag-wait'); if (st){ st.className='tag tag-cancel'; st.textContent='已撤销'; const b=r.querySelector('td:last-child button'); if(b) b.className='btn-text disabled'; } });
+      const sum = batch1.querySelector('.summary');
+      if (sum) sum.innerHTML = '<span class="tag tag-ok">成功 6</span><span class="tag tag-fail">失败 2</span><span class="tag tag-cancel">已撤销 22</span>';
+    }
+  };
+  window.showEmpty = () => { document.querySelectorAll('.dialog')[0].classList.add('hidden'); document.getElementById('emptyDlg').classList.remove('hidden'); };
+</script>
+</body>
+</html>

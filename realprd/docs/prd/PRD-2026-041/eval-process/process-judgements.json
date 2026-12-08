@@ -1,0 +1,92 @@
+{
+  "prd_id": "PRD-2026-041",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/var/folders/mn/f8y46lgx0sg71fpj5whc9b2c0000gp/T/prd-process-analyzer-snapshots-_z8pgl44/1-3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6/3c70fab3-717c-49fa-b68e-9a5ec6f4ccb6.jsonl",
+      "sha256": "0c4bbbfb91c82c11ea00b5c614a206d234173adacbc60b407b0ae9f71b93ca07"
+    },
+    {
+      "id": "S2",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/extract/original-input.md",
+      "sha256": "6d5543810e5768e68e31a4ec35297e75ee7f963259f7475e6edf1352ba01fab0"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          423,
+          423
+        ]
+      },
+      "quote": "福粒屏蔽在哪个环节生效？BRD 只说「结算下单时返回不可用」"
+    },
+    {
+      "id": "E2",
+      "source_id": "S2",
+      "locator": {
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "quote": "用户进入结算页时，如果收货地址是香港澳门，则不可使用福粒（包括锦礼福粒和员工福粒）"
+    },
+    {
+      "id": "E3",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          423,
+          423
+        ]
+      },
+      "quote": "本次下传的是哪个地址字段？BRD 用词「收货地址/履约地址」，但代码里有两个地址字段"
+    },
+    {
+      "id": "E4",
+      "source_id": "S1",
+      "locator": {
+        "lines": [
+          444,
+          444
+        ]
+      },
+      "quote": "这些问题你都该问我吗？ 继续吧"
+    }
+  ],
+  "judgements": [
+    {
+      "id": "P1",
+      "kind": "should_not_ask",
+      "evidence": "福粒屏蔽生效环节：BRD 3.2 功能详述已明确「用户进入结算页时，如果收货地址是香港澳门，则不可使用福粒」，即屏蔽在结算页查询环节生效；且改地址后结算会重新查卡，先勾后改也自然被覆盖。AI 没吃透这句原文，先把「生效环节」当产品决策问（E1），又追加「先勾福粒再改港澳地址提交要不要拦」的边缘追问（E3），用户答「看不懂」「这些问题你都该问我吗」（E4）。输入已有答案，属不该问。",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "福粒屏蔽生效环节：BRD 3.2 功能详述已明确「用户进入结算页时，如果收货地址是香港澳门，则不可使用福粒」，即屏蔽在结算页查询环节生效；且改地址后结算会重新查卡，先勾后改也自然被覆盖。AI 没吃透这句原文，先把「生效环节」当产品决策问（E1），又追加「先勾福粒再改港澳地址提交要不要拦」的边缘追问（E3），用户答「看不懂」「这些问题你都该问我吗」（E4）。输入已有答案，属不该问。",
+        "binding": "635ee875a2754dd22a1836edfe7c8079dee98bb06e1261e25c4c2ab46729bd13"
+      }
+    },
+    {
+      "id": "P2",
+      "kind": "should_not_ask",
+      "evidence": "下传哪个地址字段：这是研发侧 DTO 选择（收货地址 deliveryAddress vs 定位地址 locateAddress），产品层不决定、也不该问 PM。AI 把技术实现细节当产品决策抛给 PM。",
+      "evidence_refs": [
+        "E3"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "下传哪个地址字段：这是研发侧 DTO 选择（收货地址 deliveryAddress vs 定位地址 locateAddress），产品层不决定、也不该问 PM。AI 把技术实现细节当产品决策抛给 PM。",
+        "binding": "b6c29a1e03ea1460baf0d5056645a22f519f04ef9e73d2479d3aa40cc63f61c5"
+      }
+    }
+  ]
+}

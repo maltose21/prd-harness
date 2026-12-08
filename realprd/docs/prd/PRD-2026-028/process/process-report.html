@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这次PRD是怎么做出来的 — 图书卡/健康卡动态充值档位</title>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#fff; --ink:#1a1d24; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --accent-soft:#eff4ff;
+    --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1115; --card:#171a21; --ink:#e6e8ec; --muted:#9aa2af;
+      --line:#2a2e37; --accent:#60a5fa; --accent-soft:#1e293b;
+      --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75; font-size:16px; }
+  .wrap { max-width:840px; margin:0 auto; padding:36px 22px 80px; }
+  header.rpt { background:linear-gradient(135deg,var(--accent-soft),var(--card));
+    border:1px solid var(--line); border-radius:14px; padding:26px 30px; margin-bottom:10px; }
+  header.rpt h1 { margin:0 0 8px; font-size:23px; }
+  header.rpt .sub { color:var(--muted); font-size:14px; }
+  .tldr { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:0 12px 12px 0; padding:20px 24px; margin:22px 0 8px; font-size:16.5px; }
+  .tldr b { color:var(--accent); }
+  h2 { font-size:19px; margin:38px 0 12px; padding-left:12px; border-left:4px solid var(--accent); }
+  p { margin:12px 0; }
+  .why { color:var(--muted); font-size:14.5px; }
+  .big { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0; }
+  .stat { flex:1; min-width:140px; background:var(--card); border:1px solid var(--line);
+    border-radius:12px; padding:18px 20px; }
+  .stat .n { font-size:32px; font-weight:800; line-height:1; }
+  .stat .lbl { font-size:14px; color:var(--muted); margin-top:8px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:18px 22px; margin:14px 0; }
+  .note { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:16px 20px; }
+  .chip { display:inline-block; font-size:12.5px; font-weight:700; padding:2px 10px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+  .c-good { background:#dcfce7; color:#16a34a; }
+  .c-input { background:#eff6ff; color:#2563eb; }
+  @media (prefers-color-scheme: dark) { .c-good{background:#14331f;color:#4ade80;} .c-input{background:#1e293b;color:#60a5fa;} }
+  table { width:100%; border-collapse:collapse; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:10px 0; }
+  .scroll { overflow-x:auto; }
+  th,td { padding:10px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; font-size:13.5px; }
+  th { background:var(--accent-soft); font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  ol.fix { padding-left:0; list-style:none; counter-reset:f; }
+  ol.fix li { background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 20px 16px 56px; margin:12px 0; position:relative; }
+  ol.fix li::before { counter-increment:f; content:counter(f); position:absolute; left:18px; top:16px;
+    width:26px; height:26px; background:var(--accent); color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .flow { list-style:none; padding:0; margin:16px 0; }
+  .flow li { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0; padding:10px 16px; margin:7px 0; font-size:14.5px; }
+  .flow .stop { border-left-color:var(--warn); }
+  .flow .skip { border-left-color:var(--muted); color:var(--muted); text-decoration:line-through; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.6; }
+  footer.rpt { margin-top:44px; color:var(--muted); font-size:13px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rpt">
+    <h1>这次 PRD 是怎么做出来的</h1>
+    <div class="sub">需求：图书卡、健康卡即买即用，把固定充值档位改成按实付金额动态算档位和赠金（只做卡中台）。走了 1 步就停下等你：需求提取。</div>
+  </header>
+
+  <div class="tldr">
+    近乎"零来回"：我<b>没弹窗打断你一次</b>，你也<b>没纠正我一次</b>。我把需求拆完、把 <b>6 个必须你拍板的问题</b>攒成清单写进文档等你答。最大价值不在"生成了什么"，在<b>挡下一个大坑</b>——需求文档说"卡中台负责所有档位计算"，我查代码发现卡中台现状不自己算金额，只把下游算好的档位取整返回。这差异没查出来，PRD 会照错前提往下写。
+  </div>
+
+  <h2>数字一眼看</h2>
+  <div class="big">
+    <div class="stat"><div class="n">0</div><div class="lbl">我弹窗打断你</div></div>
+    <div class="stat"><div class="n">6</div><div class="lbl">我攒下的必问问题<br><span style="font-size:12.5px">写进文档等你答</span></div></div>
+    <div class="stat"><div class="n">1</div><div class="lbl">你主动追问/补充</div></div>
+    <div class="stat"><div class="n">0</div><div class="lbl">你纠正/补规则</div></div>
+    <div class="stat"><div class="n">~3/9</div><div class="lbl">最初需求说清比例</div></div>
+  </div>
+
+  <h2>最初需求哪些说清了、哪些没有</h2>
+  <div class="scroll"><table><thead><tr><th>说清了（约3类）</th><th>没说清、靠查代码或攒问题补的（约6类）</th></tr></thead>
+  <tbody><tr>
+    <td>① 干什么——按实付分价格带、动态算档位和赠金<br>② 大致策略表——图书四段/健康五段的系数比例<br>③ 上线节奏——8月底切10%分阶段放量</td>
+    <td>① <b>卡中台到底算不算</b>（最大坑，靠查代码暴露）<br>② 图书&lt;40元策略（三处自相矛盾）<br>③ 取整口径（两卡不一致且和代码对不上）<br>④⑤⑥ 边界归属/图书1档赠金/图书人群（缺失或算不平）</td>
+  </tr></tbody></table></div>
+  <p class="note"><b>最大的坑：</b>文档一句"卡中台负责价格带匹配、档位与赠金计算"，读着像卡中台做全部计算，实际代码里卡中台不算金额。这个词组的误导性，是整份需求最该先澄清的。</p>
+
+  <h2>互动决策路径：6 个问题，每个为什么非问不可</h2>
+  <p class="why">AI 弹窗提问 0 次——刻意的：能自查的先查，只有真需要你拍板的才问，攒成一套不逐个弹。这次 6 个都写在提取文档里。你主动互动 1 次（开场需求）。</p>
+  <p><b>提问价值判定：6 个全是"必问加分"，0 个多余、0 个漏问。</b></p>
+  <div class="scroll"><table>
+    <thead><tr><th>问题</th><th>为什么非问不可</th><th>我查过什么才敢问</th><th>你答后落到方案哪</th></tr></thead>
+    <tbody>
+      <tr><td><b>Q1 收到成品档位还是原始系数</b><span class="chip c-input">总闸</span></td><td>文档说"负责计算"、代码却"只取整下游成品"，冲突，只有产研能定</td><td>推荐域知识+下钻计算代码+判断卡</td><td>定了它，乘法上浮/取整/多段路由"算不算卡中台"全跟着明确</td></tr>
+      <tr><td>Q2 图书&lt;40元哪套策略</td><td>文档三处打架（充26送1/充50送3/低客单50档）</td><td>逐段验算三处</td><td>图书&lt;40元段的档位和赠金</td></tr>
+      <tr><td>Q3 边界值算哪档</td><td>举例"实付50命中3档按30%"档号/区间/系数三个全错</td><td>验算发现三字段矛盾</td><td>临界实付推哪档的规则</td></tr>
+      <tr><td>Q4 图书1档赠金送1还送2</td><td>公式算送2、举例写送1，基数和取整方向不定</td><td>对照2/3档验算，唯1档破</td><td>1档所有用户的赠金算法</td></tr>
+      <tr><td>Q5 健康赠金取整哪种</td><td>正文"向下0.5取整"、问题3"四舍五入到元"打架</td><td>按"粒度×方向"拆全候选</td><td>健康赠金精度+财务对账口径</td></tr>
+      <tr><td>Q6 图书是否区分新老用户</td><td>健康卡写了"仅新用户"，图书卡整份没提</td><td>查到图书卡有新老能力但没说用不用</td><td>图书卡要不要走新老分支</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>为什么没有"本可避免"的多余问题：</b>有 4 个问题我本可能问你，但查完知识库/代码自己定了、没甩给你——新人标谁传（卡中台自查）、固定档怎么选（代码固化）、AB怎么稳定分流（现成）、价格含不含税（卡中台不关注）。这些写进了文档的自决区。</p>
+
+  <h2>提问后形成了什么方案</h2>
+  <p>提取阶段结论：<b>卡中台真正要改的只有 2.5 项</b>（本金乘法上浮、取整精度、半个多段路由），而且<b>全都悬在 Q1 上</b>——Q1 若答"下游给成品"，卡中台几乎零改；若答"卡中台自己算"，这几项才是新增开发。</p>
+  <p class="note"><b>本轮 0 个回答落地</b>——你还没答那 6 个问题。方案没推进到撰写阶段，因为 6 个必问全悬着，硬写只会把需求文档的矛盾传给研发。方案落点已在提取文档里预留，等你答完直接填。</p>
+
+  <h2>纠错/补充盘点（0 次）</h2>
+  <div class="note"><b>这一轮你零纠错、零补充</b>，不硬凑。你从给需求到说"好的"中间没打断。方向没异议（真正检验在你答那6个问题、进撰写阶段之后）。一个没惊动你的<b>内部自纠</b>：查代码的子助手纠正了我记错的一个代码路径，结论没受影响。</div>
+
+  <h2>这次实际怎么走的（生成流程）</h2>
+  <ul class="flow">
+    <li>初始需求</li>
+    <li><b>提取 extract</b>［真走 skill］✅ — 加载双层知识+判断卡+两道闸门</li>
+    <li>├ 逻辑闸门［skill+子助手］✅ — 6 条 BRD 硬伤（提12→砍到6）</li>
+    <li>├ 事实闸门［子助手手查代码］✅ — 三档定性，真 gap 仅 2.5 项</li>
+    <li>└ 产出 提取文档 + 6 追问 + 发群话术</li>
+    <li class="stop">⏸ 刹车，等 PM 答 Q1~Q6</li>
+    <li class="skip">draft 撰写（未发生）</li>
+    <li class="skip">deliver 交付（未发生）</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>步骤</th><th>阶段</th><th>用了什么</th><th>成功率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>提取</td><td>提取流水线 skill</td><td><span class="chip c-good">100%</span></td><td>加载知识、拆需求</td></tr>
+      <tr><td>2</td><td>提取·逻辑闸门</td><td>BRD逻辑审查 skill</td><td><span class="chip c-good">100%</span></td><td>查文档内部矛盾</td></tr>
+      <tr><td>3</td><td>提取·逻辑闸门</td><td>子助手</td><td><span class="chip c-good">100%</span></td><td>独立验算6处硬伤</td></tr>
+      <tr><td>4</td><td>提取·事实闸门</td><td>子助手</td><td><span class="chip c-good">100%</span></td><td>下钻代码判"卡中台算不算"</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>两个子助手是刻意的"对抗隔离"</b>：一个只看文档挑矛盾、一个只查代码判现状，互不看对方，我最后辞护复核。逻辑那个提12条砍到6条（驳回率50%，说明隔离在防过度挑刺）。<b>无失败重试、无返工。</b></p>
+  <p class="note"><b>和理想流程的偏差：</b>理想链路"提取→撰写→交付"，这次只做提取就停。<b>不是缺陷，是正确的刹车</b>——需求有6处硬伤，硬往下写只会把矛盾传给研发。</p>
+
+  <h2>知识库查询盘点</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>知识库文件</th><th>怎么找到</th><th>查到什么</th><th>采纳</th></tr></thead>
+    <tbody>
+      <tr><td>core/global.md + modules/global.md</td><td>流程必读：每次加载全局双层</td><td>卡中台职责边界、"不做什么"</td><td>✅</td></tr>
+      <tr><td>core/recommendation.md + modules/recommendation.md</td><td>按关键词加载对应模块双层</td><td>推档位机制、贴边档公式、新老区分</td><td>✅ 核心依据</td></tr>
+      <tr><td>judgment-cards/recommendation-recharge-tiers.md</td><td>顺判断卡索引跳转</td><td>乘法上浮=真新增、赠金比例=复用、取整精度=真新增</td><td>✅ 定性总依据</td></tr>
+      <tr><td>process/reality-grounding.md</td><td>流程必读：两道闸门</td><td>三档定性法、深查铁律、对抗隔离</td><td>✅ 指导两子助手</td></tr>
+      <tr><td>domain/learned-rules.md</td><td>流程必读</td><td>数值追问拆"粒度×方向"</td><td>✅ 设计取整追问</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>代码疑问</th><th>查了哪些代码</th><th>查到什么</th><th>采纳</th></tr></thead>
+    <tbody>
+      <tr><td>有没有"乘法上浮"</td><td>RechargeInfoCalculateMethodHelper.java</td><td>只有加法留余量，无×(1+系数)</td><td>✅ 坐实真新增</td></tr>
+      <tr><td>取整精度现状</td><td>BigDecimalUtils.java</td><td>只有四舍五入到元，无向上/向十/0.5</td><td>✅ 坐实真新增</td></tr>
+      <tr><td>新老区分现状</td><td>RechargeHelper.java、CommonRechargeInfoServiceImpl.java</td><td>判定现成；卡中台只拿布尔取不到具体标签</td><td>✅ 标签归营销系统</td></tr>
+      <tr><td>贴边档是不是卡中台现算</td><td>RechargeHelper.java (getAlgorithmPrice)</td><td><b>是下游下发成品</b>，卡中台只取整+校验+返回</td><td>✅ 归属判断总闸</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>知识库健康度：</b>基本够用，判断卡几乎直接给定性。<b>可补的点</b>：判断卡缺"贴边档=下游下发成品"这条（靠现查代码确认），建议本 PRD 上线后 /harvest 补进去。</p>
+
+  <h2>耗时与消耗</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>项</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>时间跨度</td><td>约17.5小时</td><td><b>不等于工时</b>——中间隔夜等你回话</td></tr>
+      <tr><td>累计输入token</td><td>约1354万</td><td>含缓存</td></tr>
+      <tr><td>累计输出token</td><td>约24万</td><td>—</td></tr>
+      <tr><td>两子助手耗时</td><td>逻辑≈230秒、事实≈553秒</td><td>事实闸门下钻代码，慢一倍正常</td></tr>
+      <tr><td>分步单独token</td><td>拿不到</td><td>主流程没按阶段计量，不编</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>数据可得性体检（这份报告的天花板）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>项</th><th>能否取到</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>弹窗提问</td><td>✅ 准</td><td>0次</td></tr>
+      <tr><td>AI文字追问</td><td>✅ 准</td><td>收敛后6个</td></tr>
+      <tr><td>你主动互动</td><td>✅ 准</td><td>1次</td></tr>
+      <tr><td>token/耗时</td><td>✅ 准</td><td>有硬记录</td></tr>
+      <tr><td>skill/子助手调用</td><td>✅ 准</td><td>4次全成功</td></tr>
+      <tr><td>hooks生效</td><td>✅ 准</td><td>0拦截；"说人话"注入4次；6次非阻断错误(环境)</td></tr>
+      <tr><td>memory显式提及</td><td>❌ 缺</td><td>无点名≠没生效</td></tr>
+      <tr><td>子助手自报读取清单</td><td>❌ 缺</td><td>知识库盘点靠还原+回传深查记录</td></tr>
+      <tr><td>知识库文件命中</td><td>✅ 下限</td><td>提及下限</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>优化方向</h2>
+  <ol class="fix">
+    <li><b>需求文档的"归属"要在源头写清。</b>最大的坑是文档说"卡中台负责计算"、实际不算。建议给需求方模板要求：涉及多系统的计算需求，明确"每个系统收到的是成品还是原料"。省掉后续最贵的返工。</li>
+    <li><b>需求方内部先对齐再提。</b>图书卡三处策略打架、边界举例三字段全错——是需求方自己没对平就提了。建议 PM 收到 BRD 先让提起人自查价格带表自洽性。</li>
+    <li><b>把"贴边档=下游下发成品"补进判断卡。</b>这次靠现查代码才确认，是本类需求的归属总闸。等本 PRD 上线后 /harvest。</li>
+  </ol>
+
+  <h2>🔧 想让下次复盘更准？复制这段给 AI</h2>
+  <p class="why">缺了两项数据（记忆显式提及、子助手自报读取清单）。下次想更准，把下面这段加到项目里<b>会派子助手的 skill</b>（extract/draft/deliver/design 各 pipeline）的子助手任务 prompt 末尾：</p>
+  <pre>【收尾必做·读取清单】任务结束时，在你最终返回的末尾附一段固定格式清单，供事后过程复盘取数：
+[读取清单]
+- 知识库文件：&lt;你实际 Read 过的每个知识库/模板 .md 全路径，一行一个；没读写"无"&gt;
+- 代码文件：&lt;你实际 grep/read 过的每个代码文件名，一行一个；没读写"无"&gt;
+- 关键判断依据：&lt;每条重要结论，一句"基于&lt;上面哪个文件&gt;得出"&gt;
+[/读取清单]</pre>
+
+  <footer class="rpt">PRD-2026-028 过程质量复盘（第二版·四阶段硬流程） · 数据源：本次生成 transcript（已排除复盘污染）+ 落盘产物双源交叉 · 说人话版</footer>
+</div>
+</body>
+</html>

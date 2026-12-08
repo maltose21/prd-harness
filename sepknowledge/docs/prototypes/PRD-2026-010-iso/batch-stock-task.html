@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PRD-2026-010 活动商品定时追加库存任务 批量化 · 交互原型</title>
+<style>
+  /* design-tokens: shop 端 fed.shop-brand Element UI —— 主蓝 #35a7ff / 文字 #333 / 次 #666 / 占位 #999 /
+     边框 #DCDFE6 / 页背景 #F0F2F5 / 浅底 #f5f5f5 / 表头 #F2F4F9 字 #7C8394 / 绿 #5FAF02 / 红 #F0250B / 黄 #F79A2B */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "PingFangSC-Regular","Avenir",Helvetica,Arial,sans-serif; background:#F0F2F5; color:#333; font-size:14px; padding:24px; }
+  h1 { font-size:20px; margin-bottom:6px; }
+  .sub { color:#666; font-size:13px; margin-bottom:20px; }
+  .legend { background:#fff; border:1px solid #e3e3e3; border-radius:4px; padding:12px 16px; font-size:12px; color:#666; margin-bottom:24px; line-height:1.8; }
+  .legend b{color:#333;}
+  .frame { background:#fff; border:1px solid #e3e3e3; border-radius:6px; margin-bottom:26px; overflow:hidden; }
+  .frame-cap { background:#f5f5f5; border-bottom:1px solid #e3e3e3; padding:10px 16px; font-size:13px; color:#333; }
+  .frame-cap .tag { display:inline-block; background:#35a7ff; color:#fff; border-radius:3px; padding:1px 8px; font-size:12px; margin-right:8px; }
+  .frame-cap .real { background:#5FAF02; }
+  .frame-cap .mock { background:#F79A2B; }
+  .frame-cap small{color:#999;font-weight:normal;}
+  .frame-body { padding:20px 24px; }
+
+  /* ------- shop 后台外壳 ------- */
+  .shell { display:flex; border:1px solid #e3e3e3; border-radius:4px; overflow:hidden; min-height:360px; }
+  .side { width:150px; background:#fff; border-right:1px solid #eee; padding-top:8px; }
+  .side .logo{ font-size:15px; font-weight:bold; padding:0 14px 12px; }
+  .side .mi { padding:11px 18px; color:#666; font-size:13px; }
+  .side .mi.on { color:#35a7ff; background:#ecf5ff; border-left:2px solid #35a7ff; }
+  .main { flex:1; background:#fff; position:relative; }
+
+  /* dialog */
+  .mask { background:rgba(0,0,0,0.45); padding:26px; }
+  .dlg { background:#fff; border-radius:4px; box-shadow:0 2px 12px rgba(0,0,0,.15); max-width:920px; margin:0 auto; }
+  .dlg.sm{ max-width:520px; }
+  .dlg-h { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid #eee; }
+  .dlg-h .t{ font-size:16px; }
+  .dlg-h .tip{ font-size:12px; color:#999; }
+  .dlg-h .x{ color:#999; cursor:pointer; }
+  .dlg-b { padding:18px 20px; }
+  .dlg-f { padding:12px 20px 18px; text-align:right; border-top:1px solid #f5f5f5; }
+
+  /* table */
+  table { width:100%; border-collapse:collapse; }
+  th { background:#F2F4F9; color:#7C8394; font-size:12px; font-weight:normal; padding:9px 8px; text-align:center; border-bottom:1px solid #DBDEE7; }
+  td { padding:10px 8px; text-align:center; font-size:13px; border-bottom:1px solid #f0f0f0; }
+  .gear{ color:#35a7ff; }
+  .empty { text-align:center; color:#999; padding:34px 0; font-size:13px; }
+
+  /* buttons */
+  .btn { display:inline-block; border:1px solid #DCDFE6; background:#fff; color:#333; border-radius:4px; padding:7px 15px; font-size:13px; cursor:pointer; }
+  .btn.pri { background:#35a7ff; border-color:#35a7ff; color:#fff; }
+  .btn.danger { background:#F0250B; border-color:#F0250B; color:#fff; }
+  .btn.txt { border:none; background:none; color:#35a7ff; padding:4px 6px; }
+  .btn.sm{ padding:5px 11px; font-size:12px; }
+  .btn+.btn{ margin-left:8px; }
+
+  /* form */
+  .frow { display:flex; align-items:flex-start; margin-bottom:16px; }
+  .frow .lbl { width:110px; text-align:right; color:#333; font-size:13px; padding-top:7px; padding-right:12px; }
+  .frow .ctl { flex:1; }
+  .inp { border:1px solid #DCDFE6; border-radius:4px; padding:7px 10px; font-size:13px; width:220px; color:#333; background:#fff; }
+  .inp.err{ border-color:#F0250B; }
+  .errmsg{ color:#F0250B; font-size:12px; margin-top:4px; }
+  .hint{ color:#999; font-size:12px; margin-top:4px; }
+  .chip{ display:inline-block; border:1px solid #35a7ff; color:#35a7ff; border-radius:12px; padding:2px 12px; font-size:12px; margin:0 8px 8px 0; }
+  .chip .rm{ margin-left:6px; cursor:pointer; }
+  .picker{ display:inline-flex; align-items:center; border:1px solid #DCDFE6; border-radius:4px; padding:6px 10px; font-size:13px; color:#666; width:220px; justify-content:space-between; }
+
+  /* status pills */
+  .pill{ display:inline-block; border-radius:3px; padding:1px 9px; font-size:12px; }
+  .pill.wait{ background:#fdf6ec; color:#F79A2B; }
+  .pill.ok{ background:#f0f9eb; color:#5FAF02; }
+  .pill.fail{ background:#fef0f0; color:#F0250B; }
+  .pill.cancel{ background:#f4f4f5; color:#909399; }
+
+  /* toast */
+  .toast{ display:inline-flex; align-items:center; gap:8px; background:#f0f9eb; border:1px solid #e1f3d8; color:#5FAF02; border-radius:4px; padding:9px 16px; font-size:13px; margin-bottom:14px; }
+  .toast.blue{ background:#ecf5ff; border-color:#d9ecff; color:#35a7ff; }
+  .toast .dot{ width:14px;height:14px;border-radius:50%;background:currentColor;color:#fff;text-align:center;line-height:14px;font-size:10px;}
+  .result-line{ font-size:13px; color:#333; margin:4px 0; }
+  .result-line .g{ color:#5FAF02; } .result-line .y{ color:#F79A2B; } .result-line .r{ color:#F0250B; }
+  .batch-hd{ display:flex; justify-content:space-between; align-items:center; background:#fafafa; border:1px solid #eee; border-radius:4px; padding:8px 12px; margin:14px 0 6px; font-size:13px; }
+  .batch-hd .bt{ color:#666; } .batch-hd .bt b{ color:#333; }
+  .toolbar{ display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+  .pg{ text-align:right; color:#999; font-size:12px; margin-top:12px; }
+  .newbadge{ display:inline-block; background:#F0250B; color:#fff; font-size:11px; border-radius:2px; padding:0 5px; margin-left:6px; vertical-align:middle; }
+</style>
+</head>
+<body>
+  <h1>活动商品「定时追加库存任务」批量化 · 交互原型（7 帧完整操作链）</h1>
+  <div class="sub">PRD-2026-010-iso ｜ 端：商家后台 PC（fed.shop-brand，Element UI）｜ 入口：活动管理 → 查看活动商品 → 活动库存列齿轮 → 设置库存任务弹窗</div>
+  <div class="legend">
+    <b>渲染说明：</b><span style="color:#5FAF02;">■ 绿标 = 真实渲染帧</span>（现状线上页面截图，见同目录 00-real-entry-current-dialog.png / 00b-real-entry-activityware-gear.png）；
+    <span style="color:#F79A2B;">■ 黄标 = 高保真示意帧</span>（批量能力线上尚不存在，样式取自 design-tokens.md 源码真实值，⚠️ 非真实渲染）。<br>
+    <b>7 必需帧对照</b>（interaction-path-matrix）：①入口发起 ②填写 ③异常态 ④提交结果 ⑤主体列表(含空态) ⑥二次确认 ⑦确认后结果。数据为示例。
+  </div>
+
+  <!-- ===================== 帧1 入口发起帧 ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag real">帧1 · 入口发起</span> 真实入口页（活动商品管理 /activityShopManage → 活动库存列齿轮 → 设置库存任务弹窗），新增「批量新增」入口锚在此真实弹窗上 <small>· 现状真图见 00b/00-real-entry*.png</small></div>
+    <div class="frame-body">
+      <div class="shell">
+        <div class="side">
+          <div class="logo">积分商城管理后台</div>
+          <div class="mi">商品管理</div>
+          <div class="mi">数据中心</div>
+          <div class="mi on">活动管理</div>
+          <div class="mi">订单管理</div>
+          <div class="mi">商家管理</div>
+        </div>
+        <div class="main">
+          <div class="mask">
+            <div class="dlg">
+              <div class="dlg-h"><span class="t">设置库存任务</span><span class="tip">当前可追加库存：320</span><span class="x">✕</span></div>
+              <div class="dlg-b">
+                <div class="toolbar">
+                  <span class="btn pri sm">批量新增<span class="newbadge">本期新增</span></span>
+                  <span class="btn sm">新增任务</span>
+                  <span class="btn danger sm">批量撤销<span class="newbadge">本期新增</span></span>
+                  <span style="color:#999;font-size:12px;margin-left:auto;">（现状仅"新增任务"单条；本期加"批量新增"与"批量撤销"）</span>
+                </div>
+                <table>
+                  <thead><tr><th style="width:32px;"></th><th>补充时间</th><th>补充数量</th><th>执行状态</th><th>实际补入</th><th>操作</th></tr></thead>
+                  <tbody>
+                    <tr><td>—</td><td colspan="5" class="empty" style="text-align:center;">进入弹窗默认展示本活动商品已有任务；点「批量新增」进入帧2</td></tr>
+                  </tbody>
+                </table>
+                <div class="pg">共 0 条 ｜ 10 条/页 ｜ &lt; 1 &gt; ｜ 前往 1 页</div>
+              </div>
+              <div class="dlg-f"><span class="btn pri">关闭</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 帧2 填写帧 ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag mock">帧2 · 填写（含提交按钮）</span> 批量新增表单：日期范围 × 每日时刻(多) × 多商品 × 每商品追加量 <small>· ⚠️ 高保真示意</small></div>
+    <div class="frame-body">
+      <div class="mask">
+        <div class="dlg">
+          <div class="dlg-h"><span class="t">批量新增追加库存任务</span><span class="x">✕</span></div>
+          <div class="dlg-b">
+            <div class="frow">
+              <div class="lbl">日期范围:</div>
+              <div class="ctl"><span class="picker">2026-08-01 ～ 2026-08-07 <span style="color:#999;">📅</span></span><div class="hint">系统按范围内每一天展开；须落在活动可兑时间窗内</div></div>
+            </div>
+            <div class="frow">
+              <div class="lbl">每日追加时刻:</div>
+              <div class="ctl">
+                <span class="chip">10:00 <span class="rm">✕</span></span><span class="chip">20:00 <span class="rm">✕</span></span><span class="btn txt sm">+ 添加时刻</span>
+                <div class="hint">精确到分钟；可多个时刻，每个时刻每天各生成一条</div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="lbl">选择活动商品:</div>
+              <div class="ctl">
+                <span class="chip">2201 维C泡腾片 · 追加量 <input class="inp" style="width:90px;padding:3px 6px;" value="100"> <span class="rm">✕</span></span>
+                <span class="chip">2202 电子血压计 · 追加量 <input class="inp" style="width:90px;padding:3px 6px;" value="50"> <span class="rm">✕</span></span>
+                <div style="margin-top:8px;"><span class="btn txt sm">+ 从活动商品列表勾选</span></div>
+                <div class="hint">每商品填每日追加量（1~99999999 件，整数）；每天按此量追加（代拍默认"每天相同量"，见 Q1）</div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="lbl"></div>
+              <div class="ctl"><div class="toast blue"><span class="dot">i</span>预计生成 <b style="margin:0 3px;">2 商品 × 7 天 × 2 时刻 = 28</b> 条任务（上限 1000 条/批）</div></div>
+            </div>
+          </div>
+          <div class="dlg-f"><span class="btn">取消</span><span class="btn pri">确认生成</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 帧3 异常态帧 ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag mock">帧3 · 异常态 / 校验</span> 超展开上限 + 必填校验失败，拦在弹窗内 <small>· ⚠️ 高保真示意</small></div>
+    <div class="frame-body">
+      <div class="mask">
+        <div class="dlg">
+          <div class="dlg-h"><span class="t">批量新增追加库存任务</span><span class="x">✕</span></div>
+          <div class="dlg-b">
+            <div class="toast" style="background:#fef0f0;border-color:#fde2e2;color:#F0250B;"><span class="dot">!</span>展开条数 <b style="margin:0 3px;">3600</b> 超过单批上限 1000 条，请缩小日期范围/时刻/商品数量后重试</div>
+            <div class="frow">
+              <div class="lbl">日期范围:</div>
+              <div class="ctl"><span class="picker" style="border-color:#F0250B;">2026-08-01 ～ 2026-09-30 📅</span></div>
+            </div>
+            <div class="frow">
+              <div class="lbl">每日追加时刻:</div>
+              <div class="ctl"><span class="chip">10:00 <span class="rm">✕</span></span><span class="chip">14:00 <span class="rm">✕</span></span><span class="chip">20:00 <span class="rm">✕</span></span></div>
+            </div>
+            <div class="frow">
+              <div class="lbl">选择活动商品:</div>
+              <div class="ctl">
+                <span class="chip" style="border-color:#F0250B;color:#F0250B;">2204 健康礼盒 · 追加量 <input class="inp err" style="width:90px;padding:3px 6px;" value=""> <span class="rm">✕</span></span>
+                <div class="errmsg">请输入追加数量（1~99999999 件）</div>
+                <div class="hint" style="color:#F0250B;">另：所选时刻 14:00 超出活动可兑时间窗（12:00 截止），请调整</div>
+              </div>
+            </div>
+          </div>
+          <div class="dlg-f"><span class="btn">取消</span><span class="btn pri" style="opacity:.5;">确认生成</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 帧4 提交结果反馈帧 ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag mock">帧4 · 提交结果反馈</span> 批量创建成功：成功 N 条 / 跳过 M 条（重复）<small>· ⚠️ 高保真示意</small></div>
+    <div class="frame-body">
+      <div class="mask">
+        <div class="dlg sm">
+          <div class="dlg-h"><span class="t">批量创建结果</span><span class="x">✕</span></div>
+          <div class="dlg-b">
+            <div class="toast"><span class="dot">✓</span>批量创建完成</div>
+            <div class="result-line">成功创建 <span class="g">26</span> 条定时追加库存任务</div>
+            <div class="result-line">跳过 <span class="y">2</span> 条（与已有任务重复：同商品同时刻）</div>
+            <div class="result-line">失败 <span class="r">0</span> 条</div>
+            <div class="hint">本批任务已归为批次 B-20260730-014，可在列表按批次查看与撤销</div>
+          </div>
+          <div class="dlg-f"><span class="btn pri">查看任务列表</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 帧5 主体列表帧（含空态） ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag mock">帧5 · 主体列表（按批次分组 + 执行状态/实际补入列 + 空态）</span> <small>· ⚠️ 高保真示意</small></div>
+    <div class="frame-body">
+      <div class="mask">
+        <div class="dlg">
+          <div class="dlg-h"><span class="t">设置库存任务</span><span class="tip">当前可追加库存：180</span><span class="x">✕</span></div>
+          <div class="dlg-b">
+            <div class="toolbar">
+              <span class="btn pri sm">批量新增</span><span class="btn sm">新增任务</span><span class="btn danger sm">批量撤销</span>
+            </div>
+            <div class="batch-hd"><span class="bt">批次 <b>B-20260730-014</b> · 创建于 2026-07-30 · 共 26 条 · <input type="checkbox"> 全选本批</span><span class="btn txt sm">撤销本批未执行</span></div>
+            <table>
+              <thead><tr><th style="width:32px;"><input type="checkbox"></th><th>补充时间</th><th>补充数量(计划)</th><th>执行状态</th><th>实际补入</th><th>失败原因</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox"></td><td>2026-08-01 10:00</td><td>100</td><td><span class="pill ok">成功</span></td><td>100</td><td>—</td><td><span class="btn txt sm" style="color:#ccc;">撤销</span></td></tr>
+                <tr><td><input type="checkbox"></td><td>2026-08-01 20:00</td><td>100</td><td><span class="pill ok">成功</span></td><td><b style="color:#F79A2B;">60</b></td><td>可用库存不足，补至上限</td><td><span class="btn txt sm" style="color:#ccc;">撤销</span></td></tr>
+                <tr><td><input type="checkbox"></td><td>2026-08-02 10:00</td><td>100</td><td><span class="pill fail">失败</span></td><td>0</td><td>可用库存为0不可添加</td><td><span class="btn txt sm" style="color:#ccc;">撤销</span></td></tr>
+                <tr><td><input type="checkbox" checked></td><td>2026-08-03 10:00</td><td>100</td><td><span class="pill wait">待执行</span></td><td>—</td><td>—</td><td><span class="btn txt sm">撤销</span></td></tr>
+                <tr><td><input type="checkbox" checked></td><td>2026-08-03 20:00</td><td>100</td><td><span class="pill wait">待执行</span></td><td>—</td><td>—</td><td><span class="btn txt sm">撤销</span></td></tr>
+              </tbody>
+            </table>
+            <div class="pg">共 26 条 ｜ 10 条/页 ｜ &lt; 1 2 3 &gt; ｜ 前往 1 页</div>
+
+            <div style="margin-top:18px;border-top:1px dashed #eee;padding-top:12px;">
+              <div class="hint" style="margin-bottom:8px;">空态（该活动商品无任何任务时）：</div>
+              <table>
+                <thead><tr><th>补充时间</th><th>补充数量</th><th>执行状态</th><th>实际补入</th><th>操作</th></tr></thead>
+                <tbody><tr><td colspan="5" class="empty">暂无库存任务</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dlg-f"><span class="btn pri">关闭</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 帧6 二次确认帧 ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag mock">帧6 · 二次确认</span> 批量撤销确认（高风险，点确认前告知后果）<small>· ⚠️ 高保真示意</small></div>
+    <div class="frame-body">
+      <div class="mask">
+        <div class="dlg sm">
+          <div class="dlg-h"><span class="t">确认批量撤销</span><span class="x">✕</span></div>
+          <div class="dlg-b">
+            <div class="result-line">已选中 <b>2</b> 条任务，其中 <span class="y">2</span> 条待执行<b>将被撤销</b>。</div>
+            <div class="result-line">撤销后这些任务到点不再执行。<b style="color:#F0250B;">已执行成功的任务不受影响，已补入的库存不会退回</b>（撤任务≠退库存）。</div>
+            <div class="hint">此操作不可恢复。</div>
+          </div>
+          <div class="dlg-f"><span class="btn">取消</span><span class="btn danger">确认撤销</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 帧7 确认后结果帧 ===================== -->
+  <div class="frame">
+    <div class="frame-cap"><span class="tag mock">帧7 · 确认后结果</span> 点"确认撤销"之后：成功提示 + 列表刷新（被撤行变"已撤销"）<small>· ⚠️ 高保真示意</small></div>
+    <div class="frame-body">
+      <div class="mask">
+        <div class="dlg">
+          <div class="dlg-h"><span class="t">设置库存任务</span><span class="tip">当前可追加库存：180</span><span class="x">✕</span></div>
+          <div class="dlg-b">
+            <div class="toast"><span class="dot">✓</span>撤销成功：已撤销 2 条，跳过 0 条（已执行不可撤）</div>
+            <div class="batch-hd"><span class="bt">批次 <b>B-20260730-014</b> · 共 26 条 · 待执行 22 · 已撤销 2</span></div>
+            <table>
+              <thead><tr><th>补充时间</th><th>补充数量(计划)</th><th>执行状态</th><th>实际补入</th><th>失败原因</th></tr></thead>
+              <tbody>
+                <tr><td>2026-08-01 20:00</td><td>100</td><td><span class="pill ok">成功</span></td><td style="color:#F79A2B;">60</td><td>可用库存不足，补至上限</td></tr>
+                <tr><td>2026-08-03 10:00</td><td>100</td><td><span class="pill cancel">已撤销</span></td><td>—</td><td>—</td></tr>
+                <tr><td>2026-08-03 20:00</td><td>100</td><td><span class="pill cancel">已撤销</span></td><td>—</td><td>—</td></tr>
+                <tr><td>2026-08-04 10:00</td><td>100</td><td><span class="pill wait">待执行</span></td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+            <div class="pg">共 26 条 · 已撤销 2 条已置终态，从"待执行"移除</div>
+          </div>
+          <div class="dlg-f"><span class="btn pri">关闭</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

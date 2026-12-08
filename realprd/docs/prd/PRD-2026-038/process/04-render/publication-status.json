@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-06",
+  "status": "not_published_not_authorized",
+  "reason": "User requested local evaluation; external publication requires authorization under the active developer policy.",
+  "attempted": false,
+  "reporting_script_run": false,
+  "login_setup_run": false,
+  "remote_document_created": false,
+  "raw_transcript_shared": false,
+  "local_reports": ["process/process-report.md", "process/process-report.html", "process/eval-report.md", "process/eval-report.html"],
+  "note": "This is a local publication-status record, not a forged joyspace-upload.json execution result."
+}

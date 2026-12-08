@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-04",
+  "status": "passed",
+  "deliver": {
+    "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/deliver/final.md",
+    "lines": 171,
+    "bytes": 15520,
+    "sha256": "e7e862e87b6c59b6cbedac9db6679b899de5055bf9486deed00f0c9a058f0ae9",
+    "chapters": 6,
+    "features": 3,
+    "strategies": 9,
+    "images": 8
+  },
+  "html": {
+    "bytes": 23461,
+    "sha256": "218af646a3c9fc55db9c4621ab0b8b30072feba4621d3c6ac055d0f7572fdfd6",
+    "h1": 1,
+    "h2": 6,
+    "tables": 9,
+    "images": 8,
+    "text_tokens_preserved": 237,
+    "local_targets_checked": 12,
+    "literal_paired_stars": 0
+  },
+  "atlas": {
+    "images": 11,
+    "sha256": "8b21cbc7a4cd57f3e81fe37b6ca6ba653683eff7e53a938cfa56530a3fb1bfdf"
+  },
+  "png_signature_dimensions_hashes_checked": 11,
+  "reasoning_relation": "exactly_equal_after_removing_4_blocks",
+  "checks": {
+    "draft_l0": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "\nL0 软提醒（不阻断）[draft: /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/draft/v2.md]:\n⚠️ [P2-4] §3.2 3.2 无余额权益推荐 涉金额/权益/资产计量，请补 产品可定义的金额/权益出错场景（软提醒，未阻断）\n⚠️ [P2-4] §3.3 3.3 权益结果下发 涉金额/权益/资产计量，请补 产品可定义的金额/权益出错场景（软提醒，未阻断）\n"
+    },
+    "draft_focus": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "deliver_l0": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "deliver_focus": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "historical_failures_preserved": [
+    {
+      "stage": "initial_v2_l0",
+      "actual_inner_exit": 2,
+      "compound_shell_exit": 0,
+      "reason": "JSON business wording and URL/path scanner false positives; fixed by Writer language and normal relative/reference Markdown; hooks unchanged"
+    },
+    {
+      "stage": "first_html_text_check",
+      "exit": 1,
+      "reason": "formatting markers ** remained in Pandoc AST plain Str while HTML correctly rendered strong; normalized markup in comparison only, PRD/HTML unchanged"
+    }
+  ],
+  "browser_visual_review": "not_performed",
+  "production_validation": "not_performed"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "2af9b3bf8590459aa2293851594bf84c",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-16",
+  "started_at": "2026-11-16T16:41:28.440224+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-037 生成质量评估",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/eval-report.html",
+  "md_sha256": "db23c2955fb3d9232cd8f621616d691a6f32777052fa3b4364cbe0edc45dd668",
+  "html_sha256": "92e1d3b206adcd5ffc7a3100c1a9b39d7b854b8d27a821dc5972301afbd9e929",
+  "updated_at": "2026-11-16T16:41:31.957330+08:00",
+  "folder": {
+    "id": "RBGhIKH7BTjuCHity00I",
+    "name": "2026.11.16-2026.11.22"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "zuTzLolqNQIUZMXyMwII",
+    "fileName": "eval-report.html",
+    "size": 69993,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "klmIyrhw9uy4JTtQfuDL",
+  "body_sha256": "186ed3d29a98752ba8b109765321ddec243cb984217965c55808576b9e63a146",
+  "page_id": "0rO0f24DcCo8nUb9ZNLS",
+  "url": "https://joyspace.jd.com/pages/0rO0f24DcCo8nUb9ZNLS",
+  "scratch_removed": true
+}

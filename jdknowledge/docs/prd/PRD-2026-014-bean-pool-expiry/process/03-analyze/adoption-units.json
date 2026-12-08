@@ -1,0 +1,348 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/draft/v1.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/deliver/final.md",
+  "unit_count": 55,
+  "excluded_non_content_count": 3,
+  "comparison_scale": {
+    "initial_units": 55,
+    "final_units": 17,
+    "initial_bytes": 6168,
+    "final_bytes": 1348,
+    "unit_count_ratio": 0.3091,
+    "large_contraction": true
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 豆池查询接口支持发豆有效期 — PRD 草稿 v1",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U002",
+      "snippet": "## 1. 背景与目标",
+      "verbatim": true,
+      "final_location": "终版第3行"
+    },
+    {
+      "id": "U003",
+      "snippet": "在现有豆池信息查询中提供**营销豆有效期规则**，让调用方获得该池发出的京豆按什么规则过期。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "普通豆允许不返回有效期。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "本次不是查询历史发豆明细的实际到期时间。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "（详见 Claim Ledger C001）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "指定接口已有“京豆有效期天数”返回，源码只对营销豆赋值；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "不能因该字段存在就认定全部有效期规则已完整覆盖。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "（详见 C002、C003）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "## 2. 本期范围",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "- 复用现有豆池信息查询入口；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "营销豆返回豆池现有有效期规则，普通豆允许缺省。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "（C001、C003）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "- 保留已有按天有效期查询能力；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "活动起止时间仍表示活动时间，不作为京豆有效期。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "（C003、C004）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "- 不改有效期设置、发放或过期执行；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "不扩展余额、收支明细、历史批次查询和用户端页面。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "（C005）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "## 3. 规则与异常",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "| 场景 | 业务要求 | 依据 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "| 营销豆已有按天配置 | 返回配置的有效期天数，沿用现有口径 | C003 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "| 普通豆 | 有效期允许不返回，不补普通豆过期规则；缺省不解释为零天或永久有效 | C001、C006 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "| 营销豆非按天或自定义配置 | [需确认] 先核验现有配置和发放链路，再确定查询必须返回的规则类型 | C007 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "| 营销豆配置缺失或读取失败 | 明确未获取到规则，不返回猜测天数，也不将其解释为普通豆缺省 | C006 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "| 存量调用方 | 保持现有输入及既有返回含义，不要求存量调用方为新增信息调整原逻辑 | C005 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "## 4. 影响范围",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "本方仅调整或完善豆池信息查询的有效期返回与说明；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "配置及发放链路维持现状。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "调用方按返回规则使用或展示信息，具体页面策略不在本期设计范围。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "（C005）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "## 5. 验收",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "1. 营销豆按天有效期与豆池配置一致，不误用活动结束时间。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "（C003、C004）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "2. 普通豆不返回有效期时，豆池信息查询仍可成功；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "不要求补齐普通豆有效期。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "（C001）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "3. 配置缺失或读取失败不输出臆测的有效期。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "（C006）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "4. 存量调用逻辑及原有有效期设置、发放、过期规则不受影响。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "（C005）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "5. [需确认] 非天或自定义规则是否存在、是否须补查询返回，等待源码核验。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "（C007）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "## 9. Claim Ledger(可溯源结论表)",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "| claim_id | prd_section | claim_text | claim_type | source | s…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "| C001 | 背景/范围 | 查询京豆有效期规则，普通豆允许不返回，不查询历史已发豆实际到期时间。 | fact | do…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "| C002 | 现状 | 页面定义已有有效期天数字段，并与活动起止时间分列；定义未给出完整规则。 | fact | docs…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "| C003 | 按天配置 | 本地查询代码仅在营销豆时读取活动规则的营销有效期天数，普通豆不赋该值。 | fact | /U…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "| C004 | 时间定义 | 活动起止日期来自活动对象，不是用户到账京豆的实际到期日期。 | fact | /Users/c…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "| C005 | 边界与兼容 | 本期仅完善指定查询能力，保留现有输入/返回，不改配置、发放和过期执行，不扩展其他查询或页面。…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U051",
+      "snippet": "| C006 | 异常语义 | 普通豆缺省不是零天或永久有效；营销豆取不到规则不得编造数值。 | recommendation…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "| C007 | 规则完整性 | 非天或自定义规则是否为有效配置及其查询范围，需先独立核验。 | assumption | /…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "## 10. 待确认项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "| claim_id | 问题 | 影响 | 处理方式 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "| C007 | 现有营销豆生效配置是否包含非天或自定义规则，目标接口缺少哪些表达？ | 决定仅复用按天能力还是补齐规则返回 …",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

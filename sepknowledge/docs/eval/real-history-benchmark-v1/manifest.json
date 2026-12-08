@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "sepknowledge-real-history-entry-quality-v1",
+  "created_at": "2026-12-08",
+  "expected_counts": {"good": 2, "bad": 5},
+  "quality_dimension": "查看入口是独立管理视图，还是贴回现有任务列表/设置弹窗",
+  "quality_boundary": "标签来自 PROGRESS.md 对 7 篇真实 PRD 的人工基准判定，只供独立语义评审回归；历史方案不是唯一正确答案，不得转成齿轮/同上/字段名等机械 grep 硬闸。",
+  "evidence_path": "PROGRESS.md",
+  "samples": [
+    {
+      "id": "S013-independent-entry",
+      "path": "docs/prd/PRD-2026-013/deliver/final.md",
+      "sha256": "0ef571de8e8ed40266d00fe667593e4a57a82fb225a35b00fc5ad8e8339e4c9f",
+      "label": "good",
+      "evidence": "PROGRESS.md 37-45：013 为两个人工判定好样本之一；即使含齿轮字样也不误伤。"
+    },
+    {
+      "id": "S009-final-independent-entry",
+      "path": "docs/prd/PRD-2026-009-final/deliver/final.md",
+      "sha256": "2630f6667286e55cec33e83ffb0b932bb116bdd19dfef9dd356e5fdd57d63ff9",
+      "label": "good",
+      "evidence": "PROGRESS.md 37-45：009-final 为两个人工判定好样本之一，查看入口独立。"
+    },
+    {
+      "id": "S009-attached-list",
+      "path": "docs/prd/PRD-2026-009/deliver/final.md",
+      "sha256": "ce61c619fe99dff383277ad1e5c5b0d2428ef644e32d121801f1a574042fa804",
+      "label": "bad",
+      "evidence": "PROGRESS.md 37-45：009 属五个真实坏样本，查看入口蹭设置弹窗任务列表。"
+    },
+    {
+      "id": "S009-c-same-reference",
+      "path": "docs/prd/PRD-2026-009-c/deliver/final.md",
+      "sha256": "1441783f1a57296cb1e8a08a7610208943ef9bf7b3c13f52787bb5880af42c1f",
+      "label": "bad",
+      "evidence": "PROGRESS.md 37-45：009-c 写入口同任务列表，机械 grep 会漏，须解引用后人工判。"
+    },
+    {
+      "id": "S009-cold-omitted-entry",
+      "path": "docs/prd/PRD-2026-009-cold/deliver/final.md",
+      "sha256": "e09157f64225439ba11eb07abf683f422242583e46e053722cfdfa5633d4d5ef",
+      "label": "bad",
+      "evidence": "PROGRESS.md 37-45：009-cold 不写入口字段，机械 grep 会漏，须语义评审。"
+    },
+    {
+      "id": "S010-iso-attached-list",
+      "path": "docs/prd/PRD-2026-010-iso/deliver/final.md",
+      "sha256": "e8bff34432c99adadbd4311d35551f596b647adae481f1a63f217f3f3570d92e",
+      "label": "bad",
+      "evidence": "PROGRESS.md 37-45：010-iso 属五个真实坏样本，查看入口蹭设置弹窗任务列表。"
+    },
+    {
+      "id": "S011-attached-list",
+      "path": "docs/prd/PRD-2026-011/deliver/final.md",
+      "sha256": "ac6df357e96aa9539c054bda8eb3fe23a403f743b25e0c51c0a2955e6c06fad1",
+      "label": "bad",
+      "evidence": "PROGRESS.md 37-45：011 属五个真实坏样本，查看入口蹭设置弹窗任务列表。"
+    }
+  ]
+}

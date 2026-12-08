@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+body{font-family:"PingFang SC","Helvetica Neue",sans-serif;background:#eef0f3;padding:24px 22px}
+.hd h3{font-size:19px;color:#111}
+.hd p{font-size:12.5px;color:#888;margin:5px 0 16px;line-height:1.7}
+.band{font-size:14.5px;font-weight:600;color:#fff;padding:7px 14px;border-radius:7px;margin:18px 0 12px;display:inline-block}
+.ba{background:#46a05a}.bb{background:#dfa441}
+.band em{font-style:normal;font-weight:400;font-size:12px;opacity:.95;margin-left:8px}
+.wrap{display:flex;gap:16px;align-items:flex-start}
+.col{width:330px;flex:0 0 330px}
+.cap{font-size:12.5px;font-weight:600;color:#222;margin-bottom:3px}
+.cap em{font-style:normal;font-weight:400;color:#8a8a8f;font-size:11px}
+.desc{font-size:11px;color:#8a8a8f;line-height:1.55;margin-bottom:7px;min-height:28px}
+.ph{width:330px;height:470px;background:#f4f4f6;border:1px solid #d6d8dc;border-radius:11px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.nav{height:40px;background:#fff;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:.5px solid #ececec;flex:0 0 40px}
+.nav .bk{position:absolute;left:12px;font-size:16px;color:#333}
+.nav .t{font-size:15px;font-weight:600;color:#1a1a1a}
+.body{flex:1;overflow:hidden;position:relative}
+.tip{background:#fff7e6;color:#b07209;font-size:11px;padding:6px 12px}
+.card{background:#fff;margin:8px 9px;border-radius:8px;padding:11px 12px}
+.addr .l1{font-size:13.5px;color:#1a1a1a;font-weight:600;margin-bottom:3px}
+.addr .l1 span{margin-left:9px;font-weight:400}
+.addr .l2{font-size:11.5px;color:#666;line-height:1.5}
+.sku{display:flex;gap:9px}
+.sku .img{width:54px;height:54px;border-radius:6px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);flex:0 0 54px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.sku .nm{font-size:12.5px;color:#1a1a1a;line-height:1.4;margin-bottom:6px}
+.sku .pr{font-size:12px;color:#e4393c;font-weight:600}
+.sku .qty{font-size:11px;color:#999;float:right;font-weight:400}
+.fee{display:flex;justify-content:space-between;font-size:11.5px;color:#555;padding:4px 0}
+.fee b{color:#1a1a1a;font-weight:500}
+.bar{position:absolute;left:0;right:0;bottom:0;height:48px;background:#fff;border-top:.5px solid #ececec;display:flex;align-items:center;padding:0 12px;gap:10px}
+.bar .tot{flex:1;font-size:11.5px;color:#333}
+.bar .tot b{color:#e4393c;font-size:15px;font-weight:600}
+.btn{background:#e4393c;color:#fff;font-size:13.5px;font-weight:600;padding:8px 20px;border-radius:17px}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.dia{width:258px;background:#fff;border-radius:10px;padding:20px 18px 0;text-align:center}
+.dia .dc{font-size:12.5px;color:#333;line-height:1.7;margin-bottom:18px;text-align:left}
+.dia .db{border-top:.5px solid #ececec;margin:0 -18px;display:flex}
+.dia .db div{flex:1;padding:11px 0;font-size:14px;color:#e4393c;font-weight:500}
+.alist{background:#fff;margin:8px 9px;border-radius:8px;padding:12px}
+.arow{display:flex;gap:8px;align-items:flex-start;padding:10px 0}
+.arow+.arow{border-top:.5px solid #f0f0f0}
+.ck{width:16px;height:16px;border-radius:50%;border:1.5px solid #ccc;flex:0 0 16px;margin-top:2px}
+.ck.on{background:#e4393c;border-color:#e4393c;position:relative}
+.ck.on::after{content:"✓";color:#fff;font-size:10px;position:absolute;left:3px;top:-1px}
+.aadd{position:absolute;left:12px;right:12px;bottom:12px;background:#e4393c;color:#fff;text-align:center;padding:10px 0;border-radius:19px;font-size:14px;font-weight:600}
+.tagdef{display:inline-block;font-size:9.5px;color:#e4393c;border:1px solid #e4393c;border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:middle;font-weight:400}
+.note{margin-top:8px;font-size:11px;color:#7b7b80;line-height:1.6;background:#fff;border-radius:6px;padding:8px 10px;border-left:3px solid #c9ced6}
+.note b{color:#444}
+.same{color:#1c6b32;font-weight:600}
+.diff{color:#b3312c;font-weight:600}
+.warn{margin-top:16px;background:#fff6f6;border:1.5px solid #e8b4b2;border-radius:9px;padding:13px 16px;font-size:12.5px;line-height:1.9;color:#8a2f2b;max-width:1380px}
+.warn b{color:#b3312c}
+</style></head><body>
+
+<div class="hd">
+  <h3>洗衣兑换 TOP5 地址限制 · C 端页面</h3>
+  <p>按「方案已定：复用家政现有地址校验」确认后的版本。<span class="same">绿字=与家政完全一致</span>　<span class="diff">红字=复用后被动继承、需业务知晓的点</span></p>
+</div>
+
+<div class="band ba">复用家政现有校验<em>C 端零改动，文案与家政一字不差</em></div>
+
+<div class="wrap">
+  <div class="col">
+    <div class="cap">① 结算页 · 正常态</div>
+    <div class="desc">用户从洗衣权益点兑换进来。</div>
+    <div class="ph">
+      <div class="nav"><div class="bk">‹</div><div class="t">提交兑换申请</div></div>
+      <div class="body">
+        <div class="tip">收货地址为商家配送订单所需</div>
+        <div class="card addr"><div class="l1">张**<span>138****6688</span></div><div class="l2">北京市朝阳区建国路 88 号 SOHO 现代城 A 座 1802 室</div></div>
+        <div class="card sku"><div class="img">🧺</div><div style="flex:1"><div class="nm">京东洗衣 · 衣鞋任洗 2 件<span class="qty">x1</span></div><div class="pr">0 积分</div></div></div>
+        <div class="card"><div class="fee"><span>运费</span><b>免运费</b></div><div class="fee"><span>可用京豆</span><b>12,800</b></div></div>
+      </div>
+      <div class="bar"><div class="tot">合计 <b>0 积分</b></div><div class="btn">提交订单</div></div>
+    </div>
+    <div class="note"><span class="same">无变化</span></div>
+  </div>
+
+  <div class="col">
+    <div class="cap">② 地址不是常用地址</div>
+    <div class="desc">点提交后校验不通过。不扣积分、不占库存。</div>
+    <div class="ph">
+      <div class="nav"><div class="bk">‹</div><div class="t">提交兑换申请</div></div>
+      <div class="body">
+        <div class="tip">收货地址为商家配送订单所需</div>
+        <div class="card addr"><div class="l1">张**<span>138****6688</span></div><div class="l2">上海市浦东新区世纪大道 100 号环球金融中心 56 层</div></div>
+        <div class="card sku"><div class="img">🧺</div><div style="flex:1"><div class="nm">京东洗衣 · 衣鞋任洗 2 件<span class="qty">x1</span></div><div class="pr">0 积分</div></div></div>
+        <div class="mask"><div class="dia">
+          <div class="dc">系统识别到您当前的兑换地址非账户常用收货地址，请您切换为常用收货地址后再尝试兑换～</div>
+          <div class="db"><div>我知道了</div></div>
+        </div></div>
+      </div>
+      <div class="bar"><div class="tot">合计 <b>0 积分</b></div><div class="btn">提交订单</div></div>
+    </div>
+    <div class="note"><span class="same">家政现有文案原文</span>，不含"家政"字样，洗衣直接可用。</div>
+  </div>
+
+  <div class="col">
+    <div class="cap">③ 近期未在京东消费 <em class="diff">（复用自带）</em></div>
+    <div class="desc">这套校验的另一类拦截，BRD 没要求但会出现。</div>
+    <div class="ph">
+      <div class="nav"><div class="bk">‹</div><div class="t">提交兑换申请</div></div>
+      <div class="body">
+        <div class="tip">收货地址为商家配送订单所需</div>
+        <div class="card addr"><div class="l1">张**<span>138****6688</span></div><div class="l2">北京市朝阳区建国路 88 号 SOHO 现代城 A 座 1802 室</div></div>
+        <div class="card sku"><div class="img">🧺</div><div style="flex:1"><div class="nm">京东洗衣 · 运动鞋任洗 2 双<span class="qty">x1</span></div><div class="pr">0 积分</div></div></div>
+        <div class="mask"><div class="dia">
+          <div class="dc">您近期未在京东消费过，请您养成良好购物习惯后过几日再来兑换～</div>
+          <div class="db"><div>我知道了</div></div>
+        </div></div>
+      </div>
+      <div class="bar"><div class="tot">合计 <b>0 积分</b></div><div class="btn">提交订单</div></div>
+    </div>
+    <div class="note"><span class="diff">复用后会出现这一态</span>（家政现有校验自带，BRD 没要求），业务是否接受见正文 §4 待确认 2。</div>
+  </div>
+
+  <div class="col">
+    <div class="cap">④ 地址列表页</div>
+    <div class="desc">全部地址都能选，选了提交时才校验。</div>
+    <div class="ph">
+      <div class="nav"><div class="bk">‹</div><div class="t">地址列表</div></div>
+      <div class="body">
+        <div class="alist">
+          <div class="arow"><div class="ck on"></div><div style="flex:1"><div style="font-size:13px;font-weight:600">张**<span style="margin-left:9px;font-weight:400">138****6688</span><span class="tagdef">默认</span></div><div style="font-size:11.5px;color:#666;margin-top:3px;line-height:1.5">北京市朝阳区建国路 88 号 SOHO 现代城 A 座 1802 室</div></div></div>
+          <div class="arow"><div class="ck"></div><div style="flex:1"><div style="font-size:13px;font-weight:600">张**<span style="margin-left:9px;font-weight:400">139****2231</span></div><div style="font-size:11.5px;color:#666;margin-top:3px;line-height:1.5">上海市浦东新区世纪大道 100 号环球金融中心 56 层</div></div></div>
+          <div class="arow"><div class="ck"></div><div style="flex:1"><div style="font-size:13px;font-weight:600">李*<span style="margin-left:9px;font-weight:400">137****9080</span></div><div style="font-size:11.5px;color:#666;margin-top:3px;line-height:1.5">甘肃省陇南市武都区城关镇人民路 12 号</div></div></div>
+        </div>
+        <div class="aadd">新增地址</div>
+      </div>
+    </div>
+    <div class="note"><span class="same">无变化</span>。不裁剪、不标记哪个可用，用户得试错 —— 与家政一致。</div>
+  </div>
+</div>
+
+<div class="warn">
+<b>⚠️ 复用后 BRD 要的「区域未覆盖」提示做不出来</b><br>
+现有校验只返回「地址不符合要求」「近期未消费」两类原因，<b>没有「区域未覆盖」</b>。所以 BRD 要的「地址超出服务范围 → 提示该区域尚未覆盖京东洗衣」这一条，复用家政现有校验时<b>未覆盖区域的地址会落入「地址不符合要求」提示，或者直接放行</b>——具体落到哪种，需研发核实后告知业务（正文 §4 待确认 1）。要不要给洗衣单独再拉一个覆盖范围判断，属超出「直接复用」的额外改造，本次不做。
+</div>
+
+</body></html>

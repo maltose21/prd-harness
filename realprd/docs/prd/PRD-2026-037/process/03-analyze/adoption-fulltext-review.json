@@ -1,0 +1,1832 @@
+{
+  "review_method": "Read all 261 full units from adoption-unit-reading.txt; nonverbatim and changed units compared with current V7 full text; judgement is semantic, not snippet or size based",
+  "rows": [
+    {
+      "id": "U001",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U002",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U003",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U004",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U005",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U006",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U007",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U008",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U009",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U010",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿按三功能九策略记状态；终版按用户暂停存钱罐和抽奖后保留五条规则。"
+    },
+    {
+      "id": "U011",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U012",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U013",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿尚无业务回答；终版已吸收用户供给聊天及调用时刻汇总补充，未获得整体定稿。"
+    },
+    {
+      "id": "U014",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U015",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U016",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿把全部口径列为未确认；终版已更新调用时刻、全部符合结果合计，端点与使用细节仍待核，金额格式不再写入正文。"
+    },
+    {
+      "id": "U017",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U018",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿八项均开放；终版只列本期活跃规则的当前问题，暂停项不再作前置依赖，非全部问题已关闭。"
+    },
+    {
+      "id": "U019",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿缺样例范围覆盖包括存钱罐及抽奖；终版暂停这两项，现供给表只保留本期所需资料并标未联调。"
+    },
+    {
+      "id": "U020",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U021",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U022",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U023",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U024",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U025",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U026",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U027",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U028",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U029",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U030",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U031",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U032",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U033",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U034",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U035",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U036",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U037",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U038",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U039",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U040",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U041",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U042",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U043",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U044",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U045",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U046",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U047",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U048",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U049",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U050",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U051",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U052",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U053",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U054",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U055",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U056",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U057",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U058",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U059",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U060",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U061",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U062",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U063",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U064",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U065",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U066",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U067",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U068",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U069",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U070",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U071",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U072",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U073",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U074",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U075",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U076",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U077",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U078",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U079",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U080",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿多种候选统一要求供给方给唯一结果；终版仅限时确认超市选一档，普通多活动和并列分工仍待核，不套同一方案。"
+    },
+    {
+      "id": "U081",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿另下发限量说明并列时限信息；终版限量是否保留待确认，已补超市选档和百分号文案暂定方式，不默认要求倒计时。"
+    },
+    {
+      "id": "U082",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U083",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U084",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U085",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U086",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U087",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U088",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U089",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U090",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U091",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿推理采用整笔从未使用、排除部分使用余额；终版不增加整笔门槛，部分使用剩余如何计入仍待核。"
+    },
+    {
+      "id": "U092",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U093",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿具体纳入48小时边界、排除当前到期点为代拍；终版只保留48小时窗口和剩余合计，精确端点待核。"
+    },
+    {
+      "id": "U094",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U095",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿具体纳入72小时前及当前时刻端点、整笔未使用；终版端点和部分使用识别未定，保留本金或赠金全符合结果合计。"
+    },
+    {
+      "id": "U096",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U097",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U098",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U099",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U100",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U101",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U102",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U103",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U104",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U105",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U106",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U107",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U108",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U109",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U110",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U111",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U112",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U113",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U114",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U115",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U116",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U117",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U118",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第1章、本方资料与第3章保留只在全局选中超市卡后择一并下发的范围；余额分组转为条件，未扩交易或其他卡逻辑。",
+      "difference": null
+    },
+    {
+      "id": "U119",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U120",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U121",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U122",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U123",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U124",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U125",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U126",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U127",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U128",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U129",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U130",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U131",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U132",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U133",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U134",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿按标哪一个数待核，限量为另下发；终版明确以百分号包围连续充X赠Y片段为暂定，识别方与限量保留仍未定。"
+    },
+    {
+      "id": "U135",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U136",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U137",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U138",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U139",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U140",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U141",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U142",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U143",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U144",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U145",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U146",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U147",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U148",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U149",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U150",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U151",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U152",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U153",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U154",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U155",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U156",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U157",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U158",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U159",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U160",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U161",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U162",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U163",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U164",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U165",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U166",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U167",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U168",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U169",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U170",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U171",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U172",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U173",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U174",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U175",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U176",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U177",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U178",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "完整草稿的验收、性能或长篇范围复述从阅读正文裁剪，相关历史稿及过程验证仍留存；本单元全文未在终版直接保留，不以此自动判错误或返工。",
+      "difference": null
+    },
+    {
+      "id": "U179",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U180",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U181",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U182",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿所有八项均开放；终版调用时刻与汇总已补，暂停项不继续列为当前开放依赖，其余未定仍标红。"
+    },
+    {
+      "id": "U183",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U184",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U185",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿要求整笔未用证明；终版要求使用资料但不把整笔从未使用定为门槛，本金实际到账关联仍内部核对。"
+    },
+    {
+      "id": "U186",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿只列目标供给；终版已有超市PRD选一档依据，并将限量说明及文案最终格式保留为暂定，未宣称已接通。"
+    },
+    {
+      "id": "U187",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U188",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "用户后来明确暂不做存钱罐／抽奖，终版保留暂停说明但不保留此项执行规则；属于范围变化，不认定AI初稿多做。",
+      "difference": null
+    },
+    {
+      "id": "U189",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U190",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U191",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿跨三种动作及历史通栏协同；终版只保留本期必要结果与限时渠道入口，不把暂停权益或历史通栏扩成本期依赖。"
+    },
+    {
+      "id": "U192",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U193",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U194",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U195",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U196",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U197",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿缺峰值等资料且专属查询无入口证明；终版暂停峰值和抽奖，已有超市查询PRD依据但没有实际返回和联调。"
+    },
+    {
+      "id": "U198",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U199",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U200",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U201",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U202",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "终版聚焦本期权益选择和下发，未直接保留此条额外通用说明或依赖扩写；内容是否必要由产物评估侧另判，不用采纳率代替质量。",
+      "difference": null
+    },
+    {
+      "id": "U203",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿以已有查询部分成功的代码风险作描述；终版明确超市PRD将超时、熔断返回空与本方约定冲突，仍待确认。"
+    },
+    {
+      "id": "U204",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U205",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U206",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U207",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版标题及第1至3章保留相应主题；仅标题名称、编号或承载方式改变。",
+      "difference": null
+    },
+    {
+      "id": "U208",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿没有业务答复依据；终版已纳入用户调用时刻汇总补充及供给聊天，不再把已回答部分称未答。"
+    },
+    {
+      "id": "U209",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U210",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U211",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U212",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿统一时刻和端点整体待核；终版调用时刻已更新，仅精确窗口端点未定。"
+    },
+    {
+      "id": "U213",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿合计后判断≥1为未确认候选；终版按本次已说明的合计门槛口径写入正常规则。"
+    },
+    {
+      "id": "U214",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿整笔未使用并排除部分剩余作为代拍；终版保留未使用原条件，整笔及部分剩余映射未定，不先增加门槛。"
+    },
+    {
+      "id": "U215",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U216",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.2章五条规则、第2.3章未命中与兜底及第3章结果下发保留此条的本期活跃规则含义；分组编号与重复说明合并，不按措辞变化算规则变化。",
+      "difference": null
+    },
+    {
+      "id": "U217",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U218",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U219",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U220",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿所有原文新增规则待业务审阅；终版部分查询汇总及分工已更新，其他细节仍未整体定稿。"
+    },
+    {
+      "id": "U221",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U222",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿Q1至Q8均作本期外部事项；终版暂停项移出，剩四组外部确认和内部核对，不能直接说原八项已解决。"
+    },
+    {
+      "id": "U223",
+      "full_text_read": true,
+      "semantic": "kept",
+      "final_reference": "终版第2.1章的已取得／未接通区分及对应红字保留本期必要资料和未确认不得升格原则；仅暂停项与已补信息另行更新。",
+      "difference": null
+    },
+    {
+      "id": "U224",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U225",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U226",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U227",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U228",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U229",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U230",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U231",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U232",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U233",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U234",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U235",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U236",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U237",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U238",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U239",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U240",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U241",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U242",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U243",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U244",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U245",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U246",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U247",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U248",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U249",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U250",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U251",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U252",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿迭代状态指三功能九策略；终版已按用户新范围改为五条连续规则。"
+    },
+    {
+      "id": "U253",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U254",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U255",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U256",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "首份完整草稿只有来源快照中的图，正文未带图；终版将六张本期原图就地融合并增加一张总图。"
+    },
+    {
+      "id": "U257",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U258",
+      "full_text_read": true,
+      "semantic": "changed",
+      "final_reference": "已逐条复核初版完整单元与终版全文；差异见difference。",
+      "difference": "初稿全部D1至D6和Q1至Q8未定；终版已更新部分口径和范围，其他未确认仍可见，不宣称全部闭合。"
+    },
+    {
+      "id": "U259",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U260",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    },
+    {
+      "id": "U261",
+      "full_text_read": true,
+      "semantic": "dropped",
+      "final_reference": "已阅读全文，此单元为旧模板、来源指针／残留标注、历史状态或过程说明；终版改用短正文及附件入口，不将链接当作逐条含义保留。",
+      "difference": null
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "prd_id": "PRD-2026-029",
+  "judgements": [
+    {
+      "id": "ENV01",
+      "kind": "env_failure",
+      "evidence": "原会话第89行API错误提示（network_changed_502）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV02",
+      "kind": "env_failure",
+      "evidence": "原会话第93行API错误提示（other）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV03",
+      "kind": "env_failure",
+      "evidence": "原会话第152行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV04",
+      "kind": "env_failure",
+      "evidence": "原会话第164行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV05",
+      "kind": "env_failure",
+      "evidence": "原会话第279行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV06",
+      "kind": "env_failure",
+      "evidence": "原会话第355行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV07",
+      "kind": "env_failure",
+      "evidence": "原会话第425行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV08",
+      "kind": "env_failure",
+      "evidence": "原会话第522行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV09",
+      "kind": "env_failure",
+      "evidence": "原会话第550行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV10",
+      "kind": "env_failure",
+      "evidence": "原会话第557行API错误提示（other）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV11",
+      "kind": "env_failure",
+      "evidence": "原会话第564行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV12",
+      "kind": "env_failure",
+      "evidence": "原会话第571行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV13",
+      "kind": "env_failure",
+      "evidence": "原会话第615行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV14",
+      "kind": "env_failure",
+      "evidence": "原会话第628行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV15",
+      "kind": "env_failure",
+      "evidence": "原会话第637行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV16",
+      "kind": "env_failure",
+      "evidence": "原会话第644行API错误提示（network_changed_502）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "P-TYPE",
+      "kind": "wrong_decision",
+      "evidence": "原会话第747—750行将“促销活动”改为“自营营销活动”；当前枚举仅自营营销(6)受限，不能扩大到自营积分加价购(5)。发生于用户首次收到阅读稿前，未计真人纠偏。"
+    },
+    {
+      "id": "P-VERBOSE",
+      "kind": "verbose_after_correction",
+      "evidence": "原会话第810行用户明确“太啰嗦了，反复出现内容”；首次阅读稿§1—3反复讲字段、角标、资格、预算与保障；第875行才收窄v2。范围外功能另进产物账，此处只计重复表达和交付体量。"
+    },
+    {
+      "id": "ENV17",
+      "kind": "env_failure",
+      "evidence": "原会话第820行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    },
+    {
+      "id": "ENV18",
+      "kind": "env_failure",
+      "evidence": "原会话第880行API错误提示（rate_limit_429）；按独立提示事件留痕，不能将18条提示等同18个不同故障根因。"
+    }
+  ]
+}

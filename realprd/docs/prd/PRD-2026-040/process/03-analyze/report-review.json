@@ -1,0 +1,18 @@
+{
+  "schema": "prd-evaluation/report-review/v1",
+  "verdict": "supported",
+  "report_body_sha256": "59a483bd4e2d897288750ab00c2bc0f0f8ce431788ea75d5d335ed1b3f779ab7",
+  "process_sha256": "2aab4764f2c657f4d42fb32be5dbc338f5b372164964171ccb9e1dab2ff455a9",
+  "changepoints_sha256": "2a655892daf0097cc36f902774a09fae6ea141d8f377cc8b25f9dcf6282c5617",
+  "rationale": "逐句对照原始需求 BRD、初稿 v1、终稿 v3，核对两处返工（漏抽默认选中职责并错误归属、过度追问门店折扣）与两侧判定账及同因映射；不声称历史事实重验",
+  "evidence_refs": [
+    "process:E1",
+    "process:E2",
+    "changepoint:E-REQ2"
+  ],
+  "analysis_sha256": {
+    "01-collect/source-manifest.json": "6cd308838ee091a21e7c1838d19e493088aab2f067725cbdfb3a75119f526807",
+    "01-collect/knowledge-trace.json": "0f69bf80a246e4694d251806f3e8e9a63016c7915d364ddc91c77bb0214d1a53",
+    "02-clean/rework-trace.json": "7efe79edabb4a56b3378ff0f84e2f7230f1fa6c0548df9faa3a3d0166b683c3d"
+  }
+}

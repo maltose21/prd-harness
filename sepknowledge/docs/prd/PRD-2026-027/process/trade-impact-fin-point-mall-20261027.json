@@ -1,0 +1,254 @@
+{
+  "symbol": "com.jd.fin.pointmall.infra.right.gateway.impl::JdPassSubmitOrderGatewayImpl::buildSubmitOrderParam",
+  "depth": 3,
+  "nodeCount": 41,
+  "edgeCount": 40,
+  "affected": [
+    {
+      "name": "buildSubmitOrderParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 224
+    },
+    {
+      "name": "createPaasErpOrder",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 151
+    },
+    {
+      "name": "createPaasErpOrder",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/rights/erp/gateway/JdPassSubmitOrderGateway.java",
+      "startLine": 8
+    },
+    {
+      "name": "createErpPassOrder",
+      "kind": "method",
+      "filePath": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/rights/handler/impl/ERPOrderHandlerImpl.java",
+      "startLine": 263
+    },
+    {
+      "name": "JdPassSubmitOrderGateway",
+      "kind": "interface",
+      "filePath": "fin-pointmall-infra-api/src/main/java/com/jd/fin/pointmall/infra/rights/erp/gateway/JdPassSubmitOrderGateway.java",
+      "startLine": 6
+    },
+    {
+      "name": "JdPassSubmitOrderGatewayImpl",
+      "kind": "class",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 91
+    },
+    {
+      "name": "log",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 93
+    },
+    {
+      "name": "JMI_GENERAL_TRADE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 96
+    },
+    {
+      "name": "SDK_VERSION",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 97
+    },
+    {
+      "name": "LANGUAGE_CODE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 98
+    },
+    {
+      "name": "COUNTRY_CODE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 99
+    },
+    {
+      "name": "CURRENCY_CODE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 100
+    },
+    {
+      "name": "TIMEZONE_OFFSET",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 101
+    },
+    {
+      "name": "TENANT_ID",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 102
+    },
+    {
+      "name": "COUPON_HAS_BEEN_USED_ERROR_CODE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 103
+    },
+    {
+      "name": "PAAS_CREATE_ORDER_NO_STOCK",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 104
+    },
+    {
+      "name": "VERTICAL_TAG_CHILD_IDENTITY_PLUS",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 105
+    },
+    {
+      "name": "ORDER_TYPE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 110
+    },
+    {
+      "name": "BUSINESS_TYPE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 115
+    },
+    {
+      "name": "ORG_TYPE",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 120
+    },
+    {
+      "name": "freightTypeMap",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 123
+    },
+    {
+      "name": "systemName",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 127
+    },
+    {
+      "name": "USER_AGENT_ID",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 132
+    },
+    {
+      "name": "BUID",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 137
+    },
+    {
+      "name": "submitOrderExportService",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 145
+    },
+    {
+      "name": "duccGateway",
+      "kind": "field",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 148
+    },
+    {
+      "name": "addTaxParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 295
+    },
+    {
+      "name": "addAddressParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 328
+    },
+    {
+      "name": "addTerminalParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 371
+    },
+    {
+      "name": "addShoppingListParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 402
+    },
+    {
+      "name": "addProductParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 421
+    },
+    {
+      "name": "writeCostInProductXML",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 436
+    },
+    {
+      "name": "addPriceParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 496
+    },
+    {
+      "name": "addQuantityParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 517
+    },
+    {
+      "name": "addFreightParamNew",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 535
+    },
+    {
+      "name": "addOrderParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 622
+    },
+    {
+      "name": "addCouponParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 704
+    },
+    {
+      "name": "addAmountParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 730
+    },
+    {
+      "name": "addPromotionParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 788
+    },
+    {
+      "name": "buildIdentityInfoParam",
+      "kind": "method",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 818
+    },
+    {
+      "name": "com.jd.fin.pointmall.infra.right.gateway.impl",
+      "kind": "namespace",
+      "filePath": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/right/gateway/impl/JdPassSubmitOrderGatewayImpl.java",
+      "startLine": 1
+    }
+  ]
+}

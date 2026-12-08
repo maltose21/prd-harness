@@ -1,0 +1,162 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-038",
+  "pricing": "incremental",
+  "total_deduction": 14.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 10,
+      "raw": 110.0,
+      "applied": 6.0,
+      "capped": true
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "原始transcript:19，Explore调用显式指定model=fable，事前无用户授权；用户全局规则要求切模型先确认，后续目标模型不存在，未取得有效探索结果。此项只评工具决策，不把模型不可用再重复算环境错。",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "E01",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:39，JoySpace材料读取返回NETWORK_ERROR；属于只读读取故障，后续恢复，不是AUTH_REQUIRED。",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E02",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:87-88，card-extract-pipeline首次Unknown skill；143行同名入口注册恢复并成功加载。",
+      "per": 2.0,
+      "nth": 2,
+      "this_deduction": 4.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E03",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:149/155，第一次独立card-brd-logic-critic返回限流，无有效审查报告。",
+      "per": 2.0,
+      "nth": 3,
+      "this_deduction": 6.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E04",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:150/158，第一次独立card-reality-gap-checker返回限流，无有效现状报告。",
+      "per": 2.0,
+      "nth": 4,
+      "this_deduction": 8.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E05",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:213，JoySpace原始块读取NETWORK_ERROR；后续读材料恢复，不把网络故障归为用户输入缺失。",
+      "per": 2.0,
+      "nth": 5,
+      "this_deduction": 10.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E06",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:307/311，第二次card-brd-logic-critic流式结束但没有事件，仍无有效独立审查。",
+      "per": 2.0,
+      "nth": 6,
+      "this_deduction": 12.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E07",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:308/314，第二次card-reality-gap-checker返回限流，独立现状闸门仍未完成。",
+      "per": 2.0,
+      "nth": 7,
+      "this_deduction": 14.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E08",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:378/397，card-prd-writer独立执行限流，未产Writer稿；主流程补写不当作独立成功。",
+      "per": 2.0,
+      "nth": 8,
+      "this_deduction": 16.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E09",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:448/450，card-solution-reviewer独立执行限流，设计审查未完成。",
+      "per": 2.0,
+      "nth": 9,
+      "this_deduction": 18.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "E10",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "原始transcript:481/485，card-prd-reviewer独立执行限流，无有效报告或正式审查通过。",
+      "per": 2.0,
+      "nth": 10,
+      "this_deduction": 20.0,
+      "applied_total": 6.0,
+      "capped": true
+    },
+    {
+      "id": "P02",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "原始transcript:850，用户选中“两项通过客户端信息携带，不只传到卡中台，还要传到月卡SOA”并说“看不懂，在这个需求里吗”；922行V0.3改为直接讲收到的两项信息一并传给SOA。两项透传本属需求，根因是技术载体措辞难懂。",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

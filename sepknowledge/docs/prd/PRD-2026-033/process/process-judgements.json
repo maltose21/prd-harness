@@ -1,0 +1,65 @@
+{
+  "judgements": [
+    {
+      "id": "J01",
+      "kind": "wrong_decision",
+      "evidence": "L251 用户质疑没走 sepknowledge skill 和知识库"
+    },
+    {
+      "id": "J02",
+      "kind": "ai_expression_corrected",
+      "evidence": "L1037 太啰嗦了，翻来覆去就一件事"
+    },
+    {
+      "id": "J03",
+      "kind": "verbose_after_correction",
+      "evidence": "L1047 还是啰嗦，看不出要做什么，也没图"
+    },
+    {
+      "id": "J04",
+      "kind": "ai_expression_corrected",
+      "evidence": "L1095 现在家政调的哪个接口？我看不到图"
+    },
+    {
+      "id": "J05",
+      "kind": "ai_expression_corrected",
+      "evidence": "L1120 你的验收、待确认有多少真的是需要我们做的"
+    },
+    {
+      "id": "J06",
+      "kind": "wrong_decision",
+      "evidence": "L1137 常用地址口径我为什么要关心？无脑请求当前地址能不能兑换"
+    },
+    {
+      "id": "J07",
+      "kind": "ai_expression_corrected",
+      "evidence": "L1154 你知道吗你就瞎编"
+    },
+    {
+      "id": "J08",
+      "kind": "wrong_decision",
+      "evidence": "L1250 你没有基于我给的核心要求去写（复用就用/不能就切plus）"
+    },
+    {
+      "id": "J09",
+      "kind": "ai_expression_corrected",
+      "evidence": "L1285 你要核对一下原型对不对"
+    },
+    {
+      "id": "J10",
+      "kind": "wrong_decision",
+      "evidence": "process/gap-evidence-v3.md 判定档位：v1/v2 判复用/配置，被代码实测推翻3处"
+    },
+    {
+      "id": "J11",
+      "kind": "env_failure",
+      "evidence": "L299 Explore ECONNRESET；L661 general-purpose StreamTruncated"
+    },
+    {
+      "id": "J12",
+      "kind": "env_failure",
+      "evidence": "L1311 模型 claude-opus-5 不可用，会话坏掉"
+    }
+  ],
+  "prd_id": "PRD-2026-033"
+}

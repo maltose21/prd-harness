@@ -1,0 +1,5181 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-11-12",
+  "source_verification": "sha256_verified",
+  "source_binding": {
+    "schema": "prd-process-analyzer/adoption-sources/v1",
+    "path_base": "units_file_parent",
+    "initial": {
+      "path": "../../../draft/v3.md",
+      "sha256": "769bf8ce0c529c29cd53a81283641b5b26ecbf6746fb0f9136010b8d9d4c3d28"
+    },
+    "final": {
+      "path": "../../../deliver/final.md",
+      "sha256": "2e8a6d71e2e80e08612cebdb50e44132cc015512b508756d0725fae804577402"
+    }
+  },
+  "units_sha256": "9d22c259f48245ebed9a56e7270b3075b9008bca2d26dcae5024dcca71b0e822",
+  "judgements_sha256": "33d44aa4a52a7330f1a195ed887f16c4fc8729f3fb65f239f361e72be1db3677",
+  "excluded_non_content_count": 24,
+  "excluded_builtin_count": 24,
+  "excluded_profile_count": 0,
+  "raw_unit_count": 221,
+  "raw_unit_inventory": [
+    {
+      "text": "## 0. BRD 充分性评估",
+      "lines": [
+        1,
+        1
+      ],
+      "raw_unit": 1,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U001"
+    },
+    {
+      "text": "| 维度 | BPRD 是否覆盖 | 处理 |",
+      "lines": [
+        3,
+        3
+      ],
+      "raw_unit": 2,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U002"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        4,
+        4
+      ],
+      "raw_unit": 3,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 卡范围与创建方 | 是 | 直接采用：时尚品牌购物卡，采销端创建不计入 |",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 4,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U003"
+    },
+    {
+      "text": "| 余额口径（品牌卡） | 是 | 本金+赠金 |",
+      "lines": [
+        6,
+        6
+      ],
+      "raw_unit": 5,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U004"
+    },
+    {
+      "text": "| 余额口径（品类卡/E卡） | 否 | §3.3 待确认，不默认 |",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 6,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U005"
+    },
+    {
+      "text": "| 选卡与并列兜底 | 是 | 余额最大，并列取卡标识小 |",
+      "lines": [
+        8,
+        8
+      ],
+      "raw_unit": 7,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U006"
+    },
+    {
+      "text": "| 无余额活动分支 | 部分 | 优先非会员卡与最低档已给；多卡多活动并列未给，§3.1 待确认 |",
+      "lines": [
+        9,
+        9
+      ],
+      "raw_unit": 8,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U007"
+    },
+    {
+      "text": "| 失败语义 | 否 | 按既有异常原则补齐（§3.4） |",
+      "lines": [
+        10,
+        10
+      ],
+      "raw_unit": 9,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U008"
+    },
+    {
+      "text": "| 批量规模与性能 | 否 | §3.5、§6 待产研讨论 |",
+      "lines": [
+        11,
+        11
+      ],
+      "raw_unit": 10,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U009"
+    },
+    {
+      "text": "| 展示与跳转承接 | 部分 | 吸底条点击存在两种写法，§7 记为业务确认 |",
+      "lines": [
+        12,
+        12
+      ],
+      "raw_unit": 11,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U010"
+    },
+    {
+      "text": "| 排期 | 否 | 仅\"11/10 评审后给排期\"，不写为上线日 |",
+      "lines": [
+        13,
+        13
+      ],
+      "raw_unit": 12,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U011"
+    },
+    {
+      "text": "## 0.5 维度分解",
+      "lines": [
+        15,
+        15
+      ],
+      "raw_unit": 13,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U012"
+    },
+    {
+      "text": "本需求为展示聚合类。",
+      "lines": [
+        17,
+        17
+      ],
+      "raw_unit": 14,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U013"
+    },
+    {
+      "text": "覆盖检查轴取\"数据维度 × 余额状态\"，而非展示位——7 个触点的卡中台入参只落在三种数据维度上，按展示位切会把同一套规则复制六遍。",
+      "lines": [
+        17,
+        17
+      ],
+      "raw_unit": 15,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U014"
+    },
+    {
+      "text": "### 组合矩阵",
+      "lines": [
+        19,
+        19
+      ],
+      "raw_unit": 16,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U015"
+    },
+    {
+      "text": "| 数据维度 | 有余额 | 全无余额有活动 | 全无余额无活动 | 覆盖触点 | 正文落点 |",
+      "lines": [
+        21,
+        21
+      ],
+      "raw_unit": 17,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U016"
+    },
+    {
+      "text": "|---|---|---|---|---|---|",
+      "lines": [
+        22,
+        22
+      ],
+      "raw_unit": 18,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 商家 | 取最大余额卡 | 非会员优先，最低档 | 空 | 吸底条（首页、商卡页）、商详店铺卡片 | 3.1 |",
+      "lines": [
+        23,
+        23
+      ],
+      "raw_unit": 19,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U017"
+    },
+    {
+      "text": "| 商家（仅余额） | 取最大余额卡 | 本期不要求 | 空 | 搜后-店铺-店招 | 3.1 |",
+      "lines": [
+        24,
+        24
+      ],
+      "raw_unit": 20,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U018"
+    },
+    {
+      "text": "| 商品×商家 | 商品可用+商家匹配后取最大余额卡 | 该商家创建卡中非会员优先，最低档 | 空 | 推荐 mini 商详、推荐商卡 | 3.2 |",
+      "lines": [
+        25,
+        25
+      ],
+      "raw_unit": 21,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U019"
+    },
+    {
+      "text": "| 商品×商家（仅余额） | 同上 | 本期不要求 | 空 | 搜后-商卡-店招 | 3.2 |",
+      "lines": [
+        26,
+        26
+      ],
+      "raw_unit": 22,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U020"
+    },
+    {
+      "text": "| 商品×卡种 | 过门槛后按固定优先级取一卡种 | 不适用 | 空 | 搜后-商卡-商卡标签 | 3.3 |",
+      "lines": [
+        27,
+        27
+      ],
+      "raw_unit": 23,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U021"
+    },
+    {
+      "text": "失败状态横切全部单元，统一落 3.4。",
+      "lines": [
+        29,
+        29
+      ],
+      "raw_unit": 24,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U022"
+    },
+    {
+      "text": "## 1. 背景与本期改动",
+      "lines": [
+        31,
+        31
+      ],
+      "raw_unit": 25,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U023"
+    },
+    {
+      "text": "品牌购物卡此前只在少量场景露出，用户\"钱在卡里但逛的时候看不见\"。",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 26,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U024"
+    },
+    {
+      "text": "本期在搜索结果页、店铺页、商详和推荐位新增 7 个露出点。",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 27,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U025"
+    },
+    {
+      "text": "卡中台负责：按触点给出的用户、商品、商家，返回该场景应露出的那一张卡的余额；",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 28,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U026"
+    },
+    {
+      "text": "用户没有余额时，返回可充值的活动信息。",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 29,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U027"
+    },
+    {
+      "text": "[from:BPRD §一/§三]",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 30,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "本期要改三件事：",
+      "lines": [
+        35,
+        35
+      ],
+      "raw_unit": 31,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U028"
+    },
+    {
+      "text": "1. 新增**商品与商家成对**的查询维度，并按卡的创建商家与商品展示商家匹配后选卡。",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 32,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U029"
+    },
+    {
+      "text": "现状按商品查卡的结果里不带商家信息，这层匹配做不了。",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 33,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U030"
+    },
+    {
+      "text": "[from:代码验证-按商品查卡结果结构]",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 34,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "2. 新增**选一张卡**的规则（见 3.1）。",
+      "lines": [
+        38,
+        38
+      ],
+      "raw_unit": 35,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U031"
+    },
+    {
+      "text": "现状的活动推荐与本期方向相反。",
+      "lines": [
+        38,
+        38
+      ],
+      "raw_unit": 36,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U032"
+    },
+    {
+      "text": "[from:BPRD §三各行；",
+      "lines": [
+        38,
+        38
+      ],
+      "raw_unit": 37,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U033"
+    },
+    {
+      "text": "代码验证-商家维度活动推荐]",
+      "lines": [
+        38,
+        38
+      ],
+      "raw_unit": 38,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U034"
+    },
+    {
+      "text": "3. 失败与无卡必须可区分（见 3.4）。",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 39,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U035"
+    },
+    {
+      "text": "[from:LR-001；",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 40,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U036"
+    },
+    {
+      "text": "旧PRD §3.1]",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 41,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U037"
+    },
+    {
+      "text": "不做：搜后筛选标签（BPRD 标暂缓）、订单列表推卡入参（10/19 会议，另一需求）、充值支付核销退款入会、页面展示与跳转逻辑。",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 42,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U038"
+    },
+    {
+      "text": "[from:BPRD §三暂缓行；",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 43,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U039"
+    },
+    {
+      "text": "慧记 10/19]",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 44,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U040"
+    },
+    {
+      "text": "与上一版搜索露出（PRD-2026-024 交付版）的口径变更：",
+      "lines": [
+        43,
+        43
+      ],
+      "raw_unit": 45,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U041"
+    },
+    {
+      "text": "| 项 | 上一版 | 本期 | 来源 |",
+      "lines": [
+        45,
+        45
+      ],
+      "raw_unit": 46,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U042"
+    },
+    {
+      "text": "|---|---|---|---|",
+      "lines": [
+        46,
+        46
+      ],
+      "raw_unit": 47,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 搜后商卡/店铺卡范围 | 仅品牌会员购物卡 | 时尚品牌购物卡，含品牌卡与品牌会员卡 | [from:旧PRD §1 范围 对比 BPRD §三-1/2] |",
+      "lines": [
+        47,
+        47
+      ],
+      "raw_unit": 48,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U043"
+    },
+    {
+      "text": "| 搜后店铺位余额口径 | 该店所有品牌会员卡本金+赠金**之和** | 该商家创建卡中**单张**余额最大者 | [from:旧PRD §3.2 对比 BPRD §三-2 step2] |",
+      "lines": [
+        48,
+        48
+      ],
+      "raw_unit": 49,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U044"
+    },
+    {
+      "text": "| 跳转链接 | 卡中台按来源渠道拼充值落地页链接随结果返回 | 搜后三处明确不需要跳转，卡中台不再为其提供链接；其余触点只返回选中卡定位信息供端承接 | [from:旧PRD §3.1 跳转链接 对比 BPRD §三-1/2/3] |",
+      "lines": [
+        49,
+        49
+      ],
+      "raw_unit": 50,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U045"
+    },
+    {
+      "text": "卡范围与余额口径：仅时尚品牌购物卡，创建人为商家，采销端创建的卡不计入；",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 51,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U046"
+    },
+    {
+      "text": "品牌卡余额=本金+赠金。",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 52,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U047"
+    },
+    {
+      "text": "品类卡与E卡仅用于搜后商卡标签。",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 53,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U048"
+    },
+    {
+      "text": "[from:BPRD §三各行；",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 54,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U049"
+    },
+    {
+      "text": "慧记 10/22 00:15:44]",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 55,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U050"
+    },
+    {
+      "text": "## 2. 触点差异矩阵",
+      "lines": [
+        53,
+        53
+      ],
+      "raw_unit": 56,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U051"
+    },
+    {
+      "text": "| BPRD 触点 | 功能 | 商品可用过滤 | 商家创建匹配 | 无余额时返回活动 | 本期是否跳转 |",
+      "lines": [
+        55,
+        55
+      ],
+      "raw_unit": 57,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U052"
+    },
+    {
+      "text": "|---|---|---|---|---|---|",
+      "lines": [
+        56,
+        56
+      ],
+      "raw_unit": 58,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 搜后-商卡-店招 | 3.2 | 是 | 是 | 否 | 否 [from:BPRD §三-1] |",
+      "lines": [
+        57,
+        57
+      ],
+      "raw_unit": 59,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U053"
+    },
+    {
+      "text": "| 搜后-店铺-店招 | 3.1 | 否 | 是 | 否 | 否 [from:BPRD §三-2] |",
+      "lines": [
+        58,
+        58
+      ],
+      "raw_unit": 60,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U054"
+    },
+    {
+      "text": "| 搜后-商卡-商卡标签 | 3.3 | 是 | 不适用 | 不适用 | 否 [from:BPRD §三-3] |",
+      "lines": [
+        59,
+        59
+      ],
+      "raw_unit": 61,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U055"
+    },
+    {
+      "text": "| 店铺-吸底条（首页、商卡页） | 3.1 | 否 | 是 | 是 | 端承接 [from:BPRD §三-4] |",
+      "lines": [
+        60,
+        60
+      ],
+      "raw_unit": 62,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U056"
+    },
+    {
+      "text": "| 商详-店铺卡片 | 3.1 | 否 | 是 | 是 | 端承接 [from:BPRD §三-5] |",
+      "lines": [
+        61,
+        61
+      ],
+      "raw_unit": 63,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U057"
+    },
+    {
+      "text": "| 推荐-mini 商详 | 3.2 | 是（余额分支） | 是 | 是 | 端承接 [from:BPRD §三-6] |",
+      "lines": [
+        62,
+        62
+      ],
+      "raw_unit": 64,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U058"
+    },
+    {
+      "text": "| 推荐-商卡 | 3.2 | 是（余额分支） | 是 | 是 | 端承接 [from:BPRD §三-7] |",
+      "lines": [
+        63,
+        63
+      ],
+      "raw_unit": 65,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U059"
+    },
+    {
+      "text": "## 3. 功能需求",
+      "lines": [
+        65,
+        65
+      ],
+      "raw_unit": 66,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U060"
+    },
+    {
+      "text": "### 3.1 按商家查该店购物卡（选卡共用规则）",
+      "lines": [
+        67,
+        67
+      ],
+      "raw_unit": 67,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U061"
+    },
+    {
+      "text": "调用方传用户、一个或多个商家、来源渠道；",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 68,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U062"
+    },
+    {
+      "text": "卡中台对每个商家返回一张卡。",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 69,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U063"
+    },
+    {
+      "text": "来源渠道用于区分触点来源，随结果回传，供充值与核销环节归因；",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 70,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U064"
+    },
+    {
+      "text": "本期不因渠道改变选卡结果。",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 71,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U065"
+    },
+    {
+      "text": "[from:BPRD §三-5 备注列]",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 72,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 条件 | 处理与返回 |",
+      "lines": [
+        71,
+        71
+      ],
+      "raw_unit": 73,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U066"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        72,
+        72
+      ],
+      "raw_unit": 74,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 该商家创建的时尚品牌购物卡中，用户有余额（本金+赠金>0） | 取余额最大的一张；余额相同取卡标识较小的一张。返回余额完整数值、本金与赠金分项、卡定位信息与卡的会员属性 [from:BPRD §三-2 step2、§三-4 step1；宪法#1 完整返回] |",
+      "lines": [
+        73,
+        73
+      ],
+      "raw_unit": 75,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U067"
+    },
+    {
+      "text": "| 全部卡都无余额，且其中有进行中充赠活动 | 在有活动的卡里优先非品牌会员购物卡；返回该卡最低充值档位及对应赠金 [from:BPRD §三-4 step2、§三-5 step2] |",
+      "lines": [
+        74,
+        74
+      ],
+      "raw_unit": 76,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U068"
+    },
+    {
+      "text": "| 全部卡都无余额且都无活动 | 返回空结果 [from:BPRD §三-4 step2] |",
+      "lines": [
+        75,
+        75
+      ],
+      "raw_unit": 77,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U069"
+    },
+    {
+      "text": "| 有余额 | 不判断活动状态，有余额即返回 [from:BPRD §三-2/4/5] |",
+      "lines": [
+        76,
+        76
+      ],
+      "raw_unit": 78,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U070"
+    },
+    {
+      "text": "| 命中风控、该卡赠金被置为不可得 | 该档位赠金为 0 时不作为充赠信息返回，等同该卡无可推活动；若该商家全部卡都如此，按\"无活动\"返回空 [from:代码验证-活动查询风控处置；BPRD §三-4 step2\"没有活动则不推\"] |",
+      "lines": [
+        77,
+        77
+      ],
+      "raw_unit": 79,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U071"
+    },
+    {
+      "text": "| 查询失败 | 见 3.4，不按无余额处理 |",
+      "lines": [
+        78,
+        78
+      ],
+      "raw_unit": 80,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U072"
+    },
+    {
+      "text": "余额返回完整数值，是否取整、是否显示小数由各触点展示侧决定，卡中台不裁剪精度。",
+      "lines": [
+        80,
+        80
+      ],
+      "raw_unit": 81,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U073"
+    },
+    {
+      "text": "[from:BPRD §三-1/2\"购物卡余额不展示小数点\"；",
+      "lines": [
+        80,
+        80
+      ],
+      "raw_unit": 82,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U074"
+    },
+    {
+      "text": "宪法#1]",
+      "lines": [
+        80,
+        80
+      ],
+      "raw_unit": 83,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U075"
+    },
+    {
+      "text": "⚠️ [需确认:业务] 同一商家多张非品牌会员卡都有进行中活动，或同一张卡有多个进行中活动时取哪一条，BPRD 未给规则。",
+      "lines": [
+        82,
+        82
+      ],
+      "raw_unit": 84,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U076"
+    },
+    {
+      "text": "**本期不自行设定取舍**，确认前按该商家返回全部候选活动卡及其最低档，由确认后收敛为一张。",
+      "lines": [
+        82,
+        82
+      ],
+      "raw_unit": 85,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U077"
+    },
+    {
+      "text": "影响：确认前承接方需自行选择，可能出现同商家在不同触点展示不同活动。",
+      "lines": [
+        82,
+        82
+      ],
+      "raw_unit": 86,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U078"
+    },
+    {
+      "text": "### 3.2 按商品与其展示商家查购物卡",
+      "lines": [
+        84,
+        84
+      ],
+      "raw_unit": 87,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U079"
+    },
+    {
+      "text": "调用方传用户、**商品与该商品当前展示商家的成对清单**、来源渠道；",
+      "lines": [
+        86,
+        86
+      ],
+      "raw_unit": 88,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U080"
+    },
+    {
+      "text": "卡中台对每个商品返回一张卡。",
+      "lines": [
+        86,
+        86
+      ],
+      "raw_unit": 89,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U081"
+    },
+    {
+      "text": "[from:BPRD §三-1/6/7]",
+      "lines": [
+        86,
+        86
+      ],
+      "raw_unit": 90,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 条件 | 处理与返回 |",
+      "lines": [
+        88,
+        88
+      ],
+      "raw_unit": 91,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U082"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        89,
+        89
+      ],
+      "raw_unit": 92,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 该商品可用、卡的创建商家与该商品展示商家一致、用户有余额 | 按 3.1 的选卡与返回规则 [from:BPRD §三-1 step1-3、§三-6 step1-3] |",
+      "lines": [
+        90,
+        90
+      ],
+      "raw_unit": 93,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U083"
+    },
+    {
+      "text": "| 上述卡都无余额（仅推荐 mini 商详、推荐商卡需要） | 候选为**该展示商家创建的卡**（不再要求当前商品可用），在其中按 3.1 的活动规则选一张 [from:BPRD §三-6 step4、§三-7 step4 原文\"优先展示当前列表的商家id创建的卡中有进行中活动的1张卡\"] |",
+      "lines": [
+        91,
+        91
+      ],
+      "raw_unit": 94,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U084"
+    },
+    {
+      "text": "| 查询失败 | 见 3.4 |",
+      "lines": [
+        92,
+        92
+      ],
+      "raw_unit": 95,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U085"
+    },
+    {
+      "text": "⚠️ [需确认:业务] 上表第二行的候选范围按 BPRD step4 字面理解为不限当前商品可用。",
+      "lines": [
+        94,
+        94
+      ],
+      "raw_unit": 96,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U086"
+    },
+    {
+      "text": "若业务意图是仅限当前商品可用的卡，需明确；",
+      "lines": [
+        94,
+        94
+      ],
+      "raw_unit": 97,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U087"
+    },
+    {
+      "text": "两种理解会导致同一商品是否露出充值引导不同。",
+      "lines": [
+        94,
+        94
+      ],
+      "raw_unit": 98,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U088"
+    },
+    {
+      "text": "搜后-商卡-店招本期不使用无余额分支。",
+      "lines": [
+        96,
+        96
+      ],
+      "raw_unit": 99,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U089"
+    },
+    {
+      "text": "[from:BPRD §三-1]",
+      "lines": [
+        96,
+        96
+      ],
+      "raw_unit": 100,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "### 3.3 按商品查品类卡与E卡",
+      "lines": [
+        98,
+        98
+      ],
+      "raw_unit": 101,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U090"
+    },
+    {
+      "text": "调用方传用户、商品清单；",
+      "lines": [
+        100,
+        100
+      ],
+      "raw_unit": 102,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U091"
+    },
+    {
+      "text": "卡中台对每个商品返回一个卡种。",
+      "lines": [
+        100,
+        100
+      ],
+      "raw_unit": 103,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U092"
+    },
+    {
+      "text": "[from:BPRD §三-3]",
+      "lines": [
+        100,
+        100
+      ],
+      "raw_unit": 104,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 步骤 | 规则 |",
+      "lines": [
+        102,
+        102
+      ],
+      "raw_unit": 105,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U093"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        103,
+        103
+      ],
+      "raw_unit": 106,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 候选范围 | 超市卡、家装卡、图书卡、健康卡、E卡中，该商品可用且用户有余额的 [from:BPRD §三-3 step1] |",
+      "lines": [
+        104,
+        104
+      ],
+      "raw_unit": 107,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U094"
+    },
+    {
+      "text": "| 余额门槛 | 超市卡 ≥0.5 元、家装卡 ≥10 元、图书卡 ≥1 元、健康卡 ≥1 元、E卡 ≥0.5 元；不达门槛的卡不参与 [from:BPRD §三-3 step2] |",
+      "lines": [
+        105,
+        105
+      ],
+      "raw_unit": 108,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U095"
+    },
+    {
+      "text": "| 选一张 | 过门槛的卡按固定优先级取一个卡种：图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡 [from:BPRD §三-3 step2] |",
+      "lines": [
+        106,
+        106
+      ],
+      "raw_unit": 109,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U096"
+    },
+    {
+      "text": "| 无候选 | 返回空 [from:BPRD §三-3] |",
+      "lines": [
+        107,
+        107
+      ],
+      "raw_unit": 110,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U097"
+    },
+    {
+      "text": "优先级的业务含义：商品同时落在多张卡范围内时，优先露出商品本身所属事业部的品类卡；",
+      "lines": [
+        109,
+        109
+      ],
+      "raw_unit": 111,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U098"
+    },
+    {
+      "text": "超市卡覆盖面最广，与图书、家装、健康卡重叠时让位。",
+      "lines": [
+        109,
+        109
+      ],
+      "raw_unit": 112,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U099"
+    },
+    {
+      "text": "[from:BPRD §三-3 业务前置规则补充]",
+      "lines": [
+        109,
+        109
+      ],
+      "raw_unit": 113,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "⚠️ [需确认:业务] 品类卡与E卡的\"余额\"是否同样等于本金+赠金，BPRD 只在品牌卡处写明口径，品类卡处未写。",
+      "lines": [
+        111,
+        111
+      ],
+      "raw_unit": 114,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U100"
+    },
+    {
+      "text": "门槛是 5 个具体金额，判定基数不同会直接改变是否露出，需明确后固化。",
+      "lines": [
+        111,
+        111
+      ],
+      "raw_unit": 115,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U101"
+    },
+    {
+      "text": "⚠️ [需确认:研发] E卡能否在商品维度返回真实可用余额，BPRD 研发备注仍是\"差不多到E卡余额\"，需核实后确认是否随本期一起上。",
+      "lines": [
+        112,
+        112
+      ],
+      "raw_unit": 116,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U102"
+    },
+    {
+      "text": "⚠️ [需确认:产品] 门槛按\"大于等于\"取 BPRD 字面；",
+      "lines": [
+        113,
+        113
+      ],
+      "raw_unit": 117,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U103"
+    },
+    {
+      "text": "若与现有同类门槛的实现口径（严格大于）不一致，以哪一边为准需确认，恰好等于门槛值的用户是否露出会受影响。",
+      "lines": [
+        113,
+        113
+      ],
+      "raw_unit": 118,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U104"
+    },
+    {
+      "text": "### 3.4 失败、空结果与超限",
+      "lines": [
+        115,
+        115
+      ],
+      "raw_unit": 119,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U105"
+    },
+    {
+      "text": "| 情况 | 卡中台返回 | 承接方据此的处理 |",
+      "lines": [
+        117,
+        117
+      ],
+      "raw_unit": 120,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U106"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        118,
+        118
+      ],
+      "raw_unit": 121,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 查到了，但用户没有符合条件的卡 | 空结果 | 不露出 |",
+      "lines": [
+        119,
+        119
+      ],
+      "raw_unit": 122,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U107"
+    },
+    {
+      "text": "| 本金、赠金、活动任一来源失败或超时 | 明确的失败状态；不按 0 余额返回，也不因此进入\"无余额→推活动\"分支 | 不露出 [from:LR-001；旧PRD §3.1] |",
+      "lines": [
+        120,
+        120
+      ],
+      "raw_unit": 123,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U108"
+    },
+    {
+      "text": "| 批量请求中单个商家或单个商品无结果 | 该对象为空，不阻断同批其他对象 | 其余对象正常露出 [from:旧PRD §3.1] |",
+      "lines": [
+        121,
+        121
+      ],
+      "raw_unit": 124,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U109"
+    },
+    {
+      "text": "| 批量请求中单个对象查询失败 | 该对象标失败，与\"无结果\"区分，不影响同批其他对象 | 该对象不露出 |",
+      "lines": [
+        122,
+        122
+      ],
+      "raw_unit": 125,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U110"
+    },
+    {
+      "text": "| 入参数量超过约定批量上限 | 明确的超限状态，不静默只返回部分对象的结果 | 按超限处理，不把缺失对象当作无余额 [from:代码验证-现状按商家查卡仅取首页且超限不提示] |",
+      "lines": [
+        123,
+        123
+      ],
+      "raw_unit": 126,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U111"
+    },
+    {
+      "text": "展示信息来源：本金来自礼品卡侧，赠金与过期时间来自红包侧，活动与档位来自激励侧，卡的创建商家与会员属性来自卡品牌信息。",
+      "lines": [
+        125,
+        125
+      ],
+      "raw_unit": 127,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U112"
+    },
+    {
+      "text": "任一路不可用即属上表第二行。",
+      "lines": [
+        125,
+        125
+      ],
+      "raw_unit": 128,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U113"
+    },
+    {
+      "text": "[from:LR-004、LR-003；",
+      "lines": [
+        125,
+        125
+      ],
+      "raw_unit": 129,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U114"
+    },
+    {
+      "text": "代码验证-余额与活动组装链路]",
+      "lines": [
+        125,
+        125
+      ],
+      "raw_unit": 130,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U115"
+    },
+    {
+      "text": "### 3.5 批量规模与性能",
+      "lines": [
+        127,
+        127
+      ],
+      "raw_unit": 131,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U116"
+    },
+    {
+      "text": "🔧 待产研讨论。",
+      "lines": [
+        129,
+        129
+      ],
+      "raw_unit": 132,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U117"
+    },
+    {
+      "text": "2026-10-22 会议确认：当前购物卡批量查询性能不满足搜索侧要求，需卡中台与搜索/推荐双方研发共同评估，且\"不一定能优化成功\"；",
+      "lines": [
+        129,
+        129
+      ],
+      "raw_unit": 133,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U118"
+    },
+    {
+      "text": "当时判断 11/24 版本赶不上、最早 12/08。",
+      "lines": [
+        129,
+        129
+      ],
+      "raw_unit": 134,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U119"
+    },
+    {
+      "text": "会上未给出每秒调用量、响应时间或单次批量条数目标。",
+      "lines": [
+        129,
+        129
+      ],
+      "raw_unit": 135,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U120"
+    },
+    {
+      "text": "[from:慧记 10/22 00:01:55、00:02:51、00:37:30、00:40:39]",
+      "lines": [
+        129,
+        129
+      ],
+      "raw_unit": 136,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "需研发共同确认：单次最大商品数与商家数、响应时间要求、搜索与推荐叠加后的调用量、超出批量上限的处理（对应 3.4 末行）。",
+      "lines": [
+        131,
+        131
+      ],
+      "raw_unit": 137,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U121"
+    },
+    {
+      "text": "商详店铺卡片为单商家查询，与批量场景分开评估。",
+      "lines": [
+        131,
+        131
+      ],
+      "raw_unit": 138,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U122"
+    },
+    {
+      "text": "[from:慧记 10/22 00:04:54]",
+      "lines": [
+        131,
+        131
+      ],
+      "raw_unit": 139,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "本稿评审通过后需向店铺侧提供对接说明与性能数据。",
+      "lines": [
+        133,
+        133
+      ],
+      "raw_unit": 140,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U123"
+    },
+    {
+      "text": "[from:BPRD §三-5 排期列备注]",
+      "lines": [
+        133,
+        133
+      ],
+      "raw_unit": 141,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "## 4. 验收标准（业务语言）",
+      "lines": [
+        135,
+        135
+      ],
+      "raw_unit": 142,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U124"
+    },
+    {
+      "text": "| 对应规则 | 测试条件 | 可观察结果 |",
+      "lines": [
+        137,
+        137
+      ],
+      "raw_unit": 143,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U125"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        138,
+        138
+      ],
+      "raw_unit": 144,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 3.1 选卡 | 用户在某商家有两张有余额的卡，余额分别为 60 元与 90 元 | 返回 90 元的那张 |",
+      "lines": [
+        139,
+        139
+      ],
+      "raw_unit": 145,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U126"
+    },
+    {
+      "text": "| 3.1 并列兜底 | 两张卡余额同为 60 元 | 返回卡标识较小的一张 |",
+      "lines": [
+        140,
+        140
+      ],
+      "raw_unit": 146,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U127"
+    },
+    {
+      "text": "| 3.1 有余额不判活动 | 用户有余额，该卡无进行中活动 | 仍返回余额，不返回活动 |",
+      "lines": [
+        141,
+        141
+      ],
+      "raw_unit": 147,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U128"
+    },
+    {
+      "text": "| 3.1 无余额活动 | 用户在该商家全部卡无余额，非会员卡与会员卡均有活动 | 返回非会员卡，且档位为该卡最低充值档 |",
+      "lines": [
+        142,
+        142
+      ],
+      "raw_unit": 148,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U129"
+    },
+    {
+      "text": "| 3.1 风控 | 活动档位赠金被置 0 | 不返回该档充赠信息；若全部如此按无活动返回空 |",
+      "lines": [
+        143,
+        143
+      ],
+      "raw_unit": 149,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U130"
+    },
+    {
+      "text": "| 3.1 采销卡 | 该商家仅有采销端创建的卡 | 返回空 |",
+      "lines": [
+        144,
+        144
+      ],
+      "raw_unit": 150,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U131"
+    },
+    {
+      "text": "| 3.2 商家匹配 | 商品可用的卡创建商家与展示商家不一致 | 该商品返回空 |",
+      "lines": [
+        145,
+        145
+      ],
+      "raw_unit": 151,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U132"
+    },
+    {
+      "text": "| 3.3 门槛 | 用户超市卡余额 0.4 元、图书卡余额 2 元，商品两卡均可用 | 返回图书卡 |",
+      "lines": [
+        146,
+        146
+      ],
+      "raw_unit": 152,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U133"
+    },
+    {
+      "text": "| 3.3 优先级 | 商品同时可用超市卡与健康卡且均过门槛 | 返回健康卡 |",
+      "lines": [
+        147,
+        147
+      ],
+      "raw_unit": 153,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U134"
+    },
+    {
+      "text": "| 3.4 失败 | 赠金来源超时 | 返回失败状态，不返回 0 余额，不进入活动分支 |",
+      "lines": [
+        148,
+        148
+      ],
+      "raw_unit": 154,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U135"
+    },
+    {
+      "text": "| 3.4 批量隔离 | 批量 10 个商家，其中 1 个查询失败 | 该商家标失败，其余 9 个正常返回 |",
+      "lines": [
+        149,
+        149
+      ],
+      "raw_unit": 155,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U136"
+    },
+    {
+      "text": "| 3.4 超限 | 入参数量超过约定上限 | 返回超限状态，不静默截断 |",
+      "lines": [
+        150,
+        150
+      ],
+      "raw_unit": 156,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U137"
+    },
+    {
+      "text": "## 5. 非功能需求（业务视角）",
+      "lines": [
+        152,
+        152
+      ],
+      "raw_unit": 157,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U138"
+    },
+    {
+      "text": "- 余额与充赠数值需与\"我的-卡包\"、店铺会员中心口径一致。",
+      "lines": [
+        154,
+        154
+      ],
+      "raw_unit": 158,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U139"
+    },
+    {
+      "text": "[from:旧PRD §4]",
+      "lines": [
+        154,
+        154
+      ],
+      "raw_unit": 159,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "- 余额返回完整精度，展示侧自行取整。",
+      "lines": [
+        155,
+        155
+      ],
+      "raw_unit": 160,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U140"
+    },
+    {
+      "text": "[from:BPRD §三-1/2]",
+      "lines": [
+        155,
+        155
+      ],
+      "raw_unit": 161,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "- 批量响应时间与调用量目标未定，见 §6。",
+      "lines": [
+        156,
+        156
+      ],
+      "raw_unit": 162,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U141"
+    },
+    {
+      "text": "## 6. 待产研讨论",
+      "lines": [
+        158,
+        158
+      ],
+      "raw_unit": 163,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U142"
+    },
+    {
+      "text": "| 事项 | 未闭合的约束 |",
+      "lines": [
+        160,
+        160
+      ],
+      "raw_unit": 164,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U143"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        161,
+        161
+      ],
+      "raw_unit": 165,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 批量查询性能 | 2026-10-22 会议确认现状不满足搜索侧要求，需双方研发评估且不保证优化成功；无每秒调用量、响应时间、单次批量条数目标 |",
+      "lines": [
+        162,
+        162
+      ],
+      "raw_unit": 166,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U144"
+    },
+    {
+      "text": "| 商品维度结果与卡创建商家的关联 | 决定 3.2 可行性 |",
+      "lines": [
+        163,
+        163
+      ],
+      "raw_unit": 167,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U145"
+    },
+    {
+      "text": "| 批量场景下活动查询的风控判定所需信息 | 影响 3.1 风控行 |",
+      "lines": [
+        164,
+        164
+      ],
+      "raw_unit": 168,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U146"
+    },
+    {
+      "text": "| 批量上限与超限处理 | 对应 3.4 末行 |",
+      "lines": [
+        165,
+        165
+      ],
+      "raw_unit": 169,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U147"
+    },
+    {
+      "text": "## 7. 待确认事项",
+      "lines": [
+        167,
+        167
+      ],
+      "raw_unit": 170,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U148"
+    },
+    {
+      "text": "| 编号 | 路由 | 问题 | 对象 |",
+      "lines": [
+        169,
+        169
+      ],
+      "raw_unit": 171,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U149"
+    },
+    {
+      "text": "|---|---|---|---|",
+      "lines": [
+        170,
+        170
+      ],
+      "raw_unit": 172,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| Q1 | [业务] | 多张非会员卡／多个活动的并列取舍未给，影响 3.1、3.2 无余额分支确定性 | 业务 |",
+      "lines": [
+        172,
+        172
+      ],
+      "raw_unit": 173,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U150"
+    },
+    {
+      "text": "| Q2 | [业务] | 品类卡与E卡余额是否含赠金，直接影响 3.3 门槛判定 | 业务、卡中台研发 |",
+      "lines": [
+        173,
+        173
+      ],
+      "raw_unit": 174,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U151"
+    },
+    {
+      "text": "| Q3 | [产品] | 门槛\"大于等于\"与现有同类实现口径是否一致，恰好等于门槛值是否露出 | 产品、卡中台研发 |",
+      "lines": [
+        174,
+        174
+      ],
+      "raw_unit": 175,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U152"
+    },
+    {
+      "text": "| Q4 | [研发] | E卡能否在商品维度返回真实可用余额 | 卡中台 |",
+      "lines": [
+        175,
+        175
+      ],
+      "raw_unit": 176,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U153"
+    },
+    {
+      "text": "| Q5 | [业务] | 3.2 无余额分支候选是否需限当前商品可用 | 业务 |",
+      "lines": [
+        176,
+        176
+      ],
+      "raw_unit": 177,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U154"
+    },
+    {
+      "text": "| Q6 | [业务] | 充赠整句文案由本方返回还是端拼接，10/22 未定 | 业务、各触点 |",
+      "lines": [
+        177,
+        177
+      ],
+      "raw_unit": 178,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U155"
+    },
+    {
+      "text": "| Q7 | [业务] | 吸底条无余额点击承接：BPRD 同一行既写跳店铺首页又写店内充值半弹层；半弹层可复用性待确认 | 店铺、充值承接方 |",
+      "lines": [
+        178,
+        178
+      ],
+      "raw_unit": 179,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U156"
+    },
+    {
+      "text": "| Q8 | [业务] | 上线次序：吸底与商详依赖店铺承接页，10/22 提到前置触点需与承接页同期或其后 | 项目、店铺 |",
+      "lines": [
+        179,
+        179
+      ],
+      "raw_unit": 180,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U157"
+    },
+    {
+      "text": "| Q9 | [业务] | 排期：BPRD 备注 11/10 评审后给排期；12/08 是 10/22 当时计划，非承诺 | 项目 |",
+      "lines": [
+        180,
+        180
+      ],
+      "raw_unit": 181,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U158"
+    },
+    {
+      "text": "## 8. 溯源记录",
+      "lines": [
+        182,
+        182
+      ],
+      "raw_unit": 182,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U159"
+    },
+    {
+      "text": "- BPRD 原文与 27 张图示快照：`../input/20261105/`。",
+      "lines": [
+        184,
+        184
+      ],
+      "raw_unit": 183,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U160"
+    },
+    {
+      "text": "- 会议证据：10/22 慧记 ASR；",
+      "lines": [
+        185,
+        185
+      ],
+      "raw_unit": 184,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U161"
+    },
+    {
+      "text": "另 6 场指定会议未检索到唯一对应记录，结论未写入。",
+      "lines": [
+        185,
+        185
+      ],
+      "raw_unit": 185,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U162"
+    },
+    {
+      "text": "- 代码证据取自本地快照，对应文件与行号见 `review-log-v2.md` 与 `extract/v2.md` §二，正文只保留业务化表述。",
+      "lines": [
+        186,
+        186
+      ],
+      "raw_unit": 186,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U163"
+    },
+    {
+      "text": "- 独立审核：`draft/review-v2.md`（card-prd-reviewer，独立上下文）。",
+      "lines": [
+        187,
+        187
+      ],
+      "raw_unit": 187,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U164"
+    },
+    {
+      "text": "v2 判定 L0 未通过 + 6 条严重项，v3 为据此修订版，**尚未复验**。",
+      "lines": [
+        187,
+        187
+      ],
+      "raw_unit": 188,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U165"
+    },
+    {
+      "text": "## 9. 知识库变更提议",
+      "lines": [
+        189,
+        189
+      ],
+      "raw_unit": 189,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U166"
+    },
+    {
+      "text": "无。",
+      "lines": [
+        191,
+        191
+      ],
+      "raw_unit": 190,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U167"
+    },
+    {
+      "text": "本稿为未评审的计划，按项目规则 PRD 阶段不写入知识库；",
+      "lines": [
+        191,
+        191
+      ],
+      "raw_unit": 191,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U168"
+    },
+    {
+      "text": "待评审通过并上线后再行采集。",
+      "lines": [
+        191,
+        191
+      ],
+      "raw_unit": 192,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U169"
+    },
+    {
+      "text": "## 10. 迭代状态",
+      "lines": [
+        193,
+        193
+      ],
+      "raw_unit": 193,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U170"
+    },
+    {
+      "text": "- 版本：v3（据 draft/review-v2.md 修订）。",
+      "lines": [
+        195,
+        195
+      ],
+      "raw_unit": 194,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U171"
+    },
+    {
+      "text": "- 独立审核：v2 判定 L0 未通过 + 严重 6；",
+      "lines": [
+        196,
+        196
+      ],
+      "raw_unit": 195,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U172"
+    },
+    {
+      "text": "v3 已逐条处置，**未复验**。",
+      "lines": [
+        196,
+        196
+      ],
+      "raw_unit": 196,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U173"
+    },
+    {
+      "text": "- 本地门禁：正文聚焦检查零候选；",
+      "lines": [
+        197,
+        197
+      ],
+      "raw_unit": 197,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U174"
+    },
+    {
+      "text": "L0 门禁通过。",
+      "lines": [
+        197,
+        197
+      ],
+      "raw_unit": 198,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U175"
+    },
+    {
+      "text": "- 用户确认次数：0。",
+      "lines": [
+        198,
+        198
+      ],
+      "raw_unit": 199,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U176"
+    },
+    {
+      "text": "### 对 review-v2 的逐条处置",
+      "lines": [
+        200,
+        200
+      ],
+      "raw_unit": 200,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U177"
+    },
+    {
+      "text": "| 发现 | 处置 |",
+      "lines": [
+        202,
+        202
+      ],
+      "raw_unit": 201,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U178"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        203,
+        203
+      ],
+      "raw_unit": 202,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| D6-01 正文含类名与行号（L0 卡点） | 已改：§1、§3.4 改业务化表述，代码锚点移出正文 |",
+      "lines": [
+        204,
+        204
+      ],
+      "raw_unit": 203,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U179"
+    },
+    {
+      "text": "| D1-01 §3.2 无余额分支擅自加商品可用过滤 | 已改：按 BPRD step4 字面改为不限商品可用，并就地标注两种理解的确认项 |",
+      "lines": [
+        205,
+        205
+      ],
+      "raw_unit": 204,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U180"
+    },
+    {
+      "text": "| D1-02 品类卡余额口径悬空 | 已改：§3.3 增列待确认，不默认含赠金 |",
+      "lines": [
+        206,
+        206
+      ],
+      "raw_unit": 205,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U181"
+    },
+    {
+      "text": "| D2-01 §3.1\"任取其一\" | 已改：改为不自行设定取舍、返回全部候选，待确认后收敛 |",
+      "lines": [
+        207,
+        207
+      ],
+      "raw_unit": 206,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U182"
+    },
+    {
+      "text": "| D3-02 风控抹赠金无落点 | 已改：§3.1 增加风控行 |",
+      "lines": [
+        208,
+        208
+      ],
+      "raw_unit": 207,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U183"
+    },
+    {
+      "text": "| D5-01 旧 PRD 口径变更未写 | 已改：§1 增加口径变更对照表 |",
+      "lines": [
+        209,
+        209
+      ],
+      "raw_unit": 208,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U184"
+    },
+    {
+      "text": "| D5-02 批量超限静默截断无第三态 | 已改：§3.4 增加超限行，并与 §3.5 关联 |",
+      "lines": [
+        210,
+        210
+      ],
+      "raw_unit": 209,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U185"
+    },
+    {
+      "text": "| D1-03 门槛符号与可配置性 | 部分采纳：增列门槛符号确认项；可配置性属实现，不入正文 |",
+      "lines": [
+        211,
+        211
+      ],
+      "raw_unit": 210,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U186"
+    },
+    {
+      "text": "| D3-01 依赖落点不足 | 已改：§4 增补风控、上线次序两项 |",
+      "lines": [
+        212,
+        212
+      ],
+      "raw_unit": 211,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U187"
+    },
+    {
+      "text": "| D3-03 风控入参能否提供 | 已改：进 §4 |",
+      "lines": [
+        213,
+        213
+      ],
+      "raw_unit": 212,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U188"
+    },
+    {
+      "text": "| D4-01 来源渠道无用途 | 已改：§3.1 首段说明用途 |",
+      "lines": [
+        214,
+        214
+      ],
+      "raw_unit": 213,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U189"
+    },
+    {
+      "text": "| D5-03 小数展示无落点 | 已改：§3.1 表后一句 |",
+      "lines": [
+        215,
+        215
+      ],
+      "raw_unit": 214,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U190"
+    },
+    {
+      "text": "| D5-04 本金/赠金分项 | 已改：§3.1 返回列补分项 |",
+      "lines": [
+        216,
+        216
+      ],
+      "raw_unit": 215,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U191"
+    },
+    {
+      "text": "| D7-01 展示信息来源 | 已改：§3.4 末段来源说明 |",
+      "lines": [
+        217,
+        217
+      ],
+      "raw_unit": 216,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U192"
+    },
+    {
+      "text": "| D7-02 部分失败粒度 | 已改：§3.4 拆为无结果/失败/超限三行 |",
+      "lines": [
+        218,
+        218
+      ],
+      "raw_unit": 217,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U193"
+    },
+    {
+      "text": "| DUP-01~05 语义重复 | 已改：选卡与活动规则集中在 §3.1，§3.2 只留差异；触点差异集中在 §2 矩阵；失败规则集中在 §3.4 |",
+      "lines": [
+        219,
+        219
+      ],
+      "raw_unit": 218,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U194"
+    },
+    {
+      "text": "| D5-05 现状性能基线 | 未采纳进正文：基线属内部技术数据，§3.5 已记为需研发共同给出 |",
+      "lines": [
+        220,
+        220
+      ],
+      "raw_unit": 219,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U195"
+    },
+    {
+      "text": "| D1-04 赠金是否只计未过期 | 未改：现状即按可用赠金口径，无本期变更，不另立规则 |",
+      "lines": [
+        221,
+        221
+      ],
+      "raw_unit": 220,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U196"
+    },
+    {
+      "text": "| D4-02、D5-06、D5-07、D6-02、D7-03 | 已随上述条目一并处理或并入 §4 |",
+      "lines": [
+        222,
+        222
+      ],
+      "raw_unit": 221,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U197"
+    }
+  ],
+  "denominator_review": {
+    "status": "no_candidates_detected",
+    "candidate_raw_units": [],
+    "reviewed_raw_units": [],
+    "unreviewed_raw_units": [],
+    "profile_applied": false,
+    "review_scope": "selected_units",
+    "business_denominator_reviewed": false,
+    "denominator_kind": "raw_content_units",
+    "limits": "profile声明覆盖及引用一致性，不证明业务语义；候选提示不自动排除混合业务/来源行或阻塞项"
+  },
+  "denominator_kind": "raw_content_units",
+  "business_denominator_reviewed": false,
+  "profile_binding": null,
+  "comparison_context": {
+    "initial_role": "本次会话首份符合 draft 模板全章节(§0~§10)的完整 PRD 初稿",
+    "final_role": "交付版 PRD(deliver/final.md)，已按用户要求裁去 draft 专属的元数据章节",
+    "layer_relation": "cross",
+    "cross_layer": true,
+    "status": "declared",
+    "limits": "层级来自显式声明；脚手架线索或体量比不能证明跨层"
+  },
+  "cross_layer": true,
+  "rate_calculation": "count_fraction_no_intermediate_rounding/v1",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/draft/v3.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/deliver/final.md",
+  "units_path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/eval-20261116/03-analyze/adoption-units.json",
+  "comparison_scale": {
+    "initial_units": 197,
+    "final_units": 282,
+    "initial_bytes": 17440,
+    "final_bytes": 24643,
+    "unit_count_ratio": 1.4314720812182742,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.015228426395939087,
+  "语义采纳率": 0.48223350253807107,
+  "总单元": 197,
+  "逐字保留": 3,
+  "语义保留": 92,
+  "改写": 20,
+  "删掉": 82,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "## 0. BRD 充分性评估",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§0 BRD 充分性评估为 draft 模板专属章节，交付版按用户第8轮「不必硬套 PRD 模板」整章裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "| 维度 | BPRD 是否覆盖 | 处理 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§0 BRD 充分性评估为 draft 模板专属章节，交付版按用户第8轮「不必硬套 PRD 模板」整章裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "| 卡范围与创建方 | 是 | 直接采用：时尚品牌购物卡，采销端创建不计入 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "卡范围落终版七个触点节的「查出什么」：时尚品牌购物卡、采销端不计入",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "| 余额口径（品牌卡） | 是 | 本金+赠金 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "余额=本金+赠金，落终版各触点「查出什么」的余额项",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "| 余额口径（品类卡/E卡） | 否 | §3.3 待确认，不默认 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "品类卡余额口径落终版触点3「每张卡的余额：本金+赠金，与品牌卡口径一致」（2026-11-16 已裁决）",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "| 选卡与并列兜底 | 是 | 余额最大，并列取卡标识小 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1/2/4~7 第2步「余额相同 → 比卡标识，取较小的一张」",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "| 无余额活动分支 | 部分 | 优先非会员卡与最低档已给；多卡多活动并列未给，§3.1 待确认 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版已给出并列兜底规则，不再是「未给」",
+      "difference": "初版记为「多卡多活动并列未给、待确认」；终版触点4~7 第4步定为「比赠金力度取最大→力度相同比卡标识取较小」，力度口径为该卡全部进行中活动的有赠金档位中赠金÷充值金额的最大值"
+    },
+    {
+      "id": "U008",
+      "snippet": "| 失败语义 | 否 | 按既有异常原则补齐（§3.4） |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3「失败与空结果的返回约定」六行表",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "| 批量规模与性能 | 否 | §3.5、§6 待产研讨论 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §5 性能约束与 §6 第一行未决项",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "| 展示与跳转承接 | 部分 | 吸底条点击存在两种写法，§7 记为业务确认 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "吸底条点击跳首页还是半弹层属店铺与充值承接方的交互取舍，非本方职责，本稿删除",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "| 排期 | 否 | 仅\"11/10 评审后给排期\"，不写为上线日 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §6 末行「12/08 是 10/22 当时的计划，不是承诺」",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "## 0.5 维度分解",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§0.5 维度分解与组合矩阵为 draft 模板专属，交付版裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "本需求为展示聚合类。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「本需求为展示聚合类」的分类语在终版无对应，属元数据表述",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "覆盖检查轴取\"数据维度 × 余额状态\"，而非展示位——7 个触点的卡中台入参只落在三种数据维度上，按展示位切会把同一套规则复制六遍。",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版的切分轴与初版相反",
+      "difference": "初版明确写「覆盖检查轴取数据维度×余额状态，而非展示位——按展示位切会把同一套规则复述多遍」；用户第1、2轮否决该判断，终版改为按 7 个展示位逐节成文且节内自包含，跨节重复表述是有意保留"
+    },
+    {
+      "id": "U015",
+      "snippet": "### 组合矩阵",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§0.5 维度分解与组合矩阵为 draft 模板专属，交付版裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "| 数据维度 | 有余额 | 全无余额有活动 | 全无余额无活动 | 覆盖触点 | 正文落点 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§0.5 维度分解与组合矩阵为 draft 模板专属，交付版裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "| 商家 | 取最大余额卡 | 非会员优先，最低档 | 空 | 吸底条（首页、商卡页）、商详店铺卡片 | 3.1 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "商家维度规则落终版触点4（店铺-吸底条）与触点5（商详-店铺卡片）",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "| 商家（仅余额） | 取最大余额卡 | 本期不要求 | 空 | 搜后-店铺-店招 | 3.1 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "商家仅余额维度落终版触点2（搜后-店铺-店招）",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "| 商品×商家 | 商品可用+商家匹配后取最大余额卡 | 该商家创建卡中非会员优先，最低档 | 空 | 推荐 mini 商详、…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "商品×商家维度落终版触点6（推荐-mini商详）、触点7（推荐-商卡）",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "| 商品×商家（仅余额） | 同上 | 本期不要求 | 空 | 搜后-商卡-店招 | 3.2 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "商品×商家仅余额落终版触点1（搜后-商卡）",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "| 商品×卡种 | 过门槛后按固定优先级取一卡种 | 不适用 | 空 | 搜后-商卡-商卡标签 | 3.3 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "商品×卡种落终版触点3（搜后-商卡-商卡标签）",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "失败状态横切全部单元，统一落 3.4。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 开头「七个触点都适用，各触点节的查询失败行指向本节」",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "## 1. 背景与本期改动",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §1 背景",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "品牌购物卡此前只在少量场景露出，用户\"钱在卡里但逛的时候看不见\"。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §1「目前在消费者侧的露出触点明显不足，影响充值与核销」，同义改写",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "本期在搜索结果页、店铺页、商详和推荐位新增 7 个露出点。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §1「本期在搜索结果页、店铺页、商详页和推荐位新增 7 个露出点」",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "卡中台负责：按触点给出的用户、商品、商家，返回该场景应露出的那一张卡的余额；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §1「卡中台负责：按触点传入的用户、商品、商家，返回该场景应露出的那一张卡的余额」",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "用户没有余额时，返回可充值的活动信息。",
+      "status": "逐字保留",
+      "final_location": "终版第10行",
+      "note": "终版 §1 末句「部分触点在用户没有余额时，返回可充值的活动信息」，逐字保留",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "本期要改三件事：",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「本期要改三件事」综述段，用户第6轮原话「这部分不用写」，整段裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "1. 新增**商品与商家成对**的查询维度，并按卡的创建商家与商品展示商家匹配后选卡。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "商品与商家成对查询维度+创建商家匹配，落终版触点1/6/7 的「查出什么」与第1步候选",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "现状按商品查卡的结果里不带商家信息，这层匹配做不了。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "「现状按商品查卡结果不带创建商家」落终版 §6「商品维度结果与卡创建商家的关联方式」未决项",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "2. 新增**选一张卡**的规则（见 3.1）。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "选一张卡的规则落终版七个触点节的「2、怎么比较」",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "现状的活动推荐与本期方向相反。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「本期要改三件事」综述段，用户第6轮原话「这部分不用写」，整段裁掉",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "[from:BPRD §三各行；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "代码验证-商家维度活动推荐]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "3. 失败与无卡必须可区分（见 3.4）。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 第2~4行：失败状态与空结果必须可区分",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "[from:LR-001；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "旧PRD §3.1]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "不做：搜后筛选标签（BPRD 标暂缓）、订单列表推卡入参（10/19 会议，另一需求）、充值支付核销退款入会、页面展示与跳转逻辑。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「不做」清单，用户第6轮要求删除；搜后筛选暂缓一条改落在触点3 图例说明",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "[from:BPRD §三暂缓行；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U040",
+      "snippet": "慧记 10/19]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U041",
+      "snippet": "与上一版搜索露出（PRD-2026-024 交付版）的口径变更：",
+      "status": "删掉",
+      "final_location": null,
+      "note": "与上一版的口径变更对照表，用户第6轮要求删除",
+      "difference": ""
+    },
+    {
+      "id": "U042",
+      "snippet": "| 项 | 上一版 | 本期 | 来源 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "与上一版的口径变更对照表，用户第6轮要求删除",
+      "difference": ""
+    },
+    {
+      "id": "U043",
+      "snippet": "| 搜后商卡/店铺卡范围 | 仅品牌会员购物卡 | 时尚品牌购物卡，含品牌卡与品牌会员卡 | [from:旧PRD §1 范围…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "卡范围由仅品牌会员卡扩为含品牌卡与品牌会员卡，落终版七个触点的「查出什么」",
+      "difference": ""
+    },
+    {
+      "id": "U044",
+      "snippet": "| 搜后店铺位余额口径 | 该店所有品牌会员卡本金+赠金**之和** | 该商家创建卡中**单张**余额最大者 | [from…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版触点2 节末完整保留：余额口径由会员卡之和改为单张最大，与卡包汇总不再相等",
+      "difference": ""
+    },
+    {
+      "id": "U045",
+      "snippet": "| 跳转链接 | 卡中台按来源渠道拼充值落地页链接随结果返回 | 搜后三处明确不需要跳转，卡中台不再为其提供链接；其余触点只返…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版各触点「本期跳转」行：搜后三处不需要跳转、其余由承接方处理，本方不提供链接",
+      "difference": ""
+    },
+    {
+      "id": "U046",
+      "snippet": "卡范围与余额口径：仅时尚品牌购物卡，创建人为商家，采销端创建的卡不计入；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版七个触点「查出什么」的卡范围条目",
+      "difference": ""
+    },
+    {
+      "id": "U047",
+      "snippet": "品牌卡余额=本金+赠金。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版各触点「余额：本金+赠金」",
+      "difference": ""
+    },
+    {
+      "id": "U048",
+      "snippet": "品类卡与E卡仅用于搜后商卡标签。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3「本触点查品类卡与E卡，不走品牌购物卡那套规则」",
+      "difference": ""
+    },
+    {
+      "id": "U049",
+      "snippet": "[from:BPRD §三各行；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U050",
+      "snippet": "慧记 10/22 00:15:44]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U051",
+      "snippet": "## 2. 触点差异矩阵",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§2 触点差异矩阵为总览表，用户第1轮要求总览与正文只留一处，保留正文删矩阵",
+      "difference": ""
+    },
+    {
+      "id": "U052",
+      "snippet": "| BPRD 触点 | 功能 | 商品可用过滤 | 商家创建匹配 | 无余额时返回活动 | 本期是否跳转 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§2 触点差异矩阵为总览表，用户第1轮要求总览与正文只留一处，保留正文删矩阵",
+      "difference": ""
+    },
+    {
+      "id": "U053",
+      "snippet": "| 搜后-商卡-店招 | 3.2 | 是 | 是 | 否 | 否 [from:BPRD §三-1] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 1：搜后-商卡」整节",
+      "difference": ""
+    },
+    {
+      "id": "U054",
+      "snippet": "| 搜后-店铺-店招 | 3.1 | 否 | 是 | 否 | 否 [from:BPRD §三-2] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 2：搜后-店铺-店招」整节",
+      "difference": ""
+    },
+    {
+      "id": "U055",
+      "snippet": "| 搜后-商卡-商卡标签 | 3.3 | 是 | 不适用 | 不适用 | 否 [from:BPRD §三-3] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 3：搜后-商卡-商卡标签」整节",
+      "difference": ""
+    },
+    {
+      "id": "U056",
+      "snippet": "| 店铺-吸底条（首页、商卡页） | 3.1 | 否 | 是 | 是 | 端承接 [from:BPRD §三-4] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 4：店铺-吸底条」整节",
+      "difference": ""
+    },
+    {
+      "id": "U057",
+      "snippet": "| 商详-店铺卡片 | 3.1 | 否 | 是 | 是 | 端承接 [from:BPRD §三-5] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 5：商详-店铺卡片」整节",
+      "difference": ""
+    },
+    {
+      "id": "U058",
+      "snippet": "| 推荐-mini 商详 | 3.2 | 是（余额分支） | 是 | 是 | 端承接 [from:BPRD §三-6] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 6：推荐-mini商详」整节",
+      "difference": ""
+    },
+    {
+      "id": "U059",
+      "snippet": "| 推荐-商卡 | 3.2 | 是（余额分支） | 是 | 是 | 端承接 [from:BPRD §三-7] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "该行规则展开为终版「触点 7：推荐-商卡」整节",
+      "difference": ""
+    },
+    {
+      "id": "U060",
+      "snippet": "## 3. 功能需求",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §2 功能需求",
+      "difference": ""
+    },
+    {
+      "id": "U061",
+      "snippet": "### 3.1 按商家查该店购物卡（选卡共用规则）",
+      "status": "删掉",
+      "final_location": null,
+      "note": "按查询维度划分的三个小节标题（3.1 按商家查／3.2 按商品查／3.3 按品类卡查），用户第1轮否决该拆分轴，终版改为按触点成节",
+      "difference": ""
+    },
+    {
+      "id": "U062",
+      "snippet": "调用方传用户、一个或多个商家、来源渠道；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点2「传入：用户、商家清单」与触点4/5「传入：用户、商家」",
+      "difference": ""
+    },
+    {
+      "id": "U063",
+      "snippet": "卡中台对每个商家返回一张卡。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点2「对每个商家取」与第2步「候选非空→取一张」",
+      "difference": ""
+    },
+    {
+      "id": "U064",
+      "snippet": "来源渠道用于区分触点来源，随结果回传，供充值与核销环节归因；",
+      "status": "改写",
+      "final_location": null,
+      "note": "终版明确本方不使用渠道参数",
+      "difference": "初版写「来源渠道用于区分触点来源，随结果回传，供充值与核销环节归因」，该用途系初版自行补写（BPRD 只给参数名未写用途）；2026-11-16 用户答「渠道参数是什么，不关注啊」，终版触点5 改为「本方不关注，不参与查询与选卡」"
+    },
+    {
+      "id": "U065",
+      "snippet": "本期不因渠道改变选卡结果。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点5「不参与查询与选卡」",
+      "difference": ""
+    },
+    {
+      "id": "U066",
+      "snippet": "| 条件 | 处理与返回 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头行，无业务内容",
+      "difference": ""
+    },
+    {
+      "id": "U067",
+      "snippet": "| 该商家创建的时尚品牌购物卡中，用户有余额（本金+赠金>0） | 取余额最大的一张；余额相同取卡标识较小的一张。返回余额完整…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点2/4/5 第2步「比余额取最大；余额相同比卡标识取较小」与返回行",
+      "difference": ""
+    },
+    {
+      "id": "U068",
+      "snippet": "| 全部卡都无余额，且其中有进行中充赠活动 | 在有活动的卡里优先非品牌会员购物卡；返回该卡最低充值档位及对应赠金 [from…",
+      "status": "改写",
+      "final_location": null,
+      "note": "无余额分支增加了力度比较且档位口径改变",
+      "difference": "初版只写「在有活动的卡里优先非品牌会员购物卡；返回该卡最低充值档位及对应赠金」；终版触点4~7 第3~5步为：先比卡类型（非会员优先）→ 比赠金力度取最大 → 力度相同比卡标识取较小 → 返回该卡最低的**有赠金**充值档位（不是绝对最低档）"
+    },
+    {
+      "id": "U069",
+      "snippet": "| 全部卡都无余额且都无活动 | 返回空结果 [from:BPRD §三-4 step2] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点4~7 第6步「两个候选都为空 → 返回空」",
+      "difference": ""
+    },
+    {
+      "id": "U070",
+      "snippet": "| 有余额 | 不判断活动状态，有余额即返回 [from:BPRD §三-2/4/5] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点4~7 第2步「返回余额，到此结束，不看活动」",
+      "difference": ""
+    },
+    {
+      "id": "U071",
+      "snippet": "| 命中风控、该卡赠金被置为不可得 | 该档位赠金为 0 时不作为充赠信息返回，等同该卡无可推活动；若该商家全部卡都如此，按\"…",
+      "status": "改写",
+      "final_location": null,
+      "note": "风控语义反转，赠金置0 的处理位置改变",
+      "difference": "初版把风控与赠金置0 合为一条「该档位赠金为0时不作为充赠信息返回」，风控本身无结论；终版拆成两处：§3 新增「充赠的风控判定不通过或判定不可用 → 不返回充赠信息、端不露出，不得因风控侧异常就放行赠金」（2026-11-16 裁决，与卡中台现状 fail-open 相反），赠金置0 改为触点4~7 的「没有赠金的档位不参与计算」"
+    },
+    {
+      "id": "U072",
+      "snippet": "| 查询失败 | 见 3.4，不按无余额处理 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版各触点「查询失败」行指向 §3",
+      "difference": ""
+    },
+    {
+      "id": "U073",
+      "snippet": "余额返回完整数值，是否取整、是否显示小数由各触点展示侧决定，卡中台不裁剪精度。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1/2 返回行「余额不取整」",
+      "difference": ""
+    },
+    {
+      "id": "U074",
+      "snippet": "[from:BPRD §三-1/2\"购物卡余额不展示小数点\"；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U075",
+      "snippet": "宪法#1]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U076",
+      "snippet": "⚠️ [需确认:业务] 同一商家多张非品牌会员卡都有进行中活动，或同一张卡有多个进行中活动时取哪一条，BPRD 未给规则。",
+      "status": "改写",
+      "final_location": null,
+      "note": "该待确认项已裁决并写入规则",
+      "difference": "初版写「同商家多张非会员卡都有活动或同卡多个活动取哪条，BPRD 未给规则」；终版触点4~7 第4步定为「比赠金力度取最大，力度相同比卡标识取较小」，且第4、5步合并、活动标识不再作为任何比较键"
+    },
+    {
+      "id": "U077",
+      "snippet": "**本期不自行设定取舍**，确认前按该商家返回全部候选活动卡及其最低档，由确认后收敛为一张。",
+      "status": "改写",
+      "final_location": null,
+      "note": "返回形态由多候选改为单张",
+      "difference": "初版写「本期不自行设定取舍，确认前按该商家返回全部候选活动卡及其最低档」；终版触点4~7 第5步明确只返回一张卡及其最低有赠金档位"
+    },
+    {
+      "id": "U078",
+      "snippet": "影响：确认前承接方需自行选择，可能出现同商家在不同触点展示不同活动。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「确认前承接方需自行选择」的影响说明，规则确定后不再适用",
+      "difference": ""
+    },
+    {
+      "id": "U079",
+      "snippet": "### 3.2 按商品与其展示商家查购物卡",
+      "status": "删掉",
+      "final_location": null,
+      "note": "按查询维度划分的三个小节标题（3.1 按商家查／3.2 按商品查／3.3 按品类卡查），用户第1轮否决该拆分轴，终版改为按触点成节",
+      "difference": ""
+    },
+    {
+      "id": "U080",
+      "snippet": "调用方传用户、**商品与该商品当前展示商家的成对清单**、来源渠道；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1/6/7「传入：用户、以及商品与该商品当前展示商家的成对清单」",
+      "difference": ""
+    },
+    {
+      "id": "U081",
+      "snippet": "卡中台对每个商品返回一张卡。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1/6/7「对每个商品取」",
+      "difference": ""
+    },
+    {
+      "id": "U082",
+      "snippet": "| 条件 | 处理与返回 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头行，无业务内容",
+      "difference": ""
+    },
+    {
+      "id": "U083",
+      "snippet": "| 该商品可用、卡的创建商家与该商品展示商家一致、用户有余额 | 按 3.1 的选卡与返回规则 [from:BPRD §三-1…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1 第1步与触点6/7 第1步的有余额候选",
+      "difference": ""
+    },
+    {
+      "id": "U084",
+      "snippet": "| 上述卡都无余额（仅推荐 mini 商详、推荐商卡需要） | 候选为**该展示商家创建的卡**（不再要求当前商品可用），在其…",
+      "status": "改写",
+      "final_location": null,
+      "note": "无余额候选的商品可用约束反转",
+      "difference": "初版按 BPRD step4 字面写「候选为该展示商家创建的卡，不再要求当前商品可用」；2026-11-16 用户裁决「sku 维度的查询都要支持 sku 可用」，终版触点6/7 第1步改为「在上面查出的卡（已限定该商品可用、创建商家与展示商家一致）里分出两个候选」，§4 对应验收用例反向重写"
+    },
+    {
+      "id": "U085",
+      "snippet": "| 查询失败 | 见 3.4 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1/6/7「查询失败」行",
+      "difference": ""
+    },
+    {
+      "id": "U086",
+      "snippet": "⚠️ [需确认:业务] 上表第二行的候选范围按 BPRD step4 字面理解为不限当前商品可用。",
+      "status": "改写",
+      "final_location": null,
+      "note": "该待确认项已裁决且方向与初版字面理解相反",
+      "difference": "初版标注「按 BPRD step4 字面理解为不限当前商品可用，若业务意图是仅限商品可用需明确」；2026-11-16 裁决为要求商品可用，待确认条删除、规则改写"
+    },
+    {
+      "id": "U087",
+      "snippet": "若业务意图是仅限当前商品可用的卡，需明确；",
+      "status": "改写",
+      "final_location": null,
+      "note": "该待确认项已裁决且方向与初版字面理解相反",
+      "difference": "初版标注「按 BPRD step4 字面理解为不限当前商品可用，若业务意图是仅限商品可用需明确」；2026-11-16 裁决为要求商品可用，待确认条删除、规则改写"
+    },
+    {
+      "id": "U088",
+      "snippet": "两种理解会导致同一商品是否露出充值引导不同。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「两种理解会导致是否露出不同」的影响说明，裁决后不再适用",
+      "difference": ""
+    },
+    {
+      "id": "U089",
+      "snippet": "搜后-商卡-店招本期不使用无余额分支。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1 第3步「候选为空 → 返回空。不因无余额去查活动」",
+      "difference": ""
+    },
+    {
+      "id": "U090",
+      "snippet": "### 3.3 按商品查品类卡与E卡",
+      "status": "删掉",
+      "final_location": null,
+      "note": "按查询维度划分的三个小节标题（3.1 按商家查／3.2 按商品查／3.3 按品类卡查），用户第1轮否决该拆分轴，终版改为按触点成节",
+      "difference": ""
+    },
+    {
+      "id": "U091",
+      "snippet": "调用方传用户、商品清单；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3「传入：用户、商品清单（搜推侧批量调用）」",
+      "difference": ""
+    },
+    {
+      "id": "U092",
+      "snippet": "卡中台对每个商品返回一个卡种。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3「对每个商品取」与「返回：命中的卡种」",
+      "difference": ""
+    },
+    {
+      "id": "U093",
+      "snippet": "| 步骤 | 规则 |",
+      "status": "逐字保留",
+      "final_location": "终版第42行",
+      "note": "表头「| 步骤 | 规则 |」逐字保留于终版七个触点的比较表",
+      "difference": ""
+    },
+    {
+      "id": "U094",
+      "snippet": "| 候选范围 | 超市卡、家装卡、图书卡、健康卡、E卡中，该商品可用且用户有余额的 [from:BPRD §三-3 step1] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3「查出什么」的卡项：该商品可用的超市卡、家装卡、图书卡、健康卡、E卡",
+      "difference": ""
+    },
+    {
+      "id": "U095",
+      "snippet": "| 余额门槛 | 超市卡 ≥0.5 元、家装卡 ≥10 元、图书卡 ≥1 元、健康卡 ≥1 元、E卡 ≥0.5 元；不达门槛的…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3 第1步门槛（2026-11-16 另补「门槛含等号」）",
+      "difference": ""
+    },
+    {
+      "id": "U096",
+      "snippet": "| 选一张 | 过门槛的卡按固定优先级取一个卡种：图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡 [from:BPRD …",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3 第2步「按 图书卡 > 家装卡 > 健康卡 > 超市卡 > E卡 取排在最前的一张」。中途因用户第5轮纠正改为三卡分层+标红，2026-11-16 裁决 follow 商详可再享后回到全序，与初版一致",
+      "difference": ""
+    },
+    {
+      "id": "U097",
+      "snippet": "| 无候选 | 返回空 [from:BPRD §三-3] |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3 第3步「候选为空 → 返回空」",
+      "difference": ""
+    },
+    {
+      "id": "U098",
+      "snippet": "优先级的业务含义：商品同时落在多张卡范围内时，优先露出商品本身所属事业部的品类卡；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3 比较表后的业务含义说明",
+      "difference": ""
+    },
+    {
+      "id": "U099",
+      "snippet": "超市卡覆盖面最广，与图书、家装、健康卡重叠时让位。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点3「超市卡包含家装、健康、图书的部分商品，E卡覆盖面最广，所以这两张排在具体品类卡之后」",
+      "difference": ""
+    },
+    {
+      "id": "U100",
+      "snippet": "⚠️ [需确认:业务] 品类卡与E卡的\"余额\"是否同样等于本金+赠金，BPRD 只在品牌卡处写明口径，品类卡处未写。",
+      "status": "改写",
+      "final_location": null,
+      "note": "品类卡余额口径已裁决",
+      "difference": "初版标为待确认「是否同样等于本金+赠金」；2026-11-16 用户答「是的，本金+赠金」，终版触点3「查出什么」写死，待确认条删除"
+    },
+    {
+      "id": "U101",
+      "snippet": "门槛是 5 个具体金额，判定基数不同会直接改变是否露出，需明确后固化。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "门槛判定基数的说明落终版触点3「每张卡的余额：本金+赠金，与品牌卡口径一致」",
+      "difference": ""
+    },
+    {
+      "id": "U102",
+      "snippet": "⚠️ [需确认:研发] E卡能否在商品维度返回真实可用余额，BPRD 研发备注仍是\"差不多到E卡余额\"，需核实后确认是否随本期…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版触点3 仍保留「待确认（研发）：E卡能否在商品维度返回该商品真实可用的余额」（表述改写，不再逐字引 BPRD 原文残缺句）",
+      "difference": ""
+    },
+    {
+      "id": "U103",
+      "snippet": "⚠️ [需确认:产品] 门槛按\"大于等于\"取 BPRD 字面；",
+      "status": "改写",
+      "final_location": null,
+      "note": "门槛符号已裁决并写死",
+      "difference": "初版标为待确认「按大于等于取 BPRD 字面，若与现有实现（严格大于）不一致以哪边为准需确认」；2026-11-16 用户答「门槛是≥」，终版触点3 第1步写「门槛含等号，正好等于门槛金额的算达到」"
+    },
+    {
+      "id": "U104",
+      "snippet": "若与现有同类门槛的实现口径（严格大于）不一致，以哪一边为准需确认，恰好等于门槛值的用户是否露出会受影响。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "与现有实现口径不一致时以哪边为准的假设，裁决后不再适用",
+      "difference": ""
+    },
+    {
+      "id": "U105",
+      "snippet": "### 3.4 失败、空结果与超限",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §3「失败与空结果的返回约定」",
+      "difference": ""
+    },
+    {
+      "id": "U106",
+      "snippet": "| 情况 | 卡中台返回 | 承接方据此的处理 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头行，无业务内容",
+      "difference": ""
+    },
+    {
+      "id": "U107",
+      "snippet": "| 查到了，但用户没有符合条件的卡 | 空结果 | 不露出 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 第1行「查到了，但没有符合条件的卡 → 空结果」",
+      "difference": ""
+    },
+    {
+      "id": "U108",
+      "snippet": "| 本金、赠金、活动任一来源失败或超时 | 明确的失败状态；不按 0 余额返回，也不因此进入\"无余额→推活动\"分支 | 不露出…",
+      "status": "改写",
+      "final_location": null,
+      "note": "失败语义由一行拆成三行，活动来源失败按有无余额分别处理",
+      "difference": "初版合为一行「本金、赠金、活动任一来源失败或超时 → 明确的失败状态」；终版 §3 拆为：余额来源失败→失败状态；有余额时活动来源失败→照常返回余额仅不返回活动信息；无余额时活动来源失败→失败状态不得按无活动返回空"
+    },
+    {
+      "id": "U109",
+      "snippet": "| 批量请求中单个商家或单个商品无结果 | 该对象为空，不阻断同批其他对象 | 其余对象正常露出 [from:旧PRD §3.…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3「批量请求中单个对象无结果或失败 → 分别标空、标失败，两者可区分，不阻断同批其他对象」（合并为一行）",
+      "difference": ""
+    },
+    {
+      "id": "U110",
+      "snippet": "| 批量请求中单个对象查询失败 | 该对象标失败，与\"无结果\"区分，不影响同批其他对象 | 该对象不露出 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3「批量请求中单个对象无结果或失败 → 分别标空、标失败，两者可区分，不阻断同批其他对象」（合并为一行）",
+      "difference": ""
+    },
+    {
+      "id": "U111",
+      "snippet": "| 入参数量超过约定批量上限 | 明确的超限状态，不静默只返回部分对象的结果 | 按超限处理，不把缺失对象当作无余额 [fro…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 末行「入参数量超过约定批量上限 → 明确的超限状态，不静默只返回部分对象」",
+      "difference": ""
+    },
+    {
+      "id": "U112",
+      "snippet": "展示信息来源：本金来自礼品卡侧，赠金与过期时间来自红包侧，活动与档位来自激励侧，卡的创建商家与会员属性来自卡品牌信息。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 末段「本金来自礼品卡侧、赠金与过期时间来自红包侧、活动与充值档位来自激励侧、卡的创建商家与会员属性来自卡品牌信息」",
+      "difference": ""
+    },
+    {
+      "id": "U113",
+      "snippet": "任一路不可用即属上表第二行。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 末段「本金来自礼品卡侧、赠金与过期时间来自红包侧、活动与充值档位来自激励侧、卡的创建商家与会员属性来自卡品牌信息」",
+      "difference": ""
+    },
+    {
+      "id": "U114",
+      "snippet": "[from:LR-004、LR-003；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U115",
+      "snippet": "代码验证-余额与活动组装链路]",
+      "status": "删掉",
+      "final_location": null,
+      "note": "被折行切断的 [from:] 溯源标注碎片，括号外无业务文字；交付版按约定不带溯源标注，完整标注保留在 draft/v12.md（统计边界见 adoption-notes.md）",
+      "difference": ""
+    },
+    {
+      "id": "U116",
+      "snippet": "### 3.5 批量规模与性能",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §5 性能约束",
+      "difference": ""
+    },
+    {
+      "id": "U117",
+      "snippet": "🔧 待产研讨论。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「🔧 待产研讨论」标记词，终版不用该标记体例",
+      "difference": ""
+    },
+    {
+      "id": "U118",
+      "snippet": "2026-10-22 会议确认：当前购物卡批量查询性能不满足搜索侧要求，需卡中台与搜索/推荐双方研发共同评估，且\"不一定能优化…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §5「2026-10-22 会议确认：当前购物卡批量查询性能不满足搜索侧要求……不一定能优化成功」",
+      "difference": ""
+    },
+    {
+      "id": "U119",
+      "snippet": "当时判断 11/24 版本赶不上、最早 12/08。",
+      "status": "逐字保留",
+      "final_location": "终版第321行",
+      "note": "终版 §5「当时判断 11/24 版本赶不上、最早 12/08」，逐字保留",
+      "difference": ""
+    },
+    {
+      "id": "U120",
+      "snippet": "会上未给出每秒调用量、响应时间或单次批量条数目标。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §5「会上未给出每秒调用量、响应时间和单次批量条数目标」",
+      "difference": ""
+    },
+    {
+      "id": "U121",
+      "snippet": "需研发共同确认：单次最大商品数与商家数、响应时间要求、搜索与推荐叠加后的调用量、超出批量上限的处理（对应 3.4 末行）。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §6 第一行「批量规模与性能指标未定：每秒调用量、响应时间、单次批量条数」",
+      "difference": ""
+    },
+    {
+      "id": "U122",
+      "snippet": "商详店铺卡片为单商家查询，与批量场景分开评估。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §5 末段「触点 4、5 按 BPRD 为单个用户加单个商家查询，不走批量，与上述五个触点分开评估」",
+      "difference": ""
+    },
+    {
+      "id": "U123",
+      "snippet": "本稿评审通过后需向店铺侧提供对接说明与性能数据。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §6 末行「接口文档、性能数据与排期：BPRD 备注要求卡中台评审后提供（11/10）」",
+      "difference": ""
+    },
+    {
+      "id": "U124",
+      "snippet": "## 4. 验收标准（业务语言）",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4 关键验收用例",
+      "difference": ""
+    },
+    {
+      "id": "U125",
+      "snippet": "| 对应规则 | 测试条件 | 可观察结果 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头行，无业务内容",
+      "difference": ""
+    },
+    {
+      "id": "U126",
+      "snippet": "| 3.1 选卡 | 用户在某商家有两张有余额的卡，余额分别为 60 元与 90 元 | 返回 90 元的那张 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 2 选卡」用例（60/90 元）",
+      "difference": ""
+    },
+    {
+      "id": "U127",
+      "snippet": "| 3.1 并列兜底 | 两张卡余额同为 60 元 | 返回卡标识较小的一张 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 2 并列兜底」用例",
+      "difference": ""
+    },
+    {
+      "id": "U128",
+      "snippet": "| 3.1 有余额不判活动 | 用户有余额，该卡无进行中活动 | 仍返回余额，不返回活动 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §4「触点 1、2、3 不推活动」用例",
+      "difference": ""
+    },
+    {
+      "id": "U129",
+      "snippet": "| 3.1 无余额活动 | 用户在该商家全部卡无余额，非会员卡与会员卡均有活动 | 返回非会员卡，且档位为该卡最低充值档 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "该验收用例的判定依据由「非会员优先」细化为「卡类型优先级高于力度」",
+      "difference": "初版「非会员卡与会员卡均有活动 → 返回非会员卡且档位为最低充值档」；终版改为「触点 4 卡类型先于力度：会员卡力度两成、非会员卡力度一成 → 返回非会员卡」，并新增「力度算所有有赠金档位」「无赠金档不参与」两条用例"
+    },
+    {
+      "id": "U130",
+      "snippet": "| 3.1 风控 | 活动档位赠金被置 0 | 不返回该档充赠信息；若全部如此按无活动返回空 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 4 赠金被置 0 → 返回空，不返回充赠信息」",
+      "difference": ""
+    },
+    {
+      "id": "U131",
+      "snippet": "| 3.1 采销卡 | 该商家仅有采销端创建的卡 | 返回空 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 2 卡范围：该商家仅有采销端创建的卡 → 返回空」",
+      "difference": ""
+    },
+    {
+      "id": "U132",
+      "snippet": "| 3.2 商家匹配 | 商品可用的卡创建商家与展示商家不一致 | 该商品返回空 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 1 商家匹配」用例",
+      "difference": ""
+    },
+    {
+      "id": "U133",
+      "snippet": "| 3.3 门槛 | 用户超市卡余额 0.4 元、图书卡余额 2 元，商品两卡均可用 | 返回图书卡 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 3 门槛」用例（超市卡 0.4／图书卡 2 元）",
+      "difference": ""
+    },
+    {
+      "id": "U134",
+      "snippet": "| 3.3 优先级 | 商品同时可用超市卡与健康卡且均过门槛 | 返回健康卡 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「触点 3 超市卡让位」用例",
+      "difference": ""
+    },
+    {
+      "id": "U135",
+      "snippet": "| 3.4 失败 | 赠金来源超时 | 返回失败状态，不返回 0 余额，不进入活动分支 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「第 3 节 无余额时活动失败」用例",
+      "difference": ""
+    },
+    {
+      "id": "U136",
+      "snippet": "| 3.4 批量隔离 | 批量 10 个商家，其中 1 个查询失败 | 该商家标失败，其余 9 个正常返回 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §4「第 3 节 批量隔离」用例",
+      "difference": ""
+    },
+    {
+      "id": "U137",
+      "snippet": "| 3.4 超限 | 入参数量超过约定上限 | 返回超限状态，不静默截断 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "超限验收用例，用户第8轮要求 §4 只留易做错的边界，该用例被裁（规则本身仍在 §3 末行）",
+      "difference": ""
+    },
+    {
+      "id": "U138",
+      "snippet": "## 5. 非功能需求（业务视角）",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §5",
+      "difference": ""
+    },
+    {
+      "id": "U139",
+      "snippet": "- 余额与充赠数值需与\"我的-卡包\"、店铺会员中心口径一致。",
+      "status": "改写",
+      "final_location": null,
+      "note": "与卡包口径一致的要求被本期有意推翻",
+      "difference": "初版写「余额与充赠数值需与我的-卡包、店铺会员中心口径一致」；终版触点2 节末写「余额口径由该店会员卡之和改为单张最大，因此与我的-卡包的店铺汇总数、店铺会员中心的商家汇总数不再相等，该差异为本期有意变更，业务已确认可接受」（2026-11-16 用户答「十一，没问题」）"
+    },
+    {
+      "id": "U140",
+      "snippet": "- 余额返回完整精度，展示侧自行取整。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版触点1/2 返回行「余额不取整」",
+      "difference": ""
+    },
+    {
+      "id": "U141",
+      "snippet": "- 批量响应时间与调用量目标未定，见 §6。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §5 与 §6 第一行",
+      "difference": ""
+    },
+    {
+      "id": "U142",
+      "snippet": "## 6. 待产研讨论",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「待产研讨论」独立章节取消，内容并入 §6 依赖与未决",
+      "difference": ""
+    },
+    {
+      "id": "U143",
+      "snippet": "| 事项 | 未闭合的约束 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头行，无业务内容",
+      "difference": ""
+    },
+    {
+      "id": "U144",
+      "snippet": "| 批量查询性能 | 2026-10-22 会议确认现状不满足搜索侧要求，需双方研发评估且不保证优化成功；无每秒调用量、响应时…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §6 第一行批量规模与性能指标",
+      "difference": ""
+    },
+    {
+      "id": "U145",
+      "snippet": "| 商品维度结果与卡创建商家的关联 | 决定 3.2 可行性 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §6「商品维度结果与卡创建商家的关联方式」",
+      "difference": ""
+    },
+    {
+      "id": "U146",
+      "snippet": "| 批量场景下活动查询的风控判定所需信息 | 影响 3.1 风控行 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §6「批量场景下能否按商品逐个判定卡是否可用、档位赠金是否可得」",
+      "difference": ""
+    },
+    {
+      "id": "U147",
+      "snippet": "| 批量上限与超限处理 | 对应 3.4 末行 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "落终版 §3 超限行与 §6 批量返回粒度行",
+      "difference": ""
+    },
+    {
+      "id": "U148",
+      "snippet": "## 7. 待确认事项",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「待确认事项」独立章节取消，未决并入 §6，节内待确认改为就地标注",
+      "difference": ""
+    },
+    {
+      "id": "U149",
+      "snippet": "| 编号 | 路由 | 问题 | 对象 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "表头行，无业务内容",
+      "difference": ""
+    },
+    {
+      "id": "U150",
+      "snippet": "| Q1 | [业务] | 多张非会员卡／多个活动的并列取舍未给，影响 3.1、3.2 无余额分支确定性 | 业务 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "Q1 已裁决",
+      "difference": "多卡多活动并列取舍，终版定为「比赠金力度取最大→力度相同比卡标识取较小」，不再是待确认"
+    },
+    {
+      "id": "U151",
+      "snippet": "| Q2 | [业务] | 品类卡与E卡余额是否含赠金，直接影响 3.3 门槛判定 | 业务、卡中台研发 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "Q2 已裁决",
+      "difference": "品类卡与E卡余额含赠金，2026-11-16 用户答「是的，本金+赠金」，终版写死"
+    },
+    {
+      "id": "U152",
+      "snippet": "| Q3 | [产品] | 门槛\"大于等于\"与现有同类实现口径是否一致，恰好等于门槛值是否露出 | 产品、卡中台研发 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "Q3 已裁决",
+      "difference": "门槛符号，2026-11-16 用户答「门槛是≥」，终版写「门槛含等号」"
+    },
+    {
+      "id": "U153",
+      "snippet": "| Q4 | [研发] | E卡能否在商品维度返回真实可用余额 | 卡中台 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版触点3 与 §6 仍保留「E卡能否按商品维度返真实可用余额」待确认",
+      "difference": ""
+    },
+    {
+      "id": "U154",
+      "snippet": "| Q5 | [业务] | 3.2 无余额分支候选是否需限当前商品可用 | 业务 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "Q5 已裁决且方向与初版字面相反",
+      "difference": "无余额分支候选改为要求当前商品可用（用户：sku 维度的查询都要支持 sku 可用）"
+    },
+    {
+      "id": "U155",
+      "snippet": "| Q6 | [业务] | 充赠整句文案由本方返回还是端拼接，10/22 未定 | 业务、各触点 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版触点4 与 §6 仍保留「各触点充赠的整句文案」待确认",
+      "difference": ""
+    },
+    {
+      "id": "U156",
+      "snippet": "| Q7 | [业务] | 吸底条无余额点击承接：BPRD 同一行既写跳店铺首页又写店内充值半弹层；半弹层可复用性待确认 | …",
+      "status": "删掉",
+      "final_location": null,
+      "note": "吸底条点击承接（跳首页 vs 半弹层）属他方交互取舍，非本方未决项，本稿删除",
+      "difference": ""
+    },
+    {
+      "id": "U157",
+      "snippet": "| Q8 | [业务] | 上线次序：吸底与商详依赖店铺承接页，10/22 提到前置触点需与承接页同期或其后 | 项目、店铺 |",
+      "status": "改写",
+      "final_location": null,
+      "note": "Q8 已裁决",
+      "difference": "上线次序，2026-11-16 用户答「上线顺序就是需求顺序」，终版 §6 末段写「上线按 BPRD 的需求顺序推进」"
+    },
+    {
+      "id": "U158",
+      "snippet": "| Q9 | [业务] | 排期：BPRD 备注 11/10 评审后给排期；12/08 是 10/22 当时计划，非承诺 | …",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "终版 §6 末行「12/08 是 10/22 当时的计划，不是承诺」",
+      "difference": ""
+    },
+    {
+      "id": "U159",
+      "snippet": "## 8. 溯源记录",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U160",
+      "snippet": "- BPRD 原文与 27 张图示快照：`../input/20261105/`。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U161",
+      "snippet": "- 会议证据：10/22 慧记 ASR；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U162",
+      "snippet": "另 6 场指定会议未检索到唯一对应记录，结论未写入。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U163",
+      "snippet": "- 代码证据取自本地快照，对应文件与行号见 `review-log-v2.md` 与 `extract/v2.md` §二，正…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U164",
+      "snippet": "- 独立审核：`draft/review-v2.md`（card-prd-reviewer，独立上下文）。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U165",
+      "snippet": "v2 判定 L0 未通过 + 6 条严重项，v3 为据此修订版，**尚未复验**。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§8 溯源记录为 draft 专属，交付版不带溯源；证据保留在交付目录的 证据/ 与 过程/草稿含来源-v12.md",
+      "difference": ""
+    },
+    {
+      "id": "U166",
+      "snippet": "## 9. 知识库变更提议",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§9 知识库变更提议为 draft 专属，交付版裁掉（本次 knowledge_write=false）",
+      "difference": ""
+    },
+    {
+      "id": "U167",
+      "snippet": "无。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§9 知识库变更提议为 draft 专属，交付版裁掉（本次 knowledge_write=false）",
+      "difference": ""
+    },
+    {
+      "id": "U168",
+      "snippet": "本稿为未评审的计划，按项目规则 PRD 阶段不写入知识库；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§9 知识库变更提议为 draft 专属，交付版裁掉（本次 knowledge_write=false）",
+      "difference": ""
+    },
+    {
+      "id": "U169",
+      "snippet": "待评审通过并上线后再行采集。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§9 知识库变更提议为 draft 专属，交付版裁掉（本次 knowledge_write=false）",
+      "difference": ""
+    },
+    {
+      "id": "U170",
+      "snippet": "## 10. 迭代状态",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U171",
+      "snippet": "- 版本：v3（据 draft/review-v2.md 修订）。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U172",
+      "snippet": "- 独立审核：v2 判定 L0 未通过 + 严重 6；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U173",
+      "snippet": "v3 已逐条处置，**未复验**。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U174",
+      "snippet": "- 本地门禁：正文聚焦检查零候选；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U175",
+      "snippet": "L0 门禁通过。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U176",
+      "snippet": "- 用户确认次数：0。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "§10 迭代状态为 draft 专属，交付版裁掉；对应信息保留在 meta.yaml 与 README",
+      "difference": ""
+    },
+    {
+      "id": "U177",
+      "snippet": "### 对 review-v2 的逐条处置",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「对 review-v2 的逐条处置」标题与表头，审查处置记录不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U178",
+      "snippet": "| 发现 | 处置 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "「对 review-v2 的逐条处置」标题与表头，审查处置记录不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U179",
+      "snippet": "| D6-01 正文含类名与行号（L0 卡点） | 已改：§1、§3.4 改业务化表述，代码锚点移出正文 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U180",
+      "snippet": "| D1-01 §3.2 无余额分支擅自加商品可用过滤 | 已改：按 BPRD step4 字面改为不限商品可用，并就地标注两…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U181",
+      "snippet": "| D1-02 品类卡余额口径悬空 | 已改：§3.3 增列待确认，不默认含赠金 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U182",
+      "snippet": "| D2-01 §3.1\"任取其一\" | 已改：改为不自行设定取舍、返回全部候选，待确认后收敛 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U183",
+      "snippet": "| D3-02 风控抹赠金无落点 | 已改：§3.1 增加风控行 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U184",
+      "snippet": "| D5-01 旧 PRD 口径变更未写 | 已改：§1 增加口径变更对照表 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U185",
+      "snippet": "| D5-02 批量超限静默截断无第三态 | 已改：§3.4 增加超限行，并与 §3.5 关联 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U186",
+      "snippet": "| D1-03 门槛符号与可配置性 | 部分采纳：增列门槛符号确认项；可配置性属实现，不入正文 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U187",
+      "snippet": "| D3-01 依赖落点不足 | 已改：§4 增补风控、上线次序两项 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U188",
+      "snippet": "| D3-03 风控入参能否提供 | 已改：进 §4 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U189",
+      "snippet": "| D4-01 来源渠道无用途 | 已改：§3.1 首段说明用途 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U190",
+      "snippet": "| D5-03 小数展示无落点 | 已改：§3.1 表后一句 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U191",
+      "snippet": "| D5-04 本金/赠金分项 | 已改：§3.1 返回列补分项 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U192",
+      "snippet": "| D7-01 展示信息来源 | 已改：§3.4 末段来源说明 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U193",
+      "snippet": "| D7-02 部分失败粒度 | 已改：§3.4 拆为无结果/失败/超限三行 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U194",
+      "snippet": "| DUP-01~05 语义重复 | 已改：选卡与活动规则集中在 §3.1，§3.2 只留差异；触点差异集中在 §2 矩阵；失…",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U195",
+      "snippet": "| D5-05 现状性能基线 | 未采纳进正文：基线属内部技术数据，§3.5 已记为需研发共同给出 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U196",
+      "snippet": "| D1-04 赠金是否只计未过期 | 未改：现状即按可用赠金口径，无本期变更，不另立规则 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    },
+    {
+      "id": "U197",
+      "snippet": "| D4-02、D5-06、D5-07、D6-02、D7-03 | 已随上述条目一并处理或并入 §4 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "review-v2 的逐条处置记录，属过程材料，保留在 draft/ 与交付目录的 过程/，不进交付版",
+      "difference": ""
+    }
+  ]
+}

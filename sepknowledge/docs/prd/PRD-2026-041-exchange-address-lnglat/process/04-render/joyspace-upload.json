@@ -1,0 +1,36 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "d5dbcbab3a194a3d979d25fedc09aa68",
+  "status": "failed",
+  "phase": "creating_report",
+  "report_date": "2026-12-04",
+  "started_at": "2026-12-04T17:40:43.920716+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-041 生成质量评估",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/process/eval-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "95efa7d390bc154862534dd3bbc7080f5530ecdbf1fdeb69eddb8b7c02c09212",
+  "html_sha256": "801c540661a313b318f83b4fc019b45d41a695cf3e60a751e1df9f0a5c2cf782",
+  "updated_at": "2026-12-04T17:45:07.039878+08:00",
+  "folder": {
+    "id": "pUoeLcXjwkIl1vmwshau",
+    "name": "2026.11.30-2026.12.06"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "oqp3fmjAvS7DCZvctRDT",
+    "fileName": "eval-report.html",
+    "size": 26712,
+    "mimeType": "text/html"
+  },
+  "scratch_title": "PRD Markdown 转换 d5dbcbab3a194a3d979d25fedc09aa68",
+  "scratch_id": "9X7D7C9sHQKsfVDcpPE6",
+  "body_sha256": "4e6f11be7aa40113754ac79f3f8990a753c6f875973da6d999ae111755186b9e",
+  "page_id": "3W9YKDLSUVBiXvfZq4I6",
+  "error": "远程正文与 Markdown 转换结果不一致"
+}

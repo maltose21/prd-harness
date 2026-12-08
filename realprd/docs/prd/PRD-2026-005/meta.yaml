@@ -1,0 +1,23 @@
+prd_id: PRD-2026-005
+title: 即买即用E卡&品牌卡&品类卡推卡策略优化
+created: 2026-06-16
+status: phase1_extract
+module: recommendation
+source_type: BRD
+source_file: 【BRD】即买即用E卡&品牌卡&品类卡推卡策略优化.pdf
+involved_cards:
+  - E卡(3)
+  - 品牌购物卡(1082)
+  - 品牌健康卡(1088)
+  - 健康卡(1085)
+  - 图书卡(1087)
+  - 超市卡(1081)
+  - 家装卡(1086)
+involved_systems:
+  - 卡中台(owner)
+  - 激励系统
+  - 红包系统
+  - E卡(礼品卡系统)
+  - 品牌卡系统
+  - 营销标签系统
+  - 权益中心

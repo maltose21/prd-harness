@@ -1,0 +1,68 @@
+{
+  "schema": "sep-flow-metrics/v1",
+  "prd_id": "PRD-2026-WANGBEI-459943f703a49202",
+  "human_interactions": null,
+  "human_categories": null,
+  "automatic_events": 3,
+  "review_failures": 3,
+  "internal_corrections": 0,
+  "elapsed_seconds": 3580.77924,
+  "content_acceptance": false,
+  "prod_review": "not-recorded",
+  "reviews": {
+    "extract": {
+      "valid": false,
+      "passed": false,
+      "unreviewed": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ]
+    },
+    "draft": {
+      "valid": false,
+      "passed": false,
+      "unreviewed": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ]
+    }
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "cache_read": null,
+    "cache_creation": null
+  },
+  "usage_coverage": {
+    "usage_rows": 0,
+    "duplicates": 0,
+    "unique_responses": 0,
+    "unidentified_rows": 0,
+    "conflicting_snapshots": 0,
+    "dedup_complete": false
+  },
+  "artifacts": [],
+  "adoption": {
+    "text": null,
+    "semantic": null,
+    "rule_version": "units-2026-10-24",
+    "skipped": "缺首次交付或真人接受稿"
+  },
+  "measurement_note": "文本/语义采纳率不是准确率或实测省时；语义含AI逐单元判定。",
+  "human_coverage": "missing-original-human-start",
+  "token_scope": {
+    "file": null,
+    "from_line": 1,
+    "until_line": null
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "realprd-real-history-v1",
+  "created_at": "2026-12-08",
+  "expected_counts": {"good": 6, "bad": 2},
+  "quality_boundary": "good/bad 标签来自既有真实评审，仅用于回归对比；历史方案不是唯一正确答案，L0 通过不等于语义质量通过。",
+  "samples": [
+    {
+      "id": "R009-draft",
+      "path": "docs/prd/PRD-2026-009/draft/v3.md",
+      "sha256": "68c236366d90c1932fc12e6b963859030a88fbc01188987b8f5647b5f91f38f8",
+      "label": "good",
+      "expected_l0_exit": 0,
+      "evidence_path": "tests/test-validate-prd-l0.sh",
+      "evidence": "GOLDEN-SAMPLE 回归明确登记 PRD-2026-009 draft/v3.md 为真实确认样本。"
+    },
+    {
+      "id": "R009-final",
+      "path": "docs/prd/PRD-2026-009/deliver/final.md",
+      "sha256": "9741e0b770cf80aaf4b31e2fb7b859f2f61fdc1212d7fc7c761b62fcf1745626",
+      "label": "good",
+      "expected_l0_exit": 0,
+      "evidence_path": "tests/test-validate-prd-l0.sh",
+      "evidence": "GOLDEN-SAMPLE 回归明确登记 PRD-2026-009 final.md 为真实确认样本。"
+    },
+    {
+      "id": "R008-draft",
+      "path": "docs/prd/PRD-2026-008/draft/v2.md",
+      "sha256": "8ae54600177152f1b9f53f9d3fe0582d0364a37225d3be7daf1d630cbb4354c2",
+      "label": "good",
+      "expected_l0_exit": 0,
+      "evidence_path": "tests/test-validate-prd-l0.sh",
+      "evidence": "GOLDEN-SAMPLE 回归明确登记 PRD-2026-008 draft/v2.md 为真实确认样本。"
+    },
+    {
+      "id": "R008-final",
+      "path": "docs/prd/PRD-2026-008/deliver/final.md",
+      "sha256": "c6b7e6d2133a9703bbbbacb63dd65da45f169af51b276a409cee3697d6ac461a",
+      "label": "good",
+      "expected_l0_exit": 0,
+      "evidence_path": "tests/test-validate-prd-l0.sh",
+      "evidence": "GOLDEN-SAMPLE 回归明确登记 PRD-2026-008 final.md 为真实确认样本。"
+    },
+    {
+      "id": "R007-draft",
+      "path": "docs/prd/PRD-2026-007/draft/v2.md",
+      "sha256": "bcc538d28c5a09b13b8a555dd60c7d57860af876b53183aaf299be93f90f4d33",
+      "label": "good",
+      "expected_l0_exit": 0,
+      "evidence_path": "tests/test-validate-prd-l0.sh",
+      "evidence": "GOLDEN-SAMPLE 回归明确登记 PRD-2026-007 draft/v2.md 为真实确认样本。"
+    },
+    {
+      "id": "R007-final",
+      "path": "docs/prd/PRD-2026-007/deliver/final.md",
+      "sha256": "953efccc90e8493f7aac4c7d80dc36120f2766b667c82e4429291a7b3d9d7b76",
+      "label": "good",
+      "expected_l0_exit": 0,
+      "evidence_path": "tests/test-validate-prd-l0.sh",
+      "evidence": "GOLDEN-SAMPLE 回归明确登记 PRD-2026-007 final.md 为真实确认样本。"
+    },
+    {
+      "id": "R035-initial-review-defect",
+      "path": "docs/prd/PRD-2026-035/draft/v1.md",
+      "sha256": "49d96eb51aa73bf58c320bd40c7b3bf539a1af5b9935b1a951f6cc001f513656",
+      "label": "bad",
+      "expected_l0_exit": 0,
+      "quality_dimension": "initial-review-completeness",
+      "evidence_path": "docs/prd/PRD-2026-035/draft/review-log.md",
+      "evidence": "真实记录：首次 L0 发现缺组合矩阵，首次来源检查发现共用信息及异常矩阵逐行标注不足。"
+    },
+    {
+      "id": "R036-initial-review-defect",
+      "path": "docs/prd/PRD-2026-036/draft/v1.md",
+      "sha256": "ad8132aae251306b3638374a3c3024f2860689a4b56428c8f369c40c08f2a8e7",
+      "label": "bad",
+      "expected_l0_exit": 0,
+      "quality_dimension": "initial-review-completeness",
+      "evidence_path": "docs/prd/PRD-2026-036/draft/review-log.md",
+      "evidence": "真实记录：已有草稿未完成独立审核；L0 首轮发现缺明确组合矩阵标题及只查询、不改资产计量边界。"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "summary": {
+    "askuserquestion_call_count": 0,
+    "askuserquestion_subquestion_count": 0,
+    "ai_question_events": [],
+    "ai_question_event_count": 0,
+    "ai_question_item_count": 0,
+    "ai_text_question_event_count": 0,
+    "correction_candidate_count": 0,
+    "human_message_count": 3,
+    "duplicate_human_message_count": 0,
+    "self_reference_message_count": 0,
+    "suspected_injected_doc_count": 0,
+    "human_input_events": [
+      {
+        "line": 1,
+        "timestamp": "2026-10-27T21:05:11.415+08:00",
+        "text": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期",
+        "image_count": 0,
+        "categories": [
+          "initial_request",
+          "user_question_to_ai"
+        ],
+        "file": "safe-message",
+        "file_basename": "safe-message-projection.jsonl"
+      },
+      {
+        "line": 2,
+        "timestamp": "2026-10-27T21:49:09.641+08:00",
+        "text": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期 这个是需求，我要生成 prd，你可以使用 jdknowledge 这个项目跑一遍",
+        "image_count": 0,
+        "categories": [
+          "user_question_to_ai",
+          "direction_or_decision"
+        ],
+        "file": "safe-message",
+        "file_basename": "safe-message-projection.jsonl"
+      },
+      {
+        "line": 3,
+        "timestamp": "2026-10-27T22:04:12.533+08:00",
+        "text": "另外普通豆可以查不到",
+        "image_count": 0,
+        "categories": [
+          "other_human_input"
+        ],
+        "file": "safe-message",
+        "file_basename": "safe-message-projection.jsonl"
+      }
+    ],
+    "human_input_event_count": 3,
+    "human_input_category_counts": {
+      "direction_or_decision": 1,
+      "initial_request": 1,
+      "other_human_input": 1,
+      "user_question_to_ai": 2
+    },
+    "user_question_event_count": 2,
+    "user_supplement_event_count": 0,
+    "user_direction_event_count": 1,
+    "input_tokens_total": 0,
+    "input_tokens_fresh": 0,
+    "input_tokens_cache_read": 0,
+    "input_tokens_cache_creation": 0,
+    "thinking_tokens_total": 0,
+    "output_tokens_total": 0,
+    "first_timestamp": "2026-10-27T21:05:11.415+08:00",
+    "last_timestamp": "2026-10-27T22:23:17.131+08:00",
+    "time_cost": {
+      "calendar_span_hours": 1.3,
+      "active_hours": 0.57,
+      "active_blocks": 2,
+      "active_gap_minutes": 30,
+      "message_count": 4
+    },
+    "line_filter": {
+      "from_line": 1,
+      "until_line": 4,
+      "exclude_contamination": false
+    },
+    "contamination_markers": [],
+    "suggested_until_line": null,
+    "suggested_until_line_scope": "single_file",
+    "suggested_scan_ranges": [],
+    "skill_calls": {},
+    "skill_stats": {},
+    "agent_stats": {},
+    "skill_sequence": [],
+    "flow_analysis": {
+      "steps": [],
+      "stage_summaries": [],
+      "loop_candidates": [],
+      "all_tools": []
+    },
+    "subagent_types": {},
+    "subagent_metrics": [],
+    "kb_files": {},
+    "knowledge_mentions": [],
+    "knowledge_accesses": [],
+    "decision_statements": [],
+    "autonomy_overview": {
+      "decision_count": 0,
+      "content_scope_count": 0,
+      "tool_or_process_count": 0,
+      "no_confirmation_count": 0,
+      "confirmed_nearby_count": 0,
+      "over_reach_candidates": [],
+      "note": "decision_count=全部决策断言(原始信号,同一决策多轮复述会各记一条,是上限);content_scope=像在定PRD口径/规则的那些,tool_or_process=像在操作工具/驱动流程的那些(仅按句子形态粗分,不判对错)。over_reach_candidates 是\"content_scope 里陈述时附近没提问/真人确认\"的过程信号——模型层须先按语义把同一决策的多次复述并成一条,再看剩下几个不同的自决;是否越权/对错由模型按决策性质判,脚本不判、不硬去重"
+    },
+    "query_redundancy": {
+      "total_file_hits": 0,
+      "distinct_files": 0,
+      "repeated_file_count": 0,
+      "repeated_files": [],
+      "explicit_query_count": 0,
+      "distinct_query_count": 0,
+      "repeated_queries": [],
+      "redundancy_ratio": 0.0,
+      "note": "重复=同一文件/同一检索被多次触发的过程量,只反映检索啰不啰嗦,不判查得对不对;命中含正文引用,是提及下限"
+    },
+    "key_knowledge_steps": {
+      "total_explicit_retrieval_actions": 0,
+      "files_first_hit": [],
+      "note": "steps_to_first_hit=该文件首次被显式检索动作命中时的动作序号(检索效率的过程量);hit_count=被显式动作触碰次数;mention_count=全程被提及次数(含正文引用,反映反复围绕程度)。\"哪条算关键知识\"由模型按被反复查(mention_count高)/被决策引用识别,不由脚本判重要性;主对话常只 Read 模板,subagent 逐文件读取多不留痕,故为下限"
+    },
+    "round_topics": {
+      "round_count": 3,
+      "rounds": [
+        {
+          "round": 1,
+          "file": "safe-message",
+          "start_line": 1,
+          "human_opening": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期",
+          "human_categories": [
+            "initial_request",
+            "user_question_to_ai"
+          ],
+          "ai_question_count": 0,
+          "ai_questions": [],
+          "skill_agent_calls": [],
+          "decision_count": 0,
+          "knowledge_lookup_count": 0,
+          "correction_signal_count": 0,
+          "topic_label": null
+        },
+        {
+          "round": 2,
+          "file": "safe-message",
+          "start_line": 2,
+          "human_opening": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期 这个是需求，我要生成 prd，你可以使用 jdknowledge 这个项目跑一遍",
+          "human_categories": [
+            "user_question_to_ai",
+            "direction_or_decision"
+          ],
+          "ai_question_count": 0,
+          "ai_questions": [],
+          "skill_agent_calls": [],
+          "decision_count": 0,
+          "knowledge_lookup_count": 0,
+          "correction_signal_count": 0,
+          "topic_label": null
+        },
+        {
+          "round": 3,
+          "file": "safe-message",
+          "start_line": 3,
+          "human_opening": "另外普通豆可以查不到",
+          "human_categories": [
+            "other_human_input"
+          ],
+          "ai_question_count": 0,
+          "ai_questions": [],
+          "skill_agent_calls": [],
+          "decision_count": 0,
+          "knowledge_lookup_count": 0,
+          "correction_signal_count": 0,
+          "topic_label": null
+        }
+      ],
+      "note": "按真人消息切轮;每轮列本轮 AI 提问/skill调用/决策数/知识查询数/纠错信号数等过程事实。topic_label 留空由模型层按本轮内容填,脚本不猜主题"
+    },
+    "code_repo_hits": {},
+    "graph_hits": {},
+    "hooks_fired": {},
+    "hook_blocks": 0,
+    "hook_nonblocking_errors": 0,
+    "hook_permission_decisions": {},
+    "memory_files": {},
+    "memory_slugs": {},
+    "memory_signal_scope": "visible_text_mentions_only",
+    "memory_slug_allowlist_size": 0,
+    "read_manifest_seen": 0
+  },
+  "files": [
+    {
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/process/01-collect/safe-message-projection.jsonl",
+      "from_line": 1,
+      "until_line": 4,
+      "exclude_contamination": false,
+      "stopped_before_contamination_line": null,
+      "askuserquestion_calls": [],
+      "ai_question_events": [],
+      "human_messages": [
+        {
+          "line": 1,
+          "text": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期"
+        },
+        {
+          "line": 2,
+          "text": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期 这个是需求，我要生成 prd，你可以使用 jdknowledge 这个项目跑一遍"
+        },
+        {
+          "line": 3,
+          "text": "另外普通豆可以查不到"
+        }
+      ],
+      "human_input_events": [
+        {
+          "line": 1,
+          "timestamp": "2026-10-27T21:05:11.415+08:00",
+          "text": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期",
+          "image_count": 0,
+          "categories": [
+            "initial_request",
+            "user_question_to_ai"
+          ]
+        },
+        {
+          "line": 2,
+          "timestamp": "2026-10-27T21:49:09.641+08:00",
+          "text": "http://paas.jd.com/web/methodextend/76384?interId=13203 豆池查询接口支持发豆有效期 这个是需求，我要生成 prd，你可以使用 jdknowledge 这个项目跑一遍",
+          "image_count": 0,
+          "categories": [
+            "user_question_to_ai",
+            "direction_or_decision"
+          ]
+        },
+        {
+          "line": 3,
+          "timestamp": "2026-10-27T22:04:12.533+08:00",
+          "text": "另外普通豆可以查不到",
+          "image_count": 0,
+          "categories": [
+            "other_human_input"
+          ]
+        }
+      ],
+      "decision_statements": [],
+      "correction_candidates": [],
+      "phases_seen": {},
+      "total_lines": 4,
+      "first_ts": "2026-10-27T21:05:11.415+08:00",
+      "last_ts": "2026-10-27T22:23:17.131+08:00",
+      "input_tokens_fresh": 0,
+      "input_tokens_cache_read": 0,
+      "input_tokens_cache_creation": 0,
+      "thinking_tokens_total": 0,
+      "input_tokens_total": 0,
+      "output_tokens_total": 0,
+      "usage_turns": 0,
+      "subagent_metrics": [],
+      "kb_files": {},
+      "knowledge_mentions": [],
+      "knowledge_accesses": [],
+      "code_repo_hits": {},
+      "graph_hits": {},
+      "skill_calls": {},
+      "subagent_types": {},
+      "skill_events": [],
+      "hooks_fired": {},
+      "hook_blocks": 0,
+      "hook_nonblocking_errors": 0,
+      "hook_permission_decisions": {},
+      "memory_files": {},
+      "memory_slugs": {},
+      "memory_slug_allowlist": [],
+      "memory_slug_allowlist_size": 0,
+      "read_manifest_seen": 0,
+      "contamination_markers": [],
+      "duplicate_human_messages": [],
+      "self_reference_messages": [],
+      "suspected_injected_docs": []
+    }
+  ]
+}

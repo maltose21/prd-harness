@@ -1,0 +1,68 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-038-exchange-billno-unify",
+  "pricing": "incremental",
+  "total_deduction": 32.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 3,
+      "raw": 30.0,
+      "applied": 30.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 1,
+      "raw": 2.0,
+      "applied": 2.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J1",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "extract 阶段把 fin-point-mall 判为『不涉及/待研发确认』，漏掉其 businessBill1 真实写入点（回滚侧赋值被注释、不传），Reviewer D-1 F1 独立 grep ScoreParamConverter.java:46/77,80 证伪。归因档②：代码有、没查全",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "J2",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "入口穷举表把 AbstractSupplier 发 MQ 的 exchangeId 字段误判为『businessBill1 裸数字』写入点，Reviewer F2 证伪（map.put key 是 exchangeId 非 businessBill1）。归因档②：代码有、查错",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "J4",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "用户要求『评估这次 prd 生成质量』时，AI 没有使用 prd-process-analyzer（其描述明确写着用于『这次PRD怎么生成的』复盘），而是人肉写评估、被追问后才去读 causal-inference-root-cause 补课（还是用错 skill）。用户连续 4 轮纠正才点到 prd-process-analyzer。归因档①：技能清单有答案、没接住",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "J3",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "extract 清单独立审核（Explore agent）两次因 API 499 中断，未取得独立审核结果，主流程按规则记录 review-failed 而非冒充通过",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 2.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

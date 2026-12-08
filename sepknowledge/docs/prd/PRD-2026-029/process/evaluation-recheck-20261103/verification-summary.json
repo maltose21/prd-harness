@@ -1,0 +1,67 @@
+{
+  "first": {
+    "interaction_counts": [
+      5,
+      3,
+      1,
+      1
+    ],
+    "adoption_counts": [
+      60,
+      2,
+      16
+    ],
+    "kb_rows": 45,
+    "net_reference": null,
+    "pages": {
+      "process-report": {
+        "bytes": 42885,
+        "anchors_valid": true,
+        "remote_resources": false,
+        "folds": 0,
+        "max_md_line_chars": 80
+      },
+      "eval-report": {
+        "bytes": 57593,
+        "anchors_valid": true,
+        "remote_resources": false,
+        "folds": 2,
+        "max_md_line_chars": 200
+      }
+    },
+    "gate_and_dialogue_exit": 0
+  },
+  "second": {
+    "interaction_counts": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "adoption_counts": [
+      39,
+      36,
+      39
+    ],
+    "kb_rows": 38,
+    "net_reference": -76.0,
+    "pages": {
+      "process-report": {
+        "bytes": 41281,
+        "anchors_valid": true,
+        "remote_resources": false,
+        "folds": 0,
+        "max_md_line_chars": 112
+      },
+      "eval-report": {
+        "bytes": 55698,
+        "anchors_valid": true,
+        "remote_resources": false,
+        "folds": 2,
+        "max_md_line_chars": 199
+      }
+    },
+    "gate_and_dialogue_exit": 0
+  },
+  "protected_files_unchanged": 138
+}

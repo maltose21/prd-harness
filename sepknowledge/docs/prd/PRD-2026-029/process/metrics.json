@@ -1,0 +1,125 @@
+{
+  "schema": "sep-flow-metrics/v1",
+  "prd_id": "PRD-2026-029",
+  "human_interactions": 2,
+  "human_categories": {
+    "clarification": 0,
+    "correction": 1,
+    "approval": 0,
+    "other": 1,
+    "unknown": 0
+  },
+  "automatic_events": 0,
+  "review_failures": 4,
+  "internal_corrections": 1,
+  "elapsed_seconds": 423.405267,
+  "content_acceptance": false,
+  "prod_review": "not-recorded",
+  "reviews": {
+    "extract": {
+      "valid": true,
+      "passed": true,
+      "level": "L1",
+      "unreviewed": [],
+      "reason": null,
+      "target_sha256": "dbc366f3b984b205fac861d42a3aa31b0a6a5b7a53d831e901890201676f305f",
+      "reviewer_call_id": "call_eAtpZefDw7HJROYSXxrhttHI"
+    },
+    "draft": {
+      "valid": false,
+      "passed": false,
+      "level": null,
+      "unreviewed": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ],
+      "reason": "缺少唯一独立审核元数据",
+      "draft": "draft/v4.md",
+      "report": "draft/review-report-v4.md"
+    },
+    "deliver": {
+      "valid": false,
+      "passed": false,
+      "level": null,
+      "unreviewed": [
+        "language-compliance",
+        "completeness"
+      ],
+      "reason": "缺少唯一独立审核元数据",
+      "draft": "deliver/final.md",
+      "report": "deliver/validation-report.md"
+    }
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "cache_read": null,
+    "cache_creation": null
+  },
+  "usage_coverage": {
+    "usage_rows": 0,
+    "duplicates": 0,
+    "unique_responses": 0,
+    "unidentified_rows": 0,
+    "conflicting_snapshots": 0,
+    "dedup_complete": false
+  },
+  "artifacts": [
+    {
+      "source": "extract/v2.md",
+      "role": "base",
+      "sha256": "dbc366f3b984b205fac861d42a3aa31b0a6a5b7a53d831e901890201676f305f",
+      "snapshot": "process/snapshots/53674d0c82fd9faefa6f.md"
+    },
+    {
+      "source": "draft/v3.md",
+      "role": "base",
+      "sha256": "b165b41bc5723007a87ff6e6acdd56b072653450803d795128a6a4512f5c019e",
+      "snapshot": "process/snapshots/c765a34fad7194430230.md"
+    },
+    {
+      "source": "draft/v4.md",
+      "role": "base",
+      "sha256": "4b7f2b67388aace4f64223b1dabf6adc03b9c2f41a5fd858d90edaf30bbd2871",
+      "snapshot": "process/snapshots/eb768c2290827ebf793b.md"
+    },
+    {
+      "source": "draft/汪贝抵钱人群定投与身份专享角标-待评审.md",
+      "role": "first-delivery",
+      "sha256": "82e9c53ae4eaeb2afb39cc5469f6b495f77f5fbcf1be447cfab29fa8b5cb121d",
+      "snapshot": "process/snapshots/f210a9ed7d952b3c6f2c.md"
+    },
+    {
+      "source": "deliver/final.md",
+      "role": "base",
+      "sha256": "defca9e23dc18b7c0c369898ba47c0fd4ac60d2a59588bee2f359ee4f14cc40a",
+      "snapshot": "process/snapshots/84711ee22c9f49fe2129.md"
+    },
+    {
+      "source": "deliver/final.md",
+      "role": "base",
+      "sha256": "723f8c49444ebe3169d3602df922ec49a6b2810227e4827f3c38ad95f2704f08",
+      "snapshot": "process/snapshots/2a4ed40586af9ff104bd.md"
+    }
+  ],
+  "adoption": {
+    "text": null,
+    "semantic": null,
+    "rule_version": "units-2026-10-24",
+    "skipped": "缺首次交付或真人接受稿"
+  },
+  "measurement_note": "文本/语义采纳率不是准确率或实测省时；语义含AI逐单元判定。",
+  "human_coverage": "explicit-events",
+  "token_scope": {
+    "file": null,
+    "from_line": 1,
+    "until_line": null
+  }
+}

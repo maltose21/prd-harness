@@ -1,0 +1,60 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-eval",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/eval-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.claude/skills/prd-eval/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "803073fd8fb72266ad89f8444f56c81f778ac81a1d7324cc0524e450e4264bc6",
+  "html_sha256": "53046ac159137550bc7aceb0413d7edc389880c8bbc9c046ba4073d0d07b2837",
+  "publish_status": "success",
+  "publisher_invoked": true,
+  "publication": {
+    "schema": "prd-process-analyzer/joyspace-upload/v1",
+    "run_id": "ee87127ef8fd4fc9be9472cb5b0375dd",
+    "status": "success",
+    "phase": "verified",
+    "report_date": "2026-12-07",
+    "started_at": "2026-12-07T14:21:36.514183+08:00",
+    "erp": "cuizhaoming1",
+    "creator_id": "5ny7e8ExKWrGpJhEIlft",
+    "title": "PRD-2026-040 月卡xPLUS连续包年-卡中台 生成质量评估",
+    "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/eval-report.md",
+    "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/eval-report.html",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "md_sha256": "803073fd8fb72266ad89f8444f56c81f778ac81a1d7324cc0524e450e4264bc6",
+    "html_sha256": "53046ac159137550bc7aceb0413d7edc389880c8bbc9c046ba4073d0d07b2837",
+    "updated_at": "2026-12-07T14:21:39.226032+08:00",
+    "folder": {
+      "id": "B6JCkTsF1eMYtnDcZcg4",
+      "name": "2026.12.07-2026.12.13"
+    },
+    "ignored_folder_names": [],
+    "attachment": {
+      "fileId": "TJzSNou1DTJeKkQxR3gh",
+      "fileName": "eval-report.html",
+      "size": 30886,
+      "mimeType": "text/html"
+    },
+    "scratch_title": "PRD Markdown 转换 ee87127ef8fd4fc9be9472cb5b0375dd",
+    "scratch_id": "EyezrMiiqPRuGQ9h95ys",
+    "body_sha256": "4b8df62bfc01fbbfde659beb7a8fe9954bbc3bc4876498303d63b1679067f1d2",
+    "page_id": "ueXc51BOiHrFtNwCXaKU",
+    "url": "https://joyspace.jd.com/pages/ueXc51BOiHrFtNwCXaKU",
+    "scratch_removed": true
+  },
+  "url": "https://joyspace.jd.com/pages/ueXc51BOiHrFtNwCXaKU",
+  "delivery_complete": true
+}

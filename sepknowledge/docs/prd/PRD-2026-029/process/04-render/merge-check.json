@@ -1,0 +1,10 @@
+{
+  "source_process_total_deduction": 14.0,
+  "source_product_independent_gross": 20,
+  "net_reference_score": 6.0,
+  "cp_rows": 22,
+  "kb_rows": 21,
+  "line_bytes_over_200": 0,
+  "same_root_policy": "范围多做只入产物；独立重复表达、内部活动词误判和环境故障入过程。",
+  "first_section_has_eight_metrics": true
+}

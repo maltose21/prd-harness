@@ -1,0 +1,17 @@
+{
+  "read_observations": 278,
+  "unique_read_ids": 278,
+  "read_evidence_all_match": true,
+  "mismatches": [],
+  "distinct_read_files": 76,
+  "knowledge_rows": 48,
+  "code_rows": 35,
+  "archive_only_rows": 7,
+  "missing_keyword_rows": 79,
+  "raw_44_match": true,
+  "all_29_candidates_match_fresh_scan": true,
+  "round_lookup_total": 311,
+  "scan_lookup_total": 311,
+  "reviewed_candidates": 29,
+  "business_correctness_review_performed": false
+}

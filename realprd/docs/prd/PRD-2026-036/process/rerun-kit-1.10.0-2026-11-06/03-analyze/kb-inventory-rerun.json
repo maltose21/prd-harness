@@ -1,0 +1,3097 @@
+{
+  "schema": "prd-process-analyzer/kb-rerun-observations/v1",
+  "prd_id": "PRD-2026-036",
+  "until_line": 1503,
+  "source": "01-collect/zero-normalized.jsonl",
+  "read_call_count": 278,
+  "distinct_files": 76,
+  "scope": "历史实际Read调用元数据，不重新访问业务源码；请求offset/limit不冒充实际全文返回或采用",
+  "rows": [
+    {
+      "id": "K01",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+      "project_relative_file": "knowledge/core/global.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 47,
+          "tool_id": "call_bxhcj7D20Z1yJxJ8gE7sQMbI",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 91,
+          "tool_id": "call_PrWqRxBPn9buYaNkbvDsm0CC",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 102,
+          "tool_id": "call_2XsSnBgmhPWPsm7uTXGZCYPb",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 452,
+          "tool_id": "call_KBxf1meCiGd17xTWMvdSqTte",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 0,
+          "limit": 330
+        },
+        {
+          "line": 673,
+          "tool_id": "call_OX50gI8plqGdnZBnDm53PfNd",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 0,
+          "limit": 340
+        },
+        {
+          "line": 816,
+          "tool_id": "call_4yaDDwLipA3nou14jiljWoT2",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 1,
+          "limit": 500
+        },
+        {
+          "line": 930,
+          "tool_id": "call_I6RYQy8ld1p3fBqoHRxouZ3d",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1102,
+          "tool_id": "call_HvGb9vaLUjvseseIQWxmE6QW",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 1,
+          "limit": 400
+        },
+        {
+          "line": 1459,
+          "tool_id": "call_n1rl5xtm6dvClipJUHPaAK3S",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/global.md",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+      "project_relative_file": "knowledge/product-prd-framework/PM_AGENT.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 48,
+          "tool_id": "call_fKpBsc7wks7JKbjFHw6KRD9U",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 92,
+          "tool_id": "call_OZ0y6cAqNozv9fOnu9RfV7EM",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 103,
+          "tool_id": "call_pC3eQWWk6PTBGRi1rJHBfvlD",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 453,
+          "tool_id": "call_UHa0Mt6RGcUIgwoGaDHYAbMP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 0,
+          "limit": 45
+        },
+        {
+          "line": 674,
+          "tool_id": "call_QopgqcxZtdx42Kif1toOpO08",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 0,
+          "limit": 100
+        },
+        {
+          "line": 818,
+          "tool_id": "call_lCrnwMArBLowOaA1ORkKMrTJ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 400
+        },
+        {
+          "line": 931,
+          "tool_id": "call_8JiQA8AyFMJ2ebHtr71PkDBF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1103,
+          "tool_id": "call_3YfIfJk8aHQaA0Pmxg4GCJAa",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 100
+        },
+        {
+          "line": 1328,
+          "tool_id": "call_1Zgr8PsCQ2iTIVaADATiBmzN",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 100
+        },
+        {
+          "line": 1460,
+          "tool_id": "call_Dy98reFIy9WT9Rl3nRZVzflm",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1499,
+          "tool_id": "call_SrMtA9I5GpDyT8p5HCV7zouX",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/PM_AGENT.md",
+          "offset": 1,
+          "limit": 30
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+      "project_relative_file": "knowledge/domain/learned-rules.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 49,
+          "tool_id": "call_bSfmTe44V4obiacls7MfENyV",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 97,
+          "tool_id": "call_sErSgWjS26R959i85jfQbFX2",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 104,
+          "tool_id": "call_nWiiQv9Wj1H2v8XEHMZ2Gl4B",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 454,
+          "tool_id": "call_NXSnYrRrgnOWzeYc9Dr3aH3Q",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 0,
+          "limit": 165
+        },
+        {
+          "line": 675,
+          "tool_id": "call_kf8lkgLEP2wgsIyR4U6VY9wP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 0,
+          "limit": 180
+        },
+        {
+          "line": 819,
+          "tool_id": "call_Jfb48lhTGg8Go0GJspW6PMWY",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 1,
+          "limit": 400
+        },
+        {
+          "line": 935,
+          "tool_id": "call_LZaPOL1IEFkz5nQ4OF2s2mmP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1104,
+          "tool_id": "call_WES3L81znJ3yo0a1VKOkbYMv",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 1,
+          "limit": 200
+        },
+        {
+          "line": 1332,
+          "tool_id": "call_D8KarmofPsPGbVPFfoC7nmuR",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 28,
+          "limit": 30
+        },
+        {
+          "line": 1478,
+          "tool_id": "call_73XwfO05vymUEWFD8ZPCwYKf",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 28,
+          "limit": 14
+        },
+        {
+          "line": 1479,
+          "tool_id": "call_1PmnUKIs70anpmiIzBmT37HM",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 50,
+          "limit": 8
+        },
+        {
+          "line": 1480,
+          "tool_id": "call_bswUVOJapg32a27KAZcOSLlj",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/learned-rules.md",
+          "offset": 94,
+          "limit": 10
+        }
+      ]
+    },
+    {
+      "id": "K04",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+      "project_relative_file": "knowledge/_index/cards.json",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 90,
+          "tool_id": "call_VO6A81JdfkTSxq46cdjWs3PX",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 443,
+          "tool_id": "call_kH6w0Ml6ifsubZZ7jphW4FAt",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 0,
+          "limit": 320
+        },
+        {
+          "line": 451,
+          "tool_id": "call_PKMeJzDyf811bosQumP99Gbl",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 0,
+          "limit": 22
+        },
+        {
+          "line": 463,
+          "tool_id": "call_8JzFWuHLWuoRjgZVAAduZImw",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 34,
+          "limit": 12
+        },
+        {
+          "line": 807,
+          "tool_id": "call_bR2ENgsggRzjwtOl8fQ1WCHS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 1,
+          "limit": 1000
+        },
+        {
+          "line": 812,
+          "tool_id": "call_wEJBCXCCCOt9UMPRSuyIZqTa",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 1,
+          "limit": 100
+        },
+        {
+          "line": 814,
+          "tool_id": "call_3mZ7luEWbD5TsaIvRxRhtvsE",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 101,
+          "limit": 200
+        },
+        {
+          "line": 917,
+          "tool_id": "call_UaiiHeKsrLWCaQfRSj3Xi6Sy",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 1,
+          "limit": 100
+        },
+        {
+          "line": 927,
+          "tool_id": "call_rEbJhaLkuOP3IZfA0uXQXHMi",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 101,
+          "limit": 100
+        },
+        {
+          "line": 929,
+          "tool_id": "call_2UvvvzYBPZSBikUfx5AU9whW",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 201,
+          "limit": 91
+        },
+        {
+          "line": 1105,
+          "tool_id": "call_um9H91KNbL6pe0XE19lGYdby",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_index/cards.json",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K05",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_meta/scope-filter-log.md",
+      "project_relative_file": "knowledge/_meta/scope-filter-log.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 105,
+          "tool_id": "call_9uhvXEfsyXpJMIgrkfyZWIpF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/_meta/scope-filter-log.md",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K06",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/feature-list-template.md",
+      "project_relative_file": "knowledge/templates/feature-list-template.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 112,
+          "tool_id": "call_CRPmQg6cHGEKHPeRCIoadcQf",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/feature-list-template.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 371,
+          "tool_id": "call_AP5peM3sAk4qv17Jx0HRiFQV",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/feature-list-template.md",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K07",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/deliver-template.md",
+      "project_relative_file": "knowledge/templates/deliver-template.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 113,
+          "tool_id": "call_W94FOORfCxYZrmoaYQqLBQQo",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/deliver-template.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 939,
+          "tool_id": "call_B6tytO6RU3A1ZfDe5UpUYaUB",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/deliver-template.md",
+          "offset": 1,
+          "limit": 300
+        }
+      ]
+    },
+    {
+      "id": "K08",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+      "project_relative_file": "knowledge/process/requirement-type-spines.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 118,
+          "tool_id": "call_WNZhWswE6iXbLkN750mpWyTP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 361,
+          "tool_id": "call_I68HFHBc2KoVshAEMf9yvkdl",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 464,
+          "tool_id": "call_Q3ChjFp8CRt215gJmDMkxoSt",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+          "offset": 86,
+          "limit": 52
+        },
+        {
+          "line": 683,
+          "tool_id": "call_8Fes11v5srEbl4crmWsUtzfE",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+          "offset": 0,
+          "limit": 260
+        },
+        {
+          "line": 948,
+          "tool_id": "call_5NsuuyxNZ4rjp5UXzIFFN7Wu",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1125,
+          "tool_id": "call_9xVOAspvxGLLiEPLL3TP76a6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-type-spines.md",
+          "offset": 1,
+          "limit": 250
+        }
+      ]
+    },
+    {
+      "id": "K09",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/README.md",
+      "project_relative_file": "knowledge/judgment-cards/README.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 120,
+          "tool_id": "call_JjUzCH7LLu0W9dlGMcSs3mgZ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/README.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 700,
+          "tool_id": "call_9wXEbmEhqBE21DVWeeGxMVSp",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/README.md",
+          "offset": 0,
+          "limit": 90
+        },
+        {
+          "line": 942,
+          "tool_id": "call_PyJoADpr5jTldaDru41nvJ5m",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/README.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1143,
+          "tool_id": "call_hAqXg39sE740Tfvc3Cq8vuYG",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/README.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K10",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/monthly-card-multi-unit.md",
+      "project_relative_file": "knowledge/judgment-cards/monthly-card-multi-unit.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 121,
+          "tool_id": "call_GIn8zDr7bpMwOhpTRDRX0S6t",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/monthly-card-multi-unit.md",
+          "offset": 1,
+          "limit": 56
+        },
+        {
+          "line": 701,
+          "tool_id": "call_v509HrSg3ggiG3072iZ7wUQO",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/monthly-card-multi-unit.md",
+          "offset": 1,
+          "limit": 56
+        },
+        {
+          "line": 943,
+          "tool_id": "call_MqU6XujtzYDRRDGkZzjkjv6Z",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/monthly-card-multi-unit.md",
+          "offset": 1,
+          "limit": 56
+        },
+        {
+          "line": 1144,
+          "tool_id": "call_GAaDemDToRI8hdMMo74FPv7O",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/monthly-card-multi-unit.md",
+          "offset": 1,
+          "limit": 56
+        }
+      ]
+    },
+    {
+      "id": "K11",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+      "project_relative_file": "knowledge/process/reality-grounding.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 122,
+          "tool_id": "call_yyaayTf2rF1touoBzUnYnL41",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 174,
+          "tool_id": "call_Wbd6vDs2HuwQ02tbZP7cKaM1",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 680,
+          "tool_id": "call_41ZNoYE9KI2JfCTiwi68XFtu",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+          "offset": 0,
+          "limit": 200
+        },
+        {
+          "line": 945,
+          "tool_id": "call_g2lyjO4I1gnEXpPp6FxXPdyJ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1122,
+          "tool_id": "call_AwYtChC1BjwzqMMbolGV2W9a",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/reality-grounding.md",
+          "offset": 1,
+          "limit": 250
+        }
+      ]
+    },
+    {
+      "id": "K12",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/index.md",
+      "project_relative_file": "knowledge/code-context/index.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 126,
+          "tool_id": "call_QRw6oxCb7v48dWOT5W77eMBb",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/index.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 982,
+          "tool_id": "call_ZANS4bHzzXOqbkPJugXWucaN",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/index.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1147,
+          "tool_id": "call_AjLHYFjzz4x0HFOcEqKp7Im3",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/index.md",
+          "offset": 1,
+          "limit": 150
+        }
+      ]
+    },
+    {
+      "id": "K13",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+      "project_relative_file": "knowledge/domain/glossary.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 127,
+          "tool_id": "call_teumMnT9goK98UC8lhj0l9wj",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 380,
+          "tool_id": "call_p4noJnq8Qsg7PWO1uxboLDOT",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+          "offset": 26,
+          "limit": 14
+        },
+        {
+          "line": 468,
+          "tool_id": "call_UdgDKqWNgxFzWKxMN0bCN9Pc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+          "offset": 0,
+          "limit": 85
+        },
+        {
+          "line": 684,
+          "tool_id": "call_IoVaw3BGOxtPBZKunHFP79FF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+          "offset": 0,
+          "limit": 100
+        },
+        {
+          "line": 944,
+          "tool_id": "call_CsBwfWtd6oYow2frjesRkolS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1121,
+          "tool_id": "call_Qt3ChKbISLMTLRte528gcHWS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/glossary.md",
+          "offset": 1,
+          "limit": 150
+        }
+      ]
+    },
+    {
+      "id": "K14",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+      "project_relative_file": "knowledge/domain/cross-module-rules.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 128,
+          "tool_id": "call_ACpgpYpGyHMxLSVZTdzYeVhN",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 370,
+          "tool_id": "call_bzHwm5OIvotI410kVhUnqvwy",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 467,
+          "tool_id": "call_n41cRuOvCui1kZsUm30wukvc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+          "offset": 0,
+          "limit": 110
+        },
+        {
+          "line": 685,
+          "tool_id": "call_lewJHYS9Jhz1xgmtcwCBF75d",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+          "offset": 0,
+          "limit": 150
+        },
+        {
+          "line": 952,
+          "tool_id": "call_adWAMQltcAeI2lGqtX7Bskha",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1142,
+          "tool_id": "call_GdFp189e6nix2PILuEQNyzFD",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/cross-module-rules.md",
+          "offset": 1,
+          "limit": 150
+        }
+      ]
+    },
+    {
+      "id": "K15",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 134,
+          "tool_id": "call_XQ2T68hPNo9hB7YQHvTObUpP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 196,
+          "tool_id": "call_OTvTyhbLjujg77FU0Qws0tVr",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 499,
+          "tool_id": "call_ismlvP5LqLs1XKp0wBqv3vp9",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+          "offset": 0,
+          "limit": 30
+        },
+        {
+          "line": 734,
+          "tool_id": "call_aSvTUiHtiy8qrrYYxMqie42P",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 1149,
+          "tool_id": "call_Uhtvqkau729JHdeKVvyHgyE4",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+          "offset": 1,
+          "limit": 100
+        },
+        {
+          "line": 1477,
+          "tool_id": "call_GGGkt0NLRYLbvPrBGbczRkUS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/scope_boundary.md",
+          "offset": 3,
+          "limit": 23
+        }
+      ]
+    },
+    {
+      "id": "K16",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 135,
+          "tool_id": "call_p7Ivebtl1yMyV2mYWudEVfW2",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 202,
+          "tool_id": "call_daLP8XnFHNhVS1rDBBf2stuc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 500,
+          "tool_id": "call_rSdkts7MsUYhgFvggOB9i5aR",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+          "offset": 0,
+          "limit": 30
+        },
+        {
+          "line": 740,
+          "tool_id": "call_r6VdpL0ts6rj354Qp7r1zQQC",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 1155,
+          "tool_id": "call_R9bYB6AMqeel55abE7E0My7g",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/scope_boundary.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K17",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 136,
+          "tool_id": "call_5WXs1Op5AJcIImI6csI5GM5G",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 208,
+          "tool_id": "call_Xu85PXsfp8J2coodXUkOHlsM",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 501,
+          "tool_id": "call_YGMZAsmDNv9ybgBFehSUrpNn",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+          "offset": 0,
+          "limit": 30
+        },
+        {
+          "line": 746,
+          "tool_id": "call_OqAmqydAUq6uq5oMJ94PlJib",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 1161,
+          "tool_id": "call_ScfiKMnyV2dM05Gkou9oyS4H",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/scope_boundary.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K18",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+      "project_relative_file": "knowledge/core/meal-card.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 140,
+          "tool_id": "call_0wN0Tz4QMvtcB6uwWXIt6o06",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 9,
+          "limit": 87
+        },
+        {
+          "line": 141,
+          "tool_id": "call_B2aHExznTFD7udjnWHGHqo2z",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 186,
+          "limit": 183
+        },
+        {
+          "line": 142,
+          "tool_id": "call_j4eO5anjdiGyyQazhQVBhyV6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 385,
+          "limit": 56
+        },
+        {
+          "line": 173,
+          "tool_id": "call_7Sntw4I9knGN9B2Vws5araHl",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 180,
+          "limit": 205
+        },
+        {
+          "line": 311,
+          "tool_id": "call_T7CYtizEwyt7M588QR5q4Gdb",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 369,
+          "limit": 16
+        },
+        {
+          "line": 477,
+          "tool_id": "call_dXsSokEbeaTCrDC1IWxMBsfl",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 70,
+          "limit": 26
+        },
+        {
+          "line": 479,
+          "tool_id": "call_Z2Te35IwVJ8auknF8ytHjjkA",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 296,
+          "limit": 23
+        },
+        {
+          "line": 480,
+          "tool_id": "call_Hi7EvWVPVsQvq033g8Vfii7i",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 330,
+          "limit": 39
+        },
+        {
+          "line": 481,
+          "tool_id": "call_fczAQ3Pl3IbMg6eRHawFIz7A",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 385,
+          "limit": 56
+        },
+        {
+          "line": 702,
+          "tool_id": "call_OIOc1vhXDWs8MxsDClCpik1M",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 9,
+          "limit": 87
+        },
+        {
+          "line": 703,
+          "tool_id": "call_MQuBEspnHA5m5933NzDW9RS6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 296,
+          "limit": 23
+        },
+        {
+          "line": 704,
+          "tool_id": "call_pEaQVLsq5GVOReQ2j3IGFcXc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 330,
+          "limit": 39
+        },
+        {
+          "line": 705,
+          "tool_id": "call_lPireGQS89dXs2OTpKfuQsw6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 385,
+          "limit": 56
+        },
+        {
+          "line": 968,
+          "tool_id": "call_xfstJFFqTQ5rs9tNqli2HAFD",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 9,
+          "limit": 87
+        },
+        {
+          "line": 969,
+          "tool_id": "call_nGM6W9UUcaFIlDydC2hMhMeH",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 186,
+          "limit": 255
+        },
+        {
+          "line": 1114,
+          "tool_id": "call_sdzvdVRhH3V10gCcpIceGH4w",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 9,
+          "limit": 87
+        },
+        {
+          "line": 1115,
+          "tool_id": "call_tA67bQ5S57SHy9OqoDFiwIz1",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 186,
+          "limit": 255
+        },
+        {
+          "line": 1368,
+          "tool_id": "call_daJo15XPtG9wxpRSfB88kAJ7",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 47,
+          "limit": 49
+        },
+        {
+          "line": 1369,
+          "tool_id": "call_TfYcLkOtIBCAypn8Ves0vkQW",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 296,
+          "limit": 23
+        },
+        {
+          "line": 1385,
+          "tool_id": "call_TF6Mclmxhi5BNFZNclyuof44",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 385,
+          "limit": 56
+        },
+        {
+          "line": 1475,
+          "tool_id": "call_bqjfgGwopcgXnxCJJHXvWmNR",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 186,
+          "limit": 133
+        },
+        {
+          "line": 1476,
+          "tool_id": "call_zHVDxrU6d3aotwJKfetYtqx9",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/meal-card.md",
+          "offset": 330,
+          "limit": 80
+        }
+      ]
+    },
+    {
+      "id": "K19",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+      "project_relative_file": "knowledge/core/recommendation.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 143,
+          "tool_id": "call_vsUiR6Yeci7EEEh9nfOS2d8n",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 6,
+          "limit": 14
+        },
+        {
+          "line": 144,
+          "tool_id": "call_ZyT3db0ghXKIjSjgdHoJ47J0",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 175,
+          "limit": 12
+        },
+        {
+          "line": 145,
+          "tool_id": "call_lMg4BwtOofrpxDHFIACU1npb",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 224,
+          "limit": 23
+        },
+        {
+          "line": 482,
+          "tool_id": "call_52hm17dYsFwH8TDH5Q45Bop2",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 6,
+          "limit": 14
+        },
+        {
+          "line": 483,
+          "tool_id": "call_6i7GyHmvqjX6CSZ8Q1Zt6wrJ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 175,
+          "limit": 12
+        },
+        {
+          "line": 706,
+          "tool_id": "call_XLZ8nY445gImwUeuDLCKt1OO",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 6,
+          "limit": 14
+        },
+        {
+          "line": 707,
+          "tool_id": "call_8O0C8JVOuDkAntRPFiFYQZmu",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 77,
+          "limit": 10
+        },
+        {
+          "line": 970,
+          "tool_id": "call_yiFdATpsL4cDwyFeFVmCQCNR",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 6,
+          "limit": 29
+        },
+        {
+          "line": 971,
+          "tool_id": "call_1fex9pfqzbTxrBFRytxCcnuH",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 175,
+          "limit": 12
+        },
+        {
+          "line": 972,
+          "tool_id": "call_BP6JG8KauvwU4jIQFNPHYvUj",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 224,
+          "limit": 23
+        },
+        {
+          "line": 1116,
+          "tool_id": "call_JHMjKLQfo2rMvIsmm2xFhSDy",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 6,
+          "limit": 29
+        },
+        {
+          "line": 1117,
+          "tool_id": "call_IVKULDNZ8RjJXMJMdrtPVUxh",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 77,
+          "limit": 10
+        },
+        {
+          "line": 1118,
+          "tool_id": "call_45Xm7WYjqgvgSSkG8SjsppyT",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 175,
+          "limit": 72
+        },
+        {
+          "line": 1372,
+          "tool_id": "call_idMF6tPfsyfAnzN7t7ycUmqk",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/recommendation.md",
+          "offset": 6,
+          "limit": 29
+        }
+      ]
+    },
+    {
+      "id": "K20",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+      "project_relative_file": "knowledge/core/settlement.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 146,
+          "tool_id": "call_3AoeqBCic6u1ADDLC61qP4HC",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 9,
+          "limit": 79
+        },
+        {
+          "line": 147,
+          "tool_id": "call_pRVWp0GGJeRhH0dHOhRmQ5rQ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 266,
+          "limit": 18
+        },
+        {
+          "line": 484,
+          "tool_id": "call_al0AMJ5FCHYq18fT3qmvUBLq",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 9,
+          "limit": 20
+        },
+        {
+          "line": 485,
+          "tool_id": "call_HwlrlNMfwjCLYAusJ2HH0Mxc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 266,
+          "limit": 18
+        },
+        {
+          "line": 708,
+          "tool_id": "call_o6YxmMpmdKZrRegHKyARv4gZ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 29,
+          "limit": 50
+        },
+        {
+          "line": 709,
+          "tool_id": "call_KnAExcEunnbge0rbKzUBCoWo",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 266,
+          "limit": 18
+        },
+        {
+          "line": 973,
+          "tool_id": "call_fUtiJtOEfz2uQ2jdRtM5csaH",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 9,
+          "limit": 79
+        },
+        {
+          "line": 980,
+          "tool_id": "call_9swia2H6rFr3VgaYZ3JxNZXU",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 266,
+          "limit": 18
+        },
+        {
+          "line": 1119,
+          "tool_id": "call_YRHXrmJqVFelcpyBBClIYXjR",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 9,
+          "limit": 79
+        },
+        {
+          "line": 1120,
+          "tool_id": "call_FdDnUuu6qZCsHMEJWkeBsaut",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/settlement.md",
+          "offset": 266,
+          "limit": 18
+        }
+      ]
+    },
+    {
+      "id": "K21",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+      "project_relative_file": "knowledge/core/_aggregate/call-chains.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 148,
+          "tool_id": "call_d4M9vVwiebqCqlrnY7qBjdDi",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+          "offset": 10,
+          "limit": 75
+        },
+        {
+          "line": 712,
+          "tool_id": "call_feLQ2AITrrwfxufE51FvsZdH",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+          "offset": 22,
+          "limit": 4
+        },
+        {
+          "line": 713,
+          "tool_id": "call_XYbajUsdCi1LdYmShIQ338zd",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+          "offset": 35,
+          "limit": 5
+        },
+        {
+          "line": 714,
+          "tool_id": "call_dViSEkljE298jueuzGZCnWof",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+          "offset": 45,
+          "limit": 40
+        },
+        {
+          "line": 953,
+          "tool_id": "call_hEBEvEYHab92QuP5YLs3usbC",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+          "offset": 10,
+          "limit": 75
+        },
+        {
+          "line": 1145,
+          "tool_id": "call_pezhkAjFBNye649znKqETs4n",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/call-chains.md",
+          "offset": 10,
+          "limit": 75
+        }
+      ]
+    },
+    {
+      "id": "K22",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/config-and-rules.md",
+      "project_relative_file": "knowledge/core/_aggregate/config-and-rules.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 149,
+          "tool_id": "call_JficCfdFacPZA6rSdAouYoOi",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/config-and-rules.md",
+          "offset": 11,
+          "limit": 57
+        },
+        {
+          "line": 981,
+          "tool_id": "call_jjqQnbaiJFvgsv5jA4kMXdmc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/config-and-rules.md",
+          "offset": 11,
+          "limit": 57
+        },
+        {
+          "line": 1146,
+          "tool_id": "call_NuwLK6jHveFj0yATkfB8VRtK",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/core/_aggregate/config-and-rules.md",
+          "offset": 11,
+          "limit": 57
+        }
+      ]
+    },
+    {
+      "id": "K23",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+      "project_relative_file": "knowledge/domain/card-platform-constitution.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 150,
+          "tool_id": "call_qKNSEn0KzTwOuyUOlpsnaxom",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 455,
+          "tool_id": "call_ZY1N32IsItBhQpNYiiRzyB5R",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+          "offset": 0,
+          "limit": 45
+        },
+        {
+          "line": 718,
+          "tool_id": "call_y2yavQiTf7BeK1obfXKs6i75",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 951,
+          "tool_id": "call_32Ha458F5SxKiUdfKRITQgFK",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/card-platform-constitution.md",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K24",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/modules/global.md",
+      "project_relative_file": "knowledge/modules/global.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 151,
+          "tool_id": "call_Zd6waejt0JdEVB1m1QFsKQWW",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/modules/global.md",
+          "offset": 5,
+          "limit": 66
+        },
+        {
+          "line": 954,
+          "tool_id": "call_DpPvlDWjj5YLiPq3NAl6Fk36",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/modules/global.md",
+          "offset": 5,
+          "limit": 66
+        }
+      ]
+    },
+    {
+      "id": "K25",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/draft-template.md",
+      "project_relative_file": "knowledge/templates/draft-template.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 170,
+          "tool_id": "call_MjiYtebA9dxFGjGaK8LjfcI5",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/draft-template.md",
+          "offset": 0,
+          "limit": 2000
+        },
+        {
+          "line": 444,
+          "tool_id": "call_d0Leu4OLcGn4Lleb1fTphAz3",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/templates/draft-template.md",
+          "offset": 0,
+          "limit": 350
+        }
+      ]
+    },
+    {
+      "id": "K26",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/README.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/meal-card/README.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 195,
+          "tool_id": "call_XddFAmqEKEbb8AmqBo1TyapZ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/README.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 733,
+          "tool_id": "call_pyjtyYrDFHNiBixEKpm2z97R",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/README.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 1148,
+          "tool_id": "call_9twtXUVxKtNsrk9AkUtNCjJM",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/README.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K27",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/common_mistakes.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/meal-card/common_mistakes.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 197,
+          "tool_id": "call_Ncl08GoJuTxwoTzu5FNSMGzX",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/common_mistakes.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 736,
+          "tool_id": "call_IMA5hj9t8TfdY0yTibxONMLS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/common_mistakes.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1151,
+          "tool_id": "call_Y2F08VpHaJ24Bh7OFgthnHFk",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/common_mistakes.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K28",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/writing_rules.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/meal-card/writing_rules.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 198,
+          "tool_id": "call_mUDRcVrznFmKaqFNvIrIDFcu",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/writing_rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 502,
+          "tool_id": "call_c3zZVMgKPb1EcbQr3YVI1fYn",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/writing_rules.md",
+          "offset": 0,
+          "limit": 15
+        },
+        {
+          "line": 735,
+          "tool_id": "call_BML5Q21xp1xtwAGLr1YO6RXF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/writing_rules.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1150,
+          "tool_id": "call_57WQ3FHQrKsA61TUFxvipXVQ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/writing_rules.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K29",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/review_checklist.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/meal-card/review_checklist.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 199,
+          "tool_id": "call_FgdYwqBay6ZIzNjU3g13ljnS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/review_checklist.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 737,
+          "tool_id": "call_zPV4rzogCmNVJxLaQL2hYwLv",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/review_checklist.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1153,
+          "tool_id": "call_SWUsfAsU57wk9tHwiu2Vv1rc",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/review_checklist.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K30",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/system_fact_links.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/meal-card/system_fact_links.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 200,
+          "tool_id": "call_9kb9krSEo9JnZSEo9eK5YLhH",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/system_fact_links.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 738,
+          "tool_id": "call_gUAMHn7dYiXFnkPhuhEp9srF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/system_fact_links.md",
+          "offset": 0,
+          "limit": 20
+        },
+        {
+          "line": 1152,
+          "tool_id": "call_8ze8Q1aYfFmg3rgLqphtfmqt",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/meal-card/system_fact_links.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K31",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/README.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/recommendation/README.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 201,
+          "tool_id": "call_T2k2QBePe1QOBgIh6Lr90KkI",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/README.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 739,
+          "tool_id": "call_WluuCl6J1JbFTnWhovQzmHih",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/README.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 1154,
+          "tool_id": "call_4AWgN6cyC7httJqo3CUFfM8b",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/README.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K32",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/common_mistakes.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/recommendation/common_mistakes.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 203,
+          "tool_id": "call_xQWgaHIZk789oBC0gIqwJ3y6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/common_mistakes.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 742,
+          "tool_id": "call_RYz3jMoM3H25jqt0eo9B0DbA",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/common_mistakes.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1157,
+          "tool_id": "call_3eT5dmIZabE1CAyZnJjekz9D",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/common_mistakes.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K33",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/writing_rules.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/recommendation/writing_rules.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 204,
+          "tool_id": "call_wiuhTojIPdr44fOOkakn3o9b",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/writing_rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 503,
+          "tool_id": "call_YHwOMQvI6ftw4dWWqdWx7x9t",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/writing_rules.md",
+          "offset": 0,
+          "limit": 15
+        },
+        {
+          "line": 741,
+          "tool_id": "call_6mNbyifNJxKcXsYpJ5ArtxJa",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/writing_rules.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1156,
+          "tool_id": "call_yDcncVHLnwi25m8XMZyiufHF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/writing_rules.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K34",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/review_checklist.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/recommendation/review_checklist.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 205,
+          "tool_id": "call_6eE0gh3HhTMNIsbEg0wCR2Zw",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/review_checklist.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 743,
+          "tool_id": "call_MZOzAew7nrVjeFbATNFAyOpJ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/review_checklist.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1159,
+          "tool_id": "call_N1ONCUZAPiTZmJMULhsaTV0O",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/review_checklist.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K35",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/system_fact_links.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/recommendation/system_fact_links.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 206,
+          "tool_id": "call_1WLVbgvLORwi36zvzLzSG2St",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/system_fact_links.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 744,
+          "tool_id": "call_Oqs0vdsO1g8BqDg0JIc2tyPT",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/system_fact_links.md",
+          "offset": 0,
+          "limit": 20
+        },
+        {
+          "line": 1158,
+          "tool_id": "call_VivJkiGVNWmDg8yaaDkLcybX",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/recommendation/system_fact_links.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K36",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/README.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/settlement/README.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 207,
+          "tool_id": "call_UdWQmAb5nQNFYfYsgVMmjZK6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/README.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 745,
+          "tool_id": "call_dR2dMcuO73r996Gt66diHjdK",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/README.md",
+          "offset": 0,
+          "limit": 60
+        },
+        {
+          "line": 1160,
+          "tool_id": "call_aIOJ00NCM06xdb136kIY7xci",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/README.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K37",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/common_mistakes.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/settlement/common_mistakes.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 209,
+          "tool_id": "call_yLl0eequDarHnvHBjwADj7xu",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/common_mistakes.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 748,
+          "tool_id": "call_89asYiCoCxZ5kmjg0uFo4mXq",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/common_mistakes.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1163,
+          "tool_id": "call_uY8tsvkiEu1PEWoLDG4YFABw",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/common_mistakes.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K38",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/writing_rules.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/settlement/writing_rules.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 210,
+          "tool_id": "call_q5vLpcWooZlO9HdbYHbtjqQ6",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/writing_rules.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 504,
+          "tool_id": "call_2ZAoMIJtlnGGCGcZ2IC7FicL",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/writing_rules.md",
+          "offset": 0,
+          "limit": 15
+        },
+        {
+          "line": 747,
+          "tool_id": "call_UnPxDlJCyJK6CwntjEoopk3d",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/writing_rules.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1162,
+          "tool_id": "call_x3Ex4vwXANTBvBdh39ylbbKZ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/writing_rules.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K39",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/review_checklist.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/settlement/review_checklist.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 211,
+          "tool_id": "call_QzSgSbBORLID7lIpXZFBP8zy",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/review_checklist.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 749,
+          "tool_id": "call_9w0DvZfFpc6nnJBZqzBXu2Zx",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/review_checklist.md",
+          "offset": 0,
+          "limit": 40
+        },
+        {
+          "line": 1165,
+          "tool_id": "call_FyMaOFcxbdTo1mbNLlLjjkza",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/review_checklist.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K40",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/system_fact_links.md",
+      "project_relative_file": "knowledge/product-prd-framework/03_domain_packs/settlement/system_fact_links.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 212,
+          "tool_id": "call_4ZLe1nTf3D0tktY7MajCZv6L",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/system_fact_links.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 750,
+          "tool_id": "call_YcMd0gFGgI39wOfsJMb38Mnq",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/system_fact_links.md",
+          "offset": 0,
+          "limit": 20
+        },
+        {
+          "line": 1164,
+          "tool_id": "call_i3SqSGabW1KYkUmYbjXzcxr9",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-prd-framework/03_domain_packs/settlement/system_fact_links.md",
+          "offset": 1,
+          "limit": 100
+        }
+      ]
+    },
+    {
+      "id": "K41",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/CLAUDE.md",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/CLAUDE.md",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 235,
+          "tool_id": "call_9bjZOQShXu70UZvnkACTZnuQ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/CLAUDE.md",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K42",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 237,
+          "tool_id": "call_y1SFOOpkxnvqtQ2xQ7dalcnn",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 340,
+          "tool_id": "call_lCpel96j3oShCHUF1lPhwMqh",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+          "offset": 55,
+          "limit": 27
+        },
+        {
+          "line": 1383,
+          "tool_id": "call_sgsABCb2A4ahH2A5dedodE6n",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+          "offset": 40,
+          "limit": 45
+        },
+        {
+          "line": 1464,
+          "tool_id": "call_7w8FurGfQ7NzRFup80nhU6WF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1496,
+          "tool_id": "call_oIayy9mqlPZtS313GnkT934f",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+          "offset": 50,
+          "limit": 35
+        }
+      ]
+    },
+    {
+      "id": "K43",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/IMealCardSoaService.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/IMealCardSoaService.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 238,
+          "tool_id": "call_V6Rcl3BRmZLu6ev99oZ1kbjt",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/IMealCardSoaService.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K44",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 239,
+          "tool_id": "call_Mo4nwmYV36H8XR1k6W6xFfLX",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 338,
+          "tool_id": "call_ypeHq1FKKTgYlwxNNDrOau4t",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+          "offset": 89,
+          "limit": 26
+        },
+        {
+          "line": 1379,
+          "tool_id": "call_G2d36vreBeyyErwmCnlSUeEP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+          "offset": 20,
+          "limit": 110
+        },
+        {
+          "line": 1391,
+          "tool_id": "call_ajn4DSr9YOXSp3sqlHWoyqIe",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+          "offset": 1,
+          "limit": 22
+        },
+        {
+          "line": 1465,
+          "tool_id": "call_0BTyxDwOPnuRwoOLNKrpnWLz",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1495,
+          "tool_id": "call_OZW9cxlIGTeoPakShJ1089kI",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/MealCardServiceRpcImpl.java",
+          "offset": 85,
+          "limit": 29
+        }
+      ]
+    },
+    {
+      "id": "K45",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesReqDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesReqDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 240,
+          "tool_id": "call_puNzIO2A9ijqB1oG5TmIt7uA",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesReqDTO.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K46",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesRespDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesRespDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 241,
+          "tool_id": "call_KYG8Ko0fAIyKqaen8Exc5Ms4",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesRespDTO.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K47",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 247,
+          "tool_id": "call_x81pUAIIlJIEdzKuSXHqXAqC",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardRulesDTO.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K48",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardCouponDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardCouponDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 248,
+          "tool_id": "call_hx7jAc4PWEWu2gFAl0GqihPp",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/mealcard/MonthlyCardCouponDTO.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K49",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/vo/MonthlyCardAccount.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/vo/MonthlyCardAccount.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 249,
+          "tool_id": "call_8MEMaDT4ZKySc6bUETZgT6rr",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/vo/MonthlyCardAccount.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K50",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/convert/CardConvertUtil.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/convert/CardConvertUtil.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 256,
+          "tool_id": "call_EaqP3z0YFb18Q532IxOqCmrW",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/convert/CardConvertUtil.java",
+          "offset": 109,
+          "limit": 110
+        }
+      ]
+    },
+    {
+      "id": "K51",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/vo/RechargePriceInfo.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/vo/RechargePriceInfo.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 257,
+          "tool_id": "call_8cFWpzcMdyWfxUk2mHpH05kq",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/vo/RechargePriceInfo.java",
+          "offset": 1,
+          "limit": 101
+        }
+      ]
+    },
+    {
+      "id": "K52",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/RecommendRechargeInfoService.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/RecommendRechargeInfoService.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 259,
+          "tool_id": "call_SgO4lcDuIvFWibVIzcVzaNec",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/RecommendRechargeInfoService.java",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1394,
+          "tool_id": "call_k3bbJI84StDKyho8KErBqizp",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/RecommendRechargeInfoService.java",
+          "offset": 1,
+          "limit": 136
+        },
+        {
+          "line": 1462,
+          "tool_id": "call_mqMz18xd4BHEzHQtQHlVFlP1",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/RecommendRechargeInfoService.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K53",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-server/src/main/resources/spring/spring-config-jsf.xml",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-server/src/main/resources/spring/spring-config-jsf.xml",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 260,
+          "tool_id": "call_ugoY7wm9M3fAAoomyoWCQuiF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-server/src/main/resources/spring/spring-config-jsf.xml",
+          "offset": 755,
+          "limit": 28
+        }
+      ]
+    },
+    {
+      "id": "K54",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/CommonRechargeInfoServiceImpl.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/CommonRechargeInfoServiceImpl.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 270,
+          "tool_id": "call_9NpSkjfgtO391jMbg1Xs3k5P",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/CommonRechargeInfoServiceImpl.java",
+          "offset": 438,
+          "limit": 96
+        },
+        {
+          "line": 323,
+          "tool_id": "call_H9Yd7IaaKqi7I7dU6y6Y4Jsk",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/CommonRechargeInfoServiceImpl.java",
+          "offset": 1638,
+          "limit": 50
+        }
+      ]
+    },
+    {
+      "id": "K55",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/AssetEntityServiceRpcImpl.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/AssetEntityServiceRpcImpl.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 272,
+          "tool_id": "call_sqTUgbeMCElXw09wk7j4vDWp",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/service/impl/AssetEntityServiceRpcImpl.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K56",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/enums/ExportRecommendRechargeBizSceneEnum.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/enums/ExportRecommendRechargeBizSceneEnum.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 273,
+          "tool_id": "call_oK0XuXtDJuoTH6TwtQI5vmOT",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/enums/ExportRecommendRechargeBizSceneEnum.java",
+          "offset": 19,
+          "limit": 33
+        },
+        {
+          "line": 1395,
+          "tool_id": "call_fksQ9I1A4ELavZKbFpvAYi77",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/enums/ExportRecommendRechargeBizSceneEnum.java",
+          "offset": 1,
+          "limit": 118
+        },
+        {
+          "line": 1463,
+          "tool_id": "call_MP6HILaCtEtbfqpAyUQAZ564",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/enums/ExportRecommendRechargeBizSceneEnum.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K57",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/MonthlyCardRechargeInfoQueryAndRecommendStrategy.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/MonthlyCardRechargeInfoQueryAndRecommendStrategy.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 276,
+          "tool_id": "call_qOpEaV5Qk6hmZMt0bK081rsK",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/MonthlyCardRechargeInfoQueryAndRecommendStrategy.java",
+          "offset": 89,
+          "limit": 77
+        }
+      ]
+    },
+    {
+      "id": "K58",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/MonthlyShoppingCardRechargeInfoStrategy.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/MonthlyShoppingCardRechargeInfoStrategy.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 277,
+          "tool_id": "call_YPO4IrzlaU7AuiVb9sG5qGaL",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/recharge/MonthlyShoppingCardRechargeInfoStrategy.java",
+          "offset": 118,
+          "limit": 94
+        }
+      ]
+    },
+    {
+      "id": "K59",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/RechargeHelper.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/RechargeHelper.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 284,
+          "tool_id": "call_kE8nDtBl1Qsmrs4Fy9A8ygeF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/RechargeHelper.java",
+          "offset": 286,
+          "limit": 57
+        },
+        {
+          "line": 285,
+          "tool_id": "call_arLmeUDtjZvSi2UbiEXhEkE8",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/RechargeHelper.java",
+          "offset": 1060,
+          "limit": 36
+        },
+        {
+          "line": 295,
+          "tool_id": "call_f5kRdrw3HNsJWPQOX8KiBuXU",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/RechargeHelper.java",
+          "offset": 1335,
+          "limit": 28
+        }
+      ]
+    },
+    {
+      "id": "K60",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/convert/AssetEntityConvert.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/convert/AssetEntityConvert.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 296,
+          "tool_id": "call_TXBJig5ydTUiUORwHXzALioF",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/convert/AssetEntityConvert.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K61",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/assetEntity/MasterAccountResDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/assetEntity/MasterAccountResDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 297,
+          "tool_id": "call_t9CMNF2oZ0SSP4atwbLAIQ3k",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/assetEntity/MasterAccountResDTO.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K62",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/assetEntity/AssetEntityResDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/assetEntity/AssetEntityResDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 298,
+          "tool_id": "call_iIBwtX0GROGXNzvX7cPqa6Wq",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/assetEntity/AssetEntityResDTO.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K63",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/RecommendRechargeInfoResult.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/RecommendRechargeInfoResult.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 299,
+          "tool_id": "call_YF4zUQO7SbIxUXXLu6Mbk8cR",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/result/RecommendRechargeInfoResult.java",
+          "offset": 16,
+          "limit": 39
+        }
+      ]
+    },
+    {
+      "id": "K64",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/user/BPinUserInfoDTO.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/user/BPinUserInfoDTO.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 312,
+          "tool_id": "call_hsJJ1NVTtAdFNrprA8jJzI3n",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-rpc/src/main/java/com/jd/trade/card/rpc/dto/user/BPinUserInfoDTO.java",
+          "offset": 1,
+          "limit": 51
+        }
+      ]
+    },
+    {
+      "id": "K65",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/MonthlyCardHelper.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/MonthlyCardHelper.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 313,
+          "tool_id": "call_2eYz5HaKwMBbB6qPRbCptYdS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/helper/MonthlyCardHelper.java",
+          "offset": 13,
+          "limit": 31
+        }
+      ]
+    },
+    {
+      "id": "K66",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+      "project_relative_file": "knowledge/domain/thinking-factors.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 376,
+          "tool_id": "call_aeJyR0zEOyfcJNq3Eu6JjbDo",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 195,
+          "limit": 69
+        },
+        {
+          "line": 377,
+          "tool_id": "call_emhzfkwuzDHMDubsTGyi38Ic",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 405,
+          "limit": 56
+        },
+        {
+          "line": 465,
+          "tool_id": "call_VhqHJC5AmVgDkcxrvlTKxiRy",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 194,
+          "limit": 73
+        },
+        {
+          "line": 466,
+          "tool_id": "call_z1awE3upUHsscuHMN9HyGxkl",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 404,
+          "limit": 58
+        },
+        {
+          "line": 487,
+          "tool_id": "call_Yu3A1QSywImMjf7p4Byu7UAu",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 35,
+          "limit": 15
+        },
+        {
+          "line": 488,
+          "tool_id": "call_ipKHTInRf4yompfOK3J0WZMo",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 135,
+          "limit": 26
+        },
+        {
+          "line": 710,
+          "tool_id": "call_4He1BJSfi49em1GJ6I6pPsPs",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 195,
+          "limit": 72
+        },
+        {
+          "line": 711,
+          "tool_id": "call_6WMAdWsKDLcot1fI0EK2A7Df",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 405,
+          "limit": 57
+        },
+        {
+          "line": 949,
+          "tool_id": "call_7iRqoAOlvUirRMk9tNC9yGXP",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 195,
+          "limit": 72
+        },
+        {
+          "line": 950,
+          "tool_id": "call_r1mTgI5B3VPZivKkdn49K5nD",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 405,
+          "limit": 57
+        },
+        {
+          "line": 1140,
+          "tool_id": "call_YdDwBh7qirL6S6vHXluk8cWV",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 195,
+          "limit": 72
+        },
+        {
+          "line": 1141,
+          "tool_id": "call_XNS8z2YUuW9jV9wFmEThfhtn",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/domain/thinking-factors.md",
+          "offset": 405,
+          "limit": 56
+        }
+      ]
+    },
+    {
+      "id": "K67",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/writer-step-checklist.md",
+      "project_relative_file": "knowledge/process/writer-step-checklist.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 445,
+          "tool_id": "call_LLhKpfLLP307Q0Ij44JmQjMS",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/writer-step-checklist.md",
+          "offset": 0,
+          "limit": 280
+        }
+      ]
+    },
+    {
+      "id": "K68",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirements-dimensions.md",
+      "project_relative_file": "knowledge/process/requirements-dimensions.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 486,
+          "tool_id": "call_GsRhzx40FBg0sIfWYXAsfA0s",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirements-dimensions.md",
+          "offset": 0,
+          "limit": 120
+        },
+        {
+          "line": 681,
+          "tool_id": "call_fphJBTfP06UQjiPbkN0cZoeZ",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirements-dimensions.md",
+          "offset": 0,
+          "limit": 260
+        },
+        {
+          "line": 946,
+          "tool_id": "call_enDii8ihOWzi1wYkcrT2lcbK",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirements-dimensions.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1123,
+          "tool_id": "call_mkK4XShBmvV7joV7fUshtaRi",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirements-dimensions.md",
+          "offset": 1,
+          "limit": 200
+        }
+      ]
+    },
+    {
+      "id": "K69",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-facts/meal-card.md",
+      "project_relative_file": "knowledge/product-facts/meal-card.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 513,
+          "tool_id": "call_XTqsajmuICAArH1XDnAbLkfO",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-facts/meal-card.md",
+          "offset": 129,
+          "limit": 18
+        }
+      ]
+    },
+    {
+      "id": "K70",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-facts/recommendation.md",
+      "project_relative_file": "knowledge/product-facts/recommendation.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 514,
+          "tool_id": "call_2l1sdt7Ik3fHV46RzBZ7rD8K",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-facts/recommendation.md",
+          "offset": 124,
+          "limit": 21
+        }
+      ]
+    },
+    {
+      "id": "K71",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-facts/settlement.md",
+      "project_relative_file": "knowledge/product-facts/settlement.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 515,
+          "tool_id": "call_bHXVc6UdqEvyTawgyebmmtYG",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/product-facts/settlement.md",
+          "offset": 52,
+          "limit": 13
+        }
+      ]
+    },
+    {
+      "id": "K72",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-analysis-spines.md",
+      "project_relative_file": "knowledge/process/requirement-analysis-spines.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 682,
+          "tool_id": "call_Zc5KblahtbyQOOokSfCToU9k",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-analysis-spines.md",
+          "offset": 0,
+          "limit": 200
+        },
+        {
+          "line": 947,
+          "tool_id": "call_4v5IlhBgcPFfWpNq18IXfKRx",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-analysis-spines.md",
+          "offset": 1,
+          "limit": 2000
+        },
+        {
+          "line": 1124,
+          "tool_id": "call_QSci83nmagj4zUzJ7IH2zavx",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/process/requirement-analysis-spines.md",
+          "offset": 1,
+          "limit": 250
+        }
+      ]
+    },
+    {
+      "id": "K73",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/service/VirtualCardQueryService.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/service/VirtualCardQueryService.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 1377,
+          "tool_id": "call_6akxHnD8ErDnW4uKzf6SQf5b",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/service/VirtualCardQueryService.java",
+          "offset": 1,
+          "limit": 180
+        },
+        {
+          "line": 1461,
+          "tool_id": "call_LCG8vBMmSA91IkBCrd3oBDky",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-export/src/main/java/com/jd/trade/card/export/integrate/service/VirtualCardQueryService.java",
+          "offset": 1,
+          "limit": 2000
+        }
+      ]
+    },
+    {
+      "id": "K74",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/VirtualCardQueryServiceImpl.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/VirtualCardQueryServiceImpl.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 1378,
+          "tool_id": "call_8m2POcNmvOXoLyo8m5Le5zX8",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/VirtualCardQueryServiceImpl.java",
+          "offset": 1,
+          "limit": 220
+        }
+      ]
+    },
+    {
+      "id": "K75",
+      "type": "knowledge",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/cart-group-recommend-vs-jmjy.md",
+      "project_relative_file": "knowledge/judgment-cards/cart-group-recommend-vs-jmjy.md",
+      "question": "相关业务、职责、写作或核验依据在哪里",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 1386,
+          "tool_id": "call_VCJZLpxo7oetsvyVV3foRKwB",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/judgment-cards/cart-group-recommend-vs-jmjy.md",
+          "offset": 1,
+          "limit": 90
+        }
+      ]
+    },
+    {
+      "id": "K76",
+      "type": "code_context",
+      "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/GroupRecommendRechargeInfoService.java",
+      "project_relative_file": "knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/GroupRecommendRechargeInfoService.java",
+      "question": "源码链路与既有结果如何组织",
+      "mechanism": "实际Read调用留痕；导航过程以历史归档为补充",
+      "keyword": "未留痕",
+      "locator": "Read请求范围与源行号见observations，实返范围未逐条重新审计",
+      "result": "文件读取调用存在；逐文件具体业务结论以归档明细为准",
+      "adoption": "未逐条留痕，不推定采用或未采用",
+      "gap": "调用不证明全文件通读、生产真值或新系统支持",
+      "observations": [
+        {
+          "line": 1387,
+          "tool_id": "call_5ZyLLl7oudrr6U0sYHz65HT5",
+          "file": "/Users/cuizhaoming1/Documents/trae_projects/realprd/knowledge/code-context/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/api/GroupRecommendRechargeInfoService.java",
+          "offset": 1,
+          "limit": 220
+        }
+      ]
+    }
+  ]
+}

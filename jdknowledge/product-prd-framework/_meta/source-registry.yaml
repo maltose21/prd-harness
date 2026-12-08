@@ -67,7 +67,8 @@ layers:
 conflict_rule: >
   authority 数字小的优先。code_verified/confirmed(1) > code_fact/trd_verified(2) >
   trd_desc/historical(3) > inferred(4)。源码事实与产品确认冲突时，以源码为准，
-  并把差异标进 Claim Ledger 的待确认事项，不允许模型自行调和。
+  并把差异留在 process/ 的来源与决策记录中；项目采用 Claim Ledger 时同步标记待确认，
+  不允许模型自行调和。
 
 # 源码仓库登记
 code_sources:

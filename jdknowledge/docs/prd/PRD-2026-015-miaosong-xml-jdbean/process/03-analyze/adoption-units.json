@@ -1,0 +1,456 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean/draft/v1.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean/deliver/final.md",
+  "unit_count": 73,
+  "excluded_non_content_count": 4,
+  "comparison_scale": {
+    "initial_units": 73,
+    "final_units": 52,
+    "initial_bytes": 8849,
+    "final_bytes": 4762,
+    "unit_count_ratio": 0.7123,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 自营秒送 XML 架构升级 — 京豆 PRD（工作稿）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U002",
+      "snippet": "## 1. 背景与目标",
+      "verbatim": true,
+      "final_location": "终版第3行"
+    },
+    {
+      "id": "U003",
+      "snippet": "自营秒送订单由组套 XML 升级为单品结构：O2O 销品由扩展节点移至主节点，B2C 商品信息移至扩展节点。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "京豆适配商品取数变化，确保返豆流水记录 O2O 销品、计费用对应的 B2C 供品；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "返豆业务规则不变。",
+      "verbatim": true,
+      "final_location": "终版第5行"
+    },
+    {
+      "id": "U006",
+      "snippet": "详见 Claim Ledger C001、C002、C003。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "## 2. 需求范围与不做范围",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "本期只改自营秒送下单返豆链路的结构识别、流水商品取数和计费供品取数。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "不展开卡中台、E卡、支付、履约和前台交互，不新增返豆资格、倍率、有效期、风控或退款规则。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "详见 Claim Ledger C003、C008。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "## 3. 业务场景",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "用户购买自营秒送商品，订单完成后，京豆在既有下单返豆流程中读取订单商品信息，生成返豆流水并衔接计费。",
+      "verbatim": true,
+      "final_location": "终版第17行"
+    },
+    {
+      "id": "U013",
+      "snippet": "切量期间新旧 XML 共存，需覆盖自营秒送与 B2C 商品混合父单、自营秒送子单以及纯自营秒送订单。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "详见 Claim Ledger C004、C009。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "## 4. 规则设计",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "### 4.1 新旧结构识别",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "京豆识别订单中的新结构标识及一品多供商品信息，按对应结构读取自营秒送商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "同一订单中的自营秒送商品结构一致。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "未切量的旧结构继续按现有方式处理，不能只凭原有自营秒送标识判为新结构。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "详见 Claim Ledger C004、C005。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "### 4.2 流水与计费商品取数",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "| 对象 | 旧结构 | 新结构 |",
+      "verbatim": true,
+      "final_location": "终版第19行"
+    },
+    {
+      "id": "U023",
+      "snippet": "| 返豆流水商品 | 按现有结构读取 O2O 销品 | 读取主节点的 O2O 销品 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "| 计费商品 | 按现有结构读取 B2C 供品 | 从扩展信息读取与 O2O 销品对应的 B2C 供品 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "供销一体和供销分离均按订单提供的销供关系关联。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "供销分离时，不能把 B2C 销品或 O2O 销品误当供品计费；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "不在本需求中定义多供品费用分摊规则。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "详见 Claim Ledger C002、C006。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "## 5. 流程",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "既有下单返豆流程读取订单 → 识别新旧结构 → 获取 O2O 销品及对应 B2C 供品 → 返豆流水记录 O2O 销品 → 计…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "该箭头为商品信息流，不改变既有发放与计费的任务时序，不承诺下单即到账。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "详见 Claim Ledger C002、C009。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "## 6. 上下游影响",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "订单侧提供新结构标识、商品信息及 O2O 销品与 B2C 供品的对应关系；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "京豆按两种商品身份分别记录流水、衔接计费。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "只保留直接对接依赖，不替订单或计费系统设计内部实现。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "详见 Claim Ledger C002、C004、C010。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "## 7. 数据/配置/状态",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "本次不新增返豆业务配置或状态。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "既有业务规则保持不变；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "新结构标识与销供关系为取数依赖，不是新的返豆准入条件。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "详见 Claim Ledger C003、C005。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "## 8. 风险与异常",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "必须避免混用销售品与供品、或在新结构中继续依赖旧扩展节点取 O2O 销品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "现有订单读取、任务防重复和失败处理仅作为研发核验清单，不据此新增失败返回码、取空降级或补偿政策。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "实际计费承接及暂定映射节点保留内部技术待核事项。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "详见 Claim Ledger C002、C010。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "## 9. Claim Ledger(可溯源结论表)",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "| claim_id | prd_section | claim_text | claim_type | source | s…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "| C001 | 1 | 新结构主节点为 O2O 销品，B2C 商品移至扩展节点 | fact | `docs/prd/PRD…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U051",
+      "snippet": "| C002 | 1/4/5/6/8 | 返豆流水写 O2O 销品，计费用 B2C 供品 | fact | `docs/prd…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "| C003 | 1/2/7 | 不调整返豆业务规则，仅做订单结构适配 | fact | `docs/prd/PRD-2026…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "| C004 | 3/4/6/11 | 新旧 XML 共存，混合父单、自营秒送子单和纯自营秒送订单需识别 | fact | `…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "| C005 | 4/7 | 原 sendpay 标识不变，须识别新结构标识；同单自营秒送商品结构一致 | fact | `d…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "| C006 | 4/11 | 供销一体与供销分离均承接，依订单关系获取计费供品 | fact | `docs/prd/PRD…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U056",
+      "snippet": "| C007 | 11 | 普通 B2C 订单不是本次结构升级对象；旧结构沿用现有处理 | fact | `docs/prd/…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U057",
+      "snippet": "| C008 | 2 | 只输出京豆的购物返豆与计费衔接，不纳入其他系统需求 | fact | `docs/prd/PRD-2…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U058",
+      "snippet": "| C009 | 3/5 | 订单完成后承接既有购物返豆处理，不承诺下单即到账 | fact | `applications/…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U059",
+      "snippet": "| C010 | 6/8/10 | 实际新结构服务契约与自营秒送计费供品承接仍需研发核实 | assumption | `do…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U060",
+      "snippet": "## 10. 内部待核事项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U061",
+      "snippet": "| claim_id | 事项 | 影响 | 责任与状态 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U062",
+      "snippet": "| Q1（关联 C010） | 京豆实际消费的新结构标识、销供映射承载和生效状态；实际秒送计费入口与供品字段 | 决定技术实现…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U063",
+      "snippet": "## 11. 验收标准",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U064",
+      "snippet": "| 场景 | 预期 |",
+      "verbatim": true,
+      "final_location": "终版第59行"
+    },
+    {
+      "id": "U065",
+      "snippet": "| 新结构：混合父单、自营秒送子单、纯自营秒送订单 | 均能识别新结构；自营秒送商品返豆流水记主节点 O2O 销品，计费用对应…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U066",
+      "snippet": "| 新结构：供销一体、供销分离 | 均能按订单销供关系获取计费供品，不误用销售品。C002/C006 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U067",
+      "snippet": "| 未切量旧结构、普通 B2C 订单 | 保持既有返豆规则与处理方式，不受本次取数适配影响。C003/C007 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U068",
+      "snippet": "## 12. 引用依据",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U069",
+      "snippet": "主 PRD：https://joyspace.jd.com/pages/XeCiGX3HK0nxkhaT9xEy；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U070",
+      "snippet": "新版示例：https://joyspace.jd.com/pages/pNOWlKu0shJuc8Faa1sF；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U071",
+      "snippet": "结构示例：https://joyspace.jd.com/pages/ifeRBu6mI01dLCtfoYmv。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U072",
+      "snippet": "完整快照见 source/，源码核验见 process/grounding.md。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U073",
+      "snippet": "本稿为计划需求，不代表已上线能力，也不代表 PM 已定稿。",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "9280dc99dda94b7893ed47187a12defb",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-12-07",
+  "started_at": "2026-12-07T14:06:03.150024+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-041 生成质量评估",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-041/eval-process/eval-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "17f1edacfa65cb2efb7be6ea02f5e146611fb27ad276c9ba7710e79bfc1e264e",
+  "html_sha256": "b9b6d8e92889dbd4784212b95d35a689810c59b1d7798d0f8adb7d76c23dbfbe",
+  "updated_at": "2026-12-07T14:18:58.634102+08:00",
+  "folder": {
+    "id": "B6JCkTsF1eMYtnDcZcg4",
+    "name": "2026.12.07-2026.12.13"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "HIJXAKs2gOZl0XWpzOqT",
+    "fileName": "eval-report.html",
+    "size": 29420,
+    "mimeType": "text/html"
+  },
+  "scratch_title": "PRD Markdown 转换 9280dc99dda94b7893ed47187a12defb",
+  "scratch_id": "JJp74v2shZ6nFVp9kVub",
+  "body_sha256": "96193595cbda1a49d4066327f83196801775f9cc3fb7da6ed6e456685fe53976",
+  "page_id": "Ey5lJaS85pMs5JvzKEHx",
+  "url": "https://joyspace.jd.com/pages/Ey5lJaS85pMs5JvzKEHx",
+  "scratch_removed": true
+}

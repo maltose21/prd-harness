@@ -1,0 +1,1445 @@
+==========================================
+  Knowledge & PRD Safety Test Suite
+==========================================
+
+╔══════════════════════════════════════════╗
+║ Running: PRD focused writing
+╚══════════════════════════════════════════╝
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.219s
+
+OK
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: PRD validator
+╚══════════════════════════════════════════╝
+=== Test Suite: validate-prd-write.sh ===
+
+--- Group 1: Non-PRD files always pass ---
+  ✅ PASS: non-PRD path passes (exit=0)
+  ✅ PASS: README.md passes (exit=0)
+
+--- Group 2: Clean PRD passes ---
+  ✅ PASS: clean PRD content passes (exit=0)
+  ✅ PASS: clean design feature list passes (exit=0)
+
+--- Group 3: Dirty PRD blocked ---
+  ✅ PASS: dirty PRD blocked (exit=2)
+  ✅ PASS: dirty design feature list blocked (exit=2)
+  ✅ PASS: design feature list reports technical leaks inside body and reasoning
+  ✅ PASS: dirty design feature list JSON payload blocked (exit=2)
+  ✅ PASS: dirty PRD small-version draft blocked (exit=2)
+  ✅ PASS: reasoning sidecar is not treated as formal draft (exit=0)
+  ✅ PASS: reports Java class names
+  ✅ PASS: reports HTTP codes
+  ✅ PASS: reports protocol/middleware names
+  ✅ PASS: reports table names
+  ✅ PASS: reports API paths
+  ✅ PASS: reports dedupe implementation details
+  ✅ PASS: reports English field identifiers
+  ✅ PASS: reports card-platform field identifiers
+
+--- Group 3b: Real hook JSON payload supported ---
+  ✅ PASS: dirty PRD JSON payload blocked (exit=2)
+  ✅ PASS: dirty PRD toolInput JSON payload blocked (exit=2)
+
+--- Group 3c: Deliver draft-analysis leakage blocked ---
+  ✅ PASS: clean deliver PRD passes (exit=0)
+  ✅ PASS: deliver leaked analysis blocked (exit=2)
+  ✅ PASS: deliver leakage error explains stripped content
+  ✅ PASS: deliver leaked analysis JSON payload blocked (exit=2)
+  ✅ PASS: large clean PRD JSON payload passes (exit=0)
+  ✅ PASS: Edit JSON payload with PRD tech term blocked (exit=2)
+  ✅ PASS: MultiEdit JSON payload with PRD tech term blocked (exit=2)
+  ✅ PASS: relative Edit path resolves via CLAUDE_PROJECT_DIR (exit=2)
+  ✅ PASS: camelCase Edit JSON payload blocked with lowerCamel report (exit=2)
+  ✅ PASS: camelCase MultiEdit JSON payload blocked with lowerCamel report (exit=2)
+  ✅ PASS: camelCase MultiEdit replaceAll payload blocked (exit=2)
+  ✅ PASS: top-level Edit JSON payload blocked (exit=2)
+  ✅ PASS: top-level camelCase Edit JSON payload blocked (exit=2)
+  ✅ PASS: top-level MultiEdit JSON payload blocked (exit=2)
+
+--- Group 4: Edge cases (should pass, no false positives) ---
+  ✅ PASS: unicode-obfuscated draft @reasoning is stripped before tech scan
+  ✅ PASS: edge case PRD passes (exit=0)
+
+=== Results: 36 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Shared PRD tech scan
+╚══════════════════════════════════════════╝
+=== Test Suite: shared PRD scanners ===
+
+--- Single source of truth ---
+  ✅ PASS: shared scanner library exists
+  ✅ PASS: shared deliver scanner library exists
+  ✅ PASS: write and L0 gates source scanner library
+  ✅ PASS: write and L0 gates source deliver scanner library
+  ✅ PASS: write and L0 gates call scanner exactly once
+  ✅ PASS: scanner signatures are not duplicated in gate scripts
+  ✅ PASS: deliver scanner signatures are not duplicated in gate scripts
+
+--- Scanner behavior ---
+  ✅ PASS: direct scanner catches representative categories
+  ✅ PASS: local PRD file paths are not API path leaks
+  ✅ PASS: real API paths still trigger path leak
+  ✅ PASS: plain idempotency wording is blocked
+  ✅ PASS: DTO and VO class names are blocked
+  ✅ PASS: snake_case field identifiers are blocked
+  ✅ PASS: unicode-obfuscated technical identifiers are normalized
+  ✅ PASS: unicode-normalized 科技MQ remains exempt
+  ✅ PASS: direct deliver scanner catches representative leak categories
+  ✅ PASS: direct deliver scanner catches empty source markers
+  ✅ PASS: direct deliver scanner catches spaced confirm markers
+  ✅ PASS: direct deliver scanner normalizes unicode-obfuscated leaks
+  ✅ PASS: PreWrite uses shared scanner categories
+  ✅ PASS: Stop L0 uses shared scanner categories
+
+=== Results: 21 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Script syntax
+╚══════════════════════════════════════════╝
+=== Test Suite: script syntax ===
+  ✅ PASS: all shell scripts parse
+  ✅ PASS: test entry scripts are executable
+  ✅ PASS: test entry scripts use strict errexit mode
+  ✅ PASS: hook command scripts are executable
+  ❌ FAIL: test scripts avoid raw backtick command substitution
+  ✅ PASS: embedded Python snippets parse
+  ✅ PASS: workflow JS files parse
+
+=== Results: 6 passed, 1 failed ===
+→ Suite FAILED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Plugin assets
+╚══════════════════════════════════════════╝
+=== Test Suite: plugin assets ===
+
+--- Manifest ---
+  ✅ PASS: plugin manifests are valid JSON
+  ✅ PASS: plugin manifests stay in sync
+  ✅ PASS: plugin manifest has required identity
+  ✅ PASS: plugin manifest uses team author identity
+  ✅ PASS: plugin manifest describes dual-layer knowledge
+  ✅ PASS: plugin manifest exposes project skills
+  ✅ PASS: plugin manifest has discovery interface metadata
+  ✅ PASS: public docs mention both plugin manifests
+  ✅ PASS: README exposes both rule entrypoints
+  ✅ PASS: active docs avoid single Claude-only rule entrypoint
+  ✅ PASS: README references existing project-rule sections
+  ✅ PASS: top-level research summary declares historical boundary
+  ✅ PASS: AGENTS and CLAUDE project rules stay in sync
+  ✅ PASS: project hard-rule skill names exist
+  ✅ PASS: project hard-rule task table stays in sync
+  ✅ PASS: project hard-rule preserves skill-observer boundary
+  ✅ PASS: project hard-rule avoids local hook implementation claims
+  ✅ PASS: project rules use rule-level source wording
+  ❌ FAIL: project rules scope PRD knowledge to launched finals
+  ✅ PASS: run-all includes every test suite
+
+--- Commands ---
+  ✅ PASS: command set matches published architecture
+  ✅ PASS: public command tables cover command set
+  ✅ PASS: all command files have valid frontmatter
+  ✅ PASS: slash command references resolve
+  ❌ FAIL: plain-text slash command references resolve
+
+--- Skills ---
+  ✅ PASS: skill set matches published architecture
+  ✅ PASS: all skill frontmatter names match directory
+  ✅ PASS: README command/skill counts match filesystem
+
+--- Hooks ---
+  ✅ PASS: hooks.json is valid JSON
+  ✅ PASS: all hook command paths exist and are executable
+  ✅ PASS: prewrite hook covers Write Edit MultiEdit
+  ✅ PASS: docs mention L0 draft/design alignment safety net
+
+--- Deliverables ---
+  ✅ PASS: deliverables declare historical non-runtime boundary
+  ✅ PASS: all-in-one package stays non-runtime
+  ✅ PASS: all-in-one package mirrors current four-stage flow
+  ✅ PASS: deliverable sub-readmes declare historical boundary
+  ✅ PASS: deliverables use current generator and reviewer paths
+  ✅ PASS: deliverable active templates avoid RealPRD-old field wording
+  ✅ PASS: deliverables generator references existing local files
+  ✅ PASS: deliverables avoid user-facing raw hook event names
+  ✅ PASS: active docs avoid user-facing raw hook event names
+
+--- Workspace hygiene ---
+  ❌ FAIL: workspace contains no macOS metadata files
+  ❌ FAIL: workspace contains no local cache/log/temp artifacts
+  ❌ FAIL: workspace avoids unprofessional session aliases
+
+=== Results: 39 passed, 5 failed ===
+→ Suite FAILED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Knowledge session check
+╚══════════════════════════════════════════╝
+=== Test Suite: check-knowledge-session.sh ===
+
+--- Advisory behavior ---
+  ✅ PASS: script exists
+  ✅ PASS: script is executable
+  ✅ PASS: script exits 0 even when stale
+
+--- Readiness and freshness ---
+  ✅ PASS: fresh repo reports ready
+  ✅ PASS: fresh repo reports within TTL
+  ✅ PASS: empty source is reported
+  ✅ PASS: stale repo reports core expired
+  ✅ PASS: 随core inherits core TTL
+  ✅ PASS: freshness confirmation suppresses core stale warning
+  ✅ PASS: freshness confirmation is reported
+  ✅ PASS: unconfirmed product source can still expire
+  ✅ PASS: product-only stale advice does not suggest sync-core
+  ✅ PASS: product-only stale advice asks PM review
+  ✅ PASS: product-only stale advice routes by evidence source
+  ✅ PASS: product-only stale advice avoids harvest
+  ✅ PASS: 180-day learned rules do not expire at 46 days
+  ✅ PASS: AI extraction marker count is reported
+  ✅ PASS: AI extraction examples in process docs are ignored
+  ✅ PASS: missing product global reports not ready
+
+=== Results: 19 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Module dimension tables
+╚══════════════════════════════════════════╝
+=== Test Suite: module dimension tables ===
+
+--- Validator behavior ---
+  ✅ PASS: validator exists
+  ✅ PASS: validator is executable
+  ✅ PASS: real product-fact dimensions pass
+  ✅ PASS: product-facts dimension count matches 8-domain contract
+  ✅ PASS: single good fixture passes
+  ✅ PASS: unicode-normalized dimension fixture passes
+  ✅ PASS: hook mode skips non-product-fact paths
+  ✅ PASS: hook mode validates product-fact paths
+  ✅ PASS: JSON hook payload validates product-fact paths
+  ✅ PASS: JSON hook payload filePath validates product-fact paths
+  ✅ PASS: JSON hook payload toolInput validates product-fact paths
+  ✅ PASS: top-level JSON file_path validates product-fact paths
+  ✅ PASS: relative JSON file_path resolves via CLAUDE_PROJECT_DIR
+  ✅ PASS: bad fixture fails
+  ✅ PASS: bad fixture reports wrong column count
+  ✅ PASS: bad fixture reports non-continuous id
+
+--- Ground-check wiring ---
+  ✅ PASS: ground-check references dimension validator
+  ✅ PASS: ground-check keeps dimension table in format section
+
+=== Results: 18 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: PRD source coverage
+╚══════════════════════════════════════════╝
+=== Test Suite: validate-prd-source-coverage.sh ===
+
+--- Advisory behavior ---
+  ✅ PASS: script exists
+  ✅ PASS: script is executable
+  ✅ PASS: non-draft path produces no output
+
+--- Coverage detection ---
+  ✅ PASS: fully annotated draft passes with ✅
+  ✅ PASS: missing source is reported
+  ✅ PASS: small-version draft is checked
+  ✅ PASS: reasoning sidecar is ignored
+  ✅ PASS: missing source reports real file line
+  ✅ PASS: missing source advice mentions speculative marker
+  ✅ PASS: reasoning block is ignored
+  ✅ PASS: speculative annotation is accepted
+  ✅ PASS: fullwidth source markers are accepted
+  ✅ PASS: empty source markers are rejected
+  ✅ PASS: empty source marker lines are reported
+  ✅ PASS: display source table headers are skipped
+  ✅ PASS: display data rows starting with scenario are still counted
+  ✅ PASS: numbered business rules are included in source coverage
+  ✅ PASS: numbered missing source reports real file line
+  ✅ PASS: blockquote business rules are included in source coverage
+  ✅ PASS: warning marker without variation selector is accepted
+  ✅ PASS: spaced confirm marker is accepted
+  ✅ PASS: paragraph business rules are included in source coverage
+  ✅ PASS: paragraph missing source reports real file line
+  ✅ PASS: paragraph key output info is included in source coverage
+  ✅ PASS: paragraph key output missing source reports line
+  ✅ PASS: acceptance and nonfunctional sections are included
+  ✅ PASS: acceptance missing source reports real file line
+  ✅ PASS: later sections are ignored even when section 6 is absent
+  ✅ PASS: table data rows are included in source coverage
+  ✅ PASS: table source coverage skips header and separator
+  ✅ PASS: design feature list source rows are included
+  ✅ PASS: design feature list missing source is reported
+  ✅ PASS: design feature list reports real file line
+  ✅ PASS: design review files stay out of source coverage
+  ✅ PASS: JSON hook payload file_path is supported
+  ✅ PASS: JSON hook payload supports design feature list
+  ✅ PASS: JSON hook payload filePath is supported
+  ✅ PASS: JSON hook payload toolInput is supported
+  ✅ PASS: top-level JSON filePath is supported
+  ✅ PASS: relative JSON file_path resolves via CLAUDE_PROJECT_DIR
+  ✅ PASS: missing source remains soft exit 0
+
+=== Results: 41 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: PRD type structure
+╚══════════════════════════════════════════╝
+=== Test Suite: validate-prd-type-structure.sh ===
+
+--- Advisory behavior ---
+  ✅ PASS: script exists
+  ✅ PASS: script is executable
+  ✅ PASS: non-artifact path produces no output
+
+--- Structure detection ---
+  ✅ PASS: complete state flow passes
+  ✅ PASS: missing state table warns
+  ✅ PASS: complete consume with reverse passes
+  ✅ PASS: consume missing business dedupe warns
+  ✅ PASS: complete display passes
+  ✅ PASS: JSON hook payload file_path is supported
+  ✅ PASS: JSON hook payload filePath is supported
+  ✅ PASS: JSON hook payload toolInput is supported
+  ✅ PASS: top-level JSON file_path is supported
+  ✅ PASS: relative JSON file_path resolves via CLAUDE_PROJECT_DIR
+  ✅ PASS: decision-only feature is skipped
+  ✅ PASS: reverse without path warns
+  ✅ PASS: technical key without business repeat behavior warns
+  ✅ PASS: complete transfer variant passes
+  ✅ PASS: transfer missing repeat result warns
+  ✅ PASS: tabbed reasoning block does not affect type detection
+  ✅ PASS: granting assets is detected as consume-write
+  ✅ PASS: pre-occupy and release is detected as consume-write
+  ✅ PASS: cashback correction is detected as consume-write
+  ✅ PASS: unicode-obfuscated consume-write signals are normalized
+  ✅ PASS: unicode-obfuscated reasoning block is stripped
+  ✅ PASS: legacy display field wording warns
+  ✅ PASS: consume dedupe identity without repeat outcome warns
+  ✅ PASS: warnings remain soft exit 0
+  ✅ PASS: complete design feature-list structure passes
+  ✅ PASS: design feature-list missing output column warns
+  ✅ PASS: design feature-list missing reasoning section warns
+  ✅ PASS: design feature-list missing phase decision warns
+  ✅ PASS: design feature-list empty required cell warns
+  ✅ PASS: design review files stay out of structure check
+  ✅ PASS: JSON hook payload supports design feature-list structure
+
+=== Results: 34 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: PRD reasoning coverage
+╚══════════════════════════════════════════╝
+=== Test Suite: validate-prd-reasoning-coverage.sh ===
+  ✅ PASS: complete reasoning coverage passes with ✅
+  ✅ PASS: tabbed reasoning marker is recognized
+  ✅ PASS: unicode-obfuscated reasoning marker and fields are normalized
+  ✅ PASS: missing §3.2 reasoning is reported
+  ✅ PASS: missing feature remains soft exit 0
+  ✅ PASS: mismatched feature reasoning is reported
+  ✅ PASS: mismatched feature reasoning names current feature
+  ✅ PASS: missing §0.6 reasoning is reported
+  ✅ PASS: missing trade-off field is reported
+  ✅ PASS: missing trade-off remains soft exit 0
+  ✅ PASS: missing §3.N feature headings are reported
+  ✅ PASS: missing §3.N feature headings remain soft exit 0
+  ✅ PASS: complete design reasoning coverage passes with ✅
+  ✅ PASS: missing design split reasoning is reported
+  ✅ PASS: missing design split reasoning remains soft exit 0
+  ✅ PASS: design reasoning missing trade-off is reported
+  ✅ PASS: JSON hook payload file_path is supported
+  ✅ PASS: JSON hook payload filePath is supported
+  ✅ PASS: JSON hook payload toolInput is supported
+  ✅ PASS: top-level JSON file_path is supported
+  ✅ PASS: relative JSON file_path resolves via CLAUDE_PROJECT_DIR
+  ✅ PASS: JSON hook payload supports design feature list
+  ✅ PASS: non-artifact path produces no output
+
+=== Results: 23 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: PRD template consistency
+╚══════════════════════════════════════════╝
+=== Test Suite: PRD template consistency ===
+
+--- Draft template keeps analysis scaffolding ---
+  ✅ PASS: draft template references design feature list
+  ✅ PASS: draft template has reasoning spec
+  ✅ PASS: draft template requires reasoning trade-off field
+  ✅ PASS: prd writer mirrors reasoning trade-off field
+  ✅ PASS: draft template has source record section
+  ✅ PASS: draft template keeps acceptance and nonfunctional headings clean
+  ✅ PASS: draft template requires sources for acceptance and nonfunctional sections
+  ✅ PASS: draft template includes financial-risk block slot
+  ✅ PASS: draft template has knowledge proposal section
+  ✅ PASS: source annotations include speculative state
+
+--- Deliver template strips intermediate material ---
+  ✅ PASS: deliver template removes source records
+  ✅ PASS: deliver template removes reasoning blocks
+  ✅ PASS: deliver template does not keep source annotations in body
+  ✅ PASS: deliver pipeline mirrors analysis stripping
+  ✅ PASS: all-in-one package is not active template source
+
+--- Product-language wording ---
+  ✅ PASS: templates avoid internal-logic wording
+  ✅ PASS: templates use business-processing wording
+  ✅ PASS: templates avoid interface-protocol wording
+  ✅ PASS: templates avoid interface dependency wording
+  ✅ PASS: generation docs use business input/result wording
+  ✅ PASS: process docs use business input/output wording
+  ✅ PASS: quality standards use user-facing end gate wording
+  ✅ PASS: templates use business collaboration wording
+  ✅ PASS: templates/process use reconciliation wording not keys
+  ✅ PASS: templates avoid unowned todo placeholders
+  ✅ PASS: process docs use standard product-confirm marker
+  ✅ PASS: quality standard uses current source coverage scope
+  ✅ PASS: quality standard keeps matrix heading mandatory
+  ✅ PASS: templates avoid old PM-confirm title wording
+  ✅ PASS: active docs avoid field-level source wording
+  ✅ PASS: generation docs avoid old display field wording
+  ✅ PASS: public docs avoid old product wording
+  ✅ PASS: display structure hook emits new wording
+  ✅ PASS: source annotations avoid codegraph as source
+  ✅ PASS: source annotations prefer code verification
+  ✅ PASS: writer requires §3-§5 source coverage
+  ✅ PASS: reviewer verifies §3-§5 claims
+  ✅ PASS: source annotations use rule-level wording
+  ✅ PASS: source annotations forbid fabricated sources for §3-§5 items
+
+=== Results: 39 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: PRD L0 gate
+╚══════════════════════════════════════════╝
+=== Test Suite: validate-prd-l0.sh ===
+
+--- Group A1: complete fixtures pass ---
+  ✅ PASS: draft complete passes (exit=0)
+  ✅ PASS: deliver complete passes (exit=0)
+
+--- Group A2: hard-blocked defects (exit 2) ---
+  ✅ PASS: draft missing §8 source blocked (exit=2)
+  ✅ PASS:   → reason names §8
+  ✅ PASS: draft missing §0 is not satisfied by §0.5 (exit=2)
+  ✅ PASS:   → reason names §0
+  ✅ PASS: draft path with deliver in PRD id still classified as draft (exit=2)
+  ✅ PASS:   → classified draft reason names §8
+  ✅ PASS: auto L0 gates formal small-version draft files (exit=2)
+  ✅ PASS: auto L0 ignores reasoning sidecar draft files (exit=0)
+  ✅ PASS: explicit L0 target ignores reasoning sidecar draft files (exit=0)
+  ✅ PASS: draft missing matrix blocked (exit=2)
+  ✅ PASS:   → reason names 组合矩阵
+  ✅ PASS: draft tech-term in body blocked (exit=2)
+  ✅ PASS:   → reason names L0-3
+  ✅ PASS:   → reason names dedupe implementation
+  ✅ PASS:   → reason names English field identifiers
+  ✅ PASS: deliver leaked analysis blocked (exit=2)
+  ✅ PASS:   → reason names deliver leakage
+  ✅ PASS:   → reason names non-from source markers
+  ✅ PASS: deliver analysis labels blocked (exit=2)
+  ✅ PASS:   → reason names analysis labels
+
+--- Group A3: §8/§9 citation zone is EXEMPT from tech-term check ---
+  ✅ PASS: body leak (queryVirtualCard/HTTP) is the cited violation
+  ✅ PASS: protocol/middleware leak (MQ/DUCC) is blocked
+  ✅ PASS: draft-complete with no body leak passes despite §8 citations (exit=0)
+  ✅ PASS: draft unicode-obfuscated @reasoning is stripped before L0 tech scan (exit=0)
+
+--- Group A4: feature list provenance is SOFT warning ---
+  ✅ PASS: blueprint mismatch remains non-blocking (exit=0)
+  ✅ PASS:   → warning names legacy §0.6 blueprint
+  ✅ PASS: missing feature list reference remains non-blocking (exit=0)
+  ✅ PASS:   → warning names missing design feature list
+  ✅ PASS: draft aligns with decimal-version feature list (exit=0)
+  ✅ PASS:   → no false missing-reference warning for v1.1
+  ✅ PASS: feature list mismatch remains non-blocking (exit=0)
+  ✅ PASS:   → warning names design/draft alignment
+  ✅ PASS:   → warning names missing and title mismatch
+
+--- Group A5: financial-risk marker is SOFT warning ---
+  ✅ PASS: risk marker missing remains non-blocking (exit=0)
+  ✅ PASS:   → warning names 资损高危
+
+--- Group B: GOLDEN-SAMPLE regression (real confirmed PRDs must pass) ---
+  ✅ PASS: golden: docs/prd/PRD-2026-009/draft/v3.md not blocked (exit=0)
+  ✅ PASS: golden: docs/prd/PRD-2026-008/draft/v2.md not blocked (exit=0)
+  ✅ PASS: golden: docs/prd/PRD-2026-007/draft/v2.md not blocked (exit=0)
+  ✅ PASS: golden: docs/prd/PRD-2026-009/deliver/final.md not blocked (exit=0)
+  ✅ PASS: golden: docs/prd/PRD-2026-008/deliver/final.md not blocked (exit=0)
+  ✅ PASS: golden: docs/prd/PRD-2026-007/deliver/final.md not blocked (exit=0)
+
+--- Group C: no PRD target → graceful pass ---
+  ✅ PASS: nonexistent target passes (exit 0) (exit=0)
+
+=== Results: 44 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Hooks integration
+╚══════════════════════════════════════════╝
+=== Test Suite: hooks.json integration ===
+
+--- Structure ---
+  ✅ PASS: hooks.json is valid JSON
+  ✅ PASS: has SessionStart
+  ✅ PASS: has PreToolUse
+  ✅ PASS: has PostToolUse
+  ✅ PASS: has Stop
+  ✅ PASS: all command hooks point to executable scripts
+
+--- PreToolUse/Write is command type ---
+  ✅ PASS: Write hook is command type
+  ✅ PASS: PreToolUse Edit runs PRD write validator
+  ✅ PASS: PreToolUse Edit keeps semantic prompt gates
+  ✅ PASS: PreToolUse MultiEdit mirrors Edit gates
+  ✅ PASS: PreToolUse Write includes knowledge format prompt
+  ✅ PASS: knowledge format prompts stay identical across write tools
+  ✅ PASS: PRD hook prompts exclude reasoning sidecars from formal drafts
+  ✅ PASS: knowledge prompts cover nested core/module files
+  ✅ PASS: contradiction prompt covers fact-domain knowledge
+  ✅ PASS: contradiction prompt avoids methodology overblocking
+  ✅ PASS: contradiction prompts stay identical across write tools
+  ✅ PASS: core format prompt avoids stale fixed sections
+  ✅ PASS: product format prompt mirrors current module sections
+
+--- PostToolUse/Write exists ---
+  ✅ PASS: PostToolUse Write hook starts with source coverage command
+  ✅ PASS: PostToolUse Write runs type-structure command
+  ✅ PASS: PostToolUse Write runs reasoning-coverage command
+  ✅ PASS: PostToolUse Write runs module-dimensions command
+  ✅ PASS: PostToolUse Write runs knowledge postwrite command
+  ✅ PASS: PostToolUse Edit runs module-dimensions command
+  ✅ PASS: PostToolUse Edit runs PRD structure feedback commands
+  ✅ PASS: PostToolUse MultiEdit runs PRD feedback commands
+
+--- Stop is two-layer: command gate (hard) then agent (semantic) ---
+  ✅ PASS: Stop[0] is command gate (validate-prd-l0.sh)
+  ✅ PASS: Stop[1] is semantic agent with tools
+  ✅ PASS: Stop agent no longer duplicates tech-term check
+  ✅ PASS: Stop semantic prompt avoids legacy agent role wording
+  ✅ PASS: Stop agent does not suggest harvest for intermediate PRDs
+  ✅ PASS: Stop agent confirms before recording gaps
+  ✅ PASS: Stop agent separates draft and deliver contracts
+  ✅ PASS: Stop agent checks source truth across §3-§5
+  ✅ PASS: Stop agent owns matrix and feature-list soft warnings
+  ✅ PASS: Stop agent uses business transfer wording
+  ✅ PASS: Stop agent uses business dedupe wording
+  ✅ PASS: Stop agent treats asset-risk warnings as semantic blockers
+
+--- SessionStart is deterministic command ---
+  ✅ PASS: SessionStart runs knowledge session command
+
+--- validate-prd-write.sh exists and is executable ---
+  ✅ PASS: knowledge session script exists
+  ✅ PASS: knowledge session script is executable
+  ✅ PASS: validator script exists
+  ✅ PASS: validator script is executable
+  ✅ PASS: source coverage script exists
+  ✅ PASS: source coverage script is executable
+  ✅ PASS: type structure script exists
+  ✅ PASS: type structure script is executable
+  ✅ PASS: module dimensions script exists
+  ✅ PASS: module dimensions script is executable
+
+--- validate-prd-l0.sh (Stop gate) exists and is executable ---
+  ✅ PASS: L0 gate script exists
+  ✅ PASS: L0 gate script is executable
+
+=== Results: 52 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Hook internal regressions
+╚══════════════════════════════════════════╝
+=== Test Suite: hook internal regressions ===
+  ✅ PASS: test-l0-multi-dir.sh
+  ✅ PASS: test-l0-reasoning-strip.sh
+  ✅ PASS: test-reasoning-strip.sh
+
+=== Results: 3 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Adversarial bypass cases
+╚══════════════════════════════════════════╝
+=== Test Suite: adversarial bypass cases ===
+  ✅ PASS: PreEdit injection of technical term is blocked
+  ✅ PASS: PreMultiEdit injection of technical term is blocked
+  ✅ PASS: PreEdit camelCase payload injection is blocked
+  ✅ PASS: PreMultiEdit camelCase payload injection is blocked
+  ✅ PASS: PreWrite blocks generic lowerCamel, path, table, field and protocol leaks
+  ✅ PASS: PreWrite blocks card-platform field identifier leaks
+  ✅ PASS: PreWrite blocks snake_case field identifier leaks
+  ✅ PASS: PreWrite blocks unicode-obfuscated technical leaks
+  ✅ PASS: PreWrite blocks unicode-obfuscated deliver analysis leaks
+  ✅ PASS: 科技MQ historical business term remains exempt
+  ✅ PASS: Stop L0 shares the same generic technical-term scanner
+  ✅ PASS: Stop L0 catches non-newest PRD dir
+  ✅ PASS: deterministic source hook treats fake from as semantic boundary
+  ✅ PASS: Stop agent prompt owns fake-source truth check
+
+=== Results: 14 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Command skill wiring
+╚══════════════════════════════════════════╝
+=== Test Suite: command skill wiring ===
+
+--- Active skill path references ---
+  ❌ FAIL: all active skills/* references resolve
+  ✅ PASS: realprd:* skill references resolve
+  ✅ PASS: active docs do not invoke legacy skill names
+  ✅ PASS: active docs avoid deprecated pipeline names
+  ✅ PASS: active docs avoid bare legacy skill names
+  ✅ PASS: commands reference card-knowledge-loader
+  ✅ PASS: skill-calling commands allow Skill tool
+  ✅ PASS: PRD and knowledge commands invoke owning skill in first step
+  ✅ PASS: draft command references card writer/reviewer
+  ✅ PASS: draft command requires §3-§5 source coverage
+  ✅ PASS: draft pipeline requires §3-§5 source coverage
+  ✅ PASS: draft command treats round limit as diagnostic gate
+  ✅ PASS: PRD phase commands keep knowledge write boundary
+  ✅ PASS: deliver command references card validators
+  ✅ PASS: hook scope-filter prompt references card skill
+  ✅ PASS: commands no longer allow Agent tool
+  ✅ PASS: active skills no longer allow Agent tool
+  ✅ PASS: active skills do not use legacy agent frontmatter
+  ✅ PASS: active skills avoid legacy main-agent wording
+  ❌ FAIL: active skills do not allow Bash
+  ✅ PASS: active skills do not instruct subagent usage
+  ✅ PASS: active skills declare explicit allowed tools
+  ✅ PASS: skill-calling skills allow Skill tool
+  ✅ PASS: commands only use approved tools
+  ✅ PASS: ground-check command stays read-only
+  ✅ PASS: state-changing commands allow Write
+  ✅ PASS: Bash only allowed for shell-backed commands
+  ✅ PASS: knowledge write commands declare postwrite health check
+
+--- Architecture docs stay skill-first ---
+  ✅ PASS: README command count matches filesystem
+  ✅ PASS: README skill count matches filesystem
+  ✅ PASS: README documents agents as deprecated
+  ✅ PASS: archived agent README maps to existing card skills
+  ✅ PASS: README documents reality grounding
+  ✅ PASS: README documents judgment cards
+  ✅ PASS: README documents current safety net
+  ✅ PASS: README ground-check includes source technical and stale-command boundary
+  ✅ PASS: README ground-check routes distill and guards harvest
+  ✅ PASS: public docs document unicode and table source coverage
+  ✅ PASS: public docs route knowledge health by evidence source
+  ✅ PASS: codegraph is documented as optional
+  ✅ PASS: ask command confirms before writing gaps
+  ✅ PASS: core sync requires confirmation before writes
+  ✅ PASS: public docs avoid core auto-write wording
+  ✅ PASS: business-language rule mentions protocol middleware names
+  ✅ PASS: distill keeps Core priority on conflicts
+  ✅ PASS: failure-mode library uses skill-first wording
+  ✅ PASS: pipeline metrics use per-PRD ledger
+  ✅ PASS: harvest gate requires上线落地
+  ✅ PASS: public workflow docs do not connect deliver directly to harvest
+  ✅ PASS: active skill docs use formal draft path wording
+  ✅ PASS: active markdown local links resolve
+  ✅ PASS: active bare file references resolve
+  ✅ PASS: public flow diagrams include type routing
+  ✅ PASS: public flow routes extract through design
+  ✅ PASS: public docs do not reference nonexistent interview skill
+  ✅ PASS: sharing guide uses current skill/plugin wording
+  ✅ PASS: sharing guide update-path count matches table
+  ✅ PASS: sharing guide keeps PRD correction knowledge boundary
+  ✅ PASS: sharing guide current flow avoids old fixed-count gates
+  ✅ PASS: no active agent markdown files outside _deprecated
+
+--- Existing skill directories ---
+  ✅ PASS: all skill directories contain SKILL.md
+  ✅ PASS: all active skills have frontmatter names
+  ✅ PASS: all active skills have discovery metadata
+  ✅ PASS: card-knowledge-loader exists
+  ✅ PASS: card-knowledge-distill exists
+  ✅ PASS: card-extract-pipeline exists
+  ✅ PASS: card-draft-pipeline exists
+  ✅ PASS: card-deliver-pipeline exists
+  ✅ PASS: card-solution-design exists
+  ✅ PASS: card-solution-reviewer exists
+  ✅ PASS: card-prd-writer exists
+  ✅ PASS: card-prd-reviewer exists
+  ✅ PASS: card-language-compliance exists
+  ✅ PASS: card-completeness-checker exists
+  ✅ PASS: card-prd-thinking-extractor exists
+  ✅ PASS: card-question-router exists
+  ✅ PASS: card-rule-learning exists
+  ✅ PASS: card-rule-graduation exists
+  ✅ PASS: card-knowledge-harvest exists
+  ✅ PASS: card-chat-intake exists
+  ✅ PASS: card-chat-parser exists
+  ✅ PASS: card-distill-extractor exists
+  ✅ PASS: card-ground-check exists
+  ✅ PASS: card-scope-filter exists
+  ✅ PASS: card-brd-logic-critic exists
+  ✅ PASS: card-reality-gap-checker exists
+
+--- Reality grounding wiring ---
+  ✅ PASS: extract command names grounding step
+  ✅ PASS: extract pipeline has Step 4.5
+  ✅ PASS: extract pipeline scans failure-mode library
+  ✅ PASS: extract pipeline calls brd critic
+  ✅ PASS: extract pipeline calls reality gap checker
+  ✅ PASS: knowledge-loader loads reality-grounding for Phase 1
+  ✅ PASS: knowledge-loader exposes failure-mode library
+  ✅ PASS: knowledge-loader exposes design feature-list template
+  ✅ PASS: knowledge-loader loads judgment cards first
+  ✅ PASS: reality-grounding source exists
+  ✅ PASS: failure-mode library source exists
+  ✅ PASS: judgment-cards index exists
+
+=== Results: 96 passed, 2 failed ===
+→ Suite FAILED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Question routing rules
+╚══════════════════════════════════════════╝
+=== Test Suite: question routing rules ===
+  ✅ PASS: CLAUDE has self-decision gate
+  ✅ PASS: AGENTS has self-decision gate
+  ✅ PASS: self-decision gate cannot write knowledge
+  ✅ PASS: process rules describe AI delegate marker
+  ✅ PASS: extract command requires self-decision gate
+  ✅ PASS: extract pipeline removes self-answerable questions
+  ✅ PASS: draft entry keeps self-decision completion wording
+  ✅ PASS: question router starts from step 0
+  ✅ PASS: question router removed old PM-alone criterion
+  ✅ PASS: question router uses subjective-decision criterion
+  ✅ PASS: public docs describe self-decision before asking
+  ✅ PASS: active routing docs do not keep fixed five-question blocker
+
+=== Results: 12 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Scope filter rules
+╚══════════════════════════════════════════╝
+=== Test Suite: scope-filter rules ===
+  ✅ PASS: scope-filter only filters product questions
+  ✅ PASS: scope-filter preserves boundary declarations
+  ✅ PASS: scope-filter has no write tool
+  ✅ PASS: scope-filter logging is suggestion-only
+  ✅ PASS: extract keeps filter log in session output
+  ✅ PASS: draft keeps filter log in review log
+  ✅ PASS: active pipelines do not auto append scope-filter log
+  ✅ PASS: sample PRD outputs do not claim auto append
+
+=== Results: 8 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Thinking factor rules
+╚══════════════════════════════════════════╝
+=== Test Suite: thinking factor rules ===
+  ✅ PASS: reality grounding requires all code-source search
+  ✅ PASS: thinking factors define E8 tamper/authorization
+  ✅ PASS: thinking factors summary includes E1-E8
+  ✅ PASS: thinking factors define financial-risk block
+  ✅ PASS: writer scans E1-E8
+  ✅ PASS: writer requires financial-risk block
+  ✅ PASS: reviewer scans E1-E8
+  ✅ PASS: extract pipeline scans E3-E8
+  ✅ PASS: extract pipeline uses business dedupe wording
+  ✅ PASS: draft pipeline uses business dedupe wording
+  ✅ PASS: public docs use business dedupe wording
+  ✅ PASS: quality standard uses business dedupe wording
+  ✅ PASS: draft loop treats round limit as diagnostic gate
+  ✅ PASS: quality standard forbids shortcut downgrades
+  ✅ PASS: quality standard requires owner on downgrade
+  ✅ PASS: quality standard does not call L0 deliver-ready
+  ✅ PASS: active thinking samples avoid idempotency-key product wording
+  ✅ PASS: active process docs avoid old IDEM labels
+  ✅ PASS: requirement spines scan E1-E8/E3-E8
+  ✅ PASS: requirement spines require financial-risk block
+  ✅ PASS: transfer variant uses business repeat wording
+  ✅ PASS: writer checklist scans E1-E8
+  ✅ PASS: thinking extractor examples use E1-E8
+  ✅ PASS: domain factors avoid implementation-dedupe wording
+  ✅ PASS: constitution uses repeat-trigger wording
+  ✅ PASS: cross-module rules use reconciliation business wording
+  ✅ PASS: active exception-factor refs no longer say E1-E7/E3-E7
+
+=== Results: 27 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Workflow portability
+╚══════════════════════════════════════════╝
+=== Test Suite: workflow portability ===
+
+--- Hardcoded local paths ---
+  ✅ PASS: workflows do not hardcode /Users paths
+  ❌ FAIL: repo files do not expose developer-local home paths
+  ❌ FAIL: repo files do not expose developer-local project paths
+  ❌ FAIL: repo files do not expose developer git identity
+  ✅ PASS: PRD metadata does not use absolute source_brd paths
+  ✅ PASS: raw fetch helper does not hardcode /Users paths
+  ✅ PASS: raw fetch helper derives paths from script directory
+  ✅ PASS: raw fetch helper uses configurable temp directory
+  ✅ PASS: raw fetch helper keeps logs outside raw cache by default
+  ✅ PASS: raw fetch helper keeps credentials and bridge configurable
+  ✅ PASS: raw fetch helper fails fast when bridge is missing
+  ✅ PASS: raw fetch helper parses as zsh
+  ❌ FAIL: each workflow derives paths from process.cwd
+  ✅ PASS: workflows do not point to active agents directory
+  ✅ PASS: workflows do not hardcode stale code snapshots
+  ❌ FAIL: embedded-KB workflows declare frozen snapshot boundary
+  ❌ FAIL: agentic workflows declare read-only advisory boundary
+  ❌ FAIL: workflow prompts forbid direct knowledge writes
+  ❌ FAIL: workflow findings route through owning commands
+  ✅ PASS: workflow README declares advisory boundaries
+  ✅ PASS: README exposes workflow and deliverables boundaries
+/tmp/realprd-opt-20261119-ch983ylo/baseline-project/tests/test-workflow-portability.sh: line 247: .venv/: No such file or directory
+  ❌ FAIL: LangGraph migration plan reflects current phase-0 baseline
+
+--- Historical reference boundaries ---
+  ✅ PASS: historical research docs declare non-authoritative boundary
+  ✅ PASS: historical plans do not expose active worker directives
+  ✅ PASS: historical specs declare non-authoritative boundary
+
+--- Referenced inputs ---
+  ✅ PASS: nonfunc mining raw PRD inputs exist
+  ✅ PASS: raw JoySpace JSON caches are valid
+  ✅ PASS: core semantic audit modules exist
+  ✅ PASS: core semantic audit source snapshot exists
+  ✅ PASS: code context documents source snapshot path boundary
+
+=== Results: 21 passed, 9 failed ===
+→ Suite FAILED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Knowledge loader module sync
+╚══════════════════════════════════════════╝
+=== Test Suite: knowledge-loader module sync ===
+
+--- Module table consistency ---
+  ✅ PASS: loader module table matches modules/global modules and domain-pack Product paths
+  ✅ PASS: modules/global declares single source
+  ✅ PASS: loader warns not to edit table independently
+  ✅ PASS: loader loads cross-module rules for multi-module needs
+  ✅ PASS: loader exposes process single truth files for PRD phases
+  ✅ PASS: loader exposes draft writer-reviewer contract files
+  ✅ PASS: loader output reports cross-module and process rules
+
+--- Progressive disclosure (L0 index → L1 section reads) ---
+  ✅ PASS: L0 card index exists and is valid JSON with line/end_line
+  ✅ PASS: loader documents L0 index first step with fallback
+  ✅ PASS: loader documents offset/limit section reads
+  ✅ PASS: loader stays read-only (no Bash in allowed tools)
+  ✅ PASS: query-cards hook exists and executes
+
+=== Results: 12 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Knowledge index consistency
+╚══════════════════════════════════════════╝
+=== Test Suite: knowledge index consistency ===
+  ✅ PASS: filled file-list paths exist
+  ✅ PASS: module file rows cover modules/global source table
+  ✅ PASS: reality-grounding and judgment cards are indexed
+  ✅ PASS: process templates and metadata files are indexed
+  ✅ PASS: judgment card status count matches files
+  ✅ PASS: status table file counts match repository
+  ✅ PASS: freshness ttl covers process and judgment layers
+  ✅ PASS: source registry covers all indexed layers
+  ✅ PASS: source registry has process and judgment source types
+  ✅ PASS: expired unconfirmed sources are not marked valid
+  ✅ PASS: product stale review action is listed
+
+=== Results: 11 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Knowledge format
+╚══════════════════════════════════════════╝
+=== Test Suite: knowledge format ===
+
+--- Checker behavior ---
+  ✅ PASS: checker exists
+  ✅ PASS: clean fixture reports no format risk
+  ✅ PASS: fullwidth source marker is accepted
+  ✅ PASS: dirty fixture reports core title risk
+  ✅ PASS: dirty fixture reports core metadata risk
+  ✅ PASS: dirty fixture rejects empty core source
+  ✅ PASS: dirty fixture rejects cross-line core update date
+  ✅ PASS: dirty fixture reports product global section risk
+  ✅ PASS: dirty fixture reports product module title risk
+  ✅ PASS: dirty fixture reports missing business flow
+  ✅ PASS: dirty fixture reports missing rule source
+  ✅ PASS: dirty fixture reports empty source marker
+  ✅ PASS: dirty fixture reports bullet rule source gaps
+  ✅ PASS: dirty fixture scans nested product modules
+  ✅ PASS: dirty fixture reports declared missing core
+  ✅ PASS: dirty fixture reports summary counts
+  ✅ PASS: dirty fixture reports actionable routing
+  ✅ PASS: dirty fixture forbids invented product sources
+  ✅ PASS: focused format limits findings to current module file
+  ✅ PASS: focused format accepts knowledge-prefixed paths
+  ✅ PASS: focused format accepts absolute paths
+  ✅ PASS: focused format keeps related pairing only
+  ✅ PASS: focused clean file reports no current-file format risk
+  ✅ PASS: dirty findings remain advisory exit 0
+
+--- Ground-check wiring ---
+  ✅ PASS: ground-check references format scanner
+  ✅ PASS: ground-check says format scanner is advisory
+  ✅ PASS: ground-check report template includes format section
+  ✅ PASS: ground-check requires deterministic scan table
+
+--- Active rule file ---
+  ✅ PASS: knowledge-format rule points to current checkers
+  ✅ PASS: knowledge-format rule uses current Product source style
+  ✅ PASS: knowledge-format rule forbids Product technical wording
+
+=== Results: 31 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Knowledge boundary
+╚══════════════════════════════════════════╝
+=== Test Suite: knowledge boundary ===
+  ✅ PASS: checker exists
+  ✅ PASS: clean fixture reports no boundary risk
+  ✅ PASS: dirty fixture reports Core PM source risk
+  ✅ PASS: dirty fixture ignores Product code source after modules scan disabled
+  ✅ PASS: dirty fixture ignores Product technical wording after modules scan disabled
+  ✅ PASS: dirty fixture reports stale command references
+  ✅ PASS: dirty fixture reports meeting source in core
+  ✅ PASS: dirty fixture ignores java class in Product source after modules scan disabled
+  ✅ PASS: fullwidth Core source markers still trigger boundary scan
+  ✅ PASS: dirty fixture ignores Product dedupe wording after modules scan disabled
+  ✅ PASS: dirty fixture ignores Product ascii field and infra wording after modules scan disabled
+  ✅ PASS: dirty fixture ignores Product field object leaks after modules scan disabled
+  ✅ PASS: dirty fixture ignores old Product dedupe and reconciliation labels after modules scan disabled
+  ✅ PASS: dirty fixture scans nested Core files
+  ✅ PASS: dirty fixture no longer scans nested Product files
+  ✅ PASS: dirty fixture reports summary counts
+  ✅ PASS: dirty fixture reports actionable routing
+  ✅ PASS: dirty fixture requires confirmation and no pre-decision writes
+  ✅ PASS: dirty fixture header names source technical and stale command boundary
+  ✅ PASS: dirty fixture does not emit Product code route after modules scan disabled
+  ✅ PASS: dirty fixture does not emit Product technical route after modules scan disabled
+  ✅ PASS: dirty fixture routes stale command references
+  ✅ PASS: focused scan limits findings to current Core file
+  ✅ PASS: focused scan accepts knowledge-prefixed Core paths
+  ✅ PASS: focused scan accepts absolute paths
+  ✅ PASS: focused Product module reports no current-file risk after modules scan disabled
+  ✅ PASS: dirty findings remain advisory exit 0
+  ✅ PASS: ground-check references boundary scanner
+  ✅ PASS: ground-check says boundary scanner is advisory
+  ✅ PASS: ground-check report template includes boundary row
+  ✅ PASS: ground-check boundary row requires conflict hold
+  ✅ PASS: ground-check boundary row requires business-language rewrite
+  ✅ PASS: ground-check boundary row routes stale command references
+  ✅ PASS: ground-check source tag rule avoids false hard error
+
+=== Results: 34 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 1: Knowledge postwrite
+╚══════════════════════════════════════════╝
+=== Test Suite: knowledge postwrite hook ===
+  ✅ PASS: hook exists
+  ✅ PASS: non-knowledge path is silent
+  ✅ PASS: core write runs focused format boundary session scans
+  ✅ PASS: graph source domain write runs graph session
+  ✅ PASS: process write skips unrelated graph and format scans
+  ✅ PASS: template write avoids unrelated boundary findings
+  ✅ PASS: code-context write uses Core evidence route
+  ✅ PASS: meta freshness write only runs session
+  ✅ PASS: product-fact write avoids unrelated format findings
+  ✅ PASS: JSON hook payload is supported
+  ✅ PASS: camelCase toolInput payload is supported
+  ✅ PASS: top-level JSON payload is supported
+  ✅ PASS: advisory summaries preserve routing lines
+  ✅ PASS: advisory summaries expose scan exit status
+  ✅ PASS: findings remain advisory exit 0
+  ✅ PASS: advisory output routes owning commands
+  ✅ PASS: module global graph advisory hints are preserved
+  ✅ PASS: learned-rules focused boundary stays scoped without stale active references
+
+=== Results: 18 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 2: Contradiction detector
+╚══════════════════════════════════════════╝
+=== Test Suite: contradiction-detector ===
+
+--- Archived agent file ---
+  ✅ PASS: archived agent file exists
+  ✅ PASS: production agent is not active
+  ✅ PASS: archive README documents replacement
+  ✅ PASS: has YAML frontmatter
+  ✅ PASS: name is contradiction-detector
+  ✅ PASS: tools limited to Read and Grep
+  ✅ PASS: has Direct contradiction type
+  ✅ PASS: has Implicit contradiction type
+  ✅ PASS: has Override contradiction type
+  ✅ PASS: has Temporal contradiction type
+  ✅ PASS: references business-rules.md
+  ✅ PASS: references constitution.md
+  ✅ PASS: references conflicts.md
+
+--- Hook wiring ---
+  ✅ PASS: hooks.json is valid JSON
+  ✅ PASS: hooks.json has contradiction prompt
+
+=== Results: 15 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 2: Source annotator content
+╚══════════════════════════════════════════╝
+=== Test Suite: source-annotator content verification ===
+
+--- Archived agent replacement ---
+  ✅ PASS: archived source-annotator exists
+  ✅ PASS: production source-annotator is not active
+  ✅ PASS: archive README says source is in writer
+
+--- Content verification section exists ---
+  ✅ PASS: has Content-Level Verification heading
+  ✅ PASS: has Verification Matrix
+  ✅ PASS: has Match result definition
+  ✅ PASS: has Weak Match result definition
+  ✅ PASS: has No Match result definition
+  ✅ PASS: has Skip result definition
+
+--- Verification covers all source types ---
+  ✅ PASS: verifies business-rules.md
+  ✅ PASS: verifies glossary.md
+  ✅ PASS: verifies constitution.md
+  ✅ PASS: verifies learned-rules.md
+  ✅ PASS: marks PM确认 as Skip
+
+--- Output format ---
+  ✅ PASS: has 溯源存疑 marker
+  ✅ PASS: has summary format
+
+=== Results: 16 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 2: Ground-check graph
+╚══════════════════════════════════════════╝
+=== Test Suite: ground-check graph consistency ===
+
+--- Deterministic graph validator ---
+  ✅ PASS: graph validator exists
+  ✅ PASS: graph validator is executable
+  ✅ PASS: current graph passes deterministic validator
+  ✅ PASS: validator success wording distinguishes mapped learned rules
+  ✅ PASS: graph uses source business rule ids
+  ✅ PASS: graph avoids stale dedupe/reconciliation labels
+  ✅ PASS: validator rejects stale graph labels
+  ✅ PASS: validator rejects unknown business rule ids
+  ✅ PASS: validator rejects unknown constitution ids
+  ✅ PASS: validator rejects missing module mappings
+  ✅ PASS: validator reports unmapped learned rules without failing
+
+--- New dimension exists ---
+  ✅ PASS: has graph consistency heading
+  ✅ PASS: has Dangling Nodes check
+  ✅ PASS: has Orphan Rules check
+  ✅ PASS: has Learned Rule Mapping check
+  ✅ PASS: has Broken Code Links check
+  ✅ PASS: has Stale Mappings check
+  ✅ PASS: has Constitution Coverage check
+
+--- References correct files ---
+  ✅ PASS: references graph.md
+  ✅ PASS: references deterministic graph validator
+  ✅ PASS: references business-rules.md
+  ✅ PASS: references code-context directories
+  ✅ PASS: references constitution.md
+  ✅ PASS: references index.md for staleness
+
+--- Output template updated ---
+  ✅ PASS: report template has graph section
+  ✅ PASS: report avoids stale fixed scoring
+
+--- Severity levels correct ---
+  ✅ PASS: Dangling Nodes is Error
+  ✅ PASS: Orphan Rules is Warning
+  ✅ PASS: Broken Code Links is Error
+
+--- ID vocabulary aligned with source files ---
+  ✅ PASS: ground-check describes source rule ids
+  ✅ PASS: relation-types marks BR prefix deprecated
+
+=== Results: 31 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Parallel skill checks
+╚══════════════════════════════════════════╝
+=== Test Suite: parallel verification skills ===
+
+--- Skill files exist (migrated from agents) ---
+  ✅ PASS: card-completeness-checker SKILL.md exists
+  ✅ PASS: card-completeness-checker has frontmatter
+  ✅ PASS: card-completeness-checker tools limited to Read/Grep
+  ✅ PASS: card-language-compliance SKILL.md exists
+  ✅ PASS: card-language-compliance has frontmatter
+  ✅ PASS: card-language-compliance tools limited to Read/Grep
+
+--- archived terminology-verifier replacement ---
+  ✅ PASS: terminology-verifier is archived
+  ✅ PASS: archive README says terminology is inlined
+  ✅ PASS: archived terminology checked glossary.md
+  ✅ PASS: archived terminology checked synonym conflicts
+  ✅ PASS: archived terminology checked system attribution
+
+--- completeness-checker specifics ---
+  ✅ PASS: checks current draft L0 sections
+  ✅ PASS: checks acceptance criteria
+  ✅ PASS: checks question routing
+  ✅ PASS: completeness-checker separates draft deliver
+
+--- language-compliance specifics ---
+  ✅ PASS: catches soft technical terms
+  ✅ PASS: catches async callback
+  ✅ PASS: catches degrade fallback
+  ✅ PASS: handles constitution terms without blanket allowlist
+  ✅ PASS: does not keep old keep-as-is whitelist
+  ✅ PASS: rewrites claim revoke into business actions
+  ✅ PASS: checks code artifacts
+  ✅ PASS: language hard list mirrors shared scanner expansion
+  ✅ PASS: language field list covers expanded identifiers
+  ✅ PASS: language soft list catches disguised async processing
+
+--- Pipeline wiring (draft: Writer-Reviewer loop; deliver: 2-skill parallel verify) ---
+  ✅ PASS: draft-pipeline has Goal definition
+  ✅ PASS: draft-pipeline wires prd-writer
+  ✅ PASS: draft-pipeline wires prd-reviewer
+  ✅ PASS: draft-pipeline has clean-context adversarial gate
+  ✅ PASS: draft-pipeline reuses reality-gap-checker for adversarial gate
+  ✅ PASS: draft-pipeline fatal adversarial issues return to writer
+  ✅ PASS: deliver-pipeline runs both verifiers sequentially
+  ✅ PASS: deliver-pipeline wires language-compliance
+  ✅ PASS: deliver-pipeline wires completeness-checker
+  ✅ PASS: terminology check inlined in extract-pipeline
+
+=== Results: 35 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Implicit association
+╚══════════════════════════════════════════╝
+=== Test Suite: implicit-association ===
+
+--- learned-rules.md format ---
+  ✅ PASS: learned-rules.md exists
+  ✅ PASS: has association format fields
+  ✅ PASS: format has 触发概念 field
+  ✅ PASS: format has 必须关联 field
+
+--- rule-learning skill ---
+  ✅ PASS: rule-learning has 关联信号 section
+  ✅ PASS: rule-learning has 关联触发规则 type
+  ✅ PASS: rule-learning has trigger example
+
+--- /learn command ---
+  ✅ PASS: /learn has 关联触发规则 type
+  ✅ PASS: /learn routes to learned-rules.md
+
+--- completeness-checker skill ---
+  ✅ PASS: checker has Section E
+  ✅ PASS: checker has association warning output
+  ✅ PASS: checker is non-blocking (WARNING)
+
+--- draft-pipeline skill (隐式关联扫描) ---
+  ✅ PASS: pipeline references 隐式关联检查
+  ✅ PASS: pipeline self-check has association item
+
+--- PRD template ---
+  ✅ PASS: template has 隐式关联提醒 section
+
+--- relation-types.yaml ---
+  ✅ PASS: has implies relation
+
+--- ground-check skill ---
+  ✅ PASS: ground-check has 关联触发规则检查
+  ✅ PASS: ground-check checks glossary coverage
+  ✅ PASS: ground-check checks circular
+
+=== Results: 19 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Rule graduation
+╚══════════════════════════════════════════╝
+=== Test Suite: rule-graduation ===
+
+--- Skill file ---
+  ✅ PASS: SKILL.md exists
+  ✅ PASS: has frontmatter
+  ✅ PASS: name is rule-graduation
+
+--- Four levels defined ---
+  ✅ PASS: has Level 0 (memory)
+  ✅ PASS: has Level 1 (learned-rules)
+  ✅ PASS: has Level 2 (rules/)
+  ✅ PASS: has Level 3 (AGENTS/CLAUDE)
+
+--- Graduation thresholds ---
+  ✅ PASS: memory->learned threshold is 2+
+  ✅ PASS: learned->rules threshold is 3+
+  ✅ PASS: rules->project rules requires PM
+
+--- PM confirmation required ---
+  ✅ PASS: every level needs PM confirmation
+
+--- Wiring in rule-learning ---
+  ✅ PASS: rule-learning references graduation
+
+--- Wiring in /learn command ---
+  ✅ PASS: /learn references graduation
+
+--- Goal in knowledge-harvest ---
+  ✅ PASS: harvest has goal definition
+
+=== Results: 14 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Rule learning gates
+╚══════════════════════════════════════════╝
+=== Test Suite: rule-learning write gates ===
+
+--- PM confirmation gate ---
+  ✅ PASS: learn command forbids silent writes
+  ✅ PASS: rule-learning has PM choice step
+  ✅ PASS: rejected rules are not written
+
+--- Cross-layer conflict hard gate ---
+  ✅ PASS: conflict is marked for裁决
+  ✅ PASS: conflict forbids all writes before裁决
+  ✅ PASS: conflict does not write product/core before裁决
+  ✅ PASS: conflict does not write meta before裁决
+  ✅ PASS: conflict offers core-as-current default
+  ✅ PASS: conflict B only records pending conflict
+  ✅ PASS: conflict C requires dev confirmation
+  ✅ PASS: learn command mirrors zero-write conflict gate
+  ✅ PASS: PRD interim corrections are candidates only
+
+--- Index and graduation side effects ---
+  ✅ PASS: index refresh only follows actual writes
+  ✅ PASS: conflict/meta records do not refresh module freshness
+  ✅ PASS: graduation only triggers for learned-rules writes
+
+--- Anti-regression phrasing ---
+  ✅ PASS: old auto-write product wording removed
+  ✅ PASS: old auto-mark core wording removed
+  ✅ PASS: old already-written wording removed
+
+=== Results: 18 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Harvest gates
+╚══════════════════════════════════════════╝
+=== Test Suite: harvest gates ===
+
+--- Final PRD hard gate ---
+  ✅ PASS: command asks for reviewed and launched confirmation
+  ✅ PASS: skill rejects deliver-done as sufficient
+  ✅ PASS: skill rejects drafts and pending launch
+
+--- Core write boundary ---
+  ✅ PASS: skill says harvest does not generate core
+  ✅ PASS: code-analysis source is not core write route
+  ✅ PASS: technical implementation becomes core sync candidate
+  ✅ PASS: phase 5 forbids direct core writes
+  ✅ PASS: report includes core sync candidates
+  ✅ PASS: command mirrors product/domain-only boundary
+  ✅ PASS: index freshness only follows actual harvest writes
+  ✅ PASS: core candidates do not update graph mappings
+
+--- Anti-regression phrasing ---
+  ✅ PASS: old code-analysis-to-core explanation removed
+  ✅ PASS: old core write route explanation removed
+  ✅ PASS: old core layer marker removed
+  ✅ PASS: old graph update wording removed
+
+=== Results: 15 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Intake gates
+╚══════════════════════════════════════════╝
+=== Test Suite: intake gates ===
+
+--- User confirmation gate ---
+  ✅ PASS: command forbids silent writes
+  ✅ PASS: skill requires user confirmation
+  ✅ PASS: parser keeps items in business language
+
+--- Core write boundary ---
+  ✅ PASS: technical content becomes core sync candidate
+  ✅ PASS: dev code explanations do not write core
+  ✅ PASS: technical facts are not intake core writes
+  ✅ PASS: summary reports core sync candidates
+  ✅ PASS: command mirrors no chat-to-core boundary
+  ✅ PASS: index updates only confirmed written entries
+
+--- Anti-regression phrasing ---
+  ✅ PASS: old technical-to-core table route removed
+  ✅ PASS: old dev-explains-code-to-core route removed
+  ✅ PASS: old technical-fact-to-core route removed
+  ✅ PASS: old core write summary removed
+
+=== Results: 13 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Distill gates
+╚══════════════════════════════════════════╝
+=== Test Suite: distill gates ===
+
+--- User confirmation gate ---
+  ✅ PASS: command forbids unconfirmed writes
+  ✅ PASS: skill forbids unconfirmed writes
+  ✅ PASS: skill description scopes writes after confirmation
+  ✅ PASS: command refreshes metadata only after actual writes
+  ✅ PASS: skill refreshes metadata only after actual writes
+
+--- Core source hard gate ---
+  ✅ PASS: command limits core writes to verifiable technical sources
+  ✅ PASS: command routes PRD meeting oral tech claims to candidates
+  ✅ PASS: skill defines core write hard gate
+  ✅ PASS: skill forbids PRD meeting oral direct core writes
+  ✅ PASS: extractor requires code evidence for core routing
+  ✅ PASS: extractor sends unsupported technical claims to candidates
+
+--- Anti-regression phrasing ---
+  ✅ PASS: old unconditional command core write removed
+  ✅ PASS: old broad objective-only principle removed
+  ✅ PASS: extractor output summary uses template items
+
+=== Results: 14 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Sync-core gates
+╚══════════════════════════════════════════╝
+=== Test Suite: sync-core gates ===
+
+--- Fetch freshness gate ---
+  ✅ PASS: fetch failure does not silently use old snapshot
+  ✅ PASS: fetch compares local head with remote tracking commit
+  ✅ PASS: fetch failure stops writes by default
+  ✅ PASS: temporary stale snapshot cannot be persisted
+
+--- User confirmation gate ---
+  ✅ PASS: core writes require user confirmation
+  ✅ PASS: unconfirmed sync writes no knowledge files
+  ✅ PASS: product layer is not modified
+
+--- Metadata and validation gate ---
+  ✅ PASS: freshness yaml is mandatory
+  ✅ PASS: judgment card invalidation is mandatory
+  ✅ PASS: post-write format checker is mandatory
+  ✅ PASS: post-write boundary checker is mandatory
+  ✅ PASS: post-write graph validator is mandatory
+  ✅ PASS: post-write session checker is mandatory
+  ✅ PASS: failed validation blocks success claim
+  ✅ PASS: advisory validation cannot be ignored
+
+=== Results: 15 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 3: Ask/Ground gates
+╚══════════════════════════════════════════╝
+=== Test Suite: ask/ground gates ===
+
+--- Ask write boundary ---
+  ✅ PASS: ask may record gaps only after confirmation
+  ✅ PASS: ask routes new business knowledge to learn
+  ✅ PASS: ask routes core updates to sync-core
+  ✅ PASS: ask write permission is scoped to gaps
+
+--- Ground-check read-only boundary ---
+  ✅ PASS: ground command has no Write/Edit tools
+  ✅ PASS: ground command declares read-only boundary
+  ✅ PASS: ground command invokes skill before deterministic scripts
+  ✅ PASS: ground skill stays read-only when scripts are command-layer
+  ✅ PASS: ground skill declares report-only behavior
+  ✅ PASS: ground routes fixes to owning commands
+  ✅ PASS: ground routes stale Product by evidence source
+  ✅ PASS: ground boundary scan routes by evidence source
+  ✅ PASS: ground harvest routing requires launch
+  ✅ PASS: ground does not use Write/Edit internally
+  ✅ PASS: ground report routes advisory types explicitly
+  ✅ PASS: ground report routes product technical wording separately
+  ✅ PASS: ground report routes stale command references separately
+  ✅ PASS: ground report forbids metadata refresh without actual writes
+
+--- Anti-regression phrasing ---
+  ✅ PASS: ask no longer says it writes knowledge directly
+  ✅ PASS: ground command avoids stale fixed dimension count
+
+=== Results: 20 passed, 0 failed ===
+→ Suite PASSED
+
+╔══════════════════════════════════════════╗
+║ Running: Wave 4: Card schema & index
+╚══════════════════════════════════════════╝
+=== Test Suite: card schema & index ===
+  ❌ FAIL: validator passes valid card
+  ✅ PASS: validator reports schema error on orphan list values (no traceback)
+  ✅ PASS: builder skips fenced ## headings
+  ✅ PASS: validator flags missing frontmatter
+  ✅ PASS: validator flags duplicate id
+  ✅ PASS: validator flags bad confidence enum
+  ✅ PASS: validator flags code_backed without source_refs
+  ✅ PASS: validator flags unresolved anchor
+  ✅ PASS: validator flags dangling related ref
+  ✅ PASS: builder merges code_refs pairs even when not last key
+  ✅ PASS: index builds cards.json
+  ✅ PASS: index contains judgment card + section anchors with correct lines
+  ✅ PASS: anchor line matches grep
+  ✅ PASS: real repo judgment cards pass schema (no hard findings)
+  ✅ PASS: real repo index builds
+  ✅ PASS: query-cards keyword AND hit returns judgment card
+  ✅ PASS: query-cards id lookup hits cart-group card
+  ✅ PASS: query-cards domain filter returns meal-card entries
+  ✅ PASS: query-cards miss exits 1
+  ✅ PASS: query-cards grep fallback resolves body hits to sections
+  ✅ PASS: query-cards grep fallback hits judgment card and core section
+  ✅ PASS: query-cards rejects empty grep query
+  ✅ PASS: query-cards domain output count matches index
+  ✅ PASS: postwrite hook rebuilds card index on judgment card write
+
+=== Results: 23 passed, 1 failed ===
+→ Suite FAILED
+
+→ Engine state PASSED
+
+==========================================
+  Final: 39 suites run, 5 failed
+==========================================

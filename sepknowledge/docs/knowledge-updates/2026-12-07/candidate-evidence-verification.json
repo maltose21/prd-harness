@@ -1,0 +1,28 @@
+{
+  "realprd": {
+    "evidence_checks": 48,
+    "evidence_failures": [],
+    "target_errors": [],
+    "fact_count": 16,
+    "conflict_count": 6
+  },
+  "jdknowledge": {
+    "evidence_checks": 110,
+    "evidence_failures": [],
+    "target_errors": [],
+    "fact_count": 57,
+    "conflict_count": 10
+  },
+  "sepknowledge": {
+    "evidence_checks": 121,
+    "evidence_failures": [],
+    "target_errors": [
+      "B-ERP-01 missing domains/finance/knowledge/architecture/code-context/jingbean_erp.md（可能为待建档）",
+      "B-NA-10 missing domains/finance/knowledge/architecture/code-context/jingbean_erp.md（可能为待建档）",
+      "F-MAN-01 missing domains/finance/knowledge/architecture/frontend-context/man-fe/saga-transaction.md（可能为待建档）",
+      "F-MAN-02 missing domains/finance/knowledge/architecture/frontend-context/man-fe/saga-transaction.md（可能为待建档）"
+    ],
+    "fact_count": 45,
+    "conflict_count": 8
+  }
+}

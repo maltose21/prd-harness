@@ -1,0 +1,1866 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-10-24",
+  "initial": "draft/v1.md",
+  "final": "deliver/final.md",
+  "unit_count": 308,
+  "excluded_non_content_count": 64,
+  "comparison_scale": {
+    "initial_units": 308,
+    "final_units": 23,
+    "initial_bytes": 37857,
+    "final_bytes": 1610,
+    "unit_count_ratio": 0.0747,
+    "large_contraction": true
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# PRD-2026-026 · 积分商城 — 汪贝抵钱人群定投（C端下发人群包限制信息）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U002",
+      "snippet": "> 产品级 PRD（draft v1）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "上游输入：慧记会议纪要（2026-09-23，大商超吴茂林 ↔ 积分中台崔兆明/周强/孙叙社/李超/任茜）+ 大商超 PRD …",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "> 本阶段为流程产物，不写入知识库；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "终版确认后由 /harvest 采集。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "## 0. BRD 充分性评估",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "### 输入材料摘要",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "- **需求源**：商超虚拟货币「汪贝抵钱」feed 组件接积分中台店铺。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "一个店铺下有多个「现金+汪贝」混合支付商品（如 12.9 元 + 9 汪贝）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "现状所有用户看到一样的商品列表。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "需求：商家可对商品配置人群包限制，C 端商品列表接口把人群包限制信息下发，大商超前台按用户是否命中人群决定展示/过滤，并对命中…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "- **积分商城职责收敛**（会议+取证共同确认）：积分商城负责「配置 + 如实下发 + 兑换拦截兜底」；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "前台过滤、角标渲染、人群命中调用、CMS 配置均为大商超侧。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "- **排期事实**：积分中台最快 10/29 开工，大促封版，大概率开门红后发版，10/27 版本可能上不了。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "### 涉及模块",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "- **C 端商品查询**（核心改动点）——商品列表/详情接口出参新增人群包限制信息（本需求唯一实质开发点）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "- **商家后台活动商品管理**（已有能力确认）——人群包限制配置界面已存在，本次仅做租户开通。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "- **运营后台商户订单配置**（已有能力确认）——按租户开通人群包限制类型。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "- **兑换提交链路**（现状保持）——人群包兑换拦截已存在，本次不动。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "### BRD 缺口识别（基于模块必确认维度）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "| # | 缺失信息 | 判断依据 | 处理 | 状态 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "| B1 | 角标文案与人群包ID的映射关系 | 原稿将该映射列为大商超侧未完成事项，会议明确「不可兑标题」不作角标文案（那是…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "| B2 | 未命中/无配置时接口字段是空值还是不返回 | 会议识别为待确认，属接口设计细节 | 自决：下发空值语义（见 §3…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "| B3 | 具体上线哪些人群包ID | 属运营物料 | 转业务方/运营 | 🟡 [业务]，不阻塞 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "| B4 | 人群包ID数量上限口径（原稿写 5，代码硬校验为 10） | 原稿与代码不一致 | 自决：上限 10、前端建议语…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "| B5 | 汪贝租户开通时间 | 会议确认走每周二评审白名单 | 转运营流程 | 🟡 [业务]，不阻塞 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "| B6 | 列表接口出参扩展对内部缓存结构的影响 | 现状列表一次性查缓存再内存分页，新增字段是否进缓存需研发评估 | 转研…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "### PM 确认结果",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "- 本 PRD 阶段无 [产品] 当场问题（单问题上限名额未使用，所有点均可自决或已有会议决策）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "代拍决策清单见 §7。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "## 0.5 维度分解",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "### 正交维度",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "- **维度 A · 商品维度**：商品配置了人群包限制（开关开+有配置）/ 商品未配置（含存量商品）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "- **维度 B · 用户维度**（前台判断，非积分商城判断）：命中人群包 / 未命中 / 无法判断。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "- **维度 C · 端维度**：积分商城（配置+接口下发+兑换拦截）/ 大商超前台（命中判断+过滤+角标）/ 经海路人群系统…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "### 组合矩阵（商品维度 × 积分商城接口行为）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "| 商品状态 \\ 用户侧 | 命中 | 未命中 | 无法判断 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "| 配置了人群包限制 | 接口下发完整字段 → 前台展示+角标 | 接口下发完整字段 → 前台过滤不展示 | 接口下发完整字段…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "| 未配置（含存量） | 接口不下发人群包字段（空值语义）→ 前台无过滤无角标 | 同左 | 同左 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "> 积分商城接口行为只由「商品是否配置」决定（如实下发），**不感知用户命中与否**——命中判断在大商超前台调经海路完成。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "矩阵中「命中/未命中/无法判断」三列对积分商城接口行为完全一致，差异全在前台消费方式。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "### 排除声明",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "- 不做前台过滤策略实现（大商超侧）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "- 不做角标文案渲染与文案映射（大商超侧，任茜负责物料）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "- 不做人群命中判定调用（大商超前台调经海路，积分商城兑换链路内部的人群校验仅用于兑换拦截、已有）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "- 不做 CMS 水滴后台配置（Tab 名「汪贝抵钱」、素材，全在大商超侧系统）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "- **排除黑白名单限制类型**——该类型在配置能力中预留但未生效，本期仅人群包限制生效。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "## 0.6 功能点蓝图（先骨架后正文）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "| # | 功能点 | 需求类型 | 主拆分轴 | 架构归属 | in（核心入参） | out（核心出参） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "| 3.1 | C 端商品列表/详情接口新增人群包限制信息下发 | 展示聚合类 + 新增能力 overlay | 展示位 × …",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U051",
+      "snippet": "| 3.2 | 商家侧人群包限制配置（已有能力确认） | 决策类（配置型）+ 复用/配置 overlay | 配置项 × 三层…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "| 3.3 | 兑换提交人群包拦截（现状保持） | 消费写类校验环节（现状确认，非新写操作） | —（显式不变声明） | 两者…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "> 前台过滤/角标/CMS 配置 = 大商超侧工作，不独立成功能点（模板「不属于本模块核心职责不拆」原则），在 §3.1 下游…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "拆分/类型/架构归属的决策依据见 `draft/v1.reasoning.md` 对应功能点块。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "## 1. 背景与动机",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U056",
+      "snippet": "积分中台店铺接入商超「汪贝抵钱」feed 组件后，店铺内存在多个「现金+汪贝」混合支付商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U057",
+      "snippet": "现状所有用户看到一样的商品列表——定向人群策略无法精准转化：非目标人群看到不能兑的商品（体验差、点进去兑换失败）、目标人群看不…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U058",
+      "snippet": "商家需要按人群包（如新客、PLUS 会员）限定商品可见性：目标人群看到并可兑（打身份角标强化专属感），非目标人群直接过滤不展示。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U059",
+      "snippet": "这就要求 C 端商品列表接口把「这个商品限哪些人群」的信息下发出去，由前台按用户命中情况决定展示。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U060",
+      "snippet": "人群包限制的「配置 + 兑换拦截」能力在积分商城后端已全量存在（两代架构都有），本需求的核心缺口只有一个：**C 端列表/详情…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U061",
+      "snippet": "## 2. 用户故事",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U062",
+      "snippet": "**故事**：一位 PLUS 会员在大商超「汪贝抵钱」页签浏览一个积分中台店铺的混合支付商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U063",
+      "snippet": "**端到端主流程（一条线）**：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U064",
+      "snippet": "> 运营在商户订单配置给汪贝租户开通人群包限制类型 → 商家在积分中台商家后台的活动商品管理页配置「人群包限制」（人群包ID、…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U065",
+      "snippet": "**涉及系统（上下游依赖表）**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U066",
+      "snippet": "| 依赖系统 | 强/弱 | 依赖内容 | 确认状态 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U067",
+      "snippet": "| **经海路人群系统** | **强**（前台侧强依赖，积分商城弱依赖） | 大商超前台按用户标识+人群包ID 判命中；积分…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U068",
+      "snippet": "| **大商超前台（feed 组件）** | 强（需求方） | 拿接口下发的人群包字段做过滤+角标；有前台开关控制降级（最兜底…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U069",
+      "snippet": "| **CMS 水滴后台（大商超侧）** | 弱 | Tab 名「汪贝抵钱」、素材配置（素材标识 116901 指向积分中台店…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U070",
+      "snippet": "| 兑换链路（现有） | 弱 | 兑换提交时的人群包拦截兜底，本次不动 | ✅ 已存在（新老两链路均有） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U071",
+      "snippet": "**架构归属**：本需求唯一开发点（§3.1 C 端接口出参）落 **jd-sep 老架构**——C 端商品列表/详情接口在老…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U072",
+      "snippet": "新架构 fin-point-mall 在本需求中仅作为「兑换提交新链路」的已有拦截能力被引用（现状保持，不改）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U073",
+      "snippet": "新字段是否需同步到新架构只读侧列入 §6 待产研讨论。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U074",
+      "snippet": "## 3. 功能需求",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U075",
+      "snippet": "### 3.1 C 端商品列表/详情接口新增人群包限制信息下发",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U076",
+      "snippet": "- **需求类型**：展示聚合类 + 新增能力 overlay。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U077",
+      "snippet": "- **用户场景**：大商超前台（feed 组件）加载积分中台店铺的商品列表 → 调积分商城 C 端商品列表接口 → 接口返回…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U078",
+      "snippet": "详情页同理（单个商品维度下发）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U079",
+      "snippet": "- **功能简述**：C 端商品列表接口与详情接口的返回内容中，为每个商品新增一组人群包限制字段，内容来自商家在活动商品管理页…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U080",
+      "snippet": "接口**如实下发**，不做命中判断、不过滤商品——命中判断与过滤由大商超前台完成。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U081",
+      "snippet": "- **输入 / 前置条件**：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U082",
+      "snippet": "- 前置：租户已在运营后台开通人群包限制类型（§3.2）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U083",
+      "snippet": "商家已在活动商品管理配置人群包限制（§3.2）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U084",
+      "snippet": "- 入参：现状接口原有入参不变（店铺/活动标识、用户标识等）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U085",
+      "snippet": "- **业务规则**（展示聚合类：字段来源表 + 空态/降级矩阵 + 条件分区闭合）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U086",
+      "snippet": "**一、新增字段来源表（M10，每个字段标透传来源与加工方式）**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U087",
+      "snippet": "| 下发字段 | 透传来源 | 加工方式 | 空值语义（商品未配置时） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U088",
+      "snippet": "| 兑换限制开关位 | 活动商品控制位（商家配置开关） | 透传 | 关（off）——存量商品与未配置商品一律下发「关」，对现…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U089",
+      "snippet": "| 人群包ID列表 | 商家配置的人群包ID（多个以分隔符存储） | 透传（保持商家配置顺序） | 空列表 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U090",
+      "snippet": "| 限制类型 | 兑换限制类型（本期仅人群包限制一种生效） | 透传 | 空 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U091",
+      "snippet": "| 限制策略 | 商家配置的二选一：仅人群包用户可兑换 / 人群包用户不可兑换 | 透传 | 空 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U092",
+      "snippet": "| 不可兑标题 | 商家配置文案（≤20 字） | 透传 | 空 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U093",
+      "snippet": "| 不可兑描述 | 商家配置文案（≤40 字） | 透传 | 空 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U094",
+      "snippet": "> 全部字段为**透传**（来源：商家侧活动商品配置，存储于活动商品扩展信息）——接口不做计算、不做命中判断、不做过滤。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U095",
+      "snippet": "字段加工方式「透传（保持配置顺序）」的理由：会议确认「配了两个 ID 就查两个 ID」，前台按顺序消费。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U096",
+      "snippet": "**二、空态/降级矩阵（DISP3/DISP4——积分商城接口侧口径）**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U097",
+      "snippet": "| 场景 | 接口行为 | 说明 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U098",
+      "snippet": "| 商品未配置人群包限制（含全部存量商品） | 开关位=关，5 个限制字段为空值语义 | 对现状零影响，前台不过滤不角标 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U099",
+      "snippet": "| 配置了但运营中途关闭开关 | 同上（按关闭时点配置读取） | 前台回到全量展示 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U100",
+      "snippet": "| 配置读取异常 | 按未配置处理（开关位=关） | 积分商城接口侧降级=如实下发「无限制」，无法判断的消费方是前台 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U101",
+      "snippet": "| 店铺下商品部分配置、部分未配置 | 每个商品独立携带自己的字段（配置了的带值、未配置的空值语义） | 同一列表内混合，逐商…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U102",
+      "snippet": "**⚠️ 边界·兜底口径区分（关键）**：原稿「前台过滤策略：命中展示/未命中过滤/兜底（无法判断时）过滤不展示」是**大商超…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U103",
+      "snippet": "积分商城侧的兜底=接口字段如实下发（含空值语义）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U104",
+      "snippet": "「无法判断时过滤不展示」由前台执行。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U105",
+      "snippet": "积分商城接口不感知、不承担前台过滤的兜底。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U106",
+      "snippet": "**三、条件分区闭合（M7-lite，按开关/配置状态穷举每个字段行为）**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U107",
+      "snippet": "| 分区 | 兑换限制开关位 | 人群包ID列表 | 限制类型 | 限制策略 | 不可兑标题 | 不可兑描述 | 前台消费 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U108",
+      "snippet": "| 开关关（存量/未配置） | 关 | 空 | 空 | 空 | 空 | 空 | 不过滤、不角标（现状） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U109",
+      "snippet": "| 开关开、无完整配置 | 关（保存时校验拦截不完整配置，见 §3.2，此分区理论不可达，防御性闭合） | 空 | 空 | 空…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U110",
+      "snippet": "| 开关开、配置完整 | 开 | 按配置下发 | 人群包限制 | 按配置（二选一） | 按配置 | 按配置 | 前台判命中→过…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U111",
+      "snippet": "| 配置了黑白名单类型 | 关（预留类型未生效，等同未配置） | 空 | 空 | 空 | 空 | 空 | 同「开关关」 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U112",
+      "snippet": "> 分区穷尽：开关二值 ×（配置完整/不完整/预留类型），无「其他按默认」模糊兜底。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U113",
+      "snippet": "「配置了但类型是黑白名单」显式归入「等同未配置」——黑白名单类型是预留能力，本期不生效，接口不因它下发任何限制字段。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U114",
+      "snippet": "- **边界条件**：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U115",
+      "snippet": "- **未配置商品字段处理口径**：会议遗留待确认「空值或不返回」。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U116",
+      "snippet": "⚠️ [代拍决策:产品] 自决：**下发空值语义（开关位=关 + 5 字段空）而非不返回**。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U117",
+      "snippet": "依据：① 空值语义对存量商品零影响（现状消费方拿到新字段为空即走原逻辑）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U118",
+      "snippet": "② 字段结构稳定，避免「有时有字段有时没字段」增加前台解析复杂度；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U119",
+      "snippet": "③ 同一列表内配置/未配置商品混合，统一结构降低前台出错面。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U120",
+      "snippet": "不对就改。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U121",
+      "snippet": "- **列表与详情口径一致**：列表接口与详情接口下发同一组字段、同一空值语义（详情页是前台降级兜底的落点——「点进去跟兑换详…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U122",
+      "snippet": "- **人群包ID数量**：单商品人群包ID上限 10 个（保存时硬校验）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U123",
+      "snippet": "前端输入提示「为保证性能建议不超过 5 个」。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U124",
+      "snippet": "⚠️ [代拍决策:产品] 原稿写「上限 5 个」实为建议值被误写为上限，按代码真实口径写。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U125",
+      "snippet": "不对就改。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U126",
+      "snippet": "- **下发数量**：不截断——接口按商家配置全量下发（原稿「按商品顺序取前 5」是原稿对前台消费的描述；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U127",
+      "snippet": "积分商城不做截断，避免与「配两个查两个」的会议决策冲突）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U128",
+      "snippet": "⚠️ [代拍决策:产品] 不对就改。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U129",
+      "snippet": "- **异常场景**（按环节分组）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U130",
+      "snippet": "| 环节 | 情形 | 类型 | 处理 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U131",
+      "snippet": "| 配置读取 | 活动商品扩展信息读取失败/为空 | 异常失败 | 按未配置处理（开关位=关、字段空），不阻塞列表返回——商品…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U132",
+      "snippet": "| 接口下发 | 下发后前台未升级（老版本 feed） | 正常兼容 | 新字段为增量扩展，老消费方忽略新字段，行为与现状一致 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U133",
+      "snippet": "| 前台消费（大商超侧） | 经海路判不了/超时 | 异常 | 前台过滤不展示（兜底策略，大商超侧执行，与兑换拦截 fail-…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U134",
+      "snippet": "| 兑换兜底 | 前台过滤失效商品被用户点到 | 兜底有效 | 兑换提交仍被人群包拦截（§3.3），无资损漏洞 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U135",
+      "snippet": "- **输出 / 后置条件**：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U136",
+      "snippet": "- 配置了的商品：接口返回基础信息 + 完整人群包限制字段。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U137",
+      "snippet": "- 未配置商品（含存量）：接口返回基础信息 + 空值语义字段，现状行为零变化。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U138",
+      "snippet": "- 接口不因本改动改变现有任何字段的取值、排序、分页逻辑（一页 15 个的 feed 分页由前台按过滤后结果控制）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U139",
+      "snippet": "- **下游消费方式（大商超前台，边界外，仅交代接口契约）**：前台拿用户标识+人群包ID 调经海路判命中（配几个ID判几个）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U140",
+      "snippet": "命中展示+按人群包ID映射角标文案（新客专享/PLUS专享，物料由大商超侧负责，**不取「不可兑标题」作角标**——那是兑换失…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U141",
+      "snippet": "未命中过滤；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U142",
+      "snippet": "无法判断过滤不展示；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U143",
+      "snippet": "前台有开关控制，最兜底不过滤只展示标签文案，点进兑换详情页一致。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U144",
+      "snippet": "- **🏗️ 架构定位**：**jd-sep 老架构**。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U145",
+      "snippet": "C 端商品列表/详情接口组装逻辑与商品/活动配置数据源均在老架构核心服务。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U146",
+      "snippet": "不涉及新老架构迁移；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U147",
+      "snippet": "新架构只读侧是否需要同步新字段为待产研讨论项（§6）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U148",
+      "snippet": "- **显式不变**：现有 40+ 出参字段、列表排序、分页逻辑、库存/限购展示逻辑全部不动；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U149",
+      "snippet": "本功能点只做「新增字段透传」。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U150",
+      "snippet": "### 3.2 商家侧人群包限制配置（已有能力确认）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U151",
+      "snippet": "- **需求类型**：决策类（配置型）+ 复用/配置 overlay。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U152",
+      "snippet": "- **用户场景**：商家进入积分中台商家后台（sep.shop.jd.com）的活动商品管理页，编辑某活动商品 → 页面出现…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U153",
+      "snippet": "- **功能简述**：本次**不新开发**配置能力——界面与保存校验已完整存在（代码验证），本功能点在 PRD 中的职责是确认…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U154",
+      "snippet": "- **输入 / 前置条件**：运营后台商户订单配置中，该租户的「兑换限制类型」已包含人群包限制（每周二评审白名单，汪贝租户走…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U155",
+      "snippet": "- **业务规则**（配置型专属清单）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U156",
+      "snippet": "**一、配置三层下放（P8）**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U157",
+      "snippet": "| 配置项 | man 端（运营后台）配置范围 | shop 端（商家后台）配置方式 | C 端分支逻辑 | 历史空值兼容（P…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U158",
+      "snippet": "| 兑换限制类型（租户级） | 按租户开通：人群包限制（另有黑白名单类型预留） | 未开通的租户：配置区块不出现；开通后自然出…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U159",
+      "snippet": "| 人群包限制开关 | —（man 不配） | 活动商品编辑弹窗内开关（开/关） | 开=字段下发；关=空值语义 | 存量商品…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U160",
+      "snippet": "| 人群包ID列表 | — | 文本输入，多个以逗号分隔；提示「建议不超过 5 个（性能）」 | 透传下发 | 空=未配置 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U161",
+      "snippet": "| 限制策略 | — | 单选：仅人群包用户可兑换 / 人群包用户不可兑换 | 透传下发，兑换拦截按策略执行（§3.3） | …",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U162",
+      "snippet": "| 不可兑标题 | — | 输入，≤20 字 | 透传下发；兑换拦截时作弹窗标题 | 空=未配置 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U163",
+      "snippet": "| 不可兑描述 | — | 输入，≤40 字 | 透传下发；兑换拦截时作弹窗描述 | 空=未配置 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U164",
+      "snippet": "**二、配置值域（P1-7）**：开关开时 5 项全必填（ID/类型/策略/标题/描述），保存时校验：类型合法、ID 数量 ≤…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U165",
+      "snippet": "校验不通过则保存被拒。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U166",
+      "snippet": "**三、运营端鉴权（AUTH）**：man 端商户订单配置按运营权限体系访问（现状已有）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U167",
+      "snippet": "shop 端商家配置按商家后台登录态（现状已有）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U168",
+      "snippet": "本次不新增鉴权需求。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U169",
+      "snippet": "**四、校验时机（P10）**：值域合法性=保存时拦截；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U170",
+      "snippet": "人群命中校验=兑换提交时执行（不在配置时判）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U171",
+      "snippet": "**五、历史空值兼容（P9）★关键边界**：全部存量活动商品无人群包配置 → 开关位=关、C 端不下发限制字段、兑换拦截跳过—…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U172",
+      "snippet": "- **边界条件**：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U173",
+      "snippet": "- 营销活动类型（如普通营销类）不展示人群包限制区块——现状即如此，沿用。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U174",
+      "snippet": "- 租户开通后商家已有活动商品不受追溯影响——开通只让配置入口出现，不自动改任何商品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U175",
+      "snippet": "- **异常场景**：保存时校验不通过 → 提示商家改配置，不入库（不存在半截配置——校验是整组必填，拦得住「开关开但字段不全…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U176",
+      "snippet": "- **输出 / 后置条件**：配置保存后生效于该活动商品的 C 端下发（§3.1）与兑换拦截（§3.3）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U177",
+      "snippet": "- **🏗️ 架构定位**：**jd-sep 老架构**（商家后台前端界面 + 核心服务的配置保存/校验；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U178",
+      "snippet": "运营后台商户配置也在老架构）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U179",
+      "snippet": "- **补充说明**：本功能点按 gap 判定为「复用+配置」档，无研发开发量；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U180",
+      "snippet": "唯一动作是运营在每周二评审白名单流程给汪贝租户开通。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U181",
+      "snippet": "### 3.3 兑换提交人群包拦截（现状保持）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U182",
+      "snippet": "- **需求类型**：消费写类校验环节——**现状确认，非新写操作**（显式不变声明）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U183",
+      "snippet": "- **用户场景**：用户（无论前台是否过滤成功）对配置了人群包限制的商品提交兑换 → 兑换链路在扣减之前的人群校验环节判断用…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U184",
+      "snippet": "命中则继续走原兑换流程。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U185",
+      "snippet": "- **功能简述**：本次**不改动**兑换提交链路的任何人群包拦截逻辑。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U186",
+      "snippet": "新老两条兑换链路均已实现该拦截（代码验证），口径一致：开关关→跳过校验；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U187",
+      "snippet": "开关开→按策略判断（仅人群包可兑换且未命中→拦截；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U188",
+      "snippet": "人群包不可兑换且命中→拦截）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U189",
+      "snippet": "人群校验服务异常或返回空→**直接拦截**（宁可误拦不可误放，防误放资损）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U190",
+      "snippet": "全局开关关→整体跳过。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U191",
+      "snippet": "- **业务规则（现状复述，逐条对照）**：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U192",
+      "snippet": "- 拦截文案=运营配置的不可兑标题+描述（配置见 §3.2）——兑换失败弹窗用这套文案。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U193",
+      "snippet": "**会议明确：该文案不作前台角标**（角标由大商超按人群包ID映射物料）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U194",
+      "snippet": "- 异常兜底语义：人群校验服务调不通 → 拦截（fail-closed）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U195",
+      "snippet": "**与前台兜底（无法判断→不展示）方向一致**：两道防线都取「无法判断=不生效露出」。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U196",
+      "snippet": "- **⚠️ 特别声明——两道独立防线**：前台过滤（大商超侧）与兑换拦截（积分商城侧）是**两道独立防线**，互为兜底：前台…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U197",
+      "snippet": "前台过度过滤（不该滤的滤了）→ 只影响展示体验，不产生交易错误。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U198",
+      "snippet": "资损防护不依赖前台过滤是否正确。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U199",
+      "snippet": "- **边界条件**：无新增边界——本次对该链路零改动，现有边界（全局开关、异常拦截、策略两向）全部现状保持。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U200",
+      "snippet": "- **异常场景**：人群校验服务异常 → 拦截 + 运营配置文案（现状已有，非本次新增）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U201",
+      "snippet": "- **输出 / 后置条件**：拦截=不可兑提示+零扣减（扣积分/占库存之前拦住）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U202",
+      "snippet": "放行=原兑换流程完全不变。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U203",
+      "snippet": "- **🏗️ 架构定位**：**两者协作（均为现状）**——老链路（jd-sep）兑换校验已有；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U204",
+      "snippet": "新链路（fin-point-mall）前置校验链的用户校验环节已有，与新链路独立的全局开关配套。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U205",
+      "snippet": "两链路同构同语义。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U206",
+      "snippet": "本次均不改动。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U207",
+      "snippet": "## 4. 验收标准（业务语言）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U208",
+      "snippet": "1. **存量零影响**：未配置人群包限制的商品（含全部存量商品），列表/详情接口返回的新增字段为空值语义（开关位=关），前台…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U209",
+      "snippet": "2. **配置后完整下发**：租户开通+商家配置后，该商品在列表/详情接口下发完整人群包限制字段（开关位=开、ID 列表、类型…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U210",
+      "snippet": "3. **混合列表逐商品正确**：同一列表中配置与未配置商品并存时，逐商品字段正确（配置的带值、未配置的空值语义）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U211",
+      "snippet": "4. **列表与详情一致**：同一商品在列表接口与详情接口下发的人群包限制字段完全一致。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U212",
+      "snippet": "5. **兑换拦截不受影响**：配置了「仅人群包可兑换」的商品，未命中用户提交兑换仍被拦截，弹窗展示运营配置的标题+描述；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U213",
+      "snippet": "命中用户正常兑换。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U214",
+      "snippet": "配置了「人群包不可兑换」的商品反向同理。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U215",
+      "snippet": "6. **异常兜底不误放**：人群校验服务异常时兑换提交被拦截（不产生扣减），不出现「未命中却兑换成功」。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U216",
+      "snippet": "7. **前台过滤不背书**：前台命中判断、过滤、角标由大商超侧验收；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U217",
+      "snippet": "积分商城只验收「字段如实下发」（上述 1-4）与「拦截兜底有效」（上述 5-6）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U218",
+      "snippet": "## 5. 非功能需求（业务视角）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U219",
+      "snippet": "### 5.1 联动报备",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U220",
+      "snippet": "| 判断项 | 是否涉及 | 详细情况 | 接口人 | 共识方案 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U221",
+      "snippet": "| 风控 | ✅ 报备（无新增资损面） | 人群定投=定向营销，本质是**收紧**可见性（非目标人群看不到/兑不了），不扩大优…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U222",
+      "snippet": "| 客服 | ✅ 报备 | 用户可能咨询：①为什么别人能看到我看不到的商品（人群过滤）②点了兑换提示「不可兑」（拦截弹窗文案=…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U223",
+      "snippet": "### 5.2 性能",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U224",
+      "snippet": "- C 端商品列表接口为大商超 feed 高频调用场景。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U225",
+      "snippet": "新增字段为配置数据透传（不引入新的外部调用——接口组装时不调人群系统，命中判断在前台），接口侧新增开销为字段组装。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U226",
+      "snippet": "**列表接口现状一次性读取后内存分页，新增字段是否进入该缓存结构、对缓存兼容性的影响是排期风险主因**（→ §6 待产研讨论）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U227",
+      "snippet": "- 人群包ID「建议 ≤5」的性能提示语即源于此场景（多 ID 多判定），沿用现状口径。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U228",
+      "snippet": "## 6. 🔧 待产研讨论",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U229",
+      "snippet": "> 技术约束反向影响产品方案时抛出，业务语言表达，均不阻塞进入下一阶段。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U230",
+      "snippet": "1. **列表接口出参扩展对内部缓存结构的影响**（排期风险主因）：现状列表接口一次性查内部缓存再内存分页。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U231",
+      "snippet": "新增 6 个字段是否进缓存、进缓存后存量数据如何兼容（缓存里没有这些字段的旧数据怎么读）、不进缓存则每请求补查活动商品扩展信息…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U232",
+      "snippet": "2. **新字段是否同步到新架构只读侧**：C 端列表接口走老架构，但新架构兑换链路依赖共享数据 + 变更同步机制，只读模型若…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U233",
+      "snippet": "3. **「建议 5 个」提示语与硬校验 10 个的口径统一**：前端提示语与后端校验值不一致（5 vs 10），建议研发顺手…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U234",
+      "snippet": "PRD 侧已按「上限 10、建议 5」如实标注。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U235",
+      "snippet": "## 7. 待确认事项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U236",
+      "snippet": "### [产品] 唯一当场问题 / 代拍决策",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U237",
+      "snippet": "- **无 [产品] 当场问题**——全流程单问题上限名额未使用。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U238",
+      "snippet": "所有点均可自决（有代码/会议依据）或已有会议决策；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U239",
+      "snippet": "最接近需确认的「未命中时字段空值还是不返回」在会议中被识别为待确认但属接口设计细节，已代拍。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U240",
+      "snippet": "- **代拍决策清单**（产品自决，列出供 PM 事后否决，均标「不对就改」）：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U241",
+      "snippet": "| # | 决策项 | 代拍值 | 依据 | 不对就改 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U242",
+      "snippet": "| D1 | 未配置商品字段处理 | 下发空值语义（开关位=关+5 字段空），不采用「不返回」 | 存量零影响+结构稳定+混合…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U243",
+      "snippet": "| D2 | 人群包ID上限口径 | 上限 10（硬校验）、建议 ≤5（性能提示语）；原稿「上限 5」为建议值误写 | 代码真…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U244",
+      "snippet": "| D3 | 接口下发是否截断 | 不截断，按配置全量下发 | 「配两个查两个」会议决策；截断与之一致但全量更简单 | ✔ |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U245",
+      "snippet": "| D4 | 角标文案来源 | 不取「不可兑标题」（兑换失败弹窗专用）；角标=大商超按人群包ID映射物料 | 会议明确否决（慧…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U246",
+      "snippet": "| D5 | 黑白名单类型本期处理 | 等同未配置，接口不因此下发字段（预留类型未生效） | 代码注释「本期仅人群包限制生效」…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U247",
+      "snippet": "| D6 | 降级兜底职责划分 | 积分商城=如实下发（含空值语义）；「无法判断→不展示」=前台行为 | 职责边界（GE-5）…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U248",
+      "snippet": "### [业务] 待业务方确认（不阻塞，收集即可）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U249",
+      "snippet": "- 角标文案物料与人群包ID 的映射关系（原稿将其列为大商超侧未完成事项；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U250",
+      "snippet": "会议明确由大商超任茜负责运营物料）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U251",
+      "snippet": "- 具体上线哪些人群包ID（运营物料，业务方/运营确定）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U252",
+      "snippet": "- 汪贝租户开通时间（走每周二评审白名单流程）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U253",
+      "snippet": "### [研发] 待研发确认（不阻塞）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U254",
+      "snippet": "- 列表接口缓存结构与出参扩展的兼容方案 + 工作量（→ §6-1，排期主因）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U255",
+      "snippet": "- 新字段是否需同步新架构只读侧（→ §6-2）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U256",
+      "snippet": "- 排期：大促封版约束下 10/29 开工是否可行，还是开门红后发版（10/27 版本可能上不了）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U257",
+      "snippet": "### 🏗️ [架构] 待确认系统归属",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U258",
+      "snippet": "- 无待确认项。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U259",
+      "snippet": "三个功能点归属已定：§3.1/§3.2 落 jd-sep 老架构；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U260",
+      "snippet": "§3.3 新老两链路现状保持（均已有拦截）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U261",
+      "snippet": "唯一涉及新架构的是 §6-2 只读侧同步问题，属研发讨论非架构决策。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U262",
+      "snippet": "### ⚠️ 隐式关联提醒（系统自动生成，仅供参考）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U263",
+      "snippet": "- 涉及活动商品/兑换 → **伊藤自查**：伊藤有独立库存预占/归还/同步链路+父子店库存为 0 特殊处理。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U264",
+      "snippet": "本次改动=列表接口出参新增配置字段，不碰库存预占/扣减/归还链路，伊藤库存链路无影响；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U265",
+      "snippet": "伊藤商品若配置人群包限制，走同一套字段下发与兑换拦截，无特殊性。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U266",
+      "snippet": "**已自查不影响伊藤**。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U267",
+      "snippet": "- 涉库存/活动商品/兑换的需求需自查「影响伊藤吗」→ 已自查（上一条）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U268",
+      "snippet": "- 配置类需求 → 三层下放/历史空值兼容：已含（§3.2 P8/P9）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U269",
+      "snippet": "## 8. 溯源记录",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U270",
+      "snippet": "| 结论 | 来源 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U271",
+      "snippet": "| 需求场景/前台过滤/角标/兜底策略/排期 | [from:慧记会议2026-09-23]（大商超吴茂林 ↔ 积分中台崔兆明…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U272",
+      "snippet": "| 前台样式/后台配置/CMS/埋点暂无/人群包ID上限原口径 | [from:大商超PRD原稿]《汪贝加价购：人群定投和身份…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U273",
+      "snippet": "| 人群包限制配置+兑换拦截后端全量存在（两代架构）、异常 fail-closed、全局开关 | [from:代码取证 GE-…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U274",
+      "snippet": "| 租户开通=运营后台商户订单配置（配置档） | [from:代码取证 GE-2] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U275",
+      "snippet": "| shop 前端配置界面已存在/「建议 5 个」提示语/硬校验 ≤10 矛盾点 | [from:代码取证 GE-3] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U276",
+      "snippet": "| C 端列表/详情出参无人群包字段（唯一实质开发点） | [from:代码取证 GE-4]（40+ 字段全清单核对+会议周强…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U277",
+      "snippet": "| 前台过滤/角标/命中调用/CMS=大商超侧工作 | [from:代码取证 GE-5] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U278",
+      "snippet": "| 经海路调用形态（多群组批量判、任一命中即真）/异常返回空→拦截 | [from:代码取证 补充取证] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U279",
+      "snippet": "| 知识库文件 | prd-draft-template / prd-domain-blocks / requirement-…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U280",
+      "snippet": "> 代码级锚点（类名/file:line）不进本正文（术语硬闸约束），完整证据链在 `process/gap-evidence…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U281",
+      "snippet": "## 9. 知识库变更提议（待PM确认）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U282",
+      "snippet": "- 本阶段为流程产物，**不写入知识库**（核心原则 13）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U283",
+      "snippet": "终版确认后由 /harvest 采集，候选沉淀点：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U284",
+      "snippet": "- **「人群包兑换限制」业务规则入库**：现状是错误码库有码无规则——「人群包限制兑换」错误码存在，但业务规则库无对应规则行。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U285",
+      "snippet": "建议补充该规则（配置项/值域/拦截策略/异常 fail-closed 语义/全局开关），终版后随 harvest 入库。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U286",
+      "snippet": "- 「C 端查询接口与兑换拦截两道防线」模式（展示过滤与提交拦截互为兜底、fail 方向一致）作为展示聚合类需求的域因子候选。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U287",
+      "snippet": "## 10. 涉及前端范围",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U288",
+      "snippet": "- **积分商城侧**（本次实际涉及）：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U289",
+      "snippet": "- **商家后台（shop 端）**：活动商品管理页的人群包限制配置区块——**已存在界面，本次无前端改动**（租户开通后自然…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U290",
+      "snippet": "- **运营后台（man 端）**：商户订单配置——**已存在界面，本次无前端改动**（仅新增一条租户配置数据）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U291",
+      "snippet": "- **C 端改动全在大商超侧**（feed 组件过滤/角标渲染），不在积分商城前端范围，积分商城 C 端接口出参变更对最终用…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U292",
+      "snippet": "- **端**：APP ✅（大商超 feed 组件承载，积分商城侧无端区分——接口对端透明）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U293",
+      "snippet": "PC/M/小程序/鸿蒙：积分商城侧不涉及（同上，接口层无端逻辑）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U294",
+      "snippet": "- **模式/适配**：积分商城侧无界面变更，不涉及标准/极简/长辈模式与暗黑/折叠屏等适配；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U295",
+      "snippet": "大商超侧适配由大商超自理。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U296",
+      "snippet": "## 11. 迭代状态",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U297",
+      "snippet": "- **质量层级判定**：L1（有唯一要改底层点——C 端出参+缓存结构，方案边界与口径已由代码取证定清；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U298",
+      "snippet": "其余两功能点为复用/配置/现状确认）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U299",
+      "snippet": "- **L0 检查**：待 Reviewer。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U300",
+      "snippet": "- **L1 检查**：待 Reviewer。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U301",
+      "snippet": "- **L2 检查**：待 Reviewer。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U302",
+      "snippet": "- **L1 缺口（降级处理）**：待 Reviewer。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U303",
+      "snippet": "- **L2 缺口**：待 Reviewer。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U304",
+      "snippet": "- **Writer-Reviewer 轮次**：1（本版为 v1，待 Reviewer 审）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U305",
+      "snippet": "- **PM 纠错轮次**：0（本阶段未触发；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U306",
+      "snippet": "上游会议已收敛关键口径）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U307",
+      "snippet": "- **是否可进入 Phase 3（deliver）**：待 Reviewer 判定。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U308",
+      "snippet": "纯后端接口变更、积分商城侧无页面改动，prototype 预计豁免（待 deliver 前确认）。",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 
 | 方法 | 一期作用 | 本库对应资产 |
 |---|---|---|
-| Schema 自动校验 | 保证格式和治理字段合规 | `hooks/validate-prd-source-coverage.sh`（Claim Ledger 硬拦） |
+| Schema 自动校验 | 保证格式和治理字段合规 | `hooks/validate-prd-source-coverage.sh`（仅旧正文 Ledger 专项校验，非现行正文门禁） |
 | 证据反查 | 拦截幻觉和过度推断 | `source-registry.yaml` 权威分级 + 稳定ID反查 `code_anchor` 到 `~/jd-repos` |
 | 抽样人工质检 | 快速判断输出可信度和入库可用性 | `/harvest` PM 确认环节（写入前逐条确认） |
 | 小金标对比 | 评关键召回和 baseline | `docs/training/eval-gap-questions/`（anchor 0.595→0.96） |
@@ -27,7 +27,7 @@
 - **优先级**：维持。已闭环。
 
 ### 3. 证据反查法 — 已落地
-- **已有**：Claim Ledger `source` 列必填 + `validate-prd-source-coverage.sh` 机器拦截（缺 source/假来源/引用不存在稳定ID 都不放行）；`source-registry.yaml` 四级权威分级（代码验证 > TRD代码验证 > TRD业务描述 > AI推断）。
+- **已有**：现行 `process/` 查找记录、逐字摘录与决策记录 + `source-registry.yaml` 四级权威分级（代码验证 > TRD代码验证 > TRD业务描述 > AI推断）。旧 `validate-prd-source-coverage.sh` 仅用于显式复核旧正文 Ledger，不再作为现行正文门禁。
 - **L0 支撑**：`knowledge/_index/cards.json` 规则卡带 `code_anchor` + `path/line/end_line`，可机器反查到源码；`bash hooks/query-cards.sh --anchor <symbol>` 反查规则。
 - **优先级**：维持。这是入库前强制步骤，已成闸门。
 
@@ -54,8 +54,8 @@
 - **优先级**：低。样本少时结论易偶然（PDF 原文局限），适合后期证明系统价值时再做。
 
 ### 9. 规则/Schema 自动校验法 — 已落地
-- **已有**：`hooks/validate-prd-source-coverage.sh`（Claim Ledger + source 真实性）；`hooks/check-freshness.sh`（TTL 过期检查）；`product-prd-framework/_meta/index.yaml` 登记了校验层。
-- **索引校验**：`hooks/build-card-index.sh` 构建时**校验 README 登记与正文双向零漂移**（漂移即告警）；`hooks/check-anchor-drift.sh` 独立复查；`hooks/verify-all.sh` 21 项全量回归一次跑齐。
+- **已有**：现行 `process/` 证据契约与独立 reviewer；`hooks/check-freshness.sh`（TTL 过期检查）；`product-prd-framework/_meta/index.yaml` 登记校验层及旧 Ledger 专项校验的边界。
+- **索引校验**：`hooks/build-card-index.sh` 构建时**校验 README 登记与正文双向零漂移**（漂移即告警）；`hooks/check-anchor-drift.sh` 独立复查；`hooks/verify-all.sh` 19 项全量回归一次跑齐，索引只在隔离副本构建并比较。
 - **优先级**：维持。这是每次知识变更后的必跑闸门（自动校验可作 CI）。
 
 ### 10. 运行期反馈法 — 部分落地

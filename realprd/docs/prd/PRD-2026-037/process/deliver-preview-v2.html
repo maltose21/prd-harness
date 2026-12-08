@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>订单引导条×超市卡权益 PRD</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{color-scheme:light}*{box-sizing:border-box}body{margin:40px auto;padding:0 32px;max-width:1180px;background:#fff;color:#20262d;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}h1{font-size:30px;line-height:1.4;margin:0 0 12px}h2{font-size:23px;margin:36px 0 16px;padding-bottom:8px;border-bottom:2px solid #00bb80}h3{font-size:19px;margin:28px 0 12px}p{margin:12px 0}table{display:table;width:100%;border-collapse:collapse;table-layout:fixed;margin:16px 0 24px;font-size:15px}th,td{border:1px solid #dfe6e3;padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eff8f3;font-weight:600}a{color:#087d57;text-decoration:underline;overflow-wrap:anywhere}strong{font-weight:650}img{display:block;max-width:100%;height:auto;margin:16px auto;border:1px solid #e7ece9;border-radius:6px}code{padding:2px 4px;border-radius:3px;background:#f2f5f4;font-size:.95em}ul{padding-left:24px}@media(max-width:720px){body{margin:24px auto;padding:0 16px;font-size:15px}h1{font-size:25px}table{font-size:13px}th,td{padding:8px}}@media print{body{max-width:none;margin:0;padding:0;font-size:11pt}h1{font-size:22pt}h2,h3{break-after:avoid}tr{break-inside:avoid}table{font-size:10pt}a{color:#20262d}}
+  </style>
+</head>
+<body>
+<h1 id="订单引导条超市卡权益">订单引导条×超市卡权益</h1>
+<p>PRD-2026-037 · 卡中台 · 评审用交付版 · 文字快照：2026-10-30 ·
+图像补读及修订：2026-11-04</p>
+<h2 id="1-背景与本期改动">1. 背景与本期改动</h2>
+<p>将订单引导条的超市卡引导，从单纯余额提示或普通充赠，扩展为按优先级选择资产提醒、专属充值和拉新权益。卡中台完成有余额推荐、无余额推荐和权益结果下发；订单/挽单使用同一订单的一条推荐结果。</p>
+<p>只细化<strong>全局已选中的超市卡</strong>，不改变品牌卡、其他品类卡的选取和排序，也不改结算、商详、购物车策略。不负责充值履约、资产扣减、退款或抽奖发奖；抽免单、超市卡消费挑战赛另拆需求。</p>
+<h2 id="2-场景与图示">2. 场景与图示</h2>
+<h3 id="21-原始场景的承接范围">2.1 原始场景的承接范围</h3>
+<table>
+<thead>
+<tr>
+<th>原始场景</th>
+<th>本期承接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单店铺，品牌卡被选中</td>
+<td>不进入超市卡细化，保留品牌卡结果。</td>
+</tr>
+<tr>
+<td>单店铺，单张或多张品类卡中已选超市卡</td>
+<td>按完整有效资产进入第3.1或3.2节；不重新选择品类卡。</td>
+</tr>
+<tr>
+<td>多店铺，商品属于一个或多个事业部，已选超市卡</td>
+<td>同样进入第3.1或3.2节；原表的无余额、单张有余额、多张有余额均在此承接，不另做一套权益策略。</td>
+</tr>
+<tr>
+<td>多店铺选中其他卡，或没有选中结果</td>
+<td>不执行本期细化；不借本期重新比较事业部或其他卡。</td>
+</tr>
+<tr>
+<td>单店铺，两卡都无余额且同时有品牌卡和品类卡</td>
+<td>原表该行却被合并在“超市卡有余额”说明内，文字相互矛盾。该行需核定；不能按合并格把真实无余额当有余额。本期资产分组仍按第3节共用规则，外层选卡差异保留待核。</td>
+</tr>
+</tbody>
+</table>
+<p>以上仅说明本期如何承接原场景，不改原有全局选卡排序。逐项对账见<a
+href="../process/brd-scene-coverage-v2.md">场景覆盖核对</a>。</p>
+<h3 id="22-权益示例">2.2 权益示例</h3>
+<p>以下保留原BRD的七种权益图例。限时充和存钱罐分别供有、无余额两组复用，不重复贴图；具体条件、文案和处理只在第3节定义。图中商品、价格、金额、待付款和倒计时均为示意，不形成新增准入条件或订单状态限制。</p>
+<p><strong>临期赠金｜有余额P0</strong>：示例20.02元，“去使用”。</p>
+<p><img
+src="../materials/images-2026-11-04/nixYMOSb7G4QuPVbW5Yx/original.png"
+alt="临期赠金原图" /></p>
+<p><strong>限时充｜有余额P1、无余额P0</strong>：示例充5000赠200，“去充值”。</p>
+<p><img
+src="../materials/images-2026-11-04/zSqJEhdMEujhbHIjmCnd/original.png"
+alt="限时充原图" /></p>
+<p><strong>新到账｜有余额P2</strong>：示例20.26元，“去使用”。</p>
+<p><img
+src="../materials/images-2026-11-04/rdlDgoLjBxg3J4sbhoQa/original.png"
+alt="新到账原图" /></p>
+<p><strong>存钱罐｜有余额P3、无余额P1</strong>：示例3%，“去充值”。</p>
+<p><img
+src="../materials/images-2026-11-04/t7b0PH0XlRfjVB9VBTrx/original.png"
+alt="存钱罐原图" /></p>
+<p><strong>余额待使用｜有余额P4</strong>：示例20.26元，“去使用”。</p>
+<p><img
+src="../materials/images-2026-11-04/gEuetzVshSWKHgEWkRFx/original.png"
+alt="余额待使用原图" /></p>
+<p><strong>拉新抽奖｜无余额P2</strong>：示例“至高50元”，“去抽奖”。</p>
+<p><img
+src="../materials/images-2026-11-04/9EuXp4UhZJaQAMKU3zNX/original.png"
+alt="拉新抽奖原图" /></p>
+<p><strong>普通充赠｜无余额P3</strong>：原图示例“充500送20”，“去充值”。图中的“送”不改写正文“赠”；按钮身份见下表。</p>
+<p><img
+src="../materials/images-2026-11-04/zO1RIj7TpfJ8qZ77QJgI/original.png"
+alt="普通充赠原图" /></p>
+<table>
+<thead>
+<tr>
+<th>图文差异</th>
+<th>本期处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>限时充和普通充赠图中两个金额都标红</td>
+<td>不能直接照图实施；仍按正文一处且只有一个金额标红的要求校正。</td>
+</tr>
+<tr>
+<td>限时充图未画限量说明</td>
+<td>原文另有该要求，图上省略不等于本期可以省略。</td>
+</tr>
+<tr>
+<td>普通充赠图有“去充值”，新策略文字按钮为空</td>
+<td>作为已有图示候选保留，结合整体BRD历史“去充值”说明核定；不自动转成新策略已确认按钮。</td>
+</tr>
+<tr>
+<td>原图绿色卡标识、整条浅粉色底，与文字“超市卡背景色00BB80”的对象不够明确</td>
+<td>色值承载对象与点位共同核定，不擅自把整条底色定为绿或粉。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-点位说明与其他参考">2.3 点位说明与其他参考</h3>
+<p><img
+src="../materials/images-2026-11-04/deHrbGFJj6nrtxfFSgJJ/original.png"
+alt="订单引导条点位规范原图" /></p>
+<p>该图的订单关联边界在第3节共用规则落实，不另设计订单页面。</p>
+<p>整体BRD的历史背景、品牌卡充值／用卡动线、历史点位实例保留在<a
+href="../process/brd-image-atlas-v2.md">完整原图册</a>，共11张不同原图；这些参考不扩成本期其他卡功能或收益承诺。</p>
+<p>原文还附订单引导条、Cross两份原型，原始引用链接见<a
+href="../process/brd-image-atlas-v2.html#4-当前文档内嵌原型引用">原图册的原型引用</a>。本轮恢复引用，未验证全部原型页面；不把链接存在视为承接已验证。</p>
+<h2 id="3-功能需求">3. 功能需求</h2>
+<h3 id="共用规则">共用规则</h3>
+<p>订单/挽单为当前订单查询当前用户的超市卡权益，取得文案、金额、动作和入口，用于订单引导条。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>处理与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前订单商品适用超市卡，且全局已选超市卡</td>
+<td>进入本期推荐；任一条件不成立，不执行本期细化，不重新选其他卡。订单引导条只支持与当前主商品订单强关联的需求，不承接引流、唤端或无强订单关联的用途。</td>
+</tr>
+<tr>
+<td>已取得完整有效余额</td>
+<td>有效本金与全部有效赠金合计大于0，进入有余额分组；完整确认合计为0，进入无余额分组。包含充值和营销赠金，不用面额或可退金额代替本金余额。</td>
+</tr>
+<tr>
+<td>同时满足多条策略</td>
+<td>在所属分组从P0开始，首个有效命中即停止，一订单只选一种权益。多任务、多活动、多档位由供给方提供本场景唯一结果；不默认取列表首条或随机取一条。</td>
+</tr>
+<tr>
+<td>本级明确不符合或无资格</td>
+<td>继续下一优先级；全部明确未命中时，返回正常无权益，不造默认赠金。</td>
+</tr>
+<tr>
+<td>余额或当前级、更高级所必需的信息失败、未知、不完整，或已选权益信息不一致</td>
+<td>返回可识别的错误，当前订单不露出本期权益引导；不把异常当作0、无活动或无资格，不以低优先级或旧引导掩盖失败。其他订单的完整结果不受影响。</td>
+</tr>
+</tbody>
+</table>
+<p>有余额不一定“去使用”，无余额不一定“去充值”，动作跟随所选权益。<strong>没有普通充值活动，不等于没有专属权益</strong>；当前版本是否能到达专属判断仍需核对。</p>
+<p>以下两项共用权益，在两个分组中复用规则，但优先级不同。</p>
+<table>
+<thead>
+<tr>
+<th>共用权益</th>
+<th>适用条件</th>
+<th>文案与动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>限时充</td>
+<td>用户触发限时充任务，且取得唯一、当前真实可享的任务结果。充值金额、赠金、时限、限量说明及入口属于同一任务、同一档位。</td>
+<td>恭喜您获得充X赠Y限时加磅优惠；<strong>去充值</strong>，另带同任务的限量说明。</td>
+</tr>
+<tr>
+<td>存钱罐</td>
+<td>超市卡充值高价值用户，<strong>或</strong>小金库历史最高持仓金额分段≥1000元；同时确实可享3%充值赠金。当前持仓、验资或标签命中不能独证历史峰值或可享资格。</td>
+<td>超市存钱罐充值享3%赠金比例；<strong>去充值</strong>。不按充值金额×3%自行生成赠金。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-有余额权益推荐">3.1 有余额权益推荐</h3>
+<p>卡中台为有有效余额的当前订单，按下表选择权益。资产金额来自礼品卡、红包的完整有效资产或实际收入记录。</p>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>命中条件</th>
+<th>文案与动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>48小时内即将过期的赠金，金额≥1元。</td>
+<td>您有X元超市卡赠金即将到期；<strong>去使用</strong>。</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>满足共用“限时充”条件。</td>
+<td>按共用限时充文案、动作及限量说明下发。</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>72小时内新到账的本金或赠金，金额≥1元且还未使用。</td>
+<td>您有X元超市卡新到账；<strong>去使用</strong>。</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>满足共用“存钱罐”条件。</td>
+<td>按共用存钱罐文案与动作下发。</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>账户有有效超市卡余额。</td>
+<td>您有X元超市卡余额待使用；<strong>去使用</strong>。X为完整有效本金与赠金余额，不另设1元门槛。</td>
+</tr>
+</tbody>
+</table>
+<p>临期提醒不能用本金最近到期信息代替赠金窗口；新到账提醒不能仅凭激活时间、更新时间、面额或当前剩余余额证明到账及未使用。时间窗边界、单笔或合计门槛、未使用口径尚待业务核定，不在本稿写死。</p>
+<h3 id="32-无余额权益推荐">3.2 无余额权益推荐</h3>
+<p>卡中台只对已完整确认无余额的当前订单，按下表选择权益。</p>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>命中条件</th>
+<th>文案与动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>满足共用“限时充”条件。</td>
+<td>按共用限时充文案、动作及限量说明下发。</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>满足共用“存钱罐”条件。</td>
+<td>按共用存钱罐文案与动作下发。</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>商超L1，<strong>且</strong>历史未充值超市卡；同时有真实可享的抽奖资格和“至高50元”依据。历史未知不等于未充值。</td>
+<td>碰好运！点击抽至高50元超市卡；<strong>去抽奖</strong>。50元是上限，不是保证中奖金额。</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>取得当前订单适用、有效且唯一的普通充赠活动和展示档。</td>
+<td>充X赠Y，先充再买更优惠。X/Y取同活动同档，不拼接；原需求按钮空白，动作文案尚待核定。</td>
+</tr>
+</tbody>
+</table>
+<p>普通充值的展示档、并列结果及零赠金是否构成可推荐权益是方案开放项。明确无资格按共用未命中规则处理；资格未知或失败，即使仍有正数赠金，也不能作成功。尚未核定的零赠金语义不能当作已定上线规则。</p>
+<h3 id="33-权益结果下发">3.3 权益结果下发</h3>
+<p>卡中台将选中权益完整交给订单/挽单，不让下游按余额猜动作或拼接不同权益。</p>
+<table>
+<thead>
+<tr>
+<th>下发内容</th>
+<th>业务要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前订单、选中卡和权益类型</td>
+<td>保持同一订单对应关系，一订单一条权益；不改变订单列表自身分页。</td>
+</tr>
+<tr>
+<td>超市卡图标</td>
+<td>由卡中台下发与当前订单、选中超市卡和权益一致的图标；缺失或错配按共用错误规则处理，不扩展其他卡种图标设计。</td>
+</tr>
+<tr>
+<td>相关金额和有效条件</td>
+<td>资产X取对应分支的有效金额；充赠X/Y取同一任务或活动的同一档位；3%及抽奖上限取真实权益依据。金额格式仍待核定，不擅自放大或取整金额。</td>
+</tr>
+<tr>
+<td>文案、按钮和入口</td>
+<td>使用第3.1、3.2节及共用权益定义中的对应内容；入口准确承接该权益的使用、充值或抽奖。普通按钮未定前，不把暂拟文案当成已确认规则。</td>
+</tr>
+<tr>
+<td>背景、标红、限量说明</td>
+<td>保留“超市卡背景色<code>00BB80</code>”要求，色值承载对象与点位核定，不自行定为整条绿或粉。一条文案最多一处标红，充X赠Y不能两个金额同时标红；限时充带同任务限量说明。原图双金额红和未绘限量不推翻文字要求，具体标红内容与承载共同核对。</td>
+</tr>
+<tr>
+<td>既有资产信息</td>
+<td>不因只推荐一条权益，裁掉既有查询应提供的完整余额和分类明细。</td>
+</tr>
+</tbody>
+</table>
+<p>原文提供的<a
+href="https://pro.m.jd.com/mall/active/3KehY4eAj3D1iLzFB7p5pb68qXkT/index.html?babelChannel=ttt266&amp;forceCurrentView=1&amp;hideAnchorBottomTab=1&amp;showhead=no">统一跳转入口</a>仅是入口线索，不证明限时充、存钱罐和抽奖均已准确承接。</p>
+<p>推荐反映推荐当时的资产和可享权益，不预占或锁定资格；点击时可能已经过期、耗尽或资格变化，由实际承接按当时情况校验。成功、正常无权益及错误的订单影响遵循共用规则。</p>
+<h2 id="4-可行性结论">4. 可行性结论</h2>
+<p><strong>有条件可行，尚不能直接承诺上线。</strong>已有本金、赠金、流水、到期查询及普通活动、标签查询基础，可供本期复用；本期要扩展九条权益决策及完整下发。基础能力存在，不等于本期窗口、未使用证明、专属资格和订单入口已经接通。</p>
+<p>主要风险是资产提醒算错、标签被误当资格、普通活动门槛挡住专属权益，以及文案正确但动作入口错配。需要先闭合下表的供给、口径和承载，再决定全量生效；尚未取得可支持订单量、结果等待时间或增量收益的实测，工期也未确认。</p>
+<h2 id="5-已取得与未取得的数据">5. 已取得与未取得的数据</h2>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>已取得什么／还缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已取得原始材料</td>
+<td>2026-10-30主需求、整体BRD文字快照，2026-11-04补充取得的11张原图，以及已评订单推卡、超市卡切卡中台、小金库接入等业务材料。它们是业务依据，不是生产数据。</td>
+</tr>
+<tr>
+<td>已取得本地能力证据</td>
+<td>本地能力核查材料中的本金、赠金、流水、到期、活动及标签基础；可识别部分失败、资格未知和场景差异等风险。这些证据不代表当前线上情况。</td>
+</tr>
+<tr>
+<td>未取得本期生产数据</td>
+<td>完整资产及窗口样例、实际收入与未使用证明、任务和人群覆盖、历史峰值分段、真实3%／抽奖资格、唯一活动与档位结果。</td>
+</tr>
+<tr>
+<td>未取得共同验证与效果证据</td>
+<td>各动作准确入口、订单点位承载、可支持的订单量、结果等待时间、数据覆盖率，以及超市卡增量收益或效果实测。整体购物卡历史测算不作本期收益依据。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-直接依赖与方案开放项">6. 直接依赖与方案开放项</h2>
+<p>以下均未闭合；不阻止形成评审文档，但影响实际接入和上线。</p>
+<table>
+<thead>
+<tr>
+<th>确认对象</th>
+<th>需要提供或核定</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>礼品卡、红包及卡中台研发；本方产品核定业务口径</td>
+<td>完整有效本赠、48小时赠金、72小时实际收入及未使用证明、批量完整性；时间边界、单笔或合计及未使用口径。</td>
+<td>有无余额分组、临期、新到账和余额提醒。</td>
+</tr>
+<tr>
+<td>激励／商超权益团队</td>
+<td>唯一可享限时任务，同档充赠、时限、限量、入口及多任务结果。</td>
+<td>两组限时充。</td>
+</tr>
+<tr>
+<td>商超人群、小金库／财富及存钱罐权益供给方</td>
+<td>高价值、历史峰值分段及缺值含义，真实3%资格和入口。</td>
+<td>两组存钱罐。</td>
+</tr>
+<tr>
+<td>商超人群及抽奖权益供给方</td>
+<td>L1且历史未充、更新及未知含义、抽奖资格、至高50元依据和入口。</td>
+<td>无余额拉新抽奖。</td>
+</tr>
+<tr>
+<td>激励／商超权益团队及本方产品</td>
+<td>唯一普通活动与展示档、并列和全空结果；零赠金可推荐性、普通按钮及金额格式。</td>
+<td>无余额普通充赠与完整下发；不把待定档位或按钮升格为确定规则。</td>
+</tr>
+<tr>
+<td>全局推卡相关研发；本方产品及原文负责人核定冲突</td>
+<td>原文、已评方案与当前版本对账；无普通活动时专属权益是否能到达；第2.1节单店两卡无余额却继承有余额说明的源表冲突。</td>
+<td>本期入口及九策略有效执行；资产仍按实际完整余额分组，不擅自改原表归组或其他卡排序。</td>
+</tr>
+<tr>
+<td>订单／挽单、点位团队及对应承接方</td>
+<td>订单强关联准入；文案、金额、超市卡图标、三种动作及入口；色值对象、标红与限量说明承载，普通图按钮候选身份；历史顶部通栏整合。历史通栏正文目前无权限，需所有者授权后核定，不能默认迁移、共存或去重。</td>
+<td>用户真正看到并进入所选权益，不以原图示例代替规范及实际承载确认。</td>
+</tr>
+<tr>
+<td>卡中台及相关接入研发</td>
+<td>多笔订单查询时的结果是否齐全、可支持的订单量和等待时间，既有处理对新规则的影响。</td>
+<td>判断是否具备全量生效条件，不擅自承诺处理能力。</td>
+</tr>
+</tbody>
+</table>
+<p>详细材料、能力证据及依赖分析见<a
+href="../process/可行性与数据依赖分析.md">可行性与数据依赖分析</a>；本稿保留业务结论，不展开其他团队内部方案。</p>
+</body>
+</html>

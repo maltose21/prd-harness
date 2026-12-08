@@ -1,0 +1,11 @@
+{
+  "status": "handoff_prepared",
+  "schema": "prd-process-analyzer/handoff-check/v1",
+  "mode": "handoff",
+  "feedback_sha256": "1d33ea30ba0b1187f683e1c523ce31e170ab27382111e3bc1d99e087e9bdae6f",
+  "handoff_sha256": {
+    "knowledge-confirmation.md": "d4d3fe54268ee0a53c527ea789d995a6a69ff6ecaa5629f65426927a25e62c19",
+    "apply-feedback-prompt.md": "6d74712cc5922cc997840ba05510b3873cb4bb7dfe02dd8a3735c5af18999162"
+  },
+  "limits": "仅生成待审材料；不是授权、应用记录或过程报告收尾"
+}

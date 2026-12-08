@@ -2,8 +2,8 @@
 
 > 落盘路径：`docs/prd/{prd_id}/process/source-lookup-record.md`
 > 产出时机：知识接地（knowledge-loader 之后）、Writer 写正文之前。**本文件缺失或第 1 部分无数据行，hook 会硬拦 `draft/v{N}.md` 与 `deliver/final.md` 的写入。**
-> 这是过程留痕，**与 PRD 一起交，但不塞进 PRD 正文**。只有第 3 部分的内容进 PRD 待确认项（并在 `Claim Ledger` 标 `confidence=to_confirm` / `human_confirm_required=true`）。
-> 与 `Claim Ledger` 的分工：Ledger 记**每条结论的来源与置信**（写完之后，按结论组织）；本清单记**要定哪些口径、在哪查过、查到没有**（动笔之前，按口径组织）。查了没查到的口径不会出现在 Ledger 里，只会出现在这里——这正是它存在的理由。
+> 这是过程留痕，**与 PRD 一起交，但不塞进 PRD 正文**。第 3 部分的真实开放项按现行模板进入正文，完整依据和确认状态留在 `process/`；项目采用 Claim Ledger 时也在过程记录中标注 `confidence=to_confirm` / `human_confirm_required=true`。
+> 与 Claim Ledger 的分工：本清单记**要定哪些口径、在哪查过、查到没有**（动笔之前，按口径组织）；项目需要 Ledger 时，在 `process/` 另记**每条结论的来源与置信**。查不到的口径留在本清单和决策记录，不要求塞进正文 Ledger。
 
 - prd_id：{prd_id}
 - 填写人/轮次：{Writer 或主流程} / 第 {N} 轮
@@ -81,7 +81,7 @@
 | {例：并存期展示收敛} | {例：按 MG-MIGRATE 三件套默认收敛到新币} | {例：BRD 作者} | 否 |
 
 要点：
-- 每一行都要在 PRD 的 `Claim Ledger` 里有对应 claim，标 `confidence=to_confirm` 或 `human_confirm_required=true`；**PRD 待确认项只能来自 Ledger**，所以这步不做，风险就暴露不出去。
+- 每一行都要在 `process/` 的来源与决策记录中有落点；项目采用 Claim Ledger 时标 `confidence=to_confirm` 或 `human_confirm_required=true`。正文只写真实开放项，不强制设置 Ledger 或 `claim_id`。
 - 「本期怎么定」必须是可执行的暂定规则；不许写「待讨论」了事。
 - 本部分**有行数不是坏事，那是风险暴露量**；为零才要怀疑清单是补出来的、不是查出来的。
 - loader 标 BLOCKED 的范围（源码未到）必须在这里列出，不得在正文写成已确认事实。

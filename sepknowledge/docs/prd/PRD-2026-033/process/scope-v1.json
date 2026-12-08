@@ -1,0 +1,90 @@
+{
+  "prd_id": "PRD-2026-033",
+  "title": "洗衣兑换TOP5地址限制（生活服务包日常服务迭代子需求）",
+  "version": 1,
+  "date": "2026-11-23",
+  "owner_side": "积分商城（PLUS 生活服务包兑换链路）",
+  "scope_statement": "仅洗衣免费兑换订单的取件地址准入校验。PM 明确限定范围：只生成洗衣地址限制部分，参考家政地址。",
+  "items": [
+    {
+      "id": "R1",
+      "requirement": "洗衣免费兑换提单时，取件地址受 TOP5 常用地址约束",
+      "owner": "本方（积分商城）",
+      "ownership_basis": "BRD 原文标注为「PLUS-兑换环节」；兑换提单链路入口在积分商城兑换枢纽 [from:core responsibilities.md 系统归属表]",
+      "classification": "本方新增",
+      "authorization": "BRD §2.4-2）+ 主 PRD §三.2.（2）",
+      "pending_verification": "现状是否已有可直接复用的「是否常用地址」判定能力（家政已上线）——见 R2/R6"
+    },
+    {
+      "id": "R2",
+      "requirement": "常用地址的口径与数据提供方",
+      "owner": "待定（本方判定 or 洗衣侧提供）",
+      "ownership_basis": "BRD 原文「常用地址限制由洗衣提供」；评审 ASR 原话「把家政那个接口挪过去用就完全一样」——两处口径不一致",
+      "classification": "待定（阻塞 R1 实现形态）",
+      "authorization": "无（需 PM 定）",
+      "pending_verification": "已升为全流程唯一 [产品] 当场问题，见 extract/v1.md §三"
+    },
+    {
+      "id": "R3",
+      "requirement": "取件地址所在区域未覆盖京东洗衣时拦截并提示",
+      "owner": "本方拦截与提示；服务范围判定为外部依赖",
+      "ownership_basis": "BRD 原文「直接返回提示信息，告知该区域尚未覆盖京东洗衣」；服务覆盖范围数据非积分商城维护 [from:core product-scope.md 不做什么：不做商品采购、商品由供应商提供]",
+      "classification": "本方新增（拦截+提示） + 外部依赖（范围判定）",
+      "authorization": "BRD 异常情况第 1 条",
+      "pending_verification": "家政现有区域校验能力能否按业务区分覆盖范围"
+    },
+    {
+      "id": "R4",
+      "requirement": "无常用地址且已加白：允许新增任意地址，但须在服务范围内",
+      "owner": "本方",
+      "ownership_basis": "BRD 异常情况第 2 条",
+      "classification": "本方新增（分支判定） + 本方复用（现有地址新增与校验能力）",
+      "authorization": "BRD 异常情况第 2 条",
+      "pending_verification": "现有新增地址链路是否已含区域校验（家政已接入区域校验，见 gap-evidence-v1）"
+    },
+    {
+      "id": "R5",
+      "requirement": "无常用地址且未加白：按结算页提示形态拦截",
+      "owner": "本方",
+      "ownership_basis": "BRD 异常情况第 2 条「按照直接结算页提示类似」",
+      "classification": "本方新增（分支判定） + 本方复用（现有结算页拦截提示形态）",
+      "authorization": "BRD 异常情况第 2 条",
+      "pending_verification": "最终提示文案（产品可自决，不上抛）"
+    },
+    {
+      "id": "R6",
+      "requirement": "黑白名单按会籍 sku 逻辑处理，洗衣与家政共用一份名单",
+      "owner": "本方（名单消费方）",
+      "ownership_basis": "BRD 括注原文",
+      "classification": "本方复用（待核）",
+      "authorization": "BRD 异常情况第 2 条括注",
+      "pending_verification": "本地知识库未检索到「会籍 sku 黑白名单」的实现说明，需研发给现状口径；判定档见 gap-evidence-v1.md"
+    },
+    {
+      "id": "R7",
+      "requirement": "实际预约地址与兑换地址须在同一市内",
+      "owner": "外部（京东洗衣）",
+      "ownership_basis": "BRD 原文「洗衣侧做功能，目前已上线，暂未开启」",
+      "classification": "外部依赖",
+      "authorization": "不在本方范围；本方只需确认开启节奏与失败后果",
+      "pending_verification": "开启时间；开启后跨市预约的用户退路（[业务]，不阻塞）"
+    },
+    {
+      "id": "R8",
+      "requirement": "洗衣加价购订单不受地址限制",
+      "owner": "本方",
+      "ownership_basis": "BRD 原文加粗句",
+      "classification": "本方新增（生效范围排除条件）",
+      "authorization": "BRD 原文",
+      "pending_verification": "免费兑换 vs 加价购的唯一判定口径（代码事实，去查不问人）"
+    }
+  ],
+  "out_of_scope": [
+    "家政及其他权益现有地址规则的调整（PM 限定范围）",
+    "地址列表页/新增地址页自身的页面改造（复用现有页面）",
+    "洗衣侧同市校验的功能开发（已在洗衣侧上线）",
+    "家政验资的「近期未消费实物商品」维度——BRD 未提，按奥卡姆剃刀不扩范围",
+    "退款/退货物流（CN5 逆向辨别闸：不经积分商城，本需求亦不含逆向）"
+  ],
+  "yiteng_self_check": "本需求不改库存、不改活动商品配置，仅在洗衣免费兑换的提单前增加地址准入校验，且生效范围按业务/商品维度限定为洗衣免费兑换。伊藤商品（GIFT 类）为独立商品类型、走独立外部库存预占链路，不在本需求生效范围内 → 已自查不影响伊藤。前提：校验必须按业务维度生效，不得做成全局地址校验（否则会误伤伊藤等需收货地址的实物类兑换）——此前提已写入 draft 功能规则。"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "prd-process-analyzer/capture/v1",
+  "sources": [
+    {
+      "path": "source-snapshots/1-conv/conv.jsonl",
+      "origin": "/private/tmp/prd-eval-run/conv.jsonl",
+      "role": "main",
+      "from_line": 1,
+      "until_line": 836,
+      "sha256": "c6b9d78064a962d509c8f9a53a517ae5b8e721fd54ece1646a1ecb13b2907c0f"
+    }
+  ],
+  "spawn_events": [
+    {
+      "parent": "source-snapshots/1-conv/conv.jsonl",
+      "tool_id": "toolu_bdrk_01GnUNSJ5DGSKUpGXiZWYw8v",
+      "call_line": 98,
+      "result_line": 105,
+      "execution_failed": true,
+      "status": "failed_without_link"
+    },
+    {
+      "parent": "source-snapshots/1-conv/conv.jsonl",
+      "tool_id": "toolu_bdrk_01GM31Dv3PhwiurVv3yfymAL",
+      "call_line": 220,
+      "result_line": 221,
+      "status": "source_missing"
+    }
+  ],
+  "limits": "仅显式主会话范围和可关联原生子日志，未知后台记录不声称已覆盖"
+}

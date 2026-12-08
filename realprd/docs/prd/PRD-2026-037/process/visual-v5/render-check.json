@@ -1,0 +1,12 @@
+{
+  "images": 7,
+  "loaded": 7,
+  "width": 1200,
+  "height": 6402,
+  "tableOverflow": [
+    0,
+    0
+  ],
+  "method": "offline Chrome render of exact HTML and same-style key-section excerpts; not full-page visual approval",
+  "browser_mcp_local_preview": "blocked file scheme; no retry in automated browser"
+}

@@ -1,0 +1,36 @@
+prd_id: PRD-2026-039
+title: 超市卡默认活动支持科技红包奖品 — 卡中台
+created_date: '2026-11-13'
+updated_date: '2026-11-14'
+source_joyspace_page_id: cntsN3tsCZDpKf4E3i2Y
+source_joyspace_url: https://joyspace.jd.com/pages/cntsN3tsCZDpKf4E3i2Y
+source_version: 'V1.0 / 2026-11-12'
+stage: design
+status: readable_initial_draft_ready_formal_review_blocked
+scope: '用户2026-11-14明确只写卡中台，不含礼品卡；本方仅现有查询中的科技红包信息承接'
+planned_launch_window: '商超1201版本（BRD计划，不代表卡中台排期承诺）'
+extract_file: extract/v1.md
+answers_file: extract/answers.md
+feature_list_file: design/feature-list-v1.md
+readable_prd_file: draft/reading-v1.md
+word_file: draft/PRD-超市卡默认活动科技红包-卡中台-V0.1.docx
+html_file: draft/PRD-超市卡默认活动科技红包-卡中台-V0.1.html
+skill_execution_mode: 'Zero完整Read本地SKILL.md后执行适用步骤；未发生Skill工具埋点，不计正式Skill调用'
+blocking_product_questions: 0
+nonblocking_confirmations: 4
+independent_logic_review: report_available_original_quotes_checked
+independent_reality_review: blocked_connection_error
+independent_scope_filter: blocked_connection_error
+independent_feature_review: not_completed_no_usable_result
+independent_writer: not_completed
+independent_prd_review: not_completed
+quality_level: not_assigned
+formal_draft_gate: not_passed
+formal_delivery_approved: false
+human_review_status: scope_confirmed_prd_not_reviewed
+structural_checks: '9/9 passed; 不代表正式L0/L1通过'
+word_verification: '全文读回、XML、3表格、2处红字、1张内嵌原图及首页缩略图通过；未逐页渲染'
+html_verification: '静态生成检查完成；浏览器阻止file预览，未绕过'
+neat_freak: '本轮产物与状态对账已完成；未进行存量全仓整理'
+knowledge_write: false
+published: false

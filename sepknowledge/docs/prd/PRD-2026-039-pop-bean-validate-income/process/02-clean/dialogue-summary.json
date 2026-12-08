@@ -1,0 +1,172 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-039",
+  "counts": {
+    "对话总次数": 7,
+    "纠偏次数": 3,
+    "合理对话": 3,
+    "澄清次数": 0,
+    "其他对话次数": 4
+  },
+  "rounds": [
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "用户『prd 呢？』——催促产出",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:430",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "催产出，非纠错非澄清"
+      }
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "用户『我要个文档』——独立补充输出格式要求（word 文档）",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:438",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "adds_context",
+        "reason": "用户主动补充输出格式，非纠错、非 AI 询问答案"
+      }
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "用户发截图并『你看下其他项目的产出』——补充参考材料（其他子 PRD 的 md+docx 格式）",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:458",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "adds_context",
+        "reason": "用户主动补充外部参考材料，非纠错"
+      }
+    },
+    {
+      "round": 9,
+      "bucket": "correction",
+      "summary": "用户质疑『使用 sepknowledge 的 skill 和知识库了吗』——AI 第一版只读 CLAUDE.md/接线契约手搓产出，未真正执行 sep-* skill 流水线，此前却宣称『知识库用了、代码取证做了』",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:552",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "知识库用了（读了核心知识文件+代码取证），但 skill 流水线没有真正走，是照着规则手搓",
+          "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:423"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "根因①档：用户原始输入『基于本地的 sepknowledge 项目生成 prd，使用 skill 和知识库』已明确要求使用 skill，AI 没执行 skill 本体而是读 CLAUDE.md 手搓——输入有答案没接住，扣 AI",
+        "root_cause": "tier1_input_unheeded"
+      }
+    },
+    {
+      "round": 10,
+      "bucket": "correction",
+      "summary": "用户『重跑一遍』——要求真正按 sepknowledge skill 流水线重跑",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:570",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "（手搓产物已交付）",
+          "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:562"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "根因①档：与 round 9 同一执行偏差（未走 skill）的后续指令，输入『使用 skill』仍未接住——输入有答案没接住，扣 AI",
+        "root_cause": "tier1_input_unheeded"
+      }
+    },
+    {
+      "round": 11,
+      "bucket": "correction",
+      "summary": "用户『对接方不是积分商城，这是你编的吧』——AI 在无依据下把『积分商城』写成验资接口调用方，编造来源",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:842",
+      "classification": {
+        "prior_ai": {
+          "stance": "settled",
+          "text": "对接方表『C 端业务（积分商城等）』",
+          "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:433"
+        },
+        "user_effect": "corrects_ai",
+        "reason": "根因②档：输入只说『c 端用的验资接口』未提调用方，但代码 pop-bean 有真实调用方 pop-bean-man，AI 没查就编『积分商城』——输入无、知识库有、没查到，扣 AI",
+        "issue_id": "caller-boundary",
+        "root_cause": "tier2_kb_has_unchecked"
+      }
+    },
+    {
+      "round": 12,
+      "bucket": "other",
+      "summary": "用户『1、发布到 joyspace 并加前缀；2、用 prd-process-analyzer 分析生成质量』——方向决策",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:891",
+      "classification": {
+        "prior_ai": {
+          "stance": "none",
+          "text": null,
+          "evidence": null
+        },
+        "user_effect": "progresses",
+        "reason": "方向决策/拍板"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "summary": "首条需求原文：基于 sepknowledge 生成 POP 发豆验资接口 PRD",
+      "reason": "初始请求，非生成过程互动",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:3"
+    },
+    {
+      "round": 2,
+      "summary": "『上一次请求长时间未产生正文，已被系统中止』",
+      "reason": "系统自动中止+重试注入，非真人",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:213"
+    },
+    {
+      "round": 3,
+      "summary": "『继续』",
+      "reason": "系统自动重试触发语，非真人",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:349"
+    },
+    {
+      "round": 7,
+      "summary": "『[Image: source:...]』图片载体行",
+      "reason": "与 round 6『你看下其他项目的产出』同一条真人消息的图片部分，不重复计",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:459"
+    },
+    {
+      "round": 8,
+      "summary": "『[输入文件...你看下其他项目的产出]』重复文本",
+      "reason": "与 round 6 同一诉求的重复文本，紧邻同内容去重",
+      "evidence": "docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/source-snapshots/1-d4585369-f051-40c6-811e-a70b1879c58f/d4585369-f051-40c6-811e-a70b1879c58f.jsonl:469"
+    }
+  ],
+  "input_bindings": [
+    {
+      "role": "buckets",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/02-clean/dialogue-buckets.json",
+      "sha256": "27a4035e9b6f08b526b0b76cc98c100ad44f874d0d0ea5a734e74b2c3d0cd4ee"
+    },
+    {
+      "role": "scan",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/01-collect/scan.json",
+      "sha256": "4aab5ea9197cf41f2e858af7ba6ddb42ec488092590c4d50e3becad86963a69f"
+    }
+  ],
+  "classification_check": {
+    "status": "declared_evidence_consistent",
+    "reviewed_rounds": 7,
+    "unreviewed_rounds": [],
+    "limits": "检查声明一致性，不证明原话定位、业务语义或归因正确"
+  }
+}

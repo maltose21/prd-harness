@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "reason": "用户明确授权后，完整Markdown正文与HTML附件已上传，并经服务端读回核验创建人、目录、正文及附件。",
+  "url": "https://joyspace.jd.com/pages/YJ2yjzBV6rCcJRmuCktJ",
+  "upload_record": "joyspace-upload.json",
+  "remote_readback_verified": true,
+  "erp_verified_by_server": "cuizhaoming1",
+  "target_folder_id": "7WqARMTwC6dS2OjiaGiI",
+  "target_folder_name": "2026.11.02-2026.11.08",
+  "remote_actions_attempted": true,
+  "remote_writes_at_preflight": 0,
+  "target_declared_by_skill": "https://joyspace.jd.com/teams/Uoa2cgEPnZCzTiBuL0vzH/tM72FEZp27AngDhOOxnv",
+  "report": "process-report.md",
+  "html": "process-report.html",
+  "local_report_ready": true
+}

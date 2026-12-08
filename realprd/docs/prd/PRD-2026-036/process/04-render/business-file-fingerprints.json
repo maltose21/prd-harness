@@ -1,0 +1,28 @@
+{
+  "scope": "合并与渲染前后核对，不冒充更早全流程检查",
+  "before": {
+    "brd.md": "63c45d1a7bb8f57559f117d48c42644796887ee992b6c7031f0c1edff356d3a6",
+    "meta.yaml": "0f68b26f13bf5ea551d9be8246b3495bcc9b42036ac27b8164a266e11652cb7d",
+    "extract/v1.md": "136d1ba3e24be6d229392501b876a151c3a29671f6d82082458c37ca11f93079",
+    "extract/answers.md": "d697e4e81fee614f72c2aaa3865e817b48b3b483f570038ef404e14d9fec81ef",
+    "design/feature-list-v1.md": "10b3be87bba611872f48f5cd2c3734b3b35f889cadd0e229ee51212f67cdcf9b",
+    "draft/v1.md": "ad8132aae251306b3638374a3c3024f2860689a4b56428c8f369c40c08f2a8e7",
+    "draft/reading-v1.md": "a4f4d60575171f42027c95b8f8316fe2ed8f001066b35a91c841b55a041dfc7b",
+    "draft/review-log.md": "879804ca1a70b44293958eeb7489b35f104d4fd92244710f747c6829c0cb918c",
+    "process/full-run/status.json": "bcfb6bfc9710d940c7b48d7b9088e39e2485716a93f39640056cf7e30b631530",
+    "process/reading-regeneration-2026-10-29.md": "9b21233a8ba7ff2a9ebdbe065434afda30c15d9ab79a33bcf6667b49fd47054d"
+  },
+  "after": {
+    "brd.md": "63c45d1a7bb8f57559f117d48c42644796887ee992b6c7031f0c1edff356d3a6",
+    "meta.yaml": "0f68b26f13bf5ea551d9be8246b3495bcc9b42036ac27b8164a266e11652cb7d",
+    "extract/v1.md": "136d1ba3e24be6d229392501b876a151c3a29671f6d82082458c37ca11f93079",
+    "extract/answers.md": "d697e4e81fee614f72c2aaa3865e817b48b3b483f570038ef404e14d9fec81ef",
+    "design/feature-list-v1.md": "10b3be87bba611872f48f5cd2c3734b3b35f889cadd0e229ee51212f67cdcf9b",
+    "draft/v1.md": "ad8132aae251306b3638374a3c3024f2860689a4b56428c8f369c40c08f2a8e7",
+    "draft/reading-v1.md": "a4f4d60575171f42027c95b8f8316fe2ed8f001066b35a91c841b55a041dfc7b",
+    "draft/review-log.md": "879804ca1a70b44293958eeb7489b35f104d4fd92244710f747c6829c0cb918c",
+    "process/full-run/status.json": "bcfb6bfc9710d940c7b48d7b9088e39e2485716a93f39640056cf7e30b631530",
+    "process/reading-regeneration-2026-10-29.md": "9b21233a8ba7ff2a9ebdbe065434afda30c15d9ab79a33bcf6667b49fd47054d"
+  },
+  "unchanged_count": 10
+}

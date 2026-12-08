@@ -1,0 +1,114 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-011",
+  "pricing": "incremental",
+  "total_deduction": 16.0,
+  "per_kind": {
+    "should_not_ask": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "verbose_after_correction": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "structure_wrong": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J1",
+      "kind": "should_not_ask",
+      "label": "不该问(输入/知识库/代码足够仍问)",
+      "evidence": "A session L349 PM原话: 'c024不该问，和过期有关系吗？' — 过期相关提问与退款扣豆scope无关联,输入与知识库足够回答,L258/L341 已查知识库后仍问",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "J4",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "A session L182 PM原话: '看不太懂，你说的太多了，简明扼要的给我结果' (09-12);同类'scope收敛是什么意思？为啥会出现这些东西？'(09-21 05:48 L1182)",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "J5",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "D session L307 PM原话: '太他妈啰嗦了，我把无效的都删除了，prd 只要说明核心内容就够了' (09-22) — 09-12 已纠过一次篇幅(L182),交付版仍输出8章全骨架被PM手删到2章",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "J6",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "D session deliver/final.md v1 按 delivery_prd_template.md 骨架A输出8章;PM删除后只剩§1§2,process/log.md 记录'PM手动删掉了draft的大部分章节' — 交付结构不符PM实际期望",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [
+    {
+      "id": "J7",
+      "evidence": "A session L176 首轮8问含'扣豆按件还是按金额'(纯运营主观,知识库/代码无默认答案);L366 C025'退款件数填几'暴露真实缺口,PM当场认可"
+    },
+    {
+      "id": "J8",
+      "evidence": "D session L59 PM回答'1、字段都没变。2、其他类型不新增' — C015/C016 字段承载与枚举范围属跨系统契约,只有上游能定"
+    }
+  ],
+  "mapped_items": [
+    {
+      "id": "J2",
+      "kind": "missed_ask",
+      "mapped_to": "CP3",
+      "evidence": "A session: 群聊原文(马存超09-10 18:54)'真正退是聚宝盆退的,我们处理退款完成消息主要是内部记账和发送计费消息'在输入材料里,但 v1 L163 直接按'mq=扣豆主链'写方案,从未确认本系统角色边界;直到09-21 02:11 PM点破才纠"
+    },
+    {
+      "id": "J3a",
+      "kind": "wrong_decision",
+      "mapped_to": "CP3",
+      "evidence": "A session v1(09-12~13 起稿): '最后一次按件扣豆改造' 方向错误——v1 直接按'mq=扣豆主链'写方案(L163),把退款完成消息链路当成扣豆主链;PM 09-21 02:11 口述接口逻辑后推翻(interaction-analysis.md E3:'mq 只是处理计费')"
+    },
+    {
+      "id": "J3b",
+      "kind": "wrong_decision",
+      "mapped_to": "CP2",
+      "evidence": "A session v2(09-21 E4 轮): 规则理解反向——PM 09-21 05:48 四条纠错含'整体规则错了,就是要新增31识别''按 n 件推计费';v2 仍把规则写反(interaction-analysis.md E4:规则理解反+存量写法错,含 PM 结论从'忽略不推'演进到'按n推')"
+    },
+    {
+      "id": "J3c",
+      "kind": "wrong_decision",
+      "mapped_to": "CP3",
+      "evidence": "D session v3 交付版(09-22): 逆向流程把内部记账链当扣豆主链——PM 09-22 打回原话'逆向流程全错,mq只负责推计费,扣豆是退款来调的'(D session L307;interaction-analysis.md E5'最重的一笔':v3 交付版逆向流程还是把内部记账链写成扣豆主链)"
+    }
+  ]
+}

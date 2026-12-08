@@ -11,18 +11,19 @@ hook_read_stdin() {
   cat
 }
 
-hook_extract_file_path() {
+hook_extract_file_paths() {
   local payload="$1"
   local fallback="${2:-}"
   printf '%s' "$payload" | python3 -c '
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 fallback = sys.argv[1]
 raw = sys.stdin.read()
-path = ""
+paths = []
 try:
     data = json.loads(raw)
 except Exception:
@@ -31,16 +32,39 @@ if isinstance(data, dict):
     tool_input = data.get("tool_input")
     if not isinstance(tool_input, dict):
         tool_input = data.get("toolInput")
-    if isinstance(tool_input, dict):
-        path = tool_input.get("file_path") or tool_input.get("filePath") or tool_input.get("path") or ""
-    if not path:
+    input_data = tool_input if isinstance(tool_input, dict) else data
+    direct = input_data.get("file_path") or input_data.get("filePath") or input_data.get("path")
+    if isinstance(direct, str) and direct:
+        paths.append(direct)
+    if not paths and input_data is not data:
         for key in ("file_path", "filePath", "path"):
             value = data.get(key)
-            if isinstance(value, str):
-                path = value
+            if isinstance(value, str) and value:
+                paths.append(value)
                 break
-print(path or fallback)
+    for key in ("patch", "input", "command"):
+        value = input_data.get(key)
+        if isinstance(value, list):
+            value = "\n".join(str(item) for item in value)
+        if not isinstance(value, str):
+            continue
+        paths += re.findall(r"^\*\*\* (?:Add|Update|Delete) File: (.+)$", value, re.M)
+        paths += re.findall(r"^\*\*\* Move to: (.+)$", value, re.M)
+if not paths and fallback:
+    paths.append(fallback)
+for path in dict.fromkeys(paths):
+    print(path)
 ' "$fallback"
+}
+
+hook_extract_file_path() {
+  local payload="$1"
+  local fallback="${2:-}"
+  local path
+  while IFS= read -r path; do
+    printf '%s' "$path"
+    return 0
+  done < <(hook_extract_file_paths "$payload" "$fallback")
 }
 
 hook_resolve_file_path() {

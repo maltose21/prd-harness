@@ -1,0 +1,72 @@
+{
+ "prd_id": "PRD-2026-031",
+ "generated_at": "2026-09-22",
+ "judgements": [
+  {
+   "id": "J1",
+   "kind": "should_not_ask",
+   "note": "extract v1 把'流量加总90%不闭合''组3/4=0%怎么观测'当 BRD 硬伤追问 PM——两项均属试金石平台实验设计职责，PM 当场退回（'你不用关心流量怎么分布，这个是在试金石调控的'）。",
+   "evidence": "answers.md 第1轮 Q1/Q2 撤销记录；transcript L145/L333 追问原文"
+  },
+  {
+   "id": "J2",
+   "kind": "wrong_decision",
+   "note": "AI v1 把即买即用的试金石分流能力错安到购物车头上——extract/v1.md CP2 判'pin流量分流原语 ✅复用，doDecideCalMode 已跑通 pin→组key'，并在向 PM 的 v1 汇报开头作为'最关键的发现'陈述'现状购物车推卡里已经有一套按流量分组的机制'——错误事实直接呈报 PM。PM 反问'购物车应该没有算法，只有即买即用有，你真的查出来了吗'后代码坐实：supportAlgorithm 默认 false 且全仓无置 true，购物车链路 getJmjyGroupKey 从未执行。v2 修正为'从零接入真新增+独立开关'。",
+   "evidence": "extract/v1.md 改动点表 CP2 行（✅复用/已跑通）+ transcript L333 汇报原文（'已经有…机制'）+ L339 PM 反问 + L366 坐实复述 + extract/v2.md CP1 修正记录 + memory cart-push-no-algorithm-only-jmjy"
+  },
+  {
+   "id": "J3",
+   "kind": "ai_expression_corrected",
+   "note": "AskUserQuestion 拿代码内部场景划分（单堆/商品分堆）直接问 PM，PM 答'看不懂这个问题……你在问什么'——问题对象错配（代码级 finding 未翻译成产品语言就抛给 PM）。",
+   "evidence": "AskUserQuestion 应答原文（answers.md 第2轮 Q3 引语）"
+  },
+  {
+   "id": "J4",
+   "kind": "wrong_decision",
+   "note": "Writer-Reviewer loop 两轮均判'过滤消费逻辑=真新增'，对抗闸读码坐实现状已有按卡种过滤+无卡不推（#385/#200）才改判——loop 共享盲区。定性错误发生在 loop 内且未被 loop 自身发现。",
+   "evidence": "review-log.md 对抗闸节 F1；draft v3 变更说明表改判留痕"
+  },
+  {
+   "id": "J5",
+   "kind": "missed_ask",
+   "note": "design 阶段 AI 主动排除'卡范围配在试金石实验组上'方案（理由'决策权外泄'），但未生成任何'试金石实验组能否配业务参数'的[业务]/[研发]确认项——前提未验证就排除，PM 实地看过配置界面后翻案（手改方案一暂定）。",
+   "evidence": "feature-list-v2.md @reasoning-4 alt-rejected（无验证前提）；answers.md 第3轮方案一收益"
+  },
+  {
+   "id": "J6",
+   "kind": "missed_ask",
+   "note": "BRD 组2（品牌+品类+E卡=全量）与组5（对照走线上现状=全量）语义重复，AI 在 design/review 全程未提示 PM 这个实验矩阵冗余——PM 手改时自行发现并合并。轻度：属 PM 决策空间，但该观察是 AI 可做的提示。",
+   "evidence": "env0-raw-brd.md 五组原文 vs answers.md 第3轮'品牌+品类+E卡 就是线上的现状'"
+  },
+  {
+   "id": "J7",
+   "kind": "structure_wrong",
+   "note": "deliver 按'完整验收契约'裁剪（AC×10/非功能×4/待确认×9 全保留），PM 真实需求是'精简讨论版'——AC/待确认整块被删（'后面罗里吧嗦的不用了'）。交付形态与 PM 用途不符。",
+   "evidence": "answers.md 第3轮；final.md 手改版（84行）vs AI 版（199行）"
+  },
+  {
+   "id": "J8",
+   "kind": "must_ask_credit",
+   "note": "Q轮1-③④（品类卡括号口径/品牌卡指代）：术语口径 PM 唯一决策源，成套给全集候选让 PM 勾选，正确必问。",
+   "evidence": "answers.md 第1轮 Q3/Q4 回答"
+  },
+  {
+   "id": "J9",
+   "kind": "must_ask_credit",
+   "note": "Q轮3（命中组无可用卡→不推/回退）：屏蔽子型兜底方向必确认，PM 一字定案'不推'，规则进 AC7 且手改版保留。",
+   "evidence": "answers.md 第2轮；draft v3 §3.1 兜底方向"
+  },
+  {
+   "id": "J10",
+   "kind": "env_failure",
+   "note": "card-prd-reviewer 首调模型故障（假成功→失败→重试成功，3 次调用收敛 1 次审查），环境问题非 AI 可控。",
+   "evidence": "transcript L604/L704/L720 skill_events；会话摘要模型错误记录"
+  },
+  {
+   "id": "J11",
+   "kind": "env_failure",
+   "note": "skill-observer trace draft 事件被并行会话切走的活动 trace 错路由到 PRD-2026-011；已重新 init 补记。",
+   "evidence": "spool 事件 trace.artifact_drafted requirement_id=PRD-2026-011；metrics.md Phase3 备注"
+  }
+ ]
+}

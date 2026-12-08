@@ -1,0 +1,850 @@
+package com.jd.fin.pointmall.app.exchange.api.impl;
+
+import com.jd.common.util.StringUtils;
+import com.jd.component.donglog.log.DongLogger;
+import com.jd.component.donglog.log.annotation.Logging;
+import com.jd.fastjson.JSON;
+import com.jd.fin.pointmall.app.common.ApiResponseBuilder;
+import com.jd.fin.pointmall.app.common.BeanUtil;
+import com.jd.fin.pointmall.app.common.JsfProviderTemplate;
+import com.jd.fin.pointmall.app.exchange.converter.ExchangeOrderBOConverter;
+import com.jd.fin.pointmall.app.exchange.converter.QueryExchangePayUrlConverter;
+import com.jd.fin.pointmall.client.ApiRequest;
+import com.jd.fin.pointmall.client.ApiResponse;
+import com.jd.fin.pointmall.client.exchange.api.ExchangeOrderQueryApi;
+import com.jd.fin.pointmall.client.exchange.dto.ExchangeOrderDTO;
+import com.jd.fin.pointmall.client.exchange.dto.QueryExchangeOrderApiResult;
+import com.jd.fin.pointmall.client.exchange.dto.QueryExchangeOrderListApiResult;
+import com.jd.fin.pointmall.client.exchange.dto.QueryPayUrlApiResult;
+import com.jd.fin.pointmall.client.exchange.param.QueryExchangeOrderApiParam;
+import com.jd.fin.pointmall.client.exchange.param.QueryExchangeOrderListApiParam;
+import com.jd.fin.pointmall.client.exchange.param.QueryExchangePayUrlApiParam;
+import com.jd.fin.pointmall.domain.activity.service.ActivityService;
+import com.jd.fin.pointmall.domain.actvityware.repository.ActivityWareRepository;
+import com.jd.fin.pointmall.domain.businesscounter.bo.BusinessCounterBO;
+import com.jd.fin.pointmall.domain.businesscounter.repository.BusinessCounterRepository;
+import com.jd.fin.pointmall.domain.exchange.bo.*;
+import com.jd.fin.pointmall.domain.exchange.param.PageQueryExchangeParam;
+import com.jd.fin.pointmall.domain.exchange.param.QueryExchangeDetailParam;
+import com.jd.fin.pointmall.domain.exchange.param.QueryExchangePayUrlParam;
+import com.jd.fin.pointmall.domain.exchange.service.ExchangeOrderQueryDomainService;
+import com.jd.fin.pointmall.domain.rights.service.RightsService;
+import com.jd.fin.pointmall.domain.shop.service.ShopService;
+import com.jd.fin.pointmall.domain.ware.repository.WareRepository;
+import com.jd.fin.pointmall.enums.*;
+import com.jd.fin.pointmall.exception.BizExceptionFactory;
+import com.jd.fin.pointmall.infra.ducc.gateway.DuccGateway;
+import com.jd.fin.pointmall.infra.exchange.dataobject.FinExchangeOrderExtInfo;
+import com.jd.fin.pointmall.infra.rights.vsc.dataobject.VscCertificate;
+import com.jd.fin.pointmall.infra.rights.vsc.gateway.VscGateway;
+import com.jd.fin.pointmall.page.Pagination;
+import com.jd.fin.pointmall.utils.DateUtil;
+import com.jd.framework.boot.doc.annotation.Api;
+import com.jd.framework.boot.runtime.api.annotation.BootService;
+import com.jd.framework.boot.runtime.api.annotation.BootServiceBinding;
+import com.jd.framework.boot.util.CollectionUtil;
+import com.jd.jpos.jingbean.rpc.dto.param.QueryUserBeanSummaryParam;
+import com.jd.jpos.jingbean.rpc.dto.param.SignatureParam;
+import com.jd.jpos.jingbean.rpc.jsf.BeanQueryJsfFacade;
+import com.jd.jpos.jingbean.rpc.vo.BeanRequest;
+import com.jd.jpos.jingbean.rpc.vo.BeanResponse;
+import com.jd.jpos.jingbean.rpc.vo.UserBeanSummaryVo;
+import com.jd.tp.common.masterdata.UniformBizInfo;
+import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import javax.annotation.Resource;
+import java.math.BigDecimal;
+import java.util.*;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.stream.Collectors;
+
+@Service
+@BootService(bindings = {
+        @BootServiceBinding(alias = "${dong.jsf.pointmall.alias}", server = {"server1"}, bindingType = "jsf", filters = {"jsfLogFilter"}),
+})
+@Api(value = "兑换单服务", description = "查询兑换单信息")
+@Logging
+public class ExchangeOrderQueryApiImpl implements ExchangeOrderQueryApi {
+
+    private static final DongLogger log = DongLogger.getLogger(ExchangeOrderQueryApiImpl.class);
+
+    @Resource
+    private ActivityWareRepository activityWareRepository;
+
+    @Resource
+    private ExchangeOrderQueryDomainService exchangeOrderQueryDomainService;
+
+    @Resource
+    private JsfProviderTemplate jsfProviderTemplate;
+
+    @Resource
+    private RightsService rightsService;
+
+    @Resource
+    private DuccGateway duccGateway;
+
+    @Resource
+    private WareRepository wareRepository;
+
+    @Resource
+    private VscGateway vscGateway;
+
+    @Resource
+    private ActivityService activityService;
+
+    @Resource
+    private ShopService shopService;
+
+    @Resource
+    private BusinessCounterRepository businessCounterRepository;
+
+    @Override
+    public ApiResponse<QueryExchangeOrderListApiResult> queryExchangeOrderList(ApiRequest<QueryExchangeOrderListApiParam> request) {
+        // 用于替换 com.jd.sep.api.SepService#queryExchangeList，但是新版是直接查库，老版是查的ES
+        try {
+            ApiResponse<QueryExchangeOrderListApiResult> response;
+            response = jsfProviderTemplate.service("queryExchangeOrderList", request, (p) -> {
+                PageQueryExchangeParam param = buildPageQueryExchangeParam(request.getParam());
+                Pagination<ExchangeOrderBO> page = exchangeOrderQueryDomainService.queryExchangeOrderPage(param);
+                return QueryExchangeOrderListApiResult.init(page.getTotalCount(), buildApiExchangeOrderDTO(page.getDataset()));
+            });
+            return response;
+        } catch (Exception ex) {
+            log.error("{} 查询兑换单列表系统异常，param:{}", getClass().getName(), JSON.toJSONString(request));
+            return ApiResponseBuilder.failure(ResultCodeEnum.SYSTEM_EXCEPTION);
+        }
+    }
+
+    private List<ExchangeOrderDTO> buildApiExchangeOrderDTO(List<ExchangeOrderBO> dataset) {
+        if (CollectionUtil.isEmpty(dataset)) {
+            return new ArrayList<>();
+        }
+        return dataset.stream()
+                .map(this::convertExchangeOrderDTO)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 将ExchangeOrderBO对象转换为ExchangeOrderDTO对象
+     *
+     * @param source ExchangeOrderBO对象
+     * @return 转换后的ExchangeOrderDTO对象
+     */
+    private ExchangeOrderDTO convertExchangeOrderDTO(ExchangeOrderBO source) {
+        if (source == null) {
+            return null;
+        }
+
+        FinExchangeOrderExtInfo extInfo = ExchangeOrderBOConverter.queryExchangeOrderExtInfo(source.getExtInfo());
+        ExchangeOrderDTO target = new ExchangeOrderDTO();
+
+        // 基本信息转换
+        target.setOldExchangeId(source.getOldExchangeId());
+        target.setExchangeId(source.getId());
+        target.setExchangeTime(source.getCreated());
+        target.setType(source.getExchangeType() != null ? source.getExchangeType().getCode() : null);
+        target.setStatus(source.getStatus() != null ? source.getStatus().getCode() : null);
+        target.setCategoryId(StringUtils.isNotBlank(source.getCategoryId()) ? Long.valueOf(source.getCategoryId()) : null);
+        target.setCategoryName(extInfo.getCategoryName());
+
+        // 活动相关信息
+        target.setActivityId(source.getActivityId());
+        target.setActivityName(extInfo.getActivityName());
+
+        // 商品信息
+        target.setSkuId(source.getSkuId());
+        target.setSkuShowName(source.getSkuShowName());
+        target.setWareShowName(source.getSkuShowName()); // 使用skuShowName作为wareShowName
+        target.setWareBusinessId(source.getSkuId());
+
+        // 商家信息 参考老项目
+        target.setVenderId(extInfo.getVendorId());
+        target.setVenderName(extInfo.getVenderName());
+
+        // 订单信息
+        target.setBusinessOrderId(source.getBusinessOrderId());
+        target.setQuantity(1); // 默认数量为1，如需准确值需要额外数据源提供
+        target.setExchangeScore(source.getPointNum());
+
+        // 用户信息
+        target.setUserPin(source.getUserPin());
+        target.setUserType(source.getUserType() != null ? source.getUserType().getCode() : null);
+
+        // 如果有物流信息，则设置收货人信息
+        if (source.getExchangeLogistics() != null) {
+            ExchangeOrderLogisticsBO logistics = source.getExchangeLogistics();
+            target.setUserName(getValueIfHasTextOrEmptyString(logistics.getUserName()));
+            target.setUserPhone(getValueIfHasTextOrEmptyString(logistics.getUserPhoneEncrypt()));
+            target.setUserAddress(getValueIfHasTextOrEmptyString(logistics.getUserAddressEncrypt()));
+            target.setLogisticsCompanyCode(getValueIfHasTextOrEmptyString(logistics.getLogisticsCompanyCode()));
+            target.setLogisticsCompanyName(getValueIfHasTextOrEmptyString(logistics.getLogisticsCompanyName()));
+            target.setLogisticsOrderNum(getValueIfHasTextOrEmptyString(logistics.getLogisticsOrderNumEncrypt()));
+        }
+
+        // 业务信息
+        target.setShopId(source.getShopId());
+
+        // 商品类型和配送方式
+        target.setExchangeWareType(source.getWareType() != null ? source.getWareType().getCode() : null);
+        target.setDeliveryMode(source.getDeliveryMode() != null ? source.getDeliveryMode().getCode() : null);
+
+        // 发货返回状态相关信息
+        target.setStatusCauseCode(extInfo.getStatusCauseCode());
+        // todo c端 erp订单兑换失败的原因展示可能有问题 StatusCauseHelper
+        target.setStatusCauseDesc(extInfo.getStatusCauseDesc());
+
+        // 业务组信息
+        target.setBusinessGroup(source.getBizType());
+
+        // 功能标记
+        target.setEnableModifyAddress(false); // 默认不允许修改地址，可根据业务逻辑调整
+
+        // 支付相关信息
+        if (source.getExchangePay() != null) {
+            ExchangeOrderPayBO pay = source.getExchangePay();
+            target.setPayType(pay.getPayType() != null ? pay.getPayType().getCode() : null);
+            // 新架构表设计已无该字段
+            target.setPayChannel(null);
+            target.setPayOrderId(null);
+            target.setPayMerchantOrderId(null);
+
+            target.setPayOrderStatus(pay.getCashStatus() != null ? pay.getCashStatus().getCode() : null);
+            target.setPayOrderDate(pay.getTradeTime());
+            target.setPayCreatedDate(pay.getCreated());
+            target.setPayExpireDate(source.getPayExpireTime());
+            target.setPayReturnUrl(pay.getPayReturnUrl());
+            // 混合支付的撤销标识
+            if (pay.getPayType() != null && pay.getPayType() == PayTypeEnum.SCORE_AND_MONEY) {
+                target.setRevokeFlag(0); // 默认不可撤销
+                // 兑换中+支付单状态为待支付的可撤销
+                if (source.getStatus() != null
+                        && source.getStatus() == ExchangeOrderStatus.WAIT_PRODUCE
+                        && pay.getCashStatus() != null
+                        && pay.getCashStatus() == PayOrderStatusEnum.WAIT_PAY) {
+                    target.setRevokeFlag(1);
+                }
+            }
+            target.setNeedOptScore(!Objects.equals(pay.getPointStatus(), ScoreOptStatusEnum.NoNeedReduce));
+        }
+        BigDecimal payAmount = exchangeOrderQueryDomainService.queryPayAmount(source);
+        if (payAmount != null) {
+            target.setPayAmount(payAmount.multiply(new BigDecimal(100)).longValue());
+            target.setPayAmountStr(payAmount.toString());
+        }
+
+        // 商品信息
+        if (source.getShopId() != null && source.getActivityWareId() != null) {
+            try {
+                target.setWareId(Long.valueOf(source.getWareId()));
+                ActivityWareBO activityWareBO = activityWareRepository.queryActivityWareByIdWithCache(
+                        String.valueOf(source.getShopId()), Long.valueOf(source.getActivityWareId()));
+                boolean isActivityWareExistCache = activityWareBO != null && activityWareBO.getWareId() != null;
+                if (isActivityWareExistCache) {
+                    target.setWareId(activityWareBO.getWareId());
+                    source.setWareId(String.valueOf(activityWareBO.getWareId()));
+                }
+                if (activityWareBO != null && source.getLinePrice() == null && activityWareBO.getLinePrice() != null) {
+                    target.setLinePrice(activityWareBO.getLinePrice().multiply(new BigDecimal(100)).longValue());
+                }
+            } catch (Exception e) {
+                log.info("设置wareId异常", e);
+            }
+        }
+        // 扩展信息
+        WareBaseBO wareBase = null;
+        try {
+            if (source.getShopId() != null && source.getWareId() != null) {
+                wareBase = wareRepository.queryWareWithCache(
+                        String.valueOf(source.getShopId()), Long.valueOf(source.getWareId()));
+            }
+        } catch (Exception ignored) {
+
+        }
+        target.setWareMainImg(source.getWareMainImg());
+        // if (wareBase != null) {
+        //     target.setWareMainImg(wareBase.getWareMainImg());
+        // }
+        Map<String, Object> wareExtMap = this.buildWareExtMap(wareBase, source);
+        Map<String, Object> updateWareExtMapWhenRunningJDVersion = buildWareExtMapWhenRunningJDVersion(wareExtMap, source);
+        target.setWareExtMap(updateWareExtMapWhenRunningJDVersion);
+
+        // 核销相关信息
+
+        target.setWriteOffStatus(WriteOffStatusEnum.getCodeByCodeStr(extInfo.getWriteOffStatus())); // 需要额外数据源提供
+        target.setWriteOffTime(extInfo.getWriteOffTime()); // 需要额外数据源提供
+        target.setWriteOffEndTime(null); // 需要额外数据源提供
+        target.setExchangeOrderType(1); // 默认为普通单，可根据业务逻辑调整
+        target.setWriteOffCounterCode(extInfo.getWriteOffCounterCode()); // 需要额外数据源提供
+        target.setWriteOffCounterName(queryWriteOffCounterName(extInfo.getWriteOffCounterName(), source)); // 需要额外数据源提供
+        target.setWriteOffCounterPhone(null); // 需要额外数据源提供
+
+        // 自提地址
+        if (source.getDeliveryMode() != null && source.getDeliveryMode().getCode() == 2) { // 假设2表示自提
+            target.setSelfMentionAddress(source.getExchangeLogistics() != null ? source.getExchangeLogistics().getUserAddressEncrypt() : null);
+        }
+
+        target.setActivityRuleDesc(null); // 需要额外数据源提供
+
+        // 更新信息
+        target.setModified(source.getModified());
+        target.setModifiedBy(source.getModifiedBy());
+
+        buildBusiness(target);
+
+        // 其他信息
+        boolean enableModifyAddress = checkEnableModifyAddress(source);
+        target.setEnableModifyAddress(enableModifyAddress);
+        // boolean enableCancel = checkEnableCancel(source);
+        target.setEnableCancel(false);
+        target.setErpOrderPayUrl(null); // 需要额外数据源提供
+
+
+        if (source.getLinePrice() != null) {
+            target.setLinePrice(source.getLinePrice().multiply(new BigDecimal(100)).longValue()); // 需要额外数据源提供
+        }
+
+        return target;
+    }
+
+    private String queryWriteOffCounterName(String writeOffCounterName, ExchangeOrderBO resultExchange) {
+        if (duccGateway.currentRunningVersionJD()) {
+            if (StringUtils.isBlank(writeOffCounterName)
+                    && Objects.equals(DeliveryModeEnum.SELF_MENTION.getCode(), resultExchange.getDeliveryMode().getCode())) {
+                try {
+                    ActivityWareBO activityWare = activityWareRepository.queryByActivityIdAndWareBusinessId(
+                            String.valueOf(resultExchange.getShopId()), Long.valueOf(resultExchange.getActivityId()), resultExchange.getSkuId());
+                    if (Objects.nonNull(activityWare) && Objects.nonNull(activityWare.getBusinessCounterId())) {
+                        BusinessCounterBO businessCounter = businessCounterRepository.queryBusinessCounterByIdWithCache(activityWare.getBusinessCounterId());
+                        if (Objects.nonNull(businessCounter)) {
+                            return businessCounter.getCounterName();
+                        }
+                    }
+                } catch (Exception e) {
+                    log.error("查询活动商品缓存信息失败，param: {}", JSON.toJSONString(resultExchange), e);
+                    return writeOffCounterName;
+                }
+            }
+        }
+        return writeOffCounterName;
+    }
+
+    private PageQueryExchangeParam buildPageQueryExchangeParam(QueryExchangeOrderListApiParam param) {
+        if (Objects.isNull(param)) {
+            throw BizExceptionFactory.build(ResultCodeEnum.PARAM_ERROR);
+        }
+        if (StringUtils.isEmpty(param.getUserPin())) {
+            throw BizExceptionFactory.build(ResultCodeEnum.ERROR_CODE_USERPIN_NOT_FOUND);
+        }
+        try {
+            PageQueryExchangeParam result = new PageQueryExchangeParam();
+            result.setUserPin(param.getUserPin());
+            result.setUserType(UserTypeEnum.getStrByCode(param.getUserType()));
+            if (param.getStatus() != null && !param.getStatus().equals(0)) {
+                String statusStr = ExchangeOrderStatus.getStrByCode(param.getStatus());
+                if (StringUtils.isBlank(statusStr)) {
+                    result.setStatus("-1");
+                } else {
+                    result.setStatus(statusStr);
+                }
+            }
+            result.calOffset(param.getPage(), param.getPageSize());
+            // todo  分页上限，老项目中未找到上限的限制代码，有个最大10条的注释
+            result.setPageSize(param.getPageSize());
+            if (param.getExchangeWareType() != null && !param.getExchangeWareType().equals(0)) {
+                String exchangeWareTypeStr = ExchangeWareTypeEnum.getStrByCodeWithoutException(param.getExchangeWareType());
+                if (StringUtils.isBlank(exchangeWareTypeStr)) {
+                    result.setExchangeWareType("-1");
+                } else {
+                    result.setExchangeWareType(exchangeWareTypeStr);
+                }
+            }
+            result.setExchangeFrom(param.getExchangeFrom());
+            result.setExchangeTo(param.getExchangeTo());
+            if (!CollectionUtils.isEmpty(param.getExchangeWareTypeList())) {
+                List<String> exchangeWareTypes = param.getExchangeWareTypeList()
+                        .stream()
+                        .map(ExchangeWareTypeEnum::getStrByCode)
+                        .filter(Objects::nonNull)
+                        .collect(Collectors.toList());
+                if (CollectionUtils.isEmpty(exchangeWareTypes)) {
+                    exchangeWareTypes.add("-1");
+                }
+                result.setExchangeWareTypeList(exchangeWareTypes);
+            }
+            // 如果按照业务组查询则设置业务组
+            if (Objects.nonNull(param.getBusinessGroup())) {
+                // 获取业务组
+                Integer businessGroup = param.getBusinessGroup();
+                // 根据业务组查询业务类型列表
+                List<String> shopIds = shopService.queryShopIdListByBizType(businessGroup);
+                if (CollectionUtils.isEmpty(shopIds)) {
+                    result.setBizType(businessGroup);
+                } else {
+                    // 设置业务类型列表
+                    result.setShopIdList(shopIds);
+                }
+            } else {
+                // 否则按照业务类型查询
+                if (Objects.nonNull(param.getBusinessType())) {
+                    result.setShopId(String.valueOf(param.getBusinessType()));
+                }
+            }
+            if (!CollectionUtils.isEmpty(param.getStatusList())) {
+                List<String> status = param.getStatusList()
+                        .stream()
+                        .map(ExchangeOrderStatus::getStrByCode)
+                        .filter(Objects::nonNull)
+                        .collect(Collectors.toList());
+                if (CollectionUtils.isEmpty(status)) {
+                    status.add("-1");
+                }
+                result.setStatusList(status);
+            }
+            return result;
+        } catch (Exception e) {
+            log.error("buildPageQueryExchangeParam error", e);
+            throw BizExceptionFactory.build(ResultCodeEnum.ERROR_CODE_PARAM_ERROR);
+        }
+    }
+
+    @Override
+    public ApiResponse<QueryExchangeOrderApiResult> queryExchangeOrderDetail(ApiRequest<QueryExchangeOrderApiParam> request) {
+        try {
+            ApiResponse<QueryExchangeOrderApiResult> response;
+            response = jsfProviderTemplate.service("queryExchangeOrderDetail", request, (p) -> {
+                QueryExchangeOrderApiParam requestParam = request.getParam();
+                if (Objects.isNull(requestParam)) {
+                    throw BizExceptionFactory.build(ResultCodeEnum.PARAM_ERROR);
+                }
+                QueryExchangeDetailParam param = new QueryExchangeDetailParam();
+                param.setExchangeOrderId(requestParam.getExchangeId());
+                param.setOldExchangeOrderId(requestParam.getOldExchangeId());
+                param.setUserPin(requestParam.getUserPin());
+                param.setRequestId(requestParam.getUuid());
+                param.setShopId(String.valueOf(requestParam.getBusinessType()));
+                ExchangeOrderBO data = exchangeOrderQueryDomainService.queryExchangeOrder(param);
+                return buildExchangeOrderApiResult(data);
+            });
+            return response;
+        } catch (Exception ex) {
+            log.error("{} 查询兑换单详情系统异常，param:{}", getClass().getName(), JSON.toJSONString(request));
+            return ApiResponseBuilder.failure(ResultCodeEnum.SYSTEM_EXCEPTION);
+        }
+    }
+
+    /**
+     * 将ExchangeOrderBO对象转换为QueryExchangeOrderApiResult对象
+     *
+     * @param source ExchangeOrderBO源对象
+     * @return 转换后的QueryExchangeOrderApiResult对象
+     */
+    private QueryExchangeOrderApiResult buildExchangeOrderApiResult(ExchangeOrderBO source) {
+        if (source == null) {
+            return null;
+        }
+        FinExchangeOrderExtInfo extInfo = ExchangeOrderBOConverter.queryExchangeOrderExtInfo(source.getExtInfo());
+        QueryExchangeOrderApiResult target = new QueryExchangeOrderApiResult();
+
+        // 基本信息转换
+        target.setOldExchangeId(source.getOldExchangeId());
+        target.setExchangeId(source.getId());
+        target.setExchangeTime(source.getCreated());
+        target.setExchangeOrderType(1); // 默认为普通单
+
+        target.setBusinessType(source.getShopId()); // 业务类型对应shopId
+        target.setBusinessGroup(source.getBizType()); // 业务组对应bizType
+
+        target.setType(source.getExchangeType() != null ? source.getExchangeType().getCode() : null);
+        target.setStatus(source.getStatus() != null ? source.getStatus().getCode() : null);
+
+        // 类目信息
+        target.setCategoryId(StringUtils.isNotBlank(source.getCategoryId()) ? Long.valueOf(source.getCategoryId()) : null);
+        target.setCategoryName(extInfo.getCategoryName());
+
+        // 活动信息
+        target.setActivityId(Long.valueOf(source.getActivityId()));
+        target.setActivityName(extInfo.getActivityName());
+
+        // 商品信息
+        if (source.getWareType() != null && ExchangeWareTypeEnum.isNeedSku(source.getWareType().getCode())) {
+            target.setSkuId(source.getSkuId());
+            target.setSkuShowName(source.getSkuShowName());
+        }
+        target.setWareBusinessId(source.getSkuId());
+        target.setWareShowName(source.getSkuShowName());
+        target.setExchangeScore(source.getPointNum());
+        target.setQuantity(1); // 默认数量为1
+
+        // 用户信息
+        target.setUserPin(source.getUserPin());
+        target.setUserType(source.getUserType() != null ? source.getUserType().getCode() : null);
+
+        // 物流信息
+        if (source.getExchangeLogistics() != null) {
+            ExchangeOrderLogisticsBO logistics = source.getExchangeLogistics();
+            target.setUserName(getValueIfHasTextOrEmptyString(logistics.getUserName()));
+            target.setUserPhone(getValueIfHasTextOrEmptyString(logistics.getUserPhoneEncrypt()));
+            target.setUserAddress(getValueIfHasTextOrEmptyString(logistics.getUserAddressEncrypt()));
+            target.setLogisticsCompanyCode(logistics.getLogisticsCompanyCode());
+            target.setLogisticsCompanyName(logistics.getLogisticsCompanyName());
+            target.setLogisticsOrderNum(logistics.getLogisticsOrderNumEncrypt());
+            target.setUseReminderDesc(getValueIfHasTextOrEmptyString(null));
+
+            // 如果是自提模式，设置自提地址
+            if (source.getDeliveryMode() != null && source.getDeliveryMode() == DeliveryModeEnum.SELF_MENTION) { // 假设2表示自提
+                target.setSelfMentionAddress(logistics.getUserAddressEncrypt());
+            }
+        }
+
+        // 订单信息
+        target.setBusinessOrderId(source.getBusinessOrderId()); // 业务订单号使用兑换单ID
+        target.setExchangeWareType(source.getWareType() != null ? source.getWareType().getCode() : null);
+        target.setDeliveryMode(source.getDeliveryMode() != null ? source.getDeliveryMode().getCode() : null);
+
+        // 商品信息
+        target.setVenderId(extInfo.getVendorId());
+        target.setVenderName(extInfo.getVenderName());
+        // 发货返回状态相关信息
+        target.setStatusCauseCode(extInfo.getStatusCauseCode());
+        target.setStatusCauseDesc(extInfo.getStatusCauseDesc());
+        if (source.getShopId() != null && source.getActivityWareId() != null) {
+            try {
+                target.setWareId(Long.valueOf(source.getWareId()));
+                ActivityWareBO activityWareBO = activityWareRepository.queryActivityWareByIdWithCache(
+                        String.valueOf(source.getShopId()), Long.valueOf(source.getActivityWareId()));
+                boolean isActivityWareExistCache = activityWareBO != null && activityWareBO.getWareId() != null;
+                if (isActivityWareExistCache) {
+                    target.setWareId(activityWareBO.getWareId());
+                    source.setWareId(String.valueOf(activityWareBO.getWareId()));
+                }
+                if (activityWareBO != null && source.getLinePrice() == null && activityWareBO.getLinePrice() != null) {
+                    target.setLinePrice(activityWareBO.getLinePrice().multiply(new BigDecimal(100)).longValue());
+                }
+            } catch (Exception e) {
+                log.error("设置wareId异常", e);
+            }
+        }
+        // 扩展信息
+        WareBaseBO wareBase = null;
+        try {
+            if (source.getShopId() != null && source.getWareId() != null) {
+                wareBase = wareRepository.queryWareWithCache(
+                        String.valueOf(source.getShopId()), Long.valueOf(source.getWareId()));
+            }
+        } catch (Exception ignored) {
+            log.error("queryWareWithCache error", ignored);
+        }
+        target.setWareMainImg(source.getWareMainImg());
+        // if (wareBase != null) {
+        //     target.setWareMainImg(wareBase.getWareMainImg());
+        // }
+        Map<String, Object> wareExtMap = this.buildWareExtMap(wareBase, source);
+        Map<String, Object> updateWareExtMapWhenRunningJDVersion = buildWareExtMapWhenRunningJDVersion(wareExtMap, source);
+        target.setWareExtMap(updateWareExtMapWhenRunningJDVersion);
+
+        if (source.getExchangePay() != null) {
+            ExchangeOrderPayBO pay = source.getExchangePay();
+            target.setPayType(pay.getPayType() != null ? pay.getPayType().getCode() : null);
+            //  新架构表无该字段
+            target.setPayChannel(null);
+            target.setPayOrderId(null);
+            //  商户提供的唯一交易流水号
+            target.setPayMerchantOrderId(null);
+            target.setPayOrderStatus(pay.getCashStatus() != null ? pay.getCashStatus().getCode() : null);
+            target.setPayOrderDate(pay.getTradeTime());
+            target.setPayCreatedDate(pay.getCreated());
+            target.setPayExpireDate(pay.getPayExpireTime());
+            target.setPayReturnUrl(pay.getPayReturnUrl());
+            // 混合支付的撤销标识
+            if (pay.getPayType() != null && pay.getPayType() == PayTypeEnum.SCORE_AND_MONEY) {
+                target.setRevokeFlag(0); // 默认不可撤销
+                // 兑换中+支付单状态为待支付的可撤销
+                if (source.getStatus() != null
+                        && source.getStatus() == ExchangeOrderStatus.WAIT_PRODUCE
+                        && pay.getCashStatus() != null
+                        && pay.getCashStatus() == PayOrderStatusEnum.WAIT_PAY) {
+                    target.setRevokeFlag(1);
+                }
+            }
+            target.setNeedOptScore(!Objects.equals(pay.getPointStatus(), ScoreOptStatusEnum.NoNeedReduce));
+        }
+        BigDecimal payAmount = exchangeOrderQueryDomainService.queryPayAmount(source);
+        if (payAmount != null) {
+            target.setPayAmount(payAmount.multiply(new BigDecimal(100)).longValue());
+            target.setPayAmountStr(payAmount.toString());
+        }
+        // 支付过期时间
+        target.setPayExpireDate(source.getPayExpireTime());
+
+        buildBusiness(target);
+
+        // 默认设置
+        boolean enableModifyAddress = checkEnableModifyAddress(source);
+        target.setEnableModifyAddress(enableModifyAddress);
+        boolean enableCancel = checkEnableCancel(source);
+        target.setEnableCancel(enableCancel);
+
+        // 更新信息
+        target.setCreated(source.getCreated());
+        target.setCreatedBy(source.getCreatedBy());
+        target.setModified(source.getModified());
+        target.setModifiedBy(source.getModifiedBy());
+        if (source.getLinePrice() != null) {
+            target.setLinePrice(source.getLinePrice().multiply(new BigDecimal(100)).longValue()); // 需要额外数据源提供
+        }
+        return target;
+    }
+
+
+    private void buildBusiness(QueryExchangeOrderApiResult vo) {
+        String shopId = String.valueOf(vo.getBusinessType());
+        ShopBo shop = shopService.queryByShopId(shopId);
+        ActivityBO activity = activityService.getActivityByIdWithCache(shopId, vo.getActivityId());
+        if (Objects.isNull(shop) || Objects.isNull(shop.getBizType()) || Objects.isNull(activity)) {
+            log.warn("根据订单信息未查询到business信息或activity信息，将不设置UseReminderDesc，vo={}，business={}，activity={}",
+                    vo, shop, activity);
+            return;
+        }
+        Integer businessGroup = shop.getBizType();
+        String businessType = shop.getShopId();
+        /*
+         * 万家精挑好货渠道，若没有这个配置则全部用按老逻辑用固定值，否则活动创建时间小于该配置的用固定值，打于该配置的用新的useTips
+         * 其余均用新的useTips
+         * useTips是对接健康渠道时新加的活动级别的提示，而为了兼容阿波罗使用UseReminderDesc字段，所以订单详情页这里要将useTips转为UseReminderDesc
+         * 对于订单列表页仍然使用的是新的useTips字段
+         */
+        Long wanJiaUseReminderDescTime = duccGateway.getWanJiaUseReminderDescTime();
+        if (Objects.equals(businessGroup, CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getCode())) {
+            vo.setBusinessGroup(businessGroup);
+            if (wanJiaUseReminderDescTime == null || wanJiaUseReminderDescTime == 0L) {
+                vo.setUseReminderDesc(CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getDesc());
+            } else if (activity.getCreated() != null && activity.getCreated().getTime() < wanJiaUseReminderDescTime) {
+                vo.setUseReminderDesc(CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getDesc());
+            } else {
+                vo.setUseReminderDesc(activity.getUseTips());
+            }
+        } else {
+            vo.setUseReminderDesc(activity.getUseTips());
+        }
+
+
+        // 核销需求领取方式：1-快递；2-自提
+        if (Objects.equals(vo.getDeliveryMode(), DeliveryModeEnum.SELF_MENTION.getCode())) {
+            if (activity.getWriteOffEndTime() != null) {
+                // 兑换单类型  1:普通单  2：核销单
+                vo.setExchangeOrderType(2);
+                // 待核销，展示核销截止时间
+                if (WriteOffStatusEnum.WAIT_WRITE_OFF.getCode().equals(vo.getWriteOffStatus())) {
+                    vo.setWriteOffEndTime(activity.getWriteOffEndTime());
+
+                    // 核销截止时间小于当前时间，设置核销状态为无法核销
+                    if (activity.getWriteOffEndTime().getTime() < Calendar.getInstance().getTime().getTime()) {
+                        vo.setWriteOffStatus(WriteOffStatusEnum.UNABLE_WRITE_OFF.getCode());
+                        vo.setWriteOffEndTime(null);
+                    }
+                }
+            }
+            // 如果活动是门店版，并且兑换单上的核销门店code 不为空，那么补全自提地址
+            // 注意，只补全该情况下的 自提地址，其他非门店版的 自提目前先不进行补充地址,后续有需求再补充
+            if (ActivityTypeEnum.isCounterActivity(activity.getActivityType()) && vo.getWriteOffCounterCode() != null) {
+                String writeOffCounterCode = vo.getWriteOffCounterCode();
+                BusinessCounterBO businessCounter = businessCounterRepository.queryBusinessCounterByCounterCodeWithCache(
+                        businessType, writeOffCounterCode);
+                if (businessCounter != null) {
+                    vo.setSelfMentionAddress(businessCounter.getAddress());
+                    vo.setWriteOffCounterPhone(businessCounter.getPhone());
+                }
+                // 兑换详情 中的活动规则，华冠兑换实物需求新增
+                vo.setActivityRuleDesc(activity.getRuleDesc());
+            }
+        }
+    }
+
+    private void buildBusiness(ExchangeOrderDTO vo) {
+        String shopId = String.valueOf(vo.getShopId());
+        ShopBo shop = shopService.queryByShopId(shopId);
+        ActivityBO activity;
+        try {
+            activity = activityService.getActivityByIdWithCache(shopId, Long.parseLong(vo.getActivityId()));
+            if (Objects.isNull(shop) || Objects.isNull(shop.getBizType()) || Objects.isNull(activity)) {
+                log.warn("根据订单信息未查询到business信息或activity信息，将不设置UseReminderDesc，vo={}，business={}，activity={}",
+                        vo, shop, activity);
+                return;
+            }
+        } catch (Exception e) {
+            return;
+        }
+        Integer businessGroup = shop.getBizType();
+        String businessType = shop.getShopId();
+        /*
+         * 万家精挑好货渠道，若没有这个配置则全部用按老逻辑用固定值，否则活动创建时间小于该配置的用固定值，打于该配置的用新的useTips
+         * 其余均用新的useTips
+         * useTips是对接健康渠道时新加的活动级别的提示，而为了兼容阿波罗使用UseReminderDesc字段，所以订单详情页这里要将useTips转为UseReminderDesc
+         * 对于订单列表页仍然使用的是新的useTips字段
+         */
+        Long wanJiaUseReminderDescTime = duccGateway.getWanJiaUseReminderDescTime();
+        if (Objects.equals(businessGroup, CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getCode())) {
+            vo.setBusinessGroup(businessGroup);
+            if (wanJiaUseReminderDescTime == null || wanJiaUseReminderDescTime == 0L) {
+                vo.setUseReminderDesc(CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getDesc());
+            } else if (activity.getCreated() != null && activity.getCreated().getTime() < wanJiaUseReminderDescTime) {
+                vo.setUseReminderDesc(CouponUseReminderEnum.STORE_COUPON_USE_REMINDER.getDesc());
+            } else {
+                vo.setUseReminderDesc(activity.getUseTips());
+            }
+        } else {
+            vo.setUseReminderDesc(activity.getUseTips());
+        }
+
+
+        // 核销需求领取方式：1-快递；2-自提
+        if (Objects.equals(vo.getDeliveryMode(), DeliveryModeEnum.SELF_MENTION.getCode())) {
+            if (activity.getWriteOffEndTime() != null) {
+                // 兑换单类型  1:普通单  2：核销单
+                vo.setExchangeOrderType(2);
+                // 待核销，展示核销截止时间
+                if (WriteOffStatusEnum.WAIT_WRITE_OFF.getCode().equals(vo.getWriteOffStatus())) {
+                    vo.setWriteOffEndTime(activity.getWriteOffEndTime());
+
+                    // 核销截止时间小于当前时间，设置核销状态为无法核销
+                    if (activity.getWriteOffEndTime().getTime() < Calendar.getInstance().getTime().getTime()) {
+                        vo.setWriteOffStatus(WriteOffStatusEnum.UNABLE_WRITE_OFF.getCode());
+                        vo.setWriteOffEndTime(null);
+                    }
+                }
+            }
+            // 如果活动是门店版，并且兑换单上的核销门店code 不为空，那么补全自提地址
+            // 注意，只补全该情况下的 自提地址，其他非门店版的 自提目前先不进行补充地址,后续有需求再补充
+            if (ActivityTypeEnum.isCounterActivity(activity.getActivityType()) && vo.getWriteOffCounterCode() != null) {
+                String writeOffCounterCode = vo.getWriteOffCounterCode();
+                BusinessCounterBO businessCounter = businessCounterRepository.queryBusinessCounterByCounterCodeWithCache(
+                        businessType, writeOffCounterCode);
+                if (businessCounter != null) {
+                    vo.setSelfMentionAddress(businessCounter.getAddress());
+                    vo.setWriteOffCounterPhone(businessCounter.getPhone());
+                }
+                // 兑换详情 中的活动规则，华冠兑换实物需求新增
+                vo.setActivityRuleDesc(activity.getRuleDesc());
+            }
+        }
+    }
+
+    private Map<String, Object> buildWareExtMapWhenRunningJDVersion(Map<String, Object> wareExtMap,
+        ExchangeOrderBO exchange) {
+        ExchangeWareTypeEnum exchangeWareType = exchange.getWareType();
+        if (wareExtMap == null) {
+            wareExtMap = new HashMap<>();
+        }
+        // 判断是否运行的是JD版
+        if (Objects.equals(ExchangeWareTypeEnum.VIRTUAL_PRODUCT.getCode(), exchangeWareType.getCode())
+            && Objects.equals(ExchangeOrderStatus.PRODUCE_SUCCESS.getCode(), exchange.getStatus().getCode())) {
+            // 虚拟商品 & 兑换中（存在中间态） & 兑换成功 需查询 卡密信息
+            VscCertificate vscCertificate = vscGateway.queryCertByOrderId(exchange.getId(), exchange.getShopId());
+            if (Objects.nonNull(vscCertificate)) {
+                wareExtMap.put("vscCardNum", vscCertificate.getCardNum());
+                wareExtMap.put("vscCardPwd", vscCertificate.getCardPwd());
+                wareExtMap.put("vscCardStartTime", vscCertificate.getStartTime());
+                wareExtMap.put("vscCardEndTime", vscCertificate.getEndTime());
+                return wareExtMap;
+            }
+        }
+        // 超市卡红包需要返回wareBase字段
+        if (ExchangeWareTypeEnum.isHongBao(exchange.getWareType().getCode())) {
+            WareBaseBO wareBase = wareRepository.queryWareWithCache(String.valueOf(exchange.getShopId()),
+                Long.valueOf(exchange.getWareId()));
+            return BeanUtil.beanToMap(wareBase);
+        }
+        // 白条券扩展字段
+        if (Objects.equals(ExchangeWareTypeEnum.JD_PAY_COUPON.getCode(),exchangeWareType.getCode())) {
+            if (duccGateway.isPayCouponExtReadCacheDegrade()) {
+                String payCouponExt = duccGateway.getPayCouponExt(exchange.getWareId());
+                if (StringUtils.isNotBlank(payCouponExt)) {
+                    wareExtMap.put("baiTiaoActivityId", payCouponExt);
+                }
+            } else {
+                WareCustomBO wareCustom = (WareCustomBO) wareRepository.queryWareWithCache(String.valueOf(exchange.getShopId()),
+                        Long.valueOf(exchange.getWareId()));
+                if (wareCustom != null && wareCustom.getExtParam() != null) {
+                    wareExtMap.putAll(wareCustom.getExtParam());
+                }
+            }
+            return wareExtMap;
+        }
+
+        if (wareExtMap.isEmpty()) {
+            return null;
+        }
+        return wareExtMap;
+    }
+
+    private Map<String, Object> buildWareExtMap(WareBaseBO wareBase, ExchangeOrderBO source) {
+        ExchangeWareTypeEnum exchangeWareType = source.getWareType();
+        Map<String, Object> result = new HashMap<>();
+        if (wareBase == null) {
+            return result;
+        }
+        result = BeanUtil.beanToMap(wareBase);
+        if (ExchangeWareTypeEnum.needExt(exchangeWareType.getCode())) {
+            // 优惠券
+            if (exchangeWareType == ExchangeWareTypeEnum.COUPON) {
+                WareCouponBO wareCoupon = (WareCouponBO) wareBase;
+                boolean isCouponNotNull = !(Objects.isNull(wareCoupon.getStartTime()) || Objects.isNull(wareCoupon.getEndTime()));
+                if (isCouponNotNull) {
+                    wareCoupon.setStartTimeStr(DateUtil.getDate2Str(DateUtil.DATE_FORMAT_2, wareCoupon.getStartTime()));
+                    wareCoupon.setEndTimeStr(DateUtil.getDate2Str(DateUtil.DATE_FORMAT_2, wareCoupon.getEndTime()));
+                    return BeanUtil.beanToMap(wareCoupon);
+                }
+            } else {
+                // 加密在 传前端时用  为了不导入依赖
+                return BeanUtil.beanToMap(rightsService.queryGiftCardExtMap(source));
+            }
+        }
+        return result;
+    }
+
+    private boolean checkEnableModifyAddress(ExchangeOrderBO exchange) {
+        ExchangeWareTypeEnum exchangeWareType = exchange.getWareType();
+        if (ExchangeWareTypeEnum.SKU != exchangeWareType
+                && ExchangeWareTypeEnum.notCustomWareTypes(exchangeWareType.getCode())) {
+            return false;
+        }
+        ExchangeOrderStatus status = exchange.getStatus();
+        if (ExchangeOrderStatus.WAIT_PRODUCE != status) {
+            return false;
+        }
+        Integer addressModifyNum =
+                Optional.ofNullable(exchange.getExchangeLogistics())
+                        .map(ExchangeOrderLogisticsBO::getAddressModifyNum)
+                        .orElse(null);
+        return addressModifyNum == null || addressModifyNum <= 0;
+    }
+
+    private boolean checkEnableCancel(ExchangeOrderBO exchange) {
+        return exchangeOrderQueryDomainService.isCanCancel(PayOperateSourceEnum.USER, exchange);
+    }
+
+    private String getValueIfHasTextOrEmptyString(String value) {
+        return !StringUtils.isEmpty(value) ? value : StringUtils.EMPTY;
+    }
+
+
+    @Override
+    public ApiResponse<QueryPayUrlApiResult> queryExchangePayUrl(ApiRequest<QueryExchangePayUrlApiParam> request) {
+        try {
+            log.info("{} request : {}", getClass().getName(), JSON.toJSONString(request));
+            ApiResponse<QueryPayUrlApiResult> response;
+            response = jsfProviderTemplate.service("queryExchangePayUrl", request, (p) -> {
+                QueryExchangePayUrlParam param = QueryExchangePayUrlConverter.convert(request.getParam());
+                String payUrl = exchangeOrderQueryDomainService.queryPayUrl(param);
+                QueryPayUrlApiResult result = new QueryPayUrlApiResult();
+                result.setPayUrl(payUrl);
+                return result;
+            });
+            return response;
+        } catch (Exception ex) {
+            log.error("{} 异常，param:{}", getClass().getName(), JSON.toJSONString(request));
+            return ApiResponseBuilder.failure(ResultCodeEnum.SYSTEM_EXCEPTION);
+        }
+    }
+}

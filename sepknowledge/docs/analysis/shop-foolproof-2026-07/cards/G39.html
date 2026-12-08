@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 购物返积分（G39 返积分比例 Excel 零校验）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G39</span>
+    <h1>购物返积分 — 返积分比例全走 Excel 上传，前端零校验</h1>
+    <span class="route">购物返积分 · ActionDialog/index.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：操作语义示意（纯 CSS，非整页真图） -->
+    <div class="proto">
+      <div class="proto-label">页面原型（操作示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 返积分比例上传操作示意，非整页真图 · 聚焦「上传 Excel」</span>
+        <div class="mock-title">购物返积分 · 设置返积分比例</div>
+        <div class="mock-fld">
+          <label><span class="req">*</span>返积分比例（整表 Excel 上传）</label>
+          <div class="fld bad" style="text-align:center; padding:18px 9px; color:#8a9099; background:#fafbfc;">
+            📄 点击上传　返积分比例.xlsx
+          </div>
+          <div class="mock-hint">← 比例全在 Excel 里，页面无输入框、无解析预览，前端零校验</div>
+        </div>
+        <span class="mock-cta">提交上传</span>
+        <div class="mock-hint">← 比例填错量级（1% 填成 100%）前端拦不住，直接送后端写入</div>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述</h2>
+        <p>真图是本模块的“操作日志”页，只记录结果。实际“设返积分比例”在本模块的上传弹窗 <code>ActionDialog</code> 里操作——<strong>比例不是页面输入框填的，而是整张 Excel 上传进来的</strong>。<span class="loc">ActionDialog/index.vue:40-65, 187-197</span></p>
+        <ul>
+          <li>前端只做“选文件 → 上传”，<strong>对表里的比例数值零校验、零预览</strong>：比例填成 100（本想 1）、填负数、填天文数字，前端全都拦不住，直接送后端。</li>
+          <li>这是纯“零前端拦截、全靠后端”的现状：错值在前端一路畅通，用户上传前看不到任何异常提醒。</li>
+        </ul>
+        <span class="impact">Excel 里比例想填 1% 填成 100%，上传即写入 → 返积分放大 100 倍，前端全程无一句提示</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>比例在 Excel 里、页面没有输入框，属特殊情况，不能照搬 <code>el-input-number</code>。改成“上传后前端先解析预览 + 量级异常高亮 + 确认弹窗显示影响面”这套拦截：</p>
+        <div class="fix-box">
+          <div class="std">✓ 建议写法（解析预览 + 异常高亮 + 确认回显）</div>
+<pre><span class="c">// 上传后先在前端解析，不直接提交</span>
+<span class="k">handleUpload</span>(file) {
+  <span class="k">const</span> rows = parseExcel(file)          <span class="c">// 前端解析成数组</span>
+  <span class="k">this</span>.preview = rows                     <span class="c">// 表格预览每条比例</span>
+  <span class="k">this</span>.abnormal = rows.filter(r =&gt;         <span class="c">// 量级异常高亮</span>
+    r.rate &lt;= 0 || r.rate &gt; 20)           <span class="c">// 比例&gt;20% 视为可疑</span>
+}
+
+<span class="c">// 确认弹窗回显影响面，让用户提交前核对</span>
+<span class="k">submit</span>() {
+  <span class="k">this</span>.$confirm(
+    <span class="v">`将写入 ${this.preview.length} 条，比例范围 `</span> +
+    <span class="v">`${min}%~${max}%，其中 ${this.abnormal.length} 条疑似异常，确认？`</span>,
+    <span class="v">'请核对返积分比例'</span>, { <span class="k">type</span>:<span class="v">'warning'</span> })
+    .then(() =&gt; { <span class="c">/* 原上传提交逻辑 */</span> })
+}</pre>
+        </div>
+        <p style="margin-top:12px;">三点：① 上传后先解析预览、不直接提交；② 比例量级异常（≤0 或过大）红色高亮；③ 确认弹窗回显“将写入 N 条 / 比例范围 X%~Y%”，把“零前端拦截”补成“提交前必须核对”。若产品可接受，更彻底的做法是加一个前端比例输入校验入口，取代整表上传。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

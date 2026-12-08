@@ -6,6 +6,10 @@ description: >-
   core 知识以代码为准（代码唯一来源），业务变动主要在 release 分支非 master。
 contains:
   knowledge:
+    # v2 机器索引说明与责任边界
+    - KB_V2.md
+    - CHANGELOG.md
+    - OWNERS.md
     # 域事实/规则（G2）
     - system-overview.md
     - constitution.md

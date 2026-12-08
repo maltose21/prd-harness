@@ -1,0 +1,80 @@
+{
+  "prd_id": "PRD-2026-035-kefu-point-query",
+  "title": "PLUS客服后台积分查询增强（生活服务包）",
+  "profile": "points-prd-flow-v1",
+  "modules": [
+    "point-pay",
+    "exchange"
+  ],
+  "requirement_types": {
+    "R1": "展示聚合类",
+    "R2": "展示聚合类",
+    "R3": "展示聚合类",
+    "R4": "展示聚合类"
+  },
+  "gap_judgment": {
+    "R1": "要改底层(本方新增适配,gap收窄为未接入上游既有能力)",
+    "R2": "复用+配置",
+    "R3": "配置/展示",
+    "R4": "复用/配置"
+  },
+  "design_required": false,
+  "design_skip_reason": "4个需求点经对抗+独立审核后,gap均收窄为复用/配置/本方适配接入,无需方案探索。R1虽标要改底层,但上游能力已存在且形态确定,属接入工作量评估而非方案设计。",
+  "prototype_required": false,
+  "prototype_skip_reason": "本方(积分中台)不新增任何UI。页面改动(增列/i入口/弹层/详情入口)全部在PLUS客服后台,由PLUS侧实现,不属本方交付范围。按prototypeGate'仅本方新增UI走prototype'判定跳过。",
+  "stages": {
+    "extract": {
+      "status": "done",
+      "versions": [
+        "v1",
+        "v2"
+      ],
+      "adversary_rounds": 1,
+      "reviewer_rounds": 1,
+      "product_questions_used": 1
+    },
+    "design": {
+      "status": "skipped"
+    },
+    "draft": {
+      "status": "done",
+      "versions": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "reviewer_rounds": 3,
+      "reviewer_round_notes": {
+        "round1": "完整三阶段协议，判 L0-未通过，19 项 findings（严重 6）",
+        "round2": "review-partial —— 原 Reviewer 连续三次网关中断(503/StreamTruncated×2)、一行未落盘，改为三路窄范围独立审核(A 判级+验收反作弊 / B 订单号取证 / C 分类取证)。判 L0 通过、L1 未通过（5 条严重）。丢失维度：阶段2 的 D7-B trace 对照",
+        "round3": "专补 Round 2 缺失的 D7-B trace 对照维。虚标 3 / 跳步 5 / 颗粒度 A−,A−,B+,B+ / 就本维度判可进 deliver，9 条 findings 已全部处置"
+      },
+      "product_questions_used": 0
+    },
+    "prototype": {
+      "status": "skipped"
+    },
+    "deliver": {
+      "status": "done",
+      "artifact": "deliver/final.md",
+      "lines": 422,
+      "gates_passed": [
+        "来源/置信度",
+        "推断标记",
+        "过期知识",
+        "代拍措辞",
+        "产品待确认",
+        "半成品占位",
+        "§3A+无页面变更豁免",
+        "技术术语",
+        "聚焦检查"
+      ]
+    }
+  },
+  "dong_cli": "unavailable — dong 命令在本机不存在，skill 内置的需求ID绑定与事件上报环节无法执行，已跳过并记录",
+  "notes": "最初误用 PRD-2026-034，该编号已被『同城急送权益接口接入』占用（并发会话），已迁移至本独占目录；034 内本方残留文件已被对方覆盖，误建空目录已清理。",
+  "review_strength_warning": "Round 2 未执行完整三阶段协议（缺 D7-B trace 对照），Round 3 专补该维。不得以'已过三轮'视同充分验证——三轮中只有 Round 1 是完整协议。",
+  "high_recurrence_risk": {
+    "下游订单号": "连续四轮判错且四次错法不同（类型范围→更大类型范围→字段数→字段语义）。根因：前三轮都在问'哪些权益类型有订单号'，而它实际由下单链路决定。v3 已改为三步判定(§3.4.1)。后续任何涉及该字段的需求必须先读 §3.4.1。"
+  }
+}

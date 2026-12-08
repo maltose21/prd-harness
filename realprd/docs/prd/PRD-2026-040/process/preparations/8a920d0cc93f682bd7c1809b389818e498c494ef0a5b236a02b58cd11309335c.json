@@ -1,0 +1,101 @@
+{
+  "checklist_path": "extract/v1.md",
+  "checklist_text": "# 需求提取 — 月卡xPLUS连续包年（卡中台）\n\n## 一、范围与需求点\n\n用户要求\"基于需求输出卡中台部分 PRD\"，本次只写卡中台模块（对接崔兆明）。不包含门详优惠券楼层、门详小购前台、月卡频道、开通记录页、弹层、秒送频道、购物车中台、PLUS 系统等其他系统模块，这些作为上下游依赖处理。\n\n- R1：判断用户加车后小购当单是否可推荐月卡、月卡试算逻辑保持不变，复用现状推卡判断与试算，不新增推卡能力、不改试算口径。[from:BRD ⑦.1]\n- R2：能推月卡时，在现有小购推卡流程里调月卡系统，月卡系统新增返回 PLUS 身份（可转签/可领取），卡中台透传回前台；卡中台只透传月卡系统返回的 PLUS 身份，不自行调 PLUS 判断身份。[from:BRD ⑦.2]\n- R3：领取弹层调卡中台获取门店折扣——复用现有月卡试算能力（即本单可减金额），卡中台零新增，弹层调同一试算口径拿抵扣金额。[from:BRD ④.2；用户确认 2026-12-03 门店折扣=现有试算能力复用]\n\n三条需求（R1/R2/R3）合为一次改动：核心新增是\"透传 PLUS 身份\"（R2），其余（推卡判断、试算、门店折扣）均复用现状能力，不改口径。\n\n## 二、现状与改动点\n\n| 项目 | 三档定性 | 取证结论 |\n|---|---|---|\n| 小购推月卡判断（能否推月卡） | 复用 | 现状已有门详/购物车推荐超级月卡场景（mealBrandMonthlyRechargeInfoRecommendFromShop/Cart），走 Monthly* 策略类，判断链路已存在，不新建 |\n| 月卡试算（本单再减X元） | 复用 | 现状 doMonthlyCardRecommend + 模拟勾选试算已算出月卡抵扣金额，X 取现成试算值，不改口径 |\n| 月卡规则查询（调月卡系统） | 复用 | 现状 QueryMonthlyCardRechargeInfoStrategy 调 mealCardSoaService.queryMonthlyCardRules 拿月卡规则/券包/用户身份，链路已存在 |\n| PLUS 身份（可转签/可领取）字段 | 业务信息扩展 | 现状月卡规则 DTO（MonthlyCardRulesDTO）已有 userIdentity（用户身份，透传 MONTHLY_CARD_USER_IDENTITY），但无\"PLUS 身份（可转签/可领取）\"字段；本次月卡系统新增该身份判断并返回，卡中台透传 |\n| 卡中台自行判断 PLUS 身份 | 不做 | 身份判断由月卡系统（月卡 center）调 PLUS 完成，卡中台只透传月卡返回结果，不直接调 PLUS |\n| 门店折扣（领取弹层） | 复用 | 领取弹层调卡中台获取的门店折扣=现有月卡试算出的本单可减金额，弹层调同一试算口径，卡中台零新增（用户确认 2026-12-03） |\n\n## 三、边界与依赖\n\n| 事项 | 判定 | 依据 |\n|---|---|---|\n| 透传触发条件 | 能推月卡时透传，不能推月卡时不透传 | BRD ⑦.2 原文「能推月卡时…透传」已明确 |\n| 判断/试算逻辑 | 不变，默认勾选试算不改 | BRD ⑦.1 原文「判断逻辑不变、试算逻辑不变」 |\n| 身份判断归谁 | 月卡系统（月卡 center）调 PLUS，卡中台只透传 | BRD 涉及系统表：月卡center=查询PLUS身份，卡中台=透传 |\n| 上游依赖 | 月卡系统需先新增 PLUS 身份判断并返回，卡中台才能透传 | BRD ⑦.2「月卡新增PLUS身份…回传前台」 |\n\n以上均为原文已覆盖的边界，无卡中台侧未决阻塞问题。\n\n## 四、充分性与矩阵\n\n| 维度 | 结论 | 依据 |\n|---|---|---|\n| 身份判断归谁 | 月卡系统（月卡 center）调 PLUS 判断，卡中台透传 | BRD 涉及系统表：月卡center=查询PLUS身份信息，卡中台=透传PLUS身份信息 |\n| 卡中台是否改判断/试算 | 不改 | BRD ⑦.1 明确\"判断逻辑不变、试算逻辑不变\" |\n| 透传取值 | 可转签 / 可领取 两态 | BRD ⑦.2 原文 |\n| 触发条件 | 能推月卡时 | BRD ⑦.2 原文\"能推月卡时\" |\n| 下游 | 购物车中台透传给前台，购物车中台不处理默认选中 | BRD ⑧ |\n\n金额、状态、顺序、时限无新增；到账时机、取消粒度、赠金本金次序、重复事件均不涉及卡中台本期改动（发放/落库归 PLUS 与月卡系统）。\n",
+  "selected_evidence": [
+    {
+      "at": "2026-12-03T07:12:39.446309+00:00",
+      "end": 483,
+      "fact_excerpt": "[core:代码分析 ExportRecommendRechargeBizSceneEnum.java 行19-50]\n| mealBrandRechargeInfoRecommendFromShop | 门详推荐品牌饭卡充值档位(并模拟试算) | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromCart | 购物车推荐品牌饭卡充值档位(并模拟试算) | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromCart2DSJ | 购物车未勾选状态推荐充值档位(并返回推卡结果)计算到手价 | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromPDP2DSJ | 商详推荐充值档位(并返回推卡结果)计算到手价 | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromDSJ | 到手价推荐充值档位(并返回推卡结果)计算到手价 | 品牌饭卡 |\n| checkOutWithRechargeShoppingCardV3 | 结算即买即用(购物卡-品牌饭卡)V3 | 品牌饭卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromShop | 门详推荐超级月卡充值(并模拟试算) | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromCart | 购物车推荐超级月卡(并模拟试算) | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromCart2DSJ | 购物车未勾选状态推荐超级月卡(并返回推卡结果)计算到手价 | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromPDP2DSJ | 商详推荐超级月卡(并返回推卡结果)计算到手价 | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromDSJ | 到手价推荐超级月卡(并返回推卡结果)计算到手价 | 月卡 |\n| checkOutWithRechargeMonthlyBrandMealCard | 结算即买即用(超级月卡代我充，单门店返回直接充) | 月卡 |\n> 场景值 `bizSceneCode` 决定加载哪套 `RecommendRechargeBizSceneConfig`（ducc），从而决定支持的活动类型集、是否混合推荐(monthlyBrandMealCardMixRecommend)、是否允许零待支付(allowPayAmountZero)等开关。",
+      "kind": "read",
+      "quote": "## 8. 充值推荐场景枚举（饭卡/月卡相关触点）\n\n[core:代码分析 ExportRecommendRechargeBizSceneEnum.java 行19-50]\n\n| code | 说明 | 卡域 |\n|------|------|------|\n| mealBrandRechargeInfoRecommendFromShop | 门详推荐品牌饭卡充值档位(并模拟试算) | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromCart | 购物车推荐品牌饭卡充值档位(并模拟试算) | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromCart2DSJ | 购物车未勾选状态推荐充值档位(并返回推卡结果)计算到手价 | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromPDP2DSJ | 商详推荐充值档位(并返回推卡结果)计算到手价 | 品牌饭卡 |\n| mealBrandRechargeInfoRecommendFromDSJ | 到手价推荐充值档位(并返回推卡结果)计算到手价 | 品牌饭卡 |\n| checkOutWithRechargeShoppingCardV3 | 结算即买即用(购物卡-品牌饭卡)V3 | 品牌饭卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromShop | 门详推荐超级月卡充值(并模拟试算) | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromCart | 购物车推荐超级月卡(并模拟试算) | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromCart2DSJ | 购物车未勾选状态推荐超级月卡(并返回推卡结果)计算到手价 | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromPDP2DSJ | 商详推荐超级月卡(并返回推卡结果)计算到手价 | 月卡 |\n| mealBrandMonthlyRechargeInfoRecommendFromDSJ | 到手价推荐超级月卡(并返回推卡结果)计算到手价 | 月卡 |\n| checkOutWithRechargeMonthlyBrandMealCard | 结算即买即用(超级月卡代我充，单门店返回直接充) | 月卡 |\n\n> 场景值 `bizSceneCode` 决定加载哪套 `RecommendRechargeBizSceneConfig`（ducc），从而决定支持的活动类型集、是否混合推荐(monthlyBrandMealCardMixRecommend)、是否允许零待支付(allowPayAmountZero)等开关。",
+      "ref": "knowledge/core/meal-card.md",
+      "requirement": "判断用户加车后小购当单是否可推荐月卡、月卡试算逻辑保持不变，复用现状推卡判断与试算，不新增推卡能力、不改试算口径。[from:BRD ⑦.1]",
+      "rid": "R1",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+      "start": 464,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T07:12:39.518282+00:00",
+      "end": 113,
+      "kind": "read",
+      "quote": "            extMap.put(ExpKeyConstants.ESTIMATED_SAVE_AMOUNT, rule.getEstimatedSaveAmount());\n            extMap.put(ExpKeyConstants.COUPON_MAX_DISCOUNT, rule.getCouponMaxDiscount());\n            extMap.put(ExpKeyConstants.MONTHLY_CARD_IMG, rule.getMonthlyCardImg());\n            extMap.put(ExpKeyConstants.MONTHLY_CARD_TOP_NAME, rule.getTopName());\n            if (CollectionUtils.isNotEmpty(rule.getMidInfoList())){\n                extMap.put(ExpKeyConstants.MONTHLY_CARD_MID_INFO_LIST, JSON.toJSONString(rule.getMidInfoList()));\n            }\n            extMap.put(ExpKeyConstants.MONTHLY_CARD_BOTTOM_BENEFIT, rule.getBottomBenefit());\n            extMap.put(ExpKeyConstants.MONTHLY_CARD_USER_IDENTITY, rule.getUserIdentity());\n            extMap.put(ExpKeyConstants.MONTHLY_USER_TAG, rule.getMonthlyUserTag());",
+      "ref": "/Users/cuizhaoming1/jd-repos/virtual-card-sdk/virtual-card-sdk-service/src/main/java/com/jd/trade/card/integrate/service/strategy/shopcard/QueryMonthlyCardRechargeInfoStrategy.java",
+      "requirement": "能推月卡时，在现有小购推卡流程里调月卡系统，月卡系统新增返回 PLUS 身份（可转签/可领取），卡中台透传回前台；卡中台只透传月卡系统返回的 PLUS 身份，不自行调 PLUS 判断身份。[from:BRD ⑦.2]",
+      "rid": "R2",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+      "start": 104,
+      "use": "code"
+    },
+    {
+      "at": "2026-12-03T07:13:55.162534+00:00",
+      "end": 381,
+      "fact_excerpt": "   - extMap：`ESTIMATED_SAVE_AMOUNT`(预计省)、`COUPON_MAX_DISCOUNT`(券最大优惠)、`MONTHLY_CARD_IMG`(月卡图)、`MONTHLY_CARD_TOP_NAME`(顶部名称)、`MONTHLY_CARD_MID_INFO_LIST`(中部信息列表，JSON)、`MONTHLY_CARD_BOTTOM_BENEFIT`(底部权益文案)、`MONTHLY_CARD_USER_IDENTITY`(用户身份)、`MONTHLY_USER_TAG`(月卡用户标签)、`MONTHLY_CARD_COUPON_RIGHTS_TYPE_SORT_VALUE`(权益类型排序值) [core:代码分析 QueryMonthlyCardRechargeInfoStrategy.java 行104-113 快照43de5317c新增]\n   - 券级 extMap（buildOrderGiftInfo）新增：`MONTHLY_CARD_COUPON_RIGHTS_TYPE`(权益类型)、`MONTHLY_CARD_COUPON_RIGHTS_TYPE_SORT_VALUE`(权益类型排序值)、`MONTHLY_CARD_TOP_NAME`、`MONTHLY_CARD_MID_INFO_LIST`、`MONTHLY_CARD_BOTTOM_BENEFIT` [core:代码分析 QueryMonthlyCardRechargeInfoStrategy.java 行146-157 快照43de5317c新增]\n> 2026-07 新增：月卡规则(MonthlyCardRulesDTO)与券(MonthlyCardCouponDTO)扩充了一批**端上展示字段**——顶部名称、中部信息列表、底部权益、用户身份、月卡用户标签、权益类型及其排序值，均透传到 extMap 供端上渲染。属展示能力增强，无业务逻辑变更。[core:代码分析 MonthlyCardRulesDTO.java / MonthlyCardCouponDTO.java 快照43de5317c]",
+      "kind": "read",
+      "quote": "   - extMap：`ESTIMATED_SAVE_AMOUNT`(预计省)、`COUPON_MAX_DISCOUNT`(券最大优惠)、`MONTHLY_CARD_IMG`(月卡图)、`MONTHLY_CARD_TOP_NAME`(顶部名称)、`MONTHLY_CARD_MID_INFO_LIST`(中部信息列表，JSON)、`MONTHLY_CARD_BOTTOM_BENEFIT`(底部权益文案)、`MONTHLY_CARD_USER_IDENTITY`(用户身份)、`MONTHLY_USER_TAG`(月卡用户标签)、`MONTHLY_CARD_COUPON_RIGHTS_TYPE_SORT_VALUE`(权益类型排序值) [core:代码分析 QueryMonthlyCardRechargeInfoStrategy.java 行104-113 快照43de5317c新增]\n   - 券级 extMap（buildOrderGiftInfo）新增：`MONTHLY_CARD_COUPON_RIGHTS_TYPE`(权益类型)、`MONTHLY_CARD_COUPON_RIGHTS_TYPE_SORT_VALUE`(权益类型排序值)、`MONTHLY_CARD_TOP_NAME`、`MONTHLY_CARD_MID_INFO_LIST`、`MONTHLY_CARD_BOTTOM_BENEFIT` [core:代码分析 QueryMonthlyCardRechargeInfoStrategy.java 行146-157 快照43de5317c新增]\n\n> 2026-07 新增：月卡规则(MonthlyCardRulesDTO)与券(MonthlyCardCouponDTO)扩充了一批**端上展示字段**——顶部名称、中部信息列表、底部权益、用户身份、月卡用户标签、权益类型及其排序值，均透传到 extMap 供端上渲染。属展示能力增强，无业务逻辑变更。[core:代码分析 MonthlyCardRulesDTO.java / MonthlyCardCouponDTO.java 快照43de5317c]",
+      "ref": "knowledge/core/meal-card.md",
+      "requirement": "能推月卡时，在现有小购推卡流程里调月卡系统，月卡系统新增返回 PLUS 身份（可转签/可领取），卡中台透传回前台；卡中台只透传月卡系统返回的 PLUS 身份，不自行调 PLUS 判断身份。[from:BRD ⑦.2]",
+      "rid": "R2",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+      "start": 378,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:19:13.219786+00:00",
+      "end": 282,
+      "fact_excerpt": "[core:代码分析 CommonRechargeInfoServiceImpl.java doMonthlyCardRecommend 快照d64d594a 行2934-3066；commit 9b0313b72/43fe472bd]\n被 §3.1/§3.3 严选与混合策略调用，决定\"哪些月卡代我充卡走已有余额抵扣、哪些需即买即用补次数\"。入参 `(model, rechargeInfoVos, finalPriceCalConfig)`：\n1. `monthlyCanUseMids` 空→直接返回。\n2. 建 mid→月卡代我充档位映射：只取 `supportMonthlyCard=true` 的卡，**仅保留最优档位=第一个**(`rechargePriceInfos.get(0)`)。\n3. 逐 mid 处理，仅\"待支付金额>0\"才纳入；余额≥待抵扣时——**必须本金余额(bjBalance)>0 且赠金余额(zjBalance)>0（本金和赠金都有可用余额）才把该 mid 计入可扣减月卡**（20260611 新增，与用卡逻辑一致）；否则需额外即买即用档位（本金+赠金后能覆盖，或 `deductValidateType==TAG_ONE`）。\n4. 月卡次数判定（**2026-11 背包式新口径**，取代\"mid 张数前N切分\"老口径）：先由计次引擎（§3.7）算出计次总单元数 `totalCount` 与逐 mid 单元数 `usageByMid`；`availableMonthlyCardBalance >= totalCount` →全部走月卡余额(`monthlyBalanceCanUseMids`)；不够时按\"赠金抵扣金额降序\"排序逐 mid **背包式分配**：每个 mid 的需求 = 该 mid 的单元数（`usageByMid.getOrDefault(mid,1)`，VENDER 老口径下每 mid=1、与按张数等价）；**动态门槛**——余额+充值池剩余合起来仍不够的 mid 整卡跳过（后续更小的 mid 仍可装入）；**整卡互斥**——能被剩余余额装下的进余额集，否则进即买即用集(`monthlyRechargeAndUseAmountCanUseMids`)；剩余次数**严格顺序消耗**：先扣光余额再扣充值池。灰度判定与计次结果挂载在本方法内一处完成（行3012-3015）。2026-11 前老口径为\"按可用 mid 张数判定 + 前 availableCount 个切分\"。[core:代码分析 CommonRechargeInfoServiceImpl.java 行3021, 3030-3069 快照d64d594a；旧实现 43de5317c 行2931-2962 已被推翻]\n5. 赠金抵扣排序：有 `finalPriceCalConfig` 走 `virtualCardFinalPriceApi.calVirtualCardDiscount`；否则本地 `calMidCalSubAssetDiscountAmountForSort`（按本赠金等比例：赠金抵扣=实际抵扣×赠金/(本金+赠金)）。\n6. 结算特殊：`filterMonthlyRechargeWithCheckRelatedBalance=true` 且有互斥饭卡有余额→`blockMonthlyRechargeRecommend`（不推月卡即买即用）。\n> 双余额门禁(20260611)是\"推荐月卡增加校验项\"这批提交的核心业务规则，PRD 谈月卡代我充抵扣条件必须体现\"本金、赠金都需有余额\"。余额直用全量分支的双余额门禁（本金>0 且赠金>0，行2986-2988）未变。[core:代码分析 CommonRechargeInfoServiceImpl.java 行2983-2987 快照d64d594a]",
+      "kind": "read",
+      "quote": "### 3.5 doMonthlyCardRecommend（月卡代我充推荐核心算法）\n\n[core:代码分析 CommonRechargeInfoServiceImpl.java doMonthlyCardRecommend 快照d64d594a 行2934-3066；commit 9b0313b72/43fe472bd]\n\n被 §3.1/§3.3 严选与混合策略调用，决定\"哪些月卡代我充卡走已有余额抵扣、哪些需即买即用补次数\"。入参 `(model, rechargeInfoVos, finalPriceCalConfig)`：\n1. `monthlyCanUseMids` 空→直接返回。\n2. 建 mid→月卡代我充档位映射：只取 `supportMonthlyCard=true` 的卡，**仅保留最优档位=第一个**(`rechargePriceInfos.get(0)`)。\n3. 逐 mid 处理，仅\"待支付金额>0\"才纳入；余额≥待抵扣时——**必须本金余额(bjBalance)>0 且赠金余额(zjBalance)>0（本金和赠金都有可用余额）才把该 mid 计入可扣减月卡**（20260611 新增，与用卡逻辑一致）；否则需额外即买即用档位（本金+赠金后能覆盖，或 `deductValidateType==TAG_ONE`）。\n4. 月卡次数判定（**2026-11 背包式新口径**，取代\"mid 张数前N切分\"老口径）：先由计次引擎（§3.7）算出计次总单元数 `totalCount` 与逐 mid 单元数 `usageByMid`；`availableMonthlyCardBalance >= totalCount` →全部走月卡余额(`monthlyBalanceCanUseMids`)；不够时按\"赠金抵扣金额降序\"排序逐 mid **背包式分配**：每个 mid 的需求 = 该 mid 的单元数（`usageByMid.getOrDefault(mid,1)`，VENDER 老口径下每 mid=1、与按张数等价）；**动态门槛**——余额+充值池剩余合起来仍不够的 mid 整卡跳过（后续更小的 mid 仍可装入）；**整卡互斥**——能被剩余余额装下的进余额集，否则进即买即用集(`monthlyRechargeAndUseAmountCanUseMids`)；剩余次数**严格顺序消耗**：先扣光余额再扣充值池。灰度判定与计次结果挂载在本方法内一处完成（行3012-3015）。2026-11 前老口径为\"按可用 mid 张数判定 + 前 availableCount 个切分\"。[core:代码分析 CommonRechargeInfoServiceImpl.java 行3021, 3030-3069 快照d64d594a；旧实现 43de5317c 行2931-2962 已被推翻]\n5. 赠金抵扣排序：有 `finalPriceCalConfig` 走 `virtualCardFinalPriceApi.calVirtualCardDiscount`；否则本地 `calMidCalSubAssetDiscountAmountForSort`（按本赠金等比例：赠金抵扣=实际抵扣×赠金/(本金+赠金)）。\n6. 结算特殊：`filterMonthlyRechargeWithCheckRelatedBalance=true` 且有互斥饭卡有余额→`blockMonthlyRechargeRecommend`（不推月卡即买即用）。\n\n> 双余额门禁(20260611)是\"推荐月卡增加校验项\"这批提交的核心业务规则，PRD 谈月卡代我充抵扣条件必须体现\"本金、赠金都需有余额\"。余额直用全量分支的双余额门禁（本金>0 且赠金>0，行2986-2988）未变。[core:代码分析 CommonRechargeInfoServiceImpl.java 行2983-2987 快照d64d594a]",
+      "ref": "knowledge/core/meal-card.md",
+      "requirement": "领取弹层调卡中台获取门店折扣——复用现有月卡试算能力（即本单可减金额），卡中台零新增，弹层调同一试算口径拿抵扣金额。[from:BRD ④.2；用户确认 2026-12-03 门店折扣=现有试算能力复用]",
+      "rid": "R3",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+      "start": 270,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:33:40.758574+00:00",
+      "blocking": true,
+      "kind": "ask",
+      "quote": "原始需求④弹层写「领取弹层调卡中台（崔兆明）获取门店折扣」。卡中台知识库/源码里没有「门店折扣」这个独立能力，但门详小购2.1有「本单再减X元（X取卡中台试算）」。这里的「门店折扣」指什么？",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl#70271dab-b0ed-4c39-b2f2-16ce32d44638",
+      "requirement": "领取弹层调卡中台获取门店折扣——复用现有月卡试算能力（即本单可减金额），卡中台零新增，弹层调同一试算口径拿抵扣金额。[from:BRD ④.2；用户确认 2026-12-03 门店折扣=现有试算能力复用]",
+      "rid": "R3",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+      "session": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce",
+      "timestamp": "2026-12-03T07:41:38.860Z"
+    },
+    {
+      "at": "2026-12-03T13:33:56.445919+00:00",
+      "blocking": true,
+      "kind": "answer",
+      "question": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl#70271dab-b0ed-4c39-b2f2-16ce32d44638",
+      "quote": "就是现有试算能力复用",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl#c231e65a-101b-4e9b-9089-18dbed3c1560",
+      "reply_text": "就是现有试算能力复用",
+      "requirement": "领取弹层调卡中台获取门店折扣——复用现有月卡试算能力（即本单可减金额），卡中台零新增，弹层调同一试算口径拿抵扣金额。[from:BRD ④.2；用户确认 2026-12-03 门店折扣=现有试算能力复用]",
+      "resolution": "decided",
+      "rid": "R3",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e",
+      "session": "c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce",
+      "timestamp": "2026-12-03T13:16:59.204Z"
+    }
+  ],
+  "writer": {
+    "input": {
+      "checklist": "c8b8825f8227eb59a8a1f1724e401b05bd492df198eadd927fa146ec9bd80c42",
+      "evidence": "ed10173400cf40fce3a39f8fd66a6d3bb237747cf052f8f1aa7a79fda43c87d7",
+      "original": "3b85fe401bfe866a5c3b396d212206376d53c2966bf9a557cca83b25eb135bb4",
+      "run": "b6037230-845b-4a01-9af4-ecd15490940e"
+    },
+    "skills": {
+      "extract-pipeline": "afe0a9ac8362caf5b6f9c0d6d51931567e55fd9fcdd58f2ee1abff0dbfac9e1e",
+      "knowledge-loader": "16ae6f8807de19c41f16457b2e55ddd963c1fe9bfb6e10d69f3792b347533a74",
+      "prd-writer": "0e83c0fae67208fe09e176edfbb844dc1b5b6c398a151c2205b37ee4b5ebaa75"
+    },
+    "template": {
+      "path": "knowledge/templates/prd-by-type.md",
+      "sha256": "c359c789134ecee19d6dfb076c9f7b0b68bf9ae64c685104d15924e05a54588a"
+    }
+  }
+}

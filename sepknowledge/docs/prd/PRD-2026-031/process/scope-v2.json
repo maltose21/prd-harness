@@ -1,0 +1,71 @@
+{
+  "prd_id": "PRD-2026-031",
+  "version": 2,
+  "date": "2026-11-12",
+  "status": "code-evidence-received-pending-independent-extract-review",
+  "authorization": {
+    "source": "extract/original-input.md",
+    "scope": "根据指定BRD生成积分商城PRD；可以使用本地sepknowledge技能和知识库",
+    "knowledge_write_authorized": false
+  },
+  "evidence": "process/gap-evidence-v1.md（主流程只读Git补证）",
+  "items": [
+    {
+      "id": "S1",
+      "requirement": "在现有PLUS兑换成功回跳环节接收并使用returnUrl",
+      "owner": "积分商城",
+      "classification": "本方新增",
+      "basis": "BRD需求内容1；GE-3只在旧前端快照未发现本期returnUrl消费，不能说全部当前线上不支持",
+      "current_state": "C端成功回跳为改造落点；非零元单先收银台，不因提单成功提前改为完成页；无returnUrl保持原分支",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S2",
+      "requirement": "回跳链接追加exchangeTime、orderId、exchangeId",
+      "owner": "积分商城",
+      "classification": "本方新增",
+      "basis": "BRD需求内容2；GE-1/2证明三个字段已有同笔详情，提单只返回exchangeId",
+      "current_state": "按本次exchangeId、businessType和当前用户查询本条兑换；orderId取businessOrderId，exchangeId沿用C端本次ID，exchangeTime取兑换下单时间；两个ID可同值，不强行互换；详情可能为空，URL时间格式仍待双方联调",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S3",
+      "requirement": "原提单、收银、积分扣减、库存与权益发放",
+      "owner": "积分商城",
+      "classification": "本方复用",
+      "basis": "BRD只改成功回跳，GE-3显示非零元单需先收银；本期不动交易模型",
+      "current_state": "只保持衔接，不展开消费写、库存、取消或缓存治理；未取得回跳信息不能改判兑换失败或再次提单",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S4",
+      "requirement": "提供整体URL编码的returnUrl及PLUS原参数",
+      "owner": "PLUS",
+      "classification": "外部依赖",
+      "basis": "BRD需求内容1",
+      "current_state": "只定义本方上游输入；PLUS实际上线情况未核实，不虚构排期",
+      "function": "兑换成功回跳PLUS"
+    },
+    {
+      "id": "S5",
+      "requirement": "PLUS完成页展示商品信息与复购券权益",
+      "owner": "PLUS",
+      "classification": "外部依赖",
+      "basis": "BRD背景，用户只要求积分商城PRD",
+      "current_state": "不设计PLUS内部查询、页面、券发放或展示策略；其SKU缓存具体层级未核实",
+      "function": null
+    }
+  ],
+  "excluded_from_local_changes": [
+    "新增skuId/skuName为回跳字段",
+    "将示例businessGroup/businessType/sourceCode/活动/商品固化为全量硬过滤",
+    "重算PLUS提供的exchangeScore/linePrice/categoryId",
+    "提单、收银、扣分、库存、限购、发券、取消与缓存模型改造",
+    "异常页面、失败文案、重试次数、自动补偿、退款、域名白名单",
+    "将既有查看订单入口候选强推为BRD新增功能",
+    "批次、定时、历史回刷与容量阈值"
+  ],
+  "product_questions": [],
+  "independent_scope_review": "未执行；本提取上下文不冒充独立边界审查",
+  "evidence_boundary": "后端是本机origin/release快照；前端仅2026-06-30 master快照且没有origin/release；无线上部署证据"
+}

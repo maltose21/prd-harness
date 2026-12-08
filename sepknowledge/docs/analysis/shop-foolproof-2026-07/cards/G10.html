@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 门店库存（G10 净化写错变量）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; } pre .e { color:#ff9b9b; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G10</span>
+    <h1>门店库存（新版 subGoodTable）— 净化函数写错变量，形同虚设</h1>
+    <span class="route">sepActivity · subGoodTable.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：弹窗/子表单语义示意 -->
+    <div class="proto">
+      <div class="proto-label">页面原型（门店库存分配示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 门店库存 子表单示意，非整页真图 · 聚焦「净化写错变量」</span>
+        <div class="mock-title">分配门店库存</div>
+        <div class="mock-fld">
+          <label><span class="req">*</span>门店库存 count</label>
+          <input class="fld bad" value="12.34abc" readonly>
+          <div class="mock-hint">← 页面 v-model 绑的是 stockForm.count，净化函数却去洗 this.count（另一个没人用的变量）</div>
+        </div>
+        <span class="mock-cta">确定</span>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述（P5：校验写了但空转）</h2>
+        <p><strong>门店库存 <code>count</code></strong>：<code>changeCount</code> 本意是"输入时净化数值"，但它<strong>把清洗结果写进了 <code>this.count</code> 这个没人用的变量</strong>，而页面输入框 v-model 绑的是 <code>stockForm.count</code>。结果就是——<strong>用户真正输入的那个 model 从头到尾没被清洗过</strong>。<span class="loc">subGoodTable.vue:300-302</span></p>
+        <ul>
+          <li>开发本来是想防呆的，写了净化函数；一个变量名写错，整个防呆空转。</li>
+          <li>最阴的一点：函数存在、看着"有校验"，code review 扫过去以为防住了，其实 <code>this.count</code> 改完根本没人读。</li>
+        </ul>
+        <span class="impact">想设 100 填成 12.34abc → 净化没作用到真 model → 脏值 / 小数直接进门店库存分配</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>两步：① <strong>先把变量名改对</strong>（净化要写回 v-model 绑定的那个 model）；② 更彻底的做法是干脆<strong>换成 <code>el-input-number</code></strong>，让组件自己保证数字形态，不再依赖手写净化函数。照抄 <code>StockTaskSetting.vue:254-263</code>。</p>
+        <div class="fix-box">
+          <div class="std">✓ 根因修复：净化写回正确的 model（或直接换控件）</div>
+<pre><span class="c">// 错误：洗了一个没人用的变量</span>
+changeCount() { <span class="e">this.count</span> = String(this.count).replace(...) }
+<span class="c">// 正确：洗 v-model 真正绑定的那个</span>
+changeCount() { this.<span class="k">stockForm.count</span> = String(this.stockForm.count).replace(...) }
+
+<span class="c">&lt;!-- 更稳：换 el-input-number，天生保证数字形态，不靠手写净化 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"stockForm.count"</span>
+  <span class="k">:min</span>=<span class="v">"1"</span> <span class="k">:max</span>=<span class="v">"availableStock"</span>
+  <span class="k">:precision</span>=<span class="v">"0"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span></pre>
+        </div>
+        <p style="margin-top:12px;">关键：① 这不是"没写校验"，是"校验写到了错的变量上"——先修变量名；② 换成 <code>el-input-number</code> 能从根上避免这类"净化函数和 model 对不上"的坑；③ 顺带补 <code>:max="availableStock"</code>（见 G11）。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

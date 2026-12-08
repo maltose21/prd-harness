@@ -1,0 +1,1587 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-11-12",
+  "initial": "docs/prd/PRD-2026-039-pop-bean-validate-income/draft/v1.md",
+  "final": "docs/prd/PRD-2026-039-pop-bean-validate-income/deliver/final.md",
+  "source_binding": {
+    "schema": "prd-process-analyzer/adoption-sources/v1",
+    "path_base": "units_file_parent",
+    "initial": {
+      "path": "../../draft/v1.md",
+      "sha256": "875aec1eb1d93f94ee7dec3b4903624a54a7613599072eed86a83d2809d1c670"
+    },
+    "final": {
+      "path": "../../deliver/final.md",
+      "sha256": "ffdc9c2ab1a2c7f8ae931309726469cac360e0708d5abd6d0d8a2e1e80a13afe"
+    }
+  },
+  "unit_count": 66,
+  "excluded_non_content_count": 5,
+  "excluded_builtin_count": 5,
+  "excluded_profile_count": 0,
+  "raw_unit_count": 71,
+  "raw_unit_inventory": [
+    {
+      "text": "# POP 发豆验资接口（C 端）— 产品版 PRD",
+      "lines": [
+        1,
+        1
+      ],
+      "raw_unit": 1,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U001"
+    },
+    {
+      "text": "> PRD-2026-039 ｜ 本方：pop-bean（POP 商家京豆服务）",
+      "lines": [
+        3,
+        3
+      ],
+      "raw_unit": 2,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U002"
+    },
+    {
+      "text": "> 需求来源：用户对话（2026-11-26）「生成一个 c 端用的验资接口，目前已经有一个，不过那个是使用豆池发豆的，现在要做一个使用 pop 发豆的验资接口，逻辑类似」",
+      "lines": [
+        4,
+        4
+      ],
+      "raw_unit": 3,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U003"
+    },
+    {
+      "text": "## 1. 背景与本期改动",
+      "lines": [
+        6,
+        6
+      ],
+      "raw_unit": 4,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U004"
+    },
+    {
+      "text": "C 端业务在给用户发「POP 商家豆」之前，需要先验资——确认这一单能不能发、还能发多少，避免直接发豆才发现预算不够、次数超限而失败。",
+      "lines": [
+        8,
+        8
+      ],
+      "raw_unit": 5,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U005"
+    },
+    {
+      "text": "现有「豆池发豆」场景已经有验资接口：发豆前只读校验豆池预算是否充足，返回「可发 + 豆池剩余额度」，不真正发豆 [from:代码 jifen-soa]。",
+      "lines": [
+        10,
+        10
+      ],
+      "raw_unit": 6,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U006"
+    },
+    {
+      "text": "但「POP 发豆」场景没有对应的验资接口——pop-bean 虽然有一个「是否允许发放」的校验，但只返回「能/不能」，正常路径不返回剩余可发额度，满足不了发豆前验资的诉求 [from:代码 pop-bean]。",
+      "lines": [
+        10,
+        10
+      ],
+      "raw_unit": 7,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U007"
+    },
+    {
+      "text": "本期在 pop-bean 新增一个 POP 发豆验资接口，逻辑对标豆池发豆验资：只读校验、不落账，返回「可发 + 不可发原因 + 剩余可发额度」。",
+      "lines": [
+        12,
+        12
+      ],
+      "raw_unit": 8,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U008"
+    },
+    {
+      "text": "**本次不做**：不改发豆主链路（实际发豆、扣预算、发豆到账都不动）；",
+      "lines": [
+        14,
+        14
+      ],
+      "raw_unit": 9,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U009"
+    },
+    {
+      "text": "不动豆池发豆验资；",
+      "lines": [
+        14,
+        14
+      ],
+      "raw_unit": 10,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U010"
+    },
+    {
+      "text": "不新增页面（纯后端接口）。",
+      "lines": [
+        14,
+        14
+      ],
+      "raw_unit": 11,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U011"
+    },
+    {
+      "text": "## 3. 功能需求",
+      "lines": [
+        16,
+        16
+      ],
+      "raw_unit": 12,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U012"
+    },
+    {
+      "text": "### 3.1 POP 发豆验资接口",
+      "lines": [
+        18,
+        18
+      ],
+      "raw_unit": 13,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U013"
+    },
+    {
+      "text": "调用方在给用户发 POP 商家豆之前调本接口，只校验、不真正发豆，拿到结果后自行决定是否继续发豆。",
+      "lines": [
+        20,
+        20
+      ],
+      "raw_unit": 14,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U014"
+    },
+    {
+      "text": "**传什么**",
+      "lines": [
+        22,
+        22
+      ],
+      "raw_unit": 15,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U015"
+    },
+    {
+      "text": "| 传什么 | 含义 |",
+      "lines": [
+        24,
+        24
+      ],
+      "raw_unit": 16,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U016"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        25,
+        25
+      ],
+      "raw_unit": 17,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 调用方身份 | 谁在调（接入 pop-bean 时分配的调用方标识） |",
+      "lines": [
+        26,
+        26
+      ],
+      "raw_unit": 18,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U017"
+    },
+    {
+      "text": "| 商家计划 | 用哪个 POP 商家的哪个发豆计划 |",
+      "lines": [
+        27,
+        27
+      ],
+      "raw_unit": 19,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U018"
+    },
+    {
+      "text": "| 发放对象 | 发给哪个用户（按用户标识 / 手机号 / 订单号等方式定位） |",
+      "lines": [
+        28,
+        28
+      ],
+      "raw_unit": 20,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U019"
+    },
+    {
+      "text": "| 发放数量 | 这次要发多少豆 |",
+      "lines": [
+        29,
+        29
+      ],
+      "raw_unit": 21,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U020"
+    },
+    {
+      "text": "**校验规则**（按序执行，命中即返回「不可发」，不继续后续校验）",
+      "lines": [
+        31,
+        31
+      ],
+      "raw_unit": 22,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U021"
+    },
+    {
+      "text": "| 校验项 | 不通过时返回 |",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 23,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U022"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        34,
+        34
+      ],
+      "raw_unit": 24,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 请求防重 | 同一请求重复提交，返回首次结果 |",
+      "lines": [
+        35,
+        35
+      ],
+      "raw_unit": 25,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U023"
+    },
+    {
+      "text": "| 计划操作鉴权 | 调用方无权操作该商家计划 |",
+      "lines": [
+        36,
+        36
+      ],
+      "raw_unit": 26,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U024"
+    },
+    {
+      "text": "| 是否已发放 | 该用户在该计划已发过，不可重复发放 |",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 27,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U025"
+    },
+    {
+      "text": "| 商家账户 | 账户未开通或已关闭 |",
+      "lines": [
+        38,
+        38
+      ],
+      "raw_unit": 28,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U026"
+    },
+    {
+      "text": "| 计划状态 | 计划不存在 / 已关闭 / 已暂停 / 未开始 / 已结束 |",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 29,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U027"
+    },
+    {
+      "text": "| 风控 | 用户是风险用户，不可发放 |",
+      "lines": [
+        40,
+        40
+      ],
+      "raw_unit": 30,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U028"
+    },
+    {
+      "text": "| 发放次数 | 超过每人每天 / 活动内发放上限 |",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 31,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U029"
+    },
+    {
+      "text": "| 计划预算 | 计划剩余预算 < 本次发放数量，余额不足 |",
+      "lines": [
+        42,
+        42
+      ],
+      "raw_unit": 32,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U030"
+    },
+    {
+      "text": "> 以上校验项与现有 POP 发豆的实际前置校验完全一致 [from:代码 pop-bean]，验资接口不做增删，只复用。",
+      "lines": [
+        44,
+        44
+      ],
+      "raw_unit": 33,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U031"
+    },
+    {
+      "text": "**返回什么**",
+      "lines": [
+        46,
+        46
+      ],
+      "raw_unit": 34,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U032"
+    },
+    {
+      "text": "| 返回什么 | 含义 |",
+      "lines": [
+        48,
+        48
+      ],
+      "raw_unit": 35,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U033"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        49,
+        49
+      ],
+      "raw_unit": 36,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 能否发放 | 可发 / 不可发 |",
+      "lines": [
+        50,
+        50
+      ],
+      "raw_unit": 37,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U034"
+    },
+    {
+      "text": "| 不可发原因 | 命中的校验项（见上表） |",
+      "lines": [
+        51,
+        51
+      ],
+      "raw_unit": 38,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U035"
+    },
+    {
+      "text": "| 剩余可发额度 | 该商家计划剩余可发数量 = 计划预算 − 已消耗（仅「可发」时返回；取值口径与现有发豆预算校验同一口径，由研发确认） |",
+      "lines": [
+        52,
+        52
+      ],
+      "raw_unit": 39,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U036"
+    },
+    {
+      "text": "**纯校验不落账**：验资接口只读，不扣预算、不占额度、不产生任何发放与流水；",
+      "lines": [
+        54,
+        54
+      ],
+      "raw_unit": 40,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U037"
+    },
+    {
+      "text": "预算扣减只发生在真正的发豆动作里。",
+      "lines": [
+        54,
+        54
+      ],
+      "raw_unit": 41,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U038"
+    },
+    {
+      "text": "## 4. 验收标准",
+      "lines": [
+        56,
+        56
+      ],
+      "raw_unit": 42,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U039"
+    },
+    {
+      "text": "| # | 测试条件 | 可观察结果 |",
+      "lines": [
+        58,
+        58
+      ],
+      "raw_unit": 43,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U040"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        59,
+        59
+      ],
+      "raw_unit": 44,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 1 | 计划可发、预算足、次数未超、非风险用户 | 返回「可发」+ 剩余可发额度 = 该计划当前剩余预算 |",
+      "lines": [
+        60,
+        60
+      ],
+      "raw_unit": 45,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U041"
+    },
+    {
+      "text": "| 2 | 计划剩余预算 < 本次发放数量 | 返回「不可发」+ 原因=余额不足；且预算、流水、发放均无变化 |",
+      "lines": [
+        61,
+        61
+      ],
+      "raw_unit": 46,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U042"
+    },
+    {
+      "text": "| 3 | 同一用户在同一计划已发过 | 返回「不可发」+ 原因=已发放 |",
+      "lines": [
+        62,
+        62
+      ],
+      "raw_unit": 47,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U043"
+    },
+    {
+      "text": "| 4 | 计划处于已关闭/已暂停/未开始/已结束任一状态 | 返回「不可发」+ 对应原因 |",
+      "lines": [
+        63,
+        63
+      ],
+      "raw_unit": 48,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U044"
+    },
+    {
+      "text": "| 5 | 用户超过每人每天/活动内发放上限 | 返回「不可发」+ 原因=发放次数超限 |",
+      "lines": [
+        64,
+        64
+      ],
+      "raw_unit": 49,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U045"
+    },
+    {
+      "text": "| 6 | 验资返回「可发」后不实际发豆 | 不产生任何豆子到账、预算扣减、发放记录（只读） |",
+      "lines": [
+        65,
+        65
+      ],
+      "raw_unit": 50,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U046"
+    },
+    {
+      "text": "| 7 | 验资「可发」后、实际发豆前，预算被并发耗尽 | 以实际发豆时的校验为准（验资结果只代表校验时点，不做预占） |",
+      "lines": [
+        66,
+        66
+      ],
+      "raw_unit": 51,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U047"
+    },
+    {
+      "text": "## 6. 待产研讨论",
+      "lines": [
+        68,
+        68
+      ],
+      "raw_unit": 52,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U048"
+    },
+    {
+      "text": "1. 新验资入口是物理新增一个方法，还是增强现有「是否允许发放」校验的返回结构。",
+      "lines": [
+        70,
+        70
+      ],
+      "raw_unit": 53,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U049"
+    },
+    {
+      "text": "2. 剩余可发额度的取值口径——计划预算 − 已消耗，或与现有发豆预算校验取同一口径即可。",
+      "lines": [
+        71,
+        71
+      ],
+      "raw_unit": 54,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U050"
+    },
+    {
+      "text": "3. C 端调用方的接入鉴权沿用 pop-bean 现有接入鉴权，确认无需新增授权项。",
+      "lines": [
+        72,
+        72
+      ],
+      "raw_unit": 55,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U051"
+    },
+    {
+      "text": "## 7. 待确认事项",
+      "lines": [
+        74,
+        74
+      ],
+      "raw_unit": 56,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U052"
+    },
+    {
+      "text": "### [产品] 唯一当场问题（已答）",
+      "lines": [
+        76,
+        76
+      ],
+      "raw_unit": 57,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U053"
+    },
+    {
+      "text": "- 本方 = pop-bean（「与现在的 pop 发豆接口一致」），已确认。",
+      "lines": [
+        77,
+        77
+      ],
+      "raw_unit": 58,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U054"
+    },
+    {
+      "text": "### ⚠️ 代拍决策（依据 + 不对就改）",
+      "lines": [
+        79,
+        79
+      ],
+      "raw_unit": 59,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U055"
+    },
+    {
+      "text": "1. 返回结构 = 能否发放 + 不可发原因 + 剩余可发额度（对标豆池验资返回豆池余额的形态）。",
+      "lines": [
+        80,
+        80
+      ],
+      "raw_unit": 60,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U056"
+    },
+    {
+      "text": "2. 纯校验不预占——验资不锁预算，最终以发豆时的校验为准。",
+      "lines": [
+        81,
+        81
+      ],
+      "raw_unit": 61,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U057"
+    },
+    {
+      "text": "3. 校验链完全复用现有发豆前置校验，不新增校验项。",
+      "lines": [
+        82,
+        82
+      ],
+      "raw_unit": 62,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U058"
+    },
+    {
+      "text": "4. 接入鉴权沿用现有 pop-bean 接入鉴权。",
+      "lines": [
+        83,
+        83
+      ],
+      "raw_unit": 63,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U059"
+    },
+    {
+      "text": "> 以上若与你的预期不符，指出来即改。",
+      "lines": [
+        85,
+        85
+      ],
+      "raw_unit": 64,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U060"
+    },
+    {
+      "text": "## 8. 溯源记录",
+      "lines": [
+        87,
+        87
+      ],
+      "raw_unit": 65,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U061"
+    },
+    {
+      "text": "| 规则位置 | 来源 |",
+      "lines": [
+        89,
+        89
+      ],
+      "raw_unit": 66,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U062"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        90,
+        90
+      ],
+      "raw_unit": 67,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 豆池发豆验资逻辑（对标对象） | [from:代码 jifen-soa / marketingbeans] |",
+      "lines": [
+        91,
+        91
+      ],
+      "raw_unit": 68,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U063"
+    },
+    {
+      "text": "| POP 发豆校验链（复用对象） | [from:代码 pop-bean] |",
+      "lines": [
+        92,
+        92
+      ],
+      "raw_unit": 69,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U064"
+    },
+    {
+      "text": "| 不可发原因 | [from:代码 pop-bean 错误码定义] |",
+      "lines": [
+        93,
+        93
+      ],
+      "raw_unit": 70,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U065"
+    },
+    {
+      "text": "| 需求成立性四问与 gap 证据 | process/source-lookup-record.md、process/gap-evidence-v1.md |",
+      "lines": [
+        94,
+        94
+      ],
+      "raw_unit": 71,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U066"
+    }
+  ],
+  "denominator_review": {
+    "status": "no_candidates_detected",
+    "candidate_raw_units": [],
+    "reviewed_raw_units": [],
+    "unreviewed_raw_units": [],
+    "profile_applied": false,
+    "review_scope": "selected_units",
+    "business_denominator_reviewed": false,
+    "denominator_kind": "raw_content_units",
+    "limits": "profile声明覆盖及引用一致性，不证明业务语义；候选提示不自动排除混合业务/来源行或阻塞项"
+  },
+  "profile_binding": null,
+  "comparison_context": {
+    "initial_role": "draft 产品版初稿",
+    "final_role": "deliver 交付版终稿",
+    "layer_relation": "cross",
+    "cross_layer": true,
+    "status": "declared",
+    "limits": "层级来自显式声明；脚手架线索或体量比不能证明跨层"
+  },
+  "comparison_scale": {
+    "initial_units": 66,
+    "final_units": 43,
+    "initial_bytes": 5427,
+    "final_bytes": 3251,
+    "unit_count_ratio": 0.6515151515151515,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# POP 发豆验资接口（C 端）— 产品版 PRD",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U002",
+      "snippet": "> PRD-2026-039 ｜ 本方：pop-bean（POP 商家京豆服务）",
+      "verbatim": true,
+      "final_location": "终版第3行"
+    },
+    {
+      "id": "U003",
+      "snippet": "> 需求来源：用户对话（2026-11-26）「生成一个 c 端用的验资接口，目前已经有一个，不过那个是使用豆池发豆的，现在要…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "## 1. 背景与本期改动",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "C 端业务在给用户发「POP 商家豆」之前，需要先验资——确认这一单能不能发、还能发多少，避免直接发豆才发现预算不够、次数超限…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "现有「豆池发豆」场景已经有验资接口：发豆前只读校验豆池预算是否充足，返回「可发 + 豆池剩余额度」，不真正发豆 [from:代…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "但「POP 发豆」场景没有对应的验资接口——pop-bean 虽然有一个「是否允许发放」的校验，但只返回「能/不能」，正常路径…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "本期在 pop-bean 新增一个 POP 发豆验资接口，逻辑对标豆池发豆验资：只读校验、不落账，返回「可发 + 不可发原因 …",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "**本次不做**：不改发豆主链路（实际发豆、扣预算、发豆到账都不动）；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "不动豆池发豆验资；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "不新增页面（纯后端接口）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "## 3. 功能需求",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "### 3.1 POP 发豆验资接口",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "调用方在给用户发 POP 商家豆之前调本接口，只校验、不真正发豆，拿到结果后自行决定是否继续发豆。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "**传什么**",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "| 传什么 | 含义 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "| 调用方身份 | 谁在调（接入 pop-bean 时分配的调用方标识） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "| 商家计划 | 用哪个 POP 商家的哪个发豆计划 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "| 发放对象 | 发给哪个用户（按用户标识 / 手机号 / 订单号等方式定位） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "| 发放数量 | 这次要发多少豆 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "**校验规则**（按序执行，命中即返回「不可发」，不继续后续校验）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "| 校验项 | 不通过时返回 |",
+      "verbatim": true,
+      "final_location": "终版第28行"
+    },
+    {
+      "id": "U023",
+      "snippet": "| 请求防重 | 同一请求重复提交，返回首次结果 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "| 计划操作鉴权 | 调用方无权操作该商家计划 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "| 是否已发放 | 该用户在该计划已发过，不可重复发放 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "| 商家账户 | 账户未开通或已关闭 |",
+      "verbatim": true,
+      "final_location": "终版第33行"
+    },
+    {
+      "id": "U027",
+      "snippet": "| 计划状态 | 计划不存在 / 已关闭 / 已暂停 / 未开始 / 已结束 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "| 风控 | 用户是风险用户，不可发放 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "| 发放次数 | 超过每人每天 / 活动内发放上限 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "| 计划预算 | 计划剩余预算 < 本次发放数量，余额不足 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "> 以上校验项与现有 POP 发豆的实际前置校验完全一致 [from:代码 pop-bean]，验资接口不做增删，只复用。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "**返回什么**",
+      "verbatim": true,
+      "final_location": "终版第41行"
+    },
+    {
+      "id": "U033",
+      "snippet": "| 返回什么 | 含义 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "| 能否发放 | 可发 / 不可发 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "| 不可发原因 | 命中的校验项（见上表） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "| 剩余可发额度 | 该商家计划剩余可发数量 = 计划预算 − 已消耗（仅「可发」时返回；取值口径与现有发豆预算校验同一口径，…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "**纯校验不落账**：验资接口只读，不扣预算、不占额度、不产生任何发放与流水；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "预算扣减只发生在真正的发豆动作里。",
+      "verbatim": true,
+      "final_location": "终版第43行"
+    },
+    {
+      "id": "U039",
+      "snippet": "## 4. 验收标准",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "| # | 测试条件 | 可观察结果 |",
+      "verbatim": true,
+      "final_location": "终版第47行"
+    },
+    {
+      "id": "U041",
+      "snippet": "| 1 | 计划可发、预算足、次数未超、非风险用户 | 返回「可发」+ 剩余可发额度 = 该计划当前剩余预算 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "| 2 | 计划剩余预算 < 本次发放数量 | 返回「不可发」+ 原因=余额不足；且预算、流水、发放均无变化 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "| 3 | 同一用户在同一计划已发过 | 返回「不可发」+ 原因=已发放 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "| 4 | 计划处于已关闭/已暂停/未开始/已结束任一状态 | 返回「不可发」+ 对应原因 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "| 5 | 用户超过每人每天/活动内发放上限 | 返回「不可发」+ 原因=发放次数超限 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "| 6 | 验资返回「可发」后不实际发豆 | 不产生任何豆子到账、预算扣减、发放记录（只读） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "| 7 | 验资「可发」后、实际发豆前，预算被并发耗尽 | 以实际发豆时的校验为准（验资结果只代表校验时点，不做预占） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "## 6. 待产研讨论",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "1. 新验资入口是物理新增一个方法，还是增强现有「是否允许发放」校验的返回结构。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "2. 剩余可发额度的取值口径——计划预算 − 已消耗，或与现有发豆预算校验取同一口径即可。",
+      "verbatim": true,
+      "final_location": "终版第60行"
+    },
+    {
+      "id": "U051",
+      "snippet": "3. C 端调用方的接入鉴权沿用 pop-bean 现有接入鉴权，确认无需新增授权项。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "## 7. 待确认事项",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "### [产品] 唯一当场问题（已答）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "- 本方 = pop-bean（「与现在的 pop 发豆接口一致」），已确认。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "### ⚠️ 代拍决策（依据 + 不对就改）",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U056",
+      "snippet": "1. 返回结构 = 能否发放 + 不可发原因 + 剩余可发额度（对标豆池验资返回豆池余额的形态）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U057",
+      "snippet": "2. 纯校验不预占——验资不锁预算，最终以发豆时的校验为准。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U058",
+      "snippet": "3. 校验链完全复用现有发豆前置校验，不新增校验项。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U059",
+      "snippet": "4. 接入鉴权沿用现有 pop-bean 接入鉴权。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U060",
+      "snippet": "> 以上若与你的预期不符，指出来即改。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U061",
+      "snippet": "## 8. 溯源记录",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U062",
+      "snippet": "| 规则位置 | 来源 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U063",
+      "snippet": "| 豆池发豆验资逻辑（对标对象） | [from:代码 jifen-soa / marketingbeans] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U064",
+      "snippet": "| POP 发豆校验链（复用对象） | [from:代码 pop-bean] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U065",
+      "snippet": "| 不可发原因 | [from:代码 pop-bean 错误码定义] |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U066",
+      "snippet": "| 需求成立性四问与 gap 证据 | process/source-lookup-record.md、process/gap…",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

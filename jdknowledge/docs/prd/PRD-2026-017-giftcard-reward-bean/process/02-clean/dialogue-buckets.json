@@ -1,0 +1,326 @@
+{
+ "prd_id": "PRD-2026-017",
+ "rounds": [
+  {
+   "round": 2,
+   "bucket": "other",
+   "summary": "选方案3：手动跑审核",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L511",
+   "classification": {
+    "prior_ai": {
+     "stance": "open_question",
+     "text": "AI 提了三个收尾方案让用户选",
+     "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L504"
+    },
+    "user_effect": "selects_option",
+    "reason": "AI 提了三个收尾方案，用户选 3"
+   }
+  },
+  {
+   "round": 3,
+   "bucket": "other",
+   "summary": "认可进度继续",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L550",
+   "classification": {
+    "prior_ai": {
+     "stance": "none",
+     "text": null,
+     "evidence": null
+    },
+    "user_effect": "progresses",
+    "reason": "放行"
+   }
+  },
+  {
+   "round": 4,
+   "bucket": "other",
+   "summary": "选方案2：手动交付",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L806",
+   "classification": {
+    "prior_ai": {
+     "stance": "open_question",
+     "text": "AI 提了两个收尾方式让用户选",
+     "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L798"
+    },
+    "user_effect": "selects_option",
+    "reason": "收尾方案选择"
+   }
+  },
+  {
+   "round": 5,
+   "bucket": "other",
+   "summary": "要 md 文件",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L835",
+   "classification": {
+    "prior_ai": {
+     "stance": "none",
+     "text": null,
+     "evidence": null
+    },
+    "user_effect": "progresses",
+    "reason": "要交付文件"
+   }
+  },
+  {
+   "round": 6,
+   "bucket": "correction",
+   "summary": "纠正'本期不涉及京豆侧改动'错误定性，要求列改造/联调",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L851",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "其余为优惠券、实物（本期不涉及京豆侧改动）",
+     "evidence": "draft/v3.md 背景",
+     "artifact": {
+      "path": "../draft/v3.md",
+      "sha256": "8676d8056955a17db546214adef701b720cd54cddecc449b73c1e5be386df83e",
+      "quote": "品牌购物卡新增「用卡有礼」活动：用户用某张品牌购物卡核销达一定金额（本金+赠金）后，可按活动档位获得赠品。赠品类型之一为**京豆**，其余为优惠券、实物（本期不涉及京豆侧改动）。",
+      "version_note": "round6 前 AI 原判断落于 draft/v3.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "AI 把'优惠券实物不涉及京豆改动'写歧义成'京豆不用改'，且没区分改造/联调",
+    "issue_id": "scope-classification"
+   }
+  },
+  {
+   "round": 7,
+   "bucket": "correction",
+   "summary": "纠正'冻结'是臆造词，追加能力是现成",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L970",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "豆池额度预占/冻结、追加豆池是改造",
+     "evidence": "正文 1.1 改造清单",
+     "artifact": {
+      "path": "../draft/v4.md",
+      "sha256": "51cfaf3c135d1557e4e301a094e61adf6c5790eac96cc55e1329117bf9c5dbd7",
+      "quote": "| 豆池预占 | 活动创建/追加库存时预占豆池额度 | 源码无「预占」独立实现，只有 `decrPoolBalanceCache` 扣减，无\"锁定额度稍后确认/释放\" |",
+      "version_note": "round7 前 AI 原判断落于 draft/v4.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "AI 编了'冻结'词、把追加能力误判为改造",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 8,
+   "bucket": "correction",
+   "summary": "纠正预占/回收字段/统一豆池三处臆造",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1145",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "改造3处：计划回收方式字段、豆池预占、逆向回收至统一豆池",
+     "evidence": "正文 1.1",
+     "artifact": {
+      "path": "../draft/v4.md",
+      "sha256": "51cfaf3c135d1557e4e301a094e61adf6c5790eac96cc55e1329117bf9c5dbd7",
+      "quote": "| 计划「回收方式」字段 | 京豆计划需区分「硬回收 / 不回收」 | pop-bean `recoverWay` 语义是\"按什么维度回收\"，非主 PRD 的\"硬/不回收\"，需新增维度 |",
+      "version_note": "round8 前 AI 原判断落于 draft/v4.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "用户逐条质疑这三处'改造'定性，指出预占=创建豆池/计划、回收字段原文是激励中台传参、统一豆池改在哪未定义",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 9,
+   "bucket": "other",
+   "summary": "问计划追加接口是否有",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1156",
+   "classification": {
+    "prior_ai": {
+     "stance": "none",
+     "text": null,
+     "evidence": null
+    },
+    "user_effect": "progresses",
+    "question_needed": true,
+    "reason": "用户在补一个 AI 未核实的事实问题（是否有追加接口），非纠正已定判断"
+   }
+  },
+  {
+   "round": 10,
+   "bucket": "correction",
+   "summary": "纠正'统一豆池'是业务说法非机制",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1176",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "回收至业务申请的统一豆池（非原发放豆池）",
+     "evidence": "draft/v9",
+     "artifact": {
+      "path": "../draft/v8.md",
+      "sha256": "8ff319df057a232eb76d9c4dbc6f66037e96debb7b9cde059204c8d4ed65b343",
+      "quote": "**判断标准**：逆向后，未使用的京豆进到业务申请的统一豆池，而不是回到原发放豆池。",
+      "version_note": "round10 前 AI 原判断落于 draft/v9.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "AI 还在把统一豆池写成回收目标机制，用户说就是业务说法、申请豆池即可",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 11,
+   "bucket": "correction",
+   "summary": "纠正该用 golden case 联调骨架",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1244",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "用'做功能'骨架写（功能需求/验收/依赖）",
+     "evidence": "draft/v1-v5 结构",
+     "artifact": {
+      "path": "../draft/v5.md",
+      "sha256": "7c1f4251cd114e1630d7d2beec5e3a595a38dd3f21eb3e4b46148325ab0a86f3",
+      "quote": "## 2. 功能需求",
+      "version_note": "round11 前 AI 原判断落于 draft/v5.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "骨架错配：联调需求该用 GC-INT-001 integration 模板，AI 用做功能骨架",
+    "issue_id": "skeleton-mismatch"
+   }
+  },
+  {
+   "round": 12,
+   "bucket": "other",
+   "summary": "要求按采销/商家两视角拆",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1306",
+   "classification": {
+    "prior_ai": {
+     "stance": "none",
+     "text": null,
+     "evidence": null
+    },
+    "user_effect": "progresses",
+    "question_needed": true,
+    "reason": "用户补充结构要求（两套体系分开写），AI 未先下错结论"
+   }
+  },
+  {
+   "round": 13,
+   "bucket": "correction",
+   "summary": "纠正三处'预占'都是臆造",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1344",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "采销豆池/商家计划都有'预占'环节",
+     "evidence": "draft/v7 两张表",
+     "artifact": {
+      "path": "../draft/v7.md",
+      "sha256": "a5a945ff156f817af1994b0a8169b6c2f26e3d702722a31d5274a735cd0f2d2f",
+      "quote": "| 购物卡运营端 | 活动创建、追加档位库存，调京豆中台校验 / 追加 / 预占 |",
+      "version_note": "round13 前 AI 原判断落于 draft/v7.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "用户指出豆池没预占、追加在 DMS 不在京豆、有计划就能发，AI 三处都臆造了预占环节",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 14,
+   "bucket": "correction",
+   "summary": "纠正'豆回流到池子'的错误理解",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1374",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "未使用的京豆进到业务申请的统一豆池",
+     "evidence": "draft/v8 第5节",
+     "artifact": {
+      "path": "../draft/v8.md",
+      "sha256": "8ff319df057a232eb76d9c4dbc6f66037e96debb7b9cde059204c8d4ed65b343",
+      "quote": "**判断标准**：逆向后，未使用的京豆进到业务申请的统一豆池，而不是回到原发放豆池。",
+      "version_note": "round14 前 AI 原判断落于 draft/v8.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "AI 把扣豆理解成豆回流到池子，用户指出扣用户的豆不会加回任何池子",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 15,
+   "bucket": "correction",
+   "summary": "纠正不要臆造，就写通用豆池",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1384",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "未使用回收至统一豆池",
+     "evidence": "draft/v9",
+     "artifact": {
+      "path": "../draft/v9.md",
+      "sha256": "cc9bbf97492396a3bea0675a570515df89fc311a0915b43dd0c865eb0754fedf",
+      "quote": "采销豆逆向硬回收：已使用扣货款（复用线上交互，扣款不结算给商家、作为平台费项）；未使用回收至通用豆池（非原发放豆池）。",
+      "version_note": "round15 前 AI 原判断落于 draft/v9.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "用户明确'用通用豆池就可以，不要自己臆造'",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 16,
+   "bucket": "correction",
+   "summary": "让AI整体自查臆造部分",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1411",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "正文含多处自加机制（预占、回收目标、出资方比例）",
+     "evidence": "draft/v9",
+     "artifact": {
+      "path": "../draft/v9.md",
+      "sha256": "cc9bbf97492396a3bea0675a570515df89fc311a0915b43dd0c865eb0754fedf",
+      "quote": "| 发奖 | 发放 | 用户、豆数、出资方与比例、业务参数 | 发放结果 |",
+      "version_note": "round16 前 AI 原判断落于 draft/v9.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "用户要求整体检查还有哪些臆造，针对AI已采用的错误机制",
+    "issue_id": "fabricated-mechanism"
+   }
+  },
+  {
+   "round": 17,
+   "bucket": "correction",
+   "summary": "纠正 3/6/7 三处（豆池余额可查、成本申请时已定、豆池vs豆采买区分）",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L1430",
+   "classification": {
+    "prior_ai": {
+     "stance": "settled",
+     "text": "查豆池ID数量判断够不够、发豆传出资方比例、豆池/采买矛盾",
+     "evidence": "draft/v9",
+     "artifact": {
+      "path": "../draft/v9.md",
+      "sha256": "cc9bbf97492396a3bea0675a570515df89fc311a0915b43dd0c865eb0754fedf",
+      "quote": "追加档位库存时，业务在 DMS 追加豆池预算，京豆中台只查豆池 ID 数量判断够不够，不接追加动作。",
+      "version_note": "round17 前 AI 原判断落于 draft/v9.md"
+     }
+    },
+    "user_effect": "corrects_ai",
+    "reason": "AI 三处臆造被纠正：查余额即可、成本申请时已定不需感知、'商家提前采买'指豆非豆池",
+    "issue_id": "fabricated-mechanism"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "round": 1,
+   "bucket": "excluded",
+   "summary": "首条需求",
+   "evidence": "4c855755-54e8-4861-8ef0-fc216b23f23f.jsonl:L5",
+   "reason": "首条需求排除"
+  }
+ ]
+}

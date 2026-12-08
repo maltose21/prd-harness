@@ -1,0 +1,9 @@
+{
+  "source_product_net": -15,
+  "source_process_deduction": 61.0,
+  "net_efficiency_reference": -76.0,
+  "reason": "内部异常修复已计内容账，过程不重复扣；模型选择、工具故障和编号问题仍保留。",
+  "all_human_reviewed": false,
+  "primary_adoption": "first-user-visible-to-final",
+  "correction_rounds": 1
+}

@@ -1,0 +1,336 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-10-24",
+  "excluded_non_content_count": 2,
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/revision-20261103/numbering-fix/before.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/deliver/final.md",
+  "comparison_scale": {
+    "initial_units": 39,
+    "final_units": 39,
+    "initial_bytes": 3839,
+    "final_bytes": 3839,
+    "unit_count_ratio": 1.0,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.9231,
+  "语义采纳率": 1.0,
+  "总单元": 39,
+  "逐字保留": 36,
+  "语义保留": 3,
+  "改写": 0,
+  "删掉": 0,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 汪贝抵钱：商品查询下发人群信息",
+      "status": "逐字保留",
+      "final_location": "终版第1行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "PRD-2026-029｜v4 阅读版｜2026-11-03｜待评审",
+      "status": "逐字保留",
+      "final_location": "终版第3行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "## 1. 背景与本期改动",
+      "status": "逐字保留",
+      "final_location": "终版第5行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "商超获取汪贝抵钱活动商品时，需要同时获取对应的人群配置信息。",
+      "status": "逐字保留",
+      "final_location": "终版第7行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "本期积分中台补齐商品查询返回内容，供商超使用；",
+      "status": "逐字保留",
+      "final_location": "终版第7行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "不新增角标配置、人群匹配或前台展示功能。",
+      "status": "逐字保留",
+      "final_location": "终版第7行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "## 3. 字段与返回规则",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "首次阅读稿第9行‘3. 字段与返回规则’改为最终稿第9行‘2. 字段与返回规则’，仅序号改变，标题及章节内容不变。",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "### 3.1 随活动商品返回人群信息",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "首次阅读稿第11行‘3.1 随活动商品返回人群信息’改为最终稿第11行‘2.1 随活动商品返回人群信息’，仅小节序号归位，业务含义及正文不变。",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "沿用查询已有的商户、活动、活动商品关联信息。",
+      "status": "逐字保留",
+      "final_location": "终版第13行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "以下六项取自对应活动商品的既有配置，不能仅按SKU关联；",
+      "status": "逐字保留",
+      "final_location": "终版第13行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "同SKU在不同活动中的配置不得串用。",
+      "status": "逐字保留",
+      "final_location": "终版第13行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "| 返回内容 | 含义与要求 |",
+      "status": "逐字保留",
+      "final_location": "终版第15行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "| 人群限制启用状态 | 明确返回开启或关闭，不以包ID为空代替开关；不代表用户实时可兑结果。 |",
+      "status": "逐字保留",
+      "final_location": "终版第17行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "| 人群包ID集合 | 返回全部已配置包ID，多包用英文逗号分隔，不按商超5包预算截断。 |",
+      "status": "逐字保留",
+      "final_location": "终版第18行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "| 兑换限制类型 | 本期只下发人群包限制，不开放预留的其他类型。 |",
+      "status": "逐字保留",
+      "final_location": "终版第19行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "| 人群限制方向 | 原样返回“仅人群包可兑换”或“人群包用户不可兑换”；后者不等于关闭。 |",
+      "status": "逐字保留",
+      "final_location": "终版第20行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "| 不可兑标题 | 原样返回既有标题，不改写或拼接。 |",
+      "status": "逐字保留",
+      "final_location": "终版第21行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "| 不可兑描述 | 原样返回既有描述，与标题分别返回，不合并。 |",
+      "status": "逐字保留",
+      "final_location": "终版第22行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "**状态与兼容：**",
+      "status": "逐字保留",
+      "final_location": "终版第24行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "- **开启且配置完整有效：**返回上述六项信息。",
+      "status": "逐字保留",
+      "final_location": "终版第26行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "- **关闭：**其余五项限制信息不生效，残留旧包或文案不改变关闭结果。",
+      "status": "逐字保留",
+      "final_location": "终版第27行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "- **开启但配置缺失、不完整或不可识别：**仅该活动商品的人群信息标识为异常，不得当作关闭、无限制或正常完整成功。",
+      "status": "逐字保留",
+      "final_location": "终版第28行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "其他商品的人群信息及所有商品原字段照常返回；",
+      "status": "逐字保留",
+      "final_location": "终版第28行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "不移除异常商品，不改变原总数、排序或分页，不因该异常令整次原查询失败。",
+      "status": "逐字保留",
+      "final_location": "终版第28行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "原查询自身失败仍按原有规则处理。",
+      "status": "逐字保留",
+      "final_location": "终版第28行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "- **原能力不变：**原商品字段、筛选、排序、分页、配置保存、兑换资格检查及库存处理不变；",
+      "status": "逐字保留",
+      "final_location": "终版第29行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "原调用方不使用新增信息时仍可正常查询。",
+      "status": "逐字保留",
+      "final_location": "终版第29行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "**联调前置：**商超业务与积分中台运营确认既有配置能力及配置是否就绪；",
+      "status": "逐字保留",
+      "final_location": "终版第31行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U029",
+      "snippet": "未就绪不能验收完整下发。",
+      "status": "逐字保留",
+      "final_location": "终版第31行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "双方研发核定实际查询入口、关闭时五项信息的空值或省略方式、异常标识形式，以及配置更新后返回新值的时效、起算点和观察方式。",
+      "status": "逐字保留",
+      "final_location": "终版第31行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "未核定前不承诺立即可见或固定时间。",
+      "status": "逐字保留",
+      "final_location": "终版第31行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "## 4. 验收",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "首次阅读稿第33行‘4. 验收’改为最终稿第33行‘3. 验收’，仅连续编号修正，全部验收条件和结果不变。",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "| 测试条件与动作 | 可观察结果 |",
+      "status": "逐字保留",
+      "final_location": "终版第35行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "| 从核定入口查询已成功保存的开启配置，含六个合法包ID、标题“标题甲”、描述“描述乙”。 | 六项与保存记录逐项一致；全部6…",
+      "status": "逐字保留",
+      "final_location": "终版第37行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "| 同SKU在两个活动中使用不同包ID、标题和描述，分别配置两种限制方向并查询。 | 两组配置不串用，方向正确，两个启用状态均…",
+      "status": "逐字保留",
+      "final_location": "终版第38行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "| 分别查询关闭且残留旧配置、关闭且无包的商品。 | 均明确关闭，旧配置不生效；五项信息符合联调核定的空值口径。 |",
+      "status": "逐字保留",
+      "final_location": "终版第39行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "| 同次查询包含合法商品，以及开启但缺配置、逐项缺失或配置不可识别的商品；另测原查询自身失败。 | 异常商品保留且人群信息可识…",
+      "status": "逐字保留",
+      "final_location": "终版第40行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U038",
+      "snippet": "| 原调用方忽略新增信息，对比改动前后结果，回归共享活动商品路径（含伊藤）及原配置、兑换检查和库存处理。 | 除新增信息外，原…",
+      "status": "逐字保留",
+      "final_location": "终版第41行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "| 修改包ID、方向、标题和描述，记录保存与查询时间。 | 在双方核定的更新时效内返回新配置；超过约定界限仍返回旧值则验收不通…",
+      "status": "逐字保留",
+      "final_location": "终版第42行",
+      "note": "",
+      "difference": ""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "before": {
+    "AGENTS.md": "fae06a2ab603015f8cefff5c2b8b903d2ffe1f28e304500b881fd4751925f31b",
+    "CLAUDE.md": "d5622d26cd15387b3eaf125104d12d7edbc5aa6ce42682e1c89673e1b9562f2d",
+    "knowledge/process/prd-quality-standard.md": "641242147342a2f541fbb1e51617d692b15bfc52515b75df071c1d23d6f723d1",
+    "knowledge/process/prd-writing-contract.md": "e666e6cf66842545fe1e8371495ec4e31a15d2c9cca1592d5fe141d2e87482f4",
+    "knowledge/process/requirement-type-spines.md": "02550233d300fa52852a435f5fe9df7ad580c5f1f7c20f6b9bed10d7f19d23cf",
+    "knowledge/templates/deliver-template.md": "b60808a9fe15e3ad3159b49b35133ed6ba980a906d990363695da250e79d7f16",
+    "knowledge/templates/draft-template.md": "f3f8c975c0df912c46f25fc6b383d81a9807ec002d31d5c2a39cb2d8b944bec4",
+    "skills/card-deliver-pipeline/SKILL.md": "54c07aaf1fb43d63d68556edcda1613b08d08302c46f696846aaac4fb6c2651a",
+    "skills/card-draft-pipeline/SKILL.md": "a9f32ae11d7241d187d26a44b93d14eb2938f8a8424ccb6dac87a24dd496e44c",
+    "skills/card-extract-pipeline/SKILL.md": "9851bb7f3eb37fcc49d2c74aaee9a6323d65834fec42f5b949a885359e7b8922",
+    "skills/card-prd-reviewer/SKILL.md": "5fc530fe66cce220507792b132e192a21b2e8fdb7bb58bfb0908aa5263272ae9",
+    "skills/card-prd-writer/SKILL.md": "9f987a9afb2a845b9f6c2ed372467b8a612ee122c6e69084f4ce377323277e52"
+  },
+  "after": {
+    "AGENTS.md": "dfb582f2290c34edcc79bc7a11e5939c9ff12071b1f9340dcb773749d95381ae",
+    "CLAUDE.md": "4144b64022c9555cf0e5d995baa96d08c56e9f5062ed0eac9a198ed6acaa88f5",
+    "knowledge/process/prd-quality-standard.md": "f444c637cb36460e2f6e32d706eb385ee409a94b142ab47943ebb7ad223e464f",
+    "knowledge/process/prd-writing-contract.md": "74a3ead29f3179248e4987da0bc6c539cfb68bf90f1c122ea2aa1360d97d01f1",
+    "knowledge/process/requirement-type-spines.md": "95e757d8e2a30e5c781c189743560b14811a387ec25563b4a4097429fc92f666",
+    "knowledge/templates/deliver-template.md": "43354152142a08e368703bb6af2f16b7ce659417c9496b63b7832eae4c81a9be",
+    "knowledge/templates/draft-template.md": "f0018438dc2046006ab9bad66b5e61c7091fedc3d1b10825cb7875b3c33d028e",
+    "skills/card-deliver-pipeline/SKILL.md": "ec26e6c25c202f548df4e1068a74c266852d491ded61c09b6cf305d9cfb7b79c",
+    "skills/card-draft-pipeline/SKILL.md": "a130988a23015304a7b11f1869dcb1d0cdc22a4d6cf7ffdb2f57ba1597ca94d5",
+    "skills/card-extract-pipeline/SKILL.md": "a6c9f9c73ab22b4648477dc92825bd255f82be66bcea0c00d5d72511196ae27a",
+    "skills/card-prd-reviewer/SKILL.md": "dc0090c86d92a8bb94b1e740ad8fd03e70edec7dff033a1f023dc4f64b4ab267",
+    "skills/card-prd-writer/SKILL.md": "666e400ecf9ee01c5c6d2c3ce8b70a5586fa4299160ba187631be09d474385ce"
+  }
+}

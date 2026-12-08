@@ -1,0 +1,1389 @@
+{
+  "schema": "prd-process-analyzer/adoption-units/v2",
+  "rule_version": "units-2026-11-12",
+  "initial": "docs/prd/PRD-2026-017-giftcard-reward-bean/draft/v1.md",
+  "final": "docs/prd/PRD-2026-017-giftcard-reward-bean/deliver/final.md",
+  "source_binding": {
+    "schema": "prd-process-analyzer/adoption-sources/v1",
+    "path_base": "units_file_parent",
+    "initial": {
+      "path": "../../draft/v1.md",
+      "sha256": "14e26ed02847bfa5a5a99013e46dcd7d2ef50c27cf7a895bd62f681c18e843aa"
+    },
+    "final": {
+      "path": "../../deliver/final.md",
+      "sha256": "0c2782277d41aba22dfd0a519968e627b288c145ec91a109051a69d686188716"
+    }
+  },
+  "unit_count": 57,
+  "excluded_non_content_count": 5,
+  "excluded_builtin_count": 5,
+  "excluded_profile_count": 0,
+  "raw_unit_count": 62,
+  "raw_unit_inventory": [
+    {
+      "text": "# PRD-2026-017：品牌购物卡「用卡有礼」京豆侧改造",
+      "lines": [
+        1,
+        1
+      ],
+      "raw_unit": 1,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U001"
+    },
+    {
+      "text": "## 1. 背景与本期改动",
+      "lines": [
+        3,
+        3
+      ],
+      "raw_unit": 2,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U002"
+    },
+    {
+      "text": "品牌购物卡新增「用卡有礼」活动：用户用某张品牌购物卡核销达一定金额（本金+赠金）后，可按活动档位获得赠品。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 3,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U003"
+    },
+    {
+      "text": "赠品类型之一为**京豆**，其余为优惠券、实物（本期不涉及京豆侧改动）。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 4,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U004"
+    },
+    {
+      "text": "京豆在本期作为激励资产接入，由**京豆中台**向激励中台提供「用卡有礼」场景的豆池、计划、发放、追加库存与逆向回收能力。",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 5,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U005"
+    },
+    {
+      "text": "京豆侧改动集中在京豆中台（对接人：崔兆明），商家端权益中心联调（对接人：乐秋璇）。",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 6,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U006"
+    },
+    {
+      "text": "本期涉及两类京豆，回收规则不同：",
+      "lines": [
+        9,
+        9
+      ],
+      "raw_unit": 7,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U007"
+    },
+    {
+      "text": "- **采销京豆**：采销提前申请豆池，硬回收。",
+      "lines": [
+        11,
+        11
+      ],
+      "raw_unit": 8,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U008"
+    },
+    {
+      "text": "- **商家京豆**：商家提前采买，豆池跟随活动档位创建（不需要商家提前创建），不回收。",
+      "lines": [
+        12,
+        12
+      ],
+      "raw_unit": 9,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U009"
+    },
+    {
+      "text": "## 2. 功能需求",
+      "lines": [
+        14,
+        14
+      ],
+      "raw_unit": 10,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U010"
+    },
+    {
+      "text": "### 2.1 活动创建时校验豆池与账户",
+      "lines": [
+        16,
+        16
+      ],
+      "raw_unit": 11,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U011"
+    },
+    {
+      "text": "激励中台创建「用卡有礼」活动、档位含京豆奖品时，先调京豆中台完成校验与计划创建。",
+      "lines": [
+        18,
+        18
+      ],
+      "raw_unit": 12,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U012"
+    },
+    {
+      "text": "| 创建端 | 京豆中台处理 |",
+      "lines": [
+        20,
+        20
+      ],
+      "raw_unit": 13,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U013"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        21,
+        21
+      ],
+      "raw_unit": 14,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 采销端 | 校验采销京豆池有效性（余额、状态） |",
+      "lines": [
+        22,
+        22
+      ],
+      "raw_unit": 15,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U014"
+    },
+    {
+      "text": "| 商家端 | 校验商家 venderid 是否开通京豆账户、商家京豆账户余额；账户未开通时引导跳转商家端京豆充值页面 |",
+      "lines": [
+        23,
+        23
+      ],
+      "raw_unit": 16,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U015"
+    },
+    {
+      "text": "### 2.2 创建京豆计划",
+      "lines": [
+        25,
+        25
+      ],
+      "raw_unit": 17,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U016"
+    },
+    {
+      "text": "京豆中台支持「用卡有礼」场景创建京豆计划。",
+      "lines": [
+        27,
+        27
+      ],
+      "raw_unit": 18,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U017"
+    },
+    {
+      "text": "同一活动多个档位都发京豆时，需要创建多个京豆计划。",
+      "lines": [
+        27,
+        27
+      ],
+      "raw_unit": 19,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U018"
+    },
+    {
+      "text": "计划创建完成后，激励中台再创建激励活动，并按创建端传对应参数：调用者 id、机构编号、京豆 key、业务编号、一级业务、二级业务、单次发放京豆、总发放次数、超额发奖（否）、回收方式（采销端硬回收 / 商家端不回收）。",
+      "lines": [
+        29,
+        29
+      ],
+      "raw_unit": 20,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U019"
+    },
+    {
+      "text": "### 2.3 豆池余额查询与预占",
+      "lines": [
+        31,
+        31
+      ],
+      "raw_unit": 21,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U020"
+    },
+    {
+      "text": "京豆中台支持「用卡有礼」场景查询豆池余额（采销/商家）并预占。",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 22,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U021"
+    },
+    {
+      "text": "商家端在创建时即完成京豆预占。",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 23,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U022"
+    },
+    {
+      "text": "### 2.4 发放京豆",
+      "lines": [
+        35,
+        35
+      ],
+      "raw_unit": 24,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U023"
+    },
+    {
+      "text": "京豆中台支持「用卡有礼」场景被激励中台调用发放京豆，发奖节点为订单收货完成。",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 25,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U024"
+    },
+    {
+      "text": "C 端京豆明细页展示该活动的收支明细，展示文案为「xx品牌购物卡用卡有礼活动（活动id：XXXXXX）」；",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 26,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U025"
+    },
+    {
+      "text": "发放的京豆可点击跳转「我的-京豆」查看。",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 27,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U026"
+    },
+    {
+      "text": "### 2.5 追加档位库存",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 28,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U027"
+    },
+    {
+      "text": "运营端追加档位库存、档位含京豆时：",
+      "lines": [
+        43,
+        43
+      ],
+      "raw_unit": 29,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U028"
+    },
+    {
+      "text": "| 追加方 | 京豆中台处理 |",
+      "lines": [
+        45,
+        45
+      ],
+      "raw_unit": 30,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U029"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        46,
+        46
+      ],
+      "raw_unit": 31,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 采销端 | 查询采销提前申请的京豆池 ID 数量，充足则追加成功，不充足则追加失败 |",
+      "lines": [
+        47,
+        47
+      ],
+      "raw_unit": 32,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U030"
+    },
+    {
+      "text": "| 商家端 | 先对商家京豆计划对应的京豆池追加京豆（**当前不支持，本期需新增**），再完成京豆预占 |",
+      "lines": [
+        48,
+        48
+      ],
+      "raw_unit": 33,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U031"
+    },
+    {
+      "text": "### 2.6 逆向回收",
+      "lines": [
+        50,
+        50
+      ],
+      "raw_unit": 34,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U032"
+    },
+    {
+      "text": "用卡订单发生逆向时，用卡订单对应发放的京豆按创建端区别处理：",
+      "lines": [
+        52,
+        52
+      ],
+      "raw_unit": 35,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U033"
+    },
+    {
+      "text": "| 回收项 | 采销京豆（硬回收） | 商家京豆（不回收） |",
+      "lines": [
+        54,
+        54
+      ],
+      "raw_unit": 36,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U034"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        55,
+        55
+      ],
+      "raw_unit": 37,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 资产已使用 | 扣货款 | 不扣货款 |",
+      "lines": [
+        56,
+        56
+      ],
+      "raw_unit": 38,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U035"
+    },
+    {
+      "text": "| 资产未使用 | 回收至统一豆池（非原发放京豆的豆池） | 不回收 |",
+      "lines": [
+        57,
+        57
+      ],
+      "raw_unit": 39,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U036"
+    },
+    {
+      "text": "商家京豆不回收的原因：系统可做到从用户侧回收，但无法回退至商家京豆账户，为避免商家认为京东黑账，统一不回收。",
+      "lines": [
+        59,
+        59
+      ],
+      "raw_unit": 40,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U037"
+    },
+    {
+      "text": "逆向扣款顺序由退款系统统一决策，按资产类型顺序抵扣（如在线支付不够时再扣京豆、红包、购物卡本金/赠金等比例），京豆侧按退款系统指令执行。",
+      "lines": [
+        61,
+        61
+      ],
+      "raw_unit": 41,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U038"
+    },
+    {
+      "text": "### 2.7 特殊售后回收",
+      "lines": [
+        63,
+        63
+      ],
+      "raw_unit": 42,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U039"
+    },
+    {
+      "text": "赠品发放后不支持系统回收，活动内赠品售后由商家自行评估处理。",
+      "lines": [
+        65,
+        65
+      ],
+      "raw_unit": 43,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U040"
+    },
+    {
+      "text": "采销端特殊售后场景需支持「是否回收」的选择。",
+      "lines": [
+        65,
+        65
+      ],
+      "raw_unit": 44,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U041"
+    },
+    {
+      "text": "京豆回收口径（已确认）：可扣用户豆，但回收的豆不会加回商家账户，符合现状。",
+      "lines": [
+        67,
+        67
+      ],
+      "raw_unit": 45,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U042"
+    },
+    {
+      "text": "## 3. 验收",
+      "lines": [
+        69,
+        69
+      ],
+      "raw_unit": 46,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U043"
+    },
+    {
+      "text": "| 对应规则 | 测试条件/动作 | 可观察结果 |",
+      "lines": [
+        71,
+        71
+      ],
+      "raw_unit": 47,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U044"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        72,
+        72
+      ],
+      "raw_unit": 48,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 2.1 | 商家端创建含京豆活动，venderid 未开通京豆账户 | 校验拦截，引导跳转充值页 |",
+      "lines": [
+        73,
+        73
+      ],
+      "raw_unit": 49,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U045"
+    },
+    {
+      "text": "| 2.2 | 采销端创建多档位活动，两个档位均发京豆 | 京豆中台创建两个京豆计划 |",
+      "lines": [
+        74,
+        74
+      ],
+      "raw_unit": 50,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U046"
+    },
+    {
+      "text": "| 2.4 | 激励中台调用发放京豆 | 用户京豆到账，明细页展示用卡有礼文案 |",
+      "lines": [
+        75,
+        75
+      ],
+      "raw_unit": 51,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U047"
+    },
+    {
+      "text": "| 2.5 | 商家端追加京豆档位库存 | 京豆计划对应豆池追加成功，随后完成预占 |",
+      "lines": [
+        76,
+        76
+      ],
+      "raw_unit": 52,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U048"
+    },
+    {
+      "text": "| 2.6 | 采销京豆订单逆向、京豆未使用 | 回收至统一豆池，非原发放豆池 |",
+      "lines": [
+        77,
+        77
+      ],
+      "raw_unit": 53,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U049"
+    },
+    {
+      "text": "| 2.6 | 采销京豆订单逆向、京豆已使用 | 扣货款 |",
+      "lines": [
+        78,
+        78
+      ],
+      "raw_unit": 54,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U050"
+    },
+    {
+      "text": "| 2.6 | 商家京豆订单逆向、京豆已使用或未使用 | 均不回收、不扣货款 |",
+      "lines": [
+        79,
+        79
+      ],
+      "raw_unit": 55,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U051"
+    },
+    {
+      "text": "## 4. 依赖与未决",
+      "lines": [
+        81,
+        81
+      ],
+      "raw_unit": 56,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U052"
+    },
+    {
+      "text": "| 依赖 | 影响 | 确认对象 |",
+      "lines": [
+        83,
+        83
+      ],
+      "raw_unit": 57,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U053"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        84,
+        84
+      ],
+      "raw_unit": 58,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 激励中台传参字段（调用者 id、京豆 key、业务编号、一级/二级业务等）对齐 | 影响 2.2 计划创建与 2.4 发放参数口径 | 激励中台 / 崔兆明 |",
+      "lines": [
+        85,
+        85
+      ],
+      "raw_unit": 59,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U054"
+    },
+    {
+      "text": "| 商家端权益中心展示用卡有礼京豆计划及明细 | 2.2 计划创建后的商家端可查 | 乐秋璇 |",
+      "lines": [
+        86,
+        86
+      ],
+      "raw_unit": 60,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U055"
+    },
+    {
+      "text": "本期无阻塞未决项；",
+      "lines": [
+        88,
+        88
+      ],
+      "raw_unit": 61,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U056"
+    },
+    {
+      "text": "R12 特殊售后京豆回收口径已由京豆中台确认。",
+      "lines": [
+        88,
+        88
+      ],
+      "raw_unit": 62,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U057"
+    }
+  ],
+  "denominator_review": {
+    "status": "no_candidates_detected",
+    "candidate_raw_units": [],
+    "reviewed_raw_units": [],
+    "unreviewed_raw_units": [],
+    "profile_applied": false,
+    "review_scope": "selected_units",
+    "business_denominator_reviewed": false,
+    "denominator_kind": "raw_content_units",
+    "limits": "profile声明覆盖及引用一致性，不证明业务语义；候选提示不自动排除混合业务/来源行或阻塞项"
+  },
+  "profile_binding": null,
+  "comparison_context": {
+    "initial_role": null,
+    "final_role": null,
+    "layer_relation": "unknown",
+    "cross_layer": null,
+    "status": "unknown",
+    "limits": "层级来自显式声明；脚手架线索或体量比不能证明跨层"
+  },
+  "comparison_scale": {
+    "initial_units": 57,
+    "final_units": 40,
+    "initial_bytes": 4934,
+    "final_bytes": 2934,
+    "unit_count_ratio": 0.7017543859649122,
+    "large_contraction": false
+  },
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# PRD-2026-017：品牌购物卡「用卡有礼」京豆侧改造",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U002",
+      "snippet": "## 1. 背景与本期改动",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U003",
+      "snippet": "品牌购物卡新增「用卡有礼」活动：用户用某张品牌购物卡核销达一定金额（本金+赠金）后，可按活动档位获得赠品。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U004",
+      "snippet": "赠品类型之一为**京豆**，其余为优惠券、实物（本期不涉及京豆侧改动）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U005",
+      "snippet": "京豆在本期作为激励资产接入，由**京豆中台**向激励中台提供「用卡有礼」场景的豆池、计划、发放、追加库存与逆向回收能力。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U006",
+      "snippet": "京豆侧改动集中在京豆中台（对接人：崔兆明），商家端权益中心联调（对接人：乐秋璇）。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U007",
+      "snippet": "本期涉及两类京豆，回收规则不同：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U008",
+      "snippet": "- **采销京豆**：采销提前申请豆池，硬回收。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U009",
+      "snippet": "- **商家京豆**：商家提前采买，豆池跟随活动档位创建（不需要商家提前创建），不回收。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U010",
+      "snippet": "## 2. 功能需求",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U011",
+      "snippet": "### 2.1 活动创建时校验豆池与账户",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U012",
+      "snippet": "激励中台创建「用卡有礼」活动、档位含京豆奖品时，先调京豆中台完成校验与计划创建。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U013",
+      "snippet": "| 创建端 | 京豆中台处理 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U014",
+      "snippet": "| 采销端 | 校验采销京豆池有效性（余额、状态） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U015",
+      "snippet": "| 商家端 | 校验商家 venderid 是否开通京豆账户、商家京豆账户余额；账户未开通时引导跳转商家端京豆充值页面 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U016",
+      "snippet": "### 2.2 创建京豆计划",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U017",
+      "snippet": "京豆中台支持「用卡有礼」场景创建京豆计划。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U018",
+      "snippet": "同一活动多个档位都发京豆时，需要创建多个京豆计划。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U019",
+      "snippet": "计划创建完成后，激励中台再创建激励活动，并按创建端传对应参数：调用者 id、机构编号、京豆 key、业务编号、一级业务、二级业…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U020",
+      "snippet": "### 2.3 豆池余额查询与预占",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U021",
+      "snippet": "京豆中台支持「用卡有礼」场景查询豆池余额（采销/商家）并预占。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U022",
+      "snippet": "商家端在创建时即完成京豆预占。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U023",
+      "snippet": "### 2.4 发放京豆",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U024",
+      "snippet": "京豆中台支持「用卡有礼」场景被激励中台调用发放京豆，发奖节点为订单收货完成。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U025",
+      "snippet": "C 端京豆明细页展示该活动的收支明细，展示文案为「xx品牌购物卡用卡有礼活动（活动id：XXXXXX）」；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U026",
+      "snippet": "发放的京豆可点击跳转「我的-京豆」查看。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U027",
+      "snippet": "### 2.5 追加档位库存",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U028",
+      "snippet": "运营端追加档位库存、档位含京豆时：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U029",
+      "snippet": "| 追加方 | 京豆中台处理 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U030",
+      "snippet": "| 采销端 | 查询采销提前申请的京豆池 ID 数量，充足则追加成功，不充足则追加失败 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U031",
+      "snippet": "| 商家端 | 先对商家京豆计划对应的京豆池追加京豆（**当前不支持，本期需新增**），再完成京豆预占 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U032",
+      "snippet": "### 2.6 逆向回收",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U033",
+      "snippet": "用卡订单发生逆向时，用卡订单对应发放的京豆按创建端区别处理：",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U034",
+      "snippet": "| 回收项 | 采销京豆（硬回收） | 商家京豆（不回收） |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U035",
+      "snippet": "| 资产已使用 | 扣货款 | 不扣货款 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U036",
+      "snippet": "| 资产未使用 | 回收至统一豆池（非原发放京豆的豆池） | 不回收 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U037",
+      "snippet": "商家京豆不回收的原因：系统可做到从用户侧回收，但无法回退至商家京豆账户，为避免商家认为京东黑账，统一不回收。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U038",
+      "snippet": "逆向扣款顺序由退款系统统一决策，按资产类型顺序抵扣（如在线支付不够时再扣京豆、红包、购物卡本金/赠金等比例），京豆侧按退款系统…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U039",
+      "snippet": "### 2.7 特殊售后回收",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U040",
+      "snippet": "赠品发放后不支持系统回收，活动内赠品售后由商家自行评估处理。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U041",
+      "snippet": "采销端特殊售后场景需支持「是否回收」的选择。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U042",
+      "snippet": "京豆回收口径（已确认）：可扣用户豆，但回收的豆不会加回商家账户，符合现状。",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U043",
+      "snippet": "## 3. 验收",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U044",
+      "snippet": "| 对应规则 | 测试条件/动作 | 可观察结果 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U045",
+      "snippet": "| 2.1 | 商家端创建含京豆活动，venderid 未开通京豆账户 | 校验拦截，引导跳转充值页 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U046",
+      "snippet": "| 2.2 | 采销端创建多档位活动，两个档位均发京豆 | 京豆中台创建两个京豆计划 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U047",
+      "snippet": "| 2.4 | 激励中台调用发放京豆 | 用户京豆到账，明细页展示用卡有礼文案 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U048",
+      "snippet": "| 2.5 | 商家端追加京豆档位库存 | 京豆计划对应豆池追加成功，随后完成预占 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U049",
+      "snippet": "| 2.6 | 采销京豆订单逆向、京豆未使用 | 回收至统一豆池，非原发放豆池 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U050",
+      "snippet": "| 2.6 | 采销京豆订单逆向、京豆已使用 | 扣货款 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U051",
+      "snippet": "| 2.6 | 商家京豆订单逆向、京豆已使用或未使用 | 均不回收、不扣货款 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U052",
+      "snippet": "## 4. 依赖与未决",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U053",
+      "snippet": "| 依赖 | 影响 | 确认对象 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U054",
+      "snippet": "| 激励中台传参字段（调用者 id、京豆 key、业务编号、一级/二级业务等）对齐 | 影响 2.2 计划创建与 2.4 发放…",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U055",
+      "snippet": "| 商家端权益中心展示用卡有礼京豆计划及明细 | 2.2 计划创建后的商家端可查 | 乐秋璇 |",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U056",
+      "snippet": "本期无阻塞未决项；",
+      "verbatim": false,
+      "final_location": null
+    },
+    {
+      "id": "U057",
+      "snippet": "R12 特殊售后京豆回收口径已由京豆中台确认。",
+      "verbatim": false,
+      "final_location": null
+    }
+  ]
+}

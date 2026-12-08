@@ -1,0 +1,79 @@
+[
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/mq/impl/OrderRefundGatewayImpl.java",
+    "snapshot": "OrderRefundGatewayImpl.java",
+    "lines": 109,
+    "sha256": "d077039632c7d00c90b54a0290a0e02e43eb10121974db3d562c2ab60ff69d21"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/service/ExchangeOrderDomainService.java",
+    "snapshot": "ExchangeOrderDomainService.java",
+    "lines": 161,
+    "sha256": "52a346c7e30474aa3e237211727fcc36930dff0da04c1cc7d73f4e8bcb73ca4a"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/SagaStateMachineFactory.java",
+    "snapshot": "SagaStateMachineFactory.java",
+    "lines": 169,
+    "sha256": "24c72512223fab2123f82c27b7b3138affced5240e51610231fccea580b3ae76"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/RollbackUserPointActionImpl.java",
+    "snapshot": "RollbackUserPointActionImpl.java",
+    "lines": 64,
+    "sha256": "35d4847da6fd4a22564252684aaa99995b6a517460f6fcef4c7004fde8439edd"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/point/service/converter/PointBOConverter.java",
+    "snapshot": "PointBOConverter.java",
+    "lines": 22,
+    "sha256": "9bde4a0e4900242d57c311d32b6405d53cbe7c24f8720706597616c908b10a23"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/point/service/impl/PointServiceImpl.java",
+    "snapshot": "PointServiceImpl.java",
+    "lines": 114,
+    "sha256": "0da59292836b99e91aeb36119382226fbb40dce1432f3d31165a1b86726ace07"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/converter/ScoreParamConverter.java",
+    "snapshot": "ScoreParamConverter.java",
+    "lines": 86,
+    "sha256": "2e147ffb5d826a29aa4f64afcdd62cff945919f00a7a232ee0c2bf9113e7a9a9"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/converter/JPeasRequestConverter.java",
+    "snapshot": "JPeasRequestConverter.java",
+    "lines": 127,
+    "sha256": "5e53ec2aecf3ee4055f33f37f9aa02285ef7bc9d80172f1293d19eb4c6c6ce82"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-infra-impl/src/main/java/com/jd/fin/pointmall/infra/score/impl/PointGatewayImpl.java",
+    "snapshot": "PointGatewayImpl.java",
+    "lines": 215,
+    "sha256": "6475cd6dacd088b418558155e64d683cfca84dc5eef3714685853d197414e7d4"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/CancelExchangeActionImpl.java",
+    "snapshot": "CancelExchangeActionImpl.java",
+    "lines": 58,
+    "sha256": "269eb35e349589dabb9caf45a0171775e361025009e4cffafc785566b9862994"
+  },
+  {
+    "baseline": "d0e737787f8c1833053946e21ae08db188eb62f2",
+    "source": "fin-pointmall-domain/src/main/java/com/jd/fin/pointmall/domain/exchange/saga/cancel/action/impl/DealCancelExchangeActionImpl.java",
+    "snapshot": "DealCancelExchangeActionImpl.java",
+    "lines": 111,
+    "sha256": "a2d99c469218c44f322320d59414644032b98bc8ca7d0079233c033bd7483d16"
+  }
+]

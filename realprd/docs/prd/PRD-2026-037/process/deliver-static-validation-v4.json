@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-13",
+  "checks": {
+    "title": true,
+    "sections": true,
+    "single_flowchart": true,
+    "images": true,
+    "red_blocks": true,
+    "local_targets": true,
+    "no_binary_in_source": true,
+    "no_double_encoded_links": true,
+    "review_hash_same": true,
+    "rule_gap_not_claimed_closed": true
+  },
+  "passed": 10,
+  "failed": 0,
+  "md_sha256": "2829da1faada05433cd55fb4e5775fbe8d24ee62358dda06036c383fda9b515a",
+  "html_sha256": "aef5e94c0d3ffef5ee9467cad40e540ba3bc8aa77b830c4a4b25c44cdbb513b9",
+  "cloud_page": "TYj7dY65Ixr274EMc31n",
+  "cloud_folder": "a06SNzZLllakXKc2JCEb",
+  "cloud_images_same_in_order": true,
+  "cloud_images": 16,
+  "production_verified": false
+}

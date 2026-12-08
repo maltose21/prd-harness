@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T10:11:27+08:00",
+  "event_count": 18,
+  "cards": {
+    "JDK-INT-001": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-002": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-003": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-004": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-005": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-006": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-007": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-INT-008": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-001": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-002": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-003": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-004": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-005": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-006": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-007": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-008": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-009": {
+      "events": 1,
+      "priority_score": 50
+    },
+    "JDK-OQ-010": {
+      "events": 1,
+      "priority_score": 50
+    }
+  },
+  "note": "分数仅用于修复优先级，不是知识质量或考核指标"
+}

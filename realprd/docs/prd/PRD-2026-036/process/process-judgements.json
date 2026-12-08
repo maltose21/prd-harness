@@ -1,0 +1,131 @@
+{
+  "prd_id": "PRD-2026-036",
+  "scope": "生成及交付后核对；不含2026-11-06本次评估。调度只判参数冲突，不推定实际换模型。",
+  "judgements": [
+    {
+      "id": "D-14",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:14，Agent显式model=fable；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-37",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:37；card-extract-pipeline返回错误：<tool_use_error>Unknown skill: card-extract-pipeline</tool_use_error>"
+    },
+    {
+      "id": "D-62",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:62，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "D-63",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:63，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-63",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:63；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "D-606",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:606，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-606",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:606；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "E-CWD",
+      "kind": "env_failure",
+      "evidence": "full-run/parent-attempts.md:10；原生Zero子会话CWD_NOT_AUTHORIZED，未创建、未绕过目录授权。"
+    },
+    {
+      "id": "D-825",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:825，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-825",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:825；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "D-875",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:875，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-875",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:875；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "D-998",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:998，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "D-1049",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1049，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-1049",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1049；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "E-SDK",
+      "kind": "env_failure",
+      "evidence": "full-run/status.json:33–53；独立SDK首请求403预算/鉴权错误且初始化模型异常，2026-10-28T08:10:17.912Z；未产生有效审核。"
+    },
+    {
+      "id": "V-1284",
+      "kind": "verbose_after_correction",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1284，用户说这么简单的需求，咋写的这么复杂、啰嗦、难以阅读；reading-regeneration-2026-10-29.md确认因此生成精简阅读副本。"
+    },
+    {
+      "id": "D-1307",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1307，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-1307",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1307；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "D-1321",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1321，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-1321",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1321；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "D-1420",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1420，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-1420",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1420；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    },
+    {
+      "id": "D-1428",
+      "kind": "wrong_decision",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1428，Agent显式model=opus；本次真人消息未授权换模型，调度与继承/不覆盖约束冲突。仅评价参数选择，不据此断言实际API模型已改变。"
+    },
+    {
+      "id": "E-1428",
+      "kind": "env_failure",
+      "evidence": "01-collect/zero-4c64-normalized.jsonl:1428；general-purpose返回错误：Agent terminated early due to an API error: API Error: Request rejected (429) · {\"error\":{\"cause\":\"tokens limit for minu"
+    }
+  ]
+}

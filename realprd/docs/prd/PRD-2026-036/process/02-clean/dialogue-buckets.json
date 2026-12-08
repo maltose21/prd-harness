@@ -1,0 +1,15 @@
+{
+  "prd_id": "PRD-2026-036",
+  "rounds": [
+    {"round": 2, "bucket": "other", "summary": "追问是否实际使用 realprd 技能及是否留痕；这是用户核验，不是回答AI业务问题", "evidence": "zero-4c64-normalized.jsonl:577；使用 realprd 的 skill 了吗？有留痕吗？"},
+    {"round": 3, "bucket": "correction", "summary": "纠正以降级草稿替代指定项目完整流程的执行方式，重申必须完整跑流程", "evidence": "zero-4c64-normalized.jsonl:591；我要跑完整的 realprd 流程；初始需求已经指定 realprd"},
+    {"round": 4, "bucket": "other", "summary": "授权限次重试，不改变业务需求", "evidence": "zero-4c64-normalized.jsonl:850；重试吧，重试个 10 次"},
+    {"round": 5, "bucket": "other", "summary": "再次授权限次重试；按本会话实际真人消息计数，不把其他会话相同文本加进来", "evidence": "zero-4c64-normalized.jsonl:863；重试吧，重试个 10 次"},
+    {"round": 6, "bucket": "other", "summary": "索取当前稿，未确认定稿或采纳", "evidence": "zero-4c64-normalized.jsonl:1277；给我现在的 prd 吧"},
+    {"round": 7, "bucket": "correction", "summary": "指出简单需求正文复杂、啰嗦、难以阅读", "evidence": "zero-4c64-normalized.jsonl:1284；这么简单的需求，咋写的这么复杂、啰嗦、难以阅读？"},
+    {"round": 8, "bucket": "other", "summary": "要求按上一轮篇幅纠偏重生成；没有新的错误，不重复计同一次纠偏", "evidence": "zero-4c64-normalized.jsonl:1296；重新生成"},
+    {"round": 9, "bucket": "other", "summary": "主动询问月卡查询上下游接口事实，属于交付后核对", "evidence": "zero-4c64-normalized.jsonl:1355；现在他们查的我们什么接口，我们依赖了什么接口"},
+    {"round": 10, "bucket": "other", "summary": "要求结合接口核对PRD，是审查请求而非业务澄清回答", "evidence": "zero-4c64-normalized.jsonl:1404；结合这个看看 prd 说的对不对"}
+  ],
+  "excluded": [{"round": 1, "reason": "首条原始需求不计为后续互动"}]
+}

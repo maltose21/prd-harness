@@ -1,0 +1,60 @@
+{
+  "captured_on": "2026-11-12",
+  "source": "parent read-only git show; no fetch; not deployment evidence",
+  "files": [
+    {
+      "repo": "/Users/cuizhaoming1/jd-repos/jd-sep",
+      "ref": "origin/release",
+      "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+      "source_file": "jd-sep-web-client/src/main/java/com/jd/sep/client/domain/dto/response/ExchangeOrderDto.java",
+      "snapshot": "jd-sep--ExchangeOrderDto.java.txt",
+      "sha256": "0d46c51f2a53726c5f967b050677af1c07092e1b5b75bef86ba9b101ff74dfe3",
+      "bytes": 14741
+    },
+    {
+      "repo": "/Users/cuizhaoming1/jd-repos/jd-sep",
+      "ref": "origin/release",
+      "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+      "source_file": "jd-sep-web-client/src/main/java/com/jd/sep/client/service/impl/OutSepServiceImpl.java",
+      "snapshot": "jd-sep--OutSepServiceImpl.java.txt",
+      "sha256": "0fd6849a8f0de4f8002bd661ee5f034b56d6bc498b7f3474c991cb90d56bdb77",
+      "bytes": 77108
+    },
+    {
+      "repo": "/Users/cuizhaoming1/jd-repos/jd-sep",
+      "ref": "origin/release",
+      "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+      "source_file": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/api/QueryExchangeDetailHandler.java",
+      "snapshot": "jd-sep--QueryExchangeDetailHandler.java.txt",
+      "sha256": "22a517c99a7c422bc17682a6ffe301bc8ece82f9e61327d10f7e37ab3dbdc1fd",
+      "bytes": 22092
+    },
+    {
+      "repo": "/Users/cuizhaoming1/jd-repos/jd-sep",
+      "ref": "origin/release",
+      "commit": "4841d4baa1f0f922e9c6794b989af4e13a5d395f",
+      "source_file": "jd-sep-web-soa/src/main/java/com/jd/sep/soa/api/handler/api/utilService/ApiHandlerUtilService.java",
+      "snapshot": "jd-sep--ApiHandlerUtilService.java.txt",
+      "sha256": "b6539652f33a76474b80faef523fe1426fd084bc8c2162e0e613c18d81e33c17",
+      "bytes": 12075
+    },
+    {
+      "repo": "/Users/cuizhaoming1/jd-repos/fin-point-mall",
+      "ref": "origin/release",
+      "commit": "d0e737787f8c1833053946e21ae08db188eb62f2",
+      "source_file": "fin-pointmall-app/src/main/java/com/jd/fin/pointmall/app/exchange/api/impl/ExchangeOrderQueryApiImpl.java",
+      "snapshot": "fin-point-mall--ExchangeOrderQueryApiImpl.java.txt",
+      "sha256": "a3df2090a7b8ac9b279a14f8f015e1268245f6f2d8219905b1f80ab244a7f4af",
+      "bytes": 44288
+    },
+    {
+      "repo": "/Users/cuizhaoming1/jd-repos/jdreact-jsbundle-JDReactSEP",
+      "ref": "origin/master",
+      "commit": "f2d664472fb8922b2368eb71866ca54cda943134",
+      "source_file": "jsbundles/JDReactSEP/pages/Settlement/ErpSettlement.js",
+      "snapshot": "jdreact-jsbundle-JDReactSEP--ErpSettlement.js.txt",
+      "sha256": "cd729d5fc0bb63e09902aa0fbff8868e503a798d5002dab0ccfc06bcf8154c84",
+      "bytes": 67812
+    }
+  ]
+}

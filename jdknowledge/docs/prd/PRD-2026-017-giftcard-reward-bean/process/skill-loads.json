@@ -1,0 +1,32 @@
+[
+  {
+    "path": "skills/jdbean-extract-pipeline/SKILL.md",
+    "sha256": "c5139d1196ecd660028c650e4bf18b9fedc7fb6349b3489f265862de7c0758a4",
+    "mode": "local_file",
+    "at": "2026-12-02T08:20:53.390047+00:00"
+  },
+  {
+    "path": "skills/jdbean-knowledge-loader/SKILL.md",
+    "sha256": "3054e30a4a54bd411a2da80b2de515f5fe65c863f768b683203232f8ed120f1b",
+    "mode": "local_file",
+    "at": "2026-12-02T08:20:53.394751+00:00"
+  },
+  {
+    "path": "skills/jdbean-prd-writer/SKILL.md",
+    "sha256": "b8c0ba59354f93177a61ad117085ceae25b99f4a83907c3fc1effc50660559e2",
+    "mode": "local_file",
+    "at": "2026-12-02T08:42:55.231691+00:00"
+  },
+  {
+    "path": "skills/jdbean-prd-reviewer/SKILL.md",
+    "sha256": "a37a7a71b2d8f595a3f8fc1b12086ecc24f6b06f716bc4f57c0b42ec778537ef",
+    "mode": "local_file",
+    "at": "2026-12-02T08:44:20.412620+00:00"
+  },
+  {
+    "path": "skills/jdbean-deliver-pipeline/SKILL.md",
+    "sha256": "bea7bff741576e8c2b4016ff15ec411a6261c1bcef4edd8ac8a3b665e63e5534",
+    "mode": "local_file",
+    "at": "2026-12-02T11:10:50.620915+00:00"
+  }
+]

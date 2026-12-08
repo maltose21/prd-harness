@@ -1,0 +1,32 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "bec8075d2d8545b1bd16709059900e6f",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-27",
+  "started_at": "2026-11-27T10:13:28.477091+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "这次 PRD 是怎么做出来的 — 兑换正逆向积分流水「业务单号1」统一为兑换单号",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-038-exchange-billno-unify/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-038-exchange-billno-unify/process/process-report.html",
+  "md_sha256": "1926e89c45a38c937872e1ca6f152441f19cdf0780714514b5317a049988bedb",
+  "html_sha256": "766ea88ce8013aa3f448f8531baf64a0adc134bff489f7b7aa52bce0a1257938",
+  "updated_at": "2026-11-27T10:13:35.170359+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "oT6xjkmXpFr2BfeQdzEv",
+    "fileName": "process-report.html",
+    "size": 34204,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "XXRafcpk3szTSORhlKrW",
+  "body_sha256": "22cdb875cc9fe601476552ecd48a871c0a12bec21f6b4976b70e3e9e09fac83a",
+  "page_id": "oTPNHtyGhTxECI830VaI",
+  "url": "https://joyspace.jd.com/pages/oTPNHtyGhTxECI830VaI",
+  "scratch_removed": true
+}

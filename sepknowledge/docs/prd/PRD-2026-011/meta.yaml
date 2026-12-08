@@ -1,0 +1,17 @@
+prd_id: PRD-2026-011
+title: 活动商品定时追加库存任务 — 从单条手建升级为批量
+created: 2026-07-30
+requestor: 运营/商家
+modules: [ware-stock]
+architectures: [jd-sep]
+entry: /extract
+flow: points-prd-flow-v1
+phase: deliver
+status: delivered_pending_pm_review
+design_needed: true   # extract Step4.5 判"要改底层"（批次归组撤销 + 执行结果透出缺字段）
+deliverables:
+  extract: [extract/v1.md, extract/baseline-code-facts.md]
+  design: [design/批量定时追加库存任务.md, design/批量定时追加库存任务.reasoning.md]
+  draft: [draft/v1.md, draft/v1.reasoning.md]
+  deliver: [deliver/final.md, deliver/final.docx]
+  prototype: docs/prototypes/PRD-2026-011/ (8 png)

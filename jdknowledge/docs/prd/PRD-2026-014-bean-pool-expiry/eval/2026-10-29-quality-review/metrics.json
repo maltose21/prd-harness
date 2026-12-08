@@ -1,0 +1,93 @@
+{
+  "evaluation_date": "2026-10-29",
+  "evaluated_prd": "PRD-2026-014-bean-pool-expiry",
+  "scope": "generation_process_and_document_quality_not_production_acceptance",
+  "timeline": {
+    "timezone": "Asia/Shanghai",
+    "first_request": "2026-10-27T21:05:11.415+08:00",
+    "explicit_prd_request": "2026-10-27T21:49:09.641+08:00",
+    "ordinary_beans_scope_amendment": "2026-10-27T22:04:12.533+08:00",
+    "first_draft_file_time": "2026-10-27T22:08:55.874412+08:00",
+    "final_file_time": "2026-10-27T22:17:44.069875+08:00",
+    "delivery_message": "2026-10-27T22:23:17.131+08:00",
+    "explicit_request_to_delivery_seconds": 2047.49,
+    "first_request_to_delivery_wall_seconds": 4685.716,
+    "ordinary_amendment_to_delivery_seconds": 1144.598,
+    "elapsed_includes_waiting_retries_and_user_interaction": true,
+    "pure_model_compute_seconds": null
+  },
+  "conversation": {
+    "source": "local-conversation-insight authenticated local API; only verified primary user messages and delivery reply used",
+    "session_id": "0bf67bb8-dc1c-41a8-906d-246055ce78f7",
+    "user_messages_in_generation_day": 3,
+    "user_messages_within_explicit_generation_window": 2,
+    "categories": {
+      "initial_link_and_requirement_title": 1,
+      "intent_clarification_and_project_instruction": 1,
+      "scope_amendment_ordinary_beans_optional": 1
+    },
+    "structured_scope_question_count_from_current_context": 1,
+    "automatic_retry_messages_counted_as_user_input": false,
+    "other_assistant_entries_not_used_for_process_counts": true
+  },
+  "token_usage": {
+    "status": "unavailable",
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_read_tokens": null,
+    "cache_write_tokens": null,
+    "total_tokens": null,
+    "reason": "The sanctioned local conversation API does not provide complete token usage; original PRD artifacts have no complete usage fields. Subagent usage summaries cannot safely be added as a deduplicated session total."
+  },
+  "document_metrics": {
+    "initial_draft_lines": 53,
+    "revised_draft_lines": 50,
+    "final_lines": 24,
+    "initial_draft_utf8_bytes": 6168,
+    "final_utf8_bytes": 1348,
+    "line_reduction_pct": 54.71698113207547,
+    "artifact_count_before_evaluation": 16,
+    "artifact_utf8_bytes_before_evaluation": 51893,
+    "independent_review_utf8_bytes": 11370,
+    "review_to_final_bytes_ratio": 8.434718100890208
+  },
+  "text_preservation": {
+    "method": "Remove Claim Ledger and later scaffolding, heading lines, claim references, link targets, Markdown markers and whitespace; normalize Unicode NFKC; use difflib.SequenceMatcher with autojunk=false and sum ordered matching character blocks.",
+    "first_business_text_characters": 675,
+    "final_business_text_characters": 372,
+    "ordered_matching_characters": 92,
+    "first_to_final_text_retention_pct": 13.62962962962963,
+    "final_text_reuse_pct": 24.731182795698924,
+    "limitations": "Sensitive to paraphrase and reordering; not a semantic quality score or user acceptance rate."
+  },
+  "semantic_preservation": {
+    "method": "Manual comparison of nine deduplicated substantive requirement categories from first draft to final.",
+    "categories": 9,
+    "fully_preserved": 8,
+    "partially_preserved": 1,
+    "fully_rejected": 0,
+    "strict_retention_pct": 88.88888888888889,
+    "weighted_retention_pct_partial_weight_0_5": 94.44444444444444,
+    "extra_provisional_hypothesis_closed": "Non-day/custom modes were not confirmed as active and were excluded after source review; not treated as a rejected user requirement.",
+    "new_clarification": "Expiry is based on record date plus configured natural days to day end, not query time.",
+    "user_final_acceptance_rate": null,
+    "user_final_acceptance_reason": "No user-edited final or explicit acceptance was provided; asking to evaluate the PRD is not approval."
+  },
+  "verification": {
+    "claim_ledger_entries": 8,
+    "registered_source_coverage_pct": 100,
+    "source_path_and_line_anchors": 14,
+    "original_machine_check_final_warnings": 0,
+    "original_machine_check_final_blockers": 0,
+    "independent_review": "passed_for_product_review_not_production",
+    "production_interface_called": false,
+    "source_coverage_is_not_runtime_correctness": true
+  },
+  "observed_generation_failures": {
+    "agent_call_failures": 3,
+    "agent_failure_types": ["model catalog 400", "rate limit 429", "review interrupted 499"],
+    "validation_issues": 2,
+    "validation_issue_types": ["initial hook misread confirmation row as claim", "Python isolated environment missing PyYAML"],
+    "failure_count_scope": "Only these five evidenced main-workflow issues; no claim to count every client retry or subagent event."
+  }
+}

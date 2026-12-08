@@ -1,0 +1,8 @@
+{
+  "schema": "prd-process-analyzer/source-manifest/v1",
+  "prd_id": "PRD-2026-036-express-free-first-weight",
+  "sources": [
+    {"path": "normalized.jsonl", "role": "main", "sha256": "ba1db232d13ae43b0bdea4b6c50803e070c3de0af96465db70fe63d703ddc7c8", "from_line": 1, "until_line": 1150, "note": "主会话：接手→评审→deliver→7轮PM纠错"}
+  ],
+  "notes": "本 session 未派子 agent 做知识检索；deliver 阶段的编造事实恰因未做知识取证。"
+}

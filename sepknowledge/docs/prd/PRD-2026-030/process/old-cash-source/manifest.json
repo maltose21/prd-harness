@@ -1,0 +1,38 @@
+{
+  "repository": "jd-sep",
+  "baseline": "8f5e15b7e2dab9bc4415dcdb99acedb6f9728940",
+  "date": "2026-10-28",
+  "purpose": "第10次独立现金退款短段引用的5份指定基线原文；复制不等于全文语义阅读",
+  "files": [
+    {
+      "path": "jd-sep-web-mq/src/main/java/com/jd/sep/mq/handler/task/TaskTypeEnum.java",
+      "sha256": "9b72715ce450ff1f3b3d8a1d56b967c42d42d262e0571b0ec66523c19f96a982",
+      "bytes": 523
+    },
+    {
+      "path": "jd-sep-domain/src/main/java/com/jd/sep/domain/enums/TaskTypeEnum.java",
+      "sha256": "95f3fa56e05e17f372f6fe026900c6e49e4383ccd5b5f6f4f7c59851d58870c2",
+      "bytes": 9062
+    },
+    {
+      "path": "jd-sep-service/src/main/java/com/jd/sep/service/exchange/impl/ExchangeServiceImpl.java",
+      "sha256": "3b36d9fd36a8d3288889de976bb53a0062995e4498ace75d99406232d4311cab",
+      "bytes": 74232
+    },
+    {
+      "path": "jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/RefundAmountHandler.java",
+      "sha256": "ccd79bd3c9b62c95ae3e1498fd8b2943d864f47ca666c4021508bd32cd017b4a",
+      "bytes": 11429
+    },
+    {
+      "path": "jd-sep-service/src/main/java/com/jd/sep/service/task/processor/handler/CancelExchangeTaskHandler.java",
+      "sha256": "63a83c3d11385abd90120b605b8a48de5ac8cd735fcf60867c72136fd036f8eb",
+      "bytes": 23954
+    },
+    {
+      "path": "jd-sep-manager/src/main/java/com/jd/sep/manager/exchange/impl/ExchangeManagerImpl.java",
+      "sha256": "2387f3b05e57bb0505758506ecf4271c12913c2cbeda889c3a15418b7ecbb9f4",
+      "bytes": 35423
+    }
+  ]
+}

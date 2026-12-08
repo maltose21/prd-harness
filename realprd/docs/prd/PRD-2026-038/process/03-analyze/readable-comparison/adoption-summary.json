@@ -1,0 +1,344 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-10-24",
+  "excluded_non_content_count": 2,
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/process/01-collect/versions/initial-readable-prd.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-038/draft/PRD-卡中台-简洁初稿.md",
+  "comparison_scale": {
+    "initial_units": 40,
+    "final_units": 26,
+    "initial_bytes": 2864,
+    "final_bytes": 1758,
+    "unit_count_ratio": 0.65,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.275,
+  "语义采纳率": 0.55,
+  "总单元": 40,
+  "逐字保留": 11,
+  "语义保留": 11,
+  "改写": 4,
+  "删掉": 14,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 外卖 APP 1分钱月卡即买即用 — 卡中台 PRD",
+      "status": "逐字保留",
+      "final_location": "终版第1行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "版本：V0.1 初稿｜日期：2026-10-29｜卡中台产品：崔兆明",
+      "status": "改写",
+      "final_location": null,
+      "note": "Version/date changed",
+      "difference": "V0.1/2026-10-29 became V0.3/2026-10-30"
+    },
+    {
+      "id": "U003",
+      "snippet": "BRD：[外卖APP 1分钱月卡即买即用链路](https://joyspace.jd.com/pages/KddHVEdC7…",
+      "status": "逐字保留",
+      "final_location": "终版第5行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "## 1. 背景",
+      "status": "逐字保留",
+      "final_location": "终版第7行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "外卖 APP 已支持新用户1分钱买月卡。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U006",
+      "snippet": "本次将即买即用接入门详、结算下单场景，卡中台配合月卡 SOA 识别外卖 APP 来源，获得对应月卡权益。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Same store-detail/settlement buy-and-use purpose and source pass-through",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "## 2. 卡中台改动",
+      "status": "逐字保留",
+      "final_location": "终版第11行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "**购物车、结算请求月卡权益时，卡中台将调用方带入的以下信息传给月卡 SOA：**",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Both entrances pass the same two business inputs to SOA",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "| 信息 | 取值 |",
+      "status": "逐字保留",
+      "final_location": "终版第15行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "| 外卖 APP 应用标识 | 取调用方外卖 APP 网关参数；生产值联调核对 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Same caller gateway identifier; confirmation note removed",
+      "difference": ""
+    },
+    {
+      "id": "U011",
+      "snippet": "| 月卡访问来源 | 字符串“5”，按 BRD 截图接入 |",
+      "status": "逐字保留",
+      "final_location": "终版第18行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "两项通过客户端信息携带，不只传到卡中台，还要传到月卡 SOA。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Both inputs still reach SOA; payload-container wording removed",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "| 场景 | 处理 |",
+      "status": "逐字保留",
+      "final_location": "终版第20行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "| 购物车请求月卡权益 | 带上述信息查询月卡 SOA，结果按原链路返回，供门详使用 |",
+      "status": "逐字保留",
+      "final_location": "终版第22行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "| 结算请求月卡权益 | 带同一应用标识、访问来源查询月卡 SOA，结果返回结算 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Settlement still consumes original SOA query result",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "卡中台不新增“外卖 APP 新客 + 月卡新客”判断，不自行改月卡商品或价格；",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "No local eligibility judgement or price rewriting",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "这些以月卡 SOA 返回为准。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "SOA remains authoritative for qualification/product/price",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "其他渠道不套用来源“5”。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "未带齐来源信息时由调用方补齐，不把未知渠道默认成外卖 APP；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "本次不新增查询失败时的兜底月卡。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "## 3. 依赖",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Same dependency section, renamed direct integration dependencies",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "- **购物车、结算调用方**：确保两入口正确传入应用标识和月卡访问来源。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Caller still supplies both inputs",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "- **月卡 SOA**：双新人识别、渠道隔离、目标月卡商品/价格/命中身份下发，并确认来源取值。",
+      "status": "改写",
+      "final_location": null,
+      "note": "SOA dependency was narrowed",
+      "difference": "Removed channel isolation, identity-return enumeration and source confirmation from direct dependencies"
+    },
+    {
+      "id": "U024",
+      "snippet": "- 门详、结算前台：入口、勾选和“新客专享”文案，不在本文设计。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "- 结算页中台：提单记录 SOA 下发的命中身份，不是卡中台本次改动。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "## 4. 验收",
+      "status": "逐字保留",
+      "final_location": "终版第32行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "1. 外卖 APP 的购物车、结算两入口，月卡 SOA 都能收到正确应用标识及字符串“5”。",
+      "status": "逐字保留",
+      "final_location": "终版第34行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "2. 联调双新、非双新用户：返回的月卡商品、价格与 SOA 结果一致；",
+      "status": "改写",
+      "final_location": null,
+      "note": "Acceptance narrowed to returned-result consistency",
+      "difference": "Removed double-newcomer eligibility test while retaining product/price consistency"
+    },
+    {
+      "id": "U029",
+      "snippet": "卡中台不强制补1分钱月卡。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "SOA price is preserved rather than forced to one-cent pricing",
+      "difference": ""
+    },
+    {
+      "id": "U030",
+      "snippet": "3. 其他渠道未被新增外卖 APP 专属来源，原月卡链路不受影响。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U031",
+      "snippet": "4. 来源缺失、无目标月卡或查询失败时，不伪造外卖 APP 来源或1分钱商品；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U032",
+      "snippet": "返回处理与现有查询约定一致。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U033",
+      "snippet": "## 5. 联调待确认",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U034",
+      "snippet": "- 核对生产应用标识、来源“5”的分配口径及两入口现网是否已经完整透传。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U035",
+      "snippet": "已支持则仅联调，未支持才补齐；",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U036",
+      "snippet": "本地代码快照不能代表现网。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U037",
+      "snippet": "- 确认最终联调、上线日期：BRD 的10月14日、11月24日及模块表中的1208/1124不一致。",
+      "status": "改写",
+      "final_location": null,
+      "note": "Launch date specified",
+      "difference": "Multiple pending dates replaced by planned 2026-11-24"
+    },
+    {
+      "id": "U038",
+      "snippet": "> 说明：已核对 BRD 正文、全部图片和本地代码。",
+      "status": "删掉",
+      "final_location": null,
+      "note": "Extra exception/channel acceptance, other-team work, history, or technical-confirmation text removed; see analysis log",
+      "difference": ""
+    },
+    {
+      "id": "U039",
+      "snippet": "独立审查受限流影响尚未完成，本稿不是已通过评审的终版。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "Independent review remains incomplete",
+      "difference": ""
+    },
+    {
+      "id": "U040",
+      "snippet": "原始字段与截图取值见[对接依据](../process/evidence.md#2-截图提供的传参契约)。",
+      "status": "逐字保留",
+      "final_location": "终版第41行",
+      "note": "",
+      "difference": ""
+    }
+  ]
+}

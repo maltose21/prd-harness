@@ -1,0 +1,23 @@
+{
+  "schema": "prd-report-delivery/result/v1",
+  "publication_owner": "prd-process-analyzer",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/process-report.html",
+  "policy": {
+    "config_path": "/Users/cuizhaoming1/.agents/skills/prd-process-analyzer/reporting.json",
+    "config_sha256": "946120aa045e3ba9d7bd99e6d8c8c9303b83843548fc79aba93a8ba36f1170d1",
+    "mode": "auto",
+    "publisher": "joyspace",
+    "destination": {
+      "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+      "root_folder_id": "tM72FEZp27AngDhOOxnv"
+    },
+    "reason": "configured_auto"
+  },
+  "md_sha256": "5ecf65b6cc88cdd7327d12b60ddae85a47910964943e67337683450ae3436e0c",
+  "html_sha256": "de7c338b616fd783714d3c5b50001542a3a0cbca0846c4d8fe56233069f39562",
+  "publish_status": "failed",
+  "publisher_invoked": true,
+  "error": "{\"status\": \"failed\", \"error\": \"当前 ERP 或报告内容与上次上报不同；先核验或用 --abandon-run 结束旧执行，再用 --new-run 上报\", \"state_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/04-render/joyspace-upload.json\", \"error_file\": \"/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/04-render/joyspace-upload-error.json\", \"local_report_preserved\": true, \"updated_at\": \"2026-11-27T16:16:43.579244+08:00\"}",
+  "delivery_complete": false
+}

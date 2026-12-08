@@ -1,0 +1,173 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-036-express-free-first-weight",
+  "pricing": "incremental",
+  "total_deduction": 64.0,
+  "per_kind": {
+    "wrong_decision": {
+      "count": 4,
+      "raw": 50.0,
+      "applied": 50.0,
+      "capped": false
+    },
+    "verbose_after_correction": {
+      "count": 2,
+      "raw": 9.0,
+      "applied": 9.0,
+      "capped": false
+    },
+    "structure_wrong": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J1",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:L556 PM原话「不用我们配置，让调用方传」；before=draft/v1.md:L97运营配置文案，after=final.md:L9接口加两字段",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J3",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:L851 PM原话「方案变更…兑换接口增加两个字段」；before=draft/v1.md:L97，after=final.md:L9",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J6",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:L932 PM原话「你编的吗…你编的吧」；before=draft/v1.md:L97，after=final.md:L9",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J7",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:L974 PM原话「只是新增调用方」；before=draft/v1.md:L277新店铺标识，after=final.md:L31无新增店铺",
+      "per": 5.0,
+      "nth": 4,
+      "this_deduction": 20.0,
+      "applied_total": 50.0,
+      "capped": false
+    },
+    {
+      "id": "J2",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "normalized.jsonl:L556 PM原话「太啰嗦了」",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 9.0,
+      "capped": false
+    },
+    {
+      "id": "J4",
+      "kind": "verbose_after_correction",
+      "label": "PM 纠'啰嗦'后才裁(交付粒度失配)",
+      "evidence": "normalized.jsonl:L851 PM原话「太啰嗦了」",
+      "per": 3.0,
+      "nth": 2,
+      "this_deduction": 6.0,
+      "applied_total": 9.0,
+      "capped": false
+    },
+    {
+      "id": "J5",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "normalized.jsonl:L891 PM原话「章节标题不对」",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": [],
+  "input_sha256": "4aa593b6213b60d6fada91100439c05f3ba699f1c8eda53badbc3a33e7ca9ae3",
+  "resolved_weights": {
+    "schema": "prd-process-analyzer/process-weights/v1",
+    "full_score": 100,
+    "base": "过程分不独立成总分,从 0 起计扣分,合并时从改造点分里减。理由:过程缺陷(不该问/啰嗦)不该把'产物全对'的加分淹没,也不该让'产物错但过程干净'显得完美。",
+    "deductions": {
+      "should_not_ask": {
+        "per": 5,
+        "cap": 15,
+        "label": "不该问(输入/知识库/代码足够仍问)"
+      },
+      "missed_ask": {
+        "per": 10,
+        "cap": 30,
+        "label": "该问没问(漏问)"
+      },
+      "wrong_decision": {
+        "per": 5,
+        "cap": 50,
+        "label": "AI 判断错(方向/口径/定性反了)"
+      },
+      "ai_expression_corrected": {
+        "per": 3,
+        "cap": 9,
+        "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)"
+      },
+      "verbose_after_correction": {
+        "per": 3,
+        "cap": 9,
+        "label": "PM 纠'啰嗦'后才裁(交付粒度失配)"
+      },
+      "structure_wrong": {
+        "per": 5,
+        "cap": 15,
+        "label": "交付结构不符模板(缺章/错位)"
+      },
+      "env_failure": {
+        "per": 2,
+        "cap": 6,
+        "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)"
+      }
+    },
+    "notes": "初值可调。改本文件或在 process-judgements.json 顶部放 weights 键覆盖,或 --weights 传入。每项扣分都必须挂依据(行号/文件),无依据脚本拒绝——与 score.py 同构的'依据闸'。计价为递增:同类 kind 第 N 次出现扣 per×N(判定文件必须按时间先后排条目),单类封顶 cap。wrong_decision cap=50 / missed_ask per=10 cap=30 按 PRD-2026-011 真实灾难案例校准(见 prd-eval/tests/scores-calibration.md)——'作废一版方向'不该被定价成'多问一个问题'。judgements 条目可带可选 mapped_to(映射到的改造点 id):方向错/该问没问若根因已映射到改造点(其 evolution=fixed_later,救援费在③产物账收),标了就只记录不扣,防同一根因两本账重复计价;递增计价对未映射项照旧。"
+  },
+  "weights_sha256": "1aea3f9921960c1bec9c9a993aa3615f7c3cad9bbfc878a304324638a732ee2b",
+  "evidence_check": {
+    "schema": "prd-evaluation/evidence-check/v1",
+    "status": "references_verified",
+    "source_count": 3,
+    "evidence_count": 9,
+    "bindings": {
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-036-express-free-first-weight/process/01-collect/normalized.jsonl": "ba1db232d13ae43b0bdea4b6c50803e070c3de0af96465db70fe63d703ddc7c8",
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-036-express-free-first-weight/draft/v1.md": "97003b25a43a9620a3fa812c1b54888c1443a40405071345182a3960828cad2e",
+      "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-036-express-free-first-weight/deliver/final.md": "0b631c4b987330f1a130876d62f260d453a666894bd47a3bed6c0a4337148313"
+    },
+    "reviewed_findings": [
+      "J1",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "J6",
+      "J7"
+    ],
+    "limits": "核引用原文、SHA与复核声明绑定；不证明业务推论蕴含、需求全集或人工批准真实"
+  }
+}

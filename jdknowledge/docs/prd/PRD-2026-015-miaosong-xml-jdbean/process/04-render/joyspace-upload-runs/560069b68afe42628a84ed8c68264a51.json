@@ -1,0 +1,34 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "560069b68afe42628a84ed8c68264a51",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-08",
+  "started_at": "2026-11-08T21:15:06.591218+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "这次京豆 PRD 是怎么做出来的 — 自营秒送 XML 架构升级适配",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean/process/process-report.html",
+  "md_sha256": "f324ed4d64777edd8929f0b17733d1c2510a88ede2873636cad93d7df086adaa",
+  "html_sha256": "ebe2780a9d9cba34b0864af3459e06b740748a486d8484b09728f2e7d8f285c4",
+  "updated_at": "2026-11-12T00:16:47.984245+08:00",
+  "folder": {
+    "id": "7WqARMTwC6dS2OjiaGiI",
+    "name": "2026.11.02-2026.11.08"
+  },
+  "ignored_folder_names": [
+    "2026.11.09-2026.15"
+  ],
+  "attachment": {
+    "fileId": "sMhY3ZuWNHr7BP73BvQM",
+    "fileName": "process-report.html",
+    "size": 41167,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "HE6BsLu5YghLQJ0ggJXx",
+  "body_sha256": "e5efa61299ecf5bd81674eb3fcaccc951e34d0d95b4bb724070fbe5f4f656c77",
+  "page_id": "ZKkYGZEtSWR7JhoepE9P",
+  "url": "https://joyspace.jd.com/pages/ZKkYGZEtSWR7JhoepE9P",
+  "scratch_removed": true
+}

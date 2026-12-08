@@ -1,0 +1,338 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-041-exchange-address-lnglat",
+  "final_path": "deliver/final.md",
+  "first_path": "draft/v1.md",
+  "sources": [
+    {
+      "id": "S-orig",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/extract/original-input.md",
+      "sha256": "9921fcf7f4bb8c97c33de9190aa265baeaa8fb6b134375ab990260c85a803cb8",
+      "encoding": "utf-8",
+      "role": "requirements"
+    },
+    {
+      "id": "S-v1",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/draft/v1.md",
+      "sha256": "94bdedc78e944bb6cf5ce058b8a0b3d68cf7236ebf3250b6e9c1ab2e4508cbf8",
+      "encoding": "utf-8",
+      "role": "initial"
+    },
+    {
+      "id": "S-v4",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/draft/v4.md",
+      "sha256": "a91c2c8fad74422d032adbdb0b4cd8735525a224adaafbb2fb36d423a9a6ef98",
+      "encoding": "utf-8",
+      "role": "final"
+    },
+    {
+      "id": "S-final",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-041-exchange-address-lnglat/deliver/final.md",
+      "sha256": "a91c2c8fad74422d032adbdb0b4cd8735525a224adaafbb2fb36d423a9a6ef98",
+      "encoding": "utf-8",
+      "role": "final"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-REQ1",
+      "source_id": "S-orig",
+      "locator": {
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "quote": "- R1：积分兑换订单在提单（下单）时，将用户收货地址的经纬度写入订单 XML。当前订单 XML 只写省市区县 + 详细地址，没有经纬度。"
+    },
+    {
+      "id": "E-REQ2",
+      "source_id": "S-orig",
+      "locator": {
+        "lines": [
+          6,
+          6
+        ]
+      },
+      "quote": "- R2：提单所用地址来自公司统一地址组件（地址中台，按 pin 查常用地址），需顺带把地址经纬度一起拿过来；经纬度写入后供下游（VTP 卡券发码→家政发码消息反查订单 XML）限制用户只能用兑换时的经纬度地址预约服务并据此获取库存。"
+    },
+    {
+      "id": "E-REQ3",
+      "source_id": "S-orig",
+      "locator": {
+        "lines": [
+          10,
+          12
+        ]
+      },
+      "quote": "- 范围：所有积分商城兑换订单都写经纬度，不只 PLUS 兑换（提单页是积分通用能力）。\n- 存量：不回填，仅新下单生效。\n- 失败降级：地址中台查不到经纬度时照常下单，不拦截、不报错；经纬度偏离过大不删单，由下游做经纬度校准。"
+    },
+    {
+      "id": "E-V1-LAT",
+      "source_id": "S-v1",
+      "locator": {
+        "lines": [
+          23,
+          23
+        ]
+      },
+      "quote": "- 所有积分商城兑换订单提单时写入收货地址经纬度，**不只 PLUS 兑换**（提单页是积分通用能力，全量覆盖）。"
+    },
+    {
+      "id": "E-V1-FALLBACK",
+      "source_id": "S-v1",
+      "locator": {
+        "lines": [
+          40,
+          40
+        ]
+      },
+      "quote": "| 边界分支：地址中台查不到经纬度（空地址、老地址无坐标） | 照常下单，订单 XML 无经纬度，不拦截、不报错 |"
+    },
+    {
+      "id": "E-V4-GIS",
+      "source_id": "S-v4",
+      "locator": {
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "quote": "兑换提单时，把用户收货地址的**经纬度一并写入订单 XML**。经纬度优先取公司统一地址组件（地址中台，按 pin 查常用地址）；地址中台查不到经纬度时，新接 GIS 查询接口按收货地址的四级区划 + 详细地址反查经纬度。"
+    },
+    {
+      "id": "E-V4-BLOCK",
+      "source_id": "S-v4",
+      "locator": {
+        "lines": [
+          45,
+          45
+        ]
+      },
+      "quote": "| 命中配置，地址中台与 GIS 均查不到经纬度 | 拦截提单，报错提示（弹窗标题与描述文案待业务提供） |"
+    },
+    {
+      "id": "E-V4-SCOPE",
+      "source_id": "S-v4",
+      "locator": {
+        "lines": [
+          26,
+          26
+        ]
+      },
+      "quote": "- 命中「店铺-skuid」配置的积分商城兑换订单，提单时写入收货地址经纬度。仅对含收货地址（快递配送）的订单生效（仅快递配送需要收货地址，其余配送方式本无收货地址可写）。"
+    },
+    {
+      "id": "E-V1-WRITE",
+      "source_id": "S-v1",
+      "locator": {
+        "lines": [
+          13,
+          13
+        ]
+      },
+      "quote": "兑换提单时，把用户收货地址的**经纬度一并写入订单 XML**。经纬度与现有收货地址同源（公司统一地址组件 / 地址中台，按 pin 查常用地址），随下单链路透传。"
+    }
+  ],
+  "requirement_coverage": {
+    "schema": "prd-changepoint-scorer/coverage/v1",
+    "scope": "complete",
+    "inventory_evidence_refs": [
+      "E-REQ1",
+      "E-REQ2",
+      "E-REQ3"
+    ],
+    "requirements": [
+      {
+        "id": "REQ1",
+        "text": "兑换提单时把收货地址经纬度写入订单 XML",
+        "source_evidence_refs": [
+          "E-REQ1"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP1"
+        ],
+        "result_evidence_refs": [
+          "E-V4-GIS"
+        ],
+        "rationale": "R1 核心要求，终版 §1 本期改动+§3.1 功能需求覆盖"
+      },
+      {
+        "id": "REQ2",
+        "text": "地址经纬度来源：地址中台按 pin 查常用地址，需顺带取经纬度",
+        "source_evidence_refs": [
+          "E-REQ2"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP2"
+        ],
+        "result_evidence_refs": [
+          "E-V4-GIS"
+        ],
+        "rationale": "终版 §1 明确地址中台优先，GIS 兜底两级来源"
+      },
+      {
+        "id": "REQ3",
+        "text": "经纬度供下游 VTP→家政反查，限预约地址并据此取库存",
+        "source_evidence_refs": [
+          "E-REQ2"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP1"
+        ],
+        "result_evidence_refs": [
+          "E-V4-GIS"
+        ],
+        "rationale": "终版 §1 背景段保留下游链路，属下游用途非本期功能"
+      },
+      {
+        "id": "REQ4",
+        "text": "范围：所有兑换订单写经纬度（后改为命中店铺-skuid配置）",
+        "source_evidence_refs": [
+          "E-REQ3"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP4"
+        ],
+        "result_evidence_refs": [
+          "E-V4-SCOPE"
+        ],
+        "rationale": "原始范围'全量'后经评审+方案变更收窄为'命中店铺-skuid配置'"
+      },
+      {
+        "id": "REQ5",
+        "text": "存量不回填，仅新下单生效",
+        "source_evidence_refs": [
+          "E-REQ3"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP4"
+        ],
+        "result_evidence_refs": [
+          "E-V4-SCOPE"
+        ],
+        "rationale": "终版 §2 不做范围保留"
+      },
+      {
+        "id": "REQ6",
+        "text": "查不到经纬度时的处理（原始=照常下单，方案变更后=拦截报错）",
+        "source_evidence_refs": [
+          "E-REQ3"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP3"
+        ],
+        "result_evidence_refs": [
+          "E-V4-BLOCK"
+        ],
+        "rationale": "原始'照常下单'，用户方案变更后改'拦截报错'，终版 §3.1 覆盖"
+      }
+    ]
+  },
+  "changepoints": [
+    {
+      "id": "CP1",
+      "level": "big",
+      "title": "兑换提单把收货地址经纬度写入订单 XML",
+      "status": "correct",
+      "evolution": "once_right",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "E-V4-GIS：终版 §1 本期改动'把经纬度一并写入订单 XML'；v1 §1 已含此核心判定，终版保持。源码三层查证（入口参数无经纬度/地址中台无经纬度/通下模型支持未 set）支撑现状判断，核心方向初版即对。",
+      "rules": [],
+      "evidence_refs": [
+        "E-V4-GIS"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文直接支持该改造点判定与演进",
+        "binding": "843efc4d62895069237edc645249481a893d96cffd1ade28b706b2aa83999201"
+      },
+      "before_evidence_refs": [
+        "E-V1-WRITE"
+      ],
+      "after_evidence_refs": [
+        "E-V4-GIS"
+      ]
+    },
+    {
+      "id": "CP2",
+      "level": "big",
+      "title": "经纬度来源两级：地址中台优先 → GIS 接口兜底",
+      "status": "correct",
+      "evolution": "pm_added",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "E-V4-GIS：终版 §1 本期改动'地址中台查不到经纬度时，新接 GIS 查询接口按四级区划+详细地址反查'。原始输入只提地址中台，GIS 兜底是用户方案变更新增（对话 L1384），属 pm_added。",
+      "rules": [],
+      "evidence_refs": [
+        "E-V4-GIS"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文直接支持该改造点判定与演进",
+        "binding": "8d5da6359a5fb34bc7d9a5040d45ae5efa4c91a764c48c2b520db8ed5ab9303b"
+      },
+      "before_evidence_refs": [],
+      "after_evidence_refs": []
+    },
+    {
+      "id": "CP3",
+      "level": "big",
+      "title": "查不到经纬度时拦截提单并报错（弹窗文案待业务）",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "E-V1-FALLBACK 显示 v1 写'照常下单不拦截'；E-V4-BLOCK 显示 v4 改'拦截提单报错'。用户方案变更（L1384）明确'查不到需要拦截'，属 later 改对。",
+      "rules": [],
+      "evidence_refs": [
+        "E-V4-BLOCK"
+      ],
+      "prior_state": "incorrect",
+      "before_evidence_refs": [
+        "E-V1-FALLBACK"
+      ],
+      "after_evidence_refs": [
+        "E-V4-BLOCK"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文直接支持该改造点判定与演进",
+        "binding": "39cb388cf9d1ecac2dc0a8eb6d19b65c4e33ad3a40b25b5c238ed25b186440bc"
+      }
+    },
+    {
+      "id": "CP4",
+      "level": "big",
+      "title": "按店铺-skuid 配置命中才写经纬度（范围控制）",
+      "status": "correct",
+      "evolution": "fixed_later",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evidence": "E-V1-LAT 显示 v1 写'所有订单全量覆盖'；E-V4-SCOPE 显示 v4 改'命中店铺-skuid配置'。经独立评审指出 R051 边界 + 用户方案变更收窄，属 later 改对。",
+      "rules": [],
+      "evidence_refs": [
+        "E-V4-SCOPE"
+      ],
+      "prior_state": "incorrect",
+      "before_evidence_refs": [
+        "E-V1-LAT"
+      ],
+      "after_evidence_refs": [
+        "E-V4-SCOPE"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "证据引文直接支持该改造点判定与演进",
+        "binding": "699895c8c5f71b55451b9711ef2a66d9dfc11e898ff2a0f85f8815b96ec4eba0"
+      }
+    }
+  ]
+}

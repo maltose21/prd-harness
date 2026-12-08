@@ -1,0 +1,15 @@
+{
+  "schema": "prd-evaluation/local-review/v1",
+  "status": "local_review_rendered",
+  "evaluation_complete": false,
+  "publish_status": "not_requested",
+  "delivery_complete": true,
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/eval-report.html",
+  "checks": [
+    "report_layout",
+    "same_source_render"
+  ],
+  "md_sha256": "4a97102b3a9e12bbb806eadf56b6f849013f450e5612c82d67954d44463f129b",
+  "html_sha256": "865711e60070b78a43f617bc0a6727109964d519fde7c41be123411041bc86e5"
+}

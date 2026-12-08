@@ -1,0 +1,17 @@
+{
+  "prd_id": "PRD-2026-032",
+  "note": "判定来源:03-analyze 四文件(interaction/root-cause/flow/kb-inventory)。2026-09-23 重判:mapped_to 防重复计价(②P1 与③CP1-R1 fixed_later 同根因,折产物账只记录不扣);归因三档核对。条目按时间先后排序。",
+  "judgements": [
+    {"id": "P1", "kind": "ai_expression_corrected",
+     "mapped_to": "CP1-R1",
+     "evidence": "S1-L326 PM 原话「你跟我说倒数第二是0.909？虽然你这个我不理解怎么算的」——AI 用「折扣力度=本/(本+赠) 取倒数第二大 0.909」表述新规则，绕且方向反；PM 钦定「赠金/(本+赠) 取第二小」后全程改口径。根因=CP1-R1 排序键口径错(③演进 fixed_later 已收救援费-5),同一根因两本账不双扣,只记录。"},
+    {"id": "P2", "kind": "verbose_after_correction",
+     "evidence": "S1-L788 PM 原话「整体没什么问题，但是有一些啰嗦，把资损高危部分去掉」——S2 首次交付版 ~155 行 6 节含资损高危块，PM 形态反馈后才裁。交付粒度失配是独立过程事件(根因不在任何 CP 的 fixed_later 里——③CP5/CP1-R5 判的是「未确认内容进交付版」,此处判的是「确认内容冗余进交付版」),照常计价。"},
+    {"id": "P3", "kind": "env_failure",
+     "evidence": "S1-L795-919 会话死亡：PM 形态反馈后连续 15 次「Prompt is too long · automatic compaction failed: API Error: 400」，守门规则重发 6 次全失败，跨会话落地。非 AI 可控（上下文超限+压缩失败），轻扣 2。"},
+    {"id": "P4", "kind": "must_ask_credit",
+     "evidence": "Q1 命门（S1-L526 档位表模板）：BRD「最低折扣档位」与代码「金额最小」口径对不上+方向两可，AI 不代拍、给模板让 PM 填实例——必问加分。"},
+    {"id": "P5", "kind": "must_ask_credit",
+     "evidence": "Q-A 方向冲突（reviewer F-1 发现→S1-L606 PM 拍「A」）：业务方原话按代码读=让利第二多 vs PM 钦定取第二小=让利第二少，PM 两次表述打架，AI 尖锐摆上桌不代拍——必问加分。"}
+  ]
+}

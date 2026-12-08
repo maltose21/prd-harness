@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "context": {
+    "schema_version": 1,
+    "prd_id": "PRD-BOOK8-finance-plan-append-review-gate",
+    "phase": "review",
+    "requested_engine": "claude-self",
+    "selected_engine": "claude-self",
+    "artifact": {
+      "path": "docs/prd/PRD-2026-003/draft/review-log.md",
+      "exists": true,
+      "size": 2822,
+      "sha256": "76552f9e72a49915d6b06267b45c82078fcef3788431f255f2dcdff0e98dcf91"
+    },
+    "answers": [],
+    "prompt_sha256": "509185457675187260d9ac4a6dbb293426ea68092e71b1d531fb1c51e7fa0f8f"
+  },
+  "requested_engine": "claude-self",
+  "selected_engine": "claude-self",
+  "actual_engine": "claude-self",
+  "started_at": "2026-09-03T07:19:04+00:00",
+  "started_epoch": 1788419944.429446,
+  "timeout_seconds": 600,
+  "finished_at": "2026-09-03T07:25:31+00:00",
+  "finished_epoch": 1788420331.074819,
+  "duration_seconds": 386.645,
+  "report": {
+    "pass": true,
+    "level": "L1",
+    "review_path": "docs/prd/PRD-2026-003/draft/review-log.md",
+    "goal_progress": "review 阶段目标(独立攻击漏项/幻觉/业务边界)已达成:回 pop-bean 源码独立验证 7 条 findings 并分级,置信度纪律规范(F3 CANCEL 不可达降为\"待研发核实\"不当既定整改),抓住 F4 空标识不拒绝、F5 豆池追加失败被吞两处静默失败资损点;普通豆/营销豆拆分、主副账户、状态闸门、幂等、授权来源、异步远程一致性均已覆盖;域归属 finance 与能力地图 pop-bean→jifen-soa(edge-012)一致。评审闭合,可推进。判 draft 为 L0 是评审成功履职的结果,不构成 review 产物不合格。",
+    "evidence": "对照 finance_prd_reviewer.md 与 evidence_and_confidence_rules.md 复核:无域错配、不涉及 asset/asset-shop 无需 BLOCKED、关键结论均带源码锚点无幻觉、无必须打断问 PM 的阻塞项(D3/D5/D6 均可按源码事实自决)。技术符号仅出现在评审锚点用途,属确定性校验器职责且已放行,不重复报。",
+    "findings": [
+      {
+        "id": "REV-GATE-01",
+        "severity": "提醒",
+        "title": "review 判 draft 为 L0,进入终版前须确认 v2 已落盘并覆盖两处资损点",
+        "location": "docs/prd/PRD-2026-003/draft/review-log.md 关键结论",
+        "evidence": "review-log 结论为 draft L0(技术泄漏 F1+资损处置未定死),目标修复后 L1;F4 空标识不拒绝、F5 豆池追加失败被吞被明确为最该在 PRD 定死处置口径的两处。",
+        "suggestion": "推进到 compress 前确认 draft 已按 v2 处置列修复、且 F4/F5 显式落地;否则终版会基于未通过的 draft v1。draft 修复由 draft 阶段内部 Writer-Reviewer loop 负责,不回退 review_writer 重做评审。",
+        "resolved": false
+      },
+      {
+        "id": "REV-GATE-02",
+        "severity": "提醒",
+        "title": "F5 豆池追加失败的产品侧口径需在终版明确",
+        "location": "docs/prd/PRD-2026-003/draft/review-log.md F5 / D6",
+        "evidence": "F5 指出扣豆成功但豆池追加(远程调用)失败被吞→双写不一致;review-log 仅登记异常表新增行 + D6[产品/研发双归属],未定产品侧用户可见口径与人工补偿动作。",
+        "suggestion": "compress/draft v2 落地时明确失败后是否告警人工介入、用户侧如何表达,避免只写研发异常处置。此项可按 finance 域通用兜底自决,非阻塞。",
+        "resolved": false
+      }
+    ],
+    "open_questions": [],
+    "_session_id": "5f310991-47b7-4a79-9a3c-f6cbeec343a5"
+  }
+}

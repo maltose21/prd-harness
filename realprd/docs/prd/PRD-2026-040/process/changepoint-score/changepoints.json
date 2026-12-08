@@ -1,0 +1,429 @@
+{
+  "mode": "with_baseline",
+  "prd_id": "PRD-2026-040",
+  "final_path": "draft/v3.md",
+  "first_path": "draft/v1.md",
+  "review_status": "AI初判，未获业务人核；不是生产验证",
+  "evaluation_scope": "只评本期卡中台改动（透传 PLUS 身份 + 不做默认选中）的正确性与演进，不把上游月卡系统、PLUS、门详前台等其他系统职责冒称卡中台已证实。",
+  "sources": [
+    {
+      "id": "S-REQ",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/extract/original-input.md",
+      "sha256": "3b85fe401bfe866a5c3b396d212206376d53c2966bf9a557cca83b25eb135bb4",
+      "encoding": "utf-8",
+      "role": "requirements"
+    },
+    {
+      "id": "S-INIT",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/draft/v1.md",
+      "sha256": "21877bc30a00c0085e1533869e6dd457fbf37f121a8acdad78c6f3e5464f8cba",
+      "encoding": "utf-8",
+      "role": "initial"
+    },
+    {
+      "id": "S-FIN",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/draft/v3.md",
+      "sha256": "8b79d80a27f7a4d933ccf7c1ce8313456facfec472c9e2b645c1ff607952f042",
+      "encoding": "utf-8",
+      "role": "final"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-REQ1",
+      "source_id": "S-REQ",
+      "role": "requirements",
+      "locator": {
+        "lines": [
+          63,
+          65
+        ]
+      },
+      "quote": "**⑦ 卡中台**（对接崔兆明）\n- 1. 判断用户加车后小购当单是否可推荐月卡、月卡试算逻辑不变\n- 2. 能推月卡时，在现有小购推卡流程里调月卡系统，月卡新增PLUS身份（可转签/可领取）回传前台"
+    },
+    {
+      "id": "E-REQ2",
+      "source_id": "S-REQ",
+      "role": "requirements",
+      "locator": {
+        "lines": [
+          67,
+          69
+        ]
+      },
+      "quote": "**⑧ 购物车中台**（对接杨雪晴(Kaia)）\n- 1. 新增透传卡中台透传的PLUS身份（可转签/可领取）给前台\n- 2. 【高亮】当月卡下发可转签/可领取信息时，不处理默认选中逻辑"
+    },
+    {
+      "id": "E-REQ3",
+      "source_id": "S-REQ",
+      "role": "requirements",
+      "locator": {
+        "lines": [
+          71,
+          73
+        ]
+      },
+      "quote": "**④ 弹层**（对接康杙）\n- 2. 非权益发放承接弹层：调PLUS判断可领卡/可转签，展示对应弹层\n  - 领取弹层调卡中台（崔兆明）获取门店折扣"
+    },
+    {
+      "id": "E-REQ4",
+      "source_id": "S-REQ",
+      "role": "requirements",
+      "locator": {
+        "lines": [
+          33,
+          36
+        ]
+      },
+      "quote": "| 月卡SOA | 展示月卡弹层内容 | 康杙 |\n| 月卡center | 查询PLUS身份信息 | 康杙 |\n| PLUS | 提供是否可领/可转签身份判断；验密鉴权、签约协议弹层 | 张鲲鹏 |\n| 卡中台 | 透传PLUS身份信息 | 崔兆明 |"
+    },
+    {
+      "id": "E-REQ5",
+      "source_id": "S-REQ",
+      "role": "requirements",
+      "locator": {
+        "lines": [
+          57,
+          61
+        ]
+      },
+      "quote": "1. 门详小购调卡中台→卡中台调月卡，小购能否推月卡判断逻辑不变（崔兆明）\n- 2. 月卡新增调PLUS判断可领月卡，返回可领信息，卡中台推卡链路透传\n  - 2.1 可领则前台样式变更（兼容有/无凑单助手）：PLUS会员免费领取月卡 / 本单再减X元（X取卡中台试算）"
+    },
+    {
+      "id": "E-INIT1",
+      "source_id": "S-INIT",
+      "role": "initial",
+      "locator": {
+        "lines": [
+          7,
+          7
+        ]
+      },
+      "quote": "卡中台本次只做一件事：**把月卡系统新返回的 PLUS 身份透传给前台**。其余均不变——判断「加车后小购当单能否推荐月卡」的逻辑不变，月卡试算逻辑不变，卡中台不自行调 PLUS 判断身份、不参与权益发放与落库。"
+    },
+    {
+      "id": "E-FIN1",
+      "source_id": "S-FIN",
+      "role": "final",
+      "locator": {
+        "lines": [
+          5,
+          8
+        ]
+      },
+      "quote": "卡中台有两处改动：\n\n1. **透传 PLUS 身份**：月卡系统调 PLUS 判断身份后，把结果（可领取 / 可转签）随月卡规则返回，卡中台透传给前台。\n2. **小购即买即用不做默认选中**：当月卡系统下发可转签 / 可领取信息时，卡中台不处理默认选中逻辑"
+    },
+    {
+      "id": "E-FIN2",
+      "source_id": "S-FIN",
+      "role": "final",
+      "locator": {
+        "lines": [
+          21,
+          21
+        ]
+      },
+      "quote": "卡中台在现有小购推卡流程里调月卡系统，月卡系统新增返回 PLUS 身份（可领取 / 可转签），卡中台透传给前台。判断能否推月卡、月卡试算口径均不变；身份判断由月卡系统调 PLUS 完成，卡中台不自行判断。"
+    },
+    {
+      "id": "E-FIN3",
+      "source_id": "S-FIN",
+      "role": "final",
+      "locator": {
+        "lines": [
+          27,
+          28
+        ]
+      },
+      "quote": "| 小购即买即用场景，月卡系统下发可转签 / 可领取信息 | 卡中台不处理默认选中逻辑，不自动勾上月卡档位去算优惠 |\n| 月卡系统未下发可转签 / 可领取信息 | 走现有默认选中逻辑（不受本需求影响） |"
+    },
+    {
+      "id": "E-FIN4",
+      "source_id": "S-FIN",
+      "role": "final",
+      "locator": {
+        "lines": [
+          10,
+          10
+        ]
+      },
+      "quote": "判断「加车后小购当单能否推荐月卡」、月卡试算口径均不变；领取弹层调卡中台拿的「门店折扣」就是现有试算出的本单可减金额，零新增。"
+    }
+  ],
+  "requirement_coverage": {
+    "schema": "prd-changepoint-scorer/coverage/v1",
+    "scope": "complete",
+    "inventory_evidence_refs": [
+      "E-REQ1",
+      "E-REQ2",
+      "E-REQ3",
+      "E-REQ4",
+      "E-REQ5"
+    ],
+    "requirements": [
+      {
+        "id": "REQ1",
+        "text": "能推月卡时，卡中台在现有小购推卡流程里调月卡系统，月卡新增 PLUS 身份（可转签/可领取）回传前台",
+        "source_evidence_refs": [
+          "E-REQ1"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP1",
+          "CP1-R1"
+        ],
+        "result_evidence_refs": [
+          "E-FIN1",
+          "E-FIN2"
+        ],
+        "rationale": "BRD ⑦.2 的透传要求，终稿 v3 功能需求段完整落地"
+      },
+      {
+        "id": "REQ2",
+        "text": "判断用户加车后小购当单是否可推荐月卡、月卡试算逻辑不变",
+        "source_evidence_refs": [
+          "E-REQ1",
+          "E-REQ5"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP1-R2"
+        ],
+        "result_evidence_refs": [
+          "E-FIN2",
+          "E-FIN4"
+        ],
+        "rationale": "BRD ⑦.1 的判断/试算不变要求，终稿明确「口径均不变」"
+      },
+      {
+        "id": "REQ3",
+        "text": "身份判断由月卡系统调 PLUS 完成，卡中台只透传结果、不自行调 PLUS",
+        "source_evidence_refs": [
+          "E-REQ4"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP1-R3"
+        ],
+        "result_evidence_refs": [
+          "E-FIN2"
+        ],
+        "rationale": "涉及系统表：月卡center=查询PLUS身份、卡中台=透传，终稿「身份判断由月卡系统调 PLUS 完成，卡中台不自行判断」"
+      },
+      {
+        "id": "REQ4",
+        "text": "领取弹层调卡中台获取门店折扣（=现有月卡试算的本单可减金额）",
+        "source_evidence_refs": [
+          "E-REQ3"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP2"
+        ],
+        "result_evidence_refs": [
+          "E-FIN4"
+        ],
+        "rationale": "BRD ④.2 门店折扣，经用户确认为现有试算复用，终稿「门店折扣就是现有试算出的本单可减金额，零新增」"
+      },
+      {
+        "id": "REQ5",
+        "text": "当月卡系统下发可转签/可领取信息时，不处理默认选中逻辑",
+        "source_evidence_refs": [
+          "E-REQ2"
+        ],
+        "state": "covered",
+        "changepoint_ids": [
+          "CP3",
+          "CP3-R1"
+        ],
+        "result_evidence_refs": [
+          "E-FIN1",
+          "E-FIN3"
+        ],
+        "rationale": "BRD ⑧.2 的默认选中要求，经康杙确认为卡中台职责，终稿「小购即买即用不做默认选中」一节落地"
+      }
+    ]
+  },
+  "changepoints": [
+    {
+      "id": "CP1",
+      "title": "透传 PLUS 身份",
+      "level": "big",
+      "status": "correct",
+      "evidence": "终稿 v3 功能需求「透传 PLUS 身份」段完整落地；初稿 v1 已透传 PLUS 身份，判断/试算/身份归属均正确。",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evolution": "once_right",
+      "evidence_refs": [
+        "E-REQ1",
+        "E-FIN2"
+      ],
+      "before_evidence_refs": [
+        "E-INIT1"
+      ],
+      "after_evidence_refs": [
+        "E-FIN2"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "E-REQ1 为原要求，E-INIT1 初稿已写透传，E-FIN2 终稿保持；透传这条从头到尾正确",
+        "binding": "9f0c44522aaa6628a0a10fba104b6eb09fdcaef94cb2fc144444b0b9cca95d32"
+      },
+      "rules": [
+        {
+          "id": "CP1-R1",
+          "title": "能推月卡时透传 PLUS 身份（可转签/可领取）",
+          "level": "rule",
+          "status": "correct",
+          "evidence": "终稿 L21 完整落地；初稿 L21 已正确。",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evolution": "once_right",
+          "evidence_refs": [
+            "E-REQ1",
+            "E-FIN2"
+          ],
+          "before_evidence_refs": [
+            "E-INIT1"
+          ],
+          "after_evidence_refs": [
+            "E-FIN2"
+          ],
+          "support_review": {
+            "verdict": "supported",
+            "rationale": "透传动作初稿就正确，终稿保持",
+            "binding": "65daa5b95dd45216dca0aba9798ab13149eeaddd97d5e1e8c5a48bc499866bb6"
+          }
+        },
+        {
+          "id": "CP1-R2",
+          "title": "判断能否推月卡、月卡试算口径不变",
+          "level": "rule",
+          "status": "correct",
+          "evidence": "终稿 L10、L21 明确口径不变；初稿 L7 已写逻辑不变。",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evolution": "once_right",
+          "evidence_refs": [
+            "E-REQ1",
+            "E-FIN4"
+          ],
+          "before_evidence_refs": [
+            "E-INIT1"
+          ],
+          "after_evidence_refs": [
+            "E-FIN4"
+          ],
+          "support_review": {
+            "verdict": "supported",
+            "rationale": "判断/试算不变初稿就正确",
+            "binding": "bdae856c2f21e92ce8abc91166390f4ef56029fa2f21e6a78f4aee5e6cd939c7"
+          }
+        },
+        {
+          "id": "CP1-R3",
+          "title": "身份判断归月卡系统，卡中台不自行调 PLUS",
+          "level": "rule",
+          "status": "correct",
+          "evidence": "终稿 L21「身份判断由月卡系统调 PLUS 完成，卡中台不自行判断」；初稿 L7 已写「不自行调 PLUS」。",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evolution": "once_right",
+          "evidence_refs": [
+            "E-REQ4",
+            "E-FIN2"
+          ],
+          "before_evidence_refs": [
+            "E-INIT1"
+          ],
+          "after_evidence_refs": [
+            "E-FIN2"
+          ],
+          "support_review": {
+            "verdict": "supported",
+            "rationale": "身份归属初稿就正确",
+            "binding": "0940b819dacf198a11951a9f2644cf60a1b3e11f1d302237e9334e5bae462b0e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CP2",
+      "title": "门店折扣复用现有试算",
+      "level": "big",
+      "status": "correct",
+      "evidence": "终稿 L10「门店折扣就是现有试算出的本单可减金额，零新增」；初稿 v1 未单独列此条（门详小购 2.1 的「本单再减X元」被并入透传功能表），v2 补 R3 后明确复用。",
+      "verdict": "ai_initial",
+      "confidence": "medium",
+      "evolution": "incomplete_later",
+      "evidence_refs": [
+        "E-REQ3",
+        "E-FIN4"
+      ],
+      "before_evidence_refs": [
+        "E-INIT1"
+      ],
+      "after_evidence_refs": [
+        "E-FIN4"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "门店折扣口径初稿未单列，靠后续确认「复用现有试算」补全，属方向对缺必需细节",
+        "binding": "3f0db29c700358bf2fd84e779f3a59248fcae3743d4e1b8c9424712d3d8112ab"
+      }
+    },
+    {
+      "id": "CP3",
+      "title": "小购即买即用不做默认选中",
+      "level": "big",
+      "status": "correct",
+      "evidence": "终稿 v3 新增「小购即买即用不做默认选中」一节；初稿 v1 完全漏了这条（断言「只做一件事」）。这是被康杙截图纠正后补上的。",
+      "verdict": "ai_initial",
+      "confidence": "high",
+      "evolution": "fixed_later",
+      "evidence_refs": [
+        "E-REQ2",
+        "E-FIN1",
+        "E-FIN3"
+      ],
+      "before_evidence_refs": [
+        "E-INIT1"
+      ],
+      "after_evidence_refs": [
+        "E-FIN3"
+      ],
+      "support_review": {
+        "verdict": "supported",
+        "rationale": "初稿漏掉默认选中这条职责并错误断言只做一件事，被纠正后终稿补独立一节，属有错后改正",
+        "binding": "7b2c50fd14735ce71417fbe3860c826ccad1c19b792ee0ed26b922e84d9d0a7f"
+      },
+      "rules": [
+        {
+          "id": "CP3-R1",
+          "title": "下发可转签/可领取时不做默认选中，未下发则维持现状",
+          "level": "rule",
+          "status": "correct",
+          "evidence": "终稿 L27-28 两行完整落地；初稿缺失。",
+          "verdict": "ai_initial",
+          "confidence": "high",
+          "evolution": "fixed_later",
+          "evidence_refs": [
+            "E-REQ2",
+            "E-FIN3"
+          ],
+          "before_evidence_refs": [
+            "E-INIT1"
+          ],
+          "after_evidence_refs": [
+            "E-FIN3"
+          ],
+          "support_review": {
+            "verdict": "supported",
+            "rationale": "默认选中初稿整条缺失，终稿补两行，属 fixed_later",
+            "binding": "8ee74f9d1fac7092d78d33796e6bd4468f4b3ccdb490299e7289ed429a3b7805"
+          }
+        }
+      ]
+    }
+  ]
+}

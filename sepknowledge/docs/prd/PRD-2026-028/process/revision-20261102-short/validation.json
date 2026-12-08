@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-02",
+  "version": "v1.3",
+  "chinese_characters_before": 2046,
+  "chinese_characters_after": 1123,
+  "reduction_percent": 45.1,
+  "body_match": "脚本逐段/单元格核对通过",
+  "ooxml_schema_and_redlining": "通过",
+  "zip_xml": "通过",
+  "preview": "已生成并打开检查",
+  "full_pagination": "未核，不重试先前失败的Word导出",
+  "independent_review": "未完成，本轮只压缩，不重启旧审核",
+  "prd_027_unchanged": true,
+  "artifacts": [
+    "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/deliver/final.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/deliver/通用下单异常后的提单结果确认.docx"
+  ]
+}

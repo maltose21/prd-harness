@@ -1,0 +1,13 @@
+{
+  "sources": [
+    "process-report.md",
+    "03-analyze/report-fragments.json",
+    "changepoint-score/scored.json",
+    "process-scored.json",
+    "03-analyze/accounting-audit.json"
+  ],
+  "net_status": "不可算：删除型根因重合不符合既有映射准入",
+  "judgement_rows": 13,
+  "knowledge_rows": 45,
+  "reference_score": null
+}

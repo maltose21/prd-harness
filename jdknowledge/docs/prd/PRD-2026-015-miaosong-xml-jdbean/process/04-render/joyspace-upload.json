@@ -1,0 +1,34 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "7da8d695dcd94e0db9d5633cf8f5b381",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-12",
+  "started_at": "2026-11-12T00:16:47.984663+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-015-miaosong-xml-jdbean 生成质量评估",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean/process/eval-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-015-miaosong-xml-jdbean/process/eval-report.html",
+  "md_sha256": "876419060b34b7cb4043f457ea5da7a90c661500cc26af576dd1fe2ec333c2ba",
+  "html_sha256": "ef5fff17a9000fba0c966e810edd98f8ad2414093e332bfc77bcbfbeb5b790ee",
+  "updated_at": "2026-11-12T00:16:51.136953+08:00",
+  "folder": {
+    "id": "6ubPUXsy8daDb6Mjoup2",
+    "name": "2026.11.09-2026.11.15"
+  },
+  "ignored_folder_names": [
+    "2026.11.09-2026.15"
+  ],
+  "attachment": {
+    "fileId": "hTm0ZvUCZOwL9Xcd7ExY",
+    "fileName": "eval-report.html",
+    "size": 32215,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "eE2aIzwkqY6F66CaxWOa",
+  "body_sha256": "062d26e266e3c59688db6b5d4fd47d1c78a52a62535e647384ec17ecfcf71dbd",
+  "page_id": "zGboS18jT0FVO5zCzONF",
+  "url": "https://joyspace.jd.com/pages/zGboS18jT0FVO5zCzONF",
+  "scratch_removed": true
+}

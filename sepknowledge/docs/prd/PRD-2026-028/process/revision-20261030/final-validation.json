@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-02",
+  "md_word_body_match": true,
+  "md_word_body_match_method": "编辑脚本逐段及每个表格单元与Markdown结构匹配",
+  "ooxml_schema_and_redlining": "Document.save分批校验通过",
+  "zip_xml": "passed",
+  "metadata": "v1.2/date/Zero一致",
+  "section_numbers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "original_027_unchanged": true,
+  "baseline_backup": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/process/revision-20261030/baseline-v1.1",
+  "visual_validation": "QuickLook预览已打开；Microsoft Word PDF导出失败，未核全部分页",
+  "independent_review": "429 failed, no complete report",
+  "full_pipeline_complete": false,
+  "files": [
+    "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/deliver/final.md",
+    "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/deliver/通用下单异常后的提单结果确认.docx"
+  ],
+  "hashes": {
+    "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/deliver/final.md": "5b7b1a3a3b3c0b2527916008b2bc7e02fd11c5dd536ecf238353851485fd3c75",
+    "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-028/deliver/通用下单异常后的提单结果确认.docx": "812c5a4da95c48c6cff74e26e86b20c861677d4a92504a3a021cc67abd369b1c"
+  }
+}

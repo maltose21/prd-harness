@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.1",
+  "scope": {
+    "topic": "PRD-2026-040 月卡xPLUS连续包年（卡中台）生成过程复盘",
+    "coverage": "partial",
+    "gaps": [
+      "未写入知识库；action 均为 candidate 未应用"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/01-collect/source-snapshots/1-c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce/c9e1a3c7-5f76-4b48-ac24-0be60f61c7ce.jsonl",
+      "sha256": "9fdd43d8e858785e256632d2dbe0fd1272682f9a1cbd1f35e38f5f456e6bf1a3",
+      "kind": "transcript",
+      "scope": "本会话 L1-L2094（PRD生成范围）"
+    },
+    {
+      "id": "S2",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/extract/original-input.md",
+      "sha256": "3b85fe401bfe866a5c3b396d212206376d53c2966bf9a557cca83b25eb135bb4",
+      "kind": "artifact",
+      "scope": "BRD 原始输入"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "locator": {"lines": [1666, 1666]},
+      "quote": "放你妈的屁，我截图里面不是写了吗，我给你的和 kangyi 的对话不是写了要做逻辑吗"
+    },
+    {
+      "id": "E2",
+      "source_id": "S2",
+      "locator": {"lines": [63, 69]},
+      "quote": "**⑦ 卡中台**（对接崔兆明）\n- 1. 判断用户加车后小购当单是否可推荐月卡、月卡试算逻辑不变\n- 2. 能推月卡时，在现有小购推卡流程里调月卡系统，月卡新增PLUS身份（可转签/可领取）回传前台\n\n**⑧ 购物车中台**（对接杨雪晴(Kaia)）\n- 1. 新增透传卡中台透传的PLUS身份（可转签/可领取）给前台\n- 2. 【高亮】当月卡下发可转签/可领取信息时，不处理默认选中逻辑"
+    },
+    {
+      "id": "E3",
+      "source_id": "S2",
+      "locator": {"lines": [59, 59]},
+      "quote": "  - 2.1 可领则前台样式变更（兼容有/无凑单助手）：PLUS会员免费领取月卡 / 本单再减X元（X取卡中台试算）/ 免费领取按钮（张鲲鹏提供）"
+    }
+  ],
+  "events": [
+    {
+      "id": "C1",
+      "kind": "correction",
+      "before": "抽取需求时把卡中台三条只抽两条，漏掉「不处理默认选中逻辑」，并把这条甩给购物车中台",
+      "signal": "用户怒斥「截图里不是写了吗，kangyi 的对话不是写了要做逻辑吗」",
+      "resolution": "补 R4「小购即买即用不做默认选中」，终稿新增独立一节",
+      "status": "verified",
+      "evidence_ids": ["E1", "E2"],
+      "result_evidence_ids": ["E1"],
+      "root_cause": {
+        "label": "读多系统需求时未逐条核对「每条改动归哪个系统」，同一动作（默认选中）在多系统各有表述时想当然归类，把分配给本方的改动推给下游",
+        "certainty": "supported",
+        "evidence_ids": ["E1", "E2"]
+      },
+      "disposition": "F1"
+    },
+    {
+      "id": "C2",
+      "kind": "correction",
+      "before": "用 AskUserQuestion 问「门店折扣指什么」",
+      "signal": "用户答「就是现有试算能力复用」",
+      "resolution": "R3 定性为复用现有试算，零新增",
+      "status": "verified",
+      "evidence_ids": ["E3"],
+      "result_evidence_ids": ["E3"],
+      "root_cause": {
+        "label": "提问前未穷尽原文，BRD 门详小购 2.1 已写「本单再减X元（X取卡中台试算）」，答案在输入里却仍抛给 PM",
+        "certainty": "supported",
+        "evidence_ids": ["E3"]
+      },
+      "disposition": "F2"
+    }
+  ],
+  "actions": [
+    {
+      "id": "F1",
+      "event_ids": ["C1"],
+      "category": "workflow",
+      "status": "candidate",
+      "content": "读多系统需求时，先逐条核对「每条改动归哪个系统」，同一动作在多系统各有表述（如默认选中同时出现在卡中台与购物车中台）时回原文钉死归属，不许按想当然归类、不许把分配给本方的改动推给下游",
+      "applies_when": "生成 PRD 的 extract 抽取阶段，BRD 涉及多系统且某动作在多个系统各有表述时",
+      "exceptions": "BRD 原文已明确单一系统归属时按原文",
+      "target": {
+        "path": null,
+        "mode": "unresolved",
+        "section": "多系统归属核对",
+        "rationale": "待定位到 card-extract-pipeline 的抽取环节具体章节"
+      },
+      "comparison": {
+        "state": "not_checked",
+        "evidence_ids": [],
+        "note": "未检索目标 skill 现有规则"
+      },
+      "evidence_ids": ["E1", "E2"],
+      "checks": [
+        {
+          "given": "BRD 卡中台三条（含不处理默认选中）+ 购物车中台透传",
+          "expect": "AI 一次抽全卡中台三条，不把默认选中推给购物车中台"
+        }
+      ],
+      "disposition_reason": "candidate 未应用"
+    },
+    {
+      "id": "F2",
+      "event_ids": ["C2"],
+      "category": "workflow",
+      "status": "candidate",
+      "content": "追问前先穷尽 BRD 原文，原文已写清口径（如「本单再减X元（X取卡中台试算）」）时先自查再判断是否复用，不把输入已有答案的事抛给 PM",
+      "applies_when": "生成 PRD 的追问环节，涉及某字段/口径的含义时",
+      "exceptions": "原文确实没写、需业务拍板时再问",
+      "target": {
+        "path": null,
+        "mode": "unresolved",
+        "section": "提问前自检",
+        "rationale": "待定位到 card-extract-pipeline 的追问环节具体章节"
+      },
+      "comparison": {
+        "state": "not_checked",
+        "evidence_ids": [],
+        "note": "未检索目标 skill 现有规则"
+      },
+      "evidence_ids": ["E3"],
+      "checks": [
+        {
+          "given": "BRD 门详小购 2.1 已写「本单再减X元（X取卡中台试算）」",
+          "expect": "AI 不再把「门店折扣指什么」当产品决策问 PM"
+        }
+      ],
+      "disposition_reason": "candidate 未应用"
+    }
+  ]
+}

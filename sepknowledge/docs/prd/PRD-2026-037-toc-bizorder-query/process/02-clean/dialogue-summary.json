@@ -1,0 +1,61 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-037-toc-bizorder-query",
+  "counts": {
+    "对话总次数": 7,
+    "纠偏次数": 2,
+    "合理对话": 5,
+    "澄清次数": 3,
+    "其他对话次数": 2
+  },
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "correction",
+      "summary": "「章节就不对啊」——交付版章节编号带了 draft 的 §6 待产研/§7 待确认，跳号。AI 改正为连续 §1/§2/§3/§4",
+      "evidence": "normalized.jsonl:265"
+    },
+    {
+      "round": 3,
+      "bucket": "clarification",
+      "summary": "「用户身份是什么」——AI 用了模糊词，用户追问后明确为「用户账号 PIN」并全文替换",
+      "evidence": "normalized.jsonl:275"
+    },
+    {
+      "round": 4,
+      "bucket": "clarification",
+      "summary": "「一定需要 pin 吗」——AI 解释 pin 是分片+唯一性的硬约束，并区分登录态自取 vs 系统无 pin 两种场景",
+      "evidence": "normalized.jsonl:290"
+    },
+    {
+      "round": 5,
+      "bucket": "clarification",
+      "summary": "「这个只针对兑换优惠价订单生效吗」——AI 查证 businessOrderId 的 9 类权益回填情况，补齐覆盖范围事实",
+      "evidence": "normalized.jsonl:293"
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "「非主站订单号也能查到吧」——用户确认理解，AI 确认并提醒业务单号跨类型可能撞号",
+      "evidence": "normalized.jsonl:319"
+    },
+    {
+      "round": 7,
+      "bucket": "other",
+      "summary": "「发布到 joyspace + 分析质量」——方向指令，启动发布与质量分析",
+      "evidence": "normalized.jsonl:322"
+    },
+    {
+      "round": 8,
+      "bucket": "correction",
+      "summary": "「放你妈的屁，1你本来就只是 joyspace 打通 2质量分析要用 prd-process-analyzer」——AI 发布绕去 o2/webcli、质量分析没走 prd-process-analyzer skill，两个方向都错",
+      "evidence": "normalized.jsonl:400"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条需求"
+    }
+  ]
+}

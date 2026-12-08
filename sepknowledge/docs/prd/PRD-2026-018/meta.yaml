@@ -1,0 +1,11 @@
+prd_id: PRD-2026-018
+title: 灵活配置兑换上限——活动限购/活动商品限购新增"每人每月X个""每人每年X个"（含自定义重置时间点）
+created: 2026-08-20
+phase: deliver
+status: delivered_2dim_passed
+requirement_source: PM 口述需求 + UI 示意图（活动限购区新增"每人每月X个"[X值+每月A号XX:XX:XX更新]、"每人每年X个"[X值+每年X月X号XX:XX:XX更新]；场景=长期活动如现在至2049-12-31）
+requirement_side: 运营 / 商家（活动配置侧）
+note: >-
+  在活动兑换上限、活动商品兑换上限两处，于现有"不限购/活动期间可兑X次/每人每天X个/与其他活动共用限购数量"
+  基础上新增两种周期限购：每人每月X个、每人每年X个，均含业务可配的"周期重置时间点"。
+  代码现状一律实时取证（release 分支 + codegraph），知识库 TTL 已到期只作线索。

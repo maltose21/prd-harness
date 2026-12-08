@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活动商品定时追加库存任务·批量化 — 原型（真实 Element UI 2.15.14 渲染）</title>
+<link rel="stylesheet" href="./vendor/element-ui.css">
+<script src="./vendor/vue.min.js"></script>
+<script src="./vendor/element-ui.js"></script>
+<style>
+  /* design-tokens.md shop 端真实值 */
+  body{margin:0;background:rgba(248,248,248,1);font-family:"PingFangSC-Regular","Avenir",Helvetica,Arial,sans-serif;color:#333;}
+  .page-wrap{padding:20px 30px;}
+  .page-title{font-size:20px;font-weight:bold;color:#333;margin:0 0 6px;}
+  .page-sub{font-size:13px;color:#999;margin:0 0 18px;}
+  .proto-note{background:#fff7e6;border:1px solid #ffe0a3;color:#8a6d3b;font-size:12px;line-height:1.7;padding:10px 14px;border-radius:4px;margin-bottom:18px;}
+  .proto-note b{color:#F0250B;}
+  .state-band{display:flex;align-items:center;gap:10px;margin:26px 0 10px;}
+  .state-band .idx{background:#35a7ff;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;}
+  .state-band h3{font-size:16px;margin:0;color:#303133;}
+  .state-band .tag{font-size:12px;color:#999;}
+  .frame{background:#fff;border:1px solid #e3e3e3;border-radius:4px;padding:0;margin-bottom:8px;overflow:hidden;}
+  /* 把 el-dialog 内联进画布展示（原型：直接铺开弹窗，不用遮罩） */
+  .inline-dialog{width:650px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);border-radius:4px;}
+  .inline-dialog.narrow{width:500px;}
+  .id-head{padding:15px 20px 10px;border-bottom:1px solid #f0f0f0;}
+  .stock-title-row{display:flex;align-items:center;justify-content:space-between;line-height:24px;font-size:16px;color:#303133;}
+  .tock-title-tips{font-size:12px;color:#999;}
+  .id-body{padding:10px 20px;}
+  .id-foot{padding:12px 20px;border-top:1px solid #f0f0f0;text-align:right;}
+  .add-task-btn{margin-bottom:10px;}
+  .form-item-row{display:flex;column-gap:10px;align-items:center;}
+  .skip-list{background:#fef0f0;border:1px solid #fde2e2;border-radius:4px;padding:8px 12px;font-size:12px;color:#f56c6c;margin-top:10px;}
+  .skip-list li{margin:3px 0;}
+  .ok-band{background:#f0f9eb;border:1px solid #e1f3d8;color:#67c23a;border-radius:4px;padding:8px 12px;font-size:13px;margin-top:10px;}
+  .legend{font-size:12px;color:#909399;margin:4px 0 0;}
+  .batch-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;}
+  .clamp{color:#e6a23c;}
+  .plan{color:#909399;}
+  .canvas-grid{display:grid;grid-template-columns:1fr;gap:6px;}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="page-wrap">
+  <div class="page-title">活动商品定时追加库存任务 · 批量化</div>
+  <div class="page-sub">商家后台（fed.shop-brand）· 活动商品管理页 → 活动库存列齿轮 →「设置库存任务」弹窗 · PRD-2026-008</div>
+  <div class="proto-note">
+    <b>原型说明</b>：基于真实组件 <code>src/views/sepActivityManage/components/StockTaskSetting.vue</code> 用<b>同版本 Element UI 2.15.14 + Vue 2.7.16</b>（从 fed.shop-brand node_modules 取）真实渲染。
+    单条版为线上现状，<b>批量创建 / 批次归组+批量撤销 / 执行结果透出</b>为本 PRD 新增。数据为示例；追加量语义（每时刻各追加/当日分摊）待 PM 确认 Q1。
+  </div>
+
+  <!-- ① 现状单条版任务弹窗（基线，重做别当从零） -->
+  <div class="state-band"><span class="idx">1</span><h3>现状·单条版「设置库存任务」弹窗</h3><span class="tag">线上基线 · 真实组件结构</span></div>
+  <div class="canvas-grid">
+    <div class="inline-dialog">
+      <div class="id-head"><div class="stock-title-row"><span>设置库存任务</span><span class="tock-title-tips">当前可追加库存：8000</span></div></div>
+      <div class="id-body">
+        <el-button class="add-task-btn" type="primary" size="small">新增任务</el-button>
+        <el-table :data="singleRows" size="mini" border style="width:100%">
+          <el-table-column label="补充时间" align="center" prop="time"></el-table-column>
+          <el-table-column label="补充数量" align="center" prop="stock"></el-table-column>
+          <el-table-column label="操作" align="left" width="80" fixed="right">
+            <template slot-scope="scope"><el-button type="text" size="small">删除</el-button></template>
+          </el-table-column>
+        </el-table>
+        <p class="legend">现状：列表只显示未来待执行任务；到点执行后该行从列表消失，看不到"补没补/补多少"。删除=撤销单条未执行任务。</p>
+      </div>
+      <div class="id-foot"><el-button type="primary" size="small">关闭</el-button></div>
+    </div>
+  </div>
+
+  <!-- ② 批量创建（新增·表单填写态） -->
+  <div class="state-band"><span class="idx">2</span><h3>批量创建 · 填写态（新增）</h3><span class="tag">日期范围 × 每日时刻 × 多活动商品 × 每商品每日追加量</span></div>
+  <div class="canvas-grid">
+    <div class="inline-dialog">
+      <div class="id-head"><div class="stock-title-row"><span>批量创建库存任务</span><span class="tock-title-tips">已选 3 个活动商品 · 预计展开 {{ expandCount }} 条</span></div></div>
+      <div class="id-body">
+        <el-form label-width="110px" size="mini" label-position="right">
+          <el-form-item label="日期范围:" required>
+            <el-date-picker v-model="batch.dateRange" type="daterange" range-separator="至"
+              start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd" style="width:320px"></el-date-picker>
+            <span class="legend" style="margin-left:8px">须落在活动可兑时间窗内</span>
+          </el-form-item>
+          <el-form-item label="每日时刻:" required>
+            <el-tag v-for="(t,i) in batch.times" :key="i" closable size="small" style="margin-right:6px">{{ t }}</el-tag>
+            <el-time-picker v-model="newTime" format="HH:mm" value-format="HH:mm" placeholder="+ 时刻" style="width:120px" size="mini"></el-time-picker>
+            <span class="legend" style="margin-left:8px">该批共用一组时刻 · 秒固定 00（到点按分钟精确匹配，带秒会漏执行）· 最多 10 个</span>
+          </el-form-item>
+          <el-form-item label="活动商品:" required>
+            <el-table :data="batch.wares" size="mini" border style="width:100%">
+              <el-table-column type="index" label="#" width="40" align="center"></el-table-column>
+              <el-table-column label="商品名称" prop="name" align="center"></el-table-column>
+              <el-table-column label="商品ID" prop="wareId" align="center" width="110"></el-table-column>
+              <el-table-column label="可追加库存" prop="avail" align="center" width="100"></el-table-column>
+              <el-table-column label="每商品每日追加量" align="center" width="150">
+                <template slot-scope="scope">
+                  <el-input-number v-model="scope.row.perDay" :min="1" :max="99999999" :precision="0" :controls="false" size="mini" style="width:110px"></el-input-number>
+                </template>
+              </el-table-column>
+            </el-table>
+            <p class="legend">追加量按每商品单独配；时刻/日期批次内共用（代拍 D1，不对就改）。</p>
+          </el-form-item>
+        </el-form>
+      </div>
+      <div class="id-foot">
+        <el-button size="small">取消</el-button>
+        <el-button type="primary" size="small">提交（展开 {{ expandCount }} 条）</el-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 批量创建·提交结果（部分成功） -->
+  <div class="state-band"><span class="idx">3</span><h3>批量创建 · 提交结果（部分成功）</h3><span class="tag">有效项创建 + 无效项列出原因，不整批回滚</span></div>
+  <div class="canvas-grid">
+    <div class="inline-dialog narrow">
+      <div class="id-head"><div class="stock-title-row"><span>批量创建结果</span></div></div>
+      <div class="id-body">
+        <div class="ok-band">✔ 成功创建 <b>52</b> 条定时追加库存任务，归入批次 <b>B20260728-001</b></div>
+        <div class="skip-list">
+          <div style="margin-bottom:4px;color:#f56c6c;">⚠ 跳过 3 条（无效项，未创建）：</div>
+          <ul style="margin:0;padding-left:18px;">
+            <li>「京东E卡 50 元」× 07-30 09:00 — 该时刻超出活动可兑时间窗</li>
+            <li>「星巴克券」× 07-28 08:00 — 补充时间早于当前时间</li>
+            <li>「面巾纸 10 提」× 07-29 20:00 — 活动商品当前非可兑状态</li>
+          </ul>
+        </div>
+        <p class="legend">重复提交同一批次不重复展开（批次级幂等键）。</p>
+      </div>
+      <div class="id-foot"><el-button type="primary" size="small">我知道了</el-button></div>
+    </div>
+  </div>
+
+  <!-- ④ 批次管理 + 执行结果透出 + 批量撤销 -->
+  <div class="state-band"><span class="idx">4</span><h3>批次管理 · 执行结果透出 · 批量撤销（新增）</h3><span class="tag">补了没 + 补了多少 + 失败原因</span></div>
+  <div class="canvas-grid">
+    <div class="inline-dialog" style="width:960px">
+      <div class="id-head"><div class="stock-title-row"><span>库存任务管理</span><span class="tock-title-tips">当前可追加库存：8000</span></div></div>
+      <div class="id-body">
+        <div class="batch-toolbar">
+          <el-select v-model="filter.batch" size="mini" placeholder="批次" style="width:170px">
+            <el-option label="全部批次" value=""></el-option>
+            <el-option label="B20260728-001" value="b1"></el-option>
+          </el-select>
+          <el-select v-model="filter.status" size="mini" placeholder="状态" style="width:130px">
+            <el-option label="全部状态" value=""></el-option>
+            <el-option label="待执行" value="p"></el-option>
+            <el-option label="执行成功" value="s"></el-option>
+            <el-option label="执行失败" value="f"></el-option>
+            <el-option label="已撤销" value="c"></el-option>
+          </el-select>
+          <el-button type="primary" size="mini">查询</el-button>
+          <el-button type="danger" size="mini" plain>批量撤销本批次未执行任务</el-button>
+          <span class="legend">仅撤未执行；已执行不可撤（撤回已加库存=资损越界，不做）</span>
+        </div>
+        <el-table :data="mgrRows" size="mini" border style="width:100%">
+          <el-table-column label="批次" prop="batch" align="center" width="150"></el-table-column>
+          <el-table-column label="商品名称" prop="name" align="center"></el-table-column>
+          <el-table-column label="补充时间" prop="time" align="center" width="140"></el-table-column>
+          <el-table-column label="计划追加量" prop="plan" align="center" width="90">
+            <template slot-scope="s"><span class="plan">{{ s.row.plan }}</span></template>
+          </el-table-column>
+          <el-table-column label="实际追加量" align="center" width="120">
+            <template slot-scope="s">
+              <span v-if="s.row.actual===null" style="color:#c0c4cc">—</span>
+              <span v-else-if="s.row.actual < s.row.plan" class="clamp">{{ s.row.actual }}（不足削峰）</span>
+              <span v-else>{{ s.row.actual }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="状态" align="center" width="90">
+            <template slot-scope="s">
+              <el-tag v-if="s.row.st==='s'" type="success" size="mini">执行成功</el-tag>
+              <el-tag v-else-if="s.row.st==='f'" type="danger" size="mini">执行失败</el-tag>
+              <el-tag v-else-if="s.row.st==='c'" type="info" size="mini">已撤销</el-tag>
+              <el-tag v-else size="mini">待执行</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column label="失败原因" prop="remark" align="center" min-width="170">
+            <template slot-scope="s"><span style="color:#f56c6c;font-size:12px">{{ s.row.remark || '—' }}</span></template>
+          </el-table-column>
+          <el-table-column label="操作" align="center" width="72" fixed="right">
+            <template slot-scope="s"><el-button type="text" size="small" :disabled="s.row.st!=='p'">撤销</el-button></template>
+          </el-table-column>
+        </el-table>
+        <el-pagination background layout="total,sizes,prev,pager,next,jumper" :total="55" :page-sizes="[10,20,30,50]" :page-size="10" :current-page="1" style="margin-top:12px;text-align:right"></el-pagination>
+        <p class="legend">"实际追加量"现状不落库，需执行节点回写；历史单条建任务无此数据显示"—"。列表放开状态过滤后可查已执行历史（现状只查待执行）。</p>
+      </div>
+      <div class="id-foot"><el-button type="primary" size="small">关闭</el-button></div>
+    </div>
+  </div>
+
+  <!-- ⑤ 二次确认 + ⑥ 空态 -->
+  <div class="state-band"><span class="idx">5</span><h3>批量撤销 · 二次确认 &nbsp;/&nbsp; 空态</h3><span class="tag">高风险操作二次确认 + 列表空态</span></div>
+  <div class="canvas-grid" style="grid-template-columns:1fr 1fr;gap:20px">
+    <div class="inline-dialog narrow" style="width:auto">
+      <div class="id-head"><div class="stock-title-row"><span>提示</span></div></div>
+      <div class="id-body">
+        <p style="font-size:13px;color:#606266;line-height:1.8">
+          将撤销批次 <b>B20260728-001</b> 内 <b>48</b> 条<b>未执行</b>任务，其余 4 条已执行不受影响。撤销后不可恢复，是否继续？
+        </p>
+      </div>
+      <div class="id-foot"><el-button size="small">取消</el-button><el-button type="danger" size="small">确定撤销</el-button></div>
+    </div>
+    <div class="inline-dialog" style="width:auto">
+      <div class="id-head"><div class="stock-title-row"><span>库存任务管理</span><span class="tock-title-tips">当前可追加库存：8000</span></div></div>
+      <div class="id-body" style="min-height:160px;display:flex;align-items:center;justify-content:center;">
+        <el-empty description="暂无符合条件的库存任务" :image-size="80"></el-empty>
+      </div>
+      <div class="id-foot"><el-button type="primary" size="small">关闭</el-button></div>
+    </div>
+  </div>
+
+</div>
+</div>
+<script>
+new Vue({
+  el:'#app',
+  data(){
+    return {
+      newTime:'',
+      singleRows:[
+        {time:'2026-07-28 10:00:00', stock:500},
+        {time:'2026-07-28 14:00:00', stock:500},
+        {time:'2026-07-29 10:00:00', stock:800},
+      ],
+      batch:{
+        dateRange:['2026-07-28','2026-07-31'],
+        times:['10:00','14:00','20:00'],
+        wares:[
+          {name:'京东E卡 100 元', wareId:'100238841', avail:8000, perDay:500},
+          {name:'星巴克中杯券', wareId:'100238902', avail:3000, perDay:200},
+          {name:'抽纸 12 提', wareId:'100239015', avail:1500, perDay:100},
+        ],
+      },
+      filter:{batch:'', status:''},
+      mgrRows:[
+        {batch:'B20260728-001', name:'京东E卡 100 元', time:'07-28 10:00', plan:500, actual:500, st:'s', remark:''},
+        {batch:'B20260728-001', name:'京东E卡 100 元', time:'07-28 14:00', plan:500, actual:320, st:'s', remark:''},
+        {batch:'B20260728-001', name:'星巴克中杯券', time:'07-28 10:00', plan:200, actual:0, st:'f', remark:'可用库存为0不可添加'},
+        {batch:'B20260728-001', name:'抽纸 12 提', time:'07-29 10:00', plan:100, actual:null, st:'p', remark:''},
+        {batch:'B20260728-001', name:'抽纸 12 提', time:'07-29 20:00', plan:100, actual:null, st:'c', remark:''},
+      ],
+    }
+  },
+  computed:{
+    expandCount(){
+      const dr=this.batch.dateRange; if(!dr||dr.length<2) return 0;
+      const d=(new Date(dr[1])-new Date(dr[0]))/86400000+1;
+      return Math.max(0,Math.round(d))*this.batch.times.length*this.batch.wares.length;
+    }
+  }
+});
+</script>
+</body>
+</html>

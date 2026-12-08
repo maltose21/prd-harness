@@ -1,0 +1,32 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "a8b91f24475043479d10fabb150e8b72",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-27",
+  "started_at": "2026-11-27T11:41:45.106085+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "这次「业务订单 id 查兑换信息的 to c 接口」PRD 是怎么做出来的",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-037-toc-bizorder-query/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-037-toc-bizorder-query/process/process-report.html",
+  "md_sha256": "a8a85a10b539e2a6e715b45925c47bc4171c0e9d4bb81f7bba5aa200106f1fee",
+  "html_sha256": "22a325cb3d9de1013e9ecfce9b5fec99467d1d9770d036b154ecd8378cc353aa",
+  "updated_at": "2026-11-27T11:42:18.241606+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "kjpOUcEhzw4KGVlnFn1L",
+    "fileName": "process-report.html",
+    "size": 37850,
+    "mimeType": "text/html"
+  },
+  "scratch_id": "gOthT6Y035vQrFw6ENP5",
+  "body_sha256": "afd2b378c452b6aa71cf71b59420c6a681fa49ec2ca5660df192b0519d57ae19",
+  "page_id": "ctE51qLyIJOI2yJBDuIr",
+  "url": "https://joyspace.jd.com/pages/ctE51qLyIJOI2yJBDuIr",
+  "scratch_removed": true
+}

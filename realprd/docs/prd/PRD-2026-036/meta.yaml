@@ -1,0 +1,18 @@
+prd_id: PRD-2026-036
+title: 月卡即买即用权益查询迁移
+created_at: 2026-10-27
+updated_at: 2026-10-27
+status: draft_unreviewed
+scope: 卡中台购物车及结算未购卡月卡权益查询调用迁移与新增返回信息
+source: brd.md
+modules:
+  - meal-card
+  - recommendation
+  - settlement
+product_blockers: 0
+business_status: 待评审，非定稿，非上线
+knowledge_write: false
+draft_file: draft/v1.md
+document_gate: pass
+independent_review: blocked_429
+deliver_generated: false

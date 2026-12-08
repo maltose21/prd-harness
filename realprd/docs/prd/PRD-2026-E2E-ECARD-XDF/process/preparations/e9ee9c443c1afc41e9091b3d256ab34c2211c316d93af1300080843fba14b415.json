@@ -1,0 +1,195 @@
+{
+  "checklist_path": "extract/v1.md",
+  "checklist_text": "# 卡中台需求清单 — E卡即买即用交叉其他卡权益（下单返）\n\n> PRD-ID：PRD-2026-E2E-ECARD-XDF\n> 来源：JoySpace 主PRD《【AI生成】【主PRD】E卡即买即用交叉其他卡权益（下单返）》\n> 抽取范围：卡中台（对接人 崔兆明 cuizhaoming1）\n> 调整类型：修改/复用（功能列表原文）\n\n- R1：展示环节下单返查询与赠金计算。决定推 E 卡后，结算中台调卡中台详细档位信息；卡中台并行查询激励下单返信息与礼品卡即买即用信息，根据是否命中下单返决定是否降低赠金金额；选择同档对应赠金，将本金、赠金、下单返卡券权益及命中结果统一返回结算。〔来源 L12〕\n- R2：展示查询失败降级。未返回 E 卡候选时结束本玩法查询；激励未命中时使用原赠金；查询异常降级口径见卡中台补充说明（与激励确认入参/返回字段及失败超时展示处理）。〔来源 L13〕\n- R3：选中状态下单返刷新由结算直接调激励，卡中台不参与；反选后卡中台按初始可推卡及展示流程重新查询礼品卡和激励，返回新一轮展示结果。〔来源 L14〕\n- R4：即买即用预占。结算中台同时请求卡中台预占即买即用、请求激励预占下单返卡券；即买即用预占成功后继续建单；即买即用预占失败拦截提单并由结算回滚已成功的激励下单返预占；建单失败由结算回滚两侧预占；重复提交按提单请求保持幂等。〔来源 L15〕\n- R5：各卡明细页赠金发奖明细。提供各类赠金发奖明细，额外从红包中台侧查询购物赠卡的类型信息（购物返卡/充值返卡/活动赠卡）和其他标签信息（如\"下单返xx卡\"）。〔来源 L16〕\n- R6：卡权益落地页路由。对已接入卡中台的卡类资产复用 `mid＋卡种＋场景标识` 落地页路由；优惠券及未接入卡中台的资产由其他对应资产系统提供；新增超市卡（支付完成页固定落地页）、品牌健康卡（mid 查卡中台）。〔来源 L17〕\n- R7：支付完成页查卡接口新增入参。查卡接口新增：场景标识（流量来源=支付完成页/定列-引导条/定详-权益楼层）、mid、本期卡类资产对应卡种；出参按【卡种+（mid）】返回充值落地页链接、mid 对应中文名；性能问题关注。〔来源 L18〕\n\n## 非卡中台范围（明确不做 / 归属其他系统）\n\n- 激励下单返活动配置、选优、预占、发奖、补偿 → 激励系统（苏佳雯）\n- 结算可推卡判断、选中查询激励、反选重查、并行预占编排、回滚、快照写入 → 结算中台（朱雨萌）\n- 结算前台组装展示 → 结算前台\n- 支付完成页下单返权益展示、页面跳转 → 支付完成页产品\n- E 卡赠金档位、双赠金候选、赠卡库存、制卡充值及售后 → 礼品卡产品\n- 下单返权益发放成功后不逆向、不追扣 → 属售后逆向整体规则，卡中台侧仅承接\"E卡按现有即买即用售后处理\"\n\n## 待确认事项（正文阶段追问）\n\n- 展示查询的入参、返回字段、查询失败/超时的展示处理口径（原文补充说明明确\"卡中台与激励确认\"，为阻塞项）\n- 卡种映射（本期卡类资产对应卡种）由卡中台与资产方确认，尚未定稿\n",
+  "selected_evidence": [
+    {
+      "at": "2026-12-03T13:18:10.723198+00:00",
+      "end": 34,
+      "fact_excerpt": "> **关键架构点**：E卡和购物卡共用同一组策略类，主链路分流实际靠**查档位并发3路**（E卡促销由独立第3路 `queryGiftCardPromotionInfoStrategy` 并发查询）+ **cardType 枚举**（E卡 cardType=\"3\"，`hasECard` 判定触发 needValidNewUser）。`SubPropertyTypeEnum.isGiftCard` 字段确存在（E卡=true / 购物卡=false），但主要用于红包域分流（`getHongbaoItemDto` 因 isGiftCard=true 返回 null），并非主链路 if 分支。\n| **活动查询** | `QueryGiftCardPromotionInfoStrategy` → `myGiftCardServiceRpc.queryGiftCardPromotionInfo` | `QueryGiftCardRechargeInfoStrategy` → 激励系统 |\n| **赠品类型** | `BONUS_CARD_GROUP=3`（赠品是E卡） | `BONUS_HONG_BAO_GROUP=1`（赠品是红包） |\n| **赠金验资** | `myGiftCardServiceRpc.checkPromotionToken`（礼品卡促销token校验） | `hongBaoSendServiceRpc.validateHbRule`（红包领取资格校验） |\n| **红包系统** | **不走**（getHongbaoItemDto 因 isGiftCard=true 返回 null） | **走**（构建 HongbaoItemDto） |\n| **新人标触发** | SimpleStrategy 中检测到 E 卡直接设 needValidNewUser=true | SimpleStrategy 中纯购物卡不触发，需命中试金石实验 |\n| **提单校验匹配** | 根据 stepId（ruleId）匹配档位 | 根据充值金额+赠金金额一致匹配档位 |\n[core:代码分析 CommonRechargeInfoServiceImpl.java 第1122行、ShoppingCardRechargeInfoSimpleStrategy.java 第106行]",
+      "kind": "read",
+      "quote": "\n> **关键架构点**：E卡和购物卡共用同一组策略类，主链路分流实际靠**查档位并发3路**（E卡促销由独立第3路 `queryGiftCardPromotionInfoStrategy` 并发查询）+ **cardType 枚举**（E卡 cardType=\"3\"，`hasECard` 判定触发 needValidNewUser）。`SubPropertyTypeEnum.isGiftCard` 字段确存在（E卡=true / 购物卡=false），但主要用于红包域分流（`getHongbaoItemDto` 因 isGiftCard=true 返回 null），并非主链路 if 分支。\n\n| 维度 | E卡（subType=3, isGiftCard=true） | 购物卡（超市卡/时尚卡等, isGiftCard=false） |\n|------|------|------|\n| **活动查询** | `QueryGiftCardPromotionInfoStrategy` → `myGiftCardServiceRpc.queryGiftCardPromotionInfo` | `QueryGiftCardRechargeInfoStrategy` → 激励系统 |\n| **赠品类型** | `BONUS_CARD_GROUP=3`（赠品是E卡） | `BONUS_HONG_BAO_GROUP=1`（赠品是红包） |\n| **赠金验资** | `myGiftCardServiceRpc.checkPromotionToken`（礼品卡促销token校验） | `hongBaoSendServiceRpc.validateHbRule`（红包领取资格校验） |\n| **红包系统** | **不走**（getHongbaoItemDto 因 isGiftCard=true 返回 null） | **走**（构建 HongbaoItemDto） |\n| **新人标触发** | SimpleStrategy 中检测到 E 卡直接设 needValidNewUser=true | SimpleStrategy 中纯购物卡不触发，需命中试金石实验 |\n| **提单校验匹配** | 根据 stepId（ruleId）匹配档位 | 根据充值金额+赠金金额一致匹配档位 |\n\n[core:代码分析 CommonRechargeInfoServiceImpl.java 第1122行、ShoppingCardRechargeInfoSimpleStrategy.java 第106行]",
+      "ref": "knowledge/core/recommendation.md",
+      "requirement": "展示环节下单返查询与赠金计算。决定推 E 卡后，结算中台调卡中台详细档位信息；卡中台并行查询激励下单返信息与礼品卡即买即用信息，根据是否命中下单返决定是否降低赠金金额；选择同档对应赠金，将本金、赠金、下单返卡券权益及命中结果统一返回结算。",
+      "rid": "R1",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 22,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:10.841103+00:00",
+      "end": 140,
+      "fact_excerpt": "- **0 冻结+二次查询**（doFreezeAndReQuery）：调膨胀金冻结原卡；成功→FREEZE_SUCCESS 并二次查询实时本金(totalBjAmount)/赠金(totalPzjAmount)更新模型；失败→FREEZE_FAIL 并 return。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doFreezeAndReQuery 422-442]`\n- **1.1 预占**（doPreAllocate）：生成预占单号 `getGiftDeductId(pin,uuid)`，调激励 `deductRechargeActStock`；成功→PRE_ALLOCATE_SUCCESS（回写真实 deductId、actEnvProfiles），失败→PRE_ALLOCATE_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doPreAllocate 534-564]`\n- **1.2 红包校验核销**（doCheckAndConsumeHongBao）：仅 bonusAmount>0 执行，调红包核销；成功→CONSUME_HONGBAO_SUCCESS(subCode=0)，失败→CONSUME_HONGBAO_FAIL(subCode=4001)。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doCheckAndConsumeHongBao 235-258]`\n- **2 提单**（doSubmitOrder）：调礼品卡 `marketSubmitOrder`；成功→记录 jdOrderId、SUBMIT_ORDER_SUCCESS，失败→SUBMIT_ORDER_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doSubmitOrder 584-601]`\n- **3 通知激励下单完成**（doSendUpdateMsg）：满足预占条件时发 MQ（preAllocateUpdateMqProducer）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doSendUpdateMsg 351-370]`\n- **4 获取支付链接**（doGetPayUrl）：extMap 含 BLOCK_PAY_URL_MARK=true 或本金≤0 时跳过；否则调礼品卡 `getPayUrl` 写入 payUrl。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doGetPayUrl 621-637]`\n- **5 取消预占**（doCancelPreAllocate，异常补偿）：满足条件发取消 MQ（reserveCancelMqProducer）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doCancelPreAllocate 471-486]`\n- **7 回滚本金**（doRollBackGiftCard，异常补偿，仅提单超时调用）：调礼品卡 `rollbackBalance`；成功→ROLLBACK_GIFTCARD_SUCCESS，失败→ROLLBACK_GIFTCARD_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doRollBackGiftCard 189-201]`\n- **6 冲正红包**（doCorrectHongBao，异常补偿）：bonusAmount>0 时调红包冲正；成功→CORRECT_HONGBAO_SUCCESS，失败→CORRECT_HONGBAO_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doCorrectHongBao 209-226]`\n- **8 解冻**（doUnfreeze，异常补偿）：调膨胀金解冻原卡（freezeOpt=false）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doUnfreeze 321-333]`\n- **9 业务日志**（doBizLog）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doBizLog 339-343]`\n是否需要预占判定 `checkNeedPreAllocate`：orderGiftInfos 为空→false；存在有效赠品（type非空，且若为红包类型则金额>0）→true。`[core:代码分析 CommonSubmitRechargeServiceImpl.java checkNeedPreAllocate/checkGiftInfo 566-576/877-886]`",
+      "kind": "read",
+      "quote": "- **0 冻结+二次查询**（doFreezeAndReQuery）：调膨胀金冻结原卡；成功→FREEZE_SUCCESS 并二次查询实时本金(totalBjAmount)/赠金(totalPzjAmount)更新模型；失败→FREEZE_FAIL 并 return。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doFreezeAndReQuery 422-442]`\n- **1.1 预占**（doPreAllocate）：生成预占单号 `getGiftDeductId(pin,uuid)`，调激励 `deductRechargeActStock`；成功→PRE_ALLOCATE_SUCCESS（回写真实 deductId、actEnvProfiles），失败→PRE_ALLOCATE_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doPreAllocate 534-564]`\n- **1.2 红包校验核销**（doCheckAndConsumeHongBao）：仅 bonusAmount>0 执行，调红包核销；成功→CONSUME_HONGBAO_SUCCESS(subCode=0)，失败→CONSUME_HONGBAO_FAIL(subCode=4001)。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doCheckAndConsumeHongBao 235-258]`\n- **2 提单**（doSubmitOrder）：调礼品卡 `marketSubmitOrder`；成功→记录 jdOrderId、SUBMIT_ORDER_SUCCESS，失败→SUBMIT_ORDER_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doSubmitOrder 584-601]`\n- **3 通知激励下单完成**（doSendUpdateMsg）：满足预占条件时发 MQ（preAllocateUpdateMqProducer）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doSendUpdateMsg 351-370]`\n- **4 获取支付链接**（doGetPayUrl）：extMap 含 BLOCK_PAY_URL_MARK=true 或本金≤0 时跳过；否则调礼品卡 `getPayUrl` 写入 payUrl。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doGetPayUrl 621-637]`\n- **5 取消预占**（doCancelPreAllocate，异常补偿）：满足条件发取消 MQ（reserveCancelMqProducer）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doCancelPreAllocate 471-486]`\n- **7 回滚本金**（doRollBackGiftCard，异常补偿，仅提单超时调用）：调礼品卡 `rollbackBalance`；成功→ROLLBACK_GIFTCARD_SUCCESS，失败→ROLLBACK_GIFTCARD_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doRollBackGiftCard 189-201]`\n- **6 冲正红包**（doCorrectHongBao，异常补偿）：bonusAmount>0 时调红包冲正；成功→CORRECT_HONGBAO_SUCCESS，失败→CORRECT_HONGBAO_FAIL。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doCorrectHongBao 209-226]`\n- **8 解冻**（doUnfreeze，异常补偿）：调膨胀金解冻原卡（freezeOpt=false）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doUnfreeze 321-333]`\n- **9 业务日志**（doBizLog）。`[core:代码分析 CommonSubmitRechargeServiceImpl.java doBizLog 339-343]`\n\n是否需要预占判定 `checkNeedPreAllocate`：orderGiftInfos 为空→false；存在有效赠品（type非空，且若为红包类型则金额>0）→true。`[core:代码分析 CommonSubmitRechargeServiceImpl.java checkNeedPreAllocate/checkGiftInfo 566-576/877-886]`",
+      "ref": "knowledge/core/recharge.md",
+      "requirement": "即买即用预占。结算中台同时请求卡中台预占即买即用、请求激励预占下单返卡券；即买即用预占成功后继续建单；即买即用预占失败拦截提单并由结算回滚已成功的激励下单返预占；建单失败由结算回滚两侧预占；重复提交按提单请求保持幂等。",
+      "rid": "R4",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 128,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:10.953586+00:00",
+      "end": 24,
+      "fact_excerpt": "| queryVirtualCardRechargeInfo | RechargeInfoGroupQueryParam | Result<List<RechargeInfoVo>> | 查询充值档位信息：按卡类型并行分发多策略 → 档位过滤（calVersion）→ 拼充值链接（fillRechargeUrl） `[core:代码分析 QueryVirtualCardRechargeInfoService.java 55]` |\n| queryRechargeOrder | QueryRechargeOrderParam | Result<RechargeOrderInfo> | 查单笔充值订单（pin+uuid / orderId 维度） |\n| queryRechargeOrderForType | QueryRechargeOrderForTypeParam | Result<RechargeOrderForTypeResult> | 按类型查充值订单 |\n| applyTransferRecharge | ApplyTransferRechargeParam | Result<ApplyTransferRechargeResult> | 膨胀金升级转充申请（入口在同包 ApplyTransferRechargeStrategy，膨胀金转礼品卡走此入口，非 submitRecharge 主入口） |\n| queryRechargeInfoByVendor | RechargeInfoGroupQueryParam | Result<List<RechargeInfoVo>> | 按商家维度查充值档位 |",
+      "kind": "read",
+      "quote": "| JSF 方法 | 入参 | 出参 | 业务含义 |\n|---|---|---|---|\n| queryVirtualCardRechargeInfo | RechargeInfoGroupQueryParam | Result<List<RechargeInfoVo>> | 查询充值档位信息：按卡类型并行分发多策略 → 档位过滤（calVersion）→ 拼充值链接（fillRechargeUrl） `[core:代码分析 QueryVirtualCardRechargeInfoService.java 55]` |\n| queryRechargeOrder | QueryRechargeOrderParam | Result<RechargeOrderInfo> | 查单笔充值订单（pin+uuid / orderId 维度） |\n| queryRechargeOrderForType | QueryRechargeOrderForTypeParam | Result<RechargeOrderForTypeResult> | 按类型查充值订单 |\n| applyTransferRecharge | ApplyTransferRechargeParam | Result<ApplyTransferRechargeResult> | 膨胀金升级转充申请（入口在同包 ApplyTransferRechargeStrategy，膨胀金转礼品卡走此入口，非 submitRecharge 主入口） |\n| queryRechargeInfoByVendor | RechargeInfoGroupQueryParam | Result<List<RechargeInfoVo>> | 按商家维度查充值档位 |",
+      "ref": "knowledge/core/recharge.md",
+      "requirement": "支付完成页查卡接口新增入参。查卡接口新增：场景标识（流量来源=支付完成页/定列-引导条/定详-权益楼层）、mid、本期卡类资产对应卡种；出参按【卡种+（mid）】返回充值落地页链接、mid 对应中文名；性能问题关注。",
+      "rid": "R7",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 18,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:25.019444+00:00",
+      "end": 12,
+      "kind": "read",
+      "quote": "- 入口方法名常量：`API_METHOD_SUBMIT_RECHARGE_VIRTUAL_CARD`，卡类型固定 `Constants.GIFT_CARD`，组合成策略名 `getStrategyName(GIFT_CARD, methodName)`。`[core:代码分析 SubmitVirtualCardRechargeService.java getMethodName/doBusiness 37]`\n- 降级判断：若 `checkStrategy(strategyName)` 不可用，直接返回 `SYSTEM_DEGRADATION`（系统降级），不再执行业务。`[core:代码分析 SubmitVirtualCardRechargeService.java doBusiness 38-44]`\n- 策略执行结果映射：`strategyResult.isSuccess()` → `result.setFinish(true)`；失败 → 拼接 errMsg、`finish=false`、`code=FAIL`，但若 `strategyResult.getData()` 非空仍回填 data（保留中间状态信息）。`[core:代码分析 SubmitVirtualCardRechargeService.java doBusiness 53-65]`",
+      "ref": "knowledge/core/recharge.md",
+      "requirement": "展示查询失败降级。未返回 E 卡候选时结束本玩法查询；激励未命中时使用原赠金；查询异常降级口径见卡中台补充说明（与激励确认入参/返回字段及失败超时展示处理）。",
+      "rid": "R2",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 10,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:25.097308+00:00",
+      "end": 49,
+      "fact_excerpt": "以 `ShoppingCardRechargeInfoStrategy` 为准：\n1. **DUCC场景配置存在** — `RecommendRechargeBizSceneConfig` 非空且 `supportedRechargeActivityTypeSet` 非空 [core:代码 第70-73行]\n2. **待支付金额>0** — `param.getOrderExtVo().getPayAmount() > 0`（或配置 allowPayAmountZero=true）[core:代码 第76-79行]\n3. **入参屏蔽规则未命中** — QLExpress规则引擎检查支付工具(usePayTools)、支付方式(payWays)、虚拟资产(virtualAssetTypes)、费用项(costItems) [core:代码 RechargeHelper.java 第1367-1400行]\n4. **卡类型匹配活动类型** — E卡对应 `ECARD_NORMAL_RECHARGE`(cardType=\"3\", positionCode=32) [core:代码 第90-94行]\n5. **未命中B-Pin屏蔽** [core:代码 第96-100行]\n6. **SKU可用卡列表非空** — 调礼品卡系统 `queryAllCardsBySkus` [core:代码 第110-117行]\n7. **试金石实验分流** — `doDecideCalMode` 决定是否使用算法档位，同时可设置 needValidNewUser=true [core:代码 CommonRechargeInfoServiceImpl 第3281-3337行]\n8. **新人标校验**（条件性）— 调 `newUserTagsExport.batchValidUser`（营销标签系统），**卡中台自行调用，非结算传入** [core:代码 + PM纠正 2026-06-11]\n9. **查询充值档位** — E卡调 `queryGiftCardPromotionInfo`，购物卡调激励系统 [core:代码]\n10. **验资校验** — E卡走 `checkPromotionToken`，购物卡走 `validateHbRule` [core:代码]",
+      "kind": "read",
+      "quote": "## 推档位前置条件（逐条）\n\n以 `ShoppingCardRechargeInfoStrategy` 为准：\n\n1. **DUCC场景配置存在** — `RecommendRechargeBizSceneConfig` 非空且 `supportedRechargeActivityTypeSet` 非空 [core:代码 第70-73行]\n2. **待支付金额>0** — `param.getOrderExtVo().getPayAmount() > 0`（或配置 allowPayAmountZero=true）[core:代码 第76-79行]\n3. **入参屏蔽规则未命中** — QLExpress规则引擎检查支付工具(usePayTools)、支付方式(payWays)、虚拟资产(virtualAssetTypes)、费用项(costItems) [core:代码 RechargeHelper.java 第1367-1400行]\n4. **卡类型匹配活动类型** — E卡对应 `ECARD_NORMAL_RECHARGE`(cardType=\"3\", positionCode=32) [core:代码 第90-94行]\n5. **未命中B-Pin屏蔽** [core:代码 第96-100行]\n6. **SKU可用卡列表非空** — 调礼品卡系统 `queryAllCardsBySkus` [core:代码 第110-117行]\n7. **试金石实验分流** — `doDecideCalMode` 决定是否使用算法档位，同时可设置 needValidNewUser=true [core:代码 CommonRechargeInfoServiceImpl 第3281-3337行]\n8. **新人标校验**（条件性）— 调 `newUserTagsExport.batchValidUser`（营销标签系统），**卡中台自行调用，非结算传入** [core:代码 + PM纠正 2026-06-11]\n9. **查询充值档位** — E卡调 `queryGiftCardPromotionInfo`，购物卡调激励系统 [core:代码]\n10. **验资校验** — E卡走 `checkPromotionToken`，购物卡走 `validateHbRule` [core:代码]",
+      "ref": "knowledge/core/recommendation.md",
+      "requirement": "选中状态下单返刷新由结算直接调激励，卡中台不参与；反选后卡中台按初始可推卡及展示流程重新查询礼品卡和激励，返回新一轮展示结果。",
+      "rid": "R3",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 36,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:25.174296+00:00",
+      "end": 178,
+      "fact_excerpt": "`degradation()` = `!metaData.isQueryShoppingCardGiftSwitch()`。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 185-187]\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 98-133]\n1. param / pin / queryPropertyDetailParam 非空。\n2. `type` 必须为 3 或 2。\n3. `checkQueryItem`：queryItemList 长度 1~3，且全部为有效 QueryItemTypeEnum（非 UNKNOWN）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1430-1440]\n4. `idSubTypeMap` 非空时：size ≤ `metaData.getGiftCardMaxQuerySize()`；每个 (mid, subType) 须通过 `SubPropertyTypeEnum.checkMidAndSubType` 校验匹配。\n5. id / idSubTypeMap / vendorId / vendorIdSubTypeMap **不可全为空**，否则抛 IllegalArgumentException。\n6. `vendorIdSubTypeMap` 非空时：所有 subType 必须等于 `SubPropertyTypeEnum.MEAL_BRAND_CARD.getSubTypeId()`（品牌饭卡）。⚠️ 代码注释存在不一致：117 行注释写\"1084指的是外卖卡\"、121 行异常文案写\"only support subType 1089\"，但实际校验值取自 `MEAL_BRAND_CARD` 枚举——具体数值以枚举为准，注释数值不可信。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 117-123]\n7. `vendorId` 非空时：subTypeList size==1 且为 MEAL_BRAND_CARD。\n8. queryItemList 含 `BALANCE_COMPONENT` 时：subType 必须在 `RechargeActivityTypeEnum.BALANCE_TRANSFER_TYPE_SET`（支持转赠）或为 `GROUP_MEAL_CARD`，否则报\"该卡类型不存在转赠场景\"。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 128-132]\n- 仅处理 `type==SHOPPING_CARD_TYPE(3)`。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 144]\n- 时尚卡兼容：subTypeList 为空时默认补 `FASHINON_CARD`（标注 todo 待前端改造后删除）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 145-148]\n- 进入 `queryShoppingCardInfoById`，再按入参形态二选一：[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 196-217]\n  - `idSubTypeMap` 或 `vendorIdSubTypeMap` 非空 → **批量异步** `queryShoppingCardInfoByIdListAsync`\n  - 否则 → **单卡** 串行：queryBalanceById + queryTransactionRecordsById + queryExpInfoById\n进入批量分支后，若 queryItems **不含 BALANCE**，则立即返回 SUCCESS 空结果（result.finish=true、code=SUCCESS，不发起查询）；**含 BALANCE 才**发起三个并行 Future（各 1 秒超时，异常仅记日志不阻断）：[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 283-303, 341-349]\n| 膨胀金（按 activityId） | myExpansionMoneyServiceRpc.queryExpansionMoneyAmountInfoById | [core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1510-1543] |\n| 礼品卡余额（按 memberIds） | myGiftCardServiceRpc.queryCardBalance | [core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 322-330] |\n| 可用红包列表 | myHongBaoBalanceServiceRpc.getUsableHongBaoList | [core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 357-375] |\n合并结果 `buildPropertyVOList`：礼品卡+红包成功才转 PropertyVO；膨胀金独立转换；只要（礼品卡&红包成功）或膨胀金成功即 finish=true，否则 SYSTEM_DEGRADATION。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 430-486]\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 539-594]\n1. 触发条件：queryItems 含 BALANCE 或 JUST_BALANCE（决定 balanceMode）。\n2. 查本金：`myGiftCardServiceRpc.queryCardDetailById`。\n3. 查余额组成（转赠次数）：`queryBalanceComponent` → `tradeAccountServiceRpc.getBalanceComponent`，开关 `isQueryTradeBalanceComponent` 且 queryItems 含 BALANCE_COMPONENT 且卡有 giftcardId 才查；资产代码固定 `Constants.STORED_VALUE_FOOD_CARD`、账户号=giftcardId。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 219-242]\n4. `filterCardNeedBalanceComponent`：卡类型支持查转赠次数且无子卡→主卡；有子卡只取一张（普通卡）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 688-702]\n5. 查赠金：`queryHongBaoDetailById(BALANCE)` → `getUsableBalance`。\n6. 本赠金聚合 `mergeGiftInfoToPrincipal`：按 orgFlag + memberId 把赠金明细绑到本金/子卡，累加 giveAmountTotal、acceptBonusBalance（收礼红包余额按 send_type=present 单独累计）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 621-662]\n7. 本金 & 赠金均 SUCCESS 才置 SUCCESS，否则 SYSTEM_DEGRADATION。\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 719-769]\n- queryItems 含 TRANSACTION 才查。\n- fundsTypeList 含 **本金**（PRINCINPAL_SHOPPING_CARD_TYPE）→ `queryCardDetailById` 查本金流水。\n- fundsTypeList 含 **赠金**（CASH_GIFT_SHOPPING_CARD_TYPE）→ `queryHongBaoDetailById(TRANSACTION)` → `getHongBaoDetail`。\n- **混排逻辑**：`mixTransactionWithIndex==true` 且 fundsTypeList.size > 1 时，本赠金流水合并后按 `transactionTime` 倒序（null 排最后）、`limit pageSize`，并维护双游标 `PageIndexVo{bjIndex, zjIndex}`（本金/赠金各自最后位置；未更新则沿用入参游标）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 757-789]\n- 赠金流水转换时：按 bonus_send_type 映射 TransactionTypeEnum；GIFT_CARD_BONUS_CONSUME/REFUND 用 busId 作 orderId，否则用扩展字段；补充红包过期时间（二次调 getUsableHongBaoList 取 timeEnd）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 833-921]",
+      "kind": "read",
+      "quote": "## 四、详情策略 QueryGiftCardBaseInfoByIdStrategy（按卡查详情）\n\n`degradation()` = `!metaData.isQueryShoppingCardGiftSwitch()`。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 185-187]\n\n### 4.1 checkParam 全枚举（强校验）\n\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 98-133]\n\n1. param / pin / queryPropertyDetailParam 非空。\n2. `type` 必须为 3 或 2。\n3. `checkQueryItem`：queryItemList 长度 1~3，且全部为有效 QueryItemTypeEnum（非 UNKNOWN）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1430-1440]\n4. `idSubTypeMap` 非空时：size ≤ `metaData.getGiftCardMaxQuerySize()`；每个 (mid, subType) 须通过 `SubPropertyTypeEnum.checkMidAndSubType` 校验匹配。\n5. id / idSubTypeMap / vendorId / vendorIdSubTypeMap **不可全为空**，否则抛 IllegalArgumentException。\n6. `vendorIdSubTypeMap` 非空时：所有 subType 必须等于 `SubPropertyTypeEnum.MEAL_BRAND_CARD.getSubTypeId()`（品牌饭卡）。⚠️ 代码注释存在不一致：117 行注释写\"1084指的是外卖卡\"、121 行异常文案写\"only support subType 1089\"，但实际校验值取自 `MEAL_BRAND_CARD` 枚举——具体数值以枚举为准，注释数值不可信。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 117-123]\n7. `vendorId` 非空时：subTypeList size==1 且为 MEAL_BRAND_CARD。\n8. queryItemList 含 `BALANCE_COMPONENT` 时：subType 必须在 `RechargeActivityTypeEnum.BALANCE_TRANSFER_TYPE_SET`（支持转赠）或为 `GROUP_MEAL_CARD`，否则报\"该卡类型不存在转赠场景\"。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 128-132]\n\n### 4.2 doBusiness 分流\n\n- 仅处理 `type==SHOPPING_CARD_TYPE(3)`。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 144]\n- 时尚卡兼容：subTypeList 为空时默认补 `FASHINON_CARD`（标注 todo 待前端改造后删除）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 145-148]\n- 进入 `queryShoppingCardInfoById`，再按入参形态二选一：[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 196-217]\n  - `idSubTypeMap` 或 `vendorIdSubTypeMap` 非空 → **批量异步** `queryShoppingCardInfoByIdListAsync`\n  - 否则 → **单卡** 串行：queryBalanceById + queryTransactionRecordsById + queryExpInfoById\n\n### 4.3 批量异步查询 queryShoppingCardInfoByIdListAsync\n\n进入批量分支后，若 queryItems **不含 BALANCE**，则立即返回 SUCCESS 空结果（result.finish=true、code=SUCCESS，不发起查询）；**含 BALANCE 才**发起三个并行 Future（各 1 秒超时，异常仅记日志不阻断）：[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 283-303, 341-349]\n\n| 来源 | RPC | 溯源 |\n|------|------|------|\n| 膨胀金（按 activityId） | myExpansionMoneyServiceRpc.queryExpansionMoneyAmountInfoById | [core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1510-1543] |\n| 礼品卡余额（按 memberIds） | myGiftCardServiceRpc.queryCardBalance | [core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 322-330] |\n| 可用红包列表 | myHongBaoBalanceServiceRpc.getUsableHongBaoList | [core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 357-375] |\n\n合并结果 `buildPropertyVOList`：礼品卡+红包成功才转 PropertyVO；膨胀金独立转换；只要（礼品卡&红包成功）或膨胀金成功即 finish=true，否则 SYSTEM_DEGRADATION。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 430-486]\n\n### 4.4 单卡余额查询 queryBalanceById（本金 + 余额组成 + 赠金 聚合）\n\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 539-594]\n\n1. 触发条件：queryItems 含 BALANCE 或 JUST_BALANCE（决定 balanceMode）。\n2. 查本金：`myGiftCardServiceRpc.queryCardDetailById`。\n3. 查余额组成（转赠次数）：`queryBalanceComponent` → `tradeAccountServiceRpc.getBalanceComponent`，开关 `isQueryTradeBalanceComponent` 且 queryItems 含 BALANCE_COMPONENT 且卡有 giftcardId 才查；资产代码固定 `Constants.STORED_VALUE_FOOD_CARD`、账户号=giftcardId。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 219-242]\n4. `filterCardNeedBalanceComponent`：卡类型支持查转赠次数且无子卡→主卡；有子卡只取一张（普通卡）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 688-702]\n5. 查赠金：`queryHongBaoDetailById(BALANCE)` → `getUsableBalance`。\n6. 本赠金聚合 `mergeGiftInfoToPrincipal`：按 orgFlag + memberId 把赠金明细绑到本金/子卡，累加 giveAmountTotal、acceptBonusBalance（收礼红包余额按 send_type=present 单独累计）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 621-662]\n7. 本金 & 赠金均 SUCCESS 才置 SUCCESS，否则 SYSTEM_DEGRADATION。\n\n### 4.5 单卡明细查询 queryTransactionRecordsById（本/赠金分查 + 混排游标）\n\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 719-769]\n\n- queryItems 含 TRANSACTION 才查。\n- fundsTypeList 含 **本金**（PRINCINPAL_SHOPPING_CARD_TYPE）→ `queryCardDetailById` 查本金流水。\n- fundsTypeList 含 **赠金**（CASH_GIFT_SHOPPING_CARD_TYPE）→ `queryHongBaoDetailById(TRANSACTION)` → `getHongBaoDetail`。\n- **混排逻辑**：`mixTransactionWithIndex==true` 且 fundsTypeList.size > 1 时，本赠金流水合并后按 `transactionTime` 倒序（null 排最后）、`limit pageSize`，并维护双游标 `PageIndexVo{bjIndex, zjIndex}`（本金/赠金各自最后位置；未更新则沿用入参游标）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 757-789]\n- 赠金流水转换时：按 bonus_send_type 映射 TransactionTypeEnum；GIFT_CARD_BONUS_CONSUME/REFUND 用 busId 作 orderId，否则用扩展字段；补充红包过期时间（二次调 getUsableHongBaoList 取 timeEnd）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 833-921]",
+      "ref": "knowledge/core/my-cards.md",
+      "requirement": "各卡明细页赠金发奖明细。提供各类赠金发奖明细，额外从红包中台侧查询购物赠卡的类型信息（购物返卡/充值返卡/活动赠卡）和其他标签信息（如\"下单返xx卡\"）。",
+      "rid": "R5",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 121,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:25.252705+00:00",
+      "end": 393,
+      "fact_excerpt": "[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1133-1216]\n- 标识：id、memberId、pin、key、typeId(=3)、subTypeId、subTypeName、uuid、activityId、vendorId、cardBrandId、ruleId/ruleName\n- 金额：principalBalance（本金）、subBalance（赠金）、balance（= 本金 + 赠金）、acceptBonusBalance（收礼红包）、acceptPrincipalBalance、usedGiftAmount/unUsedGiftAmount/nonRefundableGiftAmount\n- 退款：canRefundAmount、canNotRefundAmount、canRefundFeeAmount、canNotRefundFeeAmount、refundReasonCode\n- 展示：state、ableDesc/disableDesc、showIcon、showStyle、logoUrl、brandPicUrl、exchangeUrl、rechargeUrl、propertyDetailsUrl、subPropertyListUrl\n- 明细/子结构：subPropertyDetailVOList（按过期时间排序、按日期分组 subPropertyGroupByExpireDateVoList）、balanceComponentVoList（金额组成+转赠次数）、deductionDetailVoList、propertyVoGroupList（聚合卡子卡）\n- **子卡过滤特例**：子卡未开卡（openCard=false）且无赠金 → 不返回。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1203-1213]\nproperty（单卡 PropertyVO）、transactionRecordList（PageResult<TransactionRecordVO>）、extMap（扩展信息）、propertyVOList（批量场景）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 463-478, 526-529]\namount、transactionTime、orderId、remark、type、transactionType、fundsType、subType、categoryType、extMap（含赠金 giverPin、转赠场景、红包过期时间等）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1090-1125, 891-908]",
+      "kind": "read",
+      "quote": "### 10.2 PropertyVO（列表/详情出参，关键字段）\n[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1133-1216]\n- 标识：id、memberId、pin、key、typeId(=3)、subTypeId、subTypeName、uuid、activityId、vendorId、cardBrandId、ruleId/ruleName\n- 金额：principalBalance（本金）、subBalance（赠金）、balance（= 本金 + 赠金）、acceptBonusBalance（收礼红包）、acceptPrincipalBalance、usedGiftAmount/unUsedGiftAmount/nonRefundableGiftAmount\n- 退款：canRefundAmount、canNotRefundAmount、canRefundFeeAmount、canNotRefundFeeAmount、refundReasonCode\n- 展示：state、ableDesc/disableDesc、showIcon、showStyle、logoUrl、brandPicUrl、exchangeUrl、rechargeUrl、propertyDetailsUrl、subPropertyListUrl\n- 明细/子结构：subPropertyDetailVOList（按过期时间排序、按日期分组 subPropertyGroupByExpireDateVoList）、balanceComponentVoList（金额组成+转赠次数）、deductionDetailVoList、propertyVoGroupList（聚合卡子卡）\n- **子卡过滤特例**：子卡未开卡（openCard=false）且无赠金 → 不返回。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1203-1213]\n\n### 10.3 PropertyDetailResultVO（详情出参容器）\nproperty（单卡 PropertyVO）、transactionRecordList（PageResult<TransactionRecordVO>）、extMap（扩展信息）、propertyVOList（批量场景）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 463-478, 526-529]\n\n### 10.4 TransactionRecordVO（流水）\namount、transactionTime、orderId、remark、type、transactionType、fundsType、subType、categoryType、extMap（含赠金 giverPin、转赠场景、红包过期时间等）。[core:代码分析 QueryGiftCardBaseInfoByIdStrategy.java 1090-1125, 891-908]",
+      "ref": "knowledge/core/my-cards.md",
+      "requirement": "卡权益落地页路由。对已接入卡中台的卡类资产复用 `mid＋卡种＋场景标识` 落地页路由；优惠券及未接入卡中台的资产由其他对应资产系统提供；新增超市卡（支付完成页固定落地页）、品牌健康卡（mid 查卡中台）。",
+      "rid": "R6",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "start": 380,
+      "use": "business"
+    },
+    {
+      "at": "2026-12-03T13:18:53.166081+00:00",
+      "file_count": 161,
+      "hit_count": 92,
+      "kind": "search",
+      "matches_sha256": "2ac22881f580b2f8ef9a9f475f21db37c5c22aad1e4e07e9b457b4716fe8ee92",
+      "quote": "检索 knowledge/core、knowledge/product-prd-framework/03_domain_packs、knowledge/modules、knowledge/domain、knowledge/product-facts、knowledge/judgment-cards、knowledge/code-context、knowledge/prd-archive、knowledge/meetings 中 161 个文件，关键词 下单返 / 赠金，命中 92 个文件。\nknowledge/code-context/dev-docs/01-系统概览.md\nknowledge/code-context/dev-docs/02-业务域.md\nknowledge/code-context/dev-docs/03-核心业务流程.md\nknowledge/code-context/dev-docs/04-JSF接口能力.md\nknowledge/code-context/dev-docs/05-MQ消息能力.md\nknowledge/code-context/dev-docs/07-数据模型.md\nknowledge/code-context/dev-docs/08-外部系统依赖.md\nknowledge/code-context/dev-docs/09-配置与开关.md\nknowledge/code-context/dev-docs/接口文档-vendor批量查询.md\nknowledge/code-context/index.md\nknowledge/code-context/virtual-card-sdk/CLAUDE.md\nknowledge/code-context/virtual-card-sdk/README.md",
+      "ref": "项目知识检索/下单返 / 赠金",
+      "requirement": "展示环节下单返查询与赠金计算。决定推 E 卡后，结算中台调卡中台详细档位信息；卡中台并行查询激励下单返信息与礼品卡即买即用信息，根据是否命中下单返决定是否降低赠金金额；选择同档对应赠金，将本金、赠金、下单返卡券权益及命中结果统一返回结算。",
+      "rid": "R1",
+      "roots": [
+        "knowledge/core",
+        "knowledge/product-prd-framework/03_domain_packs",
+        "knowledge/modules",
+        "knowledge/domain",
+        "knowledge/product-facts",
+        "knowledge/judgment-cards",
+        "knowledge/code-context",
+        "knowledge/prd-archive",
+        "knowledge/meetings"
+      ],
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "terms": [
+        "下单返",
+        "赠金"
+      ],
+      "unavailable": []
+    },
+    {
+      "at": "2026-12-03T13:27:37.352074+00:00",
+      "blocking": true,
+      "kind": "ask",
+      "quote": "命中下单返时，卡中台即买即用的主赠金如何「降低」？（原文只说「根据是否命中下单返决定是否降低赠金金额」，未给降低幅度）",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl#602e0349-6899-46a1-921a-eac4fef3f7f8",
+      "requirement": "展示环节下单返查询与赠金计算。决定推 E 卡后，结算中台调卡中台详细档位信息；卡中台并行查询激励下单返信息与礼品卡即买即用信息，根据是否命中下单返决定是否降低赠金金额；选择同档对应赠金，将本金、赠金、下单返卡券权益及命中结果统一返回结算。",
+      "rid": "R1",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "session": "21519e75-cf9c-4bd1-9b1c-f18c005137f4",
+      "timestamp": "2026-12-03T13:19:38.460Z"
+    },
+    {
+      "at": "2026-12-03T13:27:37.455535+00:00",
+      "blocking": true,
+      "kind": "answer",
+      "question": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl#602e0349-6899-46a1-921a-eac4fef3f7f8",
+      "quote": "礼品卡底层 有两个比例，一个是普通比例，一个是命中单后返的比例，比例上有标记。",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl#3f33ee78-e7e4-4f21-b3e8-0f7b20f959b1",
+      "reply_text": "礼品卡底层 有两个比例，一个是普通比例，一个是命中单后返的比例，比例上有标记。",
+      "requirement": "展示环节下单返查询与赠金计算。决定推 E 卡后，结算中台调卡中台详细档位信息；卡中台并行查询激励下单返信息与礼品卡即买即用信息，根据是否命中下单返决定是否降低赠金金额；选择同档对应赠金，将本金、赠金、下单返卡券权益及命中结果统一返回结算。",
+      "resolution": "decided",
+      "rid": "R1",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "session": "21519e75-cf9c-4bd1-9b1c-f18c005137f4",
+      "timestamp": "2026-12-03T13:20:57.836Z"
+    },
+    {
+      "at": "2026-12-03T13:27:56.439414+00:00",
+      "blocking": true,
+      "kind": "ask",
+      "quote": "卡中台查激励下单返失败或超时时，展示环节如何降级？",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl#602e0349-6899-46a1-921a-eac4fef3f7f8",
+      "requirement": "展示查询失败降级。未返回 E 卡候选时结束本玩法查询；激励未命中时使用原赠金；查询异常降级口径见卡中台补充说明（与激励确认入参/返回字段及失败超时展示处理）。",
+      "rid": "R2",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "session": "21519e75-cf9c-4bd1-9b1c-f18c005137f4",
+      "timestamp": "2026-12-03T13:19:38.460Z"
+    },
+    {
+      "at": "2026-12-03T13:27:56.529270+00:00",
+      "blocking": true,
+      "kind": "answer",
+      "question": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl#602e0349-6899-46a1-921a-eac4fef3f7f8",
+      "quote": "视为未命中，返回原赠金",
+      "ref": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-realprd/21519e75-cf9c-4bd1-9b1c-f18c005137f4.jsonl#3f33ee78-e7e4-4f21-b3e8-0f7b20f959b1",
+      "reply_text": "视为未命中，返回原赠金",
+      "requirement": "展示查询失败降级。未返回 E 卡候选时结束本玩法查询；激励未命中时使用原赠金；查询异常降级口径见卡中台补充说明（与激励确认入参/返回字段及失败超时展示处理）。",
+      "resolution": "decided",
+      "rid": "R2",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031",
+      "session": "21519e75-cf9c-4bd1-9b1c-f18c005137f4",
+      "timestamp": "2026-12-03T13:20:57.836Z"
+    }
+  ],
+  "writer": {
+    "input": {
+      "checklist": "b78e18f0bcdebcc7f2c129d37773014d4a1ed7ef04aa51e83c680f3b0cd49d34",
+      "evidence": "529c58a031b6b90add60fdf74c30e1f60e4c6a2a419ba58be09cf9963fb1b985",
+      "original": "bca033c108d8d0c1a257e0d440da9aa7b0994e6012ffb845d359943bb19d89ce",
+      "run": "cc033491-67a6-40f8-a896-1dae98897031"
+    },
+    "skills": {
+      "extract-pipeline": "afe0a9ac8362caf5b6f9c0d6d51931567e55fd9fcdd58f2ee1abff0dbfac9e1e",
+      "knowledge-loader": "16ae6f8807de19c41f16457b2e55ddd963c1fe9bfb6e10d69f3792b347533a74",
+      "prd-writer": "0e83c0fae67208fe09e176edfbb844dc1b5b6c398a151c2205b37ee4b5ebaa75"
+    },
+    "template": {
+      "path": "knowledge/templates/prd-by-type.md",
+      "sha256": "c359c789134ecee19d6dfb076c9f7b0b68bf9ae64c685104d15924e05a54588a"
+    }
+  }
+}

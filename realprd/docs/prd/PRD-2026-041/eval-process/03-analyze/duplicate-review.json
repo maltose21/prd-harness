@@ -1,0 +1,25 @@
+{
+  "schema": "prd-evaluation/duplicate-review/v1",
+  "process_sha256": "82ec7e62ede2b98c80cab2660735599c880bb40e50627824e5729b251d277dcb",
+  "changepoints_sha256": "69d7f5b5162ad4afcfefc9ed9444e63e1dbfa54ccdc21937d50414ec94598102",
+  "groups": [
+    {
+      "repair_group": "jinli-ownership",
+      "member_ids": [
+        "CP3"
+      ],
+      "disposition": "distinct",
+      "reason": "CP3 的 fixed_later 救援费对应「落账写反调用链」（初稿把锦礼福粒写成卡中台直连锦礼，v2 改礼品卡调锦礼），是写作/理解阶段的业务落账错误；过程扣分 P1/P2 是 should_not_ask（提问环节把 BRD 已有答案、研发侧 DTO 当产品决策问 PM），发生在需求提取阶段、根因是「提问前未穷尽输入」。两者错误环节不同、根因不同，不同因，故不映射，各自计费。",
+      "process_ids": [
+        "P1",
+        "P2"
+      ],
+      "evidence_refs": [
+        "changepoint:E-FINAL-CP3",
+        "process:E1",
+        "process:E2"
+      ]
+    }
+  ],
+  "separate_process": []
+}

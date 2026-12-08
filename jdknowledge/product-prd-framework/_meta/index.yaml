@@ -24,18 +24,18 @@ governance:
 gateway:
   route_index: product-prd-framework/00_global/route_index.yaml       # 统一路由索引（最小充分知识包）
   capability_map: capability-map/capability-index.yaml                # 能力图谱+调用边（路由候选源）
-  claim_ledger: product-prd-framework/06_prd_templates/main_prd_template.md  # 证据账本契约(第9节Claim Ledger)
+  claim_ledger: product-prd-framework/evidence_and_confidence_rules.md  # process/证据契约；正文不强制Claim Ledger
 
 # 校验层（hooks）——机器当场拦
 validation:
-  source_coverage: hooks/validate-prd-source-coverage.sh             # PRD来源覆盖校验
+  source_coverage: hooks/validate-prd-source-coverage.sh             # 旧正文Ledger专项校验（非现行正文门禁）
   freshness_check: hooks/check-freshness.sh                          # 新鲜度过期检查
   card_index_build: hooks/build-card-index.sh                        # L0卡片索引构建+README登记漂移校验
   card_index_query: hooks/query-cards.sh                             # L0索引双语言检索（关键词/--anchor/--id/--grep）
   skill_ref_check: hooks/check-skill-refs.sh                        # skill路径引用断链校验
   anchor_drift_check: hooks/check-anchor-drift.sh                   # README↔正文code_anchor漂移校验
   card_health_check: hooks/check-card-health.sh                     # 卡片domain/source/anchor/id健康
-  verify_all: hooks/verify-all.sh                                    # 全量回归验收（21项）
+  verify_all: hooks/verify-all.sh                                    # 全量回归验收（19项，索引隔离构建）
 
 # 方法论资产层（docs/prd-sources）——流程方法论文档（非业务规则），skill 引用的权威落点
 methodology:

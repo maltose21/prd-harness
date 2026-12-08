@@ -1,0 +1,2160 @@
+{
+  "units_sha256": "27c7e987a2bbbf2fc92e701bd65ae466a4a3de1eadb1e3bdb5f1d71ea2bff19d",
+  "judgements": [
+    {
+      "id": "U001",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U002",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U003",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U004",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U005",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U006",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U007",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U008",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U009",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U010",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U011",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U012",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U013",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U014",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U015",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U016",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U017",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U018",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U019",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U020",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U021",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U022",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U023",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U024",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U025",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U026",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U027",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U028",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U029",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U030",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U031",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U032",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U033",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U034",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U035",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U036",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U037",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U038",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U039",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U040",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U041",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U042",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U043",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U044",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U045",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U046",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U047",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U048",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U049",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U050",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U051",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U052",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U053",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U054",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U055",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U056",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U057",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U058",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U059",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U060",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U061",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U062",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U063",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U064",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U065",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U066",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U067",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U068",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U069",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U070",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U071",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U072",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U073",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U074",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U075",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U076",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U077",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U078",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U079",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U080",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U081",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U082",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U083",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U084",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U085",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U086",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U087",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U088",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U089",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U090",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U091",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U092",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U093",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U094",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U095",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U096",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U097",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U098",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U099",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U100",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U101",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U102",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U103",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U104",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U105",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U106",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U107",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U108",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U109",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U110",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U111",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U112",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U113",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U114",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U115",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U116",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U117",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U118",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U119",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U120",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U121",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U122",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U123",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U124",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U125",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U126",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U127",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U128",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U129",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U130",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U131",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U132",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U133",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U134",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U135",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U136",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U137",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U138",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U139",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U140",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U141",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U142",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U143",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U144",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U145",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U146",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U147",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U148",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U149",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U150",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U151",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U152",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U153",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U154",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U155",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U156",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U157",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U158",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U159",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U160",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U161",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U162",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U163",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U164",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U165",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U166",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U167",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U168",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U169",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U170",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U171",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U172",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U173",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U174",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U175",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U176",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U177",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U178",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U179",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U180",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U181",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U182",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U183",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U184",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U185",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U186",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U187",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U188",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U189",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U190",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U191",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U192",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U193",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U194",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U195",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U196",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U197",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U198",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U199",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U200",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U201",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U202",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U203",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U204",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U205",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U206",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U207",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U208",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U209",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U210",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U211",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U212",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U213",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U214",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U215",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U216",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U217",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U218",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U219",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U220",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U221",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U222",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U223",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U224",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U225",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U226",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U227",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U228",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U229",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U230",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U231",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U232",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U233",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U234",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U235",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U236",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U237",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U238",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U239",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U240",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U241",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U242",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U243",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U244",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U245",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U246",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U247",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U248",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U249",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U250",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U251",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U252",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U253",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U254",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U255",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U256",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U257",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U258",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U259",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U260",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U261",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U262",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U263",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U264",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U265",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U266",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U267",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U268",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U269",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U270",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U271",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U272",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U273",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U274",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U275",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U276",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U277",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U278",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U279",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U280",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U281",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U282",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U283",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U284",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U285",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U286",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U287",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U288",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U289",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U290",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U291",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U292",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U293",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U294",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U295",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U296",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U297",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U298",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U299",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U300",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U301",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U302",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U303",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U304",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U305",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U306",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U307",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U308",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U309",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U310",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U311",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U312",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U313",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U314",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U315",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U316",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U317",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U318",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U319",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U320",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U321",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U322",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U323",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U324",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U325",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U326",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U327",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U328",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U329",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U330",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U331",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U332",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U333",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U334",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U335",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U336",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U337",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U338",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U339",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U340",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U341",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U342",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U343",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U344",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U345",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U346",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U347",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U348",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U349",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U350",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U351",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U352",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U353",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U354",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U355",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U356",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U357",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U358",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U359",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U360",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U361",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U362",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U363",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U364",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U365",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U366",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U367",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U368",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U369",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U370",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U371",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U372",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U373",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U374",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U375",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U376",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U377",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U378",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U379",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U380",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U381",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U382",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U383",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U384",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U385",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U386",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U387",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U388",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U389",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U390",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U391",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U392",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U393",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U394",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U395",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U396",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U397",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U398",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U399",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U400",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U401",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U402",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U403",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U404",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U405",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U406",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U407",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U408",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U409",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U410",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U411",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U412",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U413",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U414",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U415",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U416",
+      "semantic": "kept",
+      "note": "核心事实/能力在终版保留（多为 2.2 一句话压缩承接）"
+    },
+    {
+      "id": "U417",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U418",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U419",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U420",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U421",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U422",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U423",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U424",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U425",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U426",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U427",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U428",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U429",
+      "semantic": "dropped",
+      "note": "初稿冗余内容，交付裁剪或方案返工后无对应落点"
+    },
+    {
+      "id": "U430",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    },
+    {
+      "id": "U431",
+      "semantic": "dropped",
+      "note": "运营配置方案被 PM 推翻，或分析/溯源章节交付裁剪剔除"
+    }
+  ]
+}

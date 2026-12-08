@@ -1,6 +1,6 @@
 # PRD 模板
 
-> 生成 PRD 时，正文中的关键结论必须能在 `Claim Ledger` 中找到对应 `claim_id`；待确认项只承接 `Claim Ledger` 中需要人工确认的子集。
+> 本文件保留历史模板与 Claim Ledger 格式示例，不是现行正文必填契约。现行正文遵循 `product-prd-framework/06_prd_templates/prd-by-type.md`；需要 Claim Ledger 的项目事实留在本需求 `process/` 的来源与决策记录中，不强制写入 `draft/` 或 `deliver/` 正文。
 
 ## 正文写作契约
 
@@ -28,11 +28,11 @@
 ## 8. 上线计划
 灰度/分批/回滚安排与影响面；无特殊安排可省略或写"随版本发布"。
 
-## 9. Claim Ledger(可溯源结论表)
+## 9. 历史示例：Claim Ledger(可溯源结论表；不进入现行正文)
 
-> 以下是内部证据附录，不进入交付版正文；正文仅引用claim_id，不重复推理经过。
+> 以下仅演示旧版内部证据附录的格式。现行流程将需要的 Ledger 放在 `process/`，正文不引用 `claim_id`，不重复推理经过。
 
-> 本表是 v0.5 `claim_ledger` 契约在 PRD 正文中的落地，记录所有关键结论的来源、类型、置信度和确认状态，供评审人快速定位依据和推理链。不是所有句子都要入表，只记录影响方案设计、技术实现、风险判断或验收口径的关键结论。
+> 本表是旧版 `claim_ledger` 契约的格式示例，记录关键结论的来源、类型、置信度和确认状态，供历史材料追溯。现行评审按 `process/` 证据和正文落点核对，不要求生成此节。
 
 必须入表内容：feeCode、接口、字段、主体、账户；金额、计费、退款、结算、对账、发票规则；上下游系统职责和依赖；正向、逆向、异常、补偿关键规则；需要人工确认或存在推导的结论。
 
@@ -43,7 +43,7 @@
 | C003 | 规则设计 | [示例]黑名单 PRD 需要同时拆开 Plus、大盘、预返和实返影响。 | derived_claim | 推导自 C001 + `product-prd-framework/03_domain_packs/shoppingbeans/06_prd_writing_rules.md#L7` | local_verified | “黑名单必须写清 Plus/大盘范围、来源、预返/实返影响、生效和停用。” | medium | 购物返豆/跨场景 | true | C001 确认 Plus/大盘可分开配置，域包写作铁律要求同时说明来源、预返/实返、生效和停用，因此 PRD 不能只写一条笼统黑名单规则。 | 若本次只改研发内部静态配置且不影响预返或实返展示/发放，需要 PM 确认适用范围。 | needs_confirmation |
 
 **填表规则**：
-1. `claim_id` 从 `C001` 递增，在整个 PRD 内保持唯一；正文引用关键结论时写“详见 Claim Ledger C001”。
+1. 历史示例中 `claim_id` 从 `C001` 递增，在 Ledger 内保持唯一；现行正文不添加“详见 Claim Ledger C001”等引用。
 2. `claim_type` 使用 `fact`、`derived_claim`、`assumption`、`recommendation`：直接引用 `system_facts`、训练原文或 PM 确认材料的用 `fact`；从多条规则推理出的用 `derived_claim`；未确认前提用 `assumption`；方案建议用 `recommendation`。
 3. `source` 必须精确到文件和行号；PM 口头确认写 `[PM确认,会议纪要YYYY-MM-DD]`；无可访问来源时不得写成事实。
 4. `source_access_status` 使用 `local_verified`、`remote_snapshot`、`manual_summary`、`inaccessible`，用于说明来源可校验程度。
@@ -54,7 +54,7 @@
 
 ## 10. 待确认项
 
-> 本节只列 `Claim Ledger` 中 `confidence=to_confirm`、`review_status=needs_confirmation` 或 `human_confirm_required=true` 的子集；每条必须关联 `claim_id`，避免游离问题。
+> 历史示例的待确认项只列 Ledger 中 `confidence=to_confirm`、`review_status=needs_confirmation` 或 `human_confirm_required=true` 的子集。现行流程在 `process/` 保留完整决策记录，正文只暴露真实开放项，不强制关联 `claim_id`。
 
 | claim_id | 待确认问题 | 影响 | 建议确认人/材料 | 截止时间 |
 |---|---|---|---|---|
@@ -64,4 +64,4 @@
 
 ## 12. 引用依据
 
-> 本节只汇总来源清单，不替代 `Claim Ledger`。所有关键结论仍必须在 `Claim Ledger` 中逐条记录来源、置信度和确认状态。
+> 本节仅为历史来源清单示例，不替代 `process/` 的来源与决策记录。现行正文不强制设置本节或 Claim Ledger。

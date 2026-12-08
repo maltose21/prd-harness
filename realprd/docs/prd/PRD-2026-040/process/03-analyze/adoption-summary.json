@@ -1,0 +1,789 @@
+{
+  "schema": "prd-process-analyzer/adoption-summary/v2",
+  "rule_version": "units-2026-11-12",
+  "source_verification": "sha256_verified",
+  "source_binding": {
+    "schema": "prd-process-analyzer/adoption-sources/v1",
+    "path_base": "units_file_parent",
+    "initial": {
+      "path": "../../draft/v1.md",
+      "sha256": "21877bc30a00c0085e1533869e6dd457fbf37f121a8acdad78c6f3e5464f8cba"
+    },
+    "final": {
+      "path": "../../draft/v3.md",
+      "sha256": "8b79d80a27f7a4d933ccf7c1ce8313456facfec472c9e2b645c1ff607952f042"
+    }
+  },
+  "units_sha256": "f435cfd262e8d3a06cc508e8db0602738c79c160038a0c0d35635be908fffbfe",
+  "judgements_sha256": "b4f191969844d0070144547e54779c3b31a964b8e38f6987c8ab0948d54f9f4e",
+  "excluded_non_content_count": 3,
+  "excluded_builtin_count": 3,
+  "excluded_profile_count": 0,
+  "raw_unit_count": 31,
+  "raw_unit_inventory": [
+    {
+      "text": "# 月卡 x PLUS 连续包年 — 卡中台透传 PLUS 身份",
+      "lines": [
+        1,
+        1
+      ],
+      "raw_unit": 1,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U001"
+    },
+    {
+      "text": "## 背景与本期改动",
+      "lines": [
+        3,
+        3
+      ],
+      "raw_unit": 2,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U002"
+    },
+    {
+      "text": "PLUS 与外卖联合拉新：连续包年的 PLUS 用户每月可免费领一次超级月卡，非连续包年 PLUS 用户可转签升级后送月卡。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 3,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U003"
+    },
+    {
+      "text": "本次把「PLUS 身份（可领取 / 可转签）」接入外卖门详小购链路——由月卡系统调 PLUS 判断身份后返回，卡中台在推卡链路里透传给前台。",
+      "lines": [
+        5,
+        5
+      ],
+      "raw_unit": 4,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U004"
+    },
+    {
+      "text": "卡中台本次只做一件事：**把月卡系统新返回的 PLUS 身份透传给前台**。",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 5,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U005"
+    },
+    {
+      "text": "其余均不变——判断「加车后小购当单能否推荐月卡」的逻辑不变，月卡试算逻辑不变，卡中台不自行调 PLUS 判断身份、不参与权益发放与落库。",
+      "lines": [
+        7,
+        7
+      ],
+      "raw_unit": 6,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U006"
+    },
+    {
+      "text": "## 现状能力（对接基线）",
+      "lines": [
+        9,
+        9
+      ],
+      "raw_unit": 7,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U007"
+    },
+    {
+      "text": "- 卡中台已有门详、购物车等触点推荐超级月卡的链路，可判断本单能否推月卡并试算本单可减金额。",
+      "lines": [
+        11,
+        11
+      ],
+      "raw_unit": 8,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U008"
+    },
+    {
+      "text": "- 卡中台调月卡系统拿月卡规则时，已能拿到月卡规则携带的「用户身份」等展示字段，随推卡结果透传给调用方。",
+      "lines": [
+        12,
+        12
+      ],
+      "raw_unit": 9,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U009"
+    },
+    {
+      "text": "- 上述链路与字段现状可用，本次只是新增透传一个 PLUS 身份取值，不新建推卡或试算能力。",
+      "lines": [
+        13,
+        13
+      ],
+      "raw_unit": 10,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U010"
+    },
+    {
+      "text": "## 功能需求",
+      "lines": [
+        15,
+        15
+      ],
+      "raw_unit": 11,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U011"
+    },
+    {
+      "text": "### 透传 PLUS 身份（对接型）",
+      "lines": [
+        17,
+        17
+      ],
+      "raw_unit": 12,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U012"
+    },
+    {
+      "text": "| 条件或操作 | 处理和可观察结果 |",
+      "lines": [
+        19,
+        19
+      ],
+      "raw_unit": 13,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U013"
+    },
+    {
+      "text": "|---|---|",
+      "lines": [
+        20,
+        20
+      ],
+      "raw_unit": 14,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 能推月卡时，卡中台在现有小购推卡流程里调月卡系统 | 月卡系统新增返回 PLUS 身份（可领取 / 可转签），卡中台透传给前台 |",
+      "lines": [
+        21,
+        21
+      ],
+      "raw_unit": 15,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U014"
+    },
+    {
+      "text": "| 判断能否推月卡 | 逻辑与现状一致，不新增推卡能力 |",
+      "lines": [
+        22,
+        22
+      ],
+      "raw_unit": 16,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U015"
+    },
+    {
+      "text": "| 月卡试算（本单再减 X 元） | 口径与现状一致，X 取现成试算值，不因 PLUS 身份改动 |",
+      "lines": [
+        23,
+        23
+      ],
+      "raw_unit": 17,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U016"
+    },
+    {
+      "text": "| 身份判断 | 由月卡系统调 PLUS 完成；卡中台只透传月卡系统返回结果，不直接调 PLUS |",
+      "lines": [
+        24,
+        24
+      ],
+      "raw_unit": 18,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U017"
+    },
+    {
+      "text": "前台拿到 PLUS 身份后，由门详小购前台自行决定展示「免费领取入口 + 本单再减 X 元」或「转签入口」，不属卡中台改动。",
+      "lines": [
+        26,
+        26
+      ],
+      "raw_unit": 19,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U018"
+    },
+    {
+      "text": "权益发放由前台调 PLUS、PLUS 调月卡完成，落库由月卡系统完成，均不属卡中台改动。",
+      "lines": [
+        26,
+        26
+      ],
+      "raw_unit": 20,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U019"
+    },
+    {
+      "text": "## 验收",
+      "lines": [
+        28,
+        28
+      ],
+      "raw_unit": 21,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U020"
+    },
+    {
+      "text": "| 场景 | 输入 | 可观察结果 |",
+      "lines": [
+        30,
+        30
+      ],
+      "raw_unit": 22,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U021"
+    },
+    {
+      "text": "|---|---|---|",
+      "lines": [
+        31,
+        31
+      ],
+      "raw_unit": 23,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 连续包年 PLUS、本单可推月卡 | 门详小购调卡中台推卡 | 前台拿到「可领取」身份，试算金额与现状一致 |",
+      "lines": [
+        32,
+        32
+      ],
+      "raw_unit": 24,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U022"
+    },
+    {
+      "text": "| 非连续包年 PLUS、本单可推月卡 | 门详小购调卡中台推卡 | 前台拿到「可转签」身份，试算金额与现状一致 |",
+      "lines": [
+        33,
+        33
+      ],
+      "raw_unit": 25,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U023"
+    },
+    {
+      "text": "| 非 PLUS 用户 | 门详小购调卡中台推卡 | 前台拿不到 PLUS 身份，走现有线上链路 |",
+      "lines": [
+        34,
+        34
+      ],
+      "raw_unit": 26,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U024"
+    },
+    {
+      "text": "| 判断/试算一致性 | 同现状入参 | 能否推月卡、本单可减金额均与改造前一致 |",
+      "lines": [
+        35,
+        35
+      ],
+      "raw_unit": 27,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U025"
+    },
+    {
+      "text": "## 依赖与待确认",
+      "lines": [
+        37,
+        37
+      ],
+      "raw_unit": 28,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U026"
+    },
+    {
+      "text": "| 事项 | 确认人 | 影响 | 阻塞范围 |",
+      "lines": [
+        39,
+        39
+      ],
+      "raw_unit": 29,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U027"
+    },
+    {
+      "text": "|---|---|---|---|",
+      "lines": [
+        40,
+        40
+      ],
+      "raw_unit": 30,
+      "builtin_excluded": true,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": false,
+      "excluded_by": "built_in",
+      "reason": "纯排版或纯留痕标注",
+      "profile_decision": null,
+      "unit_id": null
+    },
+    {
+      "text": "| 月卡系统先新增「PLUS 身份（可领取/可转签）」判断并随月卡规则返回，卡中台才能透传 | [研发] 月卡系统（康杙） | 上游未就绪则卡中台无字段可透传 | 上游接口依赖 |",
+      "lines": [
+        41,
+        41
+      ],
+      "raw_unit": 31,
+      "builtin_excluded": false,
+      "scaffold_candidate": false,
+      "candidate_reasons": [],
+      "included": true,
+      "excluded_by": null,
+      "reason": "默认保留；未按语义自动删除",
+      "profile_decision": null,
+      "unit_id": "U028"
+    }
+  ],
+  "denominator_review": {
+    "status": "no_candidates_detected",
+    "candidate_raw_units": [],
+    "reviewed_raw_units": [],
+    "unreviewed_raw_units": [],
+    "profile_applied": false,
+    "review_scope": "selected_units",
+    "business_denominator_reviewed": false,
+    "denominator_kind": "raw_content_units",
+    "limits": "profile声明覆盖及引用一致性，不证明业务语义；候选提示不自动排除混合业务/来源行或阻塞项"
+  },
+  "denominator_kind": "raw_content_units",
+  "business_denominator_reviewed": false,
+  "profile_binding": null,
+  "comparison_context": {
+    "initial_role": null,
+    "final_role": null,
+    "layer_relation": "unknown",
+    "cross_layer": null,
+    "status": "unknown",
+    "limits": "层级来自显式声明；脚手架线索或体量比不能证明跨层"
+  },
+  "cross_layer": null,
+  "rate_calculation": "count_fraction_no_intermediate_rounding/v1",
+  "initial": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/draft/v1.md",
+  "final": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/draft/v3.md",
+  "units_path": "/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-040/process/03-analyze/adoption-units.json",
+  "comparison_scale": {
+    "initial_units": 28,
+    "final_units": 32,
+    "initial_bytes": 2901,
+    "final_bytes": 3289,
+    "unit_count_ratio": 1.1428571428571428,
+    "large_contraction": false
+  },
+  "文本采纳率": 0.5714285714285714,
+  "语义采纳率": 0.8928571428571429,
+  "总单元": 28,
+  "逐字保留": 16,
+  "语义保留": 9,
+  "改写": 2,
+  "删掉": 1,
+  "units": [
+    {
+      "id": "U001",
+      "snippet": "# 月卡 x PLUS 连续包年 — 卡中台透传 PLUS 身份",
+      "status": "逐字保留",
+      "final_location": "终版第1行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U002",
+      "snippet": "## 背景与本期改动",
+      "status": "逐字保留",
+      "final_location": "终版第3行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U003",
+      "snippet": "PLUS 与外卖联合拉新：连续包年的 PLUS 用户每月可免费领一次超级月卡，非连续包年 PLUS 用户可转签升级后送月卡。",
+      "status": "逐字保留",
+      "final_location": "终版第5行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U004",
+      "snippet": "本次把「PLUS 身份（可领取 / 可转签）」接入外卖门详小购链路——由月卡系统调 PLUS 判断身份后返回，卡中台在推卡链路…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 背景段「本次接入外卖门详小购链路，卡中台有两处改动」承接了接入链路的含义",
+      "difference": ""
+    },
+    {
+      "id": "U005",
+      "snippet": "卡中台本次只做一件事：**把月卡系统新返回的 PLUS 身份透传给前台**。",
+      "status": "改写",
+      "final_location": null,
+      "note": "v3 背景段将「只做一件事」改为「两处改动」",
+      "difference": "初版断言「卡中台本次只做一件事（透传 PLUS 身份）」，终版改为「两处改动：透传 PLUS 身份 + 小购即买即用不做默认选中」。原断言遗漏了默认选中这条改动，被推翻"
+    },
+    {
+      "id": "U006",
+      "snippet": "其余均不变——判断「加车后小购当单能否推荐月卡」的逻辑不变，月卡试算逻辑不变，卡中台不自行调 PLUS 判断身份、不参与权益发…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 保留「判断能否推月卡、月卡试算口径均不变」「不自行调 PLUS、不参与发放落库」",
+      "difference": ""
+    },
+    {
+      "id": "U007",
+      "snippet": "## 现状能力（对接基线）",
+      "status": "逐字保留",
+      "final_location": "终版第12行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U008",
+      "snippet": "- 卡中台已有门详、购物车等触点推荐超级月卡的链路，可判断本单能否推月卡并试算本单可减金额。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 现状能力段承接「卡中台已有推荐超级月卡链路、可判断可试算」",
+      "difference": ""
+    },
+    {
+      "id": "U009",
+      "snippet": "- 卡中台调月卡系统拿月卡规则时，已能拿到月卡规则携带的「用户身份」等展示字段，随推卡结果透传给调用方。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 现状能力段承接「调月卡系统拿规则、用户身份字段透传」",
+      "difference": ""
+    },
+    {
+      "id": "U010",
+      "snippet": "- 上述链路与字段现状可用，本次只是新增透传一个 PLUS 身份取值，不新建推卡或试算能力。",
+      "status": "改写",
+      "final_location": null,
+      "note": "v3 将「只是透传」改为「两处改动」",
+      "difference": "初版断言「本次只是新增透传一个 PLUS 身份取值」，终版新增「小购即买即用不做默认选中」改动，不再是「只是透传」"
+    },
+    {
+      "id": "U011",
+      "snippet": "## 功能需求",
+      "status": "逐字保留",
+      "final_location": "终版第17行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U012",
+      "snippet": "### 透传 PLUS 身份（对接型）",
+      "status": "逐字保留",
+      "final_location": "终版第19行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U013",
+      "snippet": "| 条件或操作 | 处理和可观察结果 |",
+      "status": "逐字保留",
+      "final_location": "终版第25行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U014",
+      "snippet": "| 能推月卡时，卡中台在现有小购推卡流程里调月卡系统 | 月卡系统新增返回 PLUS 身份（可领取 / 可转签），卡中台透传给…",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 功能需求「透传 PLUS 身份」段承接了调月卡系统、返回身份、透传前台",
+      "difference": ""
+    },
+    {
+      "id": "U015",
+      "snippet": "| 判断能否推月卡 | 逻辑与现状一致，不新增推卡能力 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 透传段保留「判断能否推月卡、试算口径均不变」",
+      "difference": ""
+    },
+    {
+      "id": "U016",
+      "snippet": "| 月卡试算（本单再减 X 元） | 口径与现状一致，X 取现成试算值，不因 PLUS 身份改动 |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 透传段保留「月卡试算口径不变」",
+      "difference": ""
+    },
+    {
+      "id": "U017",
+      "snippet": "| 身份判断 | 由月卡系统调 PLUS 完成；卡中台只透传月卡系统返回结果，不直接调 PLUS |",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 透传段保留「身份判断由月卡系统调 PLUS，卡中台不自行判断」",
+      "difference": ""
+    },
+    {
+      "id": "U018",
+      "snippet": "前台拿到 PLUS 身份后，由门详小购前台自行决定展示「免费领取入口 + 本单再减 X 元」或「转签入口」，不属卡中台改动。",
+      "status": "语义保留",
+      "final_location": null,
+      "note": "v3 保留「前台自行决定展示、发放落库不属卡中台」",
+      "difference": ""
+    },
+    {
+      "id": "U019",
+      "snippet": "权益发放由前台调 PLUS、PLUS 调月卡完成，落库由月卡系统完成，均不属卡中台改动。",
+      "status": "逐字保留",
+      "final_location": "终版第30行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U020",
+      "snippet": "## 验收",
+      "status": "逐字保留",
+      "final_location": "终版第32行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U021",
+      "snippet": "| 场景 | 输入 | 可观察结果 |",
+      "status": "逐字保留",
+      "final_location": "终版第34行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U022",
+      "snippet": "| 连续包年 PLUS、本单可推月卡 | 门详小购调卡中台推卡 | 前台拿到「可领取」身份，试算金额与现状一致 |",
+      "status": "逐字保留",
+      "final_location": "终版第36行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U023",
+      "snippet": "| 非连续包年 PLUS、本单可推月卡 | 门详小购调卡中台推卡 | 前台拿到「可转签」身份，试算金额与现状一致 |",
+      "status": "逐字保留",
+      "final_location": "终版第37行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U024",
+      "snippet": "| 非 PLUS 用户 | 门详小购调卡中台推卡 | 前台拿不到 PLUS 身份，走现有线上链路 |",
+      "status": "逐字保留",
+      "final_location": "终版第38行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U025",
+      "snippet": "| 判断/试算一致性 | 同现状入参 | 能否推月卡、本单可减金额均与改造前一致 |",
+      "status": "删掉",
+      "final_location": null,
+      "note": "v3 验收删除了「判断/试算一致性」这条（它测的是没改，不是新功能），终版无对应",
+      "difference": ""
+    },
+    {
+      "id": "U026",
+      "snippet": "## 依赖与待确认",
+      "status": "逐字保留",
+      "final_location": "终版第42行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U027",
+      "snippet": "| 事项 | 确认人 | 影响 | 阻塞范围 |",
+      "status": "逐字保留",
+      "final_location": "终版第44行",
+      "note": "",
+      "difference": ""
+    },
+    {
+      "id": "U028",
+      "snippet": "| 月卡系统先新增「PLUS 身份（可领取/可转签）」判断并随月卡规则返回，卡中台才能透传 | [研发] 月卡系统（康杙） |…",
+      "status": "逐字保留",
+      "final_location": "终版第46行",
+      "note": "",
+      "difference": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "requirement": "积分商城订单列表（shop 商家后台）：订单管理 tab / 兑换优惠价订单 tab 隐藏收件人 pin；兑换优惠价订单详情加小眼睛看真实 pin；订单管理 tab 导出仅限兑换中订单",
+  "four_questions": [
+    {
+      "q": "该能力是否已有现成接口（含其他端在用）",
+      "conclusion": "已有。列表 /exchange/list、详情 /exchange/detail、导出 /exchange/checkDownloadExchange + /exchange/downloadDetailFile 均现成；详情敏感字段明文切换机制 datasec-harden-plain 已在联系方式/地址字段运行",
+      "evidence": "GE-1-1 ~ GE-1-4（process/gap-evidence-v1.md）"
+    },
+    {
+      "q": "调用方能否直连不经本方",
+      "conclusion": "不适用——调用方即 shop 端页面自身，页面与接口同归 jd-sep shop 端，不存在第三方绕过本方",
+      "evidence": "架构定位证据（gap-evidence-v1.md）"
+    },
+    {
+      "q": "零引用是否等于必须新接",
+      "conclusion": "不适用——能力均在用，非零引用",
+      "evidence": "同上"
+    },
+    {
+      "q": "页面侧归谁",
+      "conclusion": "归本方（shop 端 fed.shop-brand，jd-sep 商家后台部署单元）",
+      "evidence": "fed.shop-brand/src/views/sepExchangeManage/exchangeManage/index.vue 两 tab 结构"
+    }
+  ],
+  "verdict": "需求成立，本方（jd-sep shop 端）负责改造"
+}

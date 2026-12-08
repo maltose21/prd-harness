@@ -1,0 +1,265 @@
+{
+  "date": "2026-11-19",
+  "attribution": "edited_by_this_task按实际编辑动作列账；这些路径也可能含并发改动，不将整份当前文件都归因本轮",
+  "explicitly_edited_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/superpowers/plans/2026-11-19-realprd-generation-quality-optimization.md",
+    "hooks/hooks.json",
+    "knowledge/process/prd-quality-standard.md",
+    "knowledge/process/prd-writing-contract.md",
+    "knowledge/templates/deliver-template.md",
+    "knowledge/templates/draft-template.md",
+    "skills/card-deliver-pipeline/SKILL.md",
+    "skills/card-draft-pipeline/SKILL.md",
+    "skills/card-extract-pipeline/SKILL.md",
+    "skills/card-prd-reviewer/SKILL.md",
+    "skills/card-prd-writer/SKILL.md",
+    "tests/test-card-schema-index.sh",
+    "tests/test-command-skill-wiring.sh",
+    "tests/test-hooks-integration.sh",
+    "tests/test-plugin-assets.sh",
+    "tests/test-prd-focused-writing.sh",
+    "tests/test-workflow-portability.sh"
+  ],
+  "changed_existing_files": [
+    {
+      "path": "AGENTS.md",
+      "edited_by_this_task": true,
+      "before_sha256": "fae06a2ab603015f8cefff5c2b8b903d2ffe1f28e304500b881fd4751925f31b",
+      "current_sha256": "5e58bb6b06f2eb6683db954b981cc503195295389f21a2f91cb40475990f689f"
+    },
+    {
+      "path": "CLAUDE.md",
+      "edited_by_this_task": true,
+      "before_sha256": "d5622d26cd15387b3eaf125104d12d7edbc5aa6ce42682e1c89673e1b9562f2d",
+      "current_sha256": "56ef225b2d55ed485c5cbbce0eb5339acf2a5a39e409d459ecc599491d78c216"
+    },
+    {
+      "path": "README.md",
+      "edited_by_this_task": false,
+      "before_sha256": "2b8421444f73e8e041924de05648cd9ca95c1c8cf1f5193a4283b8b0d76f465d",
+      "current_sha256": "f903f326e95a5fc110f67aa95d5fd94b4a70b28fb29f6644fcee3f59ae7c8c3c"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-19-realprd-generation-quality-optimization.md",
+      "edited_by_this_task": true,
+      "before_sha256": "ff0061a2acb36c0bbf015bb37bae166721249885af9e487b900c2976dfcca222",
+      "current_sha256": "d07d304f9b7e7cc53bbb4a6d7168819c6083c6a1ffa2277f4798f3ab43b57001"
+    },
+    {
+      "path": "hooks/hooks.json",
+      "edited_by_this_task": true,
+      "before_sha256": "c84171dcd618ed27cde1d34ddd123752d2942dc66ef1863389aa5b4da4b32fe9",
+      "current_sha256": "5bdf326870f877232a1895d4b9d6f893c791fb9ac32097426eed1a9086c77b7d"
+    },
+    {
+      "path": "hooks/lib-prd-deliver-scan.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "8347ad7a96541ecf844b82d5e0eea43948d191ee7c4251ef8162528966f8cf7e",
+      "current_sha256": "847558d083578b10cbb8d3e15b85ac3073f56a0fadafceb098c85cb771b8a49f"
+    },
+    {
+      "path": "hooks/lib-prd-tech-scan.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "0fd87f250bbce9445bf8ab11713ee05517d3849a23570a4be78ca5b26ff40f24",
+      "current_sha256": "f1b7ceb1e49b4eacae946da1c68b6918b63406310c8a7a1e2aff62439233c01b"
+    },
+    {
+      "path": "hooks/validate-prd-l0.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "4fb40a40f73f9339dbd740642b2b11312801819cd520db02213bafaf87274c88",
+      "current_sha256": "e8ffc49211b07c72e6cd1436142f70fcdabf12ddb0e2046009654b3f821525cf"
+    },
+    {
+      "path": "hooks/validate-prd-source-coverage.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "e907ca47400bf82989b0d367ecb41c1444884b7fd4f6798398b50da0cd3536fe",
+      "current_sha256": "284ee8676873a09e64c53be2c587d231c95c0686e6e28d1031aa3725b7ed7f54"
+    },
+    {
+      "path": "knowledge/process/prd-quality-standard.md",
+      "edited_by_this_task": true,
+      "before_sha256": "641242147342a2f541fbb1e51617d692b15bfc52515b75df071c1d23d6f723d1",
+      "current_sha256": "bdfe18d9d4c7870171dcba0e35ff482dfd117d5dda63619c69d4b07f18fe01ac"
+    },
+    {
+      "path": "knowledge/process/prd-writing-contract.md",
+      "edited_by_this_task": true,
+      "before_sha256": "e666e6cf66842545fe1e8371495ec4e31a15d2c9cca1592d5fe141d2e87482f4",
+      "current_sha256": "68f428e74840ad6628ac33e03c82467135509770794cc49d1e610f937cc98fa1"
+    },
+    {
+      "path": "knowledge/process/reality-grounding.md",
+      "edited_by_this_task": false,
+      "before_sha256": "4da146d5a809044ba4eed48f2a891f6fa4ac7f58bd7009f25da24b9a41aef832",
+      "current_sha256": "3e045bcf0fafc7590d034ad9c7e6f3d01fe2462959c2db25877484a99bda29b3"
+    },
+    {
+      "path": "knowledge/process/requirement-type-spines.md",
+      "edited_by_this_task": false,
+      "before_sha256": "02550233d300fa52852a435f5fe9df7ad580c5f1f7c20f6b9bed10d7f19d23cf",
+      "current_sha256": "95e757d8e2a30e5c781c189743560b14811a387ec25563b4a4097429fc92f666"
+    },
+    {
+      "path": "knowledge/process/writer-step-checklist.md",
+      "edited_by_this_task": false,
+      "before_sha256": "8732bf12e68c2bdc1dc8ffe9356df4d2ffa3c8704c64dacde65ab8e115ae623a",
+      "current_sha256": "f037387126f80e781869ad4351b1f757d8c222f458b23e4ce6f40675d3e4783f"
+    },
+    {
+      "path": "knowledge/templates/deliver-template.md",
+      "edited_by_this_task": true,
+      "before_sha256": "b60808a9fe15e3ad3159b49b35133ed6ba980a906d990363695da250e79d7f16",
+      "current_sha256": "491f1c769824157909129b4bd2541e5b3477d961e3733dcf23a626c76b9e5046"
+    },
+    {
+      "path": "knowledge/templates/draft-template.md",
+      "edited_by_this_task": true,
+      "before_sha256": "f3f8c975c0df912c46f25fc6b383d81a9807ec002d31d5c2a39cb2d8b944bec4",
+      "current_sha256": "f0018438dc2046006ab9bad66b5e61c7091fedc3d1b10825cb7875b3c33d028e"
+    },
+    {
+      "path": "knowledge/templates/feature-list-template.md",
+      "edited_by_this_task": false,
+      "before_sha256": "60d168df84d11972a8ebfdbb33d88b4410f8007143e33ddcdea79173264bdc98",
+      "current_sha256": "4fd2baf39622b9e8334711ff79094934f01152ccef46f656266677e268d5184e"
+    },
+    {
+      "path": "skills/card-deliver-pipeline/SKILL.md",
+      "edited_by_this_task": true,
+      "before_sha256": "54c07aaf1fb43d63d68556edcda1613b08d08302c46f696846aaac4fb6c2651a",
+      "current_sha256": "1688ff0750b8e35506db4c0c23ec96bf99ff3bb5f38b639cf0b9a1601ff948fa"
+    },
+    {
+      "path": "skills/card-draft-pipeline/SKILL.md",
+      "edited_by_this_task": true,
+      "before_sha256": "a9f32ae11d7241d187d26a44b93d14eb2938f8a8424ccb6dac87a24dd496e44c",
+      "current_sha256": "b28fb543f0259e3aa3eb879c573933a8e3caa07359348484bb654f0a7ce677da"
+    },
+    {
+      "path": "skills/card-extract-pipeline/SKILL.md",
+      "edited_by_this_task": true,
+      "before_sha256": "9851bb7f3eb37fcc49d2c74aaee9a6323d65834fec42f5b949a885359e7b8922",
+      "current_sha256": "736fd69ca81bcd4fa8f5b4418058aa88bf1b10d6add0c2ba6f8df0637ac2e1e8"
+    },
+    {
+      "path": "skills/card-prd-reviewer/SKILL.md",
+      "edited_by_this_task": true,
+      "before_sha256": "5fc530fe66cce220507792b132e192a21b2e8fdb7bb58bfb0908aa5263272ae9",
+      "current_sha256": "86e4640a9a84a0e6cda56d1bf8ed318b069e3f9332cf8993ecf9fe6e14caffa2"
+    },
+    {
+      "path": "skills/card-prd-writer/SKILL.md",
+      "edited_by_this_task": true,
+      "before_sha256": "9f987a9afb2a845b9f6c2ed372467b8a612ee122c6e69084f4ce377323277e52",
+      "current_sha256": "8bc75f641b830f94d907df3b86bf5a9dd50d9ef1e3f2cc5b37d034c8b02d178e"
+    },
+    {
+      "path": "skills/card-solution-design/SKILL.md",
+      "edited_by_this_task": false,
+      "before_sha256": "87489401ea34452340a83d64d2df845b29c216d7059e275e19da7e8bb7f11f18",
+      "current_sha256": "f3c9ecf96412feb4bea775197c36bb6b2718c2891effdbafcd5ad0ad3fe694a8"
+    },
+    {
+      "path": "skills/card-solution-reviewer/SKILL.md",
+      "edited_by_this_task": false,
+      "before_sha256": "059d6b64009185d9e70adcb4b947fd8fe35df7c6648dedccc610d602fab2c126",
+      "current_sha256": "9ad19c00c1216dce815574c5af19f9db706b3d718b1b51009def679b5267d547"
+    },
+    {
+      "path": "tests/run-all.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "643cfef360bf9650598ceb129b1ff0991664957ec38c0b98ead55285939e113d",
+      "current_sha256": "2a6d651c0c9e0f5d0ae23cc257845e5a69794aa951eb4fc046b0dd5d7cd5f982"
+    },
+    {
+      "path": "tests/test-card-schema-index.sh",
+      "edited_by_this_task": true,
+      "before_sha256": "c2b60fed52cd529fc7d1ea29d9c2c573c15d84435d357efeebd32dd27cb21cbe",
+      "current_sha256": "cde08f24f66b4111d82d1457906c757665396fae5cf5d60ab26af4339752827f"
+    },
+    {
+      "path": "tests/test-command-skill-wiring.sh",
+      "edited_by_this_task": true,
+      "before_sha256": "64f11581a08248a758542cee318ee4860bf9fcc8bd19aaba080b894b2c79f405",
+      "current_sha256": "f687cc617ea2ebfa91cad3a81828aa68bd571cd1adeaf8bc03046d5732174175"
+    },
+    {
+      "path": "tests/test-hooks-integration.sh",
+      "edited_by_this_task": true,
+      "before_sha256": "ea383be30288b7d45b035c9b4fdf2ddfa662a58d4d40a2dd9c8e5bd8269817fe",
+      "current_sha256": "9955a9725d0b4d7e56b98c0c9bdf0209979296b11320d9461e9afef078796b57"
+    },
+    {
+      "path": "tests/test-plugin-assets.sh",
+      "edited_by_this_task": true,
+      "before_sha256": "008ae31091adfc88dcdbf29315a84c9df7bc86f07bc2ecbdf7740c51be8ba3a7",
+      "current_sha256": "f56566b8ebb920100d0dae39bf0e9af311e97a3f44067087970be1930a68be99"
+    },
+    {
+      "path": "tests/test-prd-focused-writing.sh",
+      "edited_by_this_task": true,
+      "before_sha256": "5e9a41bf20ca0c2071cc6a01aeffb7cbd3505b818f57681f98220a2d28c89e41",
+      "current_sha256": "fa010f01d69796b344717a3275db28f23476a12097954a21a7f67c2f0b2fca96"
+    },
+    {
+      "path": "tests/test-prd-tech-scan-shared.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "8ddf7af1391084c43f56eb6d29046661fb2efdad4861eef6639973764e03a0d9",
+      "current_sha256": "fb29660e455db3f0382aeb507fe869a6a3c8b424d6a6eb2c454f6ab6630dbbc1"
+    },
+    {
+      "path": "tests/test-validate-prd-l0.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "00e2f9b62d39376112f799315d1471d36abf66acc89d6d60fc2f60957a398960",
+      "current_sha256": "996d9e71c72db534df1e88f32d3a912de3b83bcf29e01a0b07049e158faa25e7"
+    },
+    {
+      "path": "tests/test-validate-prd-source-coverage.sh",
+      "edited_by_this_task": false,
+      "before_sha256": "0ba7a707fe35acea7dc1193a47f4b3cfaf13eefc3028f94f7f10475fa68e35d6",
+      "current_sha256": "9436fb24d7a68fdc072284c6935e048a105948a39f486f9bcec8e6da26a31209"
+    },
+    {
+      "path": "tests/test-workflow-portability.sh",
+      "edited_by_this_task": true,
+      "before_sha256": "985bbf5cb7377017ce4cdb19f3e883e079279cfcea5537e2197f2e200462411a",
+      "current_sha256": "916d0a456c1897bce0f7609d4dfb1035dce6afc4c01ebd4a4eae72e851a67bf2"
+    }
+  ],
+  "concurrent_overlap_after_rule_snapshot": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "knowledge/process/prd-quality-standard.md",
+    "knowledge/process/prd-writing-contract.md",
+    "knowledge/templates/deliver-template.md",
+    "skills/card-deliver-pipeline/SKILL.md",
+    "skills/card-draft-pipeline/SKILL.md",
+    "skills/card-extract-pipeline/SKILL.md",
+    "skills/card-prd-reviewer/SKILL.md",
+    "skills/card-prd-writer/SKILL.md"
+  ],
+  "protected_files_checked": 220,
+  "protected_changed": [],
+  "installed_matches_current_source": {
+    "card-prd-writer": true,
+    "card-prd-reviewer": true,
+    "card-draft-pipeline": true,
+    "card-deliver-pipeline": true,
+    "card-extract-pipeline": true
+  },
+  "key_protected_hashes": {
+    "docs/prd/PRD-2026-037/deliver/final.md": "1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0",
+    "docs/prd/PRD-2026-037/deliver/final.html": "bf229a1aecfb7efcad83bd8662a6f3b61ed60033b388f2ae966508f46da3a014",
+    "docs/prd/PRD-2026-037/process/eval-report.md": "db23c2955fb3d9232cd8f621616d691a6f32777052fa3b4364cbe0edc45dd668",
+    "docs/prd/PRD-2026-037/process/eval-report.html": "92e1d3b206adcd5ffc7a3100c1a9b39d7b854b8d27a821dc5972301afbd9e929",
+    "docs/prd/PRD-2026-037/process/04-render/joyspace-upload.json": "f24c07312037d53336bce71d83a3e3ed2c865c27ee5f8990abd131c1f0804ee1"
+  },
+  "rule_line_counts": {
+    "AGENTS.md": 138,
+    "CLAUDE.md": 138
+  },
+  "browser_verification": "file URL blocked; structure checked, rendered appearance not verified",
+  "behavior_comparison": "blocked, 0 completed runs"
+}

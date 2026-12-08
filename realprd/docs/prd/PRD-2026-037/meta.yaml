@@ -1,0 +1,102 @@
+prd_id: PRD-2026-037
+title: 订单引导条×超市卡权益
+date: '2026-10-30'
+owner_scope: 卡中台
+execution: Zero续用RealPRD历史产物；V7为列表汇总与兜底说明定点修订及自检
+sources:
+  primary_page_id: Gx5R04pswc7xisld1juU
+  overall_page_id: kqgdHTbZBegSNDsn1u1M
+  source_snapshot_date: '2026-10-30'
+  image_content_snapshot_date: '2026-11-04'
+  distinct_images: 11
+  history_banner_access: permission_denied
+phase:
+  extract: converged_with_explicit_assumptions
+  extract_version: extract/v2.md
+  logic_review: process/logic-review-v1.md
+  reality_review: process/gap-review-final.md
+  scope_review: process/scope-filter-v2.json
+  design: reviewed_converged
+  design_version: design/feature-list-v1.md
+  design_review: design/review-v1.md
+  draft: image_revision_independently_focused_revalidated
+  draft_version: draft/v2.md
+  draft_writer_manifest: draft/writer-manifest-v2.md
+  draft_review_input: process/draft-review-input-v2.md
+  draft_review_report: draft/review-report-v2.md
+  draft_focused_review_report: draft/review-report-v2.1.md
+  draft_original_full_review: draft/review-report-v1.md
+  draft_original_focused_review: draft/review-report-v1.1.md
+  draft_clean_context: draft/clean-context-v1.md
+  draft_review_log: draft/review-log.md
+  draft_last_attempt_date: '2026-11-04'
+  draft_last_attempt_result: writer_and_independent_image_scene_focused_review_completed
+  draft_preparation: process/draft-preparation-v1.md
+  draft_scope_review: process/draft-scope-filter-v1.json
+  draft_sha256: 2b33b142c347d3bb90596a77716512f16c51e934e198c40fb88c49b1102dd3a8
+  draft_review_input_sha256: 9eed403813c98add8edfa6fa78fbd5a0dabe4b55e873248ce1937e4f8c5a729e
+  deliver: revision_v7_list_aggregation_and_fallback_checked
+  deliver_version: deliver/final.md
+  deliver_html: deliver/final.html
+  deliver_validation: process/deliver-validation-v7.md
+  deliver_static_validation: process/deliver-static-validation-v7.json
+  deliver_targeted_review: null
+  deliver_previous_targeted_review: process/deliver-validation-v5.md
+  deliver_lines: 75
+  deliver_bytes: 7683
+  deliver_sections: 3
+  deliver_two_dimension_passed: null
+  deliver_two_dimension_base_date: '2026-11-04'
+  deliver_two_dimension_base_report: process/deliver-validation-v2.md
+  deliver_images: 7
+  deliver_original_images: 6
+  deliver_flowcharts: 1
+  deliver_decision_diagrams: materials/diagrams-2026-11-16-v7
+  deliver_candidate_v3: process/deliver-candidate-v3.md
+  deliver_candidate_v4: process/deliver-candidate-v4.md
+  deliver_candidate_v5: process/deliver-candidate-v5.md
+  deliver_candidate_v6: process/deliver-candidate-v6.md
+  deliver_candidate_v7: process/deliver-candidate-v7.md
+  deliver_sha256: 1b6c757387ba273c1a0875cf1b1130556b1ae8d708962580218b8ffd3949e1e0
+  deliver_html_bytes: 14222
+  deliver_html_sha256: bf229a1aecfb7efcad83bd8662a6f3b61ed60033b388f2ae966508f46da3a014
+  deliver_date: '2026-11-04'
+  deliver_last_edit_date: '2026-11-16'
+  deliver_last_edit: invocation_time_full_eligible_sum_and_normal_miss_to_final_fallback
+  deliver_last_edit_review: parent_static_simulated_aggregation_equivalence_and_visual_checks_not_independent_review
+  deliver_equivalence_known_cases: 64
+  deliver_simulated_aggregation_cases: 10
+  deliver_red_rule_gaps: 3
+  deliver_red_dependency_confirmations: 3
+  deliver_business_acceptance: not_obtained
+  deliver_browser_visual_review: offline_local_flow_and_four_key_excerpts_not_full_page
+  deliver_render_validation: process/visual-v7/render-check.json
+  deliver_cloud_page: TYj7dY65Ixr274EMc31n
+  deliver_cloud_version: V4
+  deliver_cloud_matches_current_local: false
+  deliver_cloud_sync_status: not_attempted_for_v7
+  deliver_cloud_previous_page: Zhfo4j8E09c1iezwBzPG
+  deliver_cloud_folder: a06SNzZLllakXKc2JCEb
+  deliver_cloud_location_verified: true
+  deliver_cloud_images: 16
+  deliver_cloud_red_callouts_as_images: 7
+  deliver_cloud_write_type: historical_v4_new_revision_not_previous_page_overwrite
+  image_atlas: process/brd-image-atlas-v2.md
+  image_review: process/brd-image-review-v2.md
+  scene_coverage: process/brd-scene-coverage-v2.md
+  scene_coverage_version: historical_full_brd_v4
+  neat_freak: process/deliver-validation-v7.md
+blocking_product_questions: 0
+open_external_dependencies: null
+open_external_dependencies_legacy_count: 8
+current_external_confirmation_groups: 4
+current_paused_rights:
+  - 存钱罐
+  - 拉新抽奖
+user_business_answers: invocation_time_query_and_all_eligible_results_update_not_full_rule_or_supply_acceptance
+assumptions_are_user_confirmed: false
+production_feasibility: conditional_not_verified
+production_samples: not_obtained
+engine_checkpoint: historical_blocked_unmodified
+new_zero_session_created: false
+knowledge_modified: false

@@ -1,0 +1,51 @@
+{
+  "prd_id": "PRD-2026-039-pop-bean-validate-income",
+  "round": 1,
+  "scope": [
+    {
+      "id": "R1",
+      "item": "POP 发豆验资接口：发豆前只读校验「能否发放 + 不可发原因 + 剩余可发额度」，对标豆池发豆验资",
+      "owner": "pop-bean（本方）",
+      "classification": "本方新增",
+      "basis": "成立性四问：校验链与预算字段现成，但缺一个对标豆池验资形态、一次返回聚合结果的验资接口",
+      "auth_source": "PM 当场回答「与现在的 pop 发豆接口一致」",
+      "pending_verify": "是否物理新增方法 vs 增强现有返回（研发定）"
+    },
+    {
+      "id": "R2",
+      "item": "验资校验链（防重/计划鉴权/是否已发/账户/计划状态/风控/发放次数/计划预算）",
+      "owner": "pop-bean（本方）",
+      "classification": "本方复用",
+      "basis": "isAllowSendBean 现成校验链，验资接口只复用不增删",
+      "auth_source": "代码取证 BeanManagerImpl.isAllowSend",
+      "pending_verify": null
+    },
+    {
+      "id": "R3",
+      "item": "不可发原因码（余额不足/次数超限/风险用户/已发放/计划状态）",
+      "owner": "pop-bean（本方）",
+      "classification": "本方复用",
+      "basis": "BeanErrorCode 现成错误码",
+      "auth_source": "代码取证 BeanErrorCode.java",
+      "pending_verify": null
+    },
+    {
+      "id": "R4",
+      "item": "入参形态（调用方身份+计划标识+发放对象+发放数量）",
+      "owner": "pop-bean（本方）",
+      "classification": "本方复用",
+      "basis": "SendBeanParam/ClientInfo 现成",
+      "auth_source": "代码取证",
+      "pending_verify": null
+    },
+    {
+      "id": "D1",
+      "item": "C 端业务在发豆前调验资接口",
+      "owner": "C 端业务（调用方，具体是谁需求原文未指明，外部）",
+      "classification": "外部依赖",
+      "basis": "调用方接入鉴权沿用 pop-bean 现有 JSF 鉴权",
+      "auth_source": "需求原文",
+      "pending_verify": "接入鉴权确认无需新增授权项（研发）"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-029",
+  "counts": {
+    "对话总次数": 3,
+    "纠偏次数": 1,
+    "合理对话": 1,
+    "澄清次数": 0,
+    "其他对话次数": 2
+  },
+  "rounds": [
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "用户主动询问进度，未补充业务规则；此前独立复审中断。",
+      "evidence": "主会话:2351，原话：结果如何了"
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "用户要求先交付最终文件，不等于同意审查通过或逐项批准产品默认。",
+      "evidence": "主会话:2364，原话：给我最终的版本吧"
+    },
+    {
+      "round": 6,
+      "bucket": "correction",
+      "summary": "用户认可正文基本正确，但指出章节跳号；仅修三个标题编号并同步Word。",
+      "evidence": "主会话:2570，原话：很好，除了段落序号有问题，其他基本正确；numbering-fix/verification.json"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "本周期初始重生成请求，不计后续互动。主会话:1665。"
+    },
+    {
+      "round": 2,
+      "reason": "平台自动续接摘要，并非真人输入。主会话:1697，以This session is being continued开头。"
+    },
+    {
+      "round": 3,
+      "reason": "平台自动续接摘要，并非真人输入。主会话:2221，以This session is being continued开头。"
+    }
+  ]
+}

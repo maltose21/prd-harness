@@ -1,0 +1,73 @@
+{
+  "schema": "prd-process-analyzer/dialogue-summary/v1",
+  "prd_id": "PRD-2026-036",
+  "counts": {
+    "对话总次数": 9,
+    "纠偏次数": 2,
+    "合理对话": 2,
+    "澄清次数": 0,
+    "其他对话次数": 7
+  },
+  "rounds": [
+    {
+      "round": 2,
+      "bucket": "other",
+      "summary": "核验是否使用指定技能及是否留痕，不是回答业务澄清",
+      "evidence": "zero-normalized.jsonl:577；使用 realprd 的 skill 了吗？有留痕吗？"
+    },
+    {
+      "round": 3,
+      "bucket": "correction",
+      "summary": "原需求已要求realprd，用户纠正执行方式，重申完整流程",
+      "evidence": "zero-normalized.jsonl:591；我要跑完整的 realprd 流程"
+    },
+    {
+      "round": 4,
+      "bucket": "other",
+      "summary": "授权限次重试，业务内容未变",
+      "evidence": "zero-normalized.jsonl:850；重试吧，重试个 10 次"
+    },
+    {
+      "round": 5,
+      "bucket": "other",
+      "summary": "再次授权重试，为另一实质真人回合",
+      "evidence": "zero-normalized.jsonl:863；重试吧，重试个 10 次"
+    },
+    {
+      "round": 6,
+      "bucket": "other",
+      "summary": "索取当前PRD，不代表定稿或采纳",
+      "evidence": "zero-normalized.jsonl:1277；给我现在的 prd 吧"
+    },
+    {
+      "round": 7,
+      "bucket": "correction",
+      "summary": "指出简单需求初稿复杂啰嗦难读",
+      "evidence": "zero-normalized.jsonl:1284；这么简单的需求，咋写的这么复杂、啰嗦、难以阅读？"
+    },
+    {
+      "round": 8,
+      "bucket": "other",
+      "summary": "要求落实同一次篇幅反馈重生成，不重复记新的纠偏",
+      "evidence": "zero-normalized.jsonl:1296；重新生成"
+    },
+    {
+      "round": 9,
+      "bucket": "other",
+      "summary": "主动询问当前查询上下游，属于事实核对",
+      "evidence": "zero-normalized.jsonl:1355；现在他们查的我们什么接口，我们依赖了什么接口"
+    },
+    {
+      "round": 10,
+      "bucket": "other",
+      "summary": "要求对照已查接口再审PRD，不直接证实新的业务错误",
+      "evidence": "zero-normalized.jsonl:1404；结合这个看看 prd 说的对不对"
+    }
+  ],
+  "excluded": [
+    {
+      "round": 1,
+      "reason": "首条原始需求不计跟进互动"
+    }
+  ]
+}

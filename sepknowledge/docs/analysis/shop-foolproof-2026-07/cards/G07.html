@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防呆卡片 · 编辑商品（G07 库存）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1f2329; line-height:1.6; padding:24px; }
+  .card { max-width:1400px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 16px rgba(0,0,0,.08); overflow:hidden; }
+  .card-head { padding:20px 28px; border-bottom:1px solid #eef0f3; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .risk-badge { background:#fef0f0; color:#f56c6c; border:1px solid #fbc4c4; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .gap-id { background:#eef4ff; color:#3568ff; font-weight:600; font-size:13px; padding:3px 12px; border-radius:20px; }
+  .card-head h1 { font-size:19px; font-weight:600; }
+  .card-head .route { color:#8a9099; font-size:13px; font-family:"SF Mono",Menlo,monospace; }
+  .body { display:grid; grid-template-columns:1.35fr 1fr; gap:0; }
+  .proto { position:relative; border-right:1px solid #eef0f3; background:#fafbfc; padding:16px; }
+  .proto-label { font-size:12px; color:#8a9099; margin-bottom:8px; letter-spacing:.5px; }
+  .proto-wrap { position:relative; display:inline-block; width:100%; }
+  .proto-wrap img { width:100%; display:block; border:1px solid #eef0f3; border-radius:6px; }
+  /* 缺口高亮框：坐标按真图显示比例定位（百分比） */
+  .hot { position:absolute; border:2.5px solid #f56c6c; border-radius:5px; background:rgba(245,108,108,.08); box-shadow:0 0 0 4px rgba(245,108,108,.12); }
+  .hot .tag { position:absolute; top:-11px; left:8px; background:#f56c6c; color:#fff; font-size:11px; font-weight:600; padding:1px 8px; border-radius:3px; white-space:nowrap; }
+  .desc { padding:24px 28px; }
+  .seg { margin-bottom:24px; }
+  .seg:last-child { margin-bottom:0; }
+  .seg h2 { font-size:14px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .seg h2::before { content:""; width:4px; height:14px; border-radius:2px; }
+  .seg.s-desc h2::before { background:#f56c6c; }
+  .seg.s-fix h2::before  { background:#00b578; }
+  .seg p, .seg li { font-size:13.5px; color:#4a5058; }
+  .seg ul { padding-left:18px; margin-top:6px; }
+  .seg li { margin-bottom:5px; }
+  code { background:#f2f4f7; color:#c0341d; font-family:"SF Mono",Menlo,monospace; font-size:12.5px; padding:1px 6px; border-radius:4px; }
+  .loc { color:#8a9099; font-size:12px; font-family:"SF Mono",Menlo,monospace; }
+  .fix-box { background:#f0faf5; border:1px solid #b7ebd3; border-radius:8px; padding:14px 16px; margin-top:10px; }
+  .fix-box .std { font-size:12px; color:#00875a; margin-bottom:8px; font-weight:600; }
+  pre { background:#1f2329; color:#e6e9ee; padding:12px 14px; border-radius:6px; font-size:12px; overflow-x:auto; font-family:"SF Mono",Menlo,monospace; line-height:1.5; }
+  pre .k { color:#7cc7ff; } pre .v { color:#b5e8a0; } pre .c { color:#7a8290; }
+  .impact { display:inline-block; background:#fff7e6; color:#d48806; border:1px solid #ffe0a3; font-size:12px; padding:2px 10px; border-radius:4px; margin-top:8px; }
+  /* 纯 CSS 语义示意（弹窗/子表单，非整页真图） */
+  .mock { background:#f4f6f9; border:1px dashed #c4ccd6; border-radius:8px; padding:16px; }
+  .mock-note { font-size:11.5px; color:#e08a00; background:#fff7e6; border:1px solid #ffe0a3; border-radius:5px; padding:4px 9px; margin-bottom:14px; display:inline-block; }
+  .mock-title { font-size:13px; font-weight:600; color:#1f2329; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #e3e8ef; }
+  .mock-fld { margin-bottom:14px; }
+  .mock-fld > label { display:block; font-size:12px; color:#606266; margin-bottom:5px; font-weight:500; }
+  .mock-fld > label .req { color:#f56c6c; margin-right:2px; }
+  .fld { display:block; width:100%; border:1px solid #dcdfe6; border-radius:4px; padding:6px 9px; font-size:12.5px; color:#1f2329; background:#fff; }
+  .fld.bad { border-color:#f56c6c; box-shadow:0 0 0 3px rgba(245,108,108,.12); }
+  .mock-hint { font-size:11px; color:#f56c6c; margin-top:4px; }
+  .mock-cta { display:inline-block; background:#3568ff; color:#fff; font-size:12px; padding:6px 18px; border-radius:4px; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head">
+    <span class="risk-badge">🔴 高危</span>
+    <span class="gap-id">G07</span>
+    <h1>编辑商品（新版 editDialog）— 库存 纯裸 input，比建品更弱</h1>
+    <span class="route">sepActivity · editDialog.vue</span>
+  </div>
+  <div class="body">
+    <!-- 左：弹窗/子表单语义示意 -->
+    <div class="proto">
+      <div class="proto-label">页面原型（编辑商品弹窗示意）</div>
+      <div class="mock">
+        <span class="mock-note">⚠️ 编辑商品弹窗 示意，非整页真图 · 聚焦「库存」</span>
+        <div class="mock-title">编辑活动商品</div>
+        <div class="mock-fld">
+          <label><span class="req">*</span>库存</label>
+          <input class="fld bad" value="99999999.5" readonly>
+          <div class="mock-hint">← 连 type=number 都没有：字母/负数/小数/大数全能敲进去</div>
+        </div>
+        <span class="mock-cta">确定</span>
+      </div>
+    </div>
+    <!-- 右：描述 + 改进 -->
+    <div class="desc">
+      <div class="seg s-desc">
+        <h2>缺口描述（P1+P2）</h2>
+        <p><strong>库存 <code>stock</code></strong>：<strong>连 <code>type="number"</code> 都没有的纯裸 <code>&lt;el-input&gt;</code></strong>——比建品卡片 goodItem（G05，至少写了 type=number）还弱一层。没有 max、没有 precision、没有可用库存约束。<span class="loc">editDialog.vue:275-284</span></p>
+        <ul>
+          <li>没有 <code>type="number"</code>，意味着连浏览器层的数字键盘/字符拦截都没有，字母都能敲进去。</li>
+          <li>编辑入口和建品入口本该同规格，这里的库存校验反而是全链路最弱的一处。</li>
+        </ul>
+        <span class="impact">想设 500 填成 99999999 或 100.5 甚至字母 → 提交 → 超卖 / 脏数据入库</span>
+      </div>
+      <div class="seg s-fix">
+        <h2>改进方案</h2>
+        <p>和建品卡片对齐，改用 <code>el-input-number</code> 步进控件 + 可用库存上限。<strong>照抄本仓标杆</strong> <code>StockTaskSetting.vue:254-263</code>（整数范式）。</p>
+        <div class="fix-box">
+          <div class="std">✓ 标杆写法（本仓已存在，直接复用）</div>
+<pre><span class="c">&lt;!-- 编辑库存：正整数，不超过可用库存 --&gt;</span>
+<span class="k">&lt;el-input-number</span> v-model=<span class="v">"form.stock"</span>
+  <span class="k">:min</span>=<span class="v">"1"</span> <span class="k">:max</span>=<span class="v">"availableStock"</span> <span class="k">:precision</span>=<span class="v">"0"</span>
+  <span class="k">:step</span>=<span class="v">"1"</span> <span class="k">:controls</span>=<span class="v">"false"</span> <span class="k">/&gt;</span>
+<span class="c">&lt;!-- rules 必须带 type:number --&gt;</span>
+stock: [{ <span class="k">required</span>:<span class="v">true</span>, <span class="k">type</span>:<span class="v">'number'</span>, <span class="k">min</span>:<span class="v">1</span>, message:<span class="v">'库存须&gt;0'</span> }]</pre>
+        </div>
+        <p style="margin-top:12px;">关键：① 用 <code>el-input-number</code> 一次性补齐"数字类型 + 上下限 + 精度"三件事；② <code>:max="availableStock"</code> 堵超卖；③ 编辑与建品用同一套写法，别一强一弱。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

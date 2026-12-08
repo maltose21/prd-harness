@@ -1,0 +1,801 @@
+{
+  "input": "初始已给订单引导条、超市卡权益、卡中台负责择一与下发及原BRD优先级。图例和主要门槛原可取证，不应等用户指出再补。\n后补的是暂停存钱罐/抽奖、超市选一档加文案、百分号暂定与调用时刻列表汇总；这些不是初稿应预知的信息。\n文档形态在反馈中逐步明确：单图、同轮取资料、连续判断、正文只保留本方规则与直接依赖。",
+  "questions": "- 切换Zero工作目录：原来已指定RealPRD，路径可核；但涉及客户端工作区状态，不等同一次shell检索。问前有执行入口问题，归风险确认。答复未取得，不能声称已授权。\n- 换模型继续：存在API与技能入口故障；用户禁止静默切模型，故授权问题必要。自动配对图片不是答案，授权状态未核。\n- 正文已有Q1至Q8等业务待核清单；URL问号误报未用于追问数。独立正文问题数量不可算，不写0。\n- 必问记录1、风险确认1；已认定本可避免提问0、已认定漏问0，不表示所有未知问题已闭合。\n- 澄清桶0指未找到独立有效的AI问用户答产品口径回合，不表示没有用户补材料或业务问题。",
+  "interaction": "| 2 | 其他 | 指定使用RealPRD的执行路径，初始未指定；不计AI内容纠错 |\n| 4 | 其他 | 决定Zero与RealPRD结合，属于执行方案决策 |\n| 5 | 其他 | 执行放行或进度追问：好的继续，直到执行完所有流程，给我一个最终的 prd |\n| 7 | 其他 | 执行放行或进度追问：进度如何了 |\n| 8 | 其他 | 执行放行或进度追问：给我最终的 prd |\n| 10 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 11 | 其他 | 执行放行或进度追问：继续 |\n| 13 | 纠偏 | 指出原BRD图例及说明缺失，要求核场景覆盖 |\n| 20 | 纠偏 | 指出承接范围啰嗦，应只说明推出超市卡后进入 |\n| 22 | 纠偏 | 重复指出承接范围啰嗦，原纠正仍未落地 |\n| 23 | 其他 | 请求恢复同一需求的异常中断，作为恢复互动纳入 |\n| 24 | 其他 | 执行放行或进度追问：继续 |\n| 25 | 其他 | 执行放行或进度追问：继续 |\n| 26 | 其他 | 执行放行或进度追问：继续 |\n| 27 | 其他 | 执行放行或进度追问：继续 |\n| 28 | 其他 | 执行放行或进度追问：继续 |\n| 29 | 其他 | 执行放行或进度追问：继续 |\n| 30 | 纠偏 | 指出重点未写清，要求判断顺序及依据取得状态 |\n| 37 | 纠偏 | 指出重复啰嗦、越出本方，要求只留规则与直接依赖 |\n| 38 | 纠偏 | 指出准入和余额可信分支看不懂，要求维持原推卡前提 |\n| 39 | 纠偏 | 要求图例融合到对应规则，不堆到文末 |\n| 40 | 其他 | 要求完成既有JoySpace交付，不是新增业务规则 |\n| 41 | 其他 | 要求完成既有JoySpace交付，不是新增业务规则 |\n| 42 | 其他 | 要求完成既有JoySpace交付，不是新增业务规则 |\n| 43 | 其他 | 要求完成既有JoySpace交付，不是新增业务规则 |\n| 44 | 其他 | 要求完成既有JoySpace交付，不是新增业务规则 |\n| 45 | 纠偏 | 反馈复制后图片无法获取 |\n| 46 | 纠偏 | 再次反馈图片无法获取，要求完整图文链接 |\n| 47 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 48 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 49 | 纠偏 | 要求同轮资料、比较、单张总图及裁剪无关章节 |\n| 50 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 51 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 52 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 53 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 54 | 其他 | 要求重试已有任务；没有新增业务口径 |\n| 57 | 其他 | 贴业务聊天与供给PRD，主动补充外部确认依据 |\n| 59 | 其他 | 补充暂停范围与限时暂定供给，不归AI多做或纠错 |\n| 60 | 其他 | 执行放行或进度追问：先基于以上内容改一版 prd 给我 |\n| 61 | 纠偏 | 指出余额只是条件，不应作为主分组 |\n| 62 | 其他 | 讨论普通充赠是不是最后兜底；未直接判先前方案错误 |\n| 63 | 纠偏 | 指出穷尽表看不懂；同轮补充调用时刻列表计算方式 |",
+  "corrections": [
+    "- 第13回合：“brd 里有各种图的示例和说明，现在这个 prd 里没有了。同时要检查下是否所有场景都覆盖了”\n  归因：指出原BRD图例及说明缺失，要求核场景覆盖；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:3631。",
+    "- 第20回合：“2.1 原始场景的承接范围 感觉有点啰嗦了，是不是就是推出超市卡之后 才走本次逻辑？”\n  归因：指出承接范围啰嗦，应只说明推出超市卡后进入；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:4625。",
+    "- 第22回合：“2.1 原始场景的承接范围 感觉有点啰嗦了，是不是就是推出超市卡之后 才走本次逻辑？”\n  归因：重复指出承接范围啰嗦，原纠正仍未落地；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/3c01a436-3654-4171-8b70-fc1fa4c9b479.jsonl:4808。",
+    "- 第30回合：“感觉没有写清楚重点，你核心要给的是判断逻辑，可以是一个流程图或树状图，先判断什么再判断什么，每一步推出什么结果。第二 是判断当前这些判断的依据是否已经获取了。”\n  归因：指出重点未写清，要求判断顺序及依据取得状态；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:783。",
+    "- 第37回合：“太啰嗦了，i 其实就是一个判断规则和一组外部依赖。不要车轱辘话来回写，也不要写其他域的事儿。另外有哪些不确定，哪些外部依赖不具备的你可以问，我会去问业务。”\n  归因：指出重复啰嗦、越出本方，要求只留规则与直接依赖；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:963。",
+    "- 第38回合：“2.1 准入与分组看不懂，这个要么就是保持不变，推出超市卡进入新的规则，要么你就写清楚规则。 你咋还有余额的结果是否完整可信？这个是啥啊”\n  归因：指出准入和余额可信分支看不懂，要求维持原推卡前提；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:988。",
+    "- 第39回合：“方向对了，结构要再优化，不要把权益示意图放到最后，要融合到文档里。”\n  归因：要求图例融合到对应规则，不堆到文末；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:1043。",
+    "- 第45回合：“为啥我复制了之后，图片显示无法获取”\n  归因：反馈复制后图片无法获取；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:1609。",
+    "- 第46回合：“为啥我复制了之后，图片显示无法获取。生成一个完整图文版的 joyspace 链接放到https://joyspace.jd.com/documents/a06SNzZLllakXKc2JCEb”\n  归因：再次反馈图片无法获取，要求完整图文链接；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:1698。",
+    "- 第49回合：“卡中台购物卡触点拓展PRD编写与审 这个 prd 生成过程中（你可以查看对应的 zero 对话或任务），做了一件事儿，对逻辑改成：1、一次性查出什么。2、怎么比较。3、看是否穷尽，如果没有则标红。 这个文档也可以按照这个要求来调整。另外当前的 prd 不需要多次的流程图，一个就够了。345章 有点啰嗦，你要看一下哪些是”\n  归因：要求同轮资料、比较、单张总图及裁剪无关章节；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:2093。",
+    "- 第61回合：“我觉得有无余额是业务的口径，我们其实就是一个判断规则，这只是其中一个条件，在去掉了不做的需求之后，应该是连贯的。”\n  归因：指出余额只是条件，不应作为主分组；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:3693。",
+    "- 第63回合：“1、是否穷尽看不太懂。是不是就是一句哪可空了，没查到，就向下用另一个逻辑，直到兜底逻辑。 我说的不一定对，你总结以上内容，再改一版。 2、临时增进内部确认 a：调用时刻查红包列表，计算所有符合条件的结果为准。3、新到账同上。 改一版吧”\n  归因：指出穷尽表看不懂；同轮补充调用时刻列表计算方式；证据 /Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-037/process/01-collect/source-snapshots/d9a26aa6-e48a-4bbf-b713-b06c8b84aeb0.jsonl:3839。"
+  ],
+  "flow_rows": [
+    [
+      "原始提取",
+      "真调extract→knowledge→scope",
+      "指定RealPRD",
+      "取BRD及现状"
+    ],
+    [
+      "方案与撰写",
+      "真调solution→review→draft",
+      "要求继续至交付",
+      "独立Writer首稿"
+    ],
+    [
+      "失败恢复",
+      "API失败＋draft入口失败",
+      "多次进度/继续",
+      "恢复后本地交付"
+    ],
+    [
+      "图文与聚焦",
+      "主流程修订＋图文验证",
+      "原图、规则、少重复",
+      "V3/V4；云端V4"
+    ],
+    [
+      "范围收口",
+      "主流程修订V5",
+      "暂停两项；超市一档",
+      "只留活跃供给"
+    ],
+    [
+      "连续表达",
+      "主流程修订V6",
+      "余额只是条件",
+      "64状态表达等价"
+    ],
+    [
+      "列表与兜底",
+      "主流程修订V7",
+      "调用时刻全符合合计",
+      "10模拟例；非生产"
+    ]
+  ],
+  "flow_ascii": "需求与BRD\n  → 真调提取、知识、范围\n  → 真调方案、审核、撰写\n  → API/技能入口失败与恢复\n  → 首稿与图文补齐（用户纠偏）\n  → 主流程聚焦规则及云端V4\n  → 业务后补范围V5\n  → 连续规则V6\n  → 列表汇总、短兜底V7\n  → 本地验证（未获业务验收）",
+  "kb_rows": [
+    [
+      "未留痕",
+      "直接Read",
+      "_index/cards.json",
+      "起始段",
+      "读取失败",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/global.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "framework/PM_AGENT.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/learned-rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/reality-grounding.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirement-type-spines.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirement-analysis-spines.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirements-dimensions.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/my-cards.md",
+      "第110行起",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/my-cards.md",
+      "第362行起",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/recommendation.md",
+      "第175行起",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/_aggregate/call-chains.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/cross-module-rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/scope_boundary.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/scope_boundary.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/global.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "framework/PM_AGENT.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/scope_boundary.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/writing_rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/common_mistakes.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/README.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/system_fact_links.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/my-cards/review_checklist.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/scope_boundary.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/writing_rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/common_mistakes.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/README.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/system_fact_links.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "packs/recommendation/review_checklist.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/learned-rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirement-type-spines.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/thinking-factors.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/_aggregate/call-chains.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/_aggregate/config-and-rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/cross-module-rules.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirements-dimensions.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirement-analysis-spines.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/reality-grounding.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/recommendation.md",
+      "第175行起",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/my-cards.md",
+      "第64行起",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "framework/PM_AGENT.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/global.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "templates/feature-list-template.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/requirement-type-spines.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "templates/draft-template.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/card-platform-constitution.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/writer-step-checklist.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-quality-standard.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "domain/business-rules.md",
+      "第59行起",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "templates/deliver-template.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-writing-contract.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-writing-contract.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-writing-contract.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-writing-contract.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "core/global.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "framework/PM_AGENT.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-writing-contract.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "未留痕",
+      "直接Read",
+      "process/prd-writing-contract.md",
+      "起始段",
+      "正文已读取",
+      "用途待核",
+      "未逐项配对"
+    ],
+    [
+      "充赠档位",
+      "独立自报",
+      "judgment-cards/recommendation-recharge-tiers.md",
+      "全文",
+      "档位现状边界",
+      "供给待核",
+      "非本期已接"
+    ],
+    [
+      "场景生效",
+      "独立自报",
+      "judgment-cards/cart-group-recommend-vs-jmjy.md",
+      "全文",
+      "场景不可混证",
+      "不借版本",
+      "非订单证明"
+    ],
+    [
+      "资产余额",
+      "独立自报",
+      "core/my-cards.md",
+      "64–110",
+      "本金赠金合计",
+      "金额基础",
+      "完整待核"
+    ],
+    [
+      "推荐策略",
+      "独立自报",
+      "core/recommendation.md",
+      "35–104等",
+      "场景路由存在",
+      "策略扩展",
+      "新规则未证"
+    ],
+    [
+      "范围",
+      "独立自报",
+      "packs/recommendation/scope_boundary.md",
+      "1–25",
+      "推荐域边界",
+      "本方范围",
+      "未重查代码"
+    ],
+    [
+      "范围",
+      "独立自报",
+      "packs/my-cards/scope_boundary.md",
+      "1–25",
+      "资产域边界",
+      "本方范围",
+      "未重查代码"
+    ],
+    [
+      "跨域",
+      "独立自报",
+      "domain/cross-module-rules.md",
+      "66–96",
+      "不代交易职责",
+      "限定边界",
+      "本期未接"
+    ],
+    [
+      "异常",
+      "独立自报",
+      "domain/learned-rules.md",
+      "91–103",
+      "异常不当空零",
+      "失败语义",
+      "新接口冲突"
+    ]
+  ],
+  "recommendations": "**P0·先交规则阅读稿，不让完整底稿变成长篇正文**\n- 对应事实：第20、22、37轮重复说啰嗦，第49轮再裁章节；初稿37839字节，V7为7683字节。\n- 为什么：底稿的分析、验收、依赖和正文混在一起，读者找判断规则费劲；并非所有裁剪都是AI业务错误。\n- 怎么改：在PRD生成流程的交付模板与交付前检查步骤，先识别“择一规则”型需求。\n  正文先给入口、一张规则表或流程图、直接依赖；完整溯源和验收留process，不限制必要规则数量。\n- 怎么验：检查首份交付稿是否可直接读出查询、顺序、结果与兜底；记录形态纠偏是否复发，不编节省比例。\n- 负责人/依赖：生成流程维护方，具体责任人待确认。\n\n**P0·把分组和异常讲成人能执行的连续规则**\n- 对应事实：第30轮要判断顺序和依据，第38轮看不懂准入/可信，第61轮说余额只是条件，第63轮看不懂穷尽表。\n- 为什么：图和正文暴露了技术校验与业务分群，使读者误以为新增准入；原优先级骨架多处本来已在。\n- 怎么改：在方案设计与正文撰写技能的规则表达检查步骤，先画全局选卡不变，再写同轮取资料、连续择一。\n  正常未命中继续、最后兜底、无兜底结果无权益；异常只在必要且真实不同处说明，未定就地红字。\n- 怎么验：同已确认状态比较新旧择一结果；检查图里无新增余额可信分支，正文不保留长穷尽表代替规则。\n- 负责人/依赖：产品写作与方案流程维护方；具体责任人待确认。\n\n**P0·图例随规则，云端交付要读回并实际看图**\n- 对应事实：第13轮指出缺原图，第39轮要求原图融合，第45、46轮复制后图不可获取；云端V4不等本地V7。\n- 为什么：图例提取、正文位置和云端图片可访问性没有在同一个交付检查里闭合；保存成功不代表读者能看到。\n- 怎么改：在正文撰写与图文交付验证步骤登记原图→规则锚点；图例就在对应规则旁，总判断图只留一张。\n  JoySpace发布后读取正文与附件，并用正常阅读入口确认关键图；若只完成本地，明确版本不同，不写同步完成。\n- 怎么验：原图引用和可访问性逐项核验，关键图真实渲染；记录云端与本地版本和哈希，不靠“上传成功”通过。\n- 负责人/依赖：写作与JoySpace交付流程维护方；外部发布授权和访问权限。\n\n**P1·后补只改被回答的规则，不捎带确认未答细节**\n- 对应事实：第59轮补暂停范围和超市一档，第63轮补调用时刻列表汇总；时间端点、部分使用和异常空仍未定。\n- 为什么：聊天补充跨越范围、分工和表示方式，容易把“暂定”扩大成最终实现或把后补裁剪误算返工。\n- 怎么改：在业务确认与待确认清单更新步骤，逐条记录原句、回答了什么、没回答什么、影响哪条规则。\n  暂停项退出本期但保留历史依据；合计规则替换旧候选；不据红包列表推断本金也已完整提供。\n- 怎么验：新旧待确认逐项对账；用户没回答的精确端点/部分使用仍红，暂停项不进入本期判断及外部依赖。\n- 负责人/依赖：规则更新流程维护方；卡中台与超市业务/研发最终样例。\n\n**P1·恢复失败要有清晰停点，不让用户靠“继续”维持执行**\n- 对应事实：通用助手3次工具失败，另有draft技能入口失败；多轮继续/重试与进度查询，但单步耗时不可得。\n- 为什么：服务限流、流中断、路由可用性和业务改稿没有分账；工具层成功不代表内部工作完成。\n- 怎么改：在多阶段文档生成流程的异常恢复步骤保留当前阶段、已成功产物、错误类型与下一动作；同因失败合并留痕。\n  临时故障有限重试，稳定权限/路由失败改变执行方式并如实报告；不能未授权切模型，也不冒称完整技能跑完。\n- 怎么验：恢复时能直接定位已成功草稿和未跑审核；用户不需重复讲需求；API失败和业务纠偏分别可数。\n- 负责人/依赖：执行编排维护方；服务可用性。无法从本次数据测出可节省多少时间。\n\n**P1·用量和知识依据按真实执行记账**\n- 对应事实：1785条usage里701条是同一消息内容块重复快照；58次显式知识Read，逐项采用链路仍缺。\n- 为什么：扫描累计把重复观测当新增用量；文件提及、父任务点名和实际读入没有充分分层。\n- 怎么改：向过程评估工具的usage扫描步骤提出按会话＋message.id去重的修正需求，并保留原始与清洗两账。\n  在知识接地与子助手收尾步骤留实际文件、读取段、关键结论及所用规则；缺失就降级，不用提及次数补齐。\n- 怎么验：用本次1785→1084记录复算四类token；确保未叠加子助手重复用量；抽查“结论→实际返回→采用位置”。\n- 负责人/依赖：评估工具及知识接地维护方；本次只记录建议，未修改技能、权重或生产知识库。\n\n**P1·留存率复核全文，别把删测试表当删业务规则**\n- 对应事实：初稿261有效单元，终稿90；完整底稿到短阅读稿用途不同，部分验收单元的规则仍在。\n- 为什么：只看段落位置或词面会误删语义存活，暂停部分与活跃部分的复合单元又容易被过度判保留。\n- 怎么改：在内容留存统计汇总前逐条复核非逐字单元；样例业务条件/结果仍在可保留，复合单元实质变更写差异。\n  固定初稿分母，附件指针不自动展开，文本率和语义率分别展示；语义结果标AI初判。\n- 怎么验：逐项审查本次adoption-main-review及完整判定；两率能由计数重算；体量比不作为采纳率上限。\n- 负责人/依赖：过程评估维护方；业务人核尚未取得。\n",
+  "token": {
+    "input_tokens_fresh": 524455,
+    "input_tokens_cache_read": 100163739,
+    "input_tokens_cache_creation": 6119975,
+    "output_tokens_total": 614747,
+    "input_processing_total": 106808169
+  },
+  "time": {
+    "calendar_span_hours": 429.56,
+    "active_hours": 19.48,
+    "active_blocks": 20,
+    "active_gap_minutes": 30,
+    "message_count": 6379
+  },
+  "data_boundaries": [
+    "正文独立业务追问完整数量不可算，弹窗2次不代表两个有效口径问答。",
+    "主对话用量已去重，历史子助手用量未额外叠加，费用与精确人工工时不可得。",
+    "知识检索词与文件内定位按实际请求留痕；部分只有直接Read和段范围，采用链路未逐项配对。",
+    "返工轨迹的未匹配版本与同名歧义见rework-trace；提及不等于成功改写。",
+    "V7没有业务验收、生产样例或新一轮具名独立审核，云端仍V4。",
+    "本文不包含本次评估自身用量；无人工对照基线，实际提效幅度不可测。",
+    "已有独立现状闸自报8份知识与两套源码范围；本次未重读源码或核生产部署，全体子助手覆盖仍不完整。"
+  ],
+  "hook": {
+    "records": 1377,
+    "types": 35,
+    "blocks": 0,
+    "errors": 0,
+    "fired": {
+      "PreToolUse:Read": 226,
+      "PostToolUse:Read": 224,
+      "PreToolUse:Bash": 141,
+      "PostToolUse:Bash": 133,
+      "PostToolUse:Edit": 58,
+      "PreToolUse:Edit": 58,
+      "PostToolUse:SendMessage": 52,
+      "PreToolUse:SendMessage": 52,
+      "PostToolUse:Write": 45,
+      "PreToolUse:Write": 45,
+      "PostToolUse:TaskUpdate": 38,
+      "PreToolUse:TaskUpdate": 38,
+      "PostToolUse:TaskGet": 27,
+      "PreToolUse:TaskGet": 27,
+      "PostToolUse:Skill": 24,
+      "PreToolUse:Skill": 24,
+      "PreToolUse:Agent": 22,
+      "PostToolUse:Agent": 19,
+      "PostToolUse:ToolSearch": 19,
+      "PreToolUse:ToolSearch": 19,
+      "PostToolUse:TaskList": 15,
+      "PreToolUse:TaskList": 15,
+      "PostToolUse:TaskCreate": 7,
+      "PreToolUse:TaskCreate": 7,
+      "Stop": 7,
+      "PostToolUse:mcp__user-memory__memory_user_edits": 6,
+      "PreToolUse:mcp__user-memory__memory_user_edits": 6,
+      "SessionStart": 6,
+      "SessionStart:compact": 6,
+      "PostToolUse:AskUserQuestion": 2,
+      "PostToolUse:TaskStop": 2,
+      "PreToolUse:AskUserQuestion": 2,
+      "PreToolUse:TaskStop": 2,
+      "PreToolUse:mcp__zero-browser-use__browser_action": 2,
+      "PostToolUse:mcp__zero-browser-use__browser_action": 1
+    },
+    "memory_files": {
+      "MEMORY.md": 1
+    },
+    "memory_slugs": {
+      "prd-reviewer": 13,
+      "prd-writer": 11,
+      "product-prd-framework": 7,
+      "prd-preview-head": 5,
+      "prd-focused-writing": 4,
+      "prd-deliver-scan": 2,
+      "prd-writing-contract": 2,
+      "prd-eval": 1,
+      "prd-quality-": 1,
+      "prd-resume-": 1,
+      "prd-source-coverage": 1,
+      "prd-tech-scan": 1,
+      "product-knowledge-notifier": 1,
+      "user-data-dir": 1
+    },
+    "read_manifest_seen": 0
+  },
+  "metrics": [
+    [
+      "耗时",
+      "**活跃19.48小时（日历跨度429.56小时）**",
+      "30分钟连块估算；不是人工工时"
+    ],
+    [
+      "token 消耗",
+      "**未缓存524455／输出614747**",
+      "缓存与子助手缺口下列"
+    ],
+    [
+      "对话次数",
+      "**42**",
+      "12＋0＋30；排除22回合"
+    ],
+    [
+      "纠错次数",
+      "**12**",
+      "含表达结构纠偏，不全是业务错"
+    ],
+    [
+      "澄清次数",
+      "**0**",
+      "未见独立有效产品问答"
+    ],
+    [
+      "其他对话次数",
+      "**30**",
+      "继续、重试、补材料与讨论"
+    ],
+    [
+      "文本终版/初版采纳率",
+      "**0.38%**",
+      "261有效单元；剔除15条"
+    ],
+    [
+      "语义采纳率",
+      "**27.59%**",
+      "全文模型复核；不是准确率"
+    ]
+  ],
+  "rates": {
+    "text": "0.38%",
+    "semantic": "27.59%"
+  },
+  "archive_read_manifest": {
+    "source": "gap-review-final.md:47–116",
+    "kind": "独立任务归档自报，非本轮重新核源代码",
+    "knowledge_rows": 8,
+    "code_files_listed": 15,
+    "scanner_read_manifest_seen": 0,
+    "interpretation": "扫描器未识别不等于没有真实归档自报"
+  }
+}

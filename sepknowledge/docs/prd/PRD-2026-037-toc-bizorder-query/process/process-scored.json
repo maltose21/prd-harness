@@ -1,0 +1,102 @@
+{
+  "schema": "prd-process-analyzer/process-scored/v2",
+  "prd_id": "PRD-2026-037-toc-bizorder-query",
+  "pricing": "incremental",
+  "total_deduction": 40.0,
+  "per_kind": {
+    "structure_wrong": {
+      "count": 1,
+      "raw": 5.0,
+      "applied": 5.0,
+      "capped": false
+    },
+    "ai_expression_corrected": {
+      "count": 1,
+      "raw": 3.0,
+      "applied": 3.0,
+      "capped": false
+    },
+    "wrong_decision": {
+      "count": 3,
+      "raw": 30.0,
+      "applied": 30.0,
+      "capped": false
+    },
+    "env_failure": {
+      "count": 1,
+      "raw": 2.0,
+      "applied": 2.0,
+      "capped": false
+    }
+  },
+  "rows": [
+    {
+      "id": "J1",
+      "kind": "structure_wrong",
+      "label": "交付结构不符模板(缺章/错位)",
+      "evidence": "normalized.jsonl:265 用户「章节就不对啊」；deliver/final.md 初版章节号为 §1/§2/§4/§6 跳号",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 5.0,
+      "capped": false
+    },
+    {
+      "id": "J2",
+      "kind": "ai_expression_corrected",
+      "label": "AI 表述错被 PM 纠(绕/歧义/反向,内容不错)",
+      "evidence": "normalized.jsonl:275 用户「用户身份是什么」；final.md 初版用「用户身份」模糊词，后改「用户账号（PIN）」",
+      "per": 3.0,
+      "nth": 1,
+      "this_deduction": 3.0,
+      "applied_total": 3.0,
+      "capped": false
+    },
+    {
+      "id": "J3",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:293 用户追问「普通兑换单有业务订单id吗」才补查；gap-evidence-v1.md 初版只列 businessOrderId 3 个写入点，未穷举 9 类权益 handler 回填情况",
+      "per": 5.0,
+      "nth": 1,
+      "this_deduction": 5.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "J4",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:400 用户「你本身就只是 joyspace 打通」；发布绕去 o2/webcli 装扩展，未直接走 read-joyspace/joyspace-writer",
+      "per": 5.0,
+      "nth": 2,
+      "this_deduction": 10.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "J5",
+      "kind": "wrong_decision",
+      "label": "AI 判断错(方向/口径/定性反了)",
+      "evidence": "normalized.jsonl:400 用户「质量分析需要用 prd-process-analyzer」；AI 用手写分析代替，未调用该 skill",
+      "per": 5.0,
+      "nth": 3,
+      "this_deduction": 15.0,
+      "applied_total": 30.0,
+      "capped": false
+    },
+    {
+      "id": "J6",
+      "kind": "env_failure",
+      "label": "环境故障(会话死亡/连续报错,非 AI 可控,轻扣)",
+      "evidence": "对抗 subagent(Explore) 两次 API 中断/非重试错误失败，独立审核未完成；process/metrics.md 记录 review-failed",
+      "per": 2.0,
+      "nth": 1,
+      "this_deduction": 2.0,
+      "applied_total": 2.0,
+      "capped": false
+    }
+  ],
+  "must_ask_credits": [],
+  "mapped_items": []
+}

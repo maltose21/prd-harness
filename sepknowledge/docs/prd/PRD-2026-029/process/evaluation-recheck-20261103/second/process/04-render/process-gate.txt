@@ -1,0 +1,3 @@
+EXIT=0
+✅ 过程报告可复用: /Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-029/process/evaluation-recheck-20261103/second/process/process-report.md
+   八项指标齐全同序,无旧口径行,第一部分无分数,耗时主数是活跃时长;两率主数与 v2 账一致: 文本 92.3% · 语义 100.0%(口径 units-2026-10-24)

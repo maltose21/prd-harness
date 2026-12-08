@@ -1,0 +1,10 @@
+prd_id: PRD-2026-010
+title: 超市卡接入商详可再享
+source: https://joyspace.jd.com/pages/0be1NfIkztW0hf7U8m8G
+source_type: BRD
+brd_author: 林颖
+brd_version: V1.0 (2026-06-22)
+created: 2026-06-24
+phase: extract
+modules: [recommendation, shop-display, recharge]
+expected_online: 2026-07-21(商超版本) / 2026-07-28(黄流版本)

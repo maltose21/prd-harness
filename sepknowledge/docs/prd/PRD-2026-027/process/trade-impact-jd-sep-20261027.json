@@ -1,0 +1,290 @@
+{
+  "symbol": "JdPaasSubmitOrderServiceImpl",
+  "depth": 3,
+  "nodeCount": 47,
+  "edgeCount": 46,
+  "affected": [
+    {
+      "name": "JdPaasSubmitOrderServiceImpl",
+      "kind": "class",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 106
+    },
+    {
+      "name": "JMI_GENERAL_TRADE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 110
+    },
+    {
+      "name": "SDK_VERSION",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 111
+    },
+    {
+      "name": "LANGUAGE_CODE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 112
+    },
+    {
+      "name": "COUNTRY_CODE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 113
+    },
+    {
+      "name": "CURRENCY_CODE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 114
+    },
+    {
+      "name": "TIMEZONE_OFFSET",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 115
+    },
+    {
+      "name": "TENANT_ID",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 116
+    },
+    {
+      "name": "COUPON_HAS_BEEN_USED_ERROR_CODE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 117
+    },
+    {
+      "name": "PAAS_CREATE_ORDER_NO_STOCK",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 118
+    },
+    {
+      "name": "ORDER_TYPE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 122
+    },
+    {
+      "name": "BUSINESS_TYPE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 127
+    },
+    {
+      "name": "ORG_TYPE",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 132
+    },
+    {
+      "name": "submitOrderExportService",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 134
+    },
+    {
+      "name": "sepConfig",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 137
+    },
+    {
+      "name": "freightTypeMap",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 140
+    },
+    {
+      "name": "systemName",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 144
+    },
+    {
+      "name": "USER_AGENT_ID",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 149
+    },
+    {
+      "name": "BUID",
+      "kind": "field",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 154
+    },
+    {
+      "name": "createPaasErpOrder",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 161
+    },
+    {
+      "name": "createPaasErpOrder",
+      "kind": "method",
+      "filePath": "jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/JdPaasSubmitOrderService.java",
+      "startLine": 23
+    },
+    {
+      "name": "createErpOrder",
+      "kind": "method",
+      "filePath": "jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/createorder/ExchangeCreateOrderExtStandardHorzService.java",
+      "startLine": 161
+    },
+    {
+      "name": "createOrder",
+      "kind": "method",
+      "filePath": "jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/createorder/ExchangeCreateOrderExtStandardHorzService.java",
+      "startLine": 123
+    },
+    {
+      "name": "ExchangeCreateOrderExtStandardHorzService",
+      "kind": "class",
+      "filePath": "jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/createorder/ExchangeCreateOrderExtStandardHorzService.java",
+      "startLine": 48
+    },
+    {
+      "name": "JdPaasSubmitOrderService",
+      "kind": "interface",
+      "filePath": "jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/JdPaasSubmitOrderService.java",
+      "startLine": 12
+    },
+    {
+      "name": "com.jd.sep.paas.core.infras.service.third",
+      "kind": "namespace",
+      "filePath": "jd-sep-paas-core/jd-sep-core-infras/src/main/java/com/jd/sep/paas/core/infras/service/third/JdPaasSubmitOrderService.java",
+      "startLine": 1
+    },
+    {
+      "name": "com.jd.sep.service.third.impl",
+      "kind": "namespace",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 1
+    },
+    {
+      "name": "jdPaasSubmitOrderService",
+      "kind": "field",
+      "filePath": "jd-sep-paas-horz/jd-sep-paas-horz-service/src/main/java/com/jd/sep/paas/horz/standard/exchange/createorder/ExchangeCreateOrderExtStandardHorzService.java",
+      "startLine": 76
+    },
+    {
+      "name": "buildSubmitOrderParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 243
+    },
+    {
+      "name": "addTaxParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 312
+    },
+    {
+      "name": "addAddressParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 344
+    },
+    {
+      "name": "addTerminalParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 396
+    },
+    {
+      "name": "addShoppingListParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 427
+    },
+    {
+      "name": "addProductParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 447
+    },
+    {
+      "name": "writeCostInProductXML",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 463
+    },
+    {
+      "name": "addPriceParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 530
+    },
+    {
+      "name": "addQuantityParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 551
+    },
+    {
+      "name": "addVenderParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 570
+    },
+    {
+      "name": "addPaymentParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 594
+    },
+    {
+      "name": "addFreightParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 616
+    },
+    {
+      "name": "addFreightParamNew",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 624
+    },
+    {
+      "name": "addFreightParamOld",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 693
+    },
+    {
+      "name": "addOrderParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 726
+    },
+    {
+      "name": "addCouponParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 806
+    },
+    {
+      "name": "addAmountParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 833
+    },
+    {
+      "name": "addPromotionParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 892
+    },
+    {
+      "name": "buildIdentityInfoParam",
+      "kind": "method",
+      "filePath": "jd-sep-service/src/main/java/com/jd/sep/service/third/impl/JdPaasSubmitOrderServiceImpl.java",
+      "startLine": 921
+    }
+  ]
+}

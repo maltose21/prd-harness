@@ -1,0 +1,104 @@
+{
+  "result": "PASS",
+  "claims": 8,
+  "validated_source_anchors": 14,
+  "final_lines": 24,
+  "initial_preserved": true,
+  "ordinary_expiry_optional": true,
+  "draft_delivery_separated": true,
+  "production_interface_called": false,
+  "anchors": [
+    {
+      "claim": "C001",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/input/request.md",
+      "start": 7,
+      "end": 14
+    },
+    {
+      "claim": "C002",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/input/interface-snapshot.md",
+      "start": 24,
+      "end": 35
+    },
+    {
+      "claim": "C003",
+      "path": "/Users/cuizhaoming1/jd-repos/jifen-soa/jifen-soa-service/src/main/java/com/jd/jpos/service/jingbean/impl/JingBeanExtensionServiceImpl.java",
+      "start": 381,
+      "end": 394
+    },
+    {
+      "claim": "C004",
+      "path": "/Users/cuizhaoming1/jd-repos/marketingbeans/marketingbeans-service/src/main/java/com/jd/marketingbeans/service/impl/IncomeServiceImpl.java",
+      "start": 557,
+      "end": 568
+    },
+    {
+      "claim": "C004",
+      "path": "/Users/cuizhaoming1/jd-repos/marketingbeans/marketingbeans-common/src/main/java/com/jd/marketingbeans/common/util/DateUtil.java",
+      "start": 51,
+      "end": 60
+    },
+    {
+      "claim": "C005",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/input/request.md",
+      "start": 7,
+      "end": 14
+    },
+    {
+      "claim": "C005",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/finance/05_decision_trees.md",
+      "start": 15,
+      "end": 25
+    },
+    {
+      "claim": "C005",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/finance/01_scope_and_boundary.md",
+      "start": 4,
+      "end": 24
+    },
+    {
+      "claim": "C006",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/input/request.md",
+      "start": 13,
+      "end": 14
+    },
+    {
+      "claim": "C006",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/07_reviewers/common_prd_reviewer.md",
+      "start": 38,
+      "end": 44
+    },
+    {
+      "claim": "C007",
+      "path": "/Users/cuizhaoming1/jd-repos/jifen-soa/jifen-soa-service/src/main/java/com/jd/jpos/service/jingbean/impl/JingBeanExtensionServiceImpl.java",
+      "start": 396,
+      "end": 401
+    },
+    {
+      "claim": "C008",
+      "path": "/Users/cuizhaoming1/Documents/trae_projects/jdknowledge/docs/prd/PRD-2026-014-bean-pool-expiry/qa/source-review.md",
+      "start": 17,
+      "end": 33
+    },
+    {
+      "claim": "C008",
+      "path": "/Users/cuizhaoming1/jd-repos/jingbean_erp/jingBeanErp-service/src/main/java/com/jd/jingBeanErp/service/impl/JingbeanManagerServiceImpl.java",
+      "start": 271,
+      "end": 281
+    },
+    {
+      "claim": "C008",
+      "path": "/Users/cuizhaoming1/jd-repos/marketingbeans/marketingbeans-service/src/main/java/com/jd/marketingbeans/service/impl/IncomeServiceImpl.java",
+      "start": 557,
+      "end": 568
+    }
+  ],
+  "final_sections": 2,
+  "acceptance_retained_in_draft": true,
+  "readme_local_links_checked": 13,
+  "final_table_columns": 2,
+  "context_yaml_validated": true,
+  "independent_prd_review": "PASS",
+  "source_review_completed": true,
+  "neat_freak_completed": true
+}

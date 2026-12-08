@@ -1,0 +1,38 @@
+{
+  "schema": "prd-process-analyzer/joyspace-upload/v1",
+  "run_id": "e4ee3cb5be384b229dabb9dfb9aa1396",
+  "status": "success",
+  "phase": "verified",
+  "report_date": "2026-11-27",
+  "started_at": "2026-11-27T15:47:33.921136+08:00",
+  "erp": "cuizhaoming1",
+  "creator_id": "5ny7e8ExKWrGpJhEIlft",
+  "title": "PRD-2026-039 POP 发豆验资接口（C 端）过程复盘",
+  "markdown": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/process-report.md",
+  "html": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-039-pop-bean-validate-income/process/process-report.html",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "md_sha256": "6e40de80885570b6b9fcd763ac8d63464bf672ab7b4f9b42e78b15598c3af0ef",
+  "html_sha256": "4123e19536f3ae4eb3258b48d3789930331e8f28317c385a6ac6710b3f2e0006",
+  "updated_at": "2026-11-27T17:16:56.452703+08:00",
+  "folder": {
+    "id": "swyOuHKQB53rIt11LhWp",
+    "name": "2026.11.23-2026.11.29"
+  },
+  "ignored_folder_names": [],
+  "attachment": {
+    "fileId": "7I64JhrIaTWKSTVYb5g3",
+    "fileName": "process-report.html",
+    "size": 21561,
+    "mimeType": "text/html"
+  },
+  "scratch_title": "PRD Markdown 转换 e4ee3cb5be384b229dabb9dfb9aa1396",
+  "scratch_id": "HyQg2neQ2XtSDbiajR26",
+  "body_sha256": "b2ea169207d2fc81d4f5f8a8ff0a8d8038c64460c16071c5eaca14090546a0fc",
+  "page_id": "tfCEXz4jKwHtHvsxcZrV",
+  "legacy_body_sha256": "752248c8fbf750e3c84161f217f5f4daaca1cc1555cf2785a865e8923a2a33e0",
+  "body_digest_policy": "report-title-v2",
+  "url": "https://joyspace.jd.com/pages/tfCEXz4jKwHtHvsxcZrV"
+}

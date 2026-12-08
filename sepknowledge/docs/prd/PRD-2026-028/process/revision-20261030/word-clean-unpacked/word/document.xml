@@ -1,0 +1,4113 @@
+<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" mc:Ignorable="w14 w15 wp14">
+  <w:body>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Title"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">PRD-2026-028｜通用下单异常后的提单结果确认</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2CE08E74" w14:textId="410CE0E2"><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">版本：v1.</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">2</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">｜日期：2026-1</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">1-</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">0</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">2</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">｜状态：待评审</w:t></w:r></w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">1. 背景与目标</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="40C1AAE5" w14:textId="2DE768A1"><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">通用下单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">返回</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">异常时，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">京东订单可能已经创建。</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">积分商城</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不能据此</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">判</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">败退分</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">也不能一直不处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="13E449F2" w14:textId="790CFFF1"><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">本期</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">持续</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">接</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">收</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">下单成功消息，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">并与现</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">有查单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">共同确认结果；同时修正误判失败的处理。覆盖积分商城所有实际调用</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">通用下单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">的兑换请求，包括</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">老</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">系统</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">（jd-sep）</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">和</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">新</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">系统</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">（fin-point-mall），</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">沿用现有分流。本期</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">接最终失败</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2. 功能需求</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.1 接入时机与订单关联</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4998E102" w14:textId="20A7AA25"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">成功消息接收与</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">本期</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">结果确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">改造一</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">起</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">上线，持续接收</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，不在</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">异常</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">发生</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">后临时订阅</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。正常</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同步成功</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">等待消息。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3E33D7D5" w14:textId="262B64D7"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">提</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">前</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">保存</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">本次请求</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">标识与兑换单的对应关系</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，优先复用已有标识和记录。</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">先</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">于</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同步</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">返回，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">也必</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">须能</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">正确关联</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    
+    <w:p/>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:type="dxa" w:w="9706"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:color="auto" w:sz="4"/>
+          <w:left w:val="single" w:color="auto" w:sz="4"/>
+          <w:bottom w:val="single" w:color="auto" w:sz="4"/>
+          <w:right w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideH w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideV w:val="single" w:color="auto" w:sz="4"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:type="dxa" w:w="100"/>
+          <w:left w:type="dxa" w:w="130"/>
+          <w:bottom w:type="dxa" w:w="100"/>
+          <w:right w:type="dxa" w:w="130"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="3200"/>
+        <w:gridCol w:w="6506"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">业务信息</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">用途</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="7CF79A8A" w14:textId="5BC28714"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">提单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">请求</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">标识</w:t></w:r></w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3E037931" w14:textId="64940209"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">唯一定位</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">本次兑换请求，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">不能按用户或商品串</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">单</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">用户标识（pin）</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="308BB4AB" w14:textId="2ABD4EAD"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">核对</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">归属，不能单独</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">定位兑换单</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">下单来源</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4CB76955" w14:textId="2231480F"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">确认</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">属于积分商城</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，并交由对应的新老系统处理</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">京东订单号</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2CDDDB79" w14:textId="383C98CC"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">补齐已</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">创建</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">订单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">的</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">信息</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">；不完整时查单补齐</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:pPr>
+        <w:spacing w:after="80"/>
+      </w:pPr>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4F4D9CC5" w14:textId="28B2C7EB"><w:pPr><w:rPr/></w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">以上是处理所需信息，不代表成功消息已有这些字段；消息与本方记录如何关联，须按真实消息约定落实。明确非本方消息不处理；疑似本方但暂未关联、信息不足或订单号冲突的，保留证据、重试并告警，不误更新或静默丢弃。</w:t></w:r></w:p><w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.2 通下异常后的等待与查单</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="36E20A55" w14:textId="082169BB"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">只保护已尝试提单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">但成单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">结果</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">明的请求。 提单前校验失败、请求明</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">确</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">未发出，仍按原有失败规则处理；已确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">成单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">后</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">的</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">本方处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">失败</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，按2.3接续</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3CEECC19" w14:textId="315DF355"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">超时、通信异常、无</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">有</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">效返回均进入“提单待确认”。保留原有“</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">兑换</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">中”或“待支付”</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">状态</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，以待确认标识区分</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，不新增兑换状态值</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3E713145" w14:textId="1DCF744A"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">待确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">重复提单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">扣减</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">；未</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">收到消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">查</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">无</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订单号</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、查询失败、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">重试</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">用尽</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，均不能作为</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">退</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">积分、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">归还</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">库存</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">限购次数</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">的依据</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">只有明确未受理或已最终失败，才按原有补偿规则归还实际已扣资源。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="0E5DB4DE" w14:textId="0F907774"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">异常发生后即开始查单，不先等消息。新老系统的“兑换中”和“待支付”都要覆盖，修正现有查无单或重试用尽后直接补偿的分支。沿用现</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">有查单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">间隔和次数；自动重试用尽仍未知，立即告警转人工，保留待确认并继续接收后续</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="6306126A" w14:textId="3A2D0E7E"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">任务中断或漏跑</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">按未完成订单接续；每笔单独处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理前重读当前结果，已确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不重复处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2D094805" w14:textId="6535A09B"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      <w:rPr/></w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">现金支付期限不因待确认而延长。支付到期、取消通知和资源归还仍须核对实际订单结果，不能把本地到期当作京东订单已取消的证明。</w:t></w:r></w:p><w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.3 收到成功消息后的处置</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="45EA70A9" w14:textId="13D8FED1"><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">京东订单已创建，不等于现金</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">已</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">支付</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，也不等于</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">兑换、发货或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">履约</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">已完成</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同步成功、成功消息和查单确认采用同一规则。</w:t></w:r></w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:type="dxa" w:w="9706"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:color="auto" w:sz="4"/>
+          <w:left w:val="single" w:color="auto" w:sz="4"/>
+          <w:bottom w:val="single" w:color="auto" w:sz="4"/>
+          <w:right w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideH w:val="single" w:color="auto" w:sz="4"/>
+          <w:insideV w:val="single" w:color="auto" w:sz="4"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:type="dxa" w:w="100"/>
+          <w:left w:type="dxa" w:w="130"/>
+          <w:bottom w:type="dxa" w:w="100"/>
+          <w:right w:type="dxa" w:w="130"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="3200"/>
+        <w:gridCol w:w="6506"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">本地兑换单情况</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+            <w:shd w:fill="EEF2F7" w:val="clear"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              <w:t xml:space="preserve">处理结果</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="03155910" w14:textId="5D6530C3"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">尚未</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">确认</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">成单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">无现金待支付</w:t></w:r></w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="2F62A96E" w14:textId="604EBA1B"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">补</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">齐</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">订单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">信息，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">确认</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">提单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">成功</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，接续该单正常提单后的</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">处理；</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">不凭创建消息提前置为兑换</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">完成</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">或已发货</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3923591C" w14:textId="232A4961"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">尚未</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">确认</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">成单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">现金尚未支付</w:t></w:r></w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="1E231B79" w14:textId="5FCCE08A"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">补</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">齐</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">订单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">及支付所需信息</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">按原有</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">待支付</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">规则</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">处理；不能直接置为兑换成功</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="7B4A6C65" w14:textId="0C6A8B36"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">已确认成单，处于</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">兑换中、</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">待支付、兑换成功或已发货</w:t></w:r></w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="35CCB863" w14:textId="174A8563"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">不回退状态；仅接续尚未完成的本方处理，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">重复消息不</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">重复</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">生</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">效</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="770130A3" w14:textId="0C8F01C4"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">已失败、已回滚、取消中</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">、</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">已取消</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，或存在其他状态冲突</w:t></w:r></w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="320A12B4" w14:textId="2A2A669C"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">先</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">核对京东订单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">、支付和资源记录。</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">实际已取消的</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">按原有取消规则接续；订单</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">仍有效</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">、</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">已履约</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">或结果不清</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">的</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">立即告警</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">转</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">人工</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，不</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">自动</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">翻成成功、</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">二次扣分或重建订单</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:trPr>
+          <w:cantSplit/>
+          <w:tblHeader w:val="off"/>
+        </w:trPr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="3200"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4ABDFDE2" w14:textId="416D4D65"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">明</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">确</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">不属于本方</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">或</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">无法可靠关联</w:t></w:r></w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:type="dxa" w:w="6506"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:left w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:bottom w:val="single" w:color="D1D8E2" w:sz="4"/>
+              <w:right w:val="single" w:color="D1D8E2" w:sz="4"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="14D6CB0C" w14:textId="5C3306DE"><w:pPr>
+              <w:spacing w:after="0" w:line="265"/>
+            </w:pPr><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">非本方</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">不更新</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">；</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">其余按2.1</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">保留</w:t></w:r><w:r w:rsidR="575CC570">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+                <w:b w:val="false"/>
+                <w:bCs w:val="false"/>
+                <w:sz w:val="19"/>
+                <w:szCs w:val="19"/>
+              </w:rPr>
+              
+            <w:t xml:space="preserve">证据并处理</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p>
+      <w:pPr>
+        <w:spacing w:after="80"/>
+      </w:pPr>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="4BA3E61F" w14:textId="264F3F14"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同一</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">请求的成功确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">与失败补偿不能同时</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">生效</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。成功证据先到</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">后到异常不得</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">覆盖</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">；</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">重复</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或并发的</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同步返回、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">查单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、补偿均按当前结果处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="090F5BE3" w14:textId="22B3C0B6"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">成</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单确认后</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">接</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">续</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">尚未完成的订</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、支付、日志、限购和物流记录处理，已完成步骤不重做。补记</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">失败</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">保留重试，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">能仅因“</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">已</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">有订单号”就停止，也不能</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">重新</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">提</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或退分</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="71075C22" w14:textId="22DFF7D1"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">支付、取消、出库、完成通知先到时，先核实实际结果，再补齐成单信息并按原有规则推进；不为了等待创建</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">阻塞正常后续</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">也</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">把现金未支付误判为兑换</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">成</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">功</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading2"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">2.4 用户与人工处置</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="51338239" w14:textId="7D58F0E8"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">复用现有兑换记录</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">与</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">详情</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，不增加页面或入口。未确认时保持</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理中的</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">体验</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">报告</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">确定</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">失败</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、已退</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">积分</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">已</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">完</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">成</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="78A6327B" w14:textId="63E3106D"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">告警附兑换单号、请求标识、已知京东订单号、当前状态及已扣/已退记录。运营或客服</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">核对</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订单、支付、履约</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">与</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">积分</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">证据</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">研发承接错态修复和</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">重试；处置</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">结果</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">必须回记。</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">现金退款、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">京东订单取消和物流问题由相应业务方承接，本期不新增自动二次扣分或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">取消京东订单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">能力。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="66EE30FC" w14:textId="54B411C0"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">历史</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">能可靠关联的，采用同一规则；不能关联的逐单核对，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不批量</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">翻状态</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、重提或重扣。不改伊藤等独立兑换</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">及</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">库存</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">3. 验收标准</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="1E46D200" w14:textId="7974FA0C"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同一用户</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">两笔</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同商品兑换，消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">早到、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">乱序</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或重复</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">到达，仍</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">按</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">各自</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">请求</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">关联</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">；信息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">足</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订单号冲突不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">串单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、不丢失</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="35F8ECC3" w14:textId="24E15381"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">提</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">前明确失败仍正常补偿；提单后超时、非超时通信异常</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、查</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">无</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、查询失败及重试用尽均不误退资源。两类等待状态均查单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">重试用尽能进入人工</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">中断后可接续</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="33A51382" w14:textId="08CF6DFC"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">分别验证零现金</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">和</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">现金</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">未</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">支付</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单：</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">只确认实际成单并接续正常处理，不提</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">前</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">完成兑换、支付或发货；同步</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">成功</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">仍无需等</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">待</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="306AE695" w14:textId="222DEC31"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">与</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">同步</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、查单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、补偿并发，以及成单后补记失败再重试，均不重复提单、扣退资源或遗漏剩余处理；后到异常不覆盖已确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">结果</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="668FC029" w14:textId="5D5AC10C"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="3"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">验证已回滚后</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">迟</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">到成功</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">支付到期与</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">取消</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">交错、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">出库或完成通知先</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">到</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">：按实际证据</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">冲突可告警、核对并回记</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，不静默</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">忽略</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">强</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">行</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">回退状态</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p>
+      <w:pPr>
+        <w:pStyle w:val="Heading1"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        <w:t xml:space="preserve">4. 联调与上线事项</w:t>
+      </w:r>
+    </w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3C828AEE" w14:textId="48123627"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">消息提供方</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">落实真实</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">发送时机、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">请求标识</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">对应关系、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">来源与完整</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订单号</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">的取得方式，以及</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">授权、可信性校验、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">延迟、重复投递和补发</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">约定；不套用尚未上线的失败消息字段</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="54B49BCB" w14:textId="26D424DE"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">产研</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">核对哪些返回或</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">查</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">询</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">结果</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">确实</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">证明最终失败</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">，并验证新老系统的同步、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">查</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、补偿</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">及</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">订单</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">通知都</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">遵守本</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">期规则；未核实</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">的</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">失败结果按</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">待确认</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">处理</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:p w:rsidR="575CC570" w:rsidRDefault="575CC570" w:rsidP="575CC570" w14:paraId="3324D205" w14:textId="1EA6E0BE"><w:pPr>
+        <w:pStyle w:val="ListParagraph"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="2"/>
+        </w:numPr>
+      </w:pPr><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">上线前</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">验证消息消费和查单不会挤占现有处理能力，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">落实异常告警</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">接</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">收</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">人、</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">现有</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">核对入口</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">、修复权限与</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">结果回记方式，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">演练一笔冲突单完整处置。上述依赖未落实，</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">不</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">启用本期改造</w:t></w:r><w:r w:rsidR="575CC570">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="PingFang SC" w:hAnsi="Arial"/>
+          <w:b w:val="false"/>
+          <w:bCs w:val="false"/>
+        </w:rPr>
+        
+      <w:t xml:space="preserve">。</w:t></w:r></w:p>
+    <w:sectPr>
+      <w:footerReference w:type="default" r:id="rId6"/>
+      <w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>
+      <w:pgMar w:top="1100" w:right="1100" w:bottom="1100" w:left="1100" w:header="708" w:footer="708" w:gutter="0"/>
+      <w:pgNumType/>
+      <w:docGrid w:linePitch="360"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

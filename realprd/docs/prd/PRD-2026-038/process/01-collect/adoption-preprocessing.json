@@ -1,0 +1,7 @@
+{
+  "source": "versions/initial-full-prd.md",
+  "projection": "versions/initial-full-prd-content.md",
+  "removed_source_annotations": 20,
+  "rule": "只移除完整[from:…]引用，不删任何正文、规则、待确认内容或推理块",
+  "reason": "Source tags were split at semicolons into non-business fragments; strip 20 complete source tags before the unchanged v2 unit splitter, preserving every business sentence."
+}

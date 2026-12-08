@@ -1,0 +1,310 @@
+[
+  {
+    "version": "before",
+    "status": "finished",
+    "suites": 39,
+    "passed_suites": 34,
+    "failed_suites": 5,
+    "failed_assertions": 18,
+    "failures": [
+      {
+        "suite": "Wave 1: Script syntax",
+        "assertion": "test scripts avoid raw backtick command substitution"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "project rules scope PRD knowledge to launched finals"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "plain-text slash command references resolve"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no macOS metadata files"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no local cache/log/temp artifacts"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace avoids unprofessional session aliases"
+      },
+      {
+        "suite": "Wave 1: Command skill wiring",
+        "assertion": "all active skills/* references resolve"
+      },
+      {
+        "suite": "Wave 1: Command skill wiring",
+        "assertion": "active skills do not allow Bash"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local home paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local project paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer git identity"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "each workflow derives paths from process.cwd"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "embedded-KB workflows declare frozen snapshot boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "agentic workflows declare read-only advisory boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow prompts forbid direct knowledge writes"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow findings route through owning commands"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "LangGraph migration plan reflects current phase-0 baseline"
+      },
+      {
+        "suite": "Wave 4: Card schema & index",
+        "assertion": "validator passes valid card"
+      }
+    ],
+    "log": "receipts/regression-before.txt"
+  },
+  {
+    "version": "after-1",
+    "status": "finished",
+    "suites": 39,
+    "passed_suites": 36,
+    "failed_suites": 3,
+    "failed_assertions": 15,
+    "failures": [
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "active docs avoid user-facing raw hook event names"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no macOS metadata files"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no local cache/log/temp artifacts"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace avoids unprofessional session aliases"
+      },
+      {
+        "suite": "Wave 1: Hooks integration",
+        "assertion": "Stop agent treats asset-risk warnings as semantic blockers"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local home paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local project paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer git identity"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "each workflow derives paths from process.cwd"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "embedded-KB workflows declare frozen snapshot boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "agentic workflows declare read-only advisory boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow prompts forbid direct knowledge writes"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow findings route through owning commands"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "LangGraph migration plan reflects current phase-0 baseline"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "historical plans do not expose active worker directives"
+      }
+    ],
+    "log": "receipts/regression-after-1.txt"
+  },
+  {
+    "version": "after-2",
+    "status": "finished",
+    "suites": 40,
+    "passed_suites": 35,
+    "failed_suites": 5,
+    "failed_assertions": 17,
+    "failures": [
+      {
+        "suite": "Wave 1: Script syntax",
+        "assertion": "test entry scripts are executable"
+      },
+      {
+        "suite": "Wave 1: Script syntax",
+        "assertion": "test scripts avoid raw backtick command substitution"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no macOS metadata files"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no local cache/log/temp artifacts"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace avoids unprofessional session aliases"
+      },
+      {
+        "suite": "Wave 1: PRD template consistency",
+        "assertion": "deliver pipeline mirrors analysis stripping"
+      },
+      {
+        "suite": "Wave 1: PRD template consistency",
+        "assertion": "quality standard uses current source coverage scope"
+      },
+      {
+        "suite": "Wave 1: Command skill wiring",
+        "assertion": "draft pipeline requires §3-§5 source coverage"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local home paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local project paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer git identity"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "each workflow derives paths from process.cwd"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "embedded-KB workflows declare frozen snapshot boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "agentic workflows declare read-only advisory boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow prompts forbid direct knowledge writes"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow findings route through owning commands"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "LangGraph migration plan reflects current phase-0 baseline"
+      }
+    ],
+    "log": "receipts/regression-after-2.txt"
+  },
+  {
+    "version": "after-3",
+    "status": "finished",
+    "suites": 40,
+    "passed_suites": 35,
+    "failed_suites": 5,
+    "failed_assertions": 16,
+    "failures": [
+      {
+        "suite": "Wave 1: Script syntax",
+        "assertion": "test scripts avoid raw backtick command substitution"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no macOS metadata files"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace contains no local cache/log/temp artifacts"
+      },
+      {
+        "suite": "Wave 1: Plugin assets",
+        "assertion": "workspace avoids unprofessional session aliases"
+      },
+      {
+        "suite": "Wave 1: PRD template consistency",
+        "assertion": "deliver pipeline mirrors analysis stripping"
+      },
+      {
+        "suite": "Wave 1: PRD template consistency",
+        "assertion": "quality standard uses current source coverage scope"
+      },
+      {
+        "suite": "Wave 1: Command skill wiring",
+        "assertion": "draft pipeline requires §3-§5 source coverage"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local home paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer-local project paths"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "repo files do not expose developer git identity"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "each workflow derives paths from process.cwd"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "embedded-KB workflows declare frozen snapshot boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "agentic workflows declare read-only advisory boundary"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow prompts forbid direct knowledge writes"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "workflow findings route through owning commands"
+      },
+      {
+        "suite": "Wave 1: Workflow portability",
+        "assertion": "LangGraph migration plan reflects current phase-0 baseline"
+      }
+    ],
+    "log": "receipts/regression-after-3.txt"
+  }
+]
