@@ -1,0 +1,52 @@
+jdknowledge/hooks/kb_v2.py
+  h_31c54a45c69b64 211-213,426-441,454,458-463,465,468,470,480-481,486-487,531,534-538,617,627,634,776-778
+jdknowledge/hooks/prd_flow.py
+  h_31c54a45c69b64 16,564-580,597,599,896,898-899,922-923,930-931,933-935,956-957,963,984,993-994,998,1003,1008-1009,1011,1014,1275-1285,1299,1301,1313-1339,1418-1419,1434-1439,1452,1462,1464-1476
+jdknowledge/hooks/test_kb_v2.py
+  h_31c54a45c69b64 1-94
+jdknowledge/hooks/test_prd_flow.py
+  h_31c54a45c69b64 4,435-449,744-780
+jdknowledge/tests/run-prd.sh
+  h_31c54a45c69b64 4
+realprd/docs/eval/real-history-benchmark-v1/README.md
+  h_31c54a45c69b64 15-24
+realprd/docs/eval/real-history-benchmark-v1/performance-result.json
+  h_31c54a45c69b64 1-30
+realprd/docs/eval/real-history-benchmark-v1/retrieval-ab-result.json
+  h_31c54a45c69b64 1-351
+realprd/docs/eval/real-history-benchmark-v1/retrieval-cases.json
+  h_31c54a45c69b64 1-75
+realprd/docs/eval/real-history-benchmark-v1/retrieval_ab.py
+  h_31c54a45c69b64 1-135
+realprd/hooks/kb_v2.py
+  h_31c54a45c69b64 211-213,426-441,454,458-463,465,468,470,480-481,486-487,531,534-538,617,627,634,776-778
+realprd/hooks/prd_flow.py
+  h_31c54a45c69b64 16,542-558,575,577,874,876-877,900-901,908-909,911-913,934-935,941,962,971-972,976,981,986-987,989,992,1253-1263,1277,1279,1291-1317,1396-1397,1412-1417,1430,1440,1442-1454
+realprd/hooks/test_kb_v2.py
+  h_31c54a45c69b64 1-94
+realprd/hooks/test_prd_flow.py
+  h_31c54a45c69b64 4,435-449,744-780
+realprd/tests/run-prd.sh
+  h_31c54a45c69b64 4
+sepknowledge/common/hooks/kb_v2.py
+  h_31c54a45c69b64 211-213,426-441,454,458-463,465,468,470,480-481,486-487,531,534-538,617,627,634,776-778
+sepknowledge/common/hooks/prd_flow.py
+  h_31c54a45c69b64 16,543-559,576,578,875,877-878,901-902,909-910,912-914,935-936,942,963,972-973,977,982,987-988,990,993,1254-1264,1278,1280,1292-1318,1397-1398,1413-1418,1431,1441,1443-1455
+sepknowledge/common/hooks/test_kb_v2.py
+  h_31c54a45c69b64 1-94
+sepknowledge/common/hooks/test_prd_flow.py
+  h_31c54a45c69b64 4,435-449,744-780
+sepknowledge/tests/run-prd.sh
+  h_31c54a45c69b64 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "658b3e9311b0f4bb322d0913b9c510b46e7f843c",
+  "prompts": {},
+  "humans": {
+    "h_31c54a45c69b64": {
+      "author": "maltose21 <maltose21@users.noreply.github.com>"
+    }
+  }
+}
