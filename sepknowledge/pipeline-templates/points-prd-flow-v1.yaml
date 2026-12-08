@@ -1,0 +1,31 @@
+name: points-prd-flow-v1
+description: 积分商城产品级 PRD 流程（思维链：澄清→判定→方案→PRD→原型→交付；PRD 截断在交付版，design 仅到方案草案，不生成代码）
+entry: /extract
+nodes:
+  - {id: extract, contract: node-contracts/scenario/extract.yaml, manualConfirmation: true}   # ①澄清+②判定闸门(Step4.5)
+  - {id: design,  contract: node-contracts/scenario/design.yaml,  dependsOn: [extract], optional: true, manualConfirmation: true}  # ③方案(按需:仅"要改底层"的需求点走)
+  - {id: draft,   contract: node-contracts/scenario/draft.yaml,   dependsOn: [extract], manualConfirmation: true}   # ④写PRD(读design产出翻译成产品语言)
+  - {id: prototype, contract: node-contracts/scenario/prototype.yaml, dependsOn: [draft], optional: true, manualConfirmation: true}  # ④.5 原型(真实渲染出图,为 deliver §3A 供真图;纯后端需求可显式豁免)
+  - {id: deliver, contract: node-contracts/scenario/deliver.yaml, dependsOn: [draft], manualConfirmation: true}   # ⑤交付(§3A 强依赖 prototype 真图;hook 校验 final.md 引 docs/prototypes/*.png)
+program:                                  # 知识运营（非线性，按需触发）
+  - {id: harvest,      contract: node-contracts/program/harvest.yaml, after: deliver}
+  - {id: distill,      contract: node-contracts/program/distill.yaml}
+  - {id: intake,       contract: node-contracts/program/intake.yaml}
+  - {id: learn,        contract: node-contracts/program/learn.yaml}
+  - {id: ground-check, contract: node-contracts/program/ground-check.yaml}
+  - {id: sync-core,    contract: node-contracts/program/sync-core.yaml}
+  - {id: ask,          contract: node-contracts/program/ask.yaml}
+rules:
+  defaultModuleSet: []  # 根据实际命中／用户声明定向加载；保留小型全局必读规则
+  runtime: common/skills/sep-prd-metrics/scripts/flow.py
+  routeRecord: process/route.json  # profile/modules/design_required/prototype_required及跳过理由
+  scopeBoundary: domains/finance/knowledge/product-scope.md   # 「不做什么」越界过滤真相源
+  # 截断点修订（2026-07）：原设计截断在 deliver、完全不碰技术。现补 design 节点=技术方案草案，
+  # 供产研评审起点（不替代评审、不生成代码）。截断从"deliver"后移到"design 草案"——
+  # app-trd 部分能力(方案草案)纳入，但 codegen/test 仍是有意非目标，不实现。
+  truncatedAt: design-draft   # 产品PRD截断在deliver + 技术方案草案(design)供产研评审
+  designGate: 仅 extract Step4.5 判"要改底层"的需求点走 design；判复用/配置的直接 draft（防过度设计）
+  prototypeGate: 仅本方新增UI走prototype；命中必须实际完成后再deliver，未命中记录跳过理由，不造§3A豁免章节。真图与同名HTML仍由现有Check9和独立完整性审查核验。
+  conditionalDependencies: draft前按route核design是否必须完成；deliver前按route核prototype是否必须完成。optional不等于需要时可跳过。
+  reviewGate: 独立有效报告匹配当前稿且必审维度完成才标通过；3次内失败恢复，超限留未审和降级。用户接受不等于产研通过。
+  architectures: [jd-sep, fin-point-mall]   # 两仓均有 codegraph 索引，design 可查证

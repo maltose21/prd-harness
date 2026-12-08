@@ -1,0 +1,6 @@
+name: applications/point-pay
+version: 0.3.0
+description: 积分与支付模块单模块业务事实（积分扣减/回滚、多渠道 HTTP/JSF 对接、纯积分/混合支付流程、支付链接生成）。积分渠道管理与台账在 jd-sep，积分消费与支付链接在 fin-point-mall。
+system: [jd-sep, fin-point-mall]   # both：jd-sep 渠道管理/台账 + fin-point-mall 积分消费/支付链接
+contains:
+  knowledge: [responsibilities.md, business-rules.md, common-risks.md]

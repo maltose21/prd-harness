@@ -1,0 +1,13 @@
+# 10 系统事实链接
+
+| 能力 | 主仓 | 辅仓 | system_facts 路径 | 状态 |
+|---|---|---|---|---|
+| 京豆基础账户与通用发扣退查服务 | `jifen-soa` | `marketingbeans`、`jingbean-core`、`bean-deduction-rule`、`points-expire` | `applications/jifen-soa/system_facts/responsibilities.md`；`applications/jifen-soa/system_facts/business-rules.md`；`applications/jifen-soa/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| 营销豆消费回滚与过期处理 | `marketingbeans` | `jifen-soa`、`jingbean-core`、`points-expire` | `applications/marketingbeans/system_facts/responsibilities.md`；`applications/marketingbeans/system_facts/business-rules.md`；`applications/marketingbeans/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| 京豆核心账本余额与抵扣计算 | `jingbean-core` | `jifen-soa`、`bean-deduction-rule`、`marketingbeans` | `applications/jingbean-core/system_facts/responsibilities.md`；`applications/jingbean-core/system_facts/business-rules.md`；`applications/jingbean-core/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| POP 商家京豆发放消费与计划任务 | `pop-bean` | `pop-bean-man`、`jifen-soa` | `applications/pop-bean/system_facts/responsibilities.md`；`applications/pop-bean/system_facts/business-rules.md`；`applications/pop-bean/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| POP 商家京豆管理后台与接口授权 | `pop-bean-man` | `pop-bean` | `applications/pop-bean-man/system_facts/responsibilities.md`；`applications/pop-bean-man/system_facts/business-rules.md`；`applications/pop-bean-man/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| 京豆抵扣规则配置与试算 | `bean-deduction-rule` | `jingbean-core`、`jifen-soa` | `applications/bean-deduction-rule/system_facts/responsibilities.md`；`applications/bean-deduction-rule/system_facts/business-rules.md`；`applications/bean-deduction-rule/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| 京豆变更消费与缓存/回滚同步 | `jingbean-binlake` | `marketingbeans`、`jingbean-core` | `applications/jingbean-binlake/system_facts/responsibilities.md`；`applications/jingbean-binlake/system_facts/business-rules.md`；`applications/jingbean-binlake/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| 京豆运营后台活动/规则/过期配置 | `newadmin.jpos` | `jifen-soa`、`jingbean_erp` | `applications/newadmin.jpos/system_facts/responsibilities.md`；`applications/newadmin.jpos/system_facts/business-rules.md`；`applications/newadmin.jpos/system_facts/capabilities.md` | P2 已重提，能力映射见 `capability-map/p2-capability-inbox.yaml` |
+| plus 回滚流水相关资产能力 | `asset`、`asset-shop` | `jifen-soa` | `docs/PROGRESS.md` | 源码未到，保持 BLOCKED，不沉淀业务规则正文 |

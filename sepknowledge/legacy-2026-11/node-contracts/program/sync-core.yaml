@@ -1,0 +1,30 @@
+# 节点契约：sync-core（代码来源知识同步，知识运营/非线性）— 仅描述接线与验收
+node: sync-core
+kind: program
+inputs:
+  - 本地已 clone 仓库源码（~/jd-repos/<repo>，release 双基线）
+  - 仓库名或模块名（$ARGUMENTS）或留空全量核心 4 仓
+sourceRules:
+  - 禁止使用冻结 .repos/<repo> 副本；release 双基线和 codegraph 取证统一在 ~/jd-repos/<repo> 执行
+  - release-only 文件必须用 git -C ~/jd-repos/<repo> show origin/release:<path> 读取，避免只读 master 漏功能
+primarySkill: {pack: domains/finance, name: sep-knowledge-distill}   # 复用蒸馏流程，约束为「代码事实only」
+additionalSkills:
+  - {pack: common, name: sep-distill-extractor}    # 只提取代码事实（枚举/状态机/策略路由/数据模型/调用链）（skill，纯干活）
+outputs:                                       # 写入前统一确认；纯代码事实不需 PM 裁业务语义
+  - domains/finance/knowledge/architecture/code-context/*.md       # 主产物：代码业务语言摘要
+  - domains/finance/knowledge/architecture/code-context/index.md   # 基线 commit + 同步时间
+  - applications/*/knowledge/**                                     # 模块代码事实订正
+  - domains/finance/knowledge/architecture/_aggregate/**           # 横切派生视图同步
+  - domains/finance/knowledge/architecture/subsystem-registry.md   # 23 仓口径核对
+  - domains/finance/knowledge/architecture/capability-graph.yaml   # Step7 断链指针订正（code-context 改名致指针断链时）
+  - _meta/evolution-log.md
+  - _meta/freshness.yaml
+  - _meta/conflicts.md                                             # Step7 冲突告警
+manualConfirmation: partial                    # 读取/对比可先跑；写入前必须确认，业务语义/架构归属变更逐条确认
+qualityGates:
+  - release 双基线：master vs origin/release diff，禁止只读 master（漏功能）
+  - 每条写入带 [from:代码] + 仓库:file:line 或 git show origin/release:<path> 溯源
+  - 代码事实 only：无 PM 口述/主观判断（那走 /distill）
+  - 禁止静默写知识库：展示 diff 摘要并确认写入后，才改 code-context / applications / _meta
+  - Step7 一致性扫描：与 business-rules/glossary/subsystem-registry 冲突入 conflicts.md
+  - Step7 能力贯通线防腐：跑 scripts/validate-capability-graph.py，code-context/前端档案改名致 graph 指针断链(hard error)必须订正至 0 error 才算同步完成

@@ -1,0 +1,82 @@
+# 京豆 PRD 知识库 · 单一真相源登记（本库唯一资产清单入口）
+# 用途：AI 先读这里，知道本库有哪些资产、各自路径和版本。禁止各目录私自维护第二份全量清单。
+# 本文件是新库治理层核心。
+
+schemaVersion: v1.0
+kind: KnowledgeIndex
+
+knowledge_base:
+  name: jdknowledge（京豆 PRD 生成知识库）
+  version: v1.0
+  last_updated: "2026-12-08"
+
+# 治理层（_meta）——怎么管知识
+governance:
+  source_registry: product-prd-framework/_meta/source-registry.yaml   # 来源权威等级
+  freshness: product-prd-framework/_meta/freshness.yaml               # 新鲜度TTL
+  index: product-prd-framework/_meta/index.yaml                       # 本文件
+  evolution_log: product-prd-framework/_meta/evolution-log.md         # 知识变更留痕（harvest/distill/learn追加）
+  conflicts: product-prd-framework/_meta/conflicts.md                 # 矛盾登记（contradiction-detector追加）
+  scope_filter_log: product-prd-framework/_meta/scope-filter-log.md   # 越界过滤留痕（scope-filter追加）
+  graph: product-prd-framework/_meta/graph.md                         # 规则→代码映射（harvest追加，graduation查引用计数）
+
+# 网关层——去哪读、读什么
+gateway:
+  route_index: product-prd-framework/00_global/route_index.yaml       # 统一路由索引（最小充分知识包）
+  capability_map: capability-map/capability-index.yaml                # 能力图谱+调用边（路由候选源）
+  claim_ledger: product-prd-framework/06_prd_templates/main_prd_template.md  # 证据账本契约(第9节Claim Ledger)
+
+# 校验层（hooks）——机器当场拦
+validation:
+  source_coverage: hooks/validate-prd-source-coverage.sh             # PRD来源覆盖校验
+  freshness_check: hooks/check-freshness.sh                          # 新鲜度过期检查
+  card_index_build: hooks/build-card-index.sh                        # L0卡片索引构建+README登记漂移校验
+  card_index_query: hooks/query-cards.sh                             # L0索引双语言检索（关键词/--anchor/--id/--grep）
+  skill_ref_check: hooks/check-skill-refs.sh                        # skill路径引用断链校验
+  anchor_drift_check: hooks/check-anchor-drift.sh                   # README↔正文code_anchor漂移校验
+  card_health_check: hooks/check-card-health.sh                     # 卡片domain/source/anchor/id健康
+  verify_all: hooks/verify-all.sh                                    # 全量回归验收（21项）
+
+# 方法论资产层（docs/prd-sources）——流程方法论文档（非业务规则），skill 引用的权威落点
+methodology:
+  root: docs/prd-sources/
+  files: [thinking-patterns-framework.md, thinking-factors.md, jingbean-factors.md, requirement-type-spines.md, requirement-analysis-spines.md, requirements-dimensions.md, thinking-model-checklist.md, thinking-model-grading.md, prd-quality-standard.md]
+
+# 检索层（L0 渐进式披露）——先查索引再按范围读，不整文件加载
+retrieval:
+  card_index: knowledge/_index/cards.json                            # 规则+枚举+节锚点（数字以count为准，当前952；派生索引可重建）
+  layers: "L0 索引查询 → L1 按行范围精确Read → L2 沿 code_anchor/TRD批次 展开"
+  dual_language: "业务关键词走 title/summary/tags（语义通道）；代码符号走 --anchor（精准通道）"
+
+# 内容层——业务知识本体
+content:
+  domain_packs:
+    root: product-prd-framework/03_domain_packs/
+    domains: [finance, mall, sep, shoppingbeans, jobs, budget, board]
+    modules_per_domain: 11   # 01_scope 到 11_feedback
+  system_facts:
+    root: applications/<repo>/system_facts/
+    repo_count: 24
+    files_per_repo: [README, responsibilities, capabilities, business-rules, data-model, common-risks, events]
+    blocked: [asset, asset-shop]
+  golden_cases:
+    root: product-prd-framework/05_golden_cases/
+    cases: [GC-FIN-001, GC-MALL-001, GC-INT-001]
+  templates:
+    main_prd: product-prd-framework/06_prd_templates/main_prd_template.md
+    integration_prd: product-prd-framework/06_prd_templates/integration_prd_template.md
+  reviewers:
+    root: product-prd-framework/07_reviewers/
+  feedback:
+    root: product-prd-framework/09_feedback_loop/
+
+# 数据集隔离（防泄漏）
+datasets:
+  split: docs/training/DATASET-SPLIT.md
+  train_set: 建 knowledge 用
+  test_set: 评测用，永不进 knowledge
+
+# 归档（禁用，不作事实来源）
+archive:
+  legacy: legacy/
+  rule: "只作历史保留，禁止复制旧业务规则正文进新库"

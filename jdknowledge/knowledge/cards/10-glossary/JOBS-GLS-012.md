@@ -1,0 +1,58 @@
+---
+schema_version: 1
+id: JOBS-GLS-012
+type: glossary
+title: OrderStatus订单相关状态
+domain: jobs
+tags:
+- OrderStatus订单相关状态
+- jobs
+- OrderStatus
+- newsoa.jpos-E001
+summary: OrderStatus/[E002]OrderSource/[E003]OrderRelation：订单相关状态
+confidence: tentative
+source_refs:
+- applications/newsoa.jpos/system_facts/data-model.md#状态/枚举
+owner: 待确认
+effective_from: 待确认
+last_verified: '2026-11-02'
+review_cycle_days: 180
+version: 1
+related: []
+fields:
+  legacy_id: newsoa.jpos-E001
+  legacy_type: enum
+  legacy_path: applications/newsoa.jpos/system_facts/data-model.md
+  legacy_line: 13
+  legacy_end_line: 13
+  last_verified_basis: legacy_last_verified
+  code_anchor: OrderStatus
+  source: code
+  repo: newsoa.jpos
+  term: OrderStatus订单相关状态
+  scope: jobs
+  primary_field: OrderStatus
+  formula_field: 不适用
+code_refs: []
+gaps:
+- 边界
+---
+
+# OrderStatus订单相关状态
+
+## 定义
+- [E001]OrderStatus/[E002]OrderSource/[E003]OrderRelation：订单相关状态 (last_verified:2026-11-02)。
+
+禁用说法：不使用脱离上述来源语境的同义简称替代本术语。
+
+## 结构
+| 键 | 值 |
+|---|---|
+| term | OrderStatus订单相关状态 |
+| scope | jobs |
+| primary_field | `OrderStatus` |
+
+## 路由
+| 类型 | 入口 |
+|---|---|
+| 原始来源 | `applications/newsoa.jpos/system_facts/data-model.md#状态/枚举` |

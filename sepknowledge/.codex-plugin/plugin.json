@@ -1,0 +1,26 @@
+{
+  "name": "sepknowledge",
+  "description": "积分商城需求清单、知识查证、写作与独立审核",
+  "version": "0.4.0",
+  "author": {
+    "name": "cuizhaoming1"
+  },
+  "skills": [
+    "./common/skills/",
+    "./domains/finance/skills/"
+  ],
+  "interface": {
+    "displayName": "SepKnowledge",
+    "shortDescription": "积分商城知识库与 PRD 流水线",
+    "longDescription": "积分商城需求清单、知识查证、写作与独立审核",
+    "developerName": "cuizhaoming1",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "defaultPrompt": "根据本项目生成流程，把需求材料写成可评审的 PRD。"
+  },
+  "hooks": "./common/hooks/hooks.json"
+}

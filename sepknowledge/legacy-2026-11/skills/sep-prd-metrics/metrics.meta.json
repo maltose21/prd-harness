@@ -1,0 +1,398 @@
+{
+  "root": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge",
+  "transcript_dir": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge",
+  "transcript_dirs": [
+    "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge",
+    "/Users/cuizhaoming1/.codex/sessions"
+  ],
+  "transcript_files": 80,
+  "prd_count": 28,
+  "unpriced_models": {
+    "mco-6": 5969,
+    "<synthetic>": 24,
+    "GPT-5.5": 7158
+  },
+  "null_counts": {
+    "quality_level_null": 12,
+    "rounds_null": 22,
+    "cost_null": 13,
+    "no_transcript": 12
+  },
+  "price_table_source": "claude-api skill, cached 2026-06-24 (per 1M tokens)",
+  "probe": {
+    "root": "/Users/cuizhaoming1/Documents/trae_projects/sepknowledge",
+    "sources": {
+      "review_report": {
+        "available": true,
+        "count": 20,
+        "detail": "20 review-report files under docs/prd/*/draft/"
+      },
+      "process_metrics": {
+        "available": true,
+        "count": 20,
+        "detail": "20 process/metrics.md files"
+      },
+      "meta": {
+        "available": true,
+        "count": 12,
+        "detail": "12 meta.yaml files"
+      },
+      "deliver": {
+        "available": true,
+        "count": 27,
+        "final_count": 26,
+        "detail": "27 deliver/ dirs, 26 final.md"
+      },
+      "prd_dirs": {
+        "available": true,
+        "count": 28,
+        "detail": "28 PRD directories under docs/prd/"
+      },
+      "git": {
+        "available": true,
+        "count": 1,
+        "detail": ".git present"
+      },
+      "otel": {
+        "available": false,
+        "count": 0,
+        "signals": [],
+        "detail": "not enabled (no env / settings / landed files) — falls back to transcript parsing",
+        "fallback": "transcripts"
+      },
+      "transcripts": {
+        "available": true,
+        "count": 80,
+        "dir": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge",
+        "dirs": [
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge",
+          "/Users/cuizhaoming1/.codex/sessions"
+        ],
+        "providers": {
+          "claude": {
+            "available": true,
+            "count": 74,
+            "dir": "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge",
+            "files": [
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/036c04d6-7617-41ba-9496-d2b4d0942c18.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0bf406a5-d8ba-4a2e-9614-1086d22f7baf.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0d2e9278-d294-406b-9dae-3f530c77b9a2.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0d57eef1-3402-4ba1-860c-50159c3e0ccd.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0e6d7b5c-3622-471d-ba2a-078fbe02f655.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/132cd4eb-473f-4adb-8848-d96149b9b747.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/1818ef79-457d-417e-bc21-b68965420f2a.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/23207f13-34bb-48ad-8c02-e625b9ab3024.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/24d75351-8767-4367-bed5-085009ac6853.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/263ce82a-8f99-419c-96d5-4a1d840c60d6.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/28991f27-04f1-4fee-b463-7adb1abf6a9d.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/32713ebb-46a6-47b6-bf96-9fe0eeeb504b.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/33f8e519-ba10-4ffc-852d-64ef1d440560.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/37e45b1b-fa8f-49ac-b7b5-0f1f6132fa40.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/39f7bbb3-bff3-45e3-ba51-ce3e6faef9f7.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3c65b17b-e291-405f-b1aa-ec970d8acf56.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3cc6213a-1057-4d25-bafd-a955a55b4fc7.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3cfa158b-1c63-4a1e-b463-2fa7ee0b6aad.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3d0529dd-a787-402a-87a1-5ca1c9977405.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/42137a52-b4f4-4324-8fbe-a99ccaa2ee73.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/46ada4ca-18b2-493e-8ebe-b18bc100669e.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/46e46841-c4ab-4aee-bbdd-575b67b8c841.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/4c797a43-9e7f-404d-b6ff-235739f511f3.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/4cf57beb-5f97-462e-b73a-2cbb84b20b1b.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/5115f9a7-86f8-41a1-846d-073e4eb009f7.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/52e4c1a1-8d82-4b97-a992-dd0c0fcb49f3.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/53476fe0-591e-4070-a4d1-977116f2dfb2.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/55172634-3447-4de7-9c18-34a232417e65.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/592f3e10-fa9b-4c16-b90c-37ec06923099.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/5c24853d-7d0b-48a3-bfae-c59b4164cd92.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/60e2b2df-de31-45a2-9729-753ac135d16a.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/61e64ae7-fa39-481f-8e81-721bdcd0b02c.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/647f117f-94fd-4567-9f59-1f256ea767f1.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/69ce98dd-5ee0-4d03-8174-23b7e5e7e989.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/6b875357-3dc9-4fb1-9a58-ecaa07340759.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/6c989e42-35cd-41ca-bbb9-f1a116c843ab.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/6d25ce09-e1f4-4d99-98d8-ced86a08595d.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/7ba5986c-9724-4caa-b758-5ed475364c96.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/7da47417-7a91-49f2-8ecd-d03c90c8c6be.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/80437040-89d5-44cd-9e6a-acf16e866fc1.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/84dc2d29-3d24-407f-bb45-ce8c01c1ae06.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/85a321b7-9a4d-4a49-8023-90f579dc71d5.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/888876e1-dccb-4283-b1a8-d36e4b6a30ab.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/8e62e77f-3b44-4fb0-a790-a0ad3559eaf0.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/9193862b-414c-45df-bb13-0d71d64c900a.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/946edd44-3546-47ee-9816-22172e2ac915.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/964e04f3-4561-4bfb-8748-17b43c6a6e21.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/9a85cd39-1cbb-4ac7-8063-70d190e896ac.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/9ebf51be-f1b6-4225-b3aa-289976cc2850.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/a08e20d3-a1ad-4084-bfd5-7752489395eb.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/a27b5d18-779c-4138-aaf5-9bc95cd2ad60.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ad077666-40d7-4e40-8c1f-0388a6c9c963.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ad20c7f1-7e62-4dab-ae9a-51d2f240408c.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/adee7027-cafc-476b-a3f8-fcae8ff7ab02.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/aebef4d2-5a19-40f2-8dfa-738fdecad50d.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/b0cae685-570b-4236-9997-d4b2f7c395ff.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/be7a92bf-928c-407f-a215-48bf1128e1b0.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/c15022cb-0d08-43fc-a7c0-2241e4b1b4e0.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/c1642899-d6d9-48b1-be05-188634bf5dad.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/c2181da1-abda-48e1-8e62-583b33a4f1b7.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ca8507ba-e194-4c74-8b35-1665a224f720.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/cb8dbf21-84d6-46d3-bf6e-b2d0c46e682c.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/cc1650b4-7aa2-454d-b703-c972beb0b4bd.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d7d68f6d-17d3-483a-a739-535a6c4b0abf.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d82bbcb5-3334-4d67-94c9-52042c558aa4.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d8cbcb11-c2ef-4018-8126-bb2b0816aad6.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d94c04ce-a941-4e6a-beff-2c3152fb4206.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e08f7597-82a7-4cad-b632-39a3337c23c9.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e4d5b5a5-1114-48af-b43d-eb125b2bf145.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e61332df-164e-475c-9ddf-5abc2c2c91a2.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e86ca511-e98f-4117-aab9-c6f102bcc7e0.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ef7c7b9a-f4b3-4687-a986-5664aad85416.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/f96dc99c-b42c-4d5b-bc40-2b2d965778ca.jsonl",
+              "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/fff99410-a066-488e-a181-edba5da983db.jsonl"
+            ]
+          },
+          "codex": {
+            "available": true,
+            "count": 6,
+            "dir": "/Users/cuizhaoming1/.codex/sessions",
+            "files": [
+              "/Users/cuizhaoming1/.codex/sessions/2026/07/15/rollout-2026-07-15T11-56-08-019f63ea-eeeb-7373-9f20-3f4e9967bed8.jsonl",
+              "/Users/cuizhaoming1/.codex/sessions/2026/07/28/rollout-2026-07-28T11-17-53-019fa6ba-943e-79a1-8aa1-e52c16d27b2c.jsonl",
+              "/Users/cuizhaoming1/.codex/sessions/2026/08/13/rollout-2026-08-13T21-56-28-019ffb68-f715-7440-9ee6-41ab271ad5cf.jsonl",
+              "/Users/cuizhaoming1/.codex/sessions/2026/08/16/rollout-2026-08-16T14-30-16-01a00943-8a32-7d13-a564-c83e94a50516.jsonl",
+              "/Users/cuizhaoming1/.codex/sessions/2026/08/16/rollout-2026-08-16T14-31-07-01a00944-5246-72f2-b2c3-67e73223f921.jsonl",
+              "/Users/cuizhaoming1/.codex/sessions/2026/08/16/rollout-2026-08-16T14-33-29-01a00946-7dc5-77b0-83a5-5b102cb75473.jsonl"
+            ]
+          }
+        },
+        "files": [
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/036c04d6-7617-41ba-9496-d2b4d0942c18.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0bf406a5-d8ba-4a2e-9614-1086d22f7baf.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0d2e9278-d294-406b-9dae-3f530c77b9a2.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0d57eef1-3402-4ba1-860c-50159c3e0ccd.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/0e6d7b5c-3622-471d-ba2a-078fbe02f655.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/132cd4eb-473f-4adb-8848-d96149b9b747.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/1818ef79-457d-417e-bc21-b68965420f2a.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/23207f13-34bb-48ad-8c02-e625b9ab3024.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/24d75351-8767-4367-bed5-085009ac6853.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/263ce82a-8f99-419c-96d5-4a1d840c60d6.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/28991f27-04f1-4fee-b463-7adb1abf6a9d.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/32713ebb-46a6-47b6-bf96-9fe0eeeb504b.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/33f8e519-ba10-4ffc-852d-64ef1d440560.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/37e45b1b-fa8f-49ac-b7b5-0f1f6132fa40.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/39f7bbb3-bff3-45e3-ba51-ce3e6faef9f7.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3c65b17b-e291-405f-b1aa-ec970d8acf56.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3cc6213a-1057-4d25-bafd-a955a55b4fc7.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3cfa158b-1c63-4a1e-b463-2fa7ee0b6aad.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/3d0529dd-a787-402a-87a1-5ca1c9977405.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/42137a52-b4f4-4324-8fbe-a99ccaa2ee73.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/46ada4ca-18b2-493e-8ebe-b18bc100669e.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/46e46841-c4ab-4aee-bbdd-575b67b8c841.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/4c797a43-9e7f-404d-b6ff-235739f511f3.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/4cf57beb-5f97-462e-b73a-2cbb84b20b1b.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/5115f9a7-86f8-41a1-846d-073e4eb009f7.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/52e4c1a1-8d82-4b97-a992-dd0c0fcb49f3.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/53476fe0-591e-4070-a4d1-977116f2dfb2.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/55172634-3447-4de7-9c18-34a232417e65.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/592f3e10-fa9b-4c16-b90c-37ec06923099.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/5c24853d-7d0b-48a3-bfae-c59b4164cd92.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/60e2b2df-de31-45a2-9729-753ac135d16a.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/61e64ae7-fa39-481f-8e81-721bdcd0b02c.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/647f117f-94fd-4567-9f59-1f256ea767f1.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/69ce98dd-5ee0-4d03-8174-23b7e5e7e989.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/6b875357-3dc9-4fb1-9a58-ecaa07340759.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/6c989e42-35cd-41ca-bbb9-f1a116c843ab.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/6d25ce09-e1f4-4d99-98d8-ced86a08595d.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/7ba5986c-9724-4caa-b758-5ed475364c96.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/7da47417-7a91-49f2-8ecd-d03c90c8c6be.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/80437040-89d5-44cd-9e6a-acf16e866fc1.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/84dc2d29-3d24-407f-bb45-ce8c01c1ae06.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/85a321b7-9a4d-4a49-8023-90f579dc71d5.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/888876e1-dccb-4283-b1a8-d36e4b6a30ab.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/8e62e77f-3b44-4fb0-a790-a0ad3559eaf0.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/9193862b-414c-45df-bb13-0d71d64c900a.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/946edd44-3546-47ee-9816-22172e2ac915.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/964e04f3-4561-4bfb-8748-17b43c6a6e21.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/9a85cd39-1cbb-4ac7-8063-70d190e896ac.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/9ebf51be-f1b6-4225-b3aa-289976cc2850.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/a08e20d3-a1ad-4084-bfd5-7752489395eb.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/a27b5d18-779c-4138-aaf5-9bc95cd2ad60.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ad077666-40d7-4e40-8c1f-0388a6c9c963.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ad20c7f1-7e62-4dab-ae9a-51d2f240408c.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/adee7027-cafc-476b-a3f8-fcae8ff7ab02.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/aebef4d2-5a19-40f2-8dfa-738fdecad50d.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/b0cae685-570b-4236-9997-d4b2f7c395ff.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/be7a92bf-928c-407f-a215-48bf1128e1b0.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/c15022cb-0d08-43fc-a7c0-2241e4b1b4e0.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/c1642899-d6d9-48b1-be05-188634bf5dad.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/c2181da1-abda-48e1-8e62-583b33a4f1b7.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ca8507ba-e194-4c74-8b35-1665a224f720.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/cb8dbf21-84d6-46d3-bf6e-b2d0c46e682c.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/cc1650b4-7aa2-454d-b703-c972beb0b4bd.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d7d68f6d-17d3-483a-a739-535a6c4b0abf.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d82bbcb5-3334-4d67-94c9-52042c558aa4.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d8cbcb11-c2ef-4018-8126-bb2b0816aad6.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/d94c04ce-a941-4e6a-beff-2c3152fb4206.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e08f7597-82a7-4cad-b632-39a3337c23c9.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e4d5b5a5-1114-48af-b43d-eb125b2bf145.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e61332df-164e-475c-9ddf-5abc2c2c91a2.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/e86ca511-e98f-4117-aab9-c6f102bcc7e0.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/ef7c7b9a-f4b3-4687-a986-5664aad85416.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/f96dc99c-b42c-4d5b-bc40-2b2d965778ca.jsonl",
+          "/Users/cuizhaoming1/.claude/projects/-Users-cuizhaoming1-Documents-trae-projects-sepknowledge/fff99410-a066-488e-a181-edba5da983db.jsonl",
+          "/Users/cuizhaoming1/.codex/sessions/2026/07/15/rollout-2026-07-15T11-56-08-019f63ea-eeeb-7373-9f20-3f4e9967bed8.jsonl",
+          "/Users/cuizhaoming1/.codex/sessions/2026/07/28/rollout-2026-07-28T11-17-53-019fa6ba-943e-79a1-8aa1-e52c16d27b2c.jsonl",
+          "/Users/cuizhaoming1/.codex/sessions/2026/08/13/rollout-2026-08-13T21-56-28-019ffb68-f715-7440-9ee6-41ab271ad5cf.jsonl",
+          "/Users/cuizhaoming1/.codex/sessions/2026/08/16/rollout-2026-08-16T14-30-16-01a00943-8a32-7d13-a564-c83e94a50516.jsonl",
+          "/Users/cuizhaoming1/.codex/sessions/2026/08/16/rollout-2026-08-16T14-31-07-01a00944-5246-72f2-b2c3-67e73223f921.jsonl",
+          "/Users/cuizhaoming1/.codex/sessions/2026/08/16/rollout-2026-08-16T14-33-29-01a00946-7dc5-77b0-83a5-5b102cb75473.jsonl"
+        ],
+        "detail": "session files: Claude 74, Codex 6"
+      }
+    },
+    "available_sources": [
+      "deliver",
+      "git",
+      "meta",
+      "prd_dirs",
+      "process_metrics",
+      "review_report",
+      "transcripts"
+    ],
+    "n_available": 7
+  },
+  "registry": {
+    "metrics": [
+      {
+        "name": "quality",
+        "requires": [
+          "review_report"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "quality_level",
+          "correction_count",
+          "severity",
+          "quality_report_missing",
+          "quality_report_parse_issue",
+          "quality_report_parse_issues"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "attribution",
+        "requires": [
+          "review_report"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "category_breakdown",
+          "findings",
+          "attribution_report_missing",
+          "attribution_report_parse_issue"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "rounds",
+        "requires": [
+          "process_metrics"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "writer_reviewer_rounds"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "adoption",
+        "requires": [
+          "prd_dirs"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "adoption"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "efficiency",
+        "requires": [
+          "transcripts"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "tokens",
+          "elapsed_seconds",
+          "cost_usd",
+          "cost_flag",
+          "sessions",
+          "assistant_turns"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "repeat_error",
+        "requires": [
+          "review_report"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "repeat_error"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "quality_score",
+        "requires": [
+          "deliver"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "quality_score"
+        ],
+        "runtime_status": "contract_only",
+        "runtime_note": "LLM-as-Judge real judge is not wired; only the sample fixture is scored"
+      },
+      {
+        "name": "deliver_validation",
+        "requires": [
+          "deliver"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "deliver_validation"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      },
+      {
+        "name": "severity_density",
+        "requires": [
+          "deliver",
+          "review_report"
+        ],
+        "available": true,
+        "missing": [],
+        "fields": [
+          "severity_density"
+        ],
+        "runtime_status": "active",
+        "runtime_note": ""
+      }
+    ]
+  }
+}

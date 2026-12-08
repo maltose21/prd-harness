@@ -1,0 +1,35 @@
+name: newadmin.jpos
+role: 京豆运营后台（admin / 运营控制面）
+description: >-
+  京豆活动/豆池运营控制面（admin-jifen 二期）。运营人员经 ERP 登录，对活动/豆池做全生命周期管理
+  （创建/修改/追加/停止/开始/改有效期/改接口权限/改阈值），涉资金的关键变更强制走 OA 审批，
+  并同步下发到京豆财务系统与京豆核心。另含过期规则配置、过期推送人群策略、RBAC 权限治理、
+  风控审批人绑定、收支统计与预警、京豆兑换/购物送豆查询。不做发放/消费/过期的实际记账（记账在京豆核心/财务）。
+sourceOfTruth:
+  - 京豆运营活动/豆池配置（运营录入端：状态/有效期/接口权限/发豆阈值/风控等级/费用归属/关注人/申请人）
+  - 过期规则配置（过期时间档/生效时间/永久有效用户类型）
+  - 过期推送人群策略配置（APP/短信/AI 外呼）
+  - RBAC 权限模型（角色/权限/用户角色绑定）
+  - 风控审批人绑定（申请人 ERP ↔ 风控审批人列表）
+repo: ~/jd-repos/newadmin.jpos
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  activity_lifecycle: [BR-ADM-001, BR-ADM-002, BR-ADM-006, BR-ADM-038, BR-ADM-039]
+  oa_approval: [BR-ADM-003, BR-ADM-004, BR-ADM-005, BR-ADM-016]
+  interface_permission: [BR-ADM-007, BR-ADM-008, BR-ADM-010, BR-ADM-043]
+  finance_sync: [BR-ADM-009, BR-ADM-011, BR-ADM-012]
+  income_expend_balance: [BR-ADM-013, BR-ADM-014, BR-ADM-015]
+  rbac_auth: [BR-ADM-017, BR-ADM-018, BR-ADM-019, BR-ADM-020, BR-ADM-021, BR-ADM-042]
+  expire_rule: [BR-ADM-022, BR-ADM-023, BR-ADM-024, BR-ADM-040]
+  expire_push: [BR-ADM-025, BR-ADM-026, BR-ADM-027]
+  risk_control: [BR-ADM-028, BR-ADM-029, BR-ADM-030, BR-ADM-031, BR-ADM-032, BR-ADM-033, BR-ADM-034, BR-ADM-035]
+  bean_type: [BR-ADM-036, BR-ADM-037]
+  rebate: [BR-ADM-041]

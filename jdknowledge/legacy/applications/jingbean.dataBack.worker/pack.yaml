@@ -1,0 +1,27 @@
+name: jingbean.dataBack.worker
+role: 京豆交易明细归档迁移 worker（cold-data archival worker）
+description: >-
+  京豆交易明细冷数据归档迁移定时任务（jobs 域，归档侧车）。把 24 个在线分库中约 13 个月前的
+  京豆交易流水，按"先写历史库→逐条回查校验一致→再删在线库"的安全顺序结转到 12 个历史分库
+  （每库 200 张分表），并在某分库迁移完成时发业务告警。仅做冷数据搬迁：不写余额、不产生账务、
+  不参与交易。在线源表 TransactionDetail_XXXX 属 balance 域（marketingbeans），本仓为外部消费者（读+删）。
+sourceOfTruth:
+  - 京豆交易明细历史归档库（hisjingbean001~012 / TransactiondetailBack·BusinessTransdetailBack 表族）
+repo: ~/jd-repos/jingbean.dataBack.worker
+domain: jobs
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  archival_migration: [BR-DBW-001, BR-DBW-002, BR-DBW-003, BR-DBW-004, BR-DBW-005, BR-DBW-006, BR-DBW-007]
+  consistency_protocol: [BR-DBW-008, BR-DBW-009, BR-DBW-010, BR-DBW-011, BR-DBW-012]
+  routing: [BR-DBW-013, BR-DBW-014, BR-DBW-015, BR-DBW-016, BR-DBW-017]
+  completion_alarm: [BR-DBW-018]
+  data_field: [BR-DBW-019, BR-DBW-020]
+  legacy_dead_code: [BR-DBW-021, BR-DBW-022, BR-DBW-023, BR-DBW-024]  # 遗留死代码-不入产品规则，仅作演进记录

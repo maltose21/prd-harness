@@ -1,0 +1,6 @@
+name: applications/ware-stock
+version: 0.3.0
+description: 商品与库存模块单模块业务事实（27商品类型、活动管理、归还盈余库存三层回写、库存分片/预占、跨系统同步、兑换单游标分页）。商品管理主体在 jd-sep，库存消费在 fin-point-mall。
+system: [jd-sep, fin-point-mall]   # both，主体 jd-sep（商品/活动主数据）+ fin-point-mall（库存消费/查询）
+contains:
+  knowledge: [responsibilities.md, business-rules.md, common-risks.md]

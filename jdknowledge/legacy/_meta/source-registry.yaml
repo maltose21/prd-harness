@@ -1,0 +1,75 @@
+---
+# 来源可信度分级
+confidence_levels:
+  - level: confirmed
+    description: "PM 亲口确认或评审会决议"
+    can_output: true
+    label: "[已确认]"
+
+  - level: code_backed
+    description: "codegraph 验证存在对应代码实现"
+    can_output: true
+    label: "[代码验证]"
+
+  - level: inferred
+    description: "AI 从代码/文档推断，待 PM 确认"
+    can_output: false
+    label: "⚠️ [AI推断:待确认]"
+
+  - level: stale
+    description: "关联代码已变更，需重新确认"
+    can_output: false
+    label: "⚠️ [需验证:代码已变更]"
+
+# 三角验证规则
+triangle_verification:
+  three_sides: "业务规则(PM确认) + 代码实现(codegraph) + 历史决策(来源可追溯)"
+  rules:
+    - match: 3
+      result: "[已确认] — 直接应用"
+    - match: 2
+      result: "[高置信] — 可输出但标注来源"
+    - match: 1
+      result: "⚠️ [需验证] — 不作为确定性输出"
+
+# 代码源仓库登记（24 仓库，全 codegraph 索引于 ~/jd-repos，2026-06-26；2026-08-16 复核 24/24 status 可用）
+# applications/<app>/knowledge 的代码真相只能经 sync-core 从这些仓库分析写入。
+code_sources:
+  base_path: ~/jd-repos
+  last_indexed: 2026-06-26
+  last_status_verified: 2026-08-16
+  status_check: "24/24 codegraph status rc=0; MCP args verified as codegraph serve --mcp --path <repo>"
+  # 2026-08-16 仅复核 codegraph status 可用性与 MCP 启动参数；未重跑全量提取，故 last_indexed 不动。
+  # 24 仓 code-truth 内容仍为 2026-06-29/07-10 重建版，待 /sync-core 刷新。
+  repos:
+    # finance 域
+    - { app: jifen-soa,            git: "coding.jd.com:jifen-general/jifen-soa.git",        domain: finance }
+    - { app: marketingbeans,       git: "coding.jd.com:jingbean/marketingbeans.git",        domain: finance }
+    - { app: pop-bean,             git: "coding.jd.com:app/pop-bean.git",                   domain: finance }
+    - { app: pop-bean-man,         git: "coding.jd.com:app/pop-bean-man.git",               domain: finance }
+    - { app: jingbean-core,        git: "coding.jd.com:jingbean/jingbean-core.git",         domain: finance }
+    - { app: bean-deduction-rule,  git: "coding.jd.com:jingbean/bean-deduction-rule.git",   domain: finance }
+    - { app: jingbean-binlake,     git: "coding.jd.com:jingbean/jingbean-binlake.git",      domain: finance }
+    - { app: newadmin.jpos,        git: "coding.jd.com:app/newadmin.jpos.git",              domain: finance }
+    # budget 域
+    - { app: jingbean_erp,         git: "coding.jd.com:app/jingbean_erp.git",               domain: budget }
+    # jobs 域
+    - { app: newsoa.jpos,          git: "coding.jd.com:app/newsoa.jpos.git",                domain: jobs }
+    - { app: jingbean.dataBack.worker, git: "coding.jd.com:app/jingbean.dataBack.worker.git", domain: jobs }
+    - { app: points-expire,        git: "coding.jd.com:jingbean/points-expire.git",         domain: jobs }
+    - { app: jbeanAccount,         git: "coding.jd.com:app/jbeanAccount.git",               domain: jobs }
+    - { app: jpos.work,            git: "coding.jd.com:app/jpos.work.git",                  domain: jobs }
+    - { app: jingbean-data-work,   git: "coding.jd.com:jingbean/jingbean-data-work.git",    domain: jobs }
+    # board 域
+    - { app: jpos-board,           git: "coding.jd.com:app/jpos-board.git",                 domain: board }
+    - { app: jpos-board-frontend,  git: "coding.jd.com:app/jpos-board-frontend.git",        domain: board }
+    # sep 域（京豆消费方）
+    - { app: jd-sep,               git: "coding.jd.com:app/jd-sep.git",                     domain: sep,  consumer: true }
+    - { app: jposMiddleware,       git: "coding.jd.com:app/jposMiddleware.git",             domain: sep }
+    - { app: dispatchsvc,          git: "coding.jd.com:jingbean/dispatchsvc.git",           domain: sep }
+    # shoppingbeans 域
+    - { app: admin.shoppingbeans.jd.local, git: "coding.jd.com:app/admin.shoppingbeans.jd.local.git", domain: shoppingbeans }
+    # mall 域（表外/京豆下游消费方）
+    - { app: fin-point-mall,       git: "coding.jd.com:finance-asset-group/fin-point-mall.git", domain: mall, consumer: true }
+    - { app: point-shop-sep,       git: "coding.jd.com:point-shop/sep.git",                 domain: mall, consumer: true }
+    - { app: point-shop-sep-score, git: "coding.jd.com:point-shop/sep-score.git",           domain: mall, consumer: true }

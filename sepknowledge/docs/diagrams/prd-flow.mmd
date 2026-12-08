@@ -1,0 +1,61 @@
+flowchart TD
+    classDef cmd fill:#4CAF50,color:white
+    classDef skill fill:#2196F3,color:white
+    classDef agent fill:#FF9800,color:white
+    classDef hook fill:#9C27B0,color:white
+    classDef rule fill:#F44336,color:white
+    classDef kb fill:#FFEB3B,color:black
+    classDef out fill:#E1BEE7,color:black
+
+    IN["需求材料"]
+
+    CMD_CK["/checklist"]:::cmd
+    CMD_PRD["/prd"]:::cmd
+
+    AG_LOAD["knowledge-loader"]:::agent
+    AG_ARCH["architecture-mapper"]:::agent
+    AG_ROUTE["question-router"]:::agent
+
+    SK_PIPE["prd-pipeline\nPhase0 识别\nPhase1 提取\nPhase2 接地\nPhase3 结构化"]:::skill
+
+    V1["constitution-checker"]:::agent
+    V2["source-annotator"]:::agent
+    V3["terminology-verifier"]:::agent
+    V4["completeness-checker"]:::agent
+    V5["language-compliance"]:::agent
+
+    HK_W["PreWrite 硬拦截"]:::hook
+    HK_P["PostWrite 溯源检查"]:::hook
+    HK_S["Stop agent验证"]:::hook
+    GOAL["Goal 全程监控"]:::hook
+
+    R1["no-code-in-prd"]:::rule
+    R2["prd-output-format"]:::rule
+    R3["source-annotation"]:::rule
+
+    KB["知识库 6层查询"]:::kb
+
+    OUT_CK["checklist.md"]:::out
+    OUT_PRD["output.md"]:::out
+
+    IN --> CMD_CK
+    CMD_CK --> AG_LOAD
+    CMD_CK --> AG_ARCH
+    AG_LOAD --> KB
+    CMD_CK --> AG_ROUTE
+    AG_ROUTE --> OUT_CK
+
+    OUT_CK -->|PM回答后| CMD_PRD
+    CMD_PRD --> SK_PIPE
+    SK_PIPE --> KB
+
+    SK_PIPE --> V1 & V2 & V3 & V4 & V5
+    V1 & V2 & V3 & V4 & V5 --> OUT_PRD
+
+    HK_W -.-> SK_PIPE
+    HK_P -.-> OUT_PRD
+    HK_S -.-> OUT_PRD
+    GOAL -.-> SK_PIPE
+    R1 -.-> V5
+    R2 -.-> V4
+    R3 -.-> V2

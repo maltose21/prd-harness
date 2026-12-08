@@ -1,0 +1,106 @@
+# common 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：common = 跨领域通用 PRD 方法论与执行能力。
+# 本层不含任何财经/京豆领域专属或应用专属内容（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）。
+
+name: common
+version: 1.0.0
+layer: common
+description: >-
+  通用 PRD 生成方法论、质量门禁、思维模式框架、需求类型骨架，
+  以及跨领域可复用的执行能力（解析/路由/校验/蒸馏/学习）与产物模板。
+  领域专属内容分流到 domains/finance；应用代码真相分流到 applications/<repo>。
+
+contains:
+  knowledge:
+    # 通用 PRD 方法论
+    - path: knowledge/prd-quality-standard.md
+      desc: PRD 质量门禁 L0/L1/L2 三层标准（机器可验证）
+    - path: knowledge/prd-rules-detail.md
+      desc: 追问路由 / 知识库管理 / 交叉验证过程规则
+    - path: knowledge/requirement-type-spines.md
+      desc: 需求类型骨架路由（决策/状态流转/消费写/展示聚合）——单一真相源
+    - path: knowledge/requirement-analysis-spines.md
+      desc: 环0 失效模式库（证伪视角，触发/破坏半径/怎么查/业务可答性分流）——extract Step 2.6 强制扫
+    - path: knowledge/requirements-dimensions.md
+      desc: BRD 充分性评估维度（通用维度 + 模块级维度积累机制）
+    - path: knowledge/thinking-model-checklist.md
+      desc: Reviewer D7 思维完整性检查清单（18 模式 + 动作类模式）
+    - path: knowledge/thinking-model-grading.md
+      desc: M1-M17 + 动作类模式量化达标标准（§〇为财经域强度校准数据）
+    - path: knowledge/writer-step-checklist.md
+      desc: Writer Step 0-7 执行质量自检清单
+    - path: knowledge/thinking-factors.md
+      desc: 15 类通用需求思考因子（C/S/P/G/T/MS/TR/E/SM/CN/OW/CROSS/DISP/MG/COMP）
+    - path: knowledge/thinking-patterns-framework.md
+      desc: M1-M17 思维模式框架机制（★强度为域校准数据，caveat 保留）
+    # 标准（canonical 正文，适配层 rules/*.local.md 指向这里）
+    - path: knowledge/standards/prd-output-format.md
+      desc: Draft/output PRD 9 段标准章节；deliver/final 走 6 段交付版模板
+    - path: knowledge/standards/source-annotation.md
+      desc: 溯源标注 + 置信度标准（同时是模板约定真相源）
+    - path: knowledge/standards/no-code-in-prd.md
+      desc: PRD 全文业务语言（无代码）标准
+    - path: knowledge/standards/knowledge-format.md
+      desc: 知识库文件格式标准（蒸馏模板）
+
+  skills:
+    # 由原 agents/ 转入的通用执行能力
+    - path: skills/jdbean-chat-parser/SKILL.md
+      desc: 解析外部对话提取结构化知识条目
+    - path: skills/jdbean-question-router/SKILL.md
+      desc: 追问三方路由（产品/业务/研发/产研）
+    - path: skills/jdbean-completeness-checker/SKILL.md
+      desc: Draft/output 9 段、deliver/final 6 段结构完整性 + 功能点子字段校验
+    - path: skills/jdbean-language-compliance/SKILL.md
+      desc: PRD 业务语言合规（含软技术表达捕捉）
+    - path: skills/jdbean-terminology-verifier/SKILL.md
+      desc: 术语一致性 + 同义词冲突 + 系统归属校验
+      trigger: draft-deliver-wave
+    - path: skills/jdbean-source-annotator/SKILL.md
+      desc: 溯源标注校验（格式级 + 内容级）
+      trigger: manual   # 格式级溯源已由 draft source-annotation-coverage hook 覆盖；本 skill 为内容级深检备用
+    - path: skills/jdbean-contradiction-detector/SKILL.md
+      desc: 知识写入前矛盾检测
+    - path: skills/jdbean-distill-extractor/SKILL.md
+      desc: 从原始材料提取产品认知填蒸馏模板
+    - path: skills/jdbean-constitution-checker/SKILL.md
+      desc: PRD 宪法合规校验（读 domain constitution 数据）
+      trigger: draft-deliver-wave
+    - path: skills/jdbean-knowledge-loader/SKILL.md
+      desc: 知识加载（能力→应用路由表 + 双层加载）
+    # 由原根 skills/ 转入的通用流程能力
+    - path: skills/jdbean-chat-intake/SKILL.md
+      desc: 对话知识摄入流程（扫描→解析→路由→确认→写入）
+    - path: skills/jdbean-rule-graduation/SKILL.md
+      desc: 规则四级晋升机制（memory→learned→standards→CLAUDE）
+    - path: skills/jdbean-rule-learning/SKILL.md
+      desc: 从对话提取可复用规则沉淀知识库
+    - path: skills/jdbean-knowledge-distill/SKILL.md
+      desc: 产品认知蒸馏流程
+    - path: skills/jdbean-ground-check/SKILL.md
+      desc: 知识库健康检查（完整性/格式/过期/图谱一致性）
+    - path: skills/jdbean-prd-thinking-extractor/SKILL.md
+      desc: 从 PRD 反向提取思维模式 + 训练框架（方法论部分）
+
+  templates:
+    - path: templates/draft-prd.md
+      desc: 产品版 PRD 模板（含通用结构化输出块；域专属块见 domains/finance/templates）
+    - path: templates/deliver-prd.md
+      desc: 交付版 PRD 模板（裁剪规则）
+    - path: templates/source-annotations.md
+      desc: 溯源标注模板副本（约定真相源在 knowledge/standards/source-annotation.md）
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  domains/finance:
+    - domains/finance/knowledge/jingbean-factors.md   # 京豆特有因子（thinking-factors 分流出去的部分）
+    - domains/finance/knowledge/glossary.md           # 术语表
+    - domains/finance/knowledge/constitution.md       # 财经宪法
+    - domains/finance/knowledge/business-rules-registry.md   # 跨应用规则注册表
+    - domains/finance/knowledge/cross-app-rules.md    # 跨应用联动 + 三逆向语义
+    - domains/finance/knowledge/reverse-semantics.md  # 回滚/逆向退豆/过期 三语义闸
+    - domains/finance/knowledge/learned-rules.md      # 已学习规则
+    - domains/finance/templates/                       # 域专属结构化块（CN5/F2/CN6/豆种对照等）
+  applications:
+    - applications/_overview.md                        # 跨应用调用关系总览（代码真相）
+    - applications/<repo>/knowledge/                    # 各应用代码事实 + product-cognition

@@ -1,0 +1,44 @@
+# domains/budget 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/budget = 京豆预算管控领域（预算申请/审批/额度管控）的领域视角规则与边界。
+# 本层不含单一应用的真实接口字段名（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 跨应用/京豆预算领域视角的职责、边界、域间关系合法地住在 budget。
+# 单应用代码真相（接口/事件/数据模型/业务规则正文）在 applications/<repo>。
+
+name: budget
+version: 1.0.0
+layer: domains/budget
+description: >-
+  京豆预算管控域：京豆预算池（豆池）全生命周期管控——预算申请/审批、豆池创建/额度追加/
+  池间调拨、调用方注册与接口级授权、余额缓存管控、阈值报警。是京豆预算额度从申请、审批到
+  对外授权消费的"账本+闸门"，管控"这个活动还能发多少豆"的预算闸门（额度池 ≠ 用户个人余额）。
+  与京豆财经核心域 finance 是"闸门→执行"协作：budget 授权额度，finance 执行实际账务。
+  通用 PRD 方法论在 common；财经/京豆领域规则在 domains/finance；应用代码真相在 applications/<repo>。
+
+# 本域包含的应用（单应用域；代码真相正文在 applications/<app>/knowledge/）
+applications:
+  - name: jingbean_erp
+    path: applications/jingbean_erp/
+    role: 京豆ERP预算管控——豆池额度的"账本+闸门"
+    knowledge: applications/jingbean_erp/knowledge/
+
+contains:
+  knowledge:
+    - path: knowledge/responsibilities.md
+      desc: 京豆预算管控域职责、所含应用一句话定位、域边界、与 finance（京豆核心）等域的关系
+    - path: knowledge/glossary.md
+      desc: 预算域代码级黑话表（豆池开关 poolManage/forceBalance、关联普通豆池 relationBeanPoolId、报警枚举、授权字段等，回源码核实）
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  domains:
+    - domains/finance/knowledge/constitution.md       # 财经域宪法（资损/幂等/台账/风控通用条目，预算授权与额度管控同受约束）
+    - domains/finance/knowledge/glossary.md            # 京豆领域术语字典（豆池/额度/授权等用语对齐）
+    - domains/finance/knowledge/bean-types.md          # 豆种区分（豆池营销属性与豆种口径对齐）
+  common:
+    - common/knowledge/requirement-type-spines.md      # 需求类型骨架（审批=状态流转类；额度增减=消费写类；授权=决策类）
+    - common/knowledge/thinking-factors.md             # 通用 15 类思考因子
+  applications:
+    - applications/_overview.md                         # 跨应用总览（边界 / 历史决策 / 系统定位）
+    - applications/jingbean_erp/knowledge/responsibilities.md  # 单应用职责边界（代码真相）
+    - applications/jingbean_erp/knowledge/business-rules.md    # BR 详细正文权威版（BR-BGT/AUTH/CACHE/ALARM/MALL）
+    - applications/jingbean_erp/knowledge/product-cognition.md # 产品验证层（harvest 写入目标）

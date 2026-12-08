@@ -1,0 +1,35 @@
+name: jpos.work
+role: 京豆豆池同步任务 worker（bean-pool sync job worker）
+description: >-
+  京豆豆池定时任务系统（worker）：以"取任务-加锁-执行-回写"标准流程把台账分库待处理的
+  豆池扣减任务同步落到豆池余额表；并承担豆池余额-缓存比对修复、豆池余额阈值实时报警、
+  发放阈值/可用天数预警、活动临期提醒与活动到期自动停止等批处理与消息消费任务。
+  桥接"京豆台账分库""豆池管理库""jpos 活动库"，自身不直接服务 C 端请求。
+domain: jobs
+sourceOfTruth:
+  # 本应用是豆池/活动数据的消费/同步方与运维任务方，不是这些数据的产权方。
+  # 真正持有的是"作业执行逻辑"的 SoT（下列），数据真源归账户域/豆池域/活动域。
+  - 豆池扣减任务执行与状态流转（business_task 处理逻辑）
+  - 豆池余额-缓存一致性比对与修复
+  - 活动发放阈值/可用天数预警判定
+  - 活动到期自动停止治理
+isConsumer: true
+repo: ~/jd-repos/jpos.work
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  pool_deduct_sync: [BR-JPW-01, BR-JPW-02, BR-JPW-03, BR-JPW-04, BR-JPW-05, BR-JPW-06, BR-JPW-07, BR-JPW-08, BR-JPW-09, BR-JPW-10, BR-JPW-11]
+  task_lifecycle: [BR-JPW-12, BR-JPW-13, BR-JPW-14, BR-JPW-15]
+  scheduling: [BR-JPW-16, BR-JPW-17, BR-JPW-18, BR-JPW-19]
+  balance_compare: [BR-JPW-20, BR-JPW-21, BR-JPW-22, BR-JPW-23, BR-JPW-24, BR-JPW-25, BR-JPW-26, BR-JPW-27, BR-JPW-28, BR-JPW-29, BR-JPW-30]
+  threshold_alarm: [BR-JPW-31, BR-JPW-32, BR-JPW-33, BR-JPW-34]
+  grant_warning: [BR-JPW-35, BR-JPW-36, BR-JPW-37, BR-JPW-38, BR-JPW-39, BR-JPW-40, BR-JPW-41, BR-JPW-42, BR-JPW-43, BR-JPW-44, BR-JPW-45, BR-JPW-51]
+  activity_governance: [BR-JPW-46, BR-JPW-47, BR-JPW-48, BR-JPW-49, BR-JPW-50]
+  infra: [BR-JPW-52, BR-JPW-53, BR-JPW-54]

@@ -1,0 +1,51 @@
+# node-contract · program/extract-thinking
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.extract-thinking
+  title: PRD 思维模式提取
+  purpose: 从终版或历史 PRD 反向提取需求分析思维模式，生成思维分析报告；仅在 PM 明确确认后回写方法论/域校准数据。
+
+kind: standalone
+entryCommand: /extract-thinking
+
+inputs:
+  - name: prd
+    desc: 已完成 PRD 文件路径；留空时从 docs/prd 中交互选择
+    required: false
+  - name: mode
+    desc: analysis（默认，只产报告）或 training（需 PM 明确确认才允许回写）
+    required: false
+
+outputs:
+  artifacts:
+    extractThinking.report:
+      desc: 需求类型分布、M1-M17/动作类模式命中矩阵、缺失模式、改写模板、训练候选证据
+  knowledgeWrites:
+    allowedWhenConfirmed:
+      - path: common/knowledge/thinking-patterns-framework.md
+      - path: common/knowledge/thinking-model-grading.md
+      - path: common/knowledge/thinking-factors.md
+      - path: common/knowledge/requirement-type-spines.md
+      - path: domains/finance/knowledge/jingbean-factors.md
+    forbidden:
+      - applications/<repo>/knowledge/{responsibilities,api,events,data-model,common-risks,business-rules}.md
+      - applications/<repo>/knowledge/product-cognition.md
+
+primarySkill:
+  pack: common
+  name: jdbean-prd-thinking-extractor
+additionalSkills: []
+
+qualityGates:
+  - id: thinking-not-rule-harvest
+    desc: 只提取“怎么思考需求”，不提取“确认了什么业务规则”；业务规则采集转 /harvest。
+    source: common/skills/jdbean-prd-thinking-extractor/SKILL.md
+  - id: section-evidence-required
+    desc: 每条模式命中/缺失必须标注 PRD 章节位置，无法定位不得作为训练证据。
+    source: commands/extract-thinking.md
+  - id: confirm-before-training-write
+    desc: 训练回写必须经 PM 明确确认；单份 PRD 只能更新示例，不得重标强度/星级。
+    source: commands/extract-thinking.md
+  - id: no-code-truth-write
+    desc: 禁止写入 applications code-truth 与 product-cognition；训练只落 common 方法论或 domains/finance 域因子。
+    source: CLAUDE.md#知识库使用规则-6

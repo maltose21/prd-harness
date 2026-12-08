@@ -1,0 +1,29 @@
+# 代码仓库（通过 git clone 获取，不提交到知识库 repo）
+.repos/
+
+# 训练语料（PM 历史 PRD 第一手内容 + 抓取脚本含网关token，不提交）
+.training/
+
+# codegraph 数据库
+.codegraph/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Workflow 编排脚本（agent-team 迭代产物，非知识库内容）
+.workflow-*.js
+
+# 原型第三方UI库(element-ui等),不入库
+docs/prototypes/*/vendor/
+
+# metrics 运行兼容 stderr 副本（正式产物是 metrics.json / metrics.meta.json / report.html）
+common/skills/sep-prd-metrics/metrics.collect.stderr.json
+
+# 复盘采集的个人会话快照（隐私，不入库；新脚本默认落系统临时区）
+source-snapshots/

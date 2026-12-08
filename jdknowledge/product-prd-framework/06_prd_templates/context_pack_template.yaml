@@ -1,0 +1,31 @@
+task: ""
+demand_type: ""
+domain: ""
+filling_mode: ""
+must_read: []
+golden_cases: []
+decision_trees: []
+system_facts: []
+claim_ledger_contract:
+  required: true
+  template: product-prd-framework/06_prd_templates/main_prd_template.md
+  required_fields:
+    - claim_id
+    - prd_section
+    - claim_text
+    - claim_type
+    - source
+    - source_access_status
+    - source_quote
+    - confidence
+    - risk_tag
+    - human_confirm_required
+    - reasoning_note
+    - counterexample_check
+    - review_status
+  rule: "关键结论必须入 Claim Ledger；待确认项只承接需人工确认的 claim。"
+blocked_repos: []
+forbidden:
+  - "全量召回无关知识"
+  - "复制 legacy 旧业务规则"
+  - "无依据编造字段/枚举/公式/状态"

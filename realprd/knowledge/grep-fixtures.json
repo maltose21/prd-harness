@@ -1,0 +1,35 @@
+{
+  "probes": [
+    {
+      "query": "call-chains:1. 业务链路全景（按域）",
+      "expected": [
+        "AGGREGATE-RULE-001"
+      ]
+    },
+    {
+      "query": "settlement:4. 单卡核销主流程（UseGiftCardStrategy）",
+      "expected": [
+        "SETTLEMENT-RULE-005"
+      ]
+    },
+    {
+      "query": "thinking-factors:迁移分工/算法接入类因子（第四遍新增——覆盖系统职责迁移、算法接入、切量）",
+      "expected": [
+        "THINKINGFACTORS-RULE-018"
+      ]
+    },
+    {
+      "query": "scope_boundary:边界判定口诀",
+      "expected": [
+        "CLAIMFUND-RULE-024",
+        "MEALCARD-RULE-023",
+        "MYCARDS-RULE-018",
+        "RECHARGE-RULE-025",
+        "RECOMMENDATION-RULE-029",
+        "SETTLEMENT-RULE-029",
+        "SHOPDISPLAY-RULE-025",
+        "TRANSFERGIFT-RULE-020"
+      ]
+    }
+  ]
+}

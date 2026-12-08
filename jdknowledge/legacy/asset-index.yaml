@@ -1,0 +1,133 @@
+# asset-index.yaml — 全库索引（部门 5 层资产库形态）
+# 单一索引：版本 + 各层 pack 路径 + 应用集 + pipeline + node-contracts。
+# review 据此校验：pack.yaml 存在、node-contracts 引用的 skill 存在、pipeline 引用的 contract 存在（不变量 §4.4）。
+
+version: 2.0.0
+name: jdknowledge
+description: >-
+  京豆（JD-Bean）财经域 PRD 资产库。覆盖部门完整架构：7 域 / 24 应用（24 git 仓库，
+  每仓全 codegraph 索引、代码真相按 ClassName.method 锚点引证，去行号防漂移）。只产出产品级 PRD，不含 codegen/test 层。
+  Claude Code plugin 运行机制保留为适配层（commands/hooks/rules）。
+
+packs:
+  - name: common
+    type: common
+    path: common/pack.yaml
+    desc: 跨领域通用 PRD 方法论、质量门禁、思维模式框架、执行能力与产物模板。
+  - name: finance
+    type: domain
+    path: domains/finance/pack.yaml
+    desc: 京豆财经域规则、跨应用联动、豆种区分、三逆向语义闸与财经耦合执行能力（含 8 应用）。
+  - name: budget
+    type: domain
+    path: domains/budget/pack.yaml
+    desc: 京豆预算管控域：预算申请/审批/额度管控（jingbean_erp）。
+  - name: jobs
+    type: domain
+    path: domains/jobs/pack.yaml
+    desc: 京豆定时任务域：过期/迁移/豆池同步/收支明细/数据支持（6 应用）。
+  - name: board
+    type: domain
+    path: domains/board/pack.yaml
+    desc: 京豆数据看板域：发豆/回收/UV 等指标可视化（后端 + 前端）。
+  - name: sep
+    type: domain
+    path: domains/sep/pack.yaml
+    desc: 商业化积分/SEP 域：积分兑换平台（京豆消费方）+ 对外服务 + 豆池报警（3 应用）。
+  - name: shoppingbeans
+    type: domain
+    path: domains/shoppingbeans/pack.yaml
+    desc: 购物返豆域：购物返京豆/返利计算/黑名单/PLUS 返豆（后台+中间件+work 同仓）。
+  - name: mall
+    type: domain
+    path: domains/mall/pack.yaml
+    desc: 积分商城域（表外/京豆下游消费侧）：用京豆兑换商品/权益、积分通兑、店铺积分中台（3 应用）。
+
+  # ---- applications：24 仓库（domain 字段标域归属；BR 前缀已全局去冲突）----
+  # finance 域（京豆核心，8 应用）
+  - { name: jifen-soa,            type: application, domain: finance, path: applications/jifen-soa/pack.yaml,            desc: "积分核心账务引擎（收入/消费编排/余额查询/回滚冲正编排/活动营销/兑换）。BR: ACT/CSM/INC" }
+  - { name: marketingbeans,       type: application, domain: finance, path: applications/marketingbeans/pack.yaml,       desc: "营销京豆台账（实际扣减/回滚/冲销、表结构+分桶、统一记账）。BR: BAL/CSM/INC" }
+  - { name: pop-bean,             type: application, domain: finance, path: applications/pop-bean/pack.yaml,             desc: "POP 商家京豆（账户/发放计划/发送/回收）。BR: POP" }
+  - { name: pop-bean-man,         type: application, domain: finance, path: applications/pop-bean-man/pack.yaml,         desc: "POP 运维管理（接入审批/网关/监控）。BR: POP（审批侧）" }
+  - { name: jingbean-core,        type: application, domain: finance, path: applications/jingbean-core/pack.yaml,        desc: "京豆用户维度核心交易服务（统一支付 TCC 扣/回滚/退、抵扣计算/SKU拆分、兑换）。BR: TCC/PAY/RVS/RFD/DCAL/EXC/SHD" }
+  - { name: bean-deduction-rule,  type: application, domain: finance, path: applications/bean-deduction-rule/pack.yaml,  desc: "京豆订单抵扣规则平台（SKU 维度抵扣规则配置+计算 SDK，多站点）。BR: DED" }
+  - { name: jingbean-binlake,     type: application, domain: finance, path: applications/jingbean-binlake/pack.yaml,     desc: "京豆回源应用（binlog 同步余额/营销豆ZSet/明细到缓存+下游MQ，逆向协调）。BR: BINLAKE" }
+  - { name: newadmin.jpos,        type: application, domain: finance, path: applications/newadmin.jpos/pack.yaml,        desc: "京豆运营后台（活动/豆池全生命周期管理、OA审批、RBAC、过期规则）。BR: ADM" }
+  # budget 域（1 应用）
+  - { name: jingbean_erp,         type: application, domain: budget,  path: applications/jingbean_erp/pack.yaml,         desc: "京豆ERP预算管控（预算申请/审批/额度管控/豆池额度）。BR: BGT/AUTH/ALARM/CACHE/CML" }
+  # jobs 域（6 应用）
+  - { name: newsoa.jpos,          type: application, domain: jobs,    path: applications/newsoa.jpos/pack.yaml,          desc: "京豆运营平台定时任务集合（points-admin-job）。BR: JOB" }
+  - { name: jingbean.dataBack.worker, type: application, domain: jobs, path: applications/jingbean.dataBack.worker/pack.yaml, desc: "京豆交易明细归档迁移 worker。BR: DBW" }
+  - { name: points-expire,        type: application, domain: jobs,    path: applications/points-expire/pack.yaml,        desc: "京豆普通豆过期任务 + 过期 SOA（次年底过期+FIFO 聚合真相源）。BR: EXP" }
+  - { name: jbeanAccount,         type: application, domain: jobs,    path: applications/jbeanAccount/pack.yaml,         desc: "京豆收支明细任务 + 普通豆年度过期引擎。BR: JBA" }
+  - { name: jpos.work,            type: application, domain: jobs,    path: applications/jpos.work/pack.yaml,            desc: "京豆豆池同步任务 worker（豆池余额同步/缓存比对/活动到期停止/阈值预警）。BR: JPW" }
+  - { name: jingbean-data-work,   type: application, domain: jobs,    path: applications/jingbean-data-work/pack.yaml,   desc: "京豆用户收支统计数据任务。BR: DW" }
+  # board 域（2 应用）
+  - { name: jpos-board,           type: application, domain: board,   path: applications/jpos-board/pack.yaml,           desc: "京豆数据看板后端（看板数据查询/聚合/统计指标）。BR: BOARD" }
+  - { name: jpos-board-frontend,  type: application, domain: board,   path: applications/jpos-board-frontend/pack.yaml,  desc: "京豆数据看板前端（页面/展示）。BR: BDF" }
+  # sep 域（商业化，3 应用；均为京豆消费方）
+  - { name: jd-sep,               type: application, domain: sep,     path: applications/jd-sep/pack.yaml,               desc: "积分兑换平台主仓（京豆消费方，京豆为 6 种积分渠道之一）。BR: SEP" }
+  - { name: jposMiddleware,       type: application, domain: sep,     path: applications/jposMiddleware/pack.yaml,       desc: "商业化_对外服务（积分对外 SOA 中间件门面）。BR: JPOS" }
+  - { name: dispatchsvc,          type: application, domain: sep,     path: applications/dispatchsvc/pack.yaml,          desc: "商业化_豆池报警 job2（京采豆→积分中台同步与对账报警）。BR: DSP" }
+  # shoppingbeans 域（1 仓，含后台+中间件+work 三应用）
+  - { name: admin.shoppingbeans.jd.local, type: application, domain: shoppingbeans, path: applications/admin.shoppingbeans.jd.local/pack.yaml, desc: "购物返京豆系统（返利计算/黑名单/PLUS返豆/主动领取/场景屏蔽）。BR: SHOP" }
+  # mall 域（表外/下游消费侧，3 应用）
+  - { name: fin-point-mall,       type: application, domain: mall,    path: applications/fin-point-mall/pack.yaml,       desc: "金融积分商城兑换订单服务（京豆下游消费方，com.jd.fin）。BR: FPM" }
+  - { name: point-shop-sep,       type: application, domain: mall,    path: applications/point-shop-sep/pack.yaml,       desc: "积分商城SEP积分市场/通兑适配（京豆下游消费方）。BR: PSS" }
+  - { name: point-shop-sep-score, type: application, domain: mall,    path: applications/point-shop-sep-score/pack.yaml, desc: "SEP 店铺积分操作中台（调京豆抵扣规则接口）。BR: SEPSCORE" }
+
+applications:
+  # 默认 PRD 工作集仍为京豆核心 4 仓（多数 PRD 落在这里）；全集 24 仓见上 packs。
+  defaultSet: [jifen-soa, marketingbeans, pop-bean, pop-bean-man]
+  coreFinanceSet: [jifen-soa, marketingbeans, pop-bean, pop-bean-man, jingbean-core, bean-deduction-rule, jingbean-binlake, newadmin.jpos]
+  overview: applications/_overview.md   # 跨应用调用关系总览（代码真相，覆盖 24 应用）
+  total: 24
+  consumerSide: [jd-sep, fin-point-mall, point-shop-sep, point-shop-sep-score]  # 京豆下游消费方（不持有京豆 SoT）
+
+domainsMap:   # 域 → 应用集（7 域）
+  finance: [jifen-soa, marketingbeans, pop-bean, pop-bean-man, jingbean-core, bean-deduction-rule, jingbean-binlake, newadmin.jpos]
+  budget: [jingbean_erp]
+  jobs: [newsoa.jpos, jingbean.dataBack.worker, points-expire, jbeanAccount, jpos.work, jingbean-data-work]
+  board: [jpos-board, jpos-board-frontend]
+  sep: [jd-sep, jposMiddleware, dispatchsvc]
+  shoppingbeans: [admin.shoppingbeans.jd.local]
+  mall: [fin-point-mall, point-shop-sep, point-shop-sep-score]
+
+pipelines:
+  - name: jingbean-prd-v1
+    path: pipeline-templates/jingbean-prd-v1.yaml
+    domain: finance
+    desc: 京豆 PRD 段编排（intake → extract → design → draft → deliver → harvest；design 为可选节点，extract 判定闸门判"要改底层"才走）。
+
+nodeContracts:
+  scenario:
+    - node-contracts/scenario/extract.yaml
+    - node-contracts/scenario/design.yaml
+    - node-contracts/scenario/draft.yaml
+    - node-contracts/scenario/deliver.yaml
+    - node-contracts/scenario/harvest.yaml
+  program:
+    - node-contracts/program/ask.yaml
+    - node-contracts/program/intake.yaml
+    - node-contracts/program/distill.yaml
+    - node-contracts/program/learn.yaml
+    - node-contracts/program/ground-check.yaml
+    - node-contracts/program/sync-core.yaml
+    - node-contracts/program/extract-thinking.yaml
+
+meta:
+  governance: _meta/        # freshness / source-registry / relation-types / graph / conflicts / gaps / evolution-log
+  adapterLayer:             # Claude Code 运行适配层（薄入口，正文已 canonical 化到资产层）
+    commands: commands/
+    hooks: hooks/hooks.json
+    rules: rules/
+    plugin: .claude-plugin/plugin.json
+
+notes:
+  - 本资产库只编排 PRD 段；不含 TRD/codegen/test 层（锁定决策 #4，与"只产出产品级 PRD"硬原则一致）。
+  - applications code-truth（responsibilities/api/events/data-model/common-risks/business-rules）只能经 sync-core 节点从代码分析写入。
+  - 24 应用对应 24 git 仓库，全部 codegraph 索引（~/jd-repos）；每条 BR 使用 ClassName.method 锚点（不写行号，避免代码漂移）。仓库清单见 _meta/source-registry.yaml。
+  - BR 前缀全局去冲突：每应用独占前缀（jifen-soa+marketingbeans 共享 INC/CSM/BAL、pop-bean+pop-bean-man 共享 POP，为同能力跨仓拆分的设计内共享）。
+  - sep/mall 域应用为京豆下游消费方（消费京豆，不持有京豆余额/账户 SoT）。
+  - 编排 skill jdbean-extract-pipeline / jdbean-draft-pipeline / jdbean-deliver-pipeline 位于 domains/finance/skills；对应流程由 /extract /draft /deliver 命令驱动。
+  - design 节点（Phase 1.5 方案设计）由 domains/finance/skills/jdbean-solution-design 承载，/design 命令驱动；五段证据链出方案 + 推理外化(reasoning.md) + 对抗 subagent；截断在方案草案，不生成代码。

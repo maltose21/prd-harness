@@ -1,0 +1,48 @@
+- [积分商城知识库项目](sepknowledge-project.md) — 知识库插件，五层架构，3 agents/25 skills/12 commands，Writer-Reviewer loop，版本0.3.0
+- [L0索引对抗加固10轮](sepknowledge-l0-index-adversarial-hardening.md) — 2026-09-29 四红队消化完毕;1026卡召回29/29;摘要截断必漏中后部词/表头用分隔行判据/测试沙箱化/kb-status自动同步等7教训
+- [skill-observer采集+sep前缀](sepknowledge-skill-observer-sep-prefix.md) — 2026-08-12 接采集客户端;25 skill全加sep-前缀对齐团队库;采集只认团队库frontmatter name,撞名不记;本地无远端不push
+- [harness减法审查方法论](sepknowledge-harness-subtraction-method.md) — 模型变强后给根指令/skill减肥:判别式(补能力缺口的会过期)+L0-L3分层(L3永不删)+baseline兜底+棘轮法;每个模型代际重跑到期审计
+- [假闸漂移·文档声称vs脚本实现](sepknowledge-fake-gates-doc-vs-impl.md) — 2026-08-04发现2处hook文档写了脚本没实现(原型el-*检测/提问执法Step4.5)；依赖hook前先grep核实别信CLAUDE.md；未修
+- [对抗性质量现状盘点](sepknowledge-adversarial-quality-status.md) — 2026-08-04用GraphEngineering理论评估；已有fork隔离+3轮loop+codegraph接地；缺对抗式多验证者/评委制/Router分流
+- [extract清单Reviewer](sepknowledge-extract-reviewer-added.md) — 2026-07-27 补 extract-reviewer skill，补上 extract→PRD 唯一没独立审查的缺口，对称 prd-reviewer，采信隔离+五维(含反作弊/取舍)
+- [leader skill+缺陷样本盲审验收法](leader-skill-and-adversarial-acceptance.md) — leader(全局)用法+目标七问；验审查者用"造缺陷+干净两样本盲审"，缺陷报得出+干净不误杀=成立
+- [agent→skill 化改造](sepknowledge-agent-to-skill-migration.md) — 2026-07-21 完成，14 agent 转 11 skill，仅保留 3 个 hooks 内联逻辑源 agent（为何保留是非显然决策）
+- [全量 skill 审计](sepknowledge-skill-audit-2026-07.md) — 2026-07-22 三层审计 23 skill 修 13 个+KB源；5类系统性问题(CN5 5→6种/spines §一vs§四/scope-filter假阳性/[归属]vs[arch]/phantom section)
+- [skill frontmatter 全量升级](sepknowledge-skill-frontmatter-upgrade-2026-07.md) — 2026-07-23 按官方标准升级23 skill的description为触发条件+when_to_use+近误排除，3路对抗审计修2真bug，防过拟合保留领域硬核
+- [交付版md+Word双版](sepknowledge-deliver-md-word-dual.md) — PM固定要求交付出md+Word两版、原型图直嵌Word；deliver加Step2.5 pandoc转(实测通过)；PDF摄入软依赖官方pdf skill
+- [前后端全景关联升级](sepknowledge-frontend-capability-linking.md) — 2026-07 进行中总纲，三端真实渲染打通+能力关联图schema v0.3
+- [能力图升级·指针规则](sepknowledge-capability-graph-upgrade.md) — 两段式指针(真锚+定位符)+八闸校验脚本,四视角对抗定型,禁裸类名/缺锚诚实标
+- [man端渲染方法](sepknowledge-man-fe-rendering.md) — sep-man-fe起服务踩坑(ajv8+@types/node16一次装)+playwright渲染+接口从services源码提取
+- [shop端渲染方法](sepknowledge-shop-fe-rendering.md) — fed.shop-brand真实渲染截图+白屏根因(publicPath /sep/)，做 shop 原型/补档案时复用
+- [五层架构迁移](sepknowledge-five-layer-architecture.md) — 2026-06 对标部门 AI Native Assets 手册，重构为 common/domains-finance/applications/node-contracts/pipeline-templates 五层，agent team 修改+审查分离，114文件零丢失，提交32a22e3
+- [拉齐realprd方法论三步任务](sepknowledge-realprd-alignment.md) — 2026-07-13 三步全完成：A移植6项方法论(工作元原则/sync-core/横切聚合/功能点蓝图/G Gate/证伪失效库)、B四仓release双基线重读订正(29步是注释编号非实际/兑换双判断链分流/取消Saga6步/防腐层5类supplier)、C全项目检查修5真冲突+补方法论接线
+- [三阶段PRD流程](three-phase-prd-flow.md) — /extract→/draft→/deliver，Phase 2 Writer-Reviewer loop；2026-07 升级推理外化(v.reasoning.md独立文件)+对抗隔离(Reviewer三阶段/D7-A先落盘)
+- [三项目统一优化](three-project-unification.md) — 2026-06-09 完成 sepknowledge/jdknowledge/realprd 交叉优化
+- [PRD阶段不写知识库](prd-phase-no-knowledge-write.md) — PRD阶段不沉淀知识，终版后用/harvest采集
+- [PRD必须交叉验证知识库](prd-must-cross-check-knowledge.md) — Phase1/2必须做术语归属校验+已有能力diff+core vs modules不一致检测
+- [安全机制四波](safety-mechanisms-wave123.md) — W1硬拦截+W2矛盾检测+W3并行验证+W4 Writer-Reviewer loop，2026-06-09~06-16
+- [隐式关联触发机制](implicit-association-mechanism.md) — /learn沉淀A→B关联规则，Reviewer D5自动检测
+- [每日知识沉淀范围](feedback-daily-knowledge-scope.md) — 全局joyclaw-daily统一拉取+路由，本项目只接收积分商城相关内容
+- [移植思维模式harness](sepknowledge-thinking-patterns-port.md) — 2026-06-18 从realprd移植18模式+4类型路由+因子库，11新建7改造，等PM给PRD用/extract-thinking训练填占位
+- [PRD思维框架训练](sepknowledge-prd-training-2026-06.md) — 2026-06 用33篇历史PRD训练(150+50+150轮)+agent-team三轮加固，22类因子族(STK库存/LIM限购/CN逆向6语义/AMEND/OW转赠/AUTH等积分商城专属)，joyclaw bridge抓取，"成熟内核+守卫前沿"
+- [PRD训练会话接续](prd-training-handoff-2026-07.md) — 新会话继续训练的起点+本次盘点变化(五层路径/reasoning外化/spines§四真相源/~jd-repos)，详见 docs/superpowers/specs/2026-07-17-prd-training-HANDOFF.md
+- [Phase4训练plus生活服务包](sepknowledge-prd-training-phase4-2026-07.md) — 2026-07 18篇PDF全读(人工亲读+删除线+读图)，新建E9/T6因子+增强STK3/M9/P10/D8，5条迭代矛盾链，工具在.training/tools/
+- [PRD流程重构加/design方案节点](sepknowledge-design-node-refactor-2026-07.md) — 2026-07 补思维内核:②判定闸门+③/design方案设计(证据链+codegraph实锤+对抗);07-22补决策CoT外化(方案why/必须确认/不收敛诊断)+对抗两阶段(查产出物&查思考过程)
+- [流程闸门缺陷复盘累积](sepknowledge-flow-gate-gaps-2026-07.md) — 2026-07~08 多次同病:自决闸+§3A必含+prototype真实渲染+hook防绕过+先定形状再检查+F放大存量坑+入口图核对+7必需帧矩阵+原型手写冒充真实+入口形态错配+没真问PM+**纯后端空跳过→按型走替代清单(第四件,守宪法挂靠overlay+过拟合守卫)**;教训=规则未进闸则每篇重犯、文档合规≠实物合格
+- [风险闭环两闸](sepknowledge-risk-closure-gates-2026-07.md) — 2026-07-27 治draft/deliver"看见危险事实却无机制转成风险":Reviewer新增D8(核对design风险在PRD有无落点)+completeness新增G维(上游风险交付版是否幸存);flow-gate家族新成员
+- [PRD-2026-003批量库存](sepknowledge-prd-2026-003-batch-stock.md) — 活动商品追加库存批量设置，完整走 extract→draft→deliver→原型，2026-07-21 进行中待PM终审+harvest
+- [更新core以代码为准](feedback-core-update-from-code.md) — core严格从代码写入不走PM确认；业务变动在release分支(校验在~/jd-repos)；多agent深读+对抗验证+实跑注入缺陷不走捷径
+- [多子系统架构补全初战](sepknowledge-multisubsystem-restructure.md) — 2026-06-26 KB从2系统重构为6系统(jd-sep 7部署WAR+2新仓库+积分中台权威源)，设计已批准，改写等齐4卫星仓库再做
+- [PM需求思考方式六问法](cuizhaoming-requirement-thinking.md) — 归属→数据源→底层模型→简化→复用→分情况；用系统真相驱动产品判断；分析需求会议不要用攻守对抗框架
+- [讨论要具体不要形而上](feedback-cuizhaoming-concrete-not-abstract.md) — 方向/设计讨论不堆抽象架构选择题，拿真实需求跑实物给他看，目标是"分析完整"不是"架构正确"
+- [UX决策自己拍别问PM](feedback-ux-decisions-not-questions.md) — 页面组织/布局/交互细节是产品设计该扛的活,自己按体验+功能定;入口挂哪先查现状代码顺着做,别做成选择题
+- [只问业务口径别问产品设计](feedback-ask-only-business-not-product-design.md) — 任务建模/每日几时刻/交互口径/多链路矛盾是产品设计必自己拍;判据="是否只有PM主观意图能定"非"PM会不会答";闸失效模式在演化(2026-07-24已4次重犯)
+- [PRD流程提问上限最多3个](sepknowledge-prd-single-question-cap.md) — 2026-07-24定1个→07-31放松到3个;关键:"问"必须真弹AskUserQuestion等答,不是写文档自己拍;(注:配套的Stop hook Step4.5执法闸已于2026-08-03删除,见fake-gates)已接线CLAUDE.md+extract+solution-design
+- [PM拍板逻辑做减法](cuizhaoming-judgment-simplify-from-correctness.md) — 能砍复杂度就砍(逆向链路找规避方案)/拿底层数据正确性判行为对错/批量跳过+留痕/业务口径他定产品设计交我
+- [PRD-2026-005追加库存批量化](sepknowledge-prd-2026-005-batch-inventory-task.md) — 单条版release已存在,4gap对抗证实;PM砍撤销逆向;2026-07-24全流程跑完(extract→design→draft L1→prototype真图→deliver),待终审+harvest
+- [金额资损防范最高优先级](sepknowledge-money-loss-prevention-first.md) — 涉金额/价格/成本的设计,资损防范优先级第一必须充分处理;混合支付积分+现金都是真实成本;金额校验硬拦截+给对照基准
+- [业务线一视同仁·唯伊藤必查](sepknowledge-yiteng-always-check-others-uniform.md) — 除伊藤外所有业务线沿用现状不单开问题(青绿只是普通业务线别当归类方向);伊藤有外部库存对接特殊逻辑,涉库存/活动商品/兑换必自查是否影响伊藤
+- [PRD-2026-019批量追加库存续做](sepknowledge-prd-2026-019-batch-inventory-handoff.md) — 代码取证已落盘(4gap全成立),extract未启动;新会话从 docs/prd/PRD-2026-019/HANDOFF.md 直接进extract
+- [需求中途漂移停下确认](feedback-confirm-when-requirement-shifts-mid-task.md) — 需求主题突变(尤其磁盘meta被改成另一需求)必须停下问"替换还是新增",别默默改道丢原任务(018误产出教训)
+- [PRD简洁不重复](feedback-prd-concise-no-repetition.md) — PM要PRD"人能看"、同一事只讲一次;022实测批"场景写四遍";已固化deliver模板§3合并+prd-standard L1-9+completeness J维(半自动不硬闸)
+- [PLUS异业下发边界](sepknowledge-plus-cooperator-boundary.md) — 积分商城只调PLUS系统(com.jd.go.plus.cooperator.sdk)不直连异业;pin↔openId转化+对接英雄联盟等异业由PLUS侧做;022犯错PM纠正

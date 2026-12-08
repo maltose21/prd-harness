@@ -1,0 +1,50 @@
+version: 0.1.0
+generated_in: P0+P1
+source:
+  old_index: legacy/asset-index.yaml
+  note: "旧索引只包含 24 个源码仓；asset 与 asset-shop 来自总纲要求，源码未到，能力挂起。"
+domains:
+  finance:
+    repos:
+      - { name: jifen-soa, source_status: source_reextract_done }
+      - { name: marketingbeans, source_status: source_reextract_done }
+      - { name: pop-bean, source_status: source_reextract_done }
+      - { name: pop-bean-man, source_status: source_reextract_done }
+      - { name: jingbean-core, source_status: source_reextract_done }
+      - { name: bean-deduction-rule, source_status: source_reextract_done }
+      - { name: jingbean-binlake, source_status: source_reextract_done }
+      - { name: newadmin.jpos, source_status: source_reextract_done }
+      - { name: asset, source_status: BLOCKED_source_missing, domain_confidence: pending_source_confirmation, note: "源码未到；暂挂 finance 资产方向用于接缝记录，凡涉及 plus 回滚流水前提必须挂起。" }
+      - { name: asset-shop, source_status: BLOCKED_source_missing, domain_confidence: pending_source_confirmation, note: "源码未到；暂挂 finance 资产方向用于接缝记录，凡涉及 plus 回滚流水前提必须挂起。" }
+  budget:
+    repos:
+      - { name: jingbean_erp, source_status: source_reextract_done }
+  jobs:
+    repos:
+      - { name: newsoa.jpos, source_status: source_reextract_done }
+      - { name: jingbean.dataBack.worker, source_status: source_reextract_done }
+      - { name: points-expire, source_status: source_reextract_done }
+      - { name: jbeanAccount, source_status: source_reextract_done }
+      - { name: jpos.work, source_status: source_reextract_done }
+      - { name: jingbean-data-work, source_status: source_reextract_done }
+  board:
+    repos:
+      - { name: jpos-board, source_status: source_reextract_done }
+      - { name: jpos-board-frontend, source_status: source_reextract_done }
+  sep:
+    repos:
+      - { name: jd-sep, source_status: source_reextract_done }
+      - { name: jposMiddleware, source_status: source_reextract_done }
+      - { name: dispatchsvc, source_status: source_reextract_done }
+  shoppingbeans:
+    repos:
+      - { name: admin.shoppingbeans.jd.local, source_status: source_reextract_done }
+  mall:
+    repos:
+      - { name: fin-point-mall, source_status: source_reextract_done }
+      - { name: point-shop-sep, source_status: source_reextract_done }
+      - { name: point-shop-sep-score, source_status: source_reextract_done }
+totals:
+  repos_in_old_asset_index: 24
+  blocked_source_missing: 2
+  repo_total_for_next_phases: 26

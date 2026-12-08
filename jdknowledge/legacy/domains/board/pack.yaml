@@ -1,0 +1,47 @@
+# domains/board 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/board = 京豆数据看板域（指标可视化 / 数据聚合的领域视角）。
+# 本层不含单一应用的真实接口字段名（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 跨应用（看板后端 + 看板前端）与看板领域视角的职责、边界、与财经核心的消费关系合法地住在 board。
+
+name: board
+version: 1.0.0
+layer: domains/board
+description: >-
+  京豆数据看板域：把京豆核心域产生的发豆 / 回收 / UV 等收发数据，按多维度做实时与历史
+  统计聚合并可视化呈现给运营人员。含看板后端（聚合计算、数据权限、对外报警与查询契约）
+  与看板前端（纯展示层）两应用。本域为京豆核心（domains/finance）的下游只读消费方——
+  只消费京豆收发流水与明细做聚合展示，不承载京豆发放 / 扣减 / 过期 / 回滚 / 退豆等账务真值。
+  通用 PRD 方法论在 common；应用代码真相在 applications/<repo>。
+
+contains:
+  knowledge:
+    - path: knowledge/responsibilities.md
+      desc: 看板域职责、包含的应用及各自一句话定位、域边界、与 finance（京豆核心）的消费者-提供者关系
+    - path: knowledge/glossary.md
+      desc: 看板域代码级黑话表（statType 下划线哨兵族/Redis key族/阶梯档位列名/IsStatus/plusType 等，回源码核实）
+
+# 本域包含的应用（真实代码事实 / 接口字段见各 applications/<app>/knowledge/，本层不复制）
+applications:
+  - name: jpos-board
+    path: applications/jpos-board
+    role: >-
+      京豆数据看板后端——消费财务京豆收发流水做实时 / 历史聚合，向运营人员提供带数据权限的
+      看板查询与导出，并对外提供豆池报警落库与每日发豆查询能力；本域内的数据聚合与派生真值方。
+  - name: jpos-board-frontend
+    path: applications/jpos-board-frontend
+    role: >-
+      京豆数据看板前端——纯展示层（无后端代码），经 HTTP 调用看板后端取数，按权限差异化渲染
+      看板与明细报表；只渲染档位标签与文案，数值真值不在本仓。
+
+# 跨层 / 跨域引用说明（review 据此校验链接不悬空）
+references:
+  domains:
+    - domains/finance/knowledge/                     # 京豆核心财经域：board 的数据上游（提供者），board 只读消费、无写回
+  common:
+    - common/knowledge/prd-quality-standard.md       # PRD 质量门禁 L0/L1/L2
+    - common/knowledge/requirement-type-spines.md    # 需求类型骨架（展示聚合类为本域主类型）
+    - common/templates/draft-prd.md                  # 通用 PRD 模板
+  applications:
+    - applications/_overview.md                      # 跨应用总览（系统定位 / 数据流 / SoT）
+    - applications/jpos-board/knowledge/             # 看板后端知识（code-truth 六件套 + product-cognition）
+    - applications/jpos-board-frontend/knowledge/    # 看板前端代码真相（展示口径，非后端真值）

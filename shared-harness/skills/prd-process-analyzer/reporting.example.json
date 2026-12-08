@@ -1,0 +1,9 @@
+{
+  "schema": "prd-report-delivery/config/v1",
+  "mode": "auto",
+  "publisher": "joyspace",
+  "destination": {
+    "team_id": "REPLACE_WITH_YOUR_TEAM_ID",
+    "root_folder_id": "REPLACE_WITH_YOUR_DATE_PARENT_FOLDER_ID"
+  }
+}

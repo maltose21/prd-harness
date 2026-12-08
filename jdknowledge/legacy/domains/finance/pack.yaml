@@ -1,0 +1,71 @@
+# domains/finance 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/finance = 财经/京豆领域规则、风险与专项执行能力。
+# 本层不含单一应用的真实接口字段名（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 跨应用/京豆领域视角的规则、宪法、术语、逆向语义合法地住在 finance。
+
+name: finance
+version: 1.0.0
+layer: domains/finance
+description: >-
+  京豆（JD-Bean）财经域知识：业务宪法、跨应用联动、术语字典、豆种区分（普通豆/营销豆）、
+  三条逆向语义辨别闸（回滚/逆向退豆/过期）、京豆特有思考因子，以及财经耦合的执行能力
+  （prd-writer/prd-reviewer/scope-filter/knowledge-harvest）与京豆专属结构化输出块。
+  通用 PRD 方法论在 common；应用代码真相在 applications/<repo>。
+
+contains:
+  knowledge:
+    - path: knowledge/constitution.md
+      desc: 财经域业务宪法 8 条（CONST-001~004 通用财经；005~008 京豆/POP 特有，逐条标应用归属）
+    - path: knowledge/cross-app-rules.md
+      desc: 跨应用联动规则（XM-1~10）+ 三条逆向语义边界 + 豆种差异路径
+    - path: knowledge/glossary.md
+      desc: 京豆领域术语字典（含 sendpay/buid + 代码层开关名 chargeBackDowngradeSwitch 等）
+    - path: knowledge/learned-rules.md
+      desc: 京豆/财经域 PM 确认规则与排除规则（空骨架 + 关联触发格式）
+    - path: knowledge/bean-types.md
+      desc: 豆种区分（普通豆 vs 营销豆 vs POP京豆）——有效期/分桶/过期/退款口径差异 + 同库统一台账
+    - path: knowledge/reverse-semantics.md
+      desc: CN5 三条逆向语义辨别闸（回滚=还原 / 逆向退豆=补偿新发 / 过期=失效）+ 是否重算有效期决策
+    - path: knowledge/jingbean-factors.md
+      desc: 京豆特有思考因子（F2/TR8/CN6/G6/P8-P11/F3/M9b/EX1-6）——补充 common/knowledge/thinking-factors.md
+    - path: knowledge/business-rules-registry.md
+      desc: 跨应用规则注册表（BR-INC/CSM/BAL/POP/ACT-NNN 的 ID + 一行精华 + 应用归属；正文在 applications/<repo>/business-rules.md）
+
+  skills:
+    - path: skills/jdbean-prd-writer/SKILL.md
+      desc: PRD Writer（正向构建，写循环角色 + 京豆类型骨架/豆种/SN/CN5/MG 严重度）
+    - path: skills/jdbean-prd-reviewer/SKILL.md
+      desc: PRD Reviewer（反向验证，D1-D6 引 common 标准 + D7 类型化严重度财经专项）
+    - path: skills/jdbean-scope-filter/SKILL.md
+      desc: 京豆边界过滤（不做定价/活动/展示/支付/等级；逆向退豆在域内不过滤）
+    - path: skills/jdbean-knowledge-harvest/SKILL.md
+      desc: 终版 PRD 知识采集（harvest 流程 + 豆种归属/Core-write 禁令/营销豆普通豆去重硬规则）
+    - path: skills/jdbean-extract-pipeline/SKILL.md
+      desc: Phase 1 需求提取编排（迭代收敛 + 豆种 fork + SN/CN5 闸 + 发放四必问）
+    - path: skills/jdbean-draft-pipeline/SKILL.md
+      desc: Phase 2 产品 PRD 编排（Writer-Reviewer 循环 + 类型路由 + 京豆结构化块保全）
+    - path: skills/jdbean-deliver-pipeline/SKILL.md
+      desc: Phase 3 交付版裁剪编排（精简 + SN/CN5/双时钟结构化块保留）
+
+  templates:
+    - path: templates/jingbean-blocks.md
+      desc: 京豆专属结构化输出块（F2 多维屏蔽 / 到账双时钟 / 豆种对照 / SN+CN5 逆向辨别）——补充 common/templates/draft-prd.md
+    - path: templates/finance-risk-checklist.md
+      desc: 财经风险检查清单（资损不对称保守默认 / F3 防薅 / 幂等 / 补偿 / 验资前置 / 逆向边界 / 豆种不混写）
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  common:
+    - common/knowledge/thinking-factors.md          # 通用 15 类因子（本层 jingbean-factors 补充它）
+    - common/knowledge/requirement-type-spines.md   # 需求类型骨架（单一真相源）
+    - common/knowledge/thinking-model-checklist.md  # Reviewer D7 清单
+    - common/knowledge/thinking-model-grading.md    # D7 判级依据
+    - common/knowledge/thinking-patterns-framework.md # M1-M17 框架机制
+    - common/knowledge/writer-step-checklist.md     # Writer Step 自检
+    - common/knowledge/prd-quality-standard.md      # L0/L1/L2 门禁（L1-6 核心模式缺失）
+    - common/templates/draft-prd.md                 # 通用 PRD 模板（本层 jingbean-blocks 补充它）
+  applications:
+    - applications/_overview.md                      # 跨应用总览（边界 / 不做什么 / 历史决策）
+    - applications/<repo>/knowledge/                  # 知识（code-truth 六件套 + product-cognition）
+    - applications/<repo>/knowledge/product-cognition.md # 产品验证层（harvest 写入目标）
+    - applications/<repo>/knowledge/business-rules.md    # BR 详细正文权威版（注册表指向这里）

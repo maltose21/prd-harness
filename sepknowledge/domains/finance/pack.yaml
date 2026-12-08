@@ -1,0 +1,125 @@
+name: domains/finance
+version: 0.3.0
+description: >-
+  积分商城（finance 域）规则与事实层：代码验证的业务规则/宪法/术语/错误码/架构拓扑 +
+  跨模块联动规则 + 域思维框架（类型骨架/因子/检查清单）+ 知识运营技能与审查代理。
+  core 知识以代码为准（代码唯一来源），业务变动主要在 release 分支非 master。
+contains:
+  knowledge:
+    # 域事实/规则（G2）
+    - system-overview.md
+    - constitution.md
+    - business-rules.md
+    - glossary.md
+    - cross-module-rules.md
+    - product-scope.md
+    - learned-rules.md
+    - error-codes.md
+    # 域思维框架（G3）
+    - requirement-type-spines.md
+    - requirement-analysis-spines.md
+    - requirement-judgment-cases.md
+    - gap-judgment.md
+    - thinking-factors.md
+    - factor-index.md
+    - thinking-model-checklist.md
+    - thinking-model-grading.md
+    - writer-step-checklist.md
+    # 域专属过程/维度补充（common 的领域 overlay）
+    - requirements-dimensions-domain.md
+    - prd-process-rules-domain.md
+    # 架构拓扑（G2）
+    - architecture/overview.md
+    - architecture/capability-map.md
+    - architecture/cross-calls.md
+    - architecture/migration-status.md
+    - architecture/subsystem-registry.md
+    - architecture/capability-graph.yaml
+    - architecture/scripts/validate-capability-graph.py
+    - architecture/_aggregate/README.md
+    - architecture/_aggregate/call-chains.md
+    - architecture/_aggregate/config-and-rules.md
+    - architecture/code-context/index.md
+    - architecture/code-context/admin.shoppingbeans.jd.local.md
+    - architecture/code-context/bean-deduction-rule.md
+    - architecture/code-context/dispatchsvc.md
+    - architecture/code-context/fin-point-mall.md
+    - architecture/code-context/jbeanAccount.md
+    - architecture/code-context/jd-sep.md
+    - architecture/code-context/jifen-soa.md
+    - architecture/code-context/jingbean-binlake.md
+    - architecture/code-context/jingbean-core.md
+    - architecture/code-context/jingbean-data-work.md
+    - architecture/code-context/jingbean.dataBack.worker.md
+    - architecture/code-context/jpos-board-frontend.md
+    - architecture/code-context/jpos-board.md
+    - architecture/code-context/jpos.work.md
+    - architecture/code-context/jposMiddleware.md
+    - architecture/code-context/marketingbeans.md
+    - architecture/code-context/newadmin.jpos.md
+    - architecture/code-context/newsoa.jpos.md
+    - architecture/code-context/point-shop-sep-score.md
+    - architecture/code-context/point-shop-sep.md
+    - architecture/code-context/points-expire.md
+    - architecture/code-context/pop-bean-man.md
+    - architecture/code-context/pop-bean.md
+    - architecture/frontend-context/index.md
+    - architecture/frontend-context/design-tokens.md
+    - architecture/frontend-context/jdreact-client/address-list.md
+    - architecture/frontend-context/jdreact-client/goods-list.md
+    - architecture/frontend-context/jdreact-client/index.md
+    - architecture/frontend-context/jdreact-client/logistics.md
+    - architecture/frontend-context/jdreact-client/order-detail.md
+    - architecture/frontend-context/jdreact-client/order-list.md
+    - architecture/frontend-context/jdreact-client/product-detail.md
+    - architecture/frontend-context/jdreact-client/rule-info.md
+    - architecture/frontend-context/jdreact-client/score-list.md
+    - architecture/frontend-context/jdreact-client/settlement.md
+    - architecture/frontend-context/man-fe/account-list.md
+    - architecture/frontend-context/man-fe/activity-list.md
+    - architecture/frontend-context/man-fe/business-identity.md
+    - architecture/frontend-context/man-fe/business-list.md
+    - architecture/frontend-context/man-fe/category-list.md
+    - architecture/frontend-context/man-fe/coupon-type.md
+    - architecture/frontend-context/man-fe/data-center.md
+    - architecture/frontend-context/man-fe/integral-channel.md
+    - architecture/frontend-context/man-fe/index.md
+    - architecture/frontend-context/man-fe/order-log.md
+    - architecture/frontend-context/man-fe/permission-list.md
+    - architecture/frontend-context/man-fe/product-list.md
+    - architecture/frontend-context/man-fe/score-private.md
+    - architecture/frontend-context/man-fe/system-config.md
+    - architecture/frontend-context/man-fe/task-list.md
+    - architecture/frontend-context/man-fe/tenant-list.md
+    - architecture/frontend-context/man-fe/whitelist.md
+    - architecture/frontend-context/shop-brand/_menu-and-pages.md
+    - architecture/frontend-context/shop-brand/account-manage.md
+    - architecture/frontend-context/shop-brand/blacklist-manage.md
+    - architecture/frontend-context/shop-brand/channel-analysis.md
+    - architecture/frontend-context/shop-brand/channel-manage.md
+    - architecture/frontend-context/shop-brand/consume-give-blacklist.md
+    - architecture/frontend-context/shop-brand/consume-give-score.md
+    - architecture/frontend-context/shop-brand/delivery-template.md
+    - architecture/frontend-context/shop-brand/integral-manage.md
+    - architecture/frontend-context/shop-brand/integration-manage.md
+    - architecture/frontend-context/shop-brand/merchant-manage.md
+    - architecture/frontend-context/shop-brand/score-empty.md
+    - architecture/frontend-context/shop-brand/sep-good-manage.md
+    - architecture/frontend-context/shop-brand/user-record.md
+  templates:
+    - prd-domain-blocks.md
+    - judgment-card-template.md
+  skills:
+    - sep-prd-reviewer
+  agents:
+    - constitution-checker
+  commands:
+    - ask
+    - design
+    - distill
+    - harvest
+    - intake
+    - learn
+    - ground-check
+    - prototype
+    - sync-core

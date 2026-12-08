@@ -1,0 +1,53 @@
+name: admin.shoppingbeans.jd.local
+role: 购物返京豆系统（shopping cashback bean system）
+description: >-
+  购物返京豆计算与发放编排（三应用同仓：admin 后台 / soa 中间件 / worker 任务）。订单完成后
+  按商品类目返豆比率算应返京豆并发放、售后退款按件均摊逆向扣回、黑名单屏蔽、自营/POP 比率管理、
+  京豆多倍返、手动领取、商品赠豆、普票改增票重算，以及青绿/茅台/酒水/减碳值/PLUS 等多积分类型
+  发放与逆向扣除。京豆账户记账/余额/有效期委托下游京豆运营平台（JPos），本仓只产生发放/扣除指令
+  并维护自身台账。
+sourceOfTruth:
+  - 购物返豆计算结果（发豆/扣豆台账明细）
+  - 自营/POP 类目返豆比率配置
+  - 购物返豆黑名单（SKU/店铺屏蔽）
+  - 手动领取台账
+  - 送积分规则配置（AwardConfig）
+  - 京豆多倍返活动规则（命中计算侧）
+# 注：京豆账户余额/有效期/过期 不在本仓，归京豆运营平台（JPos）/ jifen-soa / marketingbeans
+repo: ~/jd-repos/admin.shoppingbeans.jd.local
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  # 大盘返豆计算（订单完成→比率→基础豆→上限→价值监控→重试）
+  calc: [BR-SHOP-001, BR-SHOP-002, BR-SHOP-003, BR-SHOP-004, BR-SHOP-005, BR-SHOP-006, BR-SHOP-007, BR-SHOP-008, BR-SHOP-009, BR-SHOP-010, BR-SHOP-011, BR-SHOP-012, BR-SHOP-013, BR-SHOP-014, BR-SHOP-017, BR-SHOP-036]
+  # 京豆发放/派发
+  send: [BR-SHOP-015, BR-SHOP-016]
+  # 售后退款逆向扣豆
+  refund: [BR-SHOP-018, BR-SHOP-019, BR-SHOP-020, BR-SHOP-021, BR-SHOP-022, BR-SHOP-023, BR-SHOP-024]
+  # 京豆多倍返
+  rebate: [BR-SHOP-025, BR-SHOP-026]
+  # 黑名单屏蔽
+  blacklist: [BR-SHOP-027, BR-SHOP-028]
+  # 手动领取 / PLUS 分支
+  collect: [BR-SHOP-029, BR-SHOP-030, BR-SHOP-031, BR-SHOP-032]
+  # 成本核算台账
+  ledger: [BR-SHOP-033]
+  # 购物车/商详预返查询
+  predict: [BR-SHOP-034]
+  # 普票改增票重算
+  invoice: [BR-SHOP-035]
+  # 多积分类型发放/逆向（青绿/茅台/酒水/减碳值/PLUS/黔货出山）
+  multipoint: [BR-SHOP-037, BR-SHOP-038]
+  # 送积分规则配置与命中检测（AwardConfig 多维白/黑名单）
+  awardconfig: [BR-SHOP-041]
+  # 自营/POP 比率 OA 审批
+  ratio: [BR-SHOP-039]
+  # 计算/派发总开关与抽数限流
+  switch: [BR-SHOP-040]

@@ -1,0 +1,40 @@
+# node-contract · program/ground-check
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.ground-check
+  title: 知识库健康检查
+  purpose: 扫描知识库的文件存在性/格式规范/内容质量/过期/图谱一致性/关联触发规则/概念覆盖/产品认知成熟度，输出只读健康报告。
+
+kind: standalone
+entryCommand: /ground-check
+
+inputs:
+  - name: scope
+    desc: 留空检查全部，或指定模块名
+    required: false
+
+outputs:
+  artifacts:
+    ground-check.report:
+      desc: 知识库健康报告（文件状态 / 格式问题 / 质量问题 / 过期检查 / 图谱一致性 / 概念覆盖 / 产品认知成熟度）
+
+primarySkill:
+  pack: common
+  name: jdbean-ground-check
+additionalSkills: []
+
+qualityGates:
+  - id: read-only
+    desc: 健康检查只读；过期项询问 PM [仍然有效]/[标记过期]/[需要更新]，不静默改。
+    source: commands/ground-check.md
+  - id: format-spec
+    desc: 校验 24 应用 code-truth 六件套、product-cognition 与各层必备章节，缺失标 ⚠️。
+    source: commands/ground-check.md
+    refs:
+      - { pack: common, path: common/knowledge/standards/knowledge-format.md }
+  - id: no-tech-in-kb
+    desc: 产品认知层不应含代码/技术细节，命中即报质量问题。
+    source: commands/ground-check.md
+  - id: product-cognition-maturity
+    desc: 识别 product-cognition 的 stub/待 PM 沉淀骨架/高密度待确认项，输出补齐建议，不自动写入。
+    source: common/skills/jdbean-ground-check/SKILL.md

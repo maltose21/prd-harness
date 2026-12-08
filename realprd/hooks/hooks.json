@@ -1,0 +1,85 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CLAUDE_PLUGIN_ROOT:-${CODEX_PLUGIN_ROOT:-$PWD}}\"; python3 \"$PLUGIN_ROOT/hooks/prd_flow.py\" hook pre",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CLAUDE_PLUGIN_ROOT:-${CODEX_PLUGIN_ROOT:-$PWD}}\"; python3 \"$PLUGIN_ROOT/hooks/prd_flow.py\" hook post",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-module-dimensions.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-postwrite.sh\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-module-dimensions.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-postwrite.sh\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-module-dimensions.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-postwrite.sh\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-session.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

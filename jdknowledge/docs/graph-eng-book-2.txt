@@ -1,0 +1,32 @@
+【全局·每份都含】
+目标:把 jdknowledge 从"Claude 读 md 软执行 PRD 流程"升级为"LangGraph 确定性执行"。同架构成品在 ~/Documents/trae_projects/realprd/engine/(8节点图,可读可抄,别改它)。改造分6份按序跑,你拿到第N份。
+分工:书1装环境建骨架/书2修活skill层/书3状态+图空跑/书4节点接活skill/书5门禁+熔断+异构gate/书6入口+续跑+端到端。
+铁律(违反即不合格):①知识库正文一行不改——product-prd-framework/、capability-map/、applications/ 只读;只新增 engine/。②asset、asset-shop 永远 BLOCKED,不碰。③依赖不进仓,用仓外venv。④先读 docs/PROGRESS.md 再动工;每份跑完往它追加一段,不删别人的。
+接缝:书N依赖书N-1产物。开工先跑上一份验收命令确认前置成立,数字不对就停,别在坏地基盖楼。
+
+════ 任务书 2/6:修活 skill 层 + 采集埋点验证 ════
+【为什么干】后面节点要靠 spawn agent 调 jdbean- skill 干活,可现在 24 个 jdbean- skill 的 symlink 全断了(指向已归档进 legacy/ 的 domains、common)。不修活,书4的节点无 skill 可调。这份还要坐实"节点调 skill 能被采集埋点采到"——这是整个改造的 go/no-go 闸,采不到就停。
+
+【先读】docs/PROGRESS.md;跑书1验收命令确认 venv 和 langgraph 就绪。读 legacy/common/skills/ 和 legacy/domains/finance/skills/ 下的目录(24个 skill 本体在这)。读 ~/.claude/skills/ 里 jdbean- 开头的 symlink 现状(全指向不存在的路径)。先写≤10行开工回执再动手。
+
+【必知的事实】烧库重建时 domains/、common/ 被 git mv 进了 legacy/,但 ~/.claude/skills/jdbean-* 的 symlink 没跟着改,于是全断。skill 本体没丢,在 legacy/ 里完好。
+
+【干什么】
+1. 决定 skill 活化方式(二选一,推荐A):
+   A. 把 24 个 jdbean- skill 从 legacy/ 复制或迁到一个不会被当"归档"的活目录(如 jdknowledge/skills/),重建 ~/.claude/skills/jdbean-* symlink 指向新位置。
+   B. 直接把 symlink 重指到 legacy/ 里的本体(更省事,但违背"legacy 只作历史归档"的项目铁律,不推荐)。
+2. 逐个验证 symlink 活了:readlink 指向的路径真实存在。
+3. 埋点验证(go/no-go):用书1的 venv 写个最小 spawn:subprocess 起 claude -p "用 Skill 工具调用 jdbean-draft-pipeline 做个空转",带 --allowedTools Skill Read。确认这次 Skill 工具调用被部门 skill-observer 采集到(查采集数据/Grafana,方式沿用本项目既有采集机制)。
+4. 采到→埋点这条命脉成立,写进 PROGRESS;采不到→立刻停,engine/BLOCKED.md 写清现象,不要继续书3。
+
+【我替领导拍的板】走方案A(skill 迁到活目录,不让 legacy 当运行时依赖);先只保证 draft/reviewer/extract/solution-design 等核心 skill 活化,冷门的一并做但优先级低。
+
+【完成条件(全命令,自己跑)】
+1. for s in ~/.claude/skills/jdbean-*; do t=$(readlink "$s"); [ -e "$t" ] || echo "断:$s"; done → 无任何"断:"输出(全部活)。
+2. ls ~/.claude/skills/jdbean-* | wc -l → 24。
+3. 埋点验证脚本跑完,能贴出"这次 Skill 调用被采集到"的证据(采集记录/截图/查询输出),而不是只说"应该采到了"。
+4. grep -rl "legacy" ~/.claude/skills/jdbean-draft-pipeline/ 2>/dev/null → 若走方案A,活化后的 skill 内容不再引用 legacy 路径(引用了就是没迁干净)。
+
+【止损】①埋点采不到=go/no-go 失败,停,写 BLOCKED.md,别硬推书3。②skill 只做位置活化,改路径引用可以,改业务规则正文不行。③连3次采不到就停交人。
+【反向验证(防假绿灯)】再 spawn 一个只 Read md、不用 Skill 工具的 agent,确认这种调用采集不到——证明你测的是 Skill 工具而非任何 claude 调用。贴两次对比输出。
+【进度】PROGRESS.md 追加"书2完成",记活化方式、24 skill 状态、埋点结论(采到/没采到+证据)。

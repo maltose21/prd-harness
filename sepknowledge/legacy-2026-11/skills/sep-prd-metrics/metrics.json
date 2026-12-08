@@ -1,0 +1,3913 @@
+[
+  {
+    "prd_id": "PRD-2026-001",
+    "base_id": "PRD-2026-001",
+    "quality_level": "L1",
+    "correction_count": 6,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 4,
+      "green": 2,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 4,
+      "kb_gap": 1,
+      "skill_harness_weak": 1
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=extracting",
+        "deliver/final.md exists"
+      ],
+      "raw_status": "extracting"
+    },
+    "tokens": {
+      "input": 110,
+      "output": 65866,
+      "cache_read": 4984945,
+      "cache_creation": 178726
+    },
+    "elapsed_seconds": 1183.7,
+    "cost_usd": 5.2567,
+    "cost_flag": null,
+    "sessions": 1,
+    "assistant_turns": 55,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 6,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      },
+      {
+        "file": "docs/prd/PRD-2026-001/draft/review-report-v2.md",
+        "level": "L1",
+        "n_findings": 0,
+        "parse_status": "no_active_findings",
+        "parse_strategy": "none"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3.1 白名单 / §7 R2",
+        "dimension": "D5/L2-2, D7-E8",
+        "text": "发券接口白名单为「正向枚举」，但 PLUS异业(type=29)第三方 code 透传为 P-29-{thirdCode}（命中清单透传、其余兜底 P-3168）——**动态码族无法预先逐一登记**，正向枚举如何覆盖需说明",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D5",
+        "source_quote": "发券接口白名单为「正向枚举」，但 PLUS异业(type=29)第三方 code 透传为 P-29-{thirdCode}（命中清单透传、其余兜底 P-3168）——**动态码族无法预先逐一登记**，正向枚举如何覆盖需说明"
+      },
+      {
+        "id": "F2",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3.1 失败路由表 / 异常场景",
+        "dimension": "D5/L2-2, D7-SM1",
+        "text": "发券结果含 PayCouponResultEnum=3「未知/发放中/超时」非确定失败态；exchange.md:81 该态走「重试发放而非取消」。失败路由表只枚举确定失败终态，**未含「发放未知/重试中」对外码归并**（归风控？保持原码？挂起？）",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D5",
+        "source_quote": "发券结果含 PayCouponResultEnum=3「未知/发放中/超时」非确定失败态；exchange.md:81 该态走「重试发放而非取消」。失败路由表只枚举确定失败终态，**未含「发放未知/重试中」对外码归并**（归风控？保持原码？挂起？）"
+      },
+      {
+        "id": "F3",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§5.1 联动 / §7",
+        "dimension": "D5/L2-4",
+        "text": "LR-001：兑换失败自动触发下架监控告警并**记录错误码**。归并改对外码后：①监控记录新风控码还是原码？②风控拦截（用户级、非商品问题）被计入失败是否**误触发商品自动下架**？§5.1 已覆盖客服查询口径，但漏了同构的「监控/下架」关联",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "漏",
+        "source_quote": "LR-001：兑换失败自动触发下架监控告警并**记录错误码**。归并改对外码后：①监控记录新风控码还是原码？②风控拦截（用户级、非商品问题）被计入失败是否**误触发商品自动下架**？§5.1 已覆盖客服查询口径，但漏了同构的「监控/下架」关联"
+      },
+      {
+        "id": "F4",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§9 订正清单",
+        "dimension": "D5/L2-4",
+        "text": "XM-5「风控仅在 jd-sep」是与 migration-status:17 同源的**第二处过期 KB 记录**（均早于 2026-06-23 capability-map「两套并存」更新）。PRD 只提议订正 migration-status:17，应一并把 XM-5 加入订正清单",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "category": "kb_gap",
+        "category_signal": "过期 KB",
+        "source_quote": "XM-5「风控仅在 jd-sep」是与 migration-status:17 同源的**第二处过期 KB 记录**（均早于 2026-06-23 capability-map「两套并存」更新）。PRD 只提议订正 migration-status:17，应一并把 XM-5 加入订正清单"
+      },
+      {
+        "id": "F5",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§2 依赖表 / §3.1",
+        "dimension": "D1",
+        "text": "验资接口归属 fin-point-mall：error-codes P-xxx 验资码（P-3057/P-8202/P-3031）支持此归属，但 capability-map:42 风控行只枚举「ERP订单/优惠券/PLUS异业/科技券4类」未含验资。weak-match，PRD 把验资作独立识别源③已比 capability-map 更细，可接受，仅提示",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "验资接口归属 fin-point-mall：error-codes P-xxx 验资码（P-3057/P-8202/P-3031）支持此归属，但 capability-map:42 风控行只枚举「ERP订单/优惠券/PLUS异业/科技券4类」未含验资。weak-match，PRD 把验资作独立识别源③已比 capability-map 更细，可接受，仅提示"
+      },
+      {
+        "id": "F6",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1:149",
+        "dimension": "D6",
+        "text": "正文出现「（P-xxx）」码空间标记，属业务化消歧（非类名/HTTP/表名），不算泄露；如追求零痕可改为「新架构错误码体系」",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-001/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "码空间",
+        "source_quote": "正文出现「（P-xxx）」码空间标记，属业务化消歧（非类名/HTTP/表名），不算泄露；如追求零痕可改为「新架构错误码体系」"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "ok",
+      "parse_issues": [],
+      "total_findings": 6,
+      "unique_fingerprints": 6,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 2,
+      "versions": [
+        "PRD-2026-001/review-report-v1.md",
+        "PRD-2026-001/review-report-v2.md"
+      ],
+      "variants": [
+        "PRD-2026-001"
+      ],
+      "clusters": [],
+      "note": null
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版缺 §3A「交互与页面」章节。",
+      "stderr": "final_md_missing_3a: BLOCK: 交付版缺 §3A「交互与页面」章节。\nmissing_docx: deliver/final.docx 不存在\nBLOCK: 交付版缺 §3A「交互与页面」章节。\n交付版必须含交互与页面（现状入口 + 各功能点页面/控件/流转 + 真实渲染截图）。\n纯后端无页面需求请在 §3A 显式标注「本需求无页面变更」。\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 0,
+      "unique_png_refs": 0,
+      "prototype_html_missing_count": 0,
+      "failures": [
+        {
+          "kind": "final_md_missing_3a",
+          "summary": "BLOCK: 交付版缺 §3A「交互与页面」章节。"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 152,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 4,
+        "green": 2,
+        "unknown": 0
+      },
+      "weighted_corrections": 4.6,
+      "weighted_density": 3.026,
+      "raw_density": 3.947,
+      "gate": "WARN",
+      "gate_reasons": [
+        "加权密度 3.026 > WARN 阈值 2.0"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-002",
+    "base_id": "PRD-2026-002",
+    "quality_level": "L1",
+    "correction_count": 6,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 3,
+      "green": 3,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 1,
+      "planning_weak": 5
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 375900,
+      "output": 812595,
+      "cache_read": 91531863,
+      "cache_creation": 84836649
+    },
+    "elapsed_seconds": 1144258.1,
+    "cost_usd": 23.7447,
+    "cost_flag": "627 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 2,
+    "assistant_turns": 715,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 6,
+        "parse_status": "ok",
+        "parse_strategy": "prose"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "必修问题（Writer 下一轮必须修）",
+        "location": "",
+        "dimension": "D2",
+        "text": "必修①【中·D2】执行引擎 `[已确认]` 过度声明，方向可能反。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "过度声明",
+        "source_quote": "必修①【中·D2】执行引擎 `[已确认]` 过度声明，方向可能反。"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "必修问题（Writer 下一轮必须修）",
+        "location": "",
+        "dimension": "D7/STK4",
+        "text": "必修②【中·D7/STK4】补执行时状态复核追问。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "复核",
+        "source_quote": "必修②【中·D7/STK4】补执行时状态复核追问。"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "必修问题（Writer 下一轮必须修）",
+        "location": "",
+        "dimension": "D5/STK8",
+        "text": "必修③【中·D5/STK8】补三层写对称性追问。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "补三层写对称性追问",
+        "source_quote": "必修③【中·D5/STK8】补三层写对称性追问。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议问题（可选优化）",
+        "location": "",
+        "dimension": "P8",
+        "text": "建议 A【轻·P8】",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "建议 A【轻·P8】"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议问题（可选优化）",
+        "location": "",
+        "dimension": "D6",
+        "text": "建议 B【轻·D6】",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "建议 B【轻·D6】"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议问题（可选优化）",
+        "location": "",
+        "dimension": "D7/AUTH",
+        "text": "建议 C【轻·D7/AUTH】",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-002/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "建议 C【轻·D7/AUTH】"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 6,
+      "unique_fingerprints": 6,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-002/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-002"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版缺 §3A「交互与页面」章节。",
+      "stderr": "final_md_missing_3a: BLOCK: 交付版缺 §3A「交互与页面」章节。\nmissing_docx: deliver/final.docx 不存在\nBLOCK: 交付版缺 §3A「交互与页面」章节。\n交付版必须含交互与页面（现状入口 + 各功能点页面/控件/流转 + 真实渲染截图）。\n纯后端无页面需求请在 §3A 显式标注「本需求无页面变更」。\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 0,
+      "unique_png_refs": 0,
+      "prototype_html_missing_count": 0,
+      "failures": [
+        {
+          "kind": "final_md_missing_3a",
+          "summary": "BLOCK: 交付版缺 §3A「交互与页面」章节。"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 133,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 3,
+        "green": 3,
+        "unknown": 0
+      },
+      "weighted_corrections": 3.9,
+      "weighted_density": 2.932,
+      "raw_density": 4.511,
+      "gate": "WARN",
+      "gate_reasons": [
+        "加权密度 2.932 > WARN 阈值 2.0"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-003",
+    "base_id": "PRD-2026-003",
+    "quality_level": "L1",
+    "correction_count": 8,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 2,
+      "yellow": 4,
+      "green": 2,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 4,
+      "pm_preference": 1,
+      "planning_weak": 3
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists",
+        "PRD-2026-003-final/ exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 79213,
+      "output": 5284078,
+      "cache_read": 795678648,
+      "cache_creation": 385137276
+    },
+    "elapsed_seconds": 2338576.4,
+    "cost_usd": 947.7789,
+    "cost_flag": "1968 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 17,
+    "assistant_turns": 4193,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 7,
+        "parse_status": "ok",
+        "parse_strategy": "emoji"
+      },
+      {
+        "file": "docs/prd/PRD-2026-003/draft/review-report-v2.md",
+        "level": "L1",
+        "n_findings": 1,
+        "parse_status": "ok",
+        "parse_strategy": "emoji"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "red",
+        "severity_raw": "🔴",
+        "location": "",
+        "dimension": "D1",
+        "text": "HIGH-1 — 规则4\"复用现状防重\"是 code-fact 误读（D1）",
+        "fix_suggestion": "改判为**新增校验**——创建落库前需 query 该活动商品在该 supplement_time 是否已有 Processing 任务，有则跳过。删除\"复用现状 uuId 防重\"的溯源，改标 `🆕 新增去重校验`。这也应回流修正 3.1 的\"消费写 overlay E6 命中\"论证。",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "code-fact",
+        "source_quote": "HIGH-1 — 规则4\"复用现状防重\"是 code-fact 误读（D1）"
+      },
+      {
+        "id": null,
+        "severity": "red",
+        "severity_raw": "🔴",
+        "location": "",
+        "dimension": "T3/D1/D6",
+        "text": "HIGH-2 — T3/规则116 与执行侧代码矛盾（D1/D6）",
+        "fix_suggestion": "修正 T3 前提（上限校验已存在于执行侧，问题应改问\"是否需要在创建时前置提示\"而非\"是否需要加上限\"）；规则116 补注\"实际追加 = min(设定量, 到点时可用库存)\"。",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "与执行侧代码矛盾",
+        "source_quote": "HIGH-2 — T3/规则116 与执行侧代码矛盾（D1/D6）"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "🟡",
+        "location": "",
+        "dimension": "D4/D5",
+        "text": "MEDIUM-3 — 现状已知的拒绝条件被当 [需确认:产品] 甩出（D4/D5）",
+        "fix_suggestion": "把上述代码已知条件补进 §3.1\"不生成条件\"表并标 `[from:jd-sep代码]`，将规则3 的 ⚠️ 收窄到真正未知的部分。",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "pm_preference",
+        "category_signal": "需确认:产品",
+        "source_quote": "MEDIUM-3 — 现状已知的拒绝条件被当 [需确认:产品] 甩出（D4/D5）"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "🟡",
+        "location": "",
+        "dimension": "D5",
+        "text": "MEDIUM-4 — 批量\"结构性制造\"最坏执行场景，创建侧打散缺失（D5，见特别审查#1）",
+        "fix_suggestion": "见特别审查#1，至少把\"创建侧时刻打散/同分钟条数上限\"作为本期入口层内的可选缓解（不碰执行侧），并把监控告警从\"可忽略\"提为建议必做。",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "缺失",
+        "source_quote": "MEDIUM-4 — 批量\"结构性制造\"最坏执行场景，创建侧打散缺失（D5，见特别审查#1）"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "🟡",
+        "location": "",
+        "dimension": "D5/D6/CN1",
+        "text": "MEDIUM-5 — 撤销×执行并发竞态未覆盖（D5/D6，CN10）",
+        "fix_suggestion": "验收8 补注\"撤销与到点执行的并发窗口内可能仍执行一次\"，或在执行前二次校验 yn；作为 [需确认:研发] 抛出。",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "竞态",
+        "source_quote": "MEDIUM-5 — 撤销×执行并发竞态未覆盖（D5/D6，CN10）"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "🟢",
+        "location": "",
+        "dimension": "OW/D5/M16",
+        "text": "LOW-6 — 现状 bySpuId 批量路径未 diff（D5，M16）",
+        "fix_suggestion": "§3.1 复用声明补一句\"现状 bySpuId 批量仅限积分加价购活动、按 spuId 维度；本需求是日期范围×多商品维度，二者不复用\"，把\"查全\"坐实。",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D5",
+        "source_quote": "LOW-6 — 现状 bySpuId 批量路径未 diff（D5，M16）"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "🟢",
+        "location": "",
+        "dimension": "OW/D2",
+        "text": "LOW-7 — 溯源注解泄漏字段名（D2）",
+        "fix_suggestion": "正文注解改业务语言\"[from:jd-sep代码 库存增量累加]\"，代码 token 收进 reasoning。 ---",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "泄漏",
+        "source_quote": "LOW-7 — 溯源注解泄漏字段名（D2）"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "🟡",
+        "location": "",
+        "dimension": "D1/D6",
+        "text": "MEDIUM-N1 — 规则5「青绿/父子」+规则4「业务组差异」误attribution 到本功能路径（D1/D6）",
+        "fix_suggestion": "本期对齐`。规则3（商品状态·执行侧）、规则4-日期（活动窗·创建侧）保持 `[from:代码]` 不动。§8 溯源第 10 行同步收窄。 ---",
+        "source_file": "docs/prd/PRD-2026-003/draft/review-report-v2.md",
+        "category": "skill_harness_weak",
+        "category_signal": "误attribution",
+        "source_quote": "MEDIUM-N1 — 规则5「青绿/父子」+规则4「业务组差异」误attribution 到本功能路径（D1/D6）"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "ok",
+      "parse_issues": [],
+      "total_findings": 17,
+      "unique_fingerprints": 16,
+      "recurring_fingerprints": 1,
+      "recurrences": 1,
+      "repeat_rate": 0.0588,
+      "regression_rate": 0.0625,
+      "n_versions": 6,
+      "versions": [
+        "PRD-2026-003-final/review-report-v1.md",
+        "PRD-2026-003-rerun2/review-report-v1.md",
+        "PRD-2026-003-rerun/review-report-v1.md",
+        "PRD-2026-003-rerun/review-report-v2.md",
+        "PRD-2026-003/review-report-v1.md",
+        "PRD-2026-003/review-report-v2.md"
+      ],
+      "variants": [
+        "PRD-2026-003",
+        "PRD-2026-003-final",
+        "PRD-2026-003-rerun",
+        "PRD-2026-003-rerun2"
+      ],
+      "clusters": [
+        {
+          "fingerprint": "s:D7|planning_weak",
+          "kind": "structural",
+          "codes": [
+            "D7"
+          ],
+          "category": "planning_weak",
+          "n_occurrences": 2,
+          "n_versions": 2,
+          "versions": [
+            "PRD-2026-003-rerun2/review-report-v1.md",
+            "PRD-2026-003-rerun/review-report-v1.md"
+          ],
+          "examples": [
+            "批量写防重已标待研发，合规降级",
+            "批量落库部分失败口径建议给产品默认倾向"
+          ]
+        }
+      ],
+      "note": null
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 5 张原型 PNG 缺少同名 HTML 存证\nmissing_docx: deliver/final.docx 不存在\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-003/real-02-goodtable.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-02-goodtable.html）\n  - ../../../prototypes/PRD-2026-003/real-03-stocktask.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-03-stocktask.html）\n  - ../../../prototypes/PRD-2026-003/real-04-addtask.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-04-addtask.html）\n  - ../../../prototypes/PRD-2026-003/real-05-batch-entry.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-05-batch-entry.html）\n  - ../../../prototypes/PRD-2026-003/real-06-batch-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003/deliver/../../../prototypes/PRD-2026-003/real-06-batch-dialog.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 5,
+      "unique_png_refs": 5,
+      "prototype_html_missing_count": 5,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 5 张原型 PNG 缺少同名 HTML 存证"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 250,
+      "size_unit": 100,
+      "severity": {
+        "red": 2,
+        "yellow": 4,
+        "green": 2,
+        "unknown": 0
+      },
+      "weighted_corrections": 10.6,
+      "weighted_density": 4.24,
+      "raw_density": 3.2,
+      "gate": "FAIL",
+      "gate_reasons": [
+        "2 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-003-final",
+    "base_id": "PRD-2026-003",
+    "quality_level": "L1",
+    "correction_count": 0,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-003'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-003-final/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 0,
+        "parse_status": "no_active_findings",
+        "parse_strategy": "none"
+      }
+    ],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: PRD中包含技术细节，请使用业务语言重写：",
+      "stderr": "final_md_technical_terms: BLOCK: PRD中包含技术细节，请使用业务语言重写：\nfinal_md_inference_markers: final.md 残留推断/推测标记（9 处）\nprototype_html_missing: §3A 引用 7 张原型 PNG 缺少同名 HTML 存证\nmissing_docx: deliver/final.docx 不存在\nBLOCK: PRD中包含技术细节，请使用业务语言重写：\n\n❌ 业务伪装技术词(改写为业务后果/处理规则，如保留历史记录、后台任务、对应处理步骤):\n34:### 3.2 追加库存任务状态机（执行 / 撤销 / 过期）\n174:  - 状态下拉：全部 / 待执行 / 执行成功 / 执行失败 / 已撤销 / 已过期（全枚举，对齐 §3.2 状态机）；默认\"全部\"。\n188:- **撤销按钮可用条件**：仅\"待执行\"状态可点；执行成功/执行失败/已撤销/已过期一律置灰不可点（对齐 §3.2 状态机——终态不可再流转）。\n209:- **各状态标记颜色语义** ⚠️[推断具体色值，语义对齐 §3.2 状态机；沿用现状表格\"可兑=绿/不可兑=红\"的配色习惯]：\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 7,
+      "unique_png_refs": 7,
+      "prototype_html_missing_count": 7,
+      "failures": [
+        {
+          "kind": "final_md_technical_terms",
+          "summary": "BLOCK: PRD中包含技术细节，请使用业务语言重写："
+        },
+        {
+          "kind": "final_md_inference_markers",
+          "summary": "final.md 残留推断/推测标记（9 处）"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 7 张原型 PNG 缺少同名 HTML 存证"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 244,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": 0.0,
+      "raw_density": 0.0,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-003-rerun",
+    "base_id": "PRD-2026-003",
+    "quality_level": "L2",
+    "correction_count": 5,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 2,
+      "green": 3,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 2,
+      "planning_weak": 3
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-003'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 5,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      },
+      {
+        "file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v2.md",
+        "level": "L2",
+        "n_findings": 0,
+        "parse_status": "no_active_findings",
+        "parse_strategy": "none"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3.1④ vs §3.2 状态表",
+        "dimension": "D4/D7 SM1",
+        "text": "过期未执行任务停留\"待执行\"成僵尸态，与\"无悬空中间态\"矛盾。建议增\"已过期\"终态或显式标注处置",
+        "fix_suggestion": "增\"已过期\"终态或显式标注处置",
+        "source_file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "与\"无悬空中间态\"矛盾",
+        "source_quote": "过期未执行任务停留\"待执行\"成僵尸态，与\"无悬空中间态\"矛盾。建议增\"已过期\"终态或显式标注处置"
+      },
+      {
+        "id": "F2",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3.1 边界（缺项）",
+        "dimension": "D5/D3",
+        "text": "分片商品批量追加未确认；common-risks：分片走不同路径且不可归还。已列青绿/父子却漏分片",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "未确认",
+        "source_quote": "分片商品批量追加未确认；common-risks：分片走不同路径且不可归还。已列青绿/父子却漏分片"
+      },
+      {
+        "id": "F3",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1 前置",
+        "dimension": "D5",
+        "text": "批量追加是否对全部商品类型一视同仁未明（R083 预占仅自定义+优惠券）",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D5",
+        "source_quote": "批量追加是否对全部商品类型一视同仁未明（R083 预占仅自定义+优惠券）"
+      },
+      {
+        "id": "F4",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§0.5/§5.2",
+        "dimension": "D6",
+        "text": "cron/QPS 可换纯业务语言",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "可换纯业务语言",
+        "source_quote": "cron/QPS 可换纯业务语言"
+      },
+      {
+        "id": "F5",
+        "severity": "green",
+        "severity_raw": "提醒（已处理）",
+        "location": "§3.1+§6 R2",
+        "dimension": "D7 3.1",
+        "text": "批量写防重已标待研发，合规降级",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "批量写防重已标待研发，合规降级"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 7 张原型 PNG 缺少同名 HTML 存证\nmissing_docx: deliver/final.docx 不存在\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-003-rerun/real-01-goodtable.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-01-goodtable.html）\n  - ../../../prototypes/PRD-2026-003-rerun/real-02-stocktask.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-02-stocktask.html）\n  - ../../../prototypes/PRD-2026-003-rerun/real-03-batch-entry.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-03-batch-entry.html）\n  - ../../../prototypes/PRD-2026-003-rerun/real-04-batch-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-04-batch-dialog.html）\n  - ../../../prototypes/PRD-2026-003-rerun/real-05-batch-result.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-05-batch-result.html）\n  - ../../../prototypes/PRD-2026-003-rerun/real-06-tasklist-cancel.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-06-tasklist-cancel.html）\n  - ../../../prototypes/PRD-2026-003-rerun/real-07-result-display.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-003-rerun/deliver/../../../prototypes/PRD-2026-003-rerun/real-07-result-display.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 7,
+      "unique_png_refs": 7,
+      "prototype_html_missing_count": 7,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 7 张原型 PNG 缺少同名 HTML 存证"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 189,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 2,
+        "green": 3,
+        "unknown": 0
+      },
+      "weighted_corrections": 2.9,
+      "weighted_density": 1.534,
+      "raw_density": 2.646,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-003-rerun2",
+    "base_id": "PRD-2026-003",
+    "quality_level": "L2",
+    "correction_count": 4,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 4,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 3,
+      "kb_gap": 1
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-003'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-003-rerun2/draft/review-report-v1.md",
+        "level": "L2",
+        "n_findings": 4,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.2 降级矩阵",
+        "dimension": "D7",
+        "text": "\"历史无实际补入→'—'\"标 DISP4 偏松，实为 P9 历史空值兼容；语义已处理，仅锚点标注需改",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun2/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "\"历史无实际补入→'—'\"标 DISP4 偏松，实为 P9 历史空值兼容；语义已处理，仅锚点标注需改"
+      },
+      {
+        "id": "F2",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "trace §3.1",
+        "dimension": "D7",
+        "text": "\"可用库存=商品库存−预占\"归 STK4 偏松，实为盈余算出量/STK8；PRD 正文表述准确",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun2/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "\"可用库存=商品库存−预占\"归 STK4 偏松，实为盈余算出量/STK8；PRD 正文表述准确"
+      },
+      {
+        "id": "F3",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§6-7",
+        "dimension": "D5",
+        "text": "分片热点商品批量追加执行路径一致性 KB 未表态（仅\"归还\"有硬限制），作 §7 一句提醒",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-003-rerun2/draft/review-report-v1.md",
+        "category": "kb_gap",
+        "category_signal": "KB 未",
+        "source_quote": "分片热点商品批量追加执行路径一致性 KB 未表态（仅\"归还\"有硬限制），作 §7 一句提醒"
+      },
+      {
+        "id": "F4",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§6.7",
+        "dimension": "D7",
+        "text": "批量落库部分失败口径建议给产品默认倾向",
+        "fix_suggestion": "给产品默认倾向",
+        "source_file": "docs/prd/PRD-2026-003-rerun2/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "批量落库部分失败口径建议给产品默认倾向"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: PRD中包含技术细节，请使用业务语言重写：",
+      "stderr": "final_md_technical_terms: BLOCK: PRD中包含技术细节，请使用业务语言重写：\nprototype_html_missing: §3A 引用 7 张原型 PNG 缺少同名 HTML 存证\nBLOCK: PRD中包含技术细节，请使用业务语言重写：\n\n❌ 业务伪装技术词(改写为业务后果/处理规则，如保留历史记录、后台任务、对应处理步骤):\n39:- 功能简述：聚合展示批量建出的任务，支持筛选、单条/批量撤销。撤销 = 将任务置为无效（不再被执行），非物理删除。\n",
+      "docx_exists": true,
+      "docx_media_count": 7,
+      "png_refs": 7,
+      "unique_png_refs": 7,
+      "prototype_html_missing_count": 7,
+      "failures": [
+        {
+          "kind": "final_md_technical_terms",
+          "summary": "BLOCK: PRD中包含技术细节，请使用业务语言重写："
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 7 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 105,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 4,
+        "unknown": 0
+      },
+      "weighted_corrections": 1.2,
+      "weighted_density": 1.143,
+      "raw_density": 3.81,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-004",
+    "base_id": "PRD-2026-004",
+    "quality_level": "L2",
+    "correction_count": 6,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 1,
+      "yellow": 0,
+      "green": 5,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 2,
+      "planning_weak": 4
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 99196,
+      "output": 806669,
+      "cache_read": 131100001,
+      "cache_creation": 72237704
+    },
+    "elapsed_seconds": 1829866.2,
+    "cost_usd": 245.3996,
+    "cost_flag": "296 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 2,
+    "assistant_turns": 656,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-004/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 4,
+        "parse_status": "ok",
+        "parse_strategy": "prose"
+      },
+      {
+        "file": "docs/prd/PRD-2026-004/draft/review-report-v3.md",
+        "level": "L2",
+        "n_findings": 2,
+        "parse_status": "ok",
+        "parse_strategy": "prose"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "red",
+        "severity_raw": "必须修复（阻塞交付，不推翻主体）",
+        "location": "",
+        "dimension": "D5/D4",
+        "text": "[D5/D4] 精细化规则改写成黑名单并穷尽分区：明确\"仅当活动类型为{指定价格订单,0元单}时替换文案；其余所有会创促类型（普通/加价购/营销等）一律保留原三条提示\"。删除\"判断是否属于会创促的类型\"白名单式措辞。§3.1 表补一行\"其他 ERP 会创促类型 → 保持原文案\"。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-004/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "措辞",
+        "source_quote": "[D5/D4] 精细化规则改写成黑名单并穷尽分区：明确\"仅当活动类型为{指定价格订单,0元单}时替换文案；其余所有会创促类型（普通/加价购/营销等）一律保留原三条提示\"。删除\"判断是否属于会创促的类型\"白名单式措辞。§3.1 表补一行\"其他 ERP 会创促类型 → 保持原文案\"。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议修复（非阻塞）",
+        "location": "",
+        "dimension": "D4",
+        "text": "[D4] 明确\"0元单\"判定为复合条件（特定活动类型 + 0元开关），提醒前端判定与后端复合条件一致。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-004/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D4",
+        "source_quote": "[D4] 明确\"0元单\"判定为复合条件（特定活动类型 + 0元开关），提醒前端判定与后端复合条件一致。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议修复（非阻塞）",
+        "location": "",
+        "dimension": "D6",
+        "text": "[D6] §3.1 补回\"非ERP订单不创促\"并注\"提示区本就隐藏、无需处理\"，与 extract 对齐。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-004/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "[D6] §3.1 补回\"非ERP订单不创促\"并注\"提示区本就隐藏、无需处理\"，与 extract 对齐。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议修复（非阻塞）",
+        "location": "",
+        "dimension": "D2",
+        "text": "[措辞] \"普通活动订单\"注明含义=除指定价格/0元单外的会创促 ERP 类型，避免当成单一枚举。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-004/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "措辞",
+        "source_quote": "[措辞] \"普通活动订单\"注明含义=除指定价格/0元单外的会创促 ERP 类型，避免当成单一枚举。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议修复（非阻塞）",
+        "location": "",
+        "dimension": "D9",
+        "text": "划清与\"保存并返回\"按钮边界：本页有第二个提交型按钮\"保存并返回\"(:709，已自带 $confirm)，与\"确定\"互斥、不冲突，但 §3.3 只提\"确定\"，建议补一句边界说明防研发误改/漏改。",
+        "fix_suggestion": "补一句边界说明防研发误改/漏改。",
+        "source_file": "docs/prd/PRD-2026-004/draft/review-report-v3.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "划清与\"保存并返回\"按钮边界：本页有第二个提交型按钮\"保存并返回\"(:709，已自带 $confirm)，与\"确定\"互斥、不冲突，但 §3.3 只提\"确定\"，建议补一句边界说明防研发误改/漏改。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "建议修复（非阻塞）",
+        "location": "",
+        "dimension": "D9",
+        "text": "京东参考价红字宜产品复核：该项是只读参考值（非用户所设），标红字是否合适，并入 P-c 一起确认。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-004/draft/review-report-v3.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "京东参考价红字宜产品复核：该项是只读参考值（非用户所设），标红字是否合适，并入 P-c 一起确认。"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "ok",
+      "parse_issues": [],
+      "total_findings": 6,
+      "unique_fingerprints": 5,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 2,
+      "versions": [
+        "PRD-2026-004/review-report-v1.md",
+        "PRD-2026-004/review-report-v3.md"
+      ],
+      "variants": [
+        "PRD-2026-004"
+      ],
+      "clusters": [],
+      "note": null
+    },
+    "quality_score": {
+      "scores": {
+        "source_annotation": 88,
+        "field_coverage": 90,
+        "business_language": 96,
+        "risk_closure": 82
+      },
+      "evidence": {
+        "source_annotation": "价格提示三条规则均标注来源(创促规则复核无误)；仅个别默认值口径为产品自决",
+        "field_coverage": "四类活动分区(加价购/营销/普通/会创促)交互分支穷尽，字段级到位",
+        "business_language": "全文零技术术语泄漏，'创建促销/京东价/划线价'均业务语言",
+        "risk_closure": "'会创促'白名单式措辞的回归风险已在评审澄清并收敛，非阻塞"
+      },
+      "overall": 89,
+      "overall_claimed": 89,
+      "band": "L2",
+      "judge_model": "claude-sonnet-5",
+      "generator_model": "claude-opus-4-8",
+      "invalid": null,
+      "source": "sample_fixture",
+      "status": "sample",
+      "has_final": true
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 4 张原型 PNG 缺少同名 HTML 存证\nmissing_docx: deliver/final.docx 不存在\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-004/real-01-config-normal.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-01-config-normal.html）\n  - ../../../prototypes/PRD-2026-004/real-02-config-modified.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-02-config-modified.html）\n  - ../../../prototypes/PRD-2026-004/real-03-confirm-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-03-confirm-dialog.html）\n  - ../../../prototypes/PRD-2026-004/real-04-confirm-no-refprice.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-004/deliver/../../../prototypes/PRD-2026-004/real-04-confirm-no-refprice.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 4,
+      "unique_png_refs": 4,
+      "prototype_html_missing_count": 4,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 4 张原型 PNG 缺少同名 HTML 存证"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 217,
+      "size_unit": 100,
+      "severity": {
+        "red": 1,
+        "yellow": 0,
+        "green": 5,
+        "unknown": 0
+      },
+      "weighted_corrections": 4.5,
+      "weighted_density": 2.074,
+      "raw_density": 2.765,
+      "gate": "FAIL",
+      "gate_reasons": [
+        "1 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-005",
+    "base_id": "PRD-2026-005",
+    "quality_level": "L1",
+    "correction_count": 2,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 1,
+      "yellow": 0,
+      "green": 1,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 2
+    },
+    "writer_reviewer_rounds": 1,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=in_progress",
+        "deliver/final.md exists"
+      ],
+      "raw_status": "in_progress"
+    },
+    "tokens": {
+      "input": 58876,
+      "output": 1251354,
+      "cache_read": 140525290,
+      "cache_creation": 70422182
+    },
+    "elapsed_seconds": 351395.6,
+    "cost_usd": 95.3644,
+    "cost_flag": "594 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 6,
+    "assistant_turns": 946,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-005/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 2,
+        "parse_status": "ok",
+        "parse_strategy": "dimension_table"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "red",
+        "severity_raw": "must-fix",
+        "location": "",
+        "dimension": "D1 溯源",
+        "text": "⚠️ must-fix（已修）：v1 §3.1 \"创建时校验库存+可用库存为0创建跳过\" 标 [from:现状] 是造假——代码核实现状创建仅校验数量/时刻，库存只在执行时校验。v2 已改为\"执行时校验、创建不拦\"",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-005/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "造假",
+        "source_quote": "⚠️ must-fix（已修）：v1 §3.1 \"创建时校验库存+可用库存为0创建跳过\" 标 [from:现状] 是造假——代码核实现状创建仅校验数量/时刻，库存只在执行时校验。v2 已改为\"执行时校验、创建不拦\""
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "should",
+        "location": "",
+        "dimension": "D2 语言合规",
+        "text": "⚠️ should（已修）：v1 §5.2/§8 泄漏 worker/handler/表 → v2 改业务语言",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-005/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "泄漏",
+        "source_quote": "⚠️ should（已修）：v1 §5.2/§8 泄漏 worker/handler/表 → v2 改业务语言"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 2,
+      "unique_fingerprints": 2,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-005/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-005"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-005/01-current.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-005/deliver/../../../prototypes/PRD-2026-005/01-current.html）\n  - ../../../prototypes/PRD-2026-005/02-batch-create.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-005/deliver/../../../prototypes/PRD-2026-005/02-batch-create.html）\n  - ../../../prototypes/PRD-2026-005/03-manage-result.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-005/deliver/../../../prototypes/PRD-2026-005/03-manage-result.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 3,
+      "png_refs": 3,
+      "unique_png_refs": 3,
+      "prototype_html_missing_count": 3,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 3 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 160,
+      "size_unit": 100,
+      "severity": {
+        "red": 1,
+        "yellow": 0,
+        "green": 1,
+        "unknown": 0
+      },
+      "weighted_corrections": 3.3,
+      "weighted_density": 2.062,
+      "raw_density": 1.25,
+      "gate": "FAIL",
+      "gate_reasons": [
+        "1 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-006",
+    "base_id": "PRD-2026-006",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 1237,
+      "output": 21814,
+      "cache_read": 1088930,
+      "cache_creation": 1001487
+    },
+    "elapsed_seconds": 302.2,
+    "cost_usd": null,
+    "cost_flag": "26 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 1,
+    "assistant_turns": 26,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "missing_report",
+      "parse_issues": [],
+      "total_findings": 0,
+      "unique_fingerprints": 0,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": null,
+      "regression_rate": null,
+      "n_versions": 0,
+      "versions": [],
+      "variants": [
+        "PRD-2026-006"
+      ],
+      "clusters": [],
+      "note": "no review-report for this base_id — recurrence unknown"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 1 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-006/00-现状-活动商品列表.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-006/deliver/../../../prototypes/PRD-2026-006/00-现状-活动商品列表.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 3,
+      "png_refs": 3,
+      "unique_png_refs": 3,
+      "prototype_html_missing_count": 1,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 1 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 117,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-007",
+    "base_id": "PRD-2026-007",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=in-progress",
+        "deliver/final.md exists"
+      ],
+      "raw_status": "in-progress"
+    },
+    "tokens": {
+      "input": 29652769,
+      "output": 1876585,
+      "cache_read": 549144590,
+      "cache_creation": 14480656
+    },
+    "elapsed_seconds": 3107084.8,
+    "cost_usd": 9.0643,
+    "cost_flag": "4207 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 8,
+    "assistant_turns": 4228,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 6,
+      "unique_fingerprints": 5,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-007-iso/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-007",
+        "PRD-2026-007-batch-175206",
+        "PRD-2026-007-iso"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。",
+      "stderr": "final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\nprototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证\nmissing_docx: deliver/final.docx 不存在\nBLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\ndeliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：\n92:- **Q1 — 批量撤销是否需覆盖\"已成功任务→回收已补库存\"？** 默认**只撤等待中、不回收**。依据：撤销=停未执行计划；回收=库存逆向（归还/为负/超卖），破坏半径大、属独立能力。不对就改（若需回收，本期范围整体扩一圈）。\n101:### 代拍决策（不对就改）\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 3,
+      "unique_png_refs": 3,
+      "prototype_html_missing_count": 3,
+      "failures": [
+        {
+          "kind": "final_md_draft_decision_markers",
+          "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 3 张原型 PNG 缺少同名 HTML 存证"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 105,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-007-batch-175206",
+    "base_id": "PRD-2026-007",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": 2,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-007'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 5 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-007-batch-175206/01-current-single-task-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/01-current-single-task-dialog.html）\n  - ../../../prototypes/PRD-2026-007-batch-175206/02-current-single-add-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/02-current-single-add-dialog.html）\n  - ../../../prototypes/PRD-2026-007-batch-175206/04-batch-add-dialog.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/04-batch-add-dialog.html）\n  - ../../../prototypes/PRD-2026-007-batch-175206/05-batch-add-filled.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/05-batch-add-filled.html）\n  - ../../../prototypes/PRD-2026-007-batch-175206/03-batch-list-with-status-actual.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-007-batch-175206/deliver/../../../prototypes/PRD-2026-007-batch-175206/03-batch-list-with-status-actual.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 5,
+      "png_refs": 5,
+      "unique_png_refs": 5,
+      "prototype_html_missing_count": 5,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 5 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 208,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-007-iso",
+    "base_id": "PRD-2026-007",
+    "quality_level": "L1",
+    "correction_count": 6,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 3,
+      "green": 3,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 5,
+      "skill_harness_weak": 1
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-007'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 6,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "",
+        "dimension": "D4",
+        "text": "\"撤销=软删保留可见\"存疑：现状软删=对所有查询不可见、状态枚举无\"已撤销\"值，要保留可见须新增状态+放开查询",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D4",
+        "source_quote": "\"撤销=软删保留可见\"存疑：现状软删=对所有查询不可见、状态枚举无\"已撤销\"值，要保留可见须新增状态+放开查询"
+      },
+      {
+        "id": "F2",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "",
+        "dimension": "D7/L1-7",
+        "text": "全文无 §3A 字段级交互规格",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "全文无 §3A 字段级交互规格"
+      },
+      {
+        "id": "F3",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "",
+        "dimension": "D5/L2-2",
+        "text": "分片热点商品批量追加未扫（走不同扣减路径）",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "未扫",
+        "source_quote": "分片热点商品批量追加未扫（走不同扣减路径）"
+      },
+      {
+        "id": "F4",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D7-B",
+        "text": "3.1 未点名 T6 定时调度因子，\"周期化每日/每月\"未正面回答",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "3.1 未点名 T6 定时调度因子，\"周期化每日/每月\"未正面回答"
+      },
+      {
+        "id": "F5",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D6/L0-3",
+        "text": "§8 溯源含技术词（DAO/SQL/worker/id）",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "溯源含",
+        "source_quote": "§8 溯源含技术词（DAO/SQL/worker/id）"
+      },
+      {
+        "id": "F6",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D4/L2-1",
+        "text": "(a) §3.3 状态枚举漏\"已撤销\" (b) 入口衔接未交代",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-007-iso/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "漏",
+        "source_quote": "(a) §3.3 状态枚举漏\"已撤销\" (b) 入口衔接未交代"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含产品待确认项。",
+      "stderr": "final_md_product_pending: BLOCK: 交付版仍含产品待确认项。\nprototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证\nBLOCK: 交付版仍含产品待确认项。\ndeliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：\n156:**待产品确认（唯一）**：批量撤销对**已执行成功**的任务是否需\"撤销并回收已补库存\"？**当前方案：不回收**——撤销只对\"等待中\"生效，已补入的库存不撤回（建错走\"立即手动调整库存\"另处理）。若运营确需\"补错能撤回库存\"，本期需整体扩围（涉及库存逆向回收，风险大得多），须单独设计。\n",
+      "docx_exists": true,
+      "docx_media_count": 3,
+      "png_refs": 3,
+      "unique_png_refs": 3,
+      "prototype_html_missing_count": 3,
+      "failures": [
+        {
+          "kind": "final_md_product_pending",
+          "summary": "BLOCK: 交付版仍含产品待确认项。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 3 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 156,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 3,
+        "green": 3,
+        "unknown": 0
+      },
+      "weighted_corrections": 3.9,
+      "weighted_density": 2.5,
+      "raw_density": 3.846,
+      "gate": "WARN",
+      "gate_reasons": [
+        "加权密度 2.5 > WARN 阈值 2.0"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-008",
+    "base_id": "PRD-2026-008",
+    "quality_level": "L1",
+    "correction_count": 2,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 1,
+      "yellow": 1,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 1,
+      "kb_gap": 1
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 111600,
+      "output": 533533,
+      "cache_read": 19180521,
+      "cache_creation": 16918463
+    },
+    "elapsed_seconds": 18512.3,
+    "cost_usd": 16.1019,
+    "cost_flag": "228 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 5,
+    "assistant_turns": 273,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-008/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 2,
+        "parse_status": "ok",
+        "parse_strategy": "prose"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "red",
+        "severity_raw": "Must-fix（severity 排序）",
+        "location": "",
+        "dimension": "D8",
+        "text": "[SEVERE / D8] 补\"整批事务回滚对称性\"落点（§6 待产研 或 §4 验收）：批量建单部分插入失败须整批回滚，避免半批+批次号不全。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-008/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D8",
+        "source_quote": "[SEVERE / D8] 补\"整批事务回滚对称性\"落点（§6 待产研 或 §4 验收）：批量建单部分插入失败须整批回滚，避免半批+批次号不全。"
+      },
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "Must-fix（severity 排序）",
+        "location": "",
+        "dimension": "D1/D5",
+        "text": "[MEDIUM / D1+D5] 改写 §3.1 规则4：现状代码无记录级去重（`repeatCheck` 仅 uuId 缓存），(活动商品+时刻)键是 design 提案非\"沿用\"。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-008/draft/review-report-v1.md",
+        "category": "kb_gap",
+        "category_signal": "无记录",
+        "source_quote": "[MEDIUM / D1+D5] 改写 §3.1 规则4：现状代码无记录级去重（`repeatCheck` 仅 uuId 缓存），(活动商品+时刻)键是 design 提案非\"沿用\"。"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "ok",
+      "parse_issues": [],
+      "total_findings": 4,
+      "unique_fingerprints": 3,
+      "recurring_fingerprints": 1,
+      "recurrences": 1,
+      "repeat_rate": 0.25,
+      "regression_rate": 0.3333,
+      "n_versions": 2,
+      "versions": [
+        "PRD-2026-008-iso-b/review-report-v1.md",
+        "PRD-2026-008/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-008",
+        "PRD-2026-008-iso-b"
+      ],
+      "clusters": [
+        {
+          "fingerprint": "s:D8|planning_weak",
+          "kind": "structural",
+          "codes": [
+            "D8"
+          ],
+          "category": "planning_weak",
+          "n_occurrences": 2,
+          "n_versions": 2,
+          "versions": [
+            "PRD-2026-008-iso-b/review-report-v1.md",
+            "PRD-2026-008/review-report-v1.md"
+          ],
+          "examples": [
+            "[SEVERE / D8] 补\"整批事务回滚对称性\"落点（§6 待产研 或 §4 验收）：批量建单部分插入失败须整批回滚，避免半批+批次号不全。",
+            "D8：design\"放开查询会改变单条版列表行为、需确认\"未落 → 已补 §3.3 ⚠️[需确认:研发] 确认项。"
+          ]
+        }
+      ],
+      "note": null
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 6 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-008/p0-baseline-single.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p0-baseline-single.html）\n  - ../../../prototypes/PRD-2026-008/p1-batch-create-form.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p1-batch-create-form.html）\n  - ../../../prototypes/PRD-2026-008/p2-batch-create-result.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p2-batch-create-result.html）\n  - ../../../prototypes/PRD-2026-008/p4-cancel-confirm.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p4-cancel-confirm.html）\n  - ../../../prototypes/PRD-2026-008/p3-task-list-results.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p3-task-list-results.html）\n  - ../../../prototypes/PRD-2026-008/p5-empty-state.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-008/deliver/../../../prototypes/PRD-2026-008/p5-empty-state.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 6,
+      "png_refs": 6,
+      "unique_png_refs": 6,
+      "prototype_html_missing_count": 6,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 6 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 192,
+      "size_unit": 100,
+      "severity": {
+        "red": 1,
+        "yellow": 1,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 4.0,
+      "weighted_density": 2.083,
+      "raw_density": 1.042,
+      "gate": "FAIL",
+      "gate_reasons": [
+        "1 个🔴严重纠错(硬门禁: 任意🔴即 FAIL)"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-008-iso-b",
+    "base_id": "PRD-2026-008",
+    "quality_level": "L1",
+    "correction_count": 2,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 1,
+      "green": 1,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 2
+    },
+    "writer_reviewer_rounds": 2,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-008'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-008-iso-b/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 2,
+        "parse_status": "ok",
+        "parse_strategy": "bold_label"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "",
+        "dimension": "D8",
+        "text": "D8：design\"放开查询会改变单条版列表行为、需确认\"未落 → 已补 §3.3 ⚠️[需确认:研发] 确认项。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-008-iso-b/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "未落",
+        "source_quote": "D8：design\"放开查询会改变单条版列表行为、需确认\"未落 → 已补 §3.3 ⚠️[需确认:研发] 确认项。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D2",
+        "text": "§8\"见 design file:line\"元指向 → 已去 file:line 字样；design\"加列 DDL 窗口\"→ 已并入 §6。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-008-iso-b/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "§8\"见 design file:line\"元指向 → 已去 file:line 字样；design\"加列 DDL 窗口\"→ 已并入 §6。"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含产品待确认项。",
+      "stderr": "final_md_product_pending: BLOCK: 交付版仍含产品待确认项。\nprototype_html_missing: §3A 引用 5 张原型 PNG 缺少同名 HTML 存证\nBLOCK: 交付版仍含产品待确认项。\ndeliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：\n33:  - 追加量语义：⚠️[待确认:产品] 默认「每个时刻各追加该商品的每日追加量」（每条任务的计划量=该商品每日追加量），待确认。\n142:- ⚠️[待确认:产品] **Q1（唯一需当场确认）**：「每商品每日追加量」是\"每个时刻各追加该量\"还是\"当日总量分摊到各时刻\"？默认按\"每个时刻各追加该量\"，选错会导致入库库存量成倍差异（资损敏感），请确认。\n",
+      "docx_exists": true,
+      "docx_media_count": 5,
+      "png_refs": 5,
+      "unique_png_refs": 5,
+      "prototype_html_missing_count": 5,
+      "failures": [
+        {
+          "kind": "final_md_product_pending",
+          "summary": "BLOCK: 交付版仍含产品待确认项。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 5 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 149,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 1,
+        "green": 1,
+        "unknown": 0
+      },
+      "weighted_corrections": 1.3,
+      "weighted_density": 0.872,
+      "raw_density": 1.342,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-009",
+    "base_id": "PRD-2026-009",
+    "quality_level": "L1",
+    "correction_count": 4,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 1,
+      "green": 3,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 2,
+      "skill_harness_weak": 2
+    },
+    "writer_reviewer_rounds": 1,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=delivered",
+        "deliver/final.md exists",
+        "PRD-2026-009-final/ exists"
+      ],
+      "raw_status": "delivered"
+    },
+    "tokens": {
+      "input": 26463,
+      "output": 1525653,
+      "cache_read": 109665502,
+      "cache_creation": 65516293
+    },
+    "elapsed_seconds": 1289830.4,
+    "cost_usd": 290.6467,
+    "cost_flag": "292 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 8,
+    "assistant_turns": 936,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-009/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 4,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      }
+    ],
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3.1/§10",
+        "dimension": "L1-7",
+        "text": "§3A 批量创建表单的字段级交互规格未写到控件粒度——**这是 deliver §3A 的职责**，draft 阶段列到功能点+字段来源即可，deliver 时投影到控件。不阻塞进 deliver。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-009/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "未写",
+        "source_quote": "§3A 批量创建表单的字段级交互规格未写到控件粒度——**这是 deliver §3A 的职责**，draft 阶段列到功能点+字段来源即可，deliver 时投影到控件。不阻塞进 deliver。"
+      },
+      {
+        "id": "R2",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1",
+        "dimension": "D7",
+        "text": "可显式点名 T6 定时触发因子（到点执行的失败重试/幂等），当前已在 §6 覆盖机制，措辞可补",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-009/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "措辞",
+        "source_quote": "可显式点名 T6 定时触发因子（到点执行的失败重试/幂等），当前已在 §6 覆盖机制，措辞可补"
+      },
+      {
+        "id": "R3",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1/§7",
+        "dimension": "D5",
+        "text": "防重键粒度（整批一个 vs 每条）宜收敛为确定值，当前标 ⚠️ 待研发",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-009/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D5",
+        "source_quote": "防重键粒度（整批一个 vs 每条）宜收敛为确定值，当前标 ⚠️ 待研发"
+      },
+      {
+        "id": "R4",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§8/§9",
+        "dimension": "结构",
+        "text": "§8 溯源排在 §11 后，顺序可调；§9 知识库变更提议缺（draft 阶段可空）",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-009/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "溯源排",
+        "source_quote": "§8 溯源排在 §11 后，顺序可调；§9 知识库变更提议缺（draft 阶段可空）"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 4,
+      "unique_fingerprints": 4,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-009/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-009",
+        "PRD-2026-009-c",
+        "PRD-2026-009-cold",
+        "PRD-2026-009-final"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: PRD中包含技术细节，请使用业务语言重写：",
+      "stderr": "final_md_technical_terms: BLOCK: PRD中包含技术细节，请使用业务语言重写：\nprototype_html_missing: §3A 引用 8 张原型 PNG 缺少同名 HTML 存证\nBLOCK: PRD中包含技术细节，请使用业务语言重写：\n\n❌ 业务伪装技术词(改写为业务后果/处理规则，如保留历史记录、后台任务、对应处理步骤):\n53:  - 撤销 = 标记为作废（记录保留、不物理删除），**不回退已追加的库存**（本期不做逆向扣回）。\n",
+      "docx_exists": true,
+      "docx_media_count": 8,
+      "png_refs": 8,
+      "unique_png_refs": 8,
+      "prototype_html_missing_count": 8,
+      "failures": [
+        {
+          "kind": "final_md_technical_terms",
+          "summary": "BLOCK: PRD中包含技术细节，请使用业务语言重写："
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 8 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 187,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 1,
+        "green": 3,
+        "unknown": 0
+      },
+      "weighted_corrections": 1.9,
+      "weighted_density": 1.016,
+      "raw_density": 2.139,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-009-c",
+    "base_id": "PRD-2026-009",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": 2,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=PRD流程全跑完(extract→design→draft→prototype→deliver);待PM终审 Q-PROD1 + /harvest",
+        "deliver/final.md exists"
+      ],
+      "raw_status": "PRD流程全跑完(extract→design→draft→prototype→deliver);待PM终审 Q-PROD1 + /harvest"
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-009'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含产品待确认项。",
+      "stderr": "final_md_product_pending: BLOCK: 交付版仍含产品待确认项。\nprototype_html_missing: §3A 引用 3 张原型 PNG 缺少同名 HTML 存证\nBLOCK: 交付版仍含产品待确认项。\ndeliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：\n132:- ⚠️[待确认:规模上限]（产品+研发）单批批量创建规模上限取值：默认商品≤100×天≤90×时刻≤8、总数≤5000，最终取决于运营真实批量规模 + 执行链路承载能力。\n",
+      "docx_exists": true,
+      "docx_media_count": 8,
+      "png_refs": 3,
+      "unique_png_refs": 3,
+      "prototype_html_missing_count": 3,
+      "failures": [
+        {
+          "kind": "final_md_product_pending",
+          "summary": "BLOCK: 交付版仍含产品待确认项。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 3 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 135,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-009-cold",
+    "base_id": "PRD-2026-009",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=delivered_pending_pm_review",
+        "deliver/final.md exists"
+      ],
+      "raw_status": "delivered_pending_pm_review"
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-009'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。",
+      "stderr": "final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\nfinal_md_product_pending: final.md 残留产品待确认项（待确认:产品/需确认:产品）（1 处）\nprototype_html_missing: §3A 引用 8 张原型 PNG 缺少同名 HTML 存证\nBLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\ndeliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：\n200:- **批量单次展开上限定多少？** 候选：500 / 1000 / 不设硬上限但超 N 条二次确认。**当前取默认 500 条**（不对就改）。破坏半径最大（无上限压垮定时执行）× 最不可自决（取决于运营真实批量规模）。\n",
+      "docx_exists": true,
+      "docx_media_count": 8,
+      "png_refs": 8,
+      "unique_png_refs": 8,
+      "prototype_html_missing_count": 8,
+      "failures": [
+        {
+          "kind": "final_md_draft_decision_markers",
+          "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。"
+        },
+        {
+          "kind": "final_md_product_pending",
+          "summary": "final.md 残留产品待确认项（待确认:产品/需确认:产品）（1 处）"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 8 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 210,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-009-final",
+    "base_id": "PRD-2026-009",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-009'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。",
+      "stderr": "final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\nprototype_html_missing: §3A 引用 10 张原型 PNG 缺少同名 HTML 存证\nmissing_docx: deliver/final.docx 不存在\nBLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\ndeliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：\n220:### 代拍决策（不对就改）\n",
+      "docx_exists": false,
+      "docx_media_count": null,
+      "png_refs": 10,
+      "unique_png_refs": 10,
+      "prototype_html_missing_count": 10,
+      "failures": [
+        {
+          "kind": "final_md_draft_decision_markers",
+          "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 10 张原型 PNG 缺少同名 HTML 存证"
+        },
+        {
+          "kind": "missing_docx",
+          "summary": "deliver/final.docx 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 228,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-010",
+    "base_id": "PRD-2026-010",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "in_progress",
+      "evidence": [
+        "meta.status=in_progress"
+      ],
+      "raw_status": "in_progress"
+    },
+    "tokens": {
+      "input": 4244,
+      "output": 888955,
+      "cache_read": 85764468,
+      "cache_creation": 51872836
+    },
+    "elapsed_seconds": 1038497.7,
+    "cost_usd": 59.5677,
+    "cost_flag": "547 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 6,
+    "assistant_turns": 757,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "missing_report",
+      "parse_issues": [],
+      "total_findings": 0,
+      "unique_fingerprints": 0,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": null,
+      "regression_rate": null,
+      "n_versions": 0,
+      "versions": [],
+      "variants": [
+        "PRD-2026-010",
+        "PRD-2026-010-iso"
+      ],
+      "clusters": [],
+      "note": "no review-report for this base_id — recurrence unknown"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "no_final",
+      "note": "no delivered final doc to judge"
+    },
+    "deliver_validation": {
+      "status": "missing_final",
+      "gate": "FAIL",
+      "exit_code": null,
+      "summary": "deliver/ 目录存在但 final.md 不存在",
+      "stderr": "missing_final: deliver/ 目录存在但 final.md 不存在",
+      "failures": [
+        {
+          "kind": "missing_final",
+          "summary": "deliver/ 目录存在但 final.md 不存在"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": null,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-010-iso",
+    "base_id": "PRD-2026-010",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": 1,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-010'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含产品待确认项。",
+      "stderr": "final_md_product_pending: BLOCK: 交付版仍含产品待确认项。\nprototype_html_missing: §3A 引用 9 张原型 PNG 缺少同名 HTML 存证\nBLOCK: 交付版仍含产品待确认项。\ndeliver/final.md 是交付评审版，产品主观问题必须在 extract/draft 阶段按全流程唯一问题处理，或按自决闸改成确定业务规则；§6 只保留业务/研发/产研确认事项；不得残留待确认:产品/需确认:产品；检出：\n151:1. **每商品追加量在日期范围内的语义**：每天补相同量（默认按此实现）还是允许按天设不同量。默认「每天相同量」可支撑上线，若运营需要按天差异（如工作日/周末不同）再调整批量表单。（待产品确认）\n",
+      "docx_exists": true,
+      "docx_media_count": 9,
+      "png_refs": 11,
+      "unique_png_refs": 9,
+      "prototype_html_missing_count": 9,
+      "failures": [
+        {
+          "kind": "final_md_product_pending",
+          "summary": "BLOCK: 交付版仍含产品待确认项。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 9 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 153,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-011",
+    "base_id": "PRD-2026-011",
+    "quality_level": "L1",
+    "correction_count": 3,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 1,
+      "green": 2,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 1,
+      "planning_weak": 2
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "meta.status=delivered_pending_pm_review",
+        "deliver/final.md exists"
+      ],
+      "raw_status": "delivered_pending_pm_review"
+    },
+    "tokens": {
+      "input": 65,
+      "output": 32037,
+      "cache_read": 1404158,
+      "cache_creation": 1537682
+    },
+    "elapsed_seconds": 4882.3,
+    "cost_usd": 11.1138,
+    "cost_flag": null,
+    "sessions": 1,
+    "assistant_turns": 34,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-011/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 3,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F-001",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1 业务规则「单条追加量值域」",
+        "dimension": "D1 规则准确性",
+        "text": "`[from:代码 现状建单值域]` 溯源稍弱——extract 记录了 `addStock` 单值参数但无 file:line 实锤值域 1~99999999。是 Weak Match（非 Mismatch）。建议补 extract 代码实锤或标 `⚠️[待验证]`",
+        "fix_suggestion": "补 extract 代码实锤或标 `⚠️[待验证]`",
+        "source_file": "docs/prd/PRD-2026-011/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "溯源稍弱",
+        "source_quote": "`[from:代码 现状建单值域]` 溯源稍弱——extract 记录了 `addStock` 单值参数但无 file:line 实锤值域 1~99999999。是 Weak Match（非 Mismatch）。建议补 extract 代码实锤或标 `⚠️[待验证]`"
+      },
+      {
+        "id": "F-002",
+        "severity": "yellow",
+        "severity_raw": "**一般**",
+        "location": "§3 功能需求（全局缺 §3A）",
+        "dimension": "D7/L1-7",
+        "text": "**§3A 字段级交互规格缺失**。本需求涉及大量前端表单交互（商家后台 PC），需补充：①批量设置表单各输入项的控件类型/格式/必填/默认值/取值范围/校验提示（日期范围选择器格式与约束；每日追加时刻精度与上限；每商品每日追加量输入控件上下限及提示文案）②批次视图展示列规格（批次行字段/子行字段/汇总状态定义）③执行结果列的状态标记语义及差异高亮展示规格。前端开工必要信息。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-011/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "缺失",
+        "source_quote": "**§3A 字段级交互规格缺失**。本需求涉及大量前端表单交互（商家后台 PC），需补充：①批量设置表单各输入项的控件类型/格式/必填/默认值/取值范围/校验提示（日期范围选择器格式与约束；每日追加时刻精度与上限；每商品每日追加量输入控件上下限及提示文案）②批次视图展示列规格（批次行字段/子行字段/汇总状态定义）③执行结果列的状态标记语义及差异高亮展示规格。前端开工必要信息。"
+      },
+      {
+        "id": "F-003",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1 边界条件",
+        "dimension": "D5/L2-2",
+        "text": "软遗漏：任务建立后到执行时，若活动已进入「完成」或「终止」状态，执行行为未显式说明。现状 worker 按精确时刻等值+status=Processing 捞任务，不另校验活动状态——这意味着活动结束后仍会执行追加，可能不符运营预期。靠\"复用现状\"隐式覆盖，建议在边界条件补一句：\"活动在任务等待期间结束的，到点执行行为与现状单条一致（复用现状，运营可通过执行结果可见判断）\"",
+        "fix_suggestion": "在边界条件补一句：\"活动在任务等待期间结束的，到点执行行为与现状单条一致（复用现状，运营可通过执行结果可见判断）\"",
+        "source_file": "docs/prd/PRD-2026-011/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "遗漏",
+        "source_quote": "软遗漏：任务建立后到执行时，若活动已进入「完成」或「终止」状态，执行行为未显式说明。现状 worker 按精确时刻等值+status=Processing 捞任务，不另校验活动状态——这意味着活动结束后仍会执行追加，可能不符运营预期。靠\"复用现状\"隐式覆盖，建议在边界条件补一句：\"活动在任务等待期间结束的，到点执行行为与现状单条一致（复用现状，运营可通过执行结果可见判断）\""
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 3,
+      "unique_fingerprints": 3,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-011/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-011"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 9 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-011/00-现状-入口页-查看活动商品.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/00-现状-入口页-查看活动商品.html）\n  - ../../../prototypes/PRD-2026-011/01-现状-设置库存任务弹窗-单条版.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/01-现状-设置库存任务弹窗-单条版.html）\n  - ../../../prototypes/PRD-2026-011/02-现状-新增单条任务弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/02-现状-新增单条任务弹窗.html）\n  - ../../../prototypes/PRD-2026-011/03a-新能力-入口上下文-批量页签位置.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/03a-新能力-入口上下文-批量页签位置.html）\n  - ../../../prototypes/PRD-2026-011/03-新能力-批量设置弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/03-新能力-批量设置弹窗.html）\n  - ../../../prototypes/PRD-2026-011/05-新能力-批量撤销二次确认.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/05-新能力-批量撤销二次确认.html）\n  - ../../../prototypes/PRD-2026-011/06-新能力-撤销后结果.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/06-新能力-撤销后结果.html）\n  - ../../../prototypes/PRD-2026-011/04-新能力-批次视图-执行结果列.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/04-新能力-批次视图-执行结果列.html）\n  - ../../../prototypes/PRD-2026-011/07-新能力-列表空态.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-011/deliver/../../../prototypes/PRD-2026-011/07-新能力-列表空态.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 9,
+      "png_refs": 9,
+      "unique_png_refs": 9,
+      "prototype_html_missing_count": 9,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 9 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 181,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 1,
+        "green": 2,
+        "unknown": 0
+      },
+      "weighted_corrections": 1.6,
+      "weighted_density": 0.884,
+      "raw_density": 1.657,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-012",
+    "base_id": "PRD-2026-012",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 419,
+      "output": 398008,
+      "cache_read": 19605465,
+      "cache_creation": 27861289
+    },
+    "elapsed_seconds": 365773.5,
+    "cost_usd": 72.624,
+    "cost_flag": "88 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 3,
+    "assistant_turns": 216,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "missing_report",
+      "parse_issues": [],
+      "total_findings": 0,
+      "unique_fingerprints": 0,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": null,
+      "regression_rate": null,
+      "n_versions": 0,
+      "versions": [],
+      "variants": [
+        "PRD-2026-012",
+        "PRD-2026-012-iso"
+      ],
+      "clusters": [],
+      "note": "no review-report for this base_id — recurrence unknown"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "pass",
+      "gate": "PASS",
+      "exit_code": 0,
+      "summary": "通过当前 final.md + final.docx 交付闸门",
+      "stderr": "",
+      "docx_exists": true,
+      "docx_media_count": 8,
+      "png_refs": 8,
+      "unique_png_refs": 8,
+      "prototype_html_missing_count": 0,
+      "failures": []
+    },
+    "severity_density": {
+      "size_lines": 173,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-012-iso",
+    "base_id": "PRD-2026-012",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "session metrics counted under canonical owner 'PRD-2026-012'",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": null,
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。",
+      "stderr": "final_md_draft_decision_markers: BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\nprototype_html_missing: §3A 引用 2 张原型 PNG 缺少同名 HTML 存证\nBLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。\ndeliver/final.md 必须把已自决事项改写成确定业务规则；真未定项放入待确认事项并标明确认对象，不保留“代拍决策/不对就改/我替你定的”这类草稿措辞；检出：\n150:### 我替你定的（不对就改）\n",
+      "docx_exists": true,
+      "docx_media_count": 10,
+      "png_refs": 2,
+      "unique_png_refs": 2,
+      "prototype_html_missing_count": 2,
+      "failures": [
+        {
+          "kind": "final_md_draft_decision_markers",
+          "summary": "BLOCK: 交付版仍含 draft 阶段的代拍/口语化决策标记。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 2 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 161,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-013",
+    "base_id": "PRD-2026-013",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 150572,
+      "output": 51855,
+      "cache_read": 2243885,
+      "cache_creation": 754902
+    },
+    "elapsed_seconds": 1148102.6,
+    "cost_usd": 1.1735,
+    "cost_flag": "44 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 2,
+    "assistant_turns": 47,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "missing_report",
+      "parse_issues": [],
+      "total_findings": 0,
+      "unique_fingerprints": 0,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": null,
+      "regression_rate": null,
+      "n_versions": 0,
+      "versions": [],
+      "variants": [
+        "PRD-2026-013"
+      ],
+      "clusters": [],
+      "note": "no review-report for this base_id — recurrence unknown"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 9 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-013/00-真实入口-活动商品列表.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/00-真实入口-活动商品列表.html）\n  - ../../../prototypes/PRD-2026-013/07-单条现状弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/07-单条现状弹窗.html）\n  - ../../../prototypes/PRD-2026-013/01-帧1-入口发起.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/01-帧1-入口发起.html）\n  - ../../../prototypes/PRD-2026-013/02-帧2-批量填写向导.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/02-帧2-批量填写向导.html）\n  - ../../../prototypes/PRD-2026-013/03-帧3-异常态.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/03-帧3-异常态.html）\n  - ../../../prototypes/PRD-2026-013/04-帧4-提交结果反馈.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/04-帧4-提交结果反馈.html）\n  - ../../../prototypes/PRD-2026-013/05-帧5-批次管理与执行结果.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/05-帧5-批次管理与执行结果.html）\n  - ../../../prototypes/PRD-2026-013/08-二次确认弹窗.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/08-二次确认弹窗.html）\n  - ../../../prototypes/PRD-2026-013/06-帧67-二次确认与确认后结果.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-013/deliver/../../../prototypes/PRD-2026-013/06-帧67-二次确认与确认后结果.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 9,
+      "png_refs": 9,
+      "unique_png_refs": 9,
+      "prototype_html_missing_count": 9,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 9 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 151,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-014",
+    "base_id": "PRD-2026-014",
+    "quality_level": null,
+    "correction_count": null,
+    "quality_report_missing": true,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 0,
+      "unknown": 0
+    },
+    "category_breakdown": {},
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "unknown",
+      "evidence": [],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_creation": null
+    },
+    "elapsed_seconds": null,
+    "cost_usd": null,
+    "cost_flag": "no session file attributed to this PRD",
+    "sessions": 0,
+    "assistant_turns": 0,
+    "report_files": [],
+    "findings": [],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": true,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "missing_report",
+      "parse_issues": [],
+      "total_findings": 0,
+      "unique_fingerprints": 0,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": null,
+      "regression_rate": null,
+      "n_versions": 0,
+      "versions": [],
+      "variants": [
+        "PRD-2026-014"
+      ],
+      "clusters": [],
+      "note": "no review-report for this base_id — recurrence unknown"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "no_final",
+      "note": "no delivered final doc to judge"
+    },
+    "deliver_validation": {
+      "status": "missing_final",
+      "gate": "SKIP",
+      "exit_code": null,
+      "summary": "deliver/final.md 不存在",
+      "stderr": "",
+      "failures": []
+    },
+    "severity_density": {
+      "size_lines": null,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 0,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.0,
+      "weighted_density": null,
+      "raw_density": null,
+      "gate": "SKIP",
+      "gate_reasons": [
+        "no review-report — quality findings unknown, density not computed"
+      ],
+      "density_note": "no review-report — quality findings unknown, density not computed",
+      "quality_report_missing": true,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-015",
+    "base_id": "PRD-2026-015",
+    "quality_level": "L2",
+    "correction_count": 2,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 0,
+      "green": 2,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 2
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 18147319,
+      "output": 2628580,
+      "cache_read": 599608041,
+      "cache_creation": 154860231
+    },
+    "elapsed_seconds": 762583.9,
+    "cost_usd": 323.6205,
+    "cost_flag": "3173 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 9,
+    "assistant_turns": 4026,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-015/draft/review-report-v2.md",
+        "level": "L2",
+        "n_findings": 2,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      }
+    ],
+    "findings": [
+      {
+        "id": "P1",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§9 缺失",
+        "dimension": "D6",
+        "text": "建议补 §9 知识库变更提议(双架构双枚举口径/滚动计数结构/青绿第二计数器)或标\"无\"。非阻塞、非回归",
+        "fix_suggestion": "补 §9 知识库变更提议(双架构双枚举口径/滚动计数结构/青绿第二计数器)或标\"无\"。非阻塞、非回归",
+        "source_file": "docs/prd/PRD-2026-015/draft/review-report-v2.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "建议补 §9 知识库变更提议(双架构双枚举口径/滚动计数结构/青绿第二计数器)或标\"无\"。非阻塞、非回归"
+      },
+      {
+        "id": "P2",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§0.5 缺失",
+        "dimension": "D4",
+        "text": "§0.5 维度分解未单列(§0.6 蓝图已覆盖意图)，可忽略",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-015/draft/review-report-v2.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D4",
+        "source_quote": "§0.5 维度分解未单列(§0.6 蓝图已覆盖意图)，可忽略"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 2,
+      "unique_fingerprints": 2,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-015/review-report-v2.md"
+      ],
+      "variants": [
+        "PRD-2026-015"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "pass",
+      "gate": "PASS",
+      "exit_code": 0,
+      "summary": "通过当前 final.md + final.docx 交付闸门",
+      "stderr": "",
+      "docx_exists": true,
+      "docx_media_count": 8,
+      "png_refs": 8,
+      "unique_png_refs": 8,
+      "prototype_html_missing_count": 0,
+      "failures": []
+    },
+    "severity_density": {
+      "size_lines": 208,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 0,
+        "green": 2,
+        "unknown": 0
+      },
+      "weighted_corrections": 0.6,
+      "weighted_density": 0.288,
+      "raw_density": 0.962,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-016",
+    "base_id": "PRD-2026-016",
+    "quality_level": "L1",
+    "correction_count": 5,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 2,
+      "green": 3,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "planning_weak": 5
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 1816,
+      "output": 867811,
+      "cache_read": 251600063,
+      "cache_creation": 162238626
+    },
+    "elapsed_seconds": 516541.6,
+    "cost_usd": 726.2238,
+    "cost_flag": "345 assistant turns on unpriced models excluded from cost (assumption unverified)",
+    "sessions": 1,
+    "assistant_turns": 912,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-016/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 5,
+        "parse_status": "ok",
+        "parse_strategy": "table"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3A frame2",
+        "dimension": "D7/§3A(L1-7)",
+        "text": "三方金额精度(元/分)、上限、京东价手改格式未给字段级取值范围；配置区前端无档",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-016/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "三方金额精度(元/分)、上限、京东价手改格式未给字段级取值范围；配置区前端无档"
+      },
+      {
+        "id": "F2",
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "§3.2③/§7",
+        "dimension": "D3/下游(L1-8)",
+        "text": "手改价≤系统价属资损口径产品判定，甩\"产研拍板\"；已给默认倾向候选，故降一般",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-016/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:L1",
+        "source_quote": "手改价≤系统价属资损口径产品判定，甩\"产研拍板\"；已给默认倾向候选，故降一般"
+      },
+      {
+        "id": "F3",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§3.1③",
+        "dimension": "D7(C 资损)",
+        "text": "金额校验缺数值举例（C 计算三件套仅公式，无 example）",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-016/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "金额校验缺数值举例（C 计算三件套仅公式，无 example）"
+      },
+      {
+        "id": "F4",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "reasoning FP-3.1",
+        "dimension": "D7-B",
+        "text": "新增能力 overlay 的 M16 复用逐条精确无独立 trace 行；PRD 正文已闭合，属记录颗粒度非跳步",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-016/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D7",
+        "source_quote": "新增能力 overlay 的 M16 复用逐条精确无独立 trace 行；PRD 正文已闭合，属记录颗粒度非跳步"
+      },
+      {
+        "id": "F5",
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "§7 R-透传",
+        "dimension": "D3",
+        "text": "三方 JSON 透传 design 已实锤，PRD 保守标\"待研发实测\"，可下调",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-016/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "三方 JSON 透传 design 已实锤，PRD 保守标\"待研发实测\"，可下调"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 5,
+      "unique_fingerprints": 3,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-016/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-016"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "fail",
+      "gate": "FAIL",
+      "exit_code": 2,
+      "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。",
+      "stderr": "prototype_html_missing: BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\nprototype_html_missing: §3A 引用 1 张原型 PNG 缺少同名 HTML 存证\nBLOCK: §3A 引用的原型截图缺少同名 HTML 存证。\n检测到以下 PNG 没有同路径同名 .html，无法复核真渲染来源：\n  - ../../../prototypes/PRD-2026-016/_baseline-京豆通两方.png（缺同名 HTML 存证：/Users/cuizhaoming1/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-016/deliver/../../../prototypes/PRD-2026-016/_baseline-京豆通两方.html）\n须先跑 /prototype 路径A 生成每张 PNG 的同名 HTML 存证后再引用。\n",
+      "docx_exists": true,
+      "docx_media_count": 9,
+      "png_refs": 9,
+      "unique_png_refs": 9,
+      "prototype_html_missing_count": 1,
+      "failures": [
+        {
+          "kind": "prototype_html_missing",
+          "summary": "BLOCK: §3A 引用的原型截图缺少同名 HTML 存证。"
+        },
+        {
+          "kind": "prototype_html_missing",
+          "summary": "§3A 引用 1 张原型 PNG 缺少同名 HTML 存证"
+        }
+      ]
+    },
+    "severity_density": {
+      "size_lines": 130,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 2,
+        "green": 3,
+        "unknown": 0
+      },
+      "weighted_corrections": 2.9,
+      "weighted_density": 2.231,
+      "raw_density": 3.846,
+      "gate": "WARN",
+      "gate_reasons": [
+        "加权密度 2.231 > WARN 阈值 2.0"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  },
+  {
+    "prd_id": "PRD-2026-017",
+    "base_id": "PRD-2026-017",
+    "quality_level": "L1",
+    "correction_count": 4,
+    "quality_report_missing": false,
+    "severity": {
+      "red": 0,
+      "yellow": 1,
+      "green": 3,
+      "unknown": 0
+    },
+    "category_breakdown": {
+      "skill_harness_weak": 1,
+      "planning_weak": 3
+    },
+    "writer_reviewer_rounds": null,
+    "adoption": {
+      "label": "delivered",
+      "evidence": [
+        "deliver/final.md exists"
+      ],
+      "raw_status": null
+    },
+    "tokens": {
+      "input": 450,
+      "output": 260459,
+      "cache_read": 47868398,
+      "cache_creation": 7204951
+    },
+    "elapsed_seconds": 12631.3,
+    "cost_usd": 75.4789,
+    "cost_flag": null,
+    "sessions": 1,
+    "assistant_turns": 227,
+    "report_files": [
+      {
+        "file": "docs/prd/PRD-2026-017/draft/review-report-v1.md",
+        "level": "L1",
+        "n_findings": 4,
+        "parse_status": "ok",
+        "parse_strategy": "inline_severity"
+      }
+    ],
+    "findings": [
+      {
+        "id": null,
+        "severity": "yellow",
+        "severity_raw": "一般",
+        "location": "",
+        "dimension": "D1",
+        "text": "[一般] BR-3.3 \"实际量复用现有任务备注承载\"措辞需精确。 代码里 worker 成功分支回写只带 id/yn/status=SUCCESS、不写 remark（remark 仅在失败分支写）[ServiceImpl.java:223-229 vs 212-219]。所以\"复用备注承载实际量\"不是\"复用现状已有回写\"，而是要新增一处成功分支的 remark 写入（design 改动点3 已明确\"worker 成功分支补写\"，reasoning §3 也点明）。PRD 表述读作\"复用 remark 这一列(而非新增数值列)\"时准确，读作\"现状已回写、只是展示\"则失真。建议 BR-3.3 加半句\"需在补货成功后补写实际量到该备注位（现状成功不回写）\"，避免研发误以为零改动。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-017/draft/review-report-v1.md",
+        "category": "skill_harness_weak",
+        "category_signal": "措辞",
+        "source_quote": "[一般] BR-3.3 \"实际量复用现有任务备注承载\"措辞需精确。 代码里 worker 成功分支回写只带 id/yn/status=SUCCESS、不写 remark（remark 仅在失败分支写）[ServiceImpl.java:223-229 vs 212-219]。所以\"复用备注承载实际量\"不是\"复用现状已有回写\"，而是要新增一处成功分支的 remark 写入（design 改动点3 已明确\"worker 成功分支补写\"，reasoning §3 也点明）。PRD 表述读作\"复用 remark 这一列(而非新增数值列)\"时准确，读作\"现状已回写、只是展示\"则失真。建议 BR-3.3 加半句\"需在补货成功后补写实际量到该备注位（现状成功不回写）\"，避免研发误以为零改动。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D2",
+        "text": "[提醒] 批量创建\"0 条可展开\"空态未在正文显式（reasoning §1 提到\"0条不给建\"但未落 BR/异常表）。建议异常表补一行\"展开结果为 0 条：不落库并提示\"。",
+        "fix_suggestion": "异常表补一行\"展开结果为 0 条：不落库并提示\"。",
+        "source_file": "docs/prd/PRD-2026-017/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "default(unmatched)",
+        "source_quote": "[提醒] 批量创建\"0 条可展开\"空态未在正文显式（reasoning §1 提到\"0条不给建\"但未落 BR/异常表）。建议异常表补一行\"展开结果为 0 条：不落库并提示\"。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D4",
+        "text": "[提醒] BR-2.5「撤销为软删」的\"软删\"是技术黑话（soft delete）。 建议改为业务语言\"撤销后任务标记为已撤销并从列表隐去、不物理删除、不再执行\"。\"整分钟\"作为时间口径可接受。",
+        "fix_suggestion": "改为业务语言\"撤销后任务标记为已撤销并从列表隐去、不物理删除、不再执行\"。\"整分钟\"作为时间口径可接受。",
+        "source_file": "docs/prd/PRD-2026-017/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D4",
+        "source_quote": "[提醒] BR-2.5「撤销为软删」的\"软删\"是技术黑话（soft delete）。 建议改为业务语言\"撤销后任务标记为已撤销并从列表隐去、不物理删除、不再执行\"。\"整分钟\"作为时间口径可接受。"
+      },
+      {
+        "id": null,
+        "severity": "green",
+        "severity_raw": "提醒",
+        "location": "",
+        "dimension": "D5",
+        "text": "[提醒] 空态（无任务/筛选无结果）在 3.3 未显式（仅 reasoning 归为常规）。轻微，可补可不补。",
+        "fix_suggestion": "",
+        "source_file": "docs/prd/PRD-2026-017/draft/review-report-v1.md",
+        "category": "planning_weak",
+        "category_signal": "dim:D5",
+        "source_quote": "[提醒] 空态（无任务/筛选无结果）在 3.3 未显式（仅 reasoning 归为常规）。轻微，可补可不补。"
+      }
+    ],
+    "_skipped": {},
+    "quality_report_parse_issue": false,
+    "quality_report_parse_issues": [],
+    "attribution_report_missing": false,
+    "attribution_report_parse_issue": false,
+    "repeat_error": {
+      "coverage_status": "single_version",
+      "parse_issues": [],
+      "total_findings": 4,
+      "unique_fingerprints": 4,
+      "recurring_fingerprints": 0,
+      "recurrences": 0,
+      "repeat_rate": 0.0,
+      "regression_rate": 0.0,
+      "n_versions": 1,
+      "versions": [
+        "PRD-2026-017/review-report-v1.md"
+      ],
+      "variants": [
+        "PRD-2026-017"
+      ],
+      "clusters": [],
+      "note": "single review-report version — no cross-version recurrence signal possible"
+    },
+    "quality_score": {
+      "value": null,
+      "status": "judge_not_wired",
+      "note": "delivered final present; real judge not run this phase (needs a distinct judge model)"
+    },
+    "deliver_validation": {
+      "status": "pass",
+      "gate": "PASS",
+      "exit_code": 0,
+      "summary": "通过当前 final.md + final.docx 交付闸门",
+      "stderr": "",
+      "docx_exists": true,
+      "docx_media_count": 9,
+      "png_refs": 9,
+      "unique_png_refs": 9,
+      "prototype_html_missing_count": 0,
+      "failures": []
+    },
+    "severity_density": {
+      "size_lines": 226,
+      "size_unit": 100,
+      "severity": {
+        "red": 0,
+        "yellow": 1,
+        "green": 3,
+        "unknown": 0
+      },
+      "weighted_corrections": 1.9,
+      "weighted_density": 0.841,
+      "raw_density": 1.77,
+      "gate": "PASS",
+      "gate_reasons": [
+        "无🔴且密度在阈值内"
+      ],
+      "density_note": null,
+      "quality_report_missing": false,
+      "quality_report_parse_issue": false,
+      "quality_report_parse_issues": []
+    }
+  }
+]

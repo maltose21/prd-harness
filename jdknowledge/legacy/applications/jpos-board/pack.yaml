@@ -1,0 +1,34 @@
+name: jpos-board
+role: 京豆数据看板后端（bean data dashboard backend）
+description: >-
+  京豆数据看板后端：消费财务京豆交易流水并按多维度做实时/历史统计聚合，向运营人员
+  提供带数据权限的看板查询与 Excel 导出，覆盖京豆收发量、用户活跃度/持有量分布、
+  活动状态监控与临期预警、豆池余额不足报警等指标。本仓只做数据聚合与可视化呈现，
+  不承载京豆核心收发逻辑（属 income/expense 域），对京豆运营平台库/京豆系统为只读消费方。
+sourceOfTruth:
+  - 看板统计库（活动收支统计表/活动状态日表/用户阶梯日表/高持豆明细表等聚合派生数据）
+  - 实时收发累计缓存（Redis，当日发豆量/回收量，按全部+申请人 ERP 维度）
+  - 豆池余额不足报警日志（对外 JSF 落库，businessId+date 幂等）
+  - 数据权限配置（ERP 白名单/代理人映射）
+  - 看板活动同步表 + 用户部门表（从上游同步落地的派生副本）
+repo: ~/jd-repos/jpos-board
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  realtime: [BR-BOARD-01, BR-BOARD-02, BR-BOARD-03, BR-BOARD-04, BR-BOARD-05, BR-BOARD-06]
+  alarmAndExternalQuery: [BR-BOARD-07, BR-BOARD-08, BR-BOARD-09]
+  dataAuth: [BR-BOARD-10, BR-BOARD-11, BR-BOARD-12, BR-BOARD-13]
+  activityMonitor: [BR-BOARD-14, BR-BOARD-15, BR-BOARD-16, BR-BOARD-17, BR-BOARD-18, BR-BOARD-19, BR-BOARD-20]
+  activityAggregate: [BR-BOARD-21, BR-BOARD-22, BR-BOARD-23]
+  ladderAndTopStat: [BR-BOARD-24, BR-BOARD-25, BR-BOARD-26, BR-BOARD-27, BR-BOARD-28, BR-BOARD-29, BR-BOARD-30, BR-BOARD-31]
+  historyDetail: [BR-BOARD-32, BR-BOARD-33, BR-BOARD-36]
+  dataCleanup: [BR-BOARD-34, BR-BOARD-35]
+  deptSync: [BR-BOARD-37]
+  infra: [BR-BOARD-38, BR-BOARD-39, BR-BOARD-40, BR-BOARD-41]

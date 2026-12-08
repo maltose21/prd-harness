@@ -1,0 +1,56 @@
+# domains/jobs 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/jobs = 京豆定时任务/异步批处理领域视角。
+# 本层不含单一应用的真实接口字段名（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 单应用 BR 正文住在 applications/<app>/business-rules.md，本层只做跨应用/领域视角的职责与边界。
+
+name: jobs
+version: 1.0.0
+layer: domains/jobs
+description: >-
+  京豆（JD-Bean）定时任务/异步批处理域：普通豆过期扣除与提醒、京豆交易明细归档迁移、豆池余额
+  同步与比对修复、用户收支明细统计、运营数据支持（每日动账推送 / 收支风控预警 / 活动临期与到期
+  治理）。本域为京豆财经核心（domains/finance）的**下游消费 / 同步 / 运维侧**——读取台账真相、
+  调用发放 / 扣减 / 回滚执行能力来跑批，自身不持有京豆余额 / 有效期 / 交易明细的写权威。
+  通用 PRD 方法论在 common；财经领域规则在 domains/finance；应用代码真相在 applications/<app>。
+
+contains:
+  knowledge:
+    - path: knowledge/responsibilities.md
+      desc: 本域职责（过期/迁移/豆池同步/收支统计/数据支持五类）、6 应用一句话定位、域边界、与 finance（京豆核心）的消费者-提供者关系
+    - path: knowledge/glossary.md
+      desc: 任务域代码级黑话表（三库标识/风控线201/DUCC开关全家桶/Jimdb前缀/历史分库/幂等码等，回源码核实）
+
+  # 本域包含的应用（代码真相住在 applications/<app>，本层只引用不复制正文）
+  applications:
+    - name: newsoa.jpos
+      path: applications/newsoa.jpos
+      desc: 京豆运营平台定时任务集合（points-admin-job worker）——发放/扣减任务编排、京豆过期多渠道提醒（Push/短信/AI外呼）、每日动账推送、收支风控预警、数据清理统计、超额停活动。强跨域枢纽但非余额真相源。
+    - name: jbeanAccount
+      path: applications/jbeanAccount
+      desc: 京豆收支明细统计 + 普通豆年度过期扣除引擎——月度/年度收支累加（仅普通豆）、五步流水线算应过期数并调扣豆、过期推送、风控流水转发。财务明细的下游消费者。
+    - name: points-expire
+      path: applications/points-expire
+      desc: 京豆普通豆年度过期批处理 + 过期实时查询 SOA——次年底过期 + FIFO 台账聚合、多步编排调台账真实扣豆、过期前一个月 Push/短信提醒。普通豆过期口径最精确代码真相源。
+    - name: jpos.work
+      path: applications/jpos.work
+      desc: 京豆豆池同步任务 worker——豆池扣减任务取/锁/执行/回写、豆池余额-缓存比对修复、阈值实时报警、发放阈值/可用天数预警、活动临期提醒与到期自动停止。桥接 worker，不服务 C 端。
+    - name: jingbean.dataBack.worker
+      path: applications/jingbean.dataBack.worker
+      desc: 京豆交易明细冷数据归档迁移 worker——把约 13 个月前流水从 24 在线分库按“先写历史→回查校验→再删在线”安全顺序结转到 12 历史分库。归档侧车，不产生账务、不改余额。
+    - name: jingbean-data-work
+      path: applications/jingbean-data-work
+      desc: 无状态 MQ 消费 worker——订阅京豆交易流水（主站/商业化双源），消息去重 + 用户级互斥后按收支方向、普通豆/营销豆拆分写用户日收支统计，并对月统计做重跑补录（仅新增不覆盖）。不持库、不对外业务 API、不发 MQ。
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  domains:
+    - domains/finance/knowledge/bean-types.md          # 普通豆/营销豆豆种差异（过期口径、收支统计拆分据此）
+    - domains/finance/knowledge/cross-app-rules.md      # 跨应用联动 + 三逆向语义边界（过期/回滚/扣减相关）
+    - domains/finance/knowledge/reverse-semantics.md    # CN5 回滚/逆向退豆/过期辨别闸（过期=失效，≠回滚）
+    - domains/finance/knowledge/glossary.md             # 京豆领域术语
+  applications:
+    - applications/_overview.md                         # 跨应用调用关系总览（代码真相）
+    - applications/<app>/knowledge/responsibilities.md  # 各应用职责边界（代码真相）
+    - applications/<app>/knowledge/business-rules.md    # 各应用 BR 详细正文权威版（本层不复制）
+  common:
+    - common/knowledge/requirement-type-spines.md       # 需求类型骨架（状态流转类/消费写类常见于 job 域）

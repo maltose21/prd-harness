@@ -1,0 +1,40 @@
+name: point-shop-sep-score
+role: SEP 店铺积分操作中台（shop-score operation platform）
+description: >-
+  为京东国际化 / SEP 电商体系（伊藤 YT、兑欧 DuiOu、商羚等多业务方）提供店铺积分的发放、消费、
+  回滚、冻结解冻、风控审批、限额管控与流水统计的积分操作中台。自身不记账积分余额——发放/消费/回滚的
+  实际加减委托下游店铺积分系统执行，本仓只落积分变更流水、计划统计与冻结台账。声明了京豆中台的每月积分
+  限额查询、京豆抵扣规则查询/编辑接口（当前为休眠接线：consumer 声明 + 字段注入，无活跃调用方，未行使），
+  是京豆的上游只读消费方，不直接增减京豆余额。
+sourceOfTruth:
+  - 积分变更流水（se_score_change，店铺积分台账）
+  - 冻结积分台账（sep_score_freeze）
+  - 计划维度发放/消费统计（se_score_sta_plan，限额校验依据）
+  - 风控用户/订单等级与审批记录（se_risk_*）
+referencedSourceOfTruth:
+  - 消费京豆，不持有京豆余额/账户/有效期/过期分桶/营销豆vs普通豆记账口径 SoT；这些真相在京豆服务侧（jifen-soa / marketingbeans / JPOS）
+  - 店铺积分余额本身不在本仓：用户总积分与明细的实际记账与查询委托下游店铺积分系统（sep-shop）
+  - 京豆每月积分限额 / 京豆抵扣规则的运行态真源在京豆中台（jpos-jingbean）；本仓声明了查询/编辑接口但当前为休眠接线（无活跃调用方），不持有该真源
+domain: mall
+repo: ~/jd-repos/point-shop-sep-score
+isConsumer: true
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  income: [BR-SEPSCORE-01, BR-SEPSCORE-02, BR-SEPSCORE-03, BR-SEPSCORE-04, BR-SEPSCORE-05, BR-SEPSCORE-17, BR-SEPSCORE-18, BR-SEPSCORE-19, BR-SEPSCORE-32, BR-SEPSCORE-38]  # 发放11步链/订单防重/风控改额/冻结分流/失败补偿/金额校验/三件套必填/渠道场景/奖励规则/按计划名外部入口
+  consume: [BR-SEPSCORE-06, BR-SEPSCORE-07, BR-SEPSCORE-08]                                    # 黑名单空操作/幂等命中即返回/0积分空操作
+  delegation: [BR-SEPSCORE-09, BR-SEPSCORE-35]                                                 # 实际加减委托下游/余额明细透传下游
+  reverse_rollback: [BR-SEPSCORE-10, BR-SEPSCORE-11, BR-SEPSCORE-12, BR-SEPSCORE-13, BR-SEPSCORE-14]  # 三逆向语义并存/退款金额校验/冻结回收/消费回滚渠道限定/已消费未回滚校验
+  idempotency: [BR-SEPSCORE-15, BR-SEPSCORE-16]                                                # 统一防重键/幂等成功态补结果返回
+  freeze: [BR-SEPSCORE-23, BR-SEPSCORE-24, BR-SEPSCORE-25, BR-SEPSCORE-26, BR-SEPSCORE-37]     # 冻结三态状态机/解冻Worker分布式锁/解冻三写/冻结记账事务/DataWallet专用路径
+  quota: [BR-SEPSCORE-20, BR-SEPSCORE-21, BR-SEPSCORE-22]                                       # 日限额+总限额双管控/Lua原子回滚/计划缓存过期计算
+  risk: [BR-SEPSCORE-27, BR-SEPSCORE-28, BR-SEPSCORE-29, BR-SEPSCORE-30, BR-SEPSCORE-31]        # 用户四级订单三态/延迟才审批/审批风险入黑名单/自动到账兜底/伊藤YT黑名单
+  ledger_mq: [BR-SEPSCORE-33, BR-SEPSCORE-34]                                                   # 流水MQ异步落库去重/计划统计方向归类
+  jingbean: [BR-SEPSCORE-36]                                                                    # 京豆中台月限额/抵扣规则查询固定参数

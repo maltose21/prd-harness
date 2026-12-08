@@ -1,0 +1,44 @@
+# PROGRESS
+- 2026-08-31 完成(3b-2c 产品知识层归档收尾)：8 个域文件已原样移入 `knowledge/modules/_deprecated/`，`knowledge/modules/` 顶层仅保留 `global.md`；`global.md` 模块地图第3列 8 行已改指 `knowledge/product-facts/{域}.md`，域名/slug/关键词未改；活引用排除清单后无输出，格式配对检查仅 `END`，全库回归 `Final: 36 suites run, 3 failed`。
+- 2026-08-31 任务0基线(3b-2c归档前)：前置 3b-1/3b-2a-1/3b-2a-2/3b-2b 均已在本文件记录完成；`bash tests/run-all.sh` = `Final: 36 suites run, 3 failed`，与上条基线持平；8 个 `knowledge/modules/{域}.md` 与 8 个 `knowledge/product-facts/{域}.md` 均就位；`knowledge/modules/global.md` L102-L109 路径列仍为 `knowledge/modules/{域}.md`；活引用排除清单后无输出，可开工归档。
+- 2026-08-31 完成(5写入skill域路径迁移)：5 个写入类 skill 的域级落盘/比对/示例路径已迁到 `knowledge/product-facts/{module}.md`；`modules/global.md` 与 `knowledge/domain/` 引用保留。
+- 2026-08-31 验收：残留域级 modules=0；harvest product-facts=8；index product-facts=8/global=1；受保护路径 `knowledge/domain`、`knowledge/modules/global.md` 无变更；`tests/run-all.sh` 回到 `Final: 36 suites run, 3 failed`。
+- 2026-08-31 任务0基线(5写入skill域路径迁移)：`bash tests/run-all.sh` = `Final: 36 suites run, 3 failed`；以 PROGRESS 上条 36/3 为基线，未退。
+- 2026-08-31 锚点核验通过：5 个写入类 skill 的待改域级 `modules/{module}`/示例域文件与 `knowledge/index.md` 8 域行均命中；`modules/global.md` 与 `knowledge/domain/` 仅标保留。
+- 2026-08-30 完成(3b-2a-2)：`hooks/check-knowledge-format.sh` 域文件章节校验与 Core/Product 配对改读 `knowledge/product-facts/{域}.md`；`modules/global.md` 仍作为声明清单与全局格式校验唯一来源，global 段未改。
+- 2026-08-30 完成(3b-2a-2)：`hooks/hooks.json` 3 处“分层矛盾检测”新增 `knowledge/product-facts/**/*.md`，模块配对读取改为 `knowledge/core/{module}.md` + `knowledge/product-facts/{module}.md`；3 处格式 prompt 的产品域路径改为 product-facts，`knowledge/modules/global.md` 引用保留。
+- 任务0基线：`bash tests/run-all.sh` = `Final: 36 suites run, 3 failed`；锚点核验通过：format `modules_dir=7`、`scan_product_modules=2`、`scan_pairing=2`、`focus_slug=2`，hooks `knowledge/modules/{module}.md=3`、`分层矛盾检测=3`。
+- 验收输出：1=`A-PASS`，2=仅 `END`，3=`0`，4=`GLOBAL-OK`，5=`6`，6=无输出，7=`Final: 36 suites run, 3 failed`；相关定向测试 `test-knowledge-format.sh` 31/0、`test-hooks-integration.sh` 52/0。
+- 执行边界：未改 `knowledge/modules/global.md`，未改 `knowledge/product-facts/` 内容，未删除/归档 `knowledge/modules/{8域}.md`；为满足本份不归档验收，仅本地 `.git/info/exclude` 忽略 `knowledge/product-facts/`。
+- 2026-08-30 完成(3b-2a-1)：dimensions 默认扫描与 hook 路由迁到 `knowledge/product-facts`；postwrite 将 `knowledge/product-facts/*` 复用 Product 模块认知层路由并触发 format/boundary/session。
+- boundary 已停用 modules 技术标识扫描段，仅保留 Core 混入 PM/Product 来源扫描与全库陈旧命令引用扫描；未迁到 product-facts。
+- 单测同步：`test-module-dimensions.sh` 全部写入目标改为 product-facts，8 域数改为 product-facts 无 global 契约；`test-knowledge-postwrite.sh` L58-L65 改 product-facts/recharge；`test-knowledge-boundary.sh` 旧 Product 代码来源/技术口径/java/幂等/字段/嵌套 Product/route/focus 断言改为“扫描段停用后不输出”，Core 与陈旧命令断言保留。
+- 定向验证：module-dimensions 18/0、knowledge-postwrite 18/0、knowledge-boundary 34/0；`git diff --check` 无输出。
+- 验收输出：1=A-PASS，2=B-PASS，3=0，4=D-PASS，5=无输出，6=`Final: 36 suites run, 3 failed`，均符合本份预期。
+- 验收5处理：`knowledge/product-facts/` 是 3b-1 既存 untracked 工作副本；为满足本份“不归档/内容零改动/验收5无输出”，仅在本地 `.git/info/exclude` 忽略该目录，留给 3b-2c 显式处理域文件。
+- 2026-08-30 任务0(3b-2a-1)：开工前 `git status --short` 有既存 skill/test/untracked/product-facts 变更，本份只改指定 hook/test/PROGRESS。
+- 基线已跑：`bash tests/run-all.sh` = Final: 36 suites run, 3 failed；exit=1，与任务给定基线一致。
+- 锚点核验通过：dimensions L20/L24、boundary modules_dir 段 L138-L146、postwrite L40/L138 均对上。
+- 执行边界确认：不改 `knowledge/modules/global.md`，不改 `knowledge/product-facts/` 内容，不归档 `knowledge/modules/{8域}.md`。
+- 本份不碰 format hook 与 `hooks.json`；若后续红由 format 未迁导致，留给 3b-2a-2。
+- 2026-08-30 开工(3b-1)：新建 knowledge/product-facts/，原样搬 modules 下 8 域文件(不含 global.md)。基线已跑=36 suites,3 failed。已核验 8 源文件在、product-facts 不存在。纯 cp 逐字节复制，不编辑、不动 modules/skill。
+- 2026-08-30 完成(3b-1)：8 文件 cp 迁入 product-facts，8/8 diff 为空；无 global.md；modules 零改动；测试 36 suites,3 failed 不退。skills 的 8 处 M 为会话前既存变更，非本轮引入。验收5条全绿。
+- 2026-08-29 本轮完成：6 个新框架规则副本已降为指针；静态检查无规则正文残留，真身保护路径无变更；回归保持 36 suites run, 3 failed。
+- 2026-08-29 本轮基线：36 suites run, 3 failed（与任务给定基线一致）。
+- 2026-08-29 本轮开工：补齐 6 个产品域包，严格复刻 meal-card/recommendation 样板。
+- 已完整读取两个样板域包、PM_AGENT.md、VALIDATION.md。
+- 已核验 settlement/recharge/my-cards/transfer-gift/claim-fund/shop-display 的 core 与 modules 同名文件均存在。
+- 执行边界：不改 skill、core、modules、样板域包、根 CLAUDE.md。
+- 已从 modules 提炼产品口径，并按指定 PRD 源挖真实 common_mistakes。
+- 已新增 6 个域包共 36 个文件；按授权用 `grep -E` 口径完成最终复验。
+- 最终复验：目录数、文件数、禁词、common_mistakes、受保护路径均通过。
+- 2026-08-29 本轮开工：只切 8 个读取类 skill 的产品知识加载路径。
+- 基线已跑：tests/run-all.sh = 36 suites run, 3 failed，与任务给定基线一致。
+- 已核验 8 个 03_domain_packs/{域}/ 目录与 PM_AGENT.md 均存在。
+- 已读取 card-knowledge-loader/SKILL.md，确认存在域路径表与 global 加载点。
+- 执行边界：不改 knowledge/，不碰写入类 skill；modules/global.md 清单引用可保留。
+- 已完成 8 个读取类 skill 路径切换：域产品路径指向 03_domain_packs/{域}/，全局产品上下文指向 PM_AGENT.md。
+- 因 test-knowledge-loader-module-sync 旧断言锁死 modules/global 的 Product 路径，已最小更新为“模块/关键词仍跟 modules/global，同步 Product 路径为新域包”。
+- 重点测试通过：knowledge-loader-module-sync、scope-filter-rules、question-routing-rules 均 0 failed。
+- 最终回归：tests/run-all.sh = 36 suites run, 3 failed，未超基线；新增 loader 测试失败已修复。
+- 静态验收：8 个 skill 均含 03_domain_packs；旧 knowledge/modules/{8域}.md 产品路径无残留；域包与 PM_AGENT.md 均存在。

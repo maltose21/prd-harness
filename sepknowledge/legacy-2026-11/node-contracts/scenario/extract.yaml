@@ -1,0 +1,40 @@
+# 节点契约：extract（Phase 1 需求提取）— 仅描述接线与验收，不复制知识/模板正文
+node: extract
+kind: scenario
+phase: 1
+inputs:
+  - 需求材料（材料文本 / 文件路径 / 留空进入交互模式）
+primarySkill: {pack: common, name: sep-extract-pipeline}
+additionalSkills:
+  # agent→skill 化改造完成：extract 涉及的 agent 全部转为 skill
+  # 命令在执行 primarySkill 前已 pre-dispatch knowledge-loader skill 加载知识上下文
+  - {pack: common, name: sep-knowledge-loader}               # 前置：加载知识上下文（skill，纯干活）
+  - {pack: common, name: sep-question-router}                 # Step 5 三方路由 [产品]/[研发]/[业务]（skill，纯干活）
+  - {pack: domains/finance, name: sep-architecture-mapper}   # Step 3 架构定位 jd-sep/fin-point-mall/两者（skill，纯干活）
+  - {pack: domains/finance, name: sep-scope-filter}           # Step 5.5 越界追问过滤（skill，context:fork 独立判定）
+  - {pack: domains/finance, name: sep-extract-reviewer}        # Step 4.7 整份清单独立审核（skill，context:fork 对称 sep-prd-reviewer）
+outputs:
+  - docs/prd/<id>/extract/original-input.md  # Step 0 原始输入原样存档（BRD/需求原文/对话材料，留痕供②③评估溯源，禁加工）
+  - docs/prd/<id>/extract/v*.md          # 每轮迭代版本
+  - docs/prd/<id>/extract/answers.md     # PM 回答累积
+  - docs/prd/<id>/process/gap-evidence-v*.md  # Step 4.5 原始 codegraph 证据（类名/file:line/枚举全量清单），extract 正文只放业务翻译+证据编号
+  - docs/prd/<id>/process/metrics.md     # Phase 1 指标表
+  - _meta/scope-filter-log.md            # scope-filter 过滤记录追加
+manualConfirmation: true                 # 迭代收敛需 PM 回答问题清单
+qualityGates:
+  - 产品阻塞清零（唯一当场 [产品] 问题如有则已回答；其余产品事项已代拍并留「依据+不对就改」；[业务]/[研发]/🔧/🏗️ 已列入文档但不阻塞，满足后标注 ✅ 可进入 Phase 2）
+  - 自决优先闸（Step 5 前置：UX/交互/页面决策产品自己拍、有代码事实的去查、知识库已有的直接用，均不生成 [产品] 追问；仅"真取决于 PM 主观意图/业务约束"的才进 question-router。固化 feedback-ux-decisions-not-questions）
+  - 越界过滤（scope-filter 独立读 domains/finance/knowledge/product-scope.md「不做什么」）
+  - 证伪扫描（Step 2.4：每需求项扫 domains/finance/knowledge/requirement-analysis-spines.md 全量失效模式，命中按破坏半径★排序生成追问；**含放大存量坑 + 入口形态错配 + 集合化语义坍塌**——批量化/定时化/放开限制/提频/扩量/开新入口类需求必须点名下游存量链路、初判是否抬高触发条件，并产出批次/集合键、原子性、幂等/重跑、资源复核、并发竞态、特殊路径自查；命中生成含缓解建议的 [研发] 机制项）
+  - 类型路由（每需求项判类型 → domains/finance/knowledge/requirement-type-spines.md）
+  - 强制交叉验证（术语归属 + 已有能力 diff + 职责边界二次确认）
+  - 新鲜度消费（前置 knowledge-loader 的「新鲜度告警」必须被 Step 2/Step 4.5 消费；命中 TTL到期/过期/需 /sync-core 的代码/架构/前端来源只能作待复核线索；若要用于现状/已支持/复用/已确认/gap 证据，必须在 `~/jd-repos/<repo>` 对 `origin/release` 实时取证、codegraph 取证或先走 `/sync-core`）
+  - gap 定性（Step 4.5：每需求点落三档 复用/配置/要改底层 → domains/finance/knowledge/gap-judgment.md；复用/配置类在 extract 正文附业务能力/配置位置 + GE 证据编号，原始能力名+file:line 写入 process/gap-evidence-v*.md；判"要改底层"须过深查铁律+对抗 subagent）
+  - 清单过独立审核（Step 4.7：整份 v{N}.md 经 extract-reviewer skill〔context:fork 对称 sep-prd-reviewer〕五维审——准确性/完整性/反作弊/取舍/越界，三阶段隔离先独立判后对照主流程依据；严重findings回Step2-4.5修，3轮不收敛降级不阻塞）
+  - 产出是全量快照非增量diff（Step 6：每版 v{N}.md 是自洽全量快照，不写"只记变化/详见上一版"；迭代历史靠 git diff 看——否则 extract-reviewer 审到残缺清单，遗漏检测失效）
+constraints:
+  - 不输出 PRD，只产出提取结果
+  - 此阶段不写入知识库
+  - extract/v*.md 仍受 no-code-in-prd 约束：类名/file:line/接口/表名不得进入正文；代码证据只写 process/gap-evidence-v*.md
+  - gap 判定深查铁律：判"要改底层"前查全枚举/能力清单 + 两个核心仓(fin-point-mall/jd-sep)，严禁判浅或没查就标盲区
+  - 自决优先：默认动作是"先看能不能自己定"（UX 自己拍 / 代码事实去查 / 知识库已有直接用），不是"先问人"；问题清单只留真需要 PM 主观意图/业务方/研发拍板的项

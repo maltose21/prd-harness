@@ -1,0 +1,22 @@
+name: jifen-soa
+role: 积分核心账务引擎（core accounting engine）
+description: >-
+  对外 SOA 引擎/扩展点编排层。京豆收入记录、消费扣减编排、余额/明细/过期查询编排、
+  回滚冲正编排、活动与营销（25 扩展点）、积分兑换。账务落库委托 marketingbeans。
+sourceOfTruth:
+  - 京豆余额
+  - 收支流水
+repo: ~/jd-repos/jifen-soa
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  income: [BR-INC-001, BR-INC-002, BR-INC-003, BR-INC-004, BR-INC-005, BR-INC-009, BR-INC-010, BR-INC-011]
+  consume: [BR-CSM-001, BR-CSM-015]
+  activity: [BR-ACT-001, BR-ACT-002, BR-ACT-003, BR-ACT-004, BR-ACT-005, BR-ACT-006, BR-ACT-007, BR-ACT-008, BR-ACT-009, BR-ACT-010, BR-ACT-011]

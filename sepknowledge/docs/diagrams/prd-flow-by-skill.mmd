@@ -1,0 +1,77 @@
+flowchart TB
+    Start(["需求提出<br/>PM 抛需求 / 会议纪要"]):::start
+
+    %% ================= 阶段① 澄清 =================
+    subgraph EP["① 澄清需求 · /extract　（skill: extract-pipeline）"]
+        direction TB
+        EP1["拆需求点<br/>8 个维度拆 + 先扫一遍'哪会出错' + 按类型选思考因子"]
+        EP2{"闸① 自决优先<br/>这问题到底该不该问人？"}
+        EP3["能自己定的：界面自己拍 · 代码去查 · 知识库现成的直接用<br/>→ 写进正文附一句依据，不打扰人"]
+        EP4["真得问人的：只有取决于 PM 意图 / 优先级的<br/>→ 才列进待办"]
+        QR["顺手用 question-router<br/>把待办分派清楚：产品 / 业务 / 研发 / 待产研 / 架构决策"]:::helper
+        SF["顺手用 scope-filter（换干净上下文重判）<br/>越界的(退款/物流/卡中台)才过滤，本域的不误杀"]:::helper
+        EP5{"闸② 判定闸门<br/>现有能力撑得住吗？<br/>codegraph 把清单查全·不抽样·两仓都查<br/>→ 复用 / 配置 / 要改底层"}
+        EPfx["效果：需求一进门就判好类型、扫过风险；<br/>能定的 AI 都定了，只留真该问的给人"]:::fx
+        EP1 --> EP2
+        EP2 -->|能自己定| EP3
+        EP2 -->|真得问人| EP4
+        EP4 --> QR --> SF
+        EP3 --> EP5
+        SF --> EP5
+        EP5 -.- EPfx
+    end
+
+    %% ================= 判定对抗 =================
+    ADVj{"对抗关 A · 判定对抗<br/>换干净 subagent + codegraph 再查一遍<br/>现有能力真没有？别漏了现成解法"}:::adv
+
+    %% ================= 阶段② 方案 =================
+    subgraph SD["② 出方案 · /design　（skill: solution-design）· 只有'要改底层'才走"]
+        direction TB
+        SD1["五段证据链，每段都要 codegraph 实锤<br/>现状 → 缺口 → 怎么改 → 影响面 → 自己找漏洞"]
+        ADVd{"对抗关 B · 方案对抗<br/>干净 subagent 扮挑剔资深研发<br/>揪'假装实锤的推测' + 抽样漏掉的要害"}:::adv
+        SDout["输出方案草案 design/需求.md<br/>没查清的盲区诚实标出来"]
+        SDfx["效果：要改底层的点 AI 先出草案；<br/>人从'白纸设计'变成'审草案'"]:::fx
+        SD1 --> ADVd
+        ADVd -->|方案层错·重出| SD1
+        ADVd -->|无洞 / 达3轮上限| SDout
+        SDout -.- SDfx
+    end
+
+    %% ================= 阶段③ 写PRD =================
+    subgraph DP["③ 写 PRD · /draft　（skill: draft-pipeline = prd-writer ↔ prd-reviewer）"]
+        direction TB
+        DP1["Writer 把 design 翻成产品话往前写<br/>Reviewer 换三个隔离阶段反向挑错<br/>来回改到质量达标（L1+）"]
+        DPfx["效果：一个写一个审互相较劲；<br/>技术细节留在 design，不塞进正文"]:::fx
+        DP1 -.- DPfx
+    end
+
+    %% ================= 阶段④ 交付 =================
+    subgraph DV["④ 交付 · /deliver　（skill: deliver-pipeline）"]
+        direction TB
+        DV1["裁成简洁交付版<br/>§3A 交互与页面必须有，缺了就卡住不让交<br/>language-compliance + completeness-checker 双重把关"]
+        DVfx["效果：交付版干净，且一定带交互页面，<br/>不许交纯文字"]:::fx
+        DV1 -.- DVfx
+    end
+
+    Human(["人 = 只做终审拍板<br/>能定的 AI 都定了，3 轮谈不拢才叫人"]):::human
+
+    %% ================= 主线 =================
+    Start --> EP1
+    EP5 -->|要改底层| ADVj
+    ADVj -->|打回·查出现成能力| EP5
+    ADVj -->|确认要改底层| SD1
+    EP5 -->|复用 / 配置·不用改底层| DP1
+    SDout --> DP1
+    DP1 --> DV1
+    DV1 --> Human
+
+    %% ================= 样式 =================
+    classDef start fill:#e7e7e7,stroke:#333,stroke-width:2px
+    classDef human fill:#cce5ff,stroke:#004085,stroke-width:2px
+    classDef fx fill:#fffbe6,stroke:#c9a227,color:#665500,font-style:italic
+    classDef helper fill:#ede7f6,stroke:#5e35b1,stroke-dasharray:5 3,color:#4527a0
+    classDef adv fill:#f8d7da,stroke:#721c24,stroke-width:2px,color:#721c24
+    style EP fill:#fff8e1,stroke:#d39e00,stroke-width:2px
+    style SD fill:#e1f4f8,stroke:#0c5460,stroke-width:2px
+    style DP fill:#e6f5ea,stroke:#155724,stroke-width:2px
+    style DV fill:#e6f5ea,stroke:#155724,stroke-width:2px

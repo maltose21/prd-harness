@@ -1,0 +1,94 @@
+flowchart TD
+    INPUT["📄 业务输入<br/>(BRD/需求描述/会议纪要)"]
+
+    subgraph EXTRACT["Phase 1: /extract — 需求提取"]
+        direction TB
+        E1["加载 Core + Product 知识"]
+        E2["职责边界过滤"]
+        E3["提取需求点/改动点/问题点"]
+        E4["合理性判断 + 现状接地"]
+        E5["第0关自决闸"]
+        E6["能自决: 代拍并留否决"]
+        E7["不能自决: [产品] 追问"]
+        E8["[业务]/[研发]/🔧 待确认项"]
+
+        E1 --> E2 --> E3 --> E4 --> E5
+        E5 -->|KB/BRD/代码可推| E6
+        E5 -->|只能人定| E7
+        E4 --> E8
+    end
+
+    subgraph DRAFT["Phase 2: /draft — 产品 PRD"]
+        direction TB
+        D1["读取已审 feature list"]
+        D2["按需求类型选择骨架"]
+        D3["Writer 照清单产出 draft + @reasoning"]
+        D4["Reviewer 反向验证"]
+        D5["Clean-context 对抗闸"]
+        D6["PM 审阅/纠错"]
+
+        D1 --> D2 --> D3 --> D4
+        D4 -->|发现问题| D3
+        D4 -->|L1+| D5 --> D6
+    end
+
+    subgraph DELIVER["Phase 3: /deliver — 交付版"]
+        direction TB
+        V1["裁剪分析/来源/@reasoning"]
+        V2["语言合规 + 完整性并行验证"]
+        V3["deliver/final.md"]
+        V4["等待线下评审与上线"]
+
+        V1 --> V2 --> V3 --> V4
+    end
+
+    subgraph POST_LAUNCH["上线后知识治理"]
+        direction TB
+        G1{"线下评审通过<br/>且上线落地?"}
+        G2["/harvest 知识采集"]
+        G3["PRD 阶段不沉淀"]
+
+        V4 --> G1
+        G1 -->|是, PM 主动发起| G2
+        G1 -->|否| G3
+    end
+
+    subgraph DESIGN["Phase 1.5: /design — 产品方案 feature list"]
+        direction TB
+        S1["读取收敛 extract 需求池"]
+        S2["按需求类型拆功能点"]
+        S3["产出 feature-list + @reasoning"]
+        S4["Solution Reviewer 独立审核"]
+        S5["✅ 可进入 /draft"]
+
+        S1 --> S2 --> S3 --> S4
+        S4 -->|严重问题| S2
+        S4 -->|清零/降级| S5
+    end
+
+    INPUT --> EXTRACT
+    E6 --> DESIGN
+    E7 -->|PM 回答后| DESIGN
+    S5 --> DRAFT
+    D6 --> DELIVER
+
+    subgraph SAFETY["确定性安全网"]
+        direction LR
+        H1["写入前: PRD 技术术语硬拦"]
+        H2["写入后: PRD 溯源/结构/reasoning 软提醒"]
+        H3["结束前: L0 硬门禁 + 语义复核"]
+        H4["写入后: 知识写后健康检查"]
+    end
+
+    D3 -.写入时.-> H1
+    D3 -.写入后.-> H2
+    V3 -.结束前.-> H3
+    G2 -.知识写入后.-> H4
+
+    style INPUT fill:#e1f5fe
+    style EXTRACT fill:#f0f4ff,stroke:#4a6fa5
+    style DESIGN fill:#eefcf8,stroke:#349980
+    style DRAFT fill:#f0fff4,stroke:#4aa56f
+    style DELIVER fill:#fff8f0,stroke:#a5854a
+    style POST_LAUNCH fill:#fff8f0,stroke:#a5854a,stroke-dasharray: 5 5
+    style SAFETY fill:#f3e5f5,stroke:#8e44ad

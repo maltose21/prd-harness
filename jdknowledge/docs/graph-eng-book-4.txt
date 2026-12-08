@@ -1,0 +1,33 @@
+【全局·每份都含】
+目标:把 jdknowledge 从"Claude 读 md 软执行 PRD 流程"升级为"LangGraph 确定性执行"。同架构成品在 ~/Documents/trae_projects/realprd/engine/(8节点图,可读可抄,别改它)。分6份按序跑,你拿第N份:书1装环境骨架/书2修活skill层/书3状态+图空跑/书4节点接活skill/书5门禁+熔断+异构gate/书6入口+续跑+端到端。
+铁律(违反即不合格):①知识库正文一行不改——product-prd-framework/、capability-map/、applications/ 只读,只新增 engine/。②asset、asset-shop 永远 BLOCKED。③依赖不进仓,用仓外venv。④先读 docs/PROGRESS.md 再动工,跑完追加一段不删别人的。
+接缝:书N依赖书N-1产物,开工先跑上一份验收命令确认前置,数字不对就停。
+
+════ 任务书 4/6:writer 节点接真活 skill ════
+【为什么干】书3的图是空跑的(mock)。这份让 writer 节点真的 spawn agent 调活 skill,产出真实 PRD 阶段产物。做完,图就能真正干活了——但门禁还是书5的事,这份只管"产出对不对"。
+
+【先读】docs/PROGRESS.md;跑书1-3验收命令确认前置。逐字读 realprd 的 engine/nodes.py(重点 _spawn_claude、_writer_prompt、writer_node、WRITER_REPORT_SCHEMA、_latest_artifact 兜底)。读 jdknowledge 的 commands/draft.md、commands/ask.md(现有命令怎么路由域包和能力地图,你的节点要产出等价质量)。先写≤10行开工回执再动手。
+
+【必知的坑(realprd 血泪)】
+- draft 类 skill 内部自带 writer-reviewer 多轮 loop。节点外别再叠评审(那是书5 gate 的事),否则双层 loop 烧钱翻倍。writer 只管"调 skill 产出+回报",不自评。
+- spawn 超时要兜底:agent 可能超时但产物已落盘。超时后先 glob 查产物目录,落了当成功交下游,没落才 blocked。别一超时就白烧一轮。
+
+【干什么】
+1. engine/nodes.py:照 realprd 写 _spawn_claude(subprocess 起 claude -p prompt --output-format json --json-schema X --allowedTools Skill Read Write Edit Grep Glob),用书1 venv、cwd 设仓根。
+2. WRITER_REPORT_SCHEMA:agent 回报 artifact_path、version、summary、open_questions、ready_for_gate。
+3. 逐个 writer 节点写 prompt:明确要求用 Skill 工具调对应 jdbean- skill(draft→jdbean-draft-pipeline 等,映射见 commands/),按 jdknowledge 铁律(业务语言、域包路由、能力地图定影响、asset BLOCKED)。产物落 docs/prd/{prd_id}/{阶段}/。
+4. 超时兜底 + 版本号解析(注意 realprd 的 r"v(\d+)" 正则坑,别写成匹配字母d)。
+5. 先接1个节点(建议 draft_writer)验证产出对得上 /draft,再接其余。
+
+【我替领导拍的板】writer 用 claude(书5的 gate 才用 codex 异构);产物目录沿用 realprd 的 docs/prd/{prd_id}/{阶段}/vN.md 布局;先接 draft 验证再铺开。
+
+【完成条件(全命令,自己跑)】
+1. 用一个真实京豆需求(非 asset 相关)跑单个 writer 节点:产出文件真实落盘 docs/prd/{prd_id}/draft/v1.md,且内容是业务语言 PRD、不是空壳。
+2. grep -E "类名|接口名|状态码|表名" 产出文件 → 无技术泄漏(PM版业务语言铁律)。
+3. grep -c "Skill" engine/nodes.py → 节点 prompt 里真要求用 Skill 工具(不是让 agent 自己 Read md)。
+4. 书2的采集端能看到这次 writer 节点触发了真实 Skill 调用(埋点没丢)。
+5. /tmp/jdk-engine-venv/bin/python engine/test_flow.py → 书3的 mock 冒烟仍全过(没改坏控制流)。
+
+【止损】①产出空壳/半成品别标完成,查 prompt 和 skill 是否真调起。②别在 writer 里加评审 loop(留书5)。③产出对不上 /draft 就停,查 skill 没调对还是域包没路由到。
+【反向验证】抽查产出的业务规则是否真带来源标注([源码事实]/[需确认]),而非 agent 编的。挑1条溯源到域包或 system_facts。
+【进度】PROGRESS.md 追加"书4完成",记已接节点、产出样例路径、埋点结论。

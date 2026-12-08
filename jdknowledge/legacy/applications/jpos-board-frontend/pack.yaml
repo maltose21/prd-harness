@@ -1,0 +1,35 @@
+name: jpos-board-frontend
+role: 京豆数据看板前端（board domain dashboard frontend）
+description: >-
+  京豆数据看板的纯前端展示层（Maven WAR 包，无 Java 后端逻辑）。为运营人员提供京豆收发实时监控、
+  历史趋势、活动状态预警、用户持有/活跃/收发分层统计等可视化看板与明细报表，按「全量/普通」两级
+  权限差异化展示。所有数据经 HTTP 调用 jpos-board 获取；本仓只持有「前端展示口径 + 校验
+  规则 + 接口契约」，业务真值（阈值/分档/计算逻辑）由 jpos-board 计算。
+sourceOfTruth:
+  - 看板前端展示口径（分档标签/异常状态文案/排序维度映射）
+  - 前端校验规则（日期范围上限/PIN 批量上限/下载条数上限）
+  - 运营看板页面与导航权限差异化呈现规则
+# 注：本仓为纯展示层（下游消费方），不持有京豆账务/余额/活动真值。
+#     看板数据真值（发收豆量、活跃天数、90%/3天/10次等阈值）的 SoT 在 jpos-board
+#     （京豆数据看板后端，repo ~/jd-repos/jpos-board，本仓不含）。
+#     BR 前缀：本前端用 BR-BDF-（01..32）；后端 jpos-board 用 BR-BOARD-（01..41），两套 ID 互不重叠。
+repo: ~/jd-repos/jpos-board-frontend
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  permission: [BR-BDF-01, BR-BDF-02, BR-BDF-03, BR-BDF-04, BR-BDF-05, BR-BDF-28]
+  overview: [BR-BDF-06, BR-BDF-07, BR-BDF-08, BR-BDF-30]
+  dateValidation: [BR-BDF-09, BR-BDF-10, BR-BDF-11, BR-BDF-29]
+  activityMonitor: [BR-BDF-12, BR-BDF-13, BR-BDF-26]
+  tierStats: [BR-BDF-14, BR-BDF-15, BR-BDF-16, BR-BDF-17, BR-BDF-18, BR-BDF-19, BR-BDF-23]
+  userFlow: [BR-BDF-20, BR-BDF-21, BR-BDF-31]
+  report: [BR-BDF-22, BR-BDF-32]
+  calc: [BR-BDF-24, BR-BDF-25]
+  integration: [BR-BDF-27]

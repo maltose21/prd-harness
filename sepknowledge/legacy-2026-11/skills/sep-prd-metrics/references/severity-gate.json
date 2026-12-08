@@ -1,0 +1,8 @@
+{
+  "_comment": "Quality-gate thresholds for the severity_density (SonarQube-style) metric. Tunable per project. Absent => severity_density.py uses its built-in defaults (same values as here). Weights are severity-weighted like SonarQube's technical-debt weighting: a 🔴 costs more than a 🟢. density = weighted_corrections / size_lines * size_unit.",
+  "weights": {"red": 3.0, "yellow": 1.0, "green": 0.3},
+  "size_unit": 100,
+  "warn_density": 2.0,
+  "fail_density": 5.0,
+  "fail_on_any_red": true
+}

@@ -1,0 +1,37 @@
+# 京豆 PRD 知识库 · 新鲜度状态与过期时长（防止把过期知识当最新）
+# 用途：每条知识可判 fresh/stale/expired/confirmed；超 TTL 自动转 stale，进 G5 复查队列。
+# 本文件是新库治理层，替代 legacy/_meta/freshness.yaml（legacy 已禁用）。
+
+schemaVersion: v1.0
+kind: FreshnessPolicy
+
+# 新鲜度状态
+states:
+  fresh:
+    desc: 当前有效，可支撑高风险确定结论
+    can_support_high_risk: true
+  stale:
+    desc: 可能过期，只能当待复核线索，不支撑高风险确定结论
+    can_support_high_risk: false
+  expired:
+    desc: 已过期，不可支撑任何确定结论，必须复核后才用
+    can_support_high_risk: false
+  confirmed:
+    desc: 人工确认过，最高可信
+    can_support_high_risk: true
+
+# 各类知识的建议过期时长(TTL)——超过 last_verified + TTL 自动转 stale
+ttl:
+  code_fact: 30d        # 代码事实：代码变化快（注：全库 2026-09-06 批量重提，code 源规则将集中于 2026-10-06 到期，届时触发一轮批量复查或按仓刷新）
+  trd_verified: 90d     # TRD代码验证规则：相对稳定
+  trd_desc: 60d         # TRD业务描述：未代码确认，复查更频繁
+  business_rule: 90d    # 业务规则：相对稳定
+  prd_archive: 永久     # 历史PRD：只作归档，永远只能类比
+  route_index: 90d      # 路由索引：随能力变化复查
+
+# 过期检查
+freshness_check:
+  script: hooks/check-freshness.sh
+  cadence: 每月
+  action: "last_verified 超 TTL 的条目转 stale，写入 docs/PROGRESS.md 的复查队列"
+  cutoff_note: "system_facts 各条已带 last_verified:YYYY-MM-DD，检查脚本按 TTL 比对"

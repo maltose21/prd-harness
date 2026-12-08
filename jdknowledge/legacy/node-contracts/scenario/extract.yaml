@@ -1,0 +1,69 @@
+# node-contract · scenario/extract
+# Contract-only metadata. No PRD/template prose bodies.
+contract:
+  id: scenario.extract
+  title: Phase 1 需求提取
+  purpose: 从业务材料抽取需求点/改动点/问题点（三方路由），迭代收敛至问题清零，方可进入 draft。
+
+phase: extract
+entryCommand: /extract
+
+inputs:
+  - name: requirementSource
+    desc: 业务输入材料（文本 / 文件路径 / 交互输入），或已存在 session 的 PRD ID
+    required: true
+  - name: scenarioInfo
+    desc: 需求场景/涉及模块线索（驱动 knowledge-loader 的能力→应用路由）
+    required: false
+
+outputs:
+  artifacts:
+    extract.document:
+      path: docs/prd/{prd_id}/extract/v{n}.md
+      desc: 需求点 + 改动点 + 问题点（[产品]/[业务]/[研发] 三方路由）提取结果
+    extract.gateTable:
+      path: docs/prd/{prd_id}/extract/v{n}.md#判定闸门表
+      desc: 判定闸门表——各改动点定档（复用/配置/要改底层），决定是否进 /design
+    extract.answers:
+      path: docs/prd/{prd_id}/extract/answers.md
+      desc: PM 对 [产品] 问题的回答记录（迭代输入）
+
+# extract-pipeline 编排 skill 未迁入 common/skills（W1 仅迁 agent 型 skill）。
+# 流程由 /extract 命令驱动，主能力为下列已存在 skill。
+orchestration:
+  driver: command:/extract
+  flow: 职责过滤 → 提取 → 识别需求类型并路由因子 → 改动点 → 交叉验证 → 判定闸门(改动点定档) → 三方路由 → 职责边界过滤 → 输出
+  note: domains/finance:jdbean-extract-pipeline 为域编排指引；primarySkill 取 common:jdbean-knowledge-loader，流程由 /extract 命令驱动。
+
+primarySkill:
+  pack: common
+  name: jdbean-knowledge-loader
+additionalSkills:
+  - pack: domains/finance
+    name: jdbean-scope-filter        # 职责边界过滤（京豆不做定价/活动/展示/支付/等级）
+  - pack: common
+    name: jdbean-question-router     # [产品]/[业务]/[研发]/产研 三方路由
+
+qualityGates:
+  - id: no-prd-output
+    desc: 本阶段不输出 PRD，仅产出提取结果。
+    source: commands/extract.md
+  - id: no-kb-write
+    desc: 提取阶段禁止写入知识库（中间产物）。
+    source: commands/extract.md
+  - id: product-question-cap
+    desc: 单轮 [产品] 问题 ≤ 5 个，等回答才继续。
+    source: commands/extract.md
+  - id: converge-gate
+    desc: 迭代至 [产品] 问题清零后按判定闸门表分流——有"要改底层"改动点标「可进入 Phase 1.5 (/design)」，全"复用/配置"标「可进入 Phase 2 (/draft)（无需方案设计）」。否则不得下行。
+    source: commands/extract.md
+  - id: gate-deep-check
+    desc: 判定闸门定"要改底层"前须查全枚举/接口完整清单（深查铁律），反问有无现成能力；定档依据须带代码实锤或配置位置。防过度设计。
+    source: domains/finance/knowledge/gap-judgment.md
+    refs:
+      - { pack: domains/finance, path: domains/finance/knowledge/reverse-semantics.md }
+      - { pack: domains/finance, path: domains/finance/knowledge/bean-types.md }
+  - id: contradiction-detection
+    desc: 若发生任何知识文件写入，PreWrite 矛盾检测命中冲突即 BLOCK（继承自 hooks）。
+    source: hooks/hooks.json#PreToolUse.Write.contradiction
+    skill: { pack: common, name: jdbean-contradiction-detector }

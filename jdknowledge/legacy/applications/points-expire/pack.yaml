@@ -1,0 +1,28 @@
+name: points-expire
+role: 京豆普通豆过期任务 + 过期 SOA（general-bean expiry job & query）
+description: >-
+  京豆普通豆年度过期批处理 + 过期实时查询 SOA。按"次年底过期"规则遍历用户全量台账流水
+  （当前库+历史归档+特殊归档）做 FIFO 聚合算应过期普通豆数，经多步任务编排（年底余额→年度收支→
+  12月支出→总代校验→对比校验→扣除）调台账真实扣豆，并在过期前一个月经 APP Push/短信提醒。
+  是"普通豆次年底过期+FIFO 台账聚合"规则的最精确代码真相源。真实扣豆/余额读写经 JSF 落台账系统。
+sourceOfTruth:
+  - 普通豆过期计算口径（次年底过期 + FIFO 三库流水聚合公式）
+  - 过期计算中间结果（user_year_balance 过期信息表）
+  - 过期提醒推送日志（message_push_log）
+  - 短信区间匹配规则（过期数命中区间→短信模板ID；区间配置数据本身只读自 jingBeanJpos 库，归 jpos 中台/jifen-soa）
+repo: ~/jd-repos/points-expire
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  core_calc: [BR-EXP-001, BR-EXP-002, BR-EXP-003, BR-EXP-004, BR-EXP-005, BR-EXP-006, BR-EXP-007, BR-EXP-026, BR-EXP-027]
+  deduct: [BR-EXP-008, BR-EXP-009, BR-EXP-010, BR-EXP-011, BR-EXP-012, BR-EXP-013, BR-EXP-014, BR-EXP-028, BR-EXP-032]
+  query: [BR-EXP-015, BR-EXP-016, BR-EXP-031]
+  notify: [BR-EXP-017, BR-EXP-018, BR-EXP-019, BR-EXP-020, BR-EXP-021, BR-EXP-022, BR-EXP-023, BR-EXP-024]
+  infra: [BR-EXP-025, BR-EXP-029, BR-EXP-030]

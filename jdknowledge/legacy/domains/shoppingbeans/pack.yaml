@@ -1,0 +1,39 @@
+# domains/shoppingbeans 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/shoppingbeans = 购物返豆领域规则与跨应用视角。
+# 本层不含单一应用的真实接口字段名（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 跨应用/购物返豆领域视角的职责、边界、与京豆核心(finance)的提供者-消费者关系合法地住在 shoppingbeans。
+# 单应用真实接口/类名/BR 正文住在 applications/<app>。
+
+name: shoppingbeans
+version: 1.0.0
+layer: domains/shoppingbeans
+description: >-
+  购物返豆域：用户购物订单完成后的返京豆计算与发放编排——按商品类目返豆比率算应返京豆、自营/POP
+  比率管理、京豆多倍返、PLUS 返豆、商品赠豆、手动领取、售后退款按件均摊逆向扣回、黑名单屏蔽、
+  普票改增票重算，以及青绿/茅台/酒水/减碳值等多积分类型发放与逆向扣除。
+  本域为京豆**发放来源侧（上游）**，调用京豆核心（finance 域）完成账户记账；不持有京豆账户余额/
+  有效期/过期。应用代码真相在 applications/<app>；豆种与逆向语义领域知识在 domains/finance；
+  通用 PRD 方法论在 common。
+
+contains:
+  knowledge:
+    - path: knowledge/responsibilities.md
+      desc: 购物返豆域职责、包含应用及一句话定位、域边界、与京豆核心(finance)的消费者-提供者关系
+    - path: knowledge/glossary.md
+      desc: 购物返豆域代码级黑话表（sendPay 位图/聚宝盆 CORNUCOPIA/userMark 身份码/EJbeansType 编码/京享值服务号301 等，回源码核实）
+
+  # 本域包含的应用（代码真相住在 applications/<app>，本域只做跨应用/领域视角）
+  applications:
+    - name: admin.shoppingbeans.jd.local
+      path: applications/admin.shoppingbeans.jd.local/pack.yaml
+      desc: 购物返京豆系统（三应用同仓：admin 后台 / soa 中间件 / worker 任务）——返豆计算与发放编排方，京豆发放来源之一
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  domains:
+    - domains/finance/pack.yaml                       # 京豆财经核心域：账户记账/余额/有效期/过期真值持有方（本域调用方）
+    - domains/finance/knowledge/bean-types.md         # 豆种区分（普通豆/营销豆/POP）——返豆所发京豆落哪类账户的领域依据
+    - domains/finance/knowledge/reverse-semantics.md  # CN5 三逆向语义闸——售后退款逆向扣豆的语义边界（回滚/逆向退豆/过期）
+  applications:
+    - applications/admin.shoppingbeans.jd.local/knowledge/  # 知识（code-truth 六件套 + product-cognition）
+    - applications/_overview.md                        # 跨应用调用关系总览（含京豆核心 jifen-soa/marketingbeans）

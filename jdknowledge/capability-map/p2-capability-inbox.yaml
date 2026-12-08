@@ -1,0 +1,669 @@
+version: 0.1.0
+status: collecting_P2
+description: "P2 逐仓源码重提后，把每仓能力候选追加到这里；P4 再成型为正式能力地图。"
+items:
+  - capability_id: "p2-jifen-soa-001"
+    capability_name: "京豆基础账户与通用发扣退查服务"
+    business_description: "为业务方提供京豆发放、扣减、强扣、回滚、余额与过期查询能力。"
+    primary_repo: "jifen-soa"
+    supporting_repos:
+      - "marketingbeans"
+      - "jingbean-core"
+      - "bean-deduction-rule"
+      - "points-expire"
+    domain: "finance"
+    source_facts:
+      - "applications/jifen-soa/system_facts/responsibilities.md"
+      - "applications/jifen-soa/system_facts/business-rules.md"
+      - "applications/jifen-soa/system_facts/capabilities.md"
+    upstream:
+      - "外部 JSF/RPC 调用方（具体系统需在消费方仓反查）"
+      - "JPOS 任务/运营链路"
+    downstream:
+      - "jingbean-core 账本/余额能力"
+      - "marketingbeans 营销豆处理"
+      - "points-expire 过期查询"
+      - "bean-deduction-rule 抵扣规则"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jifen-soa 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-marketingbeans-001"
+    capability_name: "营销豆消费回滚与过期处理"
+    business_description: "对营销豆消费后的退款/退货进行异步回滚、余额更新、过期处理和缓存清理。"
+    primary_repo: "marketingbeans"
+    supporting_repos:
+      - "jifen-soa"
+      - "jingbean-core"
+      - "points-expire"
+    domain: "finance"
+    source_facts:
+      - "applications/marketingbeans/system_facts/responsibilities.md"
+      - "applications/marketingbeans/system_facts/business-rules.md"
+      - "applications/marketingbeans/system_facts/capabilities.md"
+    upstream:
+      - "jifen-soa 逆向/扣减链路"
+      - "营销活动退款任务"
+    downstream:
+      - "jingbean-core 余额/流水能力"
+      - "JMQ 任务"
+      - "Redis 缓存"
+      - "MySQL 分表"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 marketingbeans 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jingbean-core-001"
+    capability_name: "京豆核心账本余额与抵扣计算"
+    business_description: "对外提供用户京豆余额查询和基础账本响应。"
+    primary_repo: "jingbean-core"
+    supporting_repos:
+      - "jifen-soa"
+      - "bean-deduction-rule"
+      - "marketingbeans"
+    domain: "finance"
+    source_facts:
+      - "applications/jingbean-core/system_facts/responsibilities.md"
+      - "applications/jingbean-core/system_facts/business-rules.md"
+      - "applications/jingbean-core/system_facts/capabilities.md"
+    upstream:
+      - "jifen-soa"
+      - "marketingbeans"
+      - "point-shop-sep-score [需确认具体调用场景]"
+    downstream:
+      - "MySQL/账本存储"
+      - "Redis/本地缓存"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jingbean-core 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-pop-bean-001"
+    capability_name: "POP 商家京豆发放消费与计划任务"
+    business_description: "承接 POP 业务发豆/消费/回收计划和商家账户处理。"
+    primary_repo: "pop-bean"
+    supporting_repos:
+      - "pop-bean-man"
+      - "jifen-soa"
+    domain: "finance"
+    source_facts:
+      - "applications/pop-bean/system_facts/responsibilities.md"
+      - "applications/pop-bean/system_facts/business-rules.md"
+      - "applications/pop-bean/system_facts/capabilities.md"
+    upstream:
+      - "POP 商家营销业务"
+      - "pop-bean-man 管理配置"
+    downstream:
+      - "jifen-soa 京豆服务"
+      - "JMQ 消息"
+      - "MySQL/任务表"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 pop-bean 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-pop-bean-man-001"
+    capability_name: "POP 商家京豆管理后台与接口授权"
+    business_description: "管理 POP 商家京豆接口申请、授权、更新、停用及调用限制。"
+    primary_repo: "pop-bean-man"
+    supporting_repos:
+      - "pop-bean"
+    domain: "finance"
+    source_facts:
+      - "applications/pop-bean-man/system_facts/responsibilities.md"
+      - "applications/pop-bean-man/system_facts/business-rules.md"
+      - "applications/pop-bean-man/system_facts/capabilities.md"
+    upstream:
+      - "POP 运营后台用户"
+      - "商家京豆接入申请方"
+    downstream:
+      - "pop-bean 商家京豆服务"
+      - "配置中心/缓存"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 pop-bean-man 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-bean-deduction-rule-001"
+    capability_name: "京豆抵扣规则配置与试算"
+    business_description: "按站点、渠道、用户、SKU 和费用项计算可用豆、到手价和分摊结果。"
+    primary_repo: "bean-deduction-rule"
+    supporting_repos:
+      - "jingbean-core"
+      - "jifen-soa"
+    domain: "finance"
+    source_facts:
+      - "applications/bean-deduction-rule/system_facts/responsibilities.md"
+      - "applications/bean-deduction-rule/system_facts/business-rules.md"
+      - "applications/bean-deduction-rule/system_facts/capabilities.md"
+    upstream:
+      - "订单试算/结算调用方"
+      - "jingbean-core 抵扣门面"
+    downstream:
+      - "OCS 商品校验"
+      - "规则配置库"
+      - "用户/公司豆余额"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 bean-deduction-rule 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jingbean-binlake-001"
+    capability_name: "京豆 Binlake 变更消费与缓存/回滚同步"
+    business_description: "消费余额/过期/交易变更消息，更新普通豆与营销豆缓存。"
+    primary_repo: "jingbean-binlake"
+    supporting_repos:
+      - "marketingbeans"
+      - "jingbean-core"
+    domain: "finance"
+    source_facts:
+      - "applications/jingbean-binlake/system_facts/responsibilities.md"
+      - "applications/jingbean-binlake/system_facts/business-rules.md"
+      - "applications/jingbean-binlake/system_facts/capabilities.md"
+    upstream:
+      - "Binlake/JMQ 数据变更"
+    downstream:
+      - "Redis/JimDB 缓存"
+      - "营销豆/普通豆账户数据"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jingbean-binlake 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-newadmin-jpos-001"
+    capability_name: "京豆运营后台活动/规则/过期配置"
+    business_description: "后台维护京豆活动、订单活动、规则项、过期规则和配置参数。"
+    primary_repo: "newadmin.jpos"
+    supporting_repos:
+      - "jifen-soa"
+      - "jingbean_erp"
+    domain: "finance"
+    source_facts:
+      - "applications/newadmin.jpos/system_facts/responsibilities.md"
+      - "applications/newadmin.jpos/system_facts/business-rules.md"
+      - "applications/newadmin.jpos/system_facts/capabilities.md"
+    upstream:
+      - "运营后台用户"
+    downstream:
+      - "jifen-soa 活动/规则服务"
+      - "jingbean_erp 财务同步"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 newadmin.jpos 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-newsoa-jpos-001"
+    capability_name: "JPOS SOA 发扣退与过期查询任务"
+    business_description: "兼容老业务的京豆发放、扣除、强扣、回滚和过期查询。"
+    primary_repo: "newsoa.jpos"
+    supporting_repos:
+      - "jifen-soa"
+      - "marketingbeans"
+      - "points-expire"
+    domain: "jobs"
+    source_facts:
+      - "applications/newsoa.jpos/system_facts/responsibilities.md"
+      - "applications/newsoa.jpos/system_facts/business-rules.md"
+      - "applications/newsoa.jpos/system_facts/capabilities.md"
+    upstream:
+      - "老 JPOS/RPC 调用方"
+    downstream:
+      - "jifen-soa"
+      - "marketingbeans"
+      - "points-expire"
+      - "MQ 任务表"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 newsoa.jpos 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jingbean-databack-worker-001"
+    capability_name: "京豆数据回刷与失败任务补偿"
+    business_description: "对失败/锁定/同步异常的京豆数据任务进行查询、解锁、重置和重跑。"
+    primary_repo: "jingbean.dataBack.worker"
+    supporting_repos:
+      - "jifen-soa"
+    domain: "jobs"
+    source_facts:
+      - "applications/jingbean.dataBack.worker/system_facts/responsibilities.md"
+      - "applications/jingbean.dataBack.worker/system_facts/business-rules.md"
+      - "applications/jingbean.dataBack.worker/system_facts/capabilities.md"
+    upstream:
+      - "运维/定时调度"
+    downstream:
+      - "任务表"
+      - "MQ 发送链路"
+      - "交易明细库"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jingbean.dataBack.worker 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-points-expire-001"
+    capability_name: "普通豆过期扣减与过期查询通知"
+    business_description: "批量计算用户过期普通豆、调用余额/消费能力扣减，并维护年度过期记录。"
+    primary_repo: "points-expire"
+    supporting_repos:
+      - "jingbean-core"
+      - "jifen-soa"
+      - "marketingbeans"
+    domain: "jobs"
+    source_facts:
+      - "applications/points-expire/system_facts/responsibilities.md"
+      - "applications/points-expire/system_facts/business-rules.md"
+      - "applications/points-expire/system_facts/capabilities.md"
+    upstream:
+      - "年度过期调度"
+      - "过期查询调用方"
+    downstream:
+      - "jingbean-core 余额/消费"
+      - "短信/通知"
+      - "用户年度余额表"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 points-expire 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jbeanaccount-001"
+    capability_name: "年度过期京豆计算工具与账户修复"
+    business_description: "按年度/月度余额快照计算、扣除和回滚过期京豆。"
+    primary_repo: "jbeanAccount"
+    supporting_repos:
+      - "jifen-soa"
+    domain: "jobs"
+    source_facts:
+      - "applications/jbeanAccount/system_facts/responsibilities.md"
+      - "applications/jbeanAccount/system_facts/business-rules.md"
+      - "applications/jbeanAccount/system_facts/capabilities.md"
+    upstream:
+      - "人工/运维工具入口"
+    downstream:
+      - "jifen-soa 账户/流水"
+      - "年度/月度余额表"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jbeanAccount 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jpos-work-001"
+    capability_name: "JPOS 活动到期、预警与 MQ 任务调度"
+    business_description: "定时扫描活动到期、豆池余额风险并向关注人发送咚咚/邮件。"
+    primary_repo: "jpos.work"
+    supporting_repos:
+      - "jifen-soa"
+      - "newadmin.jpos"
+    domain: "jobs"
+    source_facts:
+      - "applications/jpos.work/system_facts/responsibilities.md"
+      - "applications/jpos.work/system_facts/business-rules.md"
+      - "applications/jpos.work/system_facts/capabilities.md"
+    upstream:
+      - "定时调度"
+    downstream:
+      - "活动配置/关注人"
+      - "咚咚/邮件"
+      - "任务表"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jpos.work 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jingbean-data-work-001"
+    capability_name: "京豆收支统计与用户月统计消费"
+    business_description: "消费京豆流水消息，过滤后更新用户收支和月度统计。"
+    primary_repo: "jingbean-data-work"
+    supporting_repos:
+      - "jifen-soa"
+      - "jingbean-core"
+    domain: "jobs"
+    source_facts:
+      - "applications/jingbean-data-work/system_facts/responsibilities.md"
+      - "applications/jingbean-data-work/system_facts/business-rules.md"
+      - "applications/jingbean-data-work/system_facts/capabilities.md"
+    upstream:
+      - "京豆系统消息/MQ"
+    downstream:
+      - "用户统计表"
+      - "统计 RPC"
+      - "监控"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jingbean-data-work 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jingbean-erp-001"
+    capability_name: "京豆活动预算/业务账户与财务同步"
+    business_description: "创建活动、查询业务账户、维护调用方业务关系并触发豆池余额比对。"
+    primary_repo: "jingbean_erp"
+    supporting_repos:
+      - "jifen-soa"
+      - "newadmin.jpos"
+    domain: "budget"
+    source_facts:
+      - "applications/jingbean_erp/system_facts/responsibilities.md"
+      - "applications/jingbean_erp/system_facts/business-rules.md"
+      - "applications/jingbean_erp/system_facts/capabilities.md"
+    upstream:
+      - "运营/财务后台"
+      - "newadmin.jpos"
+    downstream:
+      - "HR/ERP 服务"
+      - "豆池余额缓存"
+      - "消息比对链路"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jingbean_erp 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jpos-board-001"
+    capability_name: "京豆数据看板后端统计查询"
+    business_description: "为看板前端提供活动、用户、业务、实时和告警统计的分页/合计/趋势查询。"
+    primary_repo: "jpos-board"
+    supporting_repos:
+      - "jingbean-data-work"
+      - "jifen-soa"
+    domain: "board"
+    source_facts:
+      - "applications/jpos-board/system_facts/responsibilities.md"
+      - "applications/jpos-board/system_facts/business-rules.md"
+      - "applications/jpos-board/system_facts/capabilities.md"
+    upstream:
+      - "jpos-board-frontend 页面"
+    downstream:
+      - "统计库"
+      - "jingbean-data-work 统计数据"
+      - "用户/活动服务"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jpos-board 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jpos-board-frontend-001"
+    capability_name: "京豆数据看板前端页面"
+    business_description: "展示京豆用户、活动、业务和历史统计，并通过后端接口查询/下载。"
+    primary_repo: "jpos-board-frontend"
+    supporting_repos:
+      - "jpos-board"
+    domain: "board"
+    source_facts:
+      - "applications/jpos-board-frontend/system_facts/responsibilities.md"
+      - "applications/jpos-board-frontend/system_facts/business-rules.md"
+      - "applications/jpos-board-frontend/system_facts/capabilities.md"
+    upstream:
+      - "看板运营/分析用户"
+    downstream:
+      - "jpos-board HTTP 接口"
+      - "浏览器图表和表格组件"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jpos-board-frontend 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-jd-sep-001"
+    capability_name: "积分商城老架构兑换/活动商品/积分操作"
+    business_description: "提供兑换查询、提交分流、取消、活动商品和商家服务，是老链路入口；新增管理端积压 Saga 查询和单事务手动恢复代理，恢复规则仍归 fin-point-mall。"
+    primary_repo: "jd-sep"
+    supporting_repos:
+      - "fin-point-mall"
+      - "point-shop-sep-score"
+      - "point-shop-sep"
+    domain: "sep"
+    source_facts:
+      - "applications/jd-sep/system_facts/responsibilities.md"
+      - "applications/jd-sep/system_facts/business-rules.md"
+      - "applications/jd-sep/system_facts/capabilities.md"
+      - "applications/fin-point-mall/system_facts/capabilities.md"
+    upstream:
+      - "C 端/商家端/外部查询调用方"
+      - "fin-point-mall 新链路协作"
+      - "管理端运营/运维用户"
+    downstream:
+      - "fin-point-mall"
+      - "point-shop-sep-score"
+      - "库存/物流/优惠券/积分服务"
+      - "fin-point-mall ExchangeOrderRecoveryApi（Saga 查询与单事务恢复）"
+    confidence: source_backed
+    p4_routing_notes: "edge-019 可保留并补充该具体场景证据；不要把 jd-sep 写成 Saga 恢复策略实现方。"
+    evidence_anchors:
+      - "jd-sep:jd-sep-web-man/.../ExchangeOrderRecoveryController.java:61"
+      - "jd-sep:jd-sep-web-man/src/main/resources/spring-config-jsf.xml:748"
+  - capability_id: "p2-jposmiddleware-001"
+    capability_name: "JPOS 中间层京豆/积分适配"
+    business_description: "为上层系统统一查询抵扣渠道/规则、普通豆过期数和订单逆向可退豆量。"
+    primary_repo: "jposMiddleware"
+    supporting_repos:
+      - "jifen-soa"
+      - "bean-deduction-rule"
+      - "points-expire"
+    domain: "sep"
+    source_facts:
+      - "applications/jposMiddleware/system_facts/responsibilities.md"
+      - "applications/jposMiddleware/system_facts/business-rules.md"
+      - "applications/jposMiddleware/system_facts/capabilities.md"
+    upstream:
+      - "积分商城/老 JPOS 调用方"
+    downstream:
+      - "bean-deduction-rule"
+      - "points-expire"
+      - "jifen-soa"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 jposMiddleware 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-dispatchsvc-001"
+    capability_name: "数据迁移、活动状态和冻结字段调度"
+    business_description: "消费多业务线迁移 MQ，处理收入/消费豆迁移、活动状态任务和冻结字段修复。"
+    primary_repo: "dispatchsvc"
+    supporting_repos:
+      - "marketingbeans"
+      - "jd-sep"
+    domain: "sep"
+    source_facts:
+      - "applications/dispatchsvc/system_facts/responsibilities.md"
+      - "applications/dispatchsvc/system_facts/business-rules.md"
+      - "applications/dispatchsvc/system_facts/capabilities.md"
+    upstream:
+      - "迁移 MQ/定时任务"
+    downstream:
+      - "营销豆/京豆流水表"
+      - "活动规则任务"
+      - "动态 SQL/数据比对"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 dispatchsvc 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-admin-shoppingbeans-jd-local-001"
+    capability_name: "购物返豆/商业化积分后台与任务"
+    business_description: "按订单和业务线计算返豆，写入订单台账/ACF 台账，并支持退款台账。"
+    primary_repo: "admin.shoppingbeans.jd.local"
+    supporting_repos:
+      - "jingbean_erp"
+      - "jifen-soa"
+    domain: "shoppingbeans"
+    source_facts:
+      - "applications/admin.shoppingbeans.jd.local/system_facts/responsibilities.md"
+      - "applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md"
+      - "applications/admin.shoppingbeans.jd.local/system_facts/capabilities.md"
+    upstream:
+      - "购物返豆订单/退款任务"
+      - "后台查询"
+    downstream:
+      - "ACF 台账库"
+      - "京豆/积分发放服务"
+      - "订单消息"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 admin.shoppingbeans.jd.local 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-fin-point-mall-001"
+    capability_name: "新积分商城兑换订单域"
+    business_description: "对新链路兑换订单进行可取消校验、混合支付取消判断和订单日志查询。"
+    primary_repo: "fin-point-mall"
+    supporting_repos:
+      - "jd-sep"
+      - "point-shop-sep-score"
+    domain: "mall"
+    source_facts:
+      - "applications/fin-point-mall/system_facts/responsibilities.md"
+      - "applications/fin-point-mall/system_facts/business-rules.md"
+      - "applications/fin-point-mall/system_facts/capabilities.md"
+    upstream:
+      - "jd-sep 分流入口"
+      - "用户端/商家端取消调用"
+    downstream:
+      - "point-shop-sep-score 积分操作"
+      - "支付/库存/优惠券/日志存储"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 fin-point-mall 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-point-shop-sep-001"
+    capability_name: "通兑平台与外部积分适配"
+    business_description: "面向外部接入方提供积分兑换、兑换记录查询和积分回滚。"
+    primary_repo: "point-shop-sep"
+    supporting_repos:
+      - "point-shop-sep-score"
+      - "jd-sep"
+      - "jifen-soa"
+    domain: "mall"
+    source_facts:
+      - "applications/point-shop-sep/system_facts/responsibilities.md"
+      - "applications/point-shop-sep/system_facts/business-rules.md"
+      - "applications/point-shop-sep/system_facts/capabilities.md"
+    upstream:
+      - "兑鸥/外部接入方"
+      - "jd-sep/商城调用方"
+    downstream:
+      - "point-shop-sep-score 积分账户与风控"
+      - "外部积分供应商"
+      - "jifen-soa 京豆适配"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 point-shop-sep 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-point-shop-sep-score-001"
+    capability_name: "积分发放/消费/回滚与风控 SaaS"
+    business_description: "支撑积分发放、消费、消费回滚、收入回滚和按计划名回滚。"
+    primary_repo: "point-shop-sep-score"
+    supporting_repos:
+      - "point-shop-sep"
+      - "jd-sep"
+      - "fin-point-mall"
+    domain: "mall"
+    source_facts:
+      - "applications/point-shop-sep-score/system_facts/responsibilities.md"
+      - "applications/point-shop-sep-score/system_facts/business-rules.md"
+      - "applications/point-shop-sep-score/system_facts/capabilities.md"
+    upstream:
+      - "jd-sep"
+      - "fin-point-mall"
+      - "point-shop-sep 外部适配"
+    downstream:
+      - "积分账户/流水库"
+      - "风控规则"
+      - "ES 统计"
+    confidence: source_backed
+    p4_routing_notes: "P4 可从 point-shop-sep-score 的 capabilities.md 合并；跨仓具体调用方若标 [需确认]，需在消费方仓二次反查。"
+  - capability_id: "p2-fin-point-mall-002"
+    capability_name: "兑换 Saga 异常事务查询与恢复"
+    business_description: "查询积压事务并按事务/节点/商品类型执行受限恢复，支持单笔、分库和定时扫描。"
+    primary_repo: "fin-point-mall"
+    supporting_repos:
+      - "jd-sep"
+    domain: "mall"
+    source_facts:
+      - "applications/fin-point-mall/system_facts/business-rules.md"
+      - "applications/fin-point-mall/system_facts/capabilities.md"
+      - "applications/fin-point-mall/system_facts/events.md"
+    upstream:
+      - "jd-sep 管理端（源码直连）"
+      - "DongSchedule 任务分片"
+    downstream:
+      - "Saga 主事务/执行计划/动作记录"
+      - "兑换订单状态"
+    confidence: source_backed
+    p4_routing_notes: "ROUTE-MALL-001 增加“Saga异常恢复/积压事务/取消卡单”；能力范围仅 JD_PAY_COUPON 取消节点，不外推全商品。"
+    evidence_anchors:
+      - "fin-point-mall:fin-pointmall-app/.../ExchangeOrderRecoveryApiImpl.java:47"
+      - "fin-point-mall:fin-pointmall-domain/.../JdPayCouponWareTypeRecoveryStrategy.java:51"
+      - "jd-sep:jd-sep-web-man/.../ExchangeOrderRecoveryController.java:61"
+  - capability_id: "p2-newadmin-jpos-002"
+    capability_name: "京豆活动权限申请与注销管理"
+    business_description: "覆盖活动申请人/风控审批人的申请、续期、注销、注销并转移申请及审批记录查询。"
+    primary_repo: "newadmin.jpos"
+    supporting_repos:
+      - "newsoa.jpos"
+      - "jifen-soa"
+    domain: "finance"
+    source_facts:
+      - "applications/newadmin.jpos/system_facts/business-rules.md"
+      - "applications/jifen-soa/system_facts/data-model.md"
+    upstream:
+      - "运营/业务用户"
+    downstream:
+      - "JoySky 申请流程"
+      - "权限管理表与审批日志"
+    confidence: source_backed
+    p4_routing_notes: "新增“权限申请/续期/注销/豆池转移申请”路由；跨仓实际生效结果加载 newsoa 对应候选。"
+    evidence_anchors:
+      - "newadmin.jpos:jpos-admin-service/.../ActivityRiskApplicantServiceImpl.java:381"
+      - "newadmin.jpos:jpos-admin-service/.../ActivityRiskApprovalServiceImpl.java:387"
+      - "jifen-soa:jifen-soa-rpc/.../EJoyskyPermissionType.java:5"
+  - capability_id: "p2-newsoa-jpos-002"
+    capability_name: "活动权限审批结果与用户状态同步"
+    business_description: "消费权限 JoySky 结果，创建/续期/注销权限与关系，并同步主数据用户状态。"
+    primary_repo: "newsoa.jpos"
+    supporting_repos:
+      - "newadmin.jpos"
+      - "jifen-soa"
+    domain: "jobs"
+    source_facts:
+      - "applications/newsoa.jpos/system_facts/events.md"
+      - "applications/newsoa.jpos/system_facts/business-rules.md"
+    upstream:
+      - "JoySky 审批/轨迹 MQ"
+      - "HR 主数据"
+    downstream:
+      - "活动权限表"
+      - "活动 erpId"
+      - "审批日志"
+    confidence: source_backed
+    p4_routing_notes: "作为 finance 权限能力的 jobs 执行侧辅能力；调度清单未接入的自动运行状态必须单列待核。"
+    evidence_anchors:
+      - "newsoa.jpos:jpos-soa-service/.../ActivityApplicantAuditStatusUpdateImpl.java:166"
+      - "newsoa.jpos:jpos-soa-service/.../PermissionCancelApprovalInstanceUpdateImpl.java:134"
+      - "newsoa.jpos:jpos-soa-service/.../UserStatusTaskServiceImpl.java:22"
+  - capability_id: "p2-newadmin-jpos-003"
+    capability_name: "豆池延期申请与审批落地"
+    business_description: "发起豆池延期 JoySky 申请，通过后同步财务账户与活动/规则结束时间。"
+    primary_repo: "newadmin.jpos"
+    supporting_repos:
+      - "newsoa.jpos"
+      - "jifen-soa"
+      - "jingbean_erp"
+    domain: "finance"
+    source_facts:
+      - "applications/newadmin.jpos/system_facts/business-rules.md"
+      - "applications/newsoa.jpos/system_facts/events.md"
+      - "applications/jifen-soa/system_facts/data-model.md"
+    upstream:
+      - "运营申请人"
+      - "JoySky 审批结果 MQ"
+    downstream:
+      - "ERP 业务账户"
+      - "活动与活动规则"
+    confidence: source_backed
+    p4_routing_notes: "新增“豆池延期/活动延期”路由；jingbean_erp 仅按 newsoa 对其导出服务的直接调用作证，不推其他写路径。"
+    evidence_anchors:
+      - "newadmin.jpos:jpos-admin-web/.../InterfaceActivityActionApi.java:700"
+      - "newsoa.jpos:jpos-soa-service/.../DouPoolExtensionApprovalInstanceUpdateImpl.java:119"
+      - "jifen-soa:jifen-soa-rpc/.../LogOperateType.java:56"
+  - capability_id: "p2-newadmin-jpos-004"
+    capability_name: "定向发豆批次申请与明细统计"
+    business_description: "基于接口活动和名单文件创建定向发豆批次，提供审批提交、明细分页/导出及数量统计。"
+    primary_repo: "newadmin.jpos"
+    supporting_repos:
+      - "newsoa.jpos"
+    domain: "finance"
+    source_facts:
+      - "applications/newadmin.jpos/system_facts/business-rules.md"
+      - "applications/newadmin.jpos/system_facts/data-model.md"
+      - "applications/newadmin.jpos/system_facts/events.md"
+    upstream:
+      - "运营申请人"
+      - "名单 Excel/JSS"
+    downstream:
+      - "JoySky"
+      - "target_issue_apply/detail"
+    confidence: source_backed
+    p4_routing_notes: "新增“定向发豆申请/批次明细/失败名单导出”路由；operateType=扣除的执行缺口需保留待核。"
+    evidence_anchors:
+      - "newadmin.jpos:jpos-admin-service/.../TargetIssueApplyServiceImpl.java:123"
+      - "newadmin.jpos:jpos-admin-web/.../TargetIssueActionApi.java:85"
+  - capability_id: "p2-newsoa-jpos-004"
+    capability_name: "定向发豆审批回调、任务生成与结果收口"
+    business_description: "接收定向发豆审批结果，生成发豆任务，回写明细终态并汇总批次收口。"
+    primary_repo: "newsoa.jpos"
+    supporting_repos:
+      - "newadmin.jpos"
+    domain: "jobs"
+    source_facts:
+      - "applications/newsoa.jpos/system_facts/events.md"
+      - "applications/newsoa.jpos/system_facts/business-rules.md"
+    upstream:
+      - "JoySky 审批 MQ"
+      - "target_issue_apply/detail"
+    downstream:
+      - "既有发豆任务与京豆发放服务"
+      - "批次统计计数"
+    confidence: source_backed
+    p4_routing_notes: "新增 jobs 执行路由；调度清单未接入不能当已自动启用；不与通用 newsoa 发扣退事实混写。"
+    evidence_anchors:
+      - "newsoa.jpos:jpos-soa-service/.../TargetIssueAuditCallbackServiceImpl.java:56"
+      - "newsoa.jpos:jpos-soa-service/.../TargetIssueTaskGenerateServiceImpl.java:62"
+      - "newsoa.jpos:jpos-soa-service/.../TargetIssueReconcileServiceImpl.java:83"
+    id_note: "建议新 ID；p2-newsoa-jpos-002 已用于本包权限同步候选，003 可在后续分配，不强行占号。"
+  - capability_id: "p2-newadmin-jpos-005"
+    capability_name: "用豆/返豆屏蔽申请与审批记录"
+    business_description: "按类目/商品/店铺/订单类型提交屏蔽用豆或返豆申请，维护审批中防重及审批轨迹。"
+    primary_repo: "newadmin.jpos"
+    supporting_repos:
+      - "newsoa.jpos"
+      - "jifen-soa"
+    domain: "finance"
+    source_facts:
+      - "applications/newadmin.jpos/system_facts/business-rules.md"
+      - "applications/newsoa.jpos/system_facts/events.md"
+      - "applications/jifen-soa/system_facts/data-model.md"
+    upstream:
+      - "业务申请人"
+      - "JoySky 审批/轨迹 MQ"
+    downstream:
+      - "屏蔽申请日志"
+    confidence: source_backed
+    p4_routing_notes: "仅路由“屏蔽申请/审批记录”；实际屏蔽执行器不在本增量，必须标待补，不得把下游扩写为已生效黑名单。"
+    evidence_anchors:
+      - "newadmin.jpos:jpos-admin-web/.../ShieldActionApi.java:166"
+      - "newadmin.jpos:jpos-admin-service/.../ShieldApprovalLogServiceImpl.java:57"
+      - "newsoa.jpos:jpos-soa-service/.../ShieldApprovalLogTraceImpl.java:54"

@@ -1,0 +1,25 @@
+# asset-index.yaml — pack 总索引（部门「AI Native Assets」五层架构根级）
+# 列出所有 pack 与流程编排模板，供发现/装配。version 与各 pack.yaml 一致。
+version: 0.3.0
+packs:
+  - path: common
+    version: 0.3.0
+    description: 跨域通用 PRD 方法、标准、产物格式与生成/QA 能力（extract/draft/deliver 基础流水线 skills + 通用 agents/commands/rules）
+  - path: domains/finance
+    version: 0.3.0
+    description: 积分商城（finance 域）规则与事实层：代码验证的业务规则/宪法/术语/错误码/架构拓扑 + 域思维框架 + 知识运营技能与审查代理
+  - path: applications/exchange
+    version: 0.3.0
+    system: [jd-sep, fin-point-mall]
+    description: 兑换模块单模块业务事实（下单/查询/取消全流程、16步前置校验、submit/cancel Saga、9权益处理器、PLUS异业）
+  - path: applications/ware-stock
+    version: 0.3.0
+    system: [jd-sep, fin-point-mall]
+    description: 商品与库存模块单模块业务事实（27商品类型、活动管理、归还盈余库存、库存分片/预占、跨系统同步、游标分页）
+  - path: applications/point-pay
+    version: 0.3.0
+    system: [jd-sep, fin-point-mall]
+    description: 积分与支付模块单模块业务事实（积分扣减/回滚、多渠道对接、纯积分/混合支付、支付链接生成）
+pipelineTemplates:
+  - path: pipeline-templates/points-prd-flow-v1.yaml
+    description: 积分商城产品级 PRD 流程 extract→design(按需)→draft→prototype(按需)→deliver（PRD 截断在交付版；design 仅到方案草案，不生成代码）+ harvest 回采 + sync-core 等知识运营节点

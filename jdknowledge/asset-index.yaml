@@ -1,0 +1,161 @@
+version: 0.2.0
+name: jdknowledge
+stage: P5_with_langgraph_parallel
+description: >-
+  京豆 PRD 生成知识库当前存在两套并行 PRD 生成体系：A 套为
+  product-prd-framework 与 commands，B 套为 engine LangGraph 运行时。
+  两套体系共享 capability-map、applications、docs/training 与同一批 jdbean skill。
+  业务事实必须从 ~/jd-repos 源码重提，禁止复制 legacy 旧业务规则。
+
+entrypoints:
+  repo_map: REPO-MAP.md
+  pm_agent: product-prd-framework/PM_AGENT.md
+  commands: commands/
+  langgraph_engine: engine/run.py
+  progress: docs/PROGRESS.md
+
+generation_systems:
+  a_framework_commands:
+    root: product-prd-framework/
+    pm_entry: product-prd-framework/PM_AGENT.md
+    commands: commands/
+    status: P5_ready
+    command_count: 12
+    business_domain_count: 7
+    relation: "面向人工/Claude 命令的 PRD 知识与流程协议，是当前知识组织主结构。"
+  b_langgraph_engine:
+    root: engine/
+    cli_entry: engine/run.py
+    graph_entry: engine/graph_real.py
+    nodes: engine/nodes.py
+    state: engine/state.py
+    status: graph_engineering_book_8
+    stage_count: 7
+    skill_root: engine/skills/
+    skill_count: 24
+    relation: "复用 A 套知识、命令指南和 jdbean skill，把流程编排为可运行的 LangGraph。"
+
+framework:
+  root: product-prd-framework/
+  golden_cases:
+    root: product-prd-framework/05_golden_cases/
+    status: has_real_cases
+    case_count: 2
+    cases:
+      - product-prd-framework/05_golden_cases/GC-FIN-001/
+      - product-prd-framework/05_golden_cases/GC-MALL-001/
+  prd_templates:
+    root: product-prd-framework/06_prd_templates/
+    main_template: product-prd-framework/06_prd_templates/main_prd_template.md
+    claim_ledger: required
+    rule: "PRD 关键结论必须写入 Claim Ledger，记录 claim_id/source/confidence/human_confirm_required；待确认项只承接需人工确认的 claim。"
+  layers:
+    - product-prd-framework/01_input_intake/
+    - product-prd-framework/02_requirement_taxonomy/
+    - product-prd-framework/03_domain_packs/
+    - product-prd-framework/04_decision_trees/
+    - product-prd-framework/05_golden_cases/
+    - product-prd-framework/06_prd_templates/
+    - product-prd-framework/07_reviewers/
+    - product-prd-framework/08_regression_tests/
+    - product-prd-framework/09_feedback_loop/
+
+capability_map:
+  root: capability-map/
+  registry: capability-map/repo-domain-registry.yaml
+  p2_inbox: capability-map/p2-capability-inbox.yaml
+  final_index: capability-map/capability-index.yaml
+  status: P4_ready
+
+applications:
+  root: applications/
+  registry: capability-map/repo-domain-registry.yaml
+  source_truth_root: ~/jd-repos/
+  system_facts_root: applications/
+  totals:
+    system_facts_dirs: 26
+    source_reextract_done: 24
+    blocked_source_missing: 2
+
+trd_feeding:
+  status: completed_6_batches
+  source_label_pattern: TRD-批次N
+  source_fact_root: applications/<repo>/system_facts/
+  trd_doc_count: 256
+  business_rule_estimate: 850
+  loaded_as: verified_business_facts
+  batch_records:
+    - docs/PROGRESS.md#TRD批次1 K/L 商城与PLUS域提取记录（2026-09-06）
+    - docs/PROGRESS.md#TRD批次2 E/F/G 购物返豆域提取记录（2026-09-06）
+    - docs/PROGRESS.md#TRD批次3 H/I/J/M 消费侧域提取记录（2026-09-06）
+    - docs/PROGRESS.md#TRD批次4 B/O/N/P/Q 提取记录（2026-09-06）
+    - docs/PROGRESS.md#TRD批次5 A/C/D/R/S/T 核心域提取记录（2026-09-06）
+    - docs/PROGRESS.md#TRD批次6 U/V/W/X 基础设施收尾提取记录（2026-09-06）
+  rule: "loader 命中来源标 TRD-批次N 的事实时，按已验证业务事实加载，并保留来源标记。"
+
+knowledge_loader:
+  path: engine/skills/jdbean-knowledge-loader/SKILL.md
+  status: aligned_to_trd_system_facts
+  reads:
+    ledgers:
+      - README.md
+      - CLAUDE.md
+      - REPO-MAP.md
+      - asset-index.yaml
+      - docs/PROGRESS.md
+    routing:
+      - capability-map/repo-domain-registry.yaml
+      - capability-map/capability-index.yaml
+      - capability-map/p2-capability-inbox.yaml
+    domain_packs: product-prd-framework/03_domain_packs/<domain>/
+    golden_cases: product-prd-framework/05_golden_cases/GC-*/
+    prd_templates: product-prd-framework/06_prd_templates/main_prd_template.md
+    source_facts: applications/<repo>/system_facts/
+  forbidden_current_paths:
+    - applications/<repo>/knowledge/
+    - domains/*/knowledge/
+    - common/knowledge/
+  blocked_repos:
+    - asset
+    - asset-shop
+
+skills:
+  canonical_root: engine/skills/
+  claude_symlink_root: ~/.claude/skills/
+  prefix: jdbean-
+  count: 24
+  rule: "同名 jdbean skill 以 engine/skills 为仓内真身，~/.claude/skills 下为软链入口。"
+
+training_inputs:
+  root: docs/training/
+  role: "真实 PRD 输入料与 eval 参考，不能替代源码事实。"
+
+legacy:
+  root: legacy/
+  archived_layers:
+    - legacy/applications/
+    - legacy/domains/
+    - legacy/common/
+    - legacy/node-contracts/
+    - legacy/pipeline-templates/
+    - legacy/commands/
+    - legacy/hooks/
+    - legacy/rules/
+    - legacy/tests/
+    - legacy/_meta/
+    - legacy/knowledge/
+    - legacy/asset-index.yaml
+  rule: "只作历史保留，不作为新库业务事实来源。"
+
+adapters:
+  commands: commands/
+  hooks: hooks/hooks.json
+  rules: rules/
+  tests: tests/
+  status: "commands 已升级为 P5 新库入口；hooks 为现行校验层（hooks/ 8 脚本）。根 rules/ 与 tests/ 是烧库重建期残留（2026-08-29），归档物在 legacy/rules/ 与 legacy/tests/，不作当前事实来源。"
+
+blocked:
+  source_missing:
+    - asset
+    - asset-shop
+  rule: "源码未到，相关需求与能力必须标 BLOCKED，禁止推断。"

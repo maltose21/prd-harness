@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Grep",
+      "Glob",
+      "Bash(git *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(bash *)",
+      "Bash(python3 *)",
+      "Bash(pandoc *)",
+      "Bash(unzip *)",
+      "Bash(open *)",
+      "Bash(curl *)",
+      "Bash(lsof *)",
+      "Bash(nvm *)",
+      "Bash(npm *)",
+      "Bash(node *)",
+      "Bash(npx *)",
+      "Bash(playwright *)",
+      "Bash(cd *)",
+      "Bash(codegraph *)",
+      "Agent",
+      "AskUserQuestion",
+      "Skill",
+      "TodoWrite"
+    ]
+  }
+}

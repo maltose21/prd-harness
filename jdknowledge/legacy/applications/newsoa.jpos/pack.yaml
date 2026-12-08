@@ -1,0 +1,59 @@
+name: newsoa.jpos
+role: 京豆运营平台定时任务集合（points-admin-job worker）
+description: >-
+  京豆运营平台(jpos)的定时任务独立部署单元（应用名 points-admin-job）。主链路：
+  MQ 落库 → 规则过滤 → 生成发放/扣减任务 → 调京豆财务执行 → 分级写台账 → 汇总统计/超额停活动；
+  并承接京豆过期多渠道提醒（APP-Push/短信/AI外呼）、每日动账推送、收支风控预警、
+  数据统计与日志清理等异步批处理。与 jpos-web 管理后台同源码仓、不同部署（job 模块仅调度配置）。
+domain: jobs
+repo: ~/jd-repos/newsoa.jpos
+sourceOfTruth:
+  # 本仓不是余额/有效期真相源——发放/扣减/回滚真实记账落在京豆财务（jifen-soa/marketingbeans）。
+  # 本仓真正持有的 SoT 是运营侧的"任务编排状态 + 运营统计副本 + 提醒触达记录"。
+  - 京豆发放/扣减任务编排状态（MQ任务表→发放/扣减任务表→分级台账的断点续做状态）
+  - 活动收支运营统计与超额停活动判定（活动收支汇总、收支风控预警）
+  - 京豆过期多渠道提醒触达记录（Push/短信/AI外呼任务与推送日志）
+  - 每日动账推送记录
+notSourceOfTruth:
+  - 京豆余额/有效期（真相在 marketingbeans 统一台账；本仓台账为运营统计副本）
+  - 京豆交易明细（发放/扣减/回滚由京豆财务 JSF 执行落账）
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  # 本应用专属前缀 BR-JOB-（已核 applications/ 无冲突；对应 points-admin-job 定时任务域）
+  # 编号沿用 arch-analysis/08 的 JOBS-BR-01..48 一一对应（JOBS-BR-NN → BR-JOB-NN）
+  发放任务生成（MQ→任务表）:
+    [BR-JOB-01, BR-JOB-02, BR-JOB-03, BR-JOB-04, BR-JOB-09, BR-JOB-10, BR-JOB-11, BR-JOB-12]
+  评价晒单发放:
+    [BR-JOB-13, BR-JOB-14]
+  退货扣减:
+    [BR-JOB-15, BR-JOB-16, BR-JOB-48]
+  定向投放扣除:
+    [BR-JOB-17, BR-JOB-18, BR-JOB-19]
+  用户与商品过滤:
+    [BR-JOB-05, BR-JOB-06, BR-JOB-07, BR-JOB-08]
+  发放扣减执行（任务表→京豆财务）:
+    [BR-JOB-20, BR-JOB-21, BR-JOB-22, BR-JOB-23, BR-JOB-24]
+  总台账与超额停活动:
+    [BR-JOB-25, BR-JOB-26, BR-JOB-27, BR-JOB-28, BR-JOB-29]
+  HBase分级台账:
+    [BR-JOB-30]
+  财务明细与收支风控:
+    [BR-JOB-31, BR-JOB-32]
+  过期提醒（Push/短信/AI外呼）:
+    [BR-JOB-33, BR-JOB-34, BR-JOB-35, BR-JOB-36, BR-JOB-37, BR-JOB-38, BR-JOB-39, BR-JOB-40]
+  每日动账推送:
+    [BR-JOB-41, BR-JOB-42]
+  数据清理与统计:
+    [BR-JOB-43, BR-JOB-44, BR-JOB-45]
+  任务守护与监控:
+    [BR-JOB-46]
+  回滚补偿:
+    [BR-JOB-47]

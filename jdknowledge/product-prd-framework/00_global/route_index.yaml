@@ -1,0 +1,256 @@
+schemaVersion: v0.5
+kind: PrdRouteIndex
+
+# 京豆 PRD 统一知识网关：只解决"本次该读什么、不该读什么、走哪条流程"。
+# 不替代业务知识正文，不重复 capability-index 的能力图谱/调用边。
+# loader 命中路由后，按 required_sources 加载最小充分知识包。
+
+purpose: >
+  为京豆 PRD 生成选择最小充分知识包。核心不是查全资料，而是降低需求不确定性、
+  返回最小准确集合。route_index 是唯一路由入口，capability-index 只作候选源。
+
+# 泳道规则：决定评审强度
+laneRules:
+  fastAllowedOnlyWhen:
+    - no_high_risk_tags
+    - owner_confirmed_or_reviewed_input
+    - no_source_conflict
+    - single_point_change
+    - reversible_or_low_impact
+  forceFullWhenRiskTags:
+    - 资损
+    - 幂等性
+    - 逆向
+    - 跨系统
+    - 豆种混淆
+    - 历史兼容
+    - 资产迁移
+  uncertainRiskDefaultLane: standard
+
+# 来源可访问状态：决定能否支撑高风险确定结论
+sourceAccessStatus:
+  local_verified: 本地 system_facts/代码/已抓取文本，可精确引用校验
+  remote_snapshot: JoySpace/网页已抓成快照，校验快照并记录时间
+  manual_summary: 会议/口述/截图摘要，不能支撑高风险确定结论
+  inaccessible: 链接不可读或来源不可取，不能支撑确定结论
+
+# 未命中兜底（skill 读知识标准 规则12-13）
+fallback:
+  on_no_match: "显式输出 ⬜关键词未命中 → 让模型判最像哪个域，或 grep 全库 system_facts/README + 域包 README"
+  still_no_match: "输出 ⬜未定位到应用，需 PM 确认涉及模块，不瞎猜加载"
+
+# 路由条目（11条）
+entries:
+  - id: finance.rollback_correction
+    route_id: ROUTE-FIN-001
+    domain: finance
+    displayName: 回滚/冲正
+    aliases: [回滚, 冲正, 逆向, 退京豆, 退豆, 退款扣豆回滚, 逆向可退京豆量, 消费回滚, 收入回滚]
+    applies_when: [涉及京豆回滚/冲正/逆向退回, 原交易撤销后的京豆处理]
+    not_applies_when: [仅查询流水不涉及回滚, 纯展示历史退豆记录]
+    risk_tags: [资损, 逆向, 幂等性]
+    lane_default: full
+    required_sources:
+      - {path: applications/jingbean-core/system_facts/business-rules.md, purpose: 回滚核心规则}
+      - {path: applications/marketingbeans/system_facts/business-rules.md, purpose: 营销豆逆向规则}
+      - {path: product-prd-framework/03_domain_packs/finance/05_decision_trees.md, purpose: 逆向语义辨别决策树}
+      - {path: product-prd-framework/03_domain_packs/finance/09_common_mistakes.md, purpose: 逆向常见坑}
+    optional_sources:
+      - {path: applications/jifen-soa/system_facts/business-rules.md, purpose: 中台回滚接口}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: finance.consume_deduct
+    route_id: ROUTE-FIN-002
+    domain: finance
+    displayName: 消费/扣减
+    aliases: [消费, 扣减, 抵扣, 使用京豆, 扣豆, 强制消费, 扣负, SKU, SKU维度, 黑名单, 抵扣屏蔽, 用豆资格, 用豆黑名单, 抵扣规则, 店铺维度屏蔽, 小额抵扣]
+    applies_when: [涉及京豆消费/扣减/抵扣写入, 消费准入校验, SKU维度用豆资格/黑名单配置]
+    not_applies_when: [仅展示可用余额, 纯配置抵扣规则不涉及扣减执行]
+    risk_tags: [资损, 幂等性]
+    lane_default: full
+    required_sources:
+      - {path: applications/jifen-soa/system_facts/business-rules.md, purpose: 消费扣减核心}
+      - {path: applications/marketingbeans/system_facts/business-rules.md, purpose: 营销豆扣减分桶}
+      - {path: applications/bean-deduction-rule/system_facts/business-rules.md, purpose: 抵扣规则计算}
+      - {path: product-prd-framework/03_domain_packs/finance/05_decision_trees.md, purpose: 扣减顺序决策树}
+    optional_sources:
+      - {path: product-prd-framework/03_domain_packs/finance/09_common_mistakes.md, purpose: SN幂等常见坑}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: finance.balance_ledger
+    route_id: ROUTE-FIN-003
+    domain: finance
+    displayName: 余额/账本/流水
+    aliases: [余额, 台账, 明细, 流水, 查询, 过期, expire, balance]
+    applies_when: [涉及余额聚合/台账查询/流水展示/过期口径]
+    not_applies_when: [涉及写入扣减(走FIN-002), 涉及回滚(走FIN-001)]
+    risk_tags: [计算口径]
+    lane_default: standard
+    required_sources:
+      - {path: applications/marketingbeans/system_facts/business-rules.md, purpose: 余额台账规则}
+      - {path: applications/points-expire/system_facts/business-rules.md, purpose: 过期口径}
+      - {path: applications/jbeanAccount/system_facts/business-rules.md, purpose: 收支统计年度过期}
+    optional_sources:
+      - {path: product-prd-framework/03_domain_packs/finance/04_process_and_flows.md, purpose: 过期流程}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: jobs.task_compensation
+    route_id: ROUTE-JOBS-001
+    domain: jobs
+    displayName: 任务/补偿/回刷
+    aliases: [定时任务, job, 补偿, 回刷, 重刷, worker, 调度, DongSchedule, 定向活动, 定向发放, 豆池预警, 豆池监控, 活动预警, PIN列表, PIN下载, 运营工具, 订单发豆, 评价发豆]
+    applies_when: [涉及定时任务/异步补偿/数据回刷/worker编排]
+    not_applies_when: [纯业务规则不涉及任务执行]
+    risk_tags: [跨系统]
+    lane_default: standard
+    required_sources:
+      - {path: applications/newsoa.jpos/system_facts/business-rules.md, purpose: 运营任务编排}
+      - {path: applications/jpos.work/system_facts/business-rules.md, purpose: 豆池同步任务}
+      - {path: product-prd-framework/03_domain_packs/jobs/05_decision_trees.md, purpose: 任务状态机决策树}
+    optional_sources:
+      - {path: applications/points-expire/system_facts/business-rules.md, purpose: 过期worker}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: finance.plus_asset
+    route_id: ROUTE-FIN-004
+    domain: finance
+    displayName: plus/资产侧
+    aliases: [plus, PLUS会员, 资产侧, 京豆通, 验资, 积分洗京豆, 资产洗豆]
+    applies_when: [涉及PLUS会员权益/资产验资/积分转京豆]
+    not_applies_when: [纯大盘返豆不涉及PLUS(走MALL-002)]
+    risk_tags: [资损, 跨系统]
+    lane_default: full
+    required_sources:
+      - {path: applications/jd-sep/system_facts/business-rules.md, purpose: 资产侧洗豆验资}
+      - {path: applications/fin-point-mall/system_facts/business-rules.md, purpose: PLUS权益消费}
+      - {path: product-prd-framework/03_domain_packs/finance/01_scope_and_boundary.md, purpose: 资产侧边界}
+    optional_sources:
+      - {path: product-prd-framework/03_domain_packs/mall/09_common_mistakes.md, purpose: PLUS常见坑}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: mall.exchange
+    route_id: ROUTE-MALL-001
+    domain: mall
+    displayName: 积分商城兑换/通兑
+    aliases: [积分商城, 兑换, 通兑, 库存, 兑鸥, 藏经阁, 京豆商城, 适配层]
+    applies_when: [涉及商城兑换下单/库存验资/取消兑换/通兑适配]
+    not_applies_when: [涉及购物返豆计算(走MALL-002)]
+    risk_tags: [资损, 计算口径]
+    lane_default: standard
+    required_sources:
+      - {path: applications/fin-point-mall/system_facts/business-rules.md, purpose: 商城兑换核心}
+      - {path: applications/point-shop-sep/system_facts/business-rules.md, purpose: 通兑适配}
+      - {path: product-prd-framework/03_domain_packs/mall/05_decision_trees.md, purpose: 兑换状态机决策树}
+    optional_sources:
+      - {path: applications/jd-sep/system_facts/business-rules.md, purpose: 老商城入口}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: mall.shopping_return_bean
+    route_id: ROUTE-MALL-002
+    domain: mall
+    displayName: 购物返豆/返豆计算
+    aliases: [购物返豆, 返豆计算, 实付金额, 返豆, 赠豆, 改价返豆, 调价扣减, 实付扣减, 236调价优惠, 预返, 实返, 改价, 调价, 多倍返, 青绿返分]
+    applies_when: [涉及购物返豆计算/实付金额扣减/改价影响返豆/商家调价优惠/预返实返分层]
+    not_applies_when: [仅配置活动不涉及实付计算, 仅展示预返不涉及扣减]
+    risk_tags: [资损, 计算口径]
+    lane_default: standard
+    required_sources:
+      - {path: applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md, purpose: 返豆计算全部规则(含236改价扣减R029-R032)}
+      - {path: applications/admin.shoppingbeans.jd.local/system_facts/capabilities.md, purpose: 返豆能力}
+      - {path: applications/admin.shoppingbeans.jd.local/system_facts/common-risks.md, purpose: 返豆资损风险}
+      - {path: product-prd-framework/03_domain_packs/shoppingbeans/05_decision_trees.md, purpose: 返豆决策树}
+      - {path: product-prd-framework/03_domain_packs/shoppingbeans/09_common_mistakes.md, purpose: 返豆常见坑}
+    optional_sources:
+      - {path: applications/marketingbeans/system_facts/business-rules.md, purpose: 返豆落账}
+      - {path: docs/eval/PRD20-claim-ledger-sample.md, purpose: 改价返豆claim_ledger样例}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: budget.pool_erp
+    route_id: ROUTE-BUDGET-001
+    domain: budget
+    displayName: 预算/豆池/ERP/活动申请
+    aliases: [预算, 豆池, 成本, ERP, 额度, 豆池额度, 预算审批, 活动申请, 活动创建, 智能预审, 豆agent, 权限审批, 风控审核, 多erp]
+    applies_when: [涉及豆池预算/额度管控/活动申请审批/ERP订单/权限风控审批]
+    not_applies_when: [涉及豆池扣减执行(走FIN-002), 纯运营任务调度(走JOBS-001)]
+    risk_tags: [资损, 跨系统]
+    lane_default: standard
+    required_sources:
+      - {path: applications/jingbean_erp/system_facts/business-rules.md, purpose: 预算额度管控核心}
+      - {path: product-prd-framework/03_domain_packs/budget/05_decision_trees.md, purpose: 预算审批决策树}
+      - {path: product-prd-framework/03_domain_packs/budget/09_common_mistakes.md, purpose: 预算常见坑}
+    optional_sources:
+      - {path: applications/newadmin.jpos/system_facts/business-rules.md, purpose: 运营后台配置}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: sep.exchange_channel
+    route_id: ROUTE-SEP-001
+    domain: sep
+    displayName: 积分兑换渠道/能力收口
+    aliases: [积分兑换平台, SEP, 六积分渠道, 七鲜, 青绿, 商业化门面, 对外服务, 能力收口, 入口治理, 跨场发豆]
+    applies_when: [涉及积分兑换渠道接入/商业化对外服务/京豆能力收口/跨场景发豆]
+    not_applies_when: [涉及商城兑换下单(走MALL-001), 涉及消费扣减(走FIN-002)]
+    risk_tags: [跨系统]
+    lane_default: standard
+    required_sources:
+      - {path: applications/jd-sep/system_facts/business-rules.md, purpose: 积分兑换平台核心}
+      - {path: applications/jposMiddleware/system_facts/business-rules.md, purpose: 商业化门面对外服务}
+      - {path: product-prd-framework/03_domain_packs/sep/05_decision_trees.md, purpose: 兑换渠道决策树}
+    optional_sources:
+      - {path: product-prd-framework/03_domain_packs/sep/09_common_mistakes.md, purpose: 渠道常见坑}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: board.dashboard
+    route_id: ROUTE-BOARD-001
+    domain: board
+    displayName: 数据看板/报表统计
+    aliases: [看板, 数据看板, 报表, 发豆量, 回收量, UV, 活跃, 持有量, 统计聚合, 数据权限, 导出, 下载报表]
+    applies_when: [涉及数据看板/报表统计/发豆回收量聚合/数据展示导出]
+    not_applies_when: [涉及余额台账查询(走FIN-003), 涉及数据统计任务(走JOBS-001)]
+    risk_tags: [计算口径]
+    lane_default: fast
+    required_sources:
+      - {path: applications/jpos-board/system_facts/business-rules.md, purpose: 看板后端统计核心}
+      - {path: product-prd-framework/03_domain_packs/board/05_decision_trees.md, purpose: 看板决策树}
+    optional_sources:
+      - {path: applications/jpos-board-frontend/system_facts/business-rules.md, purpose: 看板前端展示}
+      - {path: product-prd-framework/03_domain_packs/board/09_common_mistakes.md, purpose: 看板常见坑}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"
+
+  - id: finance.pop_merchant_bean
+    route_id: ROUTE-FIN-005
+    domain: finance
+    displayName: POP商家京豆
+    aliases: [POP商家, 商家京豆, 发放计划, 商家账户, 回收, 充值, 商家豆, POP豆池, 商家发豆]
+    applies_when: [涉及POP商家京豆发放计划/商家账户/商家豆回收充值]
+    not_applies_when: [涉及购物返豆给用户(走MALL-002), 涉及用户消费(走FIN-002)]
+    risk_tags: [资损, 幂等性]
+    lane_default: standard
+    required_sources:
+      - {path: applications/pop-bean/system_facts/business-rules.md, purpose: POP商家京豆核心}
+      - {path: applications/pop-bean-man/system_facts/business-rules.md, purpose: POP商家京豆管理}
+      - {path: product-prd-framework/03_domain_packs/finance/05_decision_trees.md, purpose: 发放决策树}
+    optional_sources:
+      - {path: product-prd-framework/03_domain_packs/finance/09_common_mistakes.md, purpose: POP常见坑}
+    owner: 待确认
+    freshness: fresh
+    last_reviewed_at: "2026-09-29"

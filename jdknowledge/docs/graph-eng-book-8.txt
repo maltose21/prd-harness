@@ -1,0 +1,29 @@
+【全局】jdknowledge 已用 LangGraph 引擎化(engine/,书1-7完成),成品参照 ~/Documents/trae_projects/realprd/engine/。这是书8:三个 P0/P1 优化,不推翻已有架构,只调策略+补安全+验多域。
+铁律(违反即不合格):①知识库正文一行不改(product-prd-framework/、capability-map/、applications/ 只读),只改 engine/。②asset、asset-shop 永远 BLOCKED。③依赖不进仓,用仓外venv。④先读 docs/PROGRESS.md 再动工,跑完追加不删别人的。⑤别砍任何 gate 的判断力——这份是调策略,不是删能力。
+
+════ 任务书 8:阶段级 gate 策略 + 安全 spawn 路径 + 多域回归 ════
+【为什么干】书7让语义 gate 跑通了但慢(draft 187s、review 312s)。现状全 7 阶段默认 claude-self,draft 最浪费——jdbean-draft-pipeline 内部已有 writer-reviewer loop,外层 draft_gate 再语义评一层=重叠。这份三件事:①gate 策略按阶段配,默认只 review 跑语义、其余 deterministic;②去 /tmp PATH 前置隐患;③多跑 2-3 个域验证语义 gate 不是只在一个需求上碰巧准。
+
+【先读】docs/PROGRESS.md;跑 python engine/status.py 确认书1-7。读 engine/nodes.py 的 DEFAULT_GATE_ENGINE(:34)、gate_node、VENV_BIN(:31)及三处 PATH 前置(:195/:256/:293)、how_to_resume(:1112)。先写≤10行开工回执再动手。
+
+【必知的事实(别定性过重)】
+- draft 双层不是架构错,是成本重叠:外层 gate 是"图状态边界/独立验收",和 skill 内 reviewer 职责不完全等价。做法是"draft 阶段关外层语义评审、只留规则校验",不是拆 skill 的 loop。别动 jdbean-draft-pipeline,别换成 jdbean-prd-writer(后者也是为 pipeline loop 服务的)。
+- /tmp venv 当前用户可写、非全局 0777,严重度 low,但 /tmp 前置 PATH 是坏模式,仍该修。
+
+【干什么】
+1. 阶段级 gate 策略:加 phase→engine 映射(可环境变量覆盖),默认 review=claude-self,其余六阶段=deterministic。draft 的确定性校验器照跑(技术泄漏/引用率/asset 硬拦不能少),只是不叠语义 gate。gate 引擎仍如实记进 state(书5约束不变)。
+2. 安全 spawn 路径:去掉 /tmp PATH 前置。优先用绝对路径调 claude(shutil.which 解析一次),env 给显式安全 PATH,不前置任何 /tmp;或退而把 venv 迁到 ~/.jdk-engine-venv。run.py 的 how_to_resume 提示串(:1112)里的 /tmp 一并改。
+3. 多域语义回归:除 PRD-008(shoppingbeans),再选 2 个不同域真实需求(finance 一个、jobs 或 mall 一个),各跑到 review 让 claude-self gate 出 findings,贴出人判准不准。gate-result.json 是现成回归载体。
+
+【我替领导拍的板】默认 review-only 语义(领导已选);不动 draft skill;PATH 优先用绝对路径调 claude(不依赖 venv 位置)。
+
+【完成条件(全命令,自己跑)】
+1. grep -n "GATE_POLICY\|phase.*engine\|review.*claude-self" engine/nodes.py → 阶段策略存在;跑一个 PRD,status.py 显示 review=claude-self、draft=deterministic。
+2. grep -rn "/tmp/jdk-engine-venv" engine/*.py → 无输出(含 how_to_resume)。
+3. 临时把 /tmp/jdk-engine-venv 改名,engine 仍能起 claude(证明不依赖那路径)。
+4. 3 个不同域各跑到 review、贴出 claude-self gate 真实 findings,每域人判一句准不准。
+5. python engine/test_flow.py → 7 场景全过;git status --short product-prd-framework capability-map applications → 无输出。
+
+【止损】①draft 的确定性硬拦(技术泄漏/asset)绝不能因"关语义 gate"被一起关——关的只是语义层。②去 /tmp 后 claude 起不来,查绝对路径解析,别退回 /tmp。③某域 gate 判得明显不准,如实记 PROGRESS,是真发现。
+【反向验证】给 review 喂含语义硬伤(漏关键规则)的产物,确认 review gate 仍 fail;再确认 draft 的技术泄漏仍被确定性校验器拦。
+【进度】PROGRESS.md 追加"书8完成",记阶段策略默认值、PATH 改法、3 域回归判准结论。

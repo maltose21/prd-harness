@@ -1,0 +1,36 @@
+- [积分商城走sepknowledge非jdknowledge](sep-vs-jdbean-domain-routing.md) — 兑换/下单/地址类需求属sepknowledge;京豆余额/返豆/扣豆属jdknowledge;两库CODE_REPOS重叠勿按仓判域
+- [写PRD/评估前先读成品范例](read-golden-sample-before-writing.md) — 别凭想象开工;PRD先读GC-INT-001+integration模板;评估先读eval-report范例;本次连犯两次同病根(PRD 10次纠偏+评估3次返工)
+- [prd-eval发布卡死绕开](prd-eval-finalize-publish-workaround.md) — finalize的assert_unchanged自检bug+远程一致性比对会卡发布;评估补齐后用桌面joyspace-access直发团队空间
+- [graph engineering改造方案](jdknowledge-graph-engineering-plan.md) — 2026-08-29 leader出6份任务书引入LangGraph;realprd是1:1蓝本;docs/graph-eng-book-{1..6}.txt;skill symlink全断+py3.9需升级
+- [skill-observer采集+jdbean前缀](jdknowledge-skill-observer-jdbean-prefix.md) — 2026-08-13 jdknowledge 24 skill 加 jdbean- 前缀接入采集;三步(前缀+团队库jdbean/+symlink);git仓库已commit;实测采集成功
+- [Daily JoyClaw Unified](feedback_daily_joyclaw_unified.md) — 每日拉取由全局skill统一执行，按模块路由到三项目，本项目不需单独拉取
+- [知识库不写入PRD内容](knowledge-no-prd-content.md) — PRD 阶段不写入知识库；合法路径只有 /distill、/learn、/harvest
+- [映射表绑定前先核对方向](verify-mapping-before-binding.md) — 用户给的规则↔slug/字段↔值对应表不能盲从，绑前核对语义方向，指错宁可不绑
+- [技术路径不追问PM](feedback-tech-path-no-ask-pm.md) — 退豆路径覆盖等技术问题从代码自行分析，不追问PM
+- [答问先给核心一行](feedback-lead-with-core-answer.md) — 核心事实别埋在脚手架里；术语歧义先确认场景；用户连续追问=收敛信号要做减法
+- [京豆PRD框架已训练](jdbean-prd-framework-trained.md) — ~30篇PM PRD一手训练+3轮深化已收敛；证据在docs/training/；京豆特有模式+防过拟合纪律
+- [5层资产库重构](jdbean-5layer-restructure.md) — 2026-06-26 重构为部门5层(common/domains-finance/applications-4仓/node-contracts/pipeline)；4仓=4应用；只编排PRD段
+- [Core只读硬规则](jdbean-no-core-edit-rule.md) — 代码真相只由/sync-core从代码写入；训练/沉淀只能写 product-cognition/domains-finance/common（重构后路径见[[jdbean-5layer-restructure]]）
+- [需求澄清能力eval](jdbean-gap-question-eval.md) — 缺口检测+追问准确性 eval 资产(docs/training/eval-gap-questions/)；anchor 0.595→0.96；三大修复模式
+- [普通豆/营销豆过期&退款有效期](jdbean-kb-contradiction-putong-expire.md) — 代码真相已核实：普通豆发放即定次年底+FIFO；退款2026起按原效期(旧90天已废)，降级180天
+- [Core抽取审计(历史)](jdbean-core-extraction-audit.md) — 【已被24仓重建取代】06-22/23早期4仓67条BR行号锚点审计;仅留历史时间线+7类抽取错误模式出处,勿当现状引用
+- [完整代码架构&仓库清单](jdbean-repo-inventory-architecture.md) — 7域/24应用；~/jd-repos 24仓全部已索引可读(2026-06-29坐实,旧"5仓无权限"已推翻)
+- [Workflow分析agent别用Explore](workflow-explore-agent-no-write.md) — 需写文件的Workflow agent不能配agentType:'Explore'(无Write工具)，用默认agent
+- [执行agent核实suggestedFix](workflow-fix-agent-verify-suggestion.md) — 喂agent改法也要它回源码核实再改,别盲信;本会话agent因此纠正多处错建议(sep三豆池别名给反)
+- [Code-as-Truth翻转+24仓重建](jdbean-code-as-truth-rebuild.md) — 2026-06-29 KB从20%翻转;24仓全量重建(952BR);2026-07-10全量摸排独立验证98.4%吻合率并精修13处→库可信基线98.4%非"历史20%"
+- [realprd流程孪生同步](jdbean-realprd-flow-sync.md) — realprd(卡中台)是京豆同架构上游孪生;PRD流程机制从它学但搬运必去过拟合(换京豆锚点);2026-07-13同步4处机制
+- [PRD要输出方案非流水账](prd-must-be-solution-not-flow.md) — draft必答"方案四问"(落点/数据源/通道依赖/复用判断);答不了下钻源码;"不写代码"≠"不写方案"
+- [Skill frontmatter升级规范](jdbean-skill-frontmatter-upgrade.md) — 24skill全effort:max;无一加context:fork(内联回流/PM交互都需主对话);name=目录名勿改;未来加skill的判据基线
+- [PRD产品层截断](prd-product-layer-truncation.md) — PRD坚决不碰研发能自查的工程契约(接口/幂等实现/字段);§6只点风险+产品约束不列技术方案;想后移截断线需PM改原则#1
+- [负向测试勿checkout脏文件](feedback-no-checkout-dirty-file-in-negtest.md) — 临时改文件做负向测试后别用git checkout还原(会连删未提交改动);用sed删末行/cp备份/或在tmp造临时文件
+- [京豆知识库烧库重建2026-08](jdbean-kb-burn-rebuild-2026-08.md) — 【取代旧5层/24仓结构记忆】旧库不可用(判断不出需求涉及哪些模块)→烧库重建为 product-prd-framework(7域+能力地图+Reviewer全齐);旧结构归档legacy不可信;唯asset两仓卡PM账号权限未完成
+- [返豆纯人民币假设+多币种屏蔽](jdbean-rebate-currency-assumption.md) — 返豆全链路无币种判断(CURRENCY=CNY默认值);多币种需从0加屏蔽闸门(整单看展示/结算币种·SKU看定价币种双维度并列);业务线易漏黔货出山+购物送豆;产物PRD-2026-009
+- [PRD分草稿→交付两阶段](prd-draft-deliver-two-phase.md) — 别拿带满溯源的草稿当终版交;草稿带Claim Ledger过hook和Reviewer,交付版剥脚手架;已落地流程强制(delivery_prd_template.md+deliver.md裁剪清单),直接按清单执行别临时判断
+- [接需求先确认本系统角色边界](prd-confirm-system-role-before-scope.md) — 别看到代码里有某条链路就假设需求要改它;先确认本系统在链路里管哪段(主办/旁路/不感知);PRD-011退款不退货错把京豆当扣豆主链路(实为计费旁路)整篇重写
+- [购物返豆MQ只推计费不扣豆](shoppingbeans-mq-billing-not-deduct.md) — 退款完成MQ在京豆侧只推计费;扣豆由聚宝盆调queryTotalAwardJingBeans驱动;代码里MQ→任务→扣豆链是内部记账链非需求主链;PRD-011 v4定正
+- [PRD交付版极简](prd-pm-trim-minimal-scope.md) — 交付版只留背景+范围两章核心内容;PM手动删章节=最权威篇幅标准,以删定结构为准别回补
+- [L0索引体系+对抗审查教训](jdknowledge-l0-index-rebuild.md) — 948卡索引/hooks架构;路径替换≠内容存在;写死数字必腐化;并发必原子写
+- [四任务重生成验证结论](jdknowledge-regen-quality-validated.md) — 直出优于先膨胀再裁;PM语感10条进模板;R033 DUCC白名单+R016黑名单能力回补
+- [多视角审查教训](jdknowledge-multi-perspective-audit.md) — 写死数字必腐化;登记即验证;铁律分两态;README优先字段改两处
+- [知识库上传导出包](jdknowledge-upload-export.md) — Desktop/jdknowledge-upload 353文件供在线机器人上传;yaml/csv转md、cards.json转jsonl、同名文件加仓前缀
+- [代码同步知识库流程](jdknowledge-kb-code-sync-workflow.md) — 2026-11-03首跑:28仓拉取→11仓提案→79新卡+10更新卡;刷日期必须按cards.json source过滤(E卡裸ID无仓前缀;XML mapper锚点在resources下;日期漂移告警兜底)

@@ -1,0 +1,80 @@
+version: 0.1.0
+status: active
+updated_at: 2026-08-29
+purpose: "把 docs/training 下两套既有 eval 接入 08 回归测试层；只建索引，不改 runner、brd、gold 或 grader。"
+grep_anchor: "eval-gap-questions|eval-ask-correctness"
+rules:
+  no_new_eval: true
+  no_gold_rewrite: true
+  no_legacy_truth: true
+  blocked_repos:
+    - asset
+    - asset-shop
+cases:
+  - suite_id: eval-gap-questions
+    kind: extract_gap_question_eval
+    source_dir: docs/training/eval-gap-questions
+    command_under_test: /extract
+    runner_state: runner_waiting_harness
+    runner_notes:
+      - "runner 依赖支持 pipeline/agent/args 的旧 eval harness；普通 node 会因顶层 return 和缺少 harness 全局对象失败。"
+      - "本层先提供静态索引与入口；待补 harness 依赖后再直接跑 runner。"
+      - "默认 runner 用 DEFAULT_CASES；holdout-4-refund-validity 作为现有静态 case 一并纳入索引。"
+    entrypoints:
+      primary_runner: docs/training/eval-gap-questions/eval-workflow.mjs
+      core_audit_runner: docs/training/eval-gap-questions/core-audit-workflow.mjs
+      audit_passes:
+        - docs/training/eval-gap-questions/audit-pass1-adversarial.mjs
+        - docs/training/eval-gap-questions/audit-pass2-breadth.mjs
+        - docs/training/eval-gap-questions/audit-pass3-integration.mjs
+      sut_prompt: docs/training/eval-gap-questions/sut-prompt.md
+      grader_prompt: docs/training/eval-gap-questions/grader-prompt.md
+      results: docs/training/eval-gap-questions/RESULTS.md
+      summary: docs/training/eval-gap-questions/SUMMARY.md
+    entries:
+      - id: anchor-waimai-fandou
+        brd: docs/training/eval-gap-questions/brd/anchor-waimai-fandou.md
+        gold: docs/training/eval-gap-questions/gold/anchor-waimai-fandou.gold.md
+        default_runs: 4
+      - id: holdout-1-expire-remind
+        brd: docs/training/eval-gap-questions/brd/holdout-1-expire-remind.md
+        gold: docs/training/eval-gap-questions/gold/holdout-1-expire-remind.gold.md
+        default_runs: 1
+      - id: holdout-2-pop-balance-query
+        brd: docs/training/eval-gap-questions/brd/holdout-2-pop-balance-query.md
+        gold: docs/training/eval-gap-questions/gold/holdout-2-pop-balance-query.gold.md
+        default_runs: 1
+      - id: holdout-3-live-issue
+        brd: docs/training/eval-gap-questions/brd/holdout-3-live-issue.md
+        gold: docs/training/eval-gap-questions/gold/holdout-3-live-issue.gold.md
+        default_runs: 2
+      - id: holdout-4
+        brd: docs/training/eval-gap-questions/brd/holdout-4.md
+        gold: docs/training/eval-gap-questions/gold/holdout-4.gold.md
+        default_runs: 1
+      - id: holdout-4-refund-validity
+        brd: docs/training/eval-gap-questions/brd/holdout-4-refund-validity.md
+        gold: docs/training/eval-gap-questions/gold/holdout-4-refund-validity.gold.md
+        default_runs: 1
+  - suite_id: eval-ask-correctness
+    kind: ask_correctness_eval
+    source_dir: docs/training/eval-ask-correctness
+    command_under_test: /ask
+    runner_state: static_gold_only_runner_todo
+    runner_notes:
+      - "当前目录只有 README 和 gold；README 明确 runner 待建 .mjs。08 层只接入静态索引，不新造 runner。"
+      - "执行时逐题运行 /ask，把回答与 gold 的关键点、旧错回声和编造项人工或外部 grader 对照。"
+    entrypoints:
+      readme: docs/training/eval-ask-correctness/README.md
+      gold_dir: docs/training/eval-ask-correctness/gold
+    entries:
+      - id: q02-exchange-idempotency
+        gold: docs/training/eval-ask-correctness/gold/q02-exchange-idempotency.gold.md
+      - id: q07-self-pop-discern
+        gold: docs/training/eval-ask-correctness/gold/q07-self-pop-discern.gold.md
+      - id: q08-priority-stack
+        gold: docs/training/eval-ask-correctness/gold/q08-priority-stack.gold.md
+      - id: q12-warning-subsystem
+        gold: docs/training/eval-ask-correctness/gold/q12-warning-subsystem.gold.md
+      - id: q17-service-fee-carrier
+        gold: docs/training/eval-ask-correctness/gold/q17-service-fee-carrier.gold.md

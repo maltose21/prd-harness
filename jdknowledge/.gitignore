@@ -1,0 +1,26 @@
+# 备份目录
+.kb-backup-*/
+
+# macOS
+.DS_Store
+
+# 训练中间产物（体积大，本地保留）
+docs/training/
+
+# 大图 PNG（保留 svg/excalidraw/mmd 可编辑源）
+docs/kb-overview.png
+docs/knowledge-base-overview.png
+
+# 空壳占位目录
+repos/
+
+# LangGraph engine local artifacts
+engine/*.sqlite*
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+engine/.venv/
+
+# 复盘采集的个人会话快照（隐私，不入库；新脚本默认落系统临时区）
+source-snapshots/

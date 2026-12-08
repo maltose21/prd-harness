@@ -1,0 +1,24 @@
+# 节点契约：harvest（终版 PRD 知识采集，知识运营/非线性）— 仅描述接线与验收
+node: harvest
+kind: program          # 知识运营，after deliver，非线性
+inputs:
+  - docs/prd/<id>/deliver/final.md       # 仅接受终版 PRD（拒绝草稿/评审中）
+primarySkill: {pack: domains/finance, name: sep-knowledge-harvest}
+outputs:                                 # 经 PM 确认后写入
+  - domains/finance/knowledge/**         # system-overview/glossary/business-rules/constitution/architecture/*
+  - applications/*/knowledge/**          # {module}/business-rules.md 等（按归属模块）
+  - _meta/kb-status.md
+  - _meta/evolution-log.md
+  - _meta/graph.md                       # 如有新规则→代码映射
+manualConfirmation: true
+qualityGates:
+  - 证据新鲜度（读取 _meta/kb-status.md + _meta/freshness.yaml；过程证据命中 TTL到期/过期/stale/expired/需 /sync-core/需 /ground-check 时，只能作待复核线索；补 origin/release/codegraph/真实前端/PM确认前不得写成 [已确认]）
+  - 去重（与现有知识比对，一致则跳过标「已有」）
+  - 冲突检测（与 business-rules.md 现有规则无直接矛盾，冲突提交 PM 裁决）
+  - PM 确认（禁止静默写入，被拒条目不写入）
+  - 仓库归属标注（KB 统一 [arch:] 标注：[arch:jd-sep]/[arch:fin-point-mall]/[arch:point-shop-sep]/[arch:jifen-soa]/[arch:jingbean-core]/[arch:both]，非仅两值）
+  - 业务语言（不含 Java 类名/HTTP 状态码/数据库表名）
+constraints:
+  - 只接受终版 PRD
+  - 证据不足或证据过期项只列候选，不写库
+  - 不覆盖已有 [已确认] 知识，除非 PM 明确裁决冲突

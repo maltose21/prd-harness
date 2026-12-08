@@ -1,0 +1,33 @@
+# 知识节点间的关系类型
+relations:
+  # 因果关系
+  caused_by: "A 是因为 B 存在"
+  constrains: "A 约束了 B 的行为"
+  overrides: "A 在特定条件下覆盖 B"
+
+  # 实现关系
+  implemented_by: "业务规则 → 代码实现"
+  implements: "代码 → 业务规则"
+
+  # 来源关系
+  derived_from: "知识从何而来（会议/PRD/代码/PM口述）"
+  confirmed_by: "谁在什么时候确认"
+  invalidated_by: "被什么推翻"
+
+  # 组合关系
+  depends_on: "A 依赖 B 才能运转"
+  part_of: "A 是 B 的子项"
+  conflicts_with: "A 与 B 矛盾（需要解决）"
+
+  # 关联触发关系
+  implies: "当 A 出现时，B 也应出现（隐式约定）"
+
+# ID 命名规则
+id_prefixes:
+  BR: "业务规则（BR-INC-001 = 发放类第1条）"
+  MOD: "模块知识（MOD-income）"
+  CODE: "代码节点（CODE-JIFEN-IncomeJfDomainService）"
+  PRD: "PRD 文档（PRD-2026-003）"
+  MTG: "会议纪要（MTG-2026-0415）"
+  CONST: "宪法条目（CONST-001）"
+  LR: "学习规则（LR-005）"

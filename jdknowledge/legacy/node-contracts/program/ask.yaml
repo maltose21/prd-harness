@@ -1,0 +1,62 @@
+# node-contract · program/ask
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.ask
+  title: 京豆业务问答（Code-as-Truth）
+  purpose: 以代码真相为答案唯一来源，codegraph/源码强制前置确立事实；知识库 BR 仅作导航定位，product-cognition/domains-finance 作可引用决策层；暴露缺口记 gaps。
+
+kind: standalone        # 非主流程串联，独立调用
+entryCommand: /ask
+
+inputs:
+  - name: question
+    desc: 京豆业务问题文本
+    required: true
+
+outputs:
+  artifacts:
+    ask.answer:
+      desc: 业务语言回答 + 来源标注 + 置信度（无落盘路径，对话内呈现）
+    ask.gaps:
+      path: _meta/gaps.md
+      desc: 本次暴露的知识缺口登记（不阻塞回答）
+
+primarySkill:
+  pack: common
+  name: jdbean-knowledge-loader   # 仅用于定位（去哪个仓/哪个锚点），不产出答案
+
+knowledgeRoles:
+  navigation:              # 仅导航，非答案来源
+    - applications/<repo>/knowledge/business-rules.md
+    - applications/_overview.md
+  citable:                 # 可直接引用的决策/领域层（仍标来源）
+    - applications/<repo>/knowledge/product-cognition.md
+    - domains/finance/knowledge/
+  answerSource:            # 答案唯一来源
+    - ~/jd-repos/<repo>（codegraph + 源码）
+
+additionalSkills: []
+
+mcp:
+  - name: codegraph
+    scope: 24 仓全量（settings.json mcpServers，每仓一个 server）
+    tools: [codegraph_explore, codegraph_search, codegraph_callers, codegraph_callees]
+    cli: 'codegraph query "<符号>" -p ~/jd-repos/<repo> -j'
+    desc: 事实判定必经工具（强制前置）；结果翻译为业务语言呈现，不直接输出代码术语。
+
+qualityGates:
+  - id: code-truth-first
+    desc: 核心流程（发放/消费/过期/退款/识别/校验）事实必须先读代码确认再回答；知识库 BR 不作答案来源。
+    source: commands/ask.md
+  - id: source-or-flag
+    desc: 无代码来源的信息不直接输出，标 ⚠️ [代码未覆盖]/[需验证]；不编造答案。
+    source: commands/ask.md
+  - id: business-language-out
+    desc: 代码分析结果翻译为业务语言后呈现，类名/方法名/行号仅作来源脚注。
+    source: commands/ask.md
+  - id: br-code-conflict-flag
+    desc: 代码验证发现 BR 与代码不一致，提示该 BR 待 /sync-core 修正，/ask 内不改 BR。
+    source: commands/ask.md
+  - id: gaps-non-blocking
+    desc: 知识缺口记录到 gaps.md，不阻塞回答流程。
+    source: commands/ask.md

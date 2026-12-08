@@ -1,0 +1,21 @@
+# 节点契约：distill（知识蒸馏，知识运营/非线性）— 仅描述接线与验收
+node: distill
+kind: program
+inputs:
+  - 原始材料（代码分析/PRD/会议纪要/PM口述/竞品/架构文档；材料路径或模块名）
+primarySkill: {pack: domains/finance, name: sep-knowledge-distill}
+additionalSkills:
+  - {pack: common, name: sep-distill-extractor}    # 按模板字段提取，标 [AI提取]/[待PM补充]（skill，纯干活）
+outputs:                                       # 经 PM 确认后写入
+  - domains/finance/knowledge/system-overview.md        # 全局层
+  - applications/*/knowledge/**                          # 模块层（responsibilities/business-rules/common-risks）
+  - domains/finance/knowledge/architecture/**           # 架构认知
+  - domains/finance/knowledge/architecture/code-context/{jd-sep,fin-point-mall}.md  # 代码上下文
+  - _meta/kb-status.md
+  - _meta/evolution-log.md
+manualConfirmation: true
+qualityGates:
+  - PM 审核每字段（✓确认/✏️修正/➕补充，去 [AI提取] 标记升 confirmed）
+  - 每条原则有 why、每条业务规则有来源、历史坑 ≥ 2 条
+  - 无代码/技术实现细节（细节归 code-context）
+  - provenance 标注（来源/确认人/确认时间/置信度）

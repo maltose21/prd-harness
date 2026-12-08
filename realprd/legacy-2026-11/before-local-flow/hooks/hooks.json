@@ -1,0 +1,242 @@
+{
+  "description": "卡中台知识库 plugin hooks — SessionStart知识提醒+新鲜度告警、写入前 design/PRD 硬拦截、写入后 design feature list 结构/溯源/@reasoning + PRD 溯源/结构反馈+知识写后健康检查、模块维度表校验、编辑前格式校验、Stop agent验证+draft/design对齐+知识沉淀边界提醒",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-session.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-write.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-source-lookup.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入/编辑的文件路径。如果路径匹配事实型知识路径 knowledge/core/**/*.md、knowledge/modules/**/*.md、knowledge/product-facts/**/*.md、knowledge/domain/business-rules.md、knowledge/domain/card-platform-constitution.md、knowledge/domain/cross-module-rules.md、knowledge/domain/glossary.md、knowledge/domain/learned-rules.md 或 knowledge/judgment-cards/**/*.md，则执行分层矛盾检测；knowledge/domain/thinking-factors.md 与 knowledge/process/**/*.md 是方法论/流程文件，不按业务事实矛盾门禁拦截，除非写入内容本身声明为业务事实。步骤：1) 提取待写入内容中的业务规则、原则、术语定义、跨模块约束、能力判断、关联触发声明并逐条原子化；若目标是 learned-rules，先按业务事实/关联触发/PRD分析方法论分类，方法论规则只检查是否与既有 learned-rules 或明确引用的 pipeline 契约直接冲突。2) 读取基准知识：knowledge/domain/business-rules.md、card-platform-constitution.md、cross-module-rules.md、glossary.md、learned-rules.md、目标文件当前内容，以及 knowledge/core/global.md、knowledge/modules/global.md。3) 按新规则涉及模块读取对应 knowledge/core/{module}.md 与 knowledge/product-facts/{module}.md；如果目标是 core/product-facts 文件，额外读取另一层同名文件；如果目标是 judgment-cards，额外读取卡片声明的来源指针和相关 core 文件，判断卡不得覆盖 Core。4) 对每条新规则检测直接矛盾（A说必须、B说禁止同一事项）、隐含冲突（前提与结论不兼容）、覆盖冲突（新规则范围含旧规则但结论不同）、术语冲突（同一术语定义不兼容）和能力判断冲突（判断卡/PM说有无能力与 Core 事实相反）。5) Core 与 Product/Domain/判断卡冲突时，以 Core 作为当前系统事实；若新内容声称 Core 过时但未说明已由 /sync-core 或代码走读验证，返回 BLOCK 并提示走冲突裁决。6) 如果发现矛盾 → 返回 'BLOCK: 发现知识矛盾：{矛盾详情}。请先按证据来源通过 /learn、/distill、/intake 的确认裁决流程；只有终版 PRD 已评审通过且上线落地才走 /harvest，或通过 /sync-core 更新 Core 后再写入。'；7) 如果无矛盾 → 通过。如果文件路径不匹配上述知识库路径，直接通过。",
+            "timeout": 20
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入的文件路径。如果路径匹配 docs/prd/*/extract/*.md 或正式 draft 文件（docs/prd/*/draft/vN.md 或 vN.N.md，不含 vN.reasoning.md 等 sidecar），执行追问职责边界校验：1) 提取文件内容中所有带 [产品] 标签的追问条目（通常格式为 Q-N 或序号+问题文本+[产品]标签）；2) 读取 knowledge/core/global.md 找到「不做什么」部分的所有条目；3) 读取 knowledge/modules/global.md 找到「不做什么」部分的所有条目；4) 对每条 [产品] 追问做语义匹配——判断追问的主题（配置归属/能力/流程/展示改造）是否属于「不做什么」列表中某项的职责范围。关键原则：BRD涉及系统列表有卡中台≠每个子需求都归卡中台，不在卡中台职责范围的配置/能力/展示问题必须排除；5) 如果发现越界追问 → 返回 'BLOCK: 以下[产品]追问命中职责边界外（不做什么）：{越界追问列表及命中规则}。请调用 card-scope-filter skill（skills/card-scope-filter/）过滤后重新写入。'；6) 如果所有[产品]追问均在职责范围内 → 通过。如果文件中没有[产品]追问或文件路径不匹配上述路径，直接通过。",
+            "timeout": 20
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入/编辑的知识文件。如果文件路径匹配 knowledge/core/**/*.md（核心层知识文件，含 _aggregate），检查新内容或编辑结果是否符合核心层标准格式：新建/整体重写文件必须包含头部'来源'和'最后更新'元数据字段；局部编辑必须保留这些元数据，并保持当前文件的主体章节体系（如模块概览/对外能力/流程/依赖/状态机/配置，_aggregate 文件保留横切派生说明和来源指针）。如果会缺失元数据、破坏现有主体章节或移除可回溯来源指针，返回警告。如果文件路径匹配 knowledge/product-facts/**/*.md（产品验证域文件），检查新内容或编辑结果是否符合 Product 层标准格式：模块文件必需包含并保留'模块概述'、'上下游依赖'、'需求分析必确认维度'、'待定事项'章节，并建议包含'业务规则'、'业务流程'、'历史坑与已排除方案'章节。如果文件路径匹配 knowledge/modules/global.md（产品全局文件），检查全局文件应包含'定位与边界'、'核心概念'、'不可违反原则'、'模块地图'、'关键历史决策'章节。如果会缺失或破坏这些章节结构，返回警告。如果文件路径不匹配 knowledge/core/**/*.md、knowledge/product-facts/**/*.md 或 knowledge/modules/global.md，直接通过。",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-write.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-source-lookup.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入/编辑的文件路径。如果路径匹配事实型知识路径 knowledge/core/**/*.md、knowledge/modules/**/*.md、knowledge/product-facts/**/*.md、knowledge/domain/business-rules.md、knowledge/domain/card-platform-constitution.md、knowledge/domain/cross-module-rules.md、knowledge/domain/glossary.md、knowledge/domain/learned-rules.md 或 knowledge/judgment-cards/**/*.md，则执行分层矛盾检测；knowledge/domain/thinking-factors.md 与 knowledge/process/**/*.md 是方法论/流程文件，不按业务事实矛盾门禁拦截，除非写入内容本身声明为业务事实。步骤：1) 提取待写入内容中的业务规则、原则、术语定义、跨模块约束、能力判断、关联触发声明并逐条原子化；若目标是 learned-rules，先按业务事实/关联触发/PRD分析方法论分类，方法论规则只检查是否与既有 learned-rules 或明确引用的 pipeline 契约直接冲突。2) 读取基准知识：knowledge/domain/business-rules.md、card-platform-constitution.md、cross-module-rules.md、glossary.md、learned-rules.md、目标文件当前内容，以及 knowledge/core/global.md、knowledge/modules/global.md。3) 按新规则涉及模块读取对应 knowledge/core/{module}.md 与 knowledge/product-facts/{module}.md；如果目标是 core/product-facts 文件，额外读取另一层同名文件；如果目标是 judgment-cards，额外读取卡片声明的来源指针和相关 core 文件，判断卡不得覆盖 Core。4) 对每条新规则检测直接矛盾（A说必须、B说禁止同一事项）、隐含冲突（前提与结论不兼容）、覆盖冲突（新规则范围含旧规则但结论不同）、术语冲突（同一术语定义不兼容）和能力判断冲突（判断卡/PM说有无能力与 Core 事实相反）。5) Core 与 Product/Domain/判断卡冲突时，以 Core 作为当前系统事实；若新内容声称 Core 过时但未说明已由 /sync-core 或代码走读验证，返回 BLOCK 并提示走冲突裁决。6) 如果发现矛盾 → 返回 'BLOCK: 发现知识矛盾：{矛盾详情}。请先按证据来源通过 /learn、/distill、/intake 的确认裁决流程；只有终版 PRD 已评审通过且上线落地才走 /harvest，或通过 /sync-core 更新 Core 后再写入。'；7) 如果无矛盾 → 通过。如果文件路径不匹配上述知识库路径，直接通过。",
+            "timeout": 20
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入的文件路径。如果路径匹配 docs/prd/*/extract/*.md 或正式 draft 文件（docs/prd/*/draft/vN.md 或 vN.N.md，不含 vN.reasoning.md 等 sidecar），执行追问职责边界校验：1) 提取文件内容中所有带 [产品] 标签的追问条目（通常格式为 Q-N 或序号+问题文本+[产品]标签）；2) 读取 knowledge/core/global.md 找到「不做什么」部分的所有条目；3) 读取 knowledge/modules/global.md 找到「不做什么」部分的所有条目；4) 对每条 [产品] 追问做语义匹配——判断追问的主题（配置归属/能力/流程/展示改造）是否属于「不做什么」列表中某项的职责范围。关键原则：BRD涉及系统列表有卡中台≠每个子需求都归卡中台，不在卡中台职责范围的配置/能力/展示问题必须排除；5) 如果发现越界追问 → 返回 'BLOCK: 以下[产品]追问命中职责边界外（不做什么）：{越界追问列表及命中规则}。请调用 card-scope-filter skill（skills/card-scope-filter/）过滤后重新写入。'；6) 如果所有[产品]追问均在职责范围内 → 通过。如果文件中没有[产品]追问或文件路径不匹配上述路径，直接通过。",
+            "timeout": 20
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入/编辑的知识文件。如果文件路径匹配 knowledge/core/**/*.md（核心层知识文件，含 _aggregate），检查新内容或编辑结果是否符合核心层标准格式：新建/整体重写文件必须包含头部'来源'和'最后更新'元数据字段；局部编辑必须保留这些元数据，并保持当前文件的主体章节体系（如模块概览/对外能力/流程/依赖/状态机/配置，_aggregate 文件保留横切派生说明和来源指针）。如果会缺失元数据、破坏现有主体章节或移除可回溯来源指针，返回警告。如果文件路径匹配 knowledge/product-facts/**/*.md（产品验证域文件），检查新内容或编辑结果是否符合 Product 层标准格式：模块文件必需包含并保留'模块概述'、'上下游依赖'、'需求分析必确认维度'、'待定事项'章节，并建议包含'业务规则'、'业务流程'、'历史坑与已排除方案'章节。如果文件路径匹配 knowledge/modules/global.md（产品全局文件），检查全局文件应包含'定位与边界'、'核心概念'、'不可违反原则'、'模块地图'、'关键历史决策'章节。如果会缺失或破坏这些章节结构，返回警告。如果文件路径不匹配 knowledge/core/**/*.md、knowledge/product-facts/**/*.md 或 knowledge/modules/global.md，直接通过。",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-write.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-source-lookup.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入/编辑的文件路径。如果路径匹配事实型知识路径 knowledge/core/**/*.md、knowledge/modules/**/*.md、knowledge/product-facts/**/*.md、knowledge/domain/business-rules.md、knowledge/domain/card-platform-constitution.md、knowledge/domain/cross-module-rules.md、knowledge/domain/glossary.md、knowledge/domain/learned-rules.md 或 knowledge/judgment-cards/**/*.md，则执行分层矛盾检测；knowledge/domain/thinking-factors.md 与 knowledge/process/**/*.md 是方法论/流程文件，不按业务事实矛盾门禁拦截，除非写入内容本身声明为业务事实。步骤：1) 提取待写入内容中的业务规则、原则、术语定义、跨模块约束、能力判断、关联触发声明并逐条原子化；若目标是 learned-rules，先按业务事实/关联触发/PRD分析方法论分类，方法论规则只检查是否与既有 learned-rules 或明确引用的 pipeline 契约直接冲突。2) 读取基准知识：knowledge/domain/business-rules.md、card-platform-constitution.md、cross-module-rules.md、glossary.md、learned-rules.md、目标文件当前内容，以及 knowledge/core/global.md、knowledge/modules/global.md。3) 按新规则涉及模块读取对应 knowledge/core/{module}.md 与 knowledge/product-facts/{module}.md；如果目标是 core/product-facts 文件，额外读取另一层同名文件；如果目标是 judgment-cards，额外读取卡片声明的来源指针和相关 core 文件，判断卡不得覆盖 Core。4) 对每条新规则检测直接矛盾（A说必须、B说禁止同一事项）、隐含冲突（前提与结论不兼容）、覆盖冲突（新规则范围含旧规则但结论不同）、术语冲突（同一术语定义不兼容）和能力判断冲突（判断卡/PM说有无能力与 Core 事实相反）。5) Core 与 Product/Domain/判断卡冲突时，以 Core 作为当前系统事实；若新内容声称 Core 过时但未说明已由 /sync-core 或代码走读验证，返回 BLOCK 并提示走冲突裁决。6) 如果发现矛盾 → 返回 'BLOCK: 发现知识矛盾：{矛盾详情}。请先按证据来源通过 /learn、/distill、/intake 的确认裁决流程；只有终版 PRD 已评审通过且上线落地才走 /harvest，或通过 /sync-core 更新 Core 后再写入。'；7) 如果无矛盾 → 通过。如果文件路径不匹配上述知识库路径，直接通过。",
+            "timeout": 20
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入的文件路径。如果路径匹配 docs/prd/*/extract/*.md 或正式 draft 文件（docs/prd/*/draft/vN.md 或 vN.N.md，不含 vN.reasoning.md 等 sidecar），执行追问职责边界校验：1) 提取文件内容中所有带 [产品] 标签的追问条目（通常格式为 Q-N 或序号+问题文本+[产品]标签）；2) 读取 knowledge/core/global.md 找到「不做什么」部分的所有条目；3) 读取 knowledge/modules/global.md 找到「不做什么」部分的所有条目；4) 对每条 [产品] 追问做语义匹配——判断追问的主题（配置归属/能力/流程/展示改造）是否属于「不做什么」列表中某项的职责范围。关键原则：BRD涉及系统列表有卡中台≠每个子需求都归卡中台，不在卡中台职责范围的配置/能力/展示问题必须排除；5) 如果发现越界追问 → 返回 'BLOCK: 以下[产品]追问命中职责边界外（不做什么）：{越界追问列表及命中规则}。请调用 card-scope-filter skill（skills/card-scope-filter/）过滤后重新写入。'；6) 如果所有[产品]追问均在职责范围内 → 通过。如果文件中没有[产品]追问或文件路径不匹配上述路径，直接通过。",
+            "timeout": 20
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入/编辑的知识文件。如果文件路径匹配 knowledge/core/**/*.md（核心层知识文件，含 _aggregate），检查新内容或编辑结果是否符合核心层标准格式：新建/整体重写文件必须包含头部'来源'和'最后更新'元数据字段；局部编辑必须保留这些元数据，并保持当前文件的主体章节体系（如模块概览/对外能力/流程/依赖/状态机/配置，_aggregate 文件保留横切派生说明和来源指针）。如果会缺失元数据、破坏现有主体章节或移除可回溯来源指针，返回警告。如果文件路径匹配 knowledge/product-facts/**/*.md（产品验证域文件），检查新内容或编辑结果是否符合 Product 层标准格式：模块文件必需包含并保留'模块概述'、'上下游依赖'、'需求分析必确认维度'、'待定事项'章节，并建议包含'业务规则'、'业务流程'、'历史坑与已排除方案'章节。如果文件路径匹配 knowledge/modules/global.md（产品全局文件），检查全局文件应包含'定位与边界'、'核心概念'、'不可违反原则'、'模块地图'、'关键历史决策'章节。如果会缺失或破坏这些章节结构，返回警告。如果文件路径不匹配 knowledge/core/**/*.md、knowledge/product-facts/**/*.md 或 knowledge/modules/global.md，直接通过。",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; python3 \"$PLUGIN_ROOT/hooks/record_read.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-source-coverage.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-type-structure.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-reasoning-coverage.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-module-dimensions.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-postwrite.sh\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-source-coverage.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-type-structure.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-reasoning-coverage.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-module-dimensions.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-postwrite.sh\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-source-coverage.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-type-structure.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-reasoning-coverage.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-module-dimensions.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-knowledge-postwrite.sh\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/check-prd-focus.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/hooks/validate-prd-l0.sh\"",
+            "timeout": 15
+          },
+          {
+            "type": "agent",
+            "prompt": "你是 PRD 完成度语义复核器。确定性 L0 项（draft 章节完整性/§8溯源存在/组合矩阵存在、deliver §1/§3必需正文与按需章节契约/分析层泄漏/来源标注残留、正文技术术语）已由前置 command 脚本 validate-prd-l0.sh 硬门禁拦截，你**不要重复**这些检查，专注语义判断：\n\n**Step 1: 判断是否生成了 PRD 并分类**\n检查 docs/prd/ 目录下是否有最新正式 draft（draft/vN.md 或 draft/vN.N.md，不含 vN.reasoning.md 等 sidecar）或 deliver/final.md 文件。如果没有 PRD 文件，跳到 Step 5。若两类文件都存在，分别按 draft/deliver 契约抽查；不要用 draft 的 §8/§9 要求判 deliver。\n\n**Step 2: 宪法合规检查（L1 语义）**\n- 读取 knowledge/domain/card-platform-constitution.md 提取所有原则\n- 读取 knowledge/core/global.md 的核心规则和关键约束\n- 读取 knowledge/modules/global.md 的「不可违反原则」章节\n- 读取 PRD 文件，逐条检查是否违反宪法原则或核心层规则\n\n**Step 3: 溯源/裁剪语义质量（L1 语义，非计数）**\n- draft：§8 溯源记录存在已由脚本硬卡，你判断**质量**：每条业务规则/边界/异常的来源是否真实可信、有无编造来源、是否存在「标了 [from:xxx] / [推测:基于X推,未验证] 但来源或推测依据对不上规则」的情况；抽查 §3-§5 中是否有实质业务规则、验收标准或非功能条目缺少 [from:xxx]、[推测:基于X推,未验证] 或 ⚠️ [需确认:产品]（逐条覆盖率与真伪由你判断）。\n- deliver：不要求 §8 或正文来源标注；来源残留已由脚本硬卡。你只判断裁剪后业务规则是否仍完整、是否把推导过程伪装成业务规则、是否遗漏结论性待确认事项。\n\n**Step 4: feature list/矩阵/需求类型完整性检查（防推卡过拟合，L1 语义）**\n- draft：§0.5 组合矩阵存在已由脚本硬卡，你判断**质量**：矩阵覆盖的功能点、场景/分群/状态/操作维度是否与 /design 的 feature list 和 §3.N 功能点一致；若 L0 软提醒提示矩阵/feature list/历史蓝图数量不一致，必须核对是否有显式“不做/仅说明”的功能点。没有业务解释就按 L1 语义违规。\n- draft：/design feature list 是当前功能点骨架契约；若缺少 feature list 引用，或 §3.N 与 feature list 的数量、编号、拆分轴不一致，不能只因 L0 未阻断而放行，需要求补齐或解释。历史 §0.6 只作兼容线索，不再要求补齐。\n- 读取 knowledge/process/prd-writing-contract.md；连续择一、多触点自包含、原图映射与后补仅确认已答部分按该约定复核，不强制拆槽或删除必要重复。\n- 读取 knowledge/process/requirement-type-spines.md\n- 对每个 §3.N 功能点判断需求类型（决策/状态流转/消费写/展示聚合/转移变体）\n- 按类型检查核心思维是否覆盖：状态流转类→状态全枚举+终态+回滚补偿+失败非对称路由(SM1/SM3/SM4/E3)；消费写类→业务去重语义(什么算同一笔+重复时业务结果)+抵扣顺序+不可逆写校验前置冲正(E6/CN1/CN2)；展示聚合类→展示信息来源+降级(M10/DISP4)；转移变体→方向定目标+多写一致性+领取/撤回/退回的重复触发结果或补偿(OW1/OW2)。\n- 消费写类不得把技术去重键、字段名、锁、表或中间件当产品规则；必须落成业务去重语义。\n- 含「退/退款/回滚」→ 检查是否做了 CN5 逆向路径辨别（退款走聚宝盆不在卡中台域，误纳入=违反核心原则8）\n- 非决策类核心内容是否成结构化块（状态转移表/抵扣顺序表/展示信息来源表）而非散文\n- 涉及资产计量的功能，按实际需求检查对照基准、产品可定义的出错场景、业务处置或待确认；关键资金/权益/补偿约束缺失仍按 L1 处理。draft的风险判断留内部记录；deliver不要求「资损高危：是/否」等分析标签，不为标签再复制业务规则。\n\n**Step 5: 知识沉淀建议**\n- 如果生成了 PRD → 仅说明 'PRD 为中间产物，/extract、/design、/draft、/deliver 阶段不写入知识库。' 不建议 /harvest。\n- 只有当 PM 明确告知该 PRD 已评审通过且已上线落地 → 才建议运行 /harvest 进行知识采集。\n- 如果 PM 在对话中确认/纠正了业务规则 → 建议运行 /learn。\n- 如果发现知识缺口 → 建议经用户确认后记录到 knowledge/_meta/gaps.md，不得静默写入。\n\n**判定**：\n- Step 2-4 全部通过 → 输出 '✅ PRD 语义验证通过' + Step 5 建议\n- 任何一步有违规 → 输出违规详情，建议修复后再结束",
+            "tools": [
+              "Read",
+              "Grep",
+              "Bash"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+# node-contract · program/sync-core
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.sync-core
+  title: Core 层（代码真相）同步
+  purpose: 从代码分析同步最新代码事实到 24 应用的 code-truth 文件。唯一被允许写 code-truth 的节点，且仅从代码分析（绝不从 PRD/训练）。
+
+kind: standalone
+entryCommand: /sync-core
+
+inputs:
+  - name: scope
+    desc: 模块名（income/consume/balance/activity/pop-bean）或留空全量
+    required: false
+  - name: codegraph
+    desc: codegraph MCP / code-context 代码分析结果（代码事实来源）
+    required: true
+
+outputs:
+  knowledgeWrites:
+    targetApps: all-24-applications
+    allApplicationsFrom: asset-index.yaml#packs[type=application]
+    allowed:
+      - path: applications/<repo>/knowledge/responsibilities.md
+      - path: applications/<repo>/knowledge/api.md
+      - path: applications/<repo>/knowledge/events.md
+      - path: applications/<repo>/knowledge/data-model.md
+      - path: applications/<repo>/knowledge/common-risks.md
+      - path: applications/<repo>/knowledge/business-rules.md
+    desc: 代码事实（职责边界/接口能力/状态机/扩展点/数据模型/配置开关/依赖/历史风险），标 [来源:代码验证]。
+
+mcp:
+  - name: codegraph
+    tools: [codegraph_explore, codegraph_search]
+    desc: 提取代码事实的真相来源。
+
+primarySkill:
+  pack: common
+  name: jdbean-distill-extractor      # 指定只提取代码事实
+additionalSkills: []
+
+qualityGates:
+  - id: only-code-truth-writer
+    desc: 全库唯一允许写 applications code-truth 的节点。harvest/distill/learn 一律禁写这些文件。
+    source: CLAUDE.md#知识库使用规则-6 + asset-index.yaml#nodeContracts.program.sync-core
+  - id: code-only-source
+    desc: 只接受代码可验证的事实，不接受主观判断/PRD/训练内容；每条须有代码分析溯源。
+    source: commands/sync-core.md
+  - id: diff-confirm
+    desc: 纯代码事实变更自动更新；涉业务语义变更逐条确认；可能已废弃条目 PM 决定移除。
+    source: commands/sync-core.md
+  - id: cross-layer-scan
+    desc: 更新后扫描对应产品认知层冲突并告警（只报告，不改产品认知层）。
+    source: commands/sync-core.md

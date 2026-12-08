@@ -1,0 +1,87 @@
+# pipeline-template · jingbean-prd-v1
+# 京豆 PRD 段编排。只产出产品级 PRD，不衔接研发（无 TRD/codegen/test 节点）。
+meta:
+  name: jingbean-prd-v1
+  version: 1.0.0
+  domain: finance
+  description: 京豆 PRD 段编排（只产出产品级 PRD，不衔接研发）
+
+# 主流程：单需求 PRD 场景链。每个节点 PM 手动确认才进入下一节点。
+nodes:
+  - id: intake
+    contractRef: node-contracts/program/intake.yaml
+    entryCommand: /intake
+    dependsOn: []
+    manualConfirmation: true
+    optional: true        # 需求可由外部对话摄入，或直接以材料/PRD-ID 进入 extract
+  - id: extract
+    contractRef: node-contracts/scenario/extract.yaml
+    entryCommand: /extract
+    dependsOn: [intake-or-source]   # intake 产物 或 直接提供的需求材料
+    manualConfirmation: true
+  - id: design
+    contractRef: node-contracts/scenario/design.yaml
+    entryCommand: /design
+    dependsOn: [extract]
+    manualConfirmation: true
+    optional: true        # 仅当 extract 判定闸门有"要改底层"改动点才走；全"复用/配置"则跳过直接 draft
+  - id: draft
+    contractRef: node-contracts/scenario/draft.yaml
+    entryCommand: /draft
+    dependsOn: [extract-or-design]   # design 产物（走了方案设计）或 extract 收敛结果（判复用/配置直接进）
+    manualConfirmation: true
+  - id: deliver
+    contractRef: node-contracts/scenario/deliver.yaml
+    entryCommand: /deliver
+    dependsOn: [draft]
+    manualConfirmation: true
+  - id: harvest
+    contractRef: node-contracts/scenario/harvest.yaml
+    entryCommand: /harvest
+    dependsOn: [deliver-final-confirmed]   # 须 PM 确认终版，但采集源使用带来源标注的 output/draft，不读 deliver/final.md
+    manualConfirmation: true
+
+# program 类节点：跨需求 / 资产维护，独立调用，不串入主流程。
+programNodes:
+  - id: ask
+    contractRef: node-contracts/program/ask.yaml
+    entryCommand: /ask
+  - id: distill
+    contractRef: node-contracts/program/distill.yaml
+    entryCommand: /distill
+  - id: learn
+    contractRef: node-contracts/program/learn.yaml
+    entryCommand: /learn
+  - id: ground-check
+    contractRef: node-contracts/program/ground-check.yaml
+    entryCommand: /ground-check
+  - id: sync-core
+    contractRef: node-contracts/program/sync-core.yaml
+    entryCommand: /sync-core
+  - id: extract-thinking
+    contractRef: node-contracts/program/extract-thinking.yaml
+    entryCommand: /extract-thinking
+
+rules:
+  prdOnly: true                    # 只产出产品级 PRD
+  noResearchHandoff: true          # 不衔接研发：无 TRD/codegen/test 节点
+  harvestRequiresFinalConfirmed: true   # harvest 仅在 deliver 终版 PM 确认后
+  harvestInputRequiresSourceAnnotations: true  # harvest 拒绝已去标注的 deliver/final.md
+  coreWriteOnlyViaSyncCore: true   # applications code-truth 只能经 sync-core 写
+
+defaultAppSet: [jifen-soa, marketingbeans, pop-bean, pop-bean-man]
+
+# 适配层入口映射（Claude Code slash command → 节点）
+entryCommands:
+  /intake: intake
+  /extract: extract
+  /design: design
+  /draft: draft
+  /deliver: deliver
+  /harvest: harvest
+  /ask: ask
+  /distill: distill
+  /learn: learn
+  /ground-check: ground-check
+  /sync-core: sync-core
+  /extract-thinking: extract-thinking

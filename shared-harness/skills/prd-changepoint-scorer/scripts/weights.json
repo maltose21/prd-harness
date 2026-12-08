@@ -1,0 +1,47 @@
+{
+  "schema": "prd-changepoint-scorer/weights/v2",
+  "full_score": 100,
+  "deductions": {
+    "big": {
+      "wrong": 30,
+      "missed": 40,
+      "redundant": 10
+    },
+    "rule": {
+      "wrong": 10,
+      "missed": 10,
+      "redundant": 5
+    },
+    "minor": {
+      "wrong": 5,
+      "missed": 5,
+      "redundant": 5
+    }
+  },
+  "evolution_deductions": {
+    "big": 10,
+    "rule": 5
+  },
+  "notes": "normalized-v2为新默认启发式账本，固定每大改造点预算，细规则共享预算；同因救援费按父/子组max并跨大组max一次。所有系数可调且非实测工时，不能和legacy-v1横比。deductions/evolution_deductions仅为显式legacy-v1历史复算保留。原始需求正推覆盖账和证据核验独立于算术。",
+  "scoring_policy": "normalized-v2",
+  "normalized": {
+    "root_fraction": 0.5,
+    "earn": {
+      "once_right": 1,
+      "incomplete_later": 0.8,
+      "fixed_later": 0.5,
+      "pm_added": 0
+    },
+    "repair": {
+      "once_right": 0,
+      "incomplete_later": 0.02,
+      "fixed_later": 0.1,
+      "pm_added": 0
+    },
+    "defect": {
+      "wrong": 1,
+      "missed": 1,
+      "redundant": 0.25
+    }
+  }
+}

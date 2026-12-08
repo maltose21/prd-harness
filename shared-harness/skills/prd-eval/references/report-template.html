@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这次 PRD 是怎么做出来的 — bplus 促销成本分摊</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fffefa;--ink:#202b2b;--muted:#606d69;--line:#dce1da;--accent:#11665d;--accent-soft:#eaf3ee;--good:#226e52;--warn:#9a601c;--bad:#a34739;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{max-width:1120px;margin:auto;padding:56px 40px 90px;min-width:0}header.rpt{padding:0 0 32px;border-bottom:3px solid var(--accent);margin:0 0 22px;position:relative}.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:0 0 22px}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}header.rpt h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;letter-spacing:-.045em;font-weight:750;margin:0;max-width:980px}.report-subject{display:block;font-size:20px;line-height:1.6;letter-spacing:0;font-weight:500;color:var(--muted);margin-top:12px}.sub{font-size:13px;color:var(--muted);margin:18px 0 0;max-width:88ch}.sub:empty{display:none}.toc{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:0 0 26px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.toc a{flex:0 0 auto;display:block;padding:6px 13px;text-decoration:none;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.toc a:hover,.toc a:focus-visible{background:var(--accent-soft);color:var(--accent)}.tldr{margin:24px 0 36px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-size:15px}.tldr::before{content:"阅读摘要";display:block;font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.12em;margin-bottom:16px}.tldr>h2{font-size:17px;margin:0 0 14px;border:0;padding:0}.tldr p{margin:8px 0}.tldr ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.tldr li{margin:0;padding:0;line-height:1.85;font-size:14px}.tldr li>b:first-child{display:block;font-size:13px;font-weight:750;color:var(--accent);margin-bottom:5px}.tldr b{font-weight:700}.report-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:24px 0;min-width:0}.report-section>h2:first-child{margin-top:0}.report-section.metrics-section{padding:28px 0 0;background:none;border:0}.report-section.metrics-section>h2,.report-section.metrics-section>h3{padding-left:0}.report-section.metrics-section>blockquote,.report-section.metrics-section>p{margin-left:0;margin-right:0}h2{font-size:22px;font-weight:750;line-height:1.55;letter-spacing:-.025em;margin:40px 0 22px;padding-bottom:15px;border-bottom:1px solid var(--line);scroll-margin-top:90px}h3{font-size:17px;font-weight:700;line-height:1.65;margin:30px 0 14px;color:var(--ink)}h4{font-size:16px;margin:24px 0 12px}p{margin:12px 0;overflow-wrap:anywhere}b,strong{font-weight:700}ul,ol{padding-left:22px;margin:12px 0}li{margin:8px 0}li::marker{color:var(--accent)}blockquote{background:var(--accent-soft);border-left:3px solid #97bdb0;border-radius:0 9px 9px 0;margin:20px 0;padding:16px 20px;color:#425f56;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.why{color:var(--muted);font-size:14px}.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;min-width:0;scrollbar-width:thin}table{width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;background:var(--card)}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;overflow-wrap:anywhere}th{font-size:11px;font-weight:700;color:var(--muted);background:#f1f3ee;white-space:nowrap;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f0f5ef}td:first-child{font-weight:550}table[data-columns="5"]{min-width:760px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1050px}td.net-big{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums}.metrics-scroll{overflow:visible;border:0;border-radius:0;background:none}.metrics-table{display:block;background:transparent}.metrics-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.metrics-table tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metrics-table tr.metric{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;gap:12px}.metrics-table tr.metric:nth-child(-n+2),.metrics-table tr.metric.adoption{grid-column:span 2}.metrics-table tr.metric.adoption{background:var(--accent-soft);border-color:#c4d9ce}.metrics-table td{display:block;border:0;padding:0;min-width:0}.metric-label{font-size:12px;color:var(--muted);font-weight:650!important;line-height:1.6}.metric-label::before{content:attr(data-index);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:inline-block;font-size:10px;color:#798c80;margin-right:9px;vertical-align:middle}.metric-value{font-size:30px;font-weight:750;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:23px;line-height:1.6;letter-spacing:-.025em}.metric.adoption .metric-value{font-size:42px;color:var(--accent)}.metric-secondary{display:block;font-size:13px;font-weight:500;line-height:1.8;color:var(--muted);letter-spacing:0;margin-top:5px}.metric-note{font-size:11px;line-height:1.85;color:var(--muted);font-weight:400!important;margin-top:auto;padding-top:10px!important;border-top:1px solid var(--line)!important}.metric.adoption .metric-note{border-color:#c4d9ce!important}.recommendation{position:relative;margin:18px 0;padding:22px 24px;border:1px solid var(--line);border-left:3px solid #89afa0;border-radius:0 12px 12px 0;background:#fbfcf8;line-height:1.95;font-size:14px}.recommendation:first-of-type{border-left-color:var(--accent);background:var(--accent-soft)}.recommendation p:first-child{margin-top:0}.recommendation p:last-child{margin-bottom:0}.recommendation>p>b:only-child{font-size:17px;line-height:1.65;display:block}.recommendation ul{list-style:none;padding:0;margin:14px 0 0}.recommendation li{padding:10px 0;margin:0;border-top:1px solid var(--line)}.recommendation li:first-child{border-top:0}.recommendation li b{color:var(--accent)}.item{padding:20px 24px;margin:16px 0;background:#fbfcf8;border:1px solid var(--line);border-radius:12px}.item h3{margin:0 0 10px}.chip{display:inline-block;font-size:11px;font-weight:650;line-height:1.5;padding:3px 8px;border-radius:5px;vertical-align:middle;margin-left:5px}.c-input,.c-good{background:var(--accent-soft);color:var(--accent)}.c-me{background:#f6eae4;color:var(--bad)}.c-warn{background:#f8efd9;color:var(--warn)}.c-minor{background:#eef0eb;color:var(--muted)}code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#eef1eb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:20px 0;background:#f0f3ec;color:#3c5148;padding:24px;border:1px solid var(--line);border-radius:10px;font:12px/1.9 ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}.fold{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fafbf6}.fold summary{cursor:pointer;padding:14px 18px;font-size:12px;font-weight:650;color:var(--muted)}.fold[open] summary{border-bottom:1px solid var(--line)}.fold>ul{padding:8px 24px 14px 38px;font-size:13px}.fold>pre{border:0;margin:0;padding:20px}.fold summary:hover{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}.report-section>hr:last-child{display:none}.hl{color:var(--accent);font-weight:700}.big{display:flex;flex-wrap:wrap;gap:14px}.stat{flex:1;padding:20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px}.stat .n{font-size:30px;font-weight:750}.stat .lbl{font-size:13px;color:var(--muted)}.toplink{font-size:12px;color:var(--muted);display:block;text-align:right}footer.rpt{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+@media(min-width:1500px){.wrap{transform:translateX(80px)}.toc{position:fixed;left:calc(50% - 740px);top:90px;width:180px;max-height:calc(100vh - 160px);display:flex;flex-direction:column;border:0;padding:0 14px 0 0;margin:0;border-right:1px solid var(--line);background:transparent;overflow-y:auto;overflow-x:hidden}.toc::before{content:"本页导航";font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted);padding:0 13px 14px}.toc a{white-space:normal;flex:none;padding:9px 13px}}
+@media(max-width:760px){.wrap{padding:30px 18px 56px}header.rpt{padding-bottom:24px}.eyebrow{margin-bottom:14px}header.rpt h1{font-size:30px}.report-subject{font-size:16px}.toc{margin-bottom:18px}.tldr{padding:20px}.tldr ul{grid-template-columns:1fr;gap:18px}.report-section{padding:22px 20px;margin:20px 0}h2{font-size:20px}h3{font-size:16px}.metrics-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics-table tr.metric:nth-child(-n+2){grid-column:span 2}.metrics-table tr.metric.adoption{grid-column:span 1}.metrics-table tr.metric{padding:17px}.metric-value{font-size:28px}.metric.adoption .metric-value{font-size:34px}.metric-label{font-size:11px}.metric-note{font-size:11px}.recommendation{padding:18px}th,td{padding:11px 12px}table:not(.metrics-table){min-width:540px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1000px}pre{padding:16px;font-size:11px}.sub{font-size:12px}footer.rpt{flex-direction:column;gap:3px}}
+@media(max-width:380px){.metric.adoption .metric-value{font-size:29px}.metrics-table tr.metric{padding:14px}.wrap{padding-left:14px;padding-right:14px}.metric-label::before{margin-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;color:#202b2b;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0;transform:none}.toc{display:none}header.rpt{margin-bottom:16px;padding-bottom:18px}header.rpt h1{font-size:25pt}.eyebrow{margin-bottom:10px}.sub{font-size:9pt}.tldr{padding:14px;margin:14px 0;font-size:10pt}.tldr ul{grid-template-columns:1fr 1fr;gap:12px}.tldr li{font-size:9pt}.report-section{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;margin:18px 0;break-inside:auto}h2{font-size:16pt;break-after:avoid;margin-bottom:12px}h3{font-size:12pt;break-after:avoid}.metrics-table tbody{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metrics-table tr.metric{padding:12px;break-inside:avoid}.metric-value{font-size:22pt}.metric.adoption .metric-value{font-size:28pt}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:14pt}.metric-label,.metric-note{font-size:8pt}.scroll{overflow:visible;break-inside:auto}table,table:not(.metrics-table),table[data-columns]{min-width:0;width:100%;font-size:8pt;table-layout:fixed}th,td{padding:6px;white-space:normal}tr{break-inside:avoid}thead{display:table-header-group}.recommendation{break-inside:auto;padding:14px;font-size:9pt}.fold{break-inside:auto}.fold::details-content{content-visibility:visible;height:auto}.fold:not([open])>*:not(summary){display:block}.fold>ul{display:block}.fold summary{font-size:9pt}pre{font-size:8pt;white-space:pre-wrap;overflow:visible}footer.rpt{font-size:8pt}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="rpt">
+    <h1>这次 PRD 是怎么做出来的</h1>
+    <div class="sub">需求：给新业务组 bplus 加「促销成本分摊」，像京豆通那样，但分摊方多一方（自营带供应商、POP 带商家）。走了 提取 → 方案 → 撰写 → 原型 → 交付 五步。</div>
+  </header>
+
+  <nav class="toc">
+    <a href="#s1">数字一眼看</a>
+    <a href="#s2">我问了什么</a>
+    <a href="#s3">你纠正了什么</a>
+    <a href="#s4">耗时与消耗</a>
+    <a href="#s5">查了哪些知识库</a>
+    <a href="#s6">hooks 与 memory</a>
+    <a href="#s7">没算进去的</a>
+    <a href="#s8">下次怎么改</a>
+  </nav>
+
+  <div class="tldr">
+    整个过程<b>只打断你 1 次</b>（问"要不要连京豆那块一起做"），<b>你纠正了我 5 次</b>。<br>
+    但这 5 次里有 <b>3 次是同一件事</b>——"京东价"到底改的是真价还是只是算账用的数——我一开始没搞清，你分三次才把我掰过来。<span class="hl">真正独立的问题只有 2 个。</span>
+  </div>
+
+  <h2 id="s1">数字一眼看</h2>
+  <div class="big">
+    <div class="stat"><div class="n">1</div><div class="lbl">打断你提问的次数</div></div>
+    <div class="stat"><div class="n">5</div><div class="lbl">你纠正我的次数<br><span style="font-size:12.5px">(3 次是同一件事)</span></div></div>
+    <div class="stat"><div class="n">1/3</div><div class="lbl">最初需求把关键点说清的比例<br><span style="font-size:12.5px">9 个关键点只给了 3 个</span></div></div>
+  </div>
+
+  <h2 id="s2">我问了你什么（就 1 次）</h2>
+  <div class="item">
+    <h3>「bplus 要不要连积分那块分摊一起做？」 <span class="chip c-input">该问</span></h3>
+    <p class="why">京豆通原本有两块分摊：现金的、积分的。你给的图只画了现金那块，到底积分那块要不要一起做——图上看不出、代码也定不了，只有你能拍。这种问得对。</p>
+  </div>
+
+  <h2 id="s3">你纠正了我什么（5 次）</h2>
+
+  <div class="item">
+    <h3>① "京东价这业务组里不一定准，要能手动改" <span class="chip c-me">我没搞清</span></h3>
+    <p class="why">你最初说"仓报价复用目标金额、支持手动输入"——这话太含糊，我猜成了"随便填个目标金额"，其实你要的是"改算账用的那个基准价"。</p>
+  </div>
+  <div class="item">
+    <h3>② "没看到京东价手动改的交互" <span class="chip c-me">我漏画</span></h3>
+    <p class="why">原型里我只把这个价摆在那当摆设，没画"改了之后会怎样、改错了怎么拦"。是原型交互画得不全。</p>
+  </div>
+  <div class="item">
+    <h3>③ "别叫京东价，其实没改真价，只是改算账基准" <span class="chip c-me">我搞错了</span></h3>
+    <p class="why">代码里"京东价"这个数一处当两用——既是商品真实售价、又是算分摊的基准。我没分清，直接拿它当产品概念，结果名字和含义都错了。</p>
+  </div>
+  <div class="item">
+    <h3>④ "基准价改得比京东价高也允许" <span class="chip c-me">我多加了限制</span></h3>
+    <p class="why">承接③的错——我以为改这个价会影响真实结算、有资损风险，就加了"不能高于京东价"的限制。你指出：既然不碰真价，这限制根本不该有。</p>
+  </div>
+  <div class="item">
+    <h3>⑤ "Word 版没截图" <span class="chip c-minor">虚惊一场</span></h3>
+    <p class="why">你反馈 Word 里没图，我查了——9 张图其实都在文件里，是打开方式的问题，不是做漏了。不算真正的返工。</p>
+  </div>
+
+  <p style="background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;">
+    <b>看出规律没：</b>①③④ 三次（占纠错的一多半）全是"京东价到底是啥"这一件事没说清，一层层剥出来的。你纠口径、纠名字、纠限制，其实都在纠同一个坑。②是原型画得不全，⑤是虚惊。
+  </p>
+
+  <h2 id="s4">耗时与消耗</h2>
+  <p style="color:var(--muted);font-size:14px;">先说清哪些数<b style="color:var(--good)">准</b>、哪些<b style="color:var(--bad)">不准</b>，不糊弄。</p>
+  <div class="item" style="border-left:4px solid var(--good);">
+    <h3>✅ 这些是准的（有硬记录）</h3>
+    <p class="why">
+      · <b>跨了 3 天</b>（8/11~8/14），但不是连续干——中间隔了别的事、隔夜挂着。<b>净工作时长拿不到</b>（只有时间戳，分不清"在干活"还是"在等你回话"）。<br>
+      · <b>总消耗</b>：模型输出约 <b>63 万字符</b>、读入约 <b>2.15 亿字符</b>（含大量重复读的缓存，不等于都真花钱）。整个会话累计真值。<br>
+      · 真正干重活的是 <b>8 个后台小助手</b>：查代码找成本分摊、gap 对抗验证、审需求清单、写 PRD、审 PRD、查交付版合规、查完整性——各干一摊。
+    </p>
+  </div>
+  <div class="item" style="border-left:4px solid var(--bad);">
+    <h3>✗ 这些拿不到 / 不准</h3>
+    <p class="why">
+      · <b>每一步（提取/方案/撰写/原型/交付）单独花多少时间、多少 token</b> —— 拿不到。这些步是我照流程直接做的，没分步计量。硬报就是编。<br>
+      · 8 个后台小助手里<b>只有 1 个回传了 token 数</b>（写 PRD 那个：约 12.8 万 token、7 分钟），其余 7 个只有耗时、没 token。
+    </p>
+  </div>
+  <div class="item">
+    <h3>能给的分步耗时（后台小助手回传的，准）</h3>
+    <p class="why">写 PRD 初稿 ≈ 7 分钟　·　审交付版完整性 ≈ 5.5 分钟　·　查交付版语言合规 ≈ 2 分钟　·　其余（查代码/对抗/审清单）各 1~5 分钟，多数没回传精确值。</p>
+  </div>
+
+  <h2 id="s5">查了哪些知识库</h2>
+  <p><b>先说个实情：这次真正干活的"查"，绝大多数是查代码，不是查知识库文件。</b>知识库文件主要是流程规定必读的模板/规范；具体业务逻辑几乎全靠扒真实代码。下面分两块，每条标清<b>文件全名 + 我怎么定位到它的</b>。</p>
+  <p class="why" style="color:var(--muted);">「怎么找到」四种：<b>流程必读</b>=skill/命令流程写死要读的，不是搜出来的；<b>关键词检索</b>=拿"成本分摊/京东价"去知识库搜命中的；<b>顺指针</b>=从别的文件引用跳过去的；<b>待确认</b>=事后分不清当时是搜的还是流程拉的。</p>
+
+  <h3 style="font-size:16px;margin:18px 0 6px;">一、知识库知识文件（这次帮助有限）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>文件全名</th><th>怎么找到</th><th>查到什么</th><th>采没采纳</th></tr></thead>
+    <tbody>
+      <tr><td><code>system-overview.md</code></td><td>流程必读</td><td>系统全景，但<b>没有成本分摊的档</b></td><td>部分（只定位系统边界）</td></tr>
+      <tr><td><code>product-scope.md</code></td><td>流程必读</td><td>属本域、不越界</td><td>✅ 没误过滤</td></tr>
+      <tr><td><code>gap-judgment.md</code></td><td>流程必读</td><td>判据 → 判"要改底层"</td><td>✅ 走了方案设计</td></tr>
+      <tr><td><code>requirement-type-spines.md</code></td><td>流程必读</td><td>命中"配置型+金额校验"套路</td><td>✅ 按套路展开</td></tr>
+      <tr><td><code>thinking-factors.md</code> + <code>thinking-factors-generic.md</code></td><td>流程必读</td><td>命中金额校验(C)/配置(P)因子</td><td>✅ 采纳</td></tr>
+      <tr><td><code>constitution.md</code></td><td>流程必读</td><td>"金额校验是资损红线"</td><td>✅ 资损优先</td></tr>
+      <tr><td><code>frontend-context/shop-brand/_menu-and-pages.md</code></td><td>关键词检索</td><td>活动商品管理页有入口锚，但<b>成本分摊配置区无档</b></td><td>部分（入口锚采纳，细节靠渲染补）</td></tr>
+      <tr><td><code>capability-graph.yaml</code></td><td>关键词检索</td><td><b>零命中</b>——这能力没进贯通线</td><td>❌ 没查到，转代码</td></tr>
+      <tr><td><code>prd-*-template.md</code>（draft/deliver/design）</td><td>流程必读</td><td>模板结构</td><td>✅ 按模板写</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why" style="color:var(--muted);">一句话：这几个文件里<b>没有一个真讲了"成本分摊怎么实现"</b>——它们给的是流程规范和系统边界，不是这个需求的答案。答案全在下面的代码里。</p>
+
+  <h3 style="font-size:16px;margin:18px 0 6px;">二、真实代码（这次的主力，查得最重）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>查什么疑问</th><th>具体查了哪些代码文件</th><th>查到什么</th><th>采没采纳</th></tr></thead>
+    <tbody>
+      <tr><td>成本分摊现在怎么实现、分摊方怎么定</td><td><code>CostDetailValidator.java</code> / <code>PromoCostDetailParser.java</code> / <code>CostDetailDepartNameEnum.java</code></td><td>分摊方全局写死两方；校验"分摊和==京东价−兑换价"</td><td>✅ 方案基础</td></tr>
+      <tr><td>京东价从哪来、能不能改</td><td><code>ActivityWareAddHandler.java</code> / <code>ActivityWare.java</code></td><td>系统查出后硬覆盖，一处当两用</td><td>✅ 定位"一字段两用"坑</td></tr>
+      <tr><td>哪些业务组/活动类型支持</td><td><code>SepConfig.java</code> / <code>ActivityTypeEnum.java</code></td><td>业务组白名单、自营/POP 加价购枚举</td><td>✅ 采纳</td></tr>
+      <tr><td>有没有绕过校验的写入口</td><td><code>ActivityWarePopPayAndScoreAddHandler.java</code> / <code>ActivityWareBathAddServiceImpl.java</code></td><td>加价购批量入口不过校验（资损隐患）</td><td>✅ 落进待产研</td></tr>
+      <tr><td>三方明细往下游传丢不丢</td><td>fin-point-mall 提单透传代码</td><td>原样透传、能装三方</td><td>✅ 下游不用改</td></tr>
+      <tr><td>前端表单/成本分摊区长啥样</td><td>直接跑 <code>fed.shop-brand</code> 真实渲染</td><td>真实控件/布局</td><td>✅ 原型基于真实渲染</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="why" style="color:var(--muted);">代码查询量：<code>CostDetailValidator</code> 命中约 100 次、<code>SepConfig</code> 65 次、<code>ActivityWareAddHandler</code> 84 次…（前端仓约 120 次、jd-sep 约 30 次、fin-point-mall 约 9 次，都读真实分支）。</p>
+
+  <div class="item" style="border-left:4px solid var(--muted);">
+    <h3>诚实边界</h3>
+    <p class="why">主对话里我直接 Read 的多是 skill/模板文件；<b>真正读知识库知识文件、扒代码的是后台小助手</b>（在独立上下文里干，主记录只留了它们的任务和结果，没留逐个文件的读取明细）。所以"知识库知识文件"那几行，是从"流程规定该读什么 + 小助手任务里点名的文件"还原的，机制标注可信；标 <b>关键词检索</b> 的是能确认的，其余按 <b>流程必读</b>。</p>
+  </div>
+  <div class="item" style="border-left:4px solid var(--warn);">
+    <h3>⚠️ 知识库健康度</h3>
+    <p class="why">这次「促销成本分摊」在库里几乎空白——能力贯通线零命中、前端配置区无档、系统概览也没提。全靠扒代码搞清。<b>建议终版后跑 /harvest</b>，把分摊方模型、金额校验规则、京东价来源、加价购入口补进库，下次同类需求不用从头扒代码。</p>
+  </div>
+
+  <h2 id="s6">hooks 与 memory</h2>
+  <div class="item">
+    <h3>这次哪些闸拦了你我一把（hooks，硬信号）</h3>
+    <p class="why">
+      · 常规工具闸（每次读写自动校验）生效很多次——例行。<br>
+      · <b>结构化真拦截 0 次</b>：没有 <code>hook_block</code> / <code>deny</code> 这类硬阻断事件；<code>hook_permission_decision</code> 当前扫描全是 allow、0 次 deny，不能把正文自述当硬信号。<br>
+      · <b>非阻断 hook 错误</b>：当前扫描以脚本输出为准；UserPromptSubmit 辅助脚本报 <code>dong: command not found</code>，不等于业务闸拦截。<br>
+      · <b>"说人话"硬规则每轮注入 52 次</b>：就是每轮开头那条，全程盯着别堆术语。<br>
+      · 收尾自检闸 50 次：每轮结束校验 PRD 判定/宪法/术语/溯源。
+    </p>
+  </div>
+  <div class="item">
+    <h3>这次用上了哪些老规矩（memory，下限）</h3>
+    <p class="why">显式用上两条：<b>"UX 自己拍别问 PM"</b>（引用 8 次）、<b>"只问业务口径别问产品设计"</b>（2 次）——直接约束了我哪些自决、哪些才问你。标"下限"因背景静默生效的抓不到。</p>
+  </div>
+
+  <h2 id="s7">这份报告没算进去的（数据边界）</h2>
+  <p style="color:var(--muted);font-size:14px;">哪些是硬信号、哪些是还原/下限。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>数据项</th><th>取得到?</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>提问次数</td><td>✅</td><td>硬信号（工具调用）</td></tr>
+      <tr><td>token/耗时</td><td>✅</td><td>usage + 时间戳</td></tr>
+      <tr><td>skill/subagent 调用</td><td>✅</td><td>工具调用留痕</td></tr>
+      <tr><td>hooks 生效</td><td>✅</td><td>结构化真拦截 0 次；permission decision 全 allow / 0 deny；非阻断 hook 错误以脚本当前输出为准</td></tr>
+      <tr><td>memory 命中</td><td>✅ 下限</td><td>MEMORY.md + slug 引用</td></tr>
+      <tr><td><b>subagent 自报读取清单</b></td><td>❌ 缺</td><td><b>这次没有</b>——本次早于"自报约定"，知识库文件行是还原的、部分待确认。下次装了就精确到文件。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="item" style="border-left:4px solid var(--accent);">
+    <h3>🔧 想让下次复盘更准？复制这段给 AI</h3>
+    <p class="why">这次唯一缺口是 subagent 没自报读了哪些文件。<b>已把下面这段接进本项目 5 个 pipeline skill，下次自动带上、精确到文件</b>；其他项目要复盘就把它加到那些项目"会派 subagent 的 skill"约束节：</p>
+    <pre style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap;">派 subagent 读知识库/扒代码时，任务 prompt 末尾加：
+[读取清单]
+- 知识库文件：&lt;实际 Read 过的每个 .md 全路径，没读写"无"&gt;
+- 代码文件：&lt;实际查过的每个代码文件名，没读写"无"&gt;
+- 关键判断依据：&lt;每条重要结论一句"基于&lt;哪个文件&gt;得出"&gt;
+[/读取清单]</pre>
+    <p class="why">hooks 和 memory 这次都取到了；但 UserPromptSubmit hook 有非阻断环境错误（<code>dong: command not found</code>），如需消除噪音，修 hook 依赖或关闭该辅助脚本。</p>
+  </div>
+
+  <h2 id="s8">为什么会这样 · 下次怎么少走弯路</h2>
+  <ol class="fix">
+    <li><b>需求里"能改的价格/金额"，一开始就说清三件事</b>
+      改的是真实的价、还是只是算账用的一个数？改了会不会连累别的地方？能不能改超（有没有上下限）？——这次 5 次纠正里 3 次都卡在这，一开始一句话说清就全省了。</li>
+    <li><b>我这边：看到"一个数被当两用"，先拆开再动</b>
+      像"京东价"这种既是真价、又是算账基准的，我不该图省事直接复用，该先拆成两个独立的概念。省下的那点改动，最后是以"绕圈返工"加倍还回来的。</li>
+    <li><b>原型别只画"正常填一遍"</b>
+      能改的字段，除了摆出来，还得画"改了之后联动变什么、改错了怎么拦"。这次就漏了这个。</li>
+  </ol>
+
+  <p style="color:var(--muted);font-size:14px;margin-top:24px;">
+    一句话总结：<span class="hl">这次流程本身跑得挺顺，卡壳几乎全因为最初需求里"仓报价/京东价"这个词没说清。</span>最该改的是提需求时把这类"可改的金额"讲明白，不是改流程。
+  </p>
+
+  <footer class="rpt">复盘 · bplus 促销成本分摊 PRD · 2026-08</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 知识库进化日志
+
+> 记录知识库每次重要变更。
+
+| 日期 | 变更类型 | 变更内容 | 触发来源 |
+|------|---------|---------|---------|
+| 2026-06-04 | 初始化 | 创建知识库骨架 | Phase 1 建设 |
+| 2026-06-23 | Core 同步 | core/consume.md 新增 BR-CSM-015（逆向京豆查询接口，JingBeanReverse 族，PR#147 2026-06-03 合入）；更新模块职责描述、上下游依赖；同步 code-context/consume.md 调用链和规则映射 | /sync-core 全量比对（jifen-soa master） |
+| 2026-06-23 | Core 全量审计修正 | 5 模块并行深度代码审计（agent team）+ 5 处关键发现独立复核全部成立。**A类纠错**：BR-BAL-012 行号150→106/归属 marketingbeans、operate_type(1发豆2扣豆)、bean_state 补4作废、BR-CSM-003 回滚双流水。**B类纠误导**：BR-CSM-002 强制消费校验归属、BR-POP-003 风控等级语义(11严-16松)、BR-POP-008 异步是开关、BR-CSM-012 风控MQ位置。**C类新增21条**：CSM-016~019/INC-011~012/BAL-014~015/POP-009~013/ACT-009~011。**补全**：各类开关/降级/TTL/表字段。修正 code-context/income.md 虚构方法名 income() | /sync-core 全量比对 + agent team 审计 |
+| 2026-06-26 | 架构重构 | 扁平结构（knowledge/agents/skills）重构为部门 5 层资产库（common/domains/applications/node-contracts/pipeline-templates）；4 仓扩为 24 应用 7 域全量索引 | 5 层重构 |
+| 2026-06-29 | Code-as-Truth 翻转 + 24 仓重建 | /ask 从"BR 权威"翻转为"代码是答案唯一来源，BR 仅作导航"；24 仓代码真相全量重建（约 956 BR），锚点统一为 ClassName.method（去行号） | Code-as-Truth 重建 |
+| 2026-07-10 | 全量吻合度摸排 + 精修 | 24 仓 956 BR 逐条对撞当前源码（24 agent 并行）：**整体吻合率 98.4%、0 失效锚点、0 存疑**，代码时间差对 BR 零影响。**修 13 处 deviation**（措辞/锚点/行为方向偏差，无硬逻辑错，均回源码核实）：BAL-011 锚点错类、POPM-034 状态枚举义、BGT-017 状态来源、EXP-033 过滤窗口死参、JBA-10 旧key已废、SEP-007 三路径文案、JPOS-010/054/068 XML门面实为DUCC+默认阻断非放行、DSP-039 co-fire示例、SHOP-017/FPM-22 异常吞掉非中断、FPM-17 判定方法漏一个。**建 6 域 glossary**（budget/jobs/board/sep/mall/shoppingbeans，回源码纠正种子误标如 sep 三豆池别名给反）。**强化 knowledge-loader** 为 24 应用级路由。**建 `_meta/coverage-gaps.md`** 登记约 70 条 missingRules（不补） | 全量摸排 workflow + 精修 workflow |
+| 2026-08-16 | Harness/治理硬化 | 补齐 `/extract-thinking` 命令与 program contract 并接入 pipeline/asset-index；统一运行层旧 skill 路径到 `jdbean-*`；PRD 硬拦截支持 Write/Edit/MultiEdit JSON payload，并对 Edit/MultiEdit 模拟编辑后的最终文件再校验，防止只检查 clean 新片段而漏掉残留脏内容；交付版 `deliver/final.md` 硬禁来源/置信度/路由标注；Stop agent 增加 draft/deliver 分流；PostToolUse 用 Write/Edit/MultiEdit 三个精确 matcher 覆盖，避免依赖组合 matcher 语义；live 规则依据从历史 `MIGRATION-PLAN` 迁到当前 `CLAUDE.md` / `asset-index.yaml`；Reviewer 口径统一为 D1-D8（D7 思维完整性 + D8 独立底线追问），deliver 前置同步更新；completeness-checker 支持 draft/output 9 段与 deliver/final 6 段双模式；术语/宪法 checker 挂入 draft/deliver 验证 wave，deliver 精简验证从语言+结构 2 维升级为语言/结构/术语/宪法 4 维；新增 asset consistency 测试，覆盖命令/契约/pipeline/pack/source-registry/codegraph MCP/knowledge-loader/BR registry/deliver 规则/BR 锚点口径；`ground-check` 升级为 24 应用 + 8 维健康检查；`sync-core` contract 与 allowed-tools 均改为全 24 应用 codegraph MCP / code-truth 同步；强化 code-truth 写入边界：非 `/sync-core` 契约不得 allowed 写 applications code-truth，distill 只输出 `/sync-core` 候选不写代码事实；BR registry 补 24 应用权威正文指针；复核 24/24 codegraph status 可用，并修正 `.claude/settings.json` 中 24 个 codegraph MCP server 启动参数为当前 CLI 支持的 `serve --mcp --path <repo>`。 | 全面审查与全方位优化 |

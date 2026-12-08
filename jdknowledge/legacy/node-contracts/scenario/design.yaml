@@ -1,0 +1,81 @@
+# node-contract · scenario/design
+# Contract-only metadata. No PRD/template prose bodies.
+contract:
+  id: scenario.design
+  title: Phase 1.5 方案设计
+  purpose: 对判"要改底层"的改动点走五段证据链出带代码实锤的业务语言方案，产推理轨迹独立文件，起对抗 subagent 打穿。截断在方案草案，不生成代码不做测试。
+
+phase: design
+entryCommand: /design
+
+inputs:
+  - name: artifacts.extract.document
+    desc: extract 收敛结果（含判定闸门表，须标注「可进入 Phase 2」）
+    required: true
+  - name: artifacts.extract.gateTable
+    desc: 判定闸门表——各改动点定档（复用/配置/要改底层）
+    required: true
+  - name: artifacts.extract.answers
+    desc: PM 对 [产品] 问题的回答
+    required: false
+
+# 进入条件：至少一个改动点判"要改底层"。全判复用/配置 → 跳过本节点直接 draft。
+entryCondition:
+  desc: 判定闸门表中至少一个改动点档位为"要改底层"。
+  source: domains/finance/knowledge/gap-judgment.md
+
+outputs:
+  artifacts:
+    design.document:
+      path: docs/prd/{prd_id}/design/v{n}.md
+      desc: 业务语言方案草案（五段证据链 + 落点四问 + 影响面；代码细节沉 🔧 待产研讨论）
+    design.reasoning:
+      path: docs/prd/{prd_id}/design/v{n}.reasoning.md
+      desc: 推理轨迹（why + alt-rejected + 证据三态清单）；仅内部流转，deliver/harvest 不带
+    design.adversary:
+      path: docs/prd/{prd_id}/design/adversary-v{n}.md
+      desc: 对抗 subagent 报告（致命/中等/小洞分级 + 证据）
+
+orchestration:
+  driver: command:/design
+  flow: 五段证据链(现状/gap/改造/影响面/验证) → 落点四问 → 证据三态 → 推理外化 → 对抗 subagent → 两级 loop
+  note: primarySkill 取 finance:solution-design；对抗由独立 subagent 进程承担（非角色切换）。
+
+primarySkill:
+  pack: domains/finance
+  name: jdbean-solution-design
+additionalSkills:
+  - pack: common
+    name: jdbean-knowledge-loader    # 加载代码真相 + 领域规则
+  - pack: domains/finance
+    name: jdbean-scope-filter        # gap 定档时职责边界确认
+
+mcp:
+  - name: codegraph
+    tools: [codegraph_search, codegraph_explore, codegraph_callers, codegraph_callees, codegraph_impact]
+    desc: 方案影响面层与深查铁律的实时代码图谱来源；只读验证，不生成代码。
+
+qualityGates:
+  - id: no-kb-write
+    desc: design 阶段不写入知识库（中间产物，评审可反复改）。
+    source: commands/design.md
+  - id: business-language
+    desc: 方案正文全文业务语言；代码细节沉 🔧 待产研讨论。
+    source: commands/design.md
+  - id: evidence-three-states
+    desc: 每个技术判断标证据三态（[from:core]/⚠️[需验证:无代码佐证]/⚠️[需确认:研发]），禁推测冒充实锤。
+    source: domains/finance/skills/jdbean-solution-design/SKILL.md
+    refs:
+      - { pack: common, path: common/knowledge/standards/source-annotation.md }
+  - id: impact-no-sampling
+    desc: 影响面层强制跑 codegraph impact，禁抽样——65个受影响点写65个。
+    source: domains/finance/skills/jdbean-solution-design/SKILL.md
+  - id: deep-check-law
+    desc: gap 定"要改底层"前查全枚举/接口完整清单（深查铁律），反问有无现成能力。
+    source: domains/finance/knowledge/gap-judgment.md
+  - id: adversary-subagent
+    desc: 方案产出后起干净上下文对抗 subagent 独立查代码打穿，产致命/中/小洞分级。发现致命洞回退。
+    source: domains/finance/skills/jdbean-solution-design/SKILL.md
+  - id: no-code-gen
+    desc: 截断在方案草案——不生成代码/测试/TRD/codegen（守核心原则1）。
+    source: commands/design.md

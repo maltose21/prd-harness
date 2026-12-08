@@ -1,0 +1,35 @@
+name: bean-deduction-rule
+role: 京豆订单抵扣规则平台（bean deduction rule platform）
+description: >-
+  京豆订单抵扣规则的配置管理后台 + 嵌入结算系统的抵扣计算 SDK。运营经 JSF 配站点兑换比率、
+  抵扣比例/类型、启用门槛、黑名单、用户专属规则；结算系统集成 client SDK 按站点+渠道加载规则、
+  跑黑名单屏蔽链与用豆规则，算出某用户某单可用京豆上下限，并调 OCS 把京豆金额拆分到 SKU。
+  支持主站、京喜/云站点、B 商城三套差异化抵扣逻辑。
+sourceOfTruth:
+  - 抵扣规则配置（站点兑换比率/抵扣比例/类型/启用门槛/黑名单/用户专属规则）
+  - 抵扣计算逻辑（站点路由/屏蔽链/上下限算法/整除/全球购击穿/费项分摊编排）——限结算 client SDK 算法/编排；运行态执行结果与 SKU 拆分 SoT 归同域 jingbean-core（同名独立引擎，无互引），跨应用去重见 domains/finance/knowledge/cross-app-rules.md
+repo: ~/jd-repos/bean-deduction-rule
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  routing: [BR-DED-01, BR-DED-02, BR-DED-50]                                    # 站点差异化抵扣路由 + 积分类型→站点映射
+  rule_engine: [BR-DED-03, BR-DED-06, BR-DED-07, BR-DED-10, BR-DED-11, BR-DED-18, BR-DED-31]  # 规则优先级/抵扣类型/用户身份/整除/子品金额
+  blacklist: [BR-DED-04, BR-DED-15, BR-DED-28, BR-DED-29, BR-DED-40, BR-DED-44, BR-DED-45]    # 四级屏蔽链 + 风控 + 样机 + 商品标黑名单
+  deduction_calc: [BR-DED-05, BR-DED-08, BR-DED-09, BR-DED-12, BR-DED-13, BR-DED-14, BR-DED-30]  # 上下限算法 + 整单/部分模式 + PreCalc + 虚拟主商品
+  global_purchase: [BR-DED-16, BR-DED-17]                                       # 全球购 OCS 拆分防击穿
+  bmall: [BR-DED-23, BR-DED-24, BR-DED-25, BR-DED-26, BR-DED-27, BR-DED-43, BR-DED-49, BR-DED-51, BR-DED-52]  # B商城多豆种/公司专属豆/跨场/积分切京豆
+  config_write: [BR-DED-19, BR-DED-20, BR-DED-21, BR-DED-22, BR-DED-39, BR-DED-41, BR-DED-42]  # 规则配置读写校验 + 兑换比率权限回收 + 兜底规则约束
+  user_rule: [BR-DED-32, BR-DED-33, BR-DED-34, BR-DED-35, BR-DED-36, BR-DED-37, BR-DED-38]    # 用户专属规则管理 + 缓存同步 + 补偿Job
+  share_split: [BR-DED-46, BR-DED-47]                                           # 京豆金额费项分摊（普通豆/营销豆两段）
+  result_codes: [BR-DED-48]                                                     # 抵扣失败结果码体系
+referencedSourceOfTruth:
+  - 规则表达式运行态真源在下游 jingbean 核心（calc SDK 经 BeanDeductionRuleQueryApi 读取，本仓 web 适配层包装）
+  - 金额拆分算法在 OCS（本仓为调用方 + 结果包装：何时调/保留多少/击穿如何处置归本仓）
+  - B商城豆种余额/台账由结算页入参传入（userBeanBalanceInfos）；豆种发放/记账归 balance/income 域

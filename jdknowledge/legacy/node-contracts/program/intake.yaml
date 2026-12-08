@@ -1,0 +1,54 @@
+# node-contract · program/intake
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.intake
+  title: 对话知识摄入
+  purpose: 从外部对话（截图/文档/聊天记录）提取知识，逐条 PM 确认后沉淀到知识库。
+
+kind: standalone
+entryCommand: /intake
+
+inputs:
+  - name: material
+    desc: 材料路径（截图/文档）或直接粘贴的聊天文本；支持多份
+    required: false   # 留空进入交互模式
+
+outputs:
+  artifacts:
+    intake.entries:
+      desc: 结构化知识条目 + 路由建议（逐条确认后写入对应 KB 文件）
+  knowledgeWrites:
+    allowed:
+      - path: domains/finance/knowledge/constitution.md
+        desc: 跨场景不可违反原则
+      - path: domains/finance/knowledge/business-rules-registry.md
+        desc: 跨应用规则注册表
+      - path: domains/finance/knowledge/glossary.md
+        desc: 术语定义与易混淆点
+      - path: domains/finance/knowledge/learned-rules.md
+        desc: 关联触发规则/已确认领域规则
+      - path: applications/<repo>/knowledge/product-cognition.md
+        desc: 模块产品认知、历史决策、踩坑与已排除方案
+    forbidden:
+      - applications/<repo>/knowledge/{responsibilities,api,events,data-model,common-risks,business-rules}.md
+
+primarySkill:
+  pack: common
+  name: jdbean-chat-intake
+additionalSkills:
+  - pack: common
+    name: jdbean-chat-parser          # 解析原始材料返回结构化条目
+
+qualityGates:
+  - id: env-scan-first
+    desc: Phase 0 环境扫描；无可识别 KB 结构时提示先建结构或指定目标目录。
+    source: commands/intake.md
+  - id: confirm-before-write
+    desc: 逐条 PM 确认（写入/改后写入/改路由/跳过）后才写。
+    source: commands/intake.md
+  - id: dedup-before-write
+    desc: 写入前去重检查；附来源标注。
+    source: commands/intake.md
+  - id: core-write-ban
+    desc: 对话摄入属 PM/材料沉淀，禁止写入 applications code-truth 六件套；只落产品认知层与 domains/finance。
+    source: CLAUDE.md#知识库使用规则-6

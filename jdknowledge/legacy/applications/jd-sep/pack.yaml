@@ -1,0 +1,43 @@
+name: jd-sep
+role: 积分兑换平台主仓（Score Exchange Platform / 京豆消费方）
+description: >-
+  京东商业化积分商城主仓，为七鲜/青绿计划/伊藤/PLUS/店铺会员等多业务线提供
+  "积分兑换商品/优惠券/京豆/权益"全链路能力。京豆在 SEP 中有双重身份：
+  ①一种积分渠道（jingDouSupplier，6 渠道之一，作兑换货币扣减/发放）；
+  ②一种可被兑换的商品（ExchangeWareType=18，积分换豆发放给用户）。
+  SEP 是京豆服务的消费方/调用方，不是京豆余额的提供方或记账方。
+domain: sep
+isConsumer: true
+sourceOfTruth:
+  note: >-
+    消费京豆，不持有京豆余额/账户/有效期 SoT；京豆余额与台账归属在京豆服务侧（jifen-soa/marketingbeans/JPOS）。
+    本应用自身 SoT 为：兑换单（se_ware/se_ware_custom）、兑换状态机、积分扣减状态机、
+    多业务线积分渠道路由配置、京豆多租户豆池调用配置（DUCC）。
+  holds:
+    - 兑换单与兑换生命周期状态
+    - 积分扣减/回滚状态
+    - 6 渠道积分适配路由
+    - 京豆多租户调用配置（DUCC，非余额台账）
+  delegatesTo:
+    京豆余额/有效期/过期分桶/营销豆vs普通豆记账口径: 京豆服务侧（jifen-soa / marketingbeans / JPOS）
+repo: ~/jd-repos/jd-sep
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/business-rules.md
+    - knowledge/common-risks.md
+    - knowledge/product-cognition.md
+businessRules:
+  # 调京豆通用契约（消费方核心：幂等/签名/渠道/场景/多租户）
+  channelContract: [BR-SEP-001, BR-SEP-002, BR-SEP-005, BR-SEP-006, BR-SEP-007, BR-SEP-008, BR-SEP-009, BR-SEP-010, BR-SEP-011]
+  # 回滚/冲正（兑换失败/取消）
+  rollback: [BR-SEP-003, BR-SEP-004, BR-SEP-016, BR-SEP-017, BR-SEP-018, BR-SEP-019, BR-SEP-020, BR-SEP-021, BR-SEP-024]
+  # 积分换豆（京豆作为可兑换商品发放）
+  exchangeMall: [BR-SEP-012, BR-SEP-013, BR-SEP-014, BR-SEP-015, BR-SEP-025, BR-SEP-026]
+  # 即将过期积分查询
+  expireQuery: [BR-SEP-022, BR-SEP-023]
+  # 事务隔离 / 权限位 / 风控配置
+  transactionConfig: [BR-SEP-027, BR-SEP-028]

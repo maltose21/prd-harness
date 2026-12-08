@@ -1,0 +1,30 @@
+name: jingbean-core
+role: 京豆用户维度核心交易服务（user-dimension core trade service）
+description: >-
+  承接统一支付 SPI 的京豆扣减/回滚/退款（TCC 两阶段事务模型）、京豆抵扣规则计算与 SKU 维度拆分、
+  外部积分兑换京豆。自持 TCC 事务准备台账（jingbean_prepare），在统一支付链路上直接读写共享的
+  京豆账户/营销豆台账/交易流水库；抵扣计算与积分兑换的余额读取与发/扣豆委托 jifen-soa（JSF）。
+  保障京豆资产交易的资金安全与幂等。
+sourceOfTruth:
+  - 统一支付京豆交易编排状态（扣豆/回滚/退豆 TCC 两阶段决议）
+  - TCC 事务准备台账（jingbean_prepare：try 阶段在途借贷与待提交记录）
+  - 京豆抵扣计算执行结果与 SKU 金额拆分（统一支付链路内运行态；规则配置 SoT 归 bean-deduction-rule）
+  - 积分兑换京豆流水（points_trans_log）
+repo: ~/jd-repos/jingbean-core
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  tcc-framework: [BR-TCC-001, BR-TCC-002, BR-TCC-003, BR-TCC-004]
+  pay-consume: [BR-PAY-001, BR-PAY-002, BR-PAY-003, BR-PAY-004]
+  reverse-rollback: [BR-RVS-001, BR-RVS-002, BR-RVS-003]
+  refund: [BR-RFD-001, BR-RFD-002, BR-RFD-003, BR-RFD-004, BR-RFD-005]
+  deduction: [BR-DCAL-001, BR-DCAL-002, BR-DCAL-003]
+  exchange: [BR-EXC-001, BR-EXC-002, BR-EXC-003]
+  sharding: [BR-SHD-001]

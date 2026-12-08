@@ -1,0 +1,6 @@
+name: applications/exchange
+version: 0.3.0
+description: 兑换模块单模块业务事实（下单/查询/取消全流程、16步前置校验链、submit/cancel Saga、9权益处理器、PLUS异业）。核心交易在 fin-point-mall，jd-sep 为数据源与兼容。
+system: [jd-sep, fin-point-mall]   # both：fin-point-mall 核心 + jd-sep 兼容/数据源
+contains:
+  knowledge: [responsibilities.md, business-rules.md, common-risks.md]

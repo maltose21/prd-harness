@@ -1,0 +1,21 @@
+name: pop-bean
+role: POP 商家京豆服务（POP merchant bean service）
+description: >-
+  POP 商家京豆全生命周期：商家账户充值、发放计划创建（建即生效无审核）、京豆发送、
+  京豆回收、服务费。实际入账经 JingBeanJsfFacade 调 jifen-soa。
+sourceOfTruth:
+  - 商家京豆账户
+  - 发放计划
+repo: ~/jd-repos/pop-bean
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  pop: [BR-POP-001, BR-POP-002, BR-POP-003, BR-POP-004, BR-POP-005, BR-POP-006, BR-POP-007, BR-POP-008, BR-POP-009, BR-POP-011, BR-POP-012, BR-POP-013]
+  pop_referenced: [BR-POP-010]  # 权威正文在 pop-bean-man（接入备案授权闸门），此处作为消费方引用

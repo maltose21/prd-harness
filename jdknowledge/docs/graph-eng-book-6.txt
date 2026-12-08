@@ -1,0 +1,30 @@
+【全局·每份都含】
+目标:把 jdknowledge 从"Claude 读 md 软执行 PRD 流程"升级为"LangGraph 确定性执行"。同架构成品在 ~/Documents/trae_projects/realprd/engine/(8节点图,可读可抄,别改它)。分6份按序跑,你拿第N份:书1装环境骨架/书2修活skill层/书3状态+图空跑/书4节点接活skill/书5门禁+熔断+异构gate/书6入口+续跑+端到端。
+铁律(违反即不合格):①知识库正文一行不改——product-prd-framework/、capability-map/、applications/ 只读,只新增 engine/。②asset、asset-shop 永远 BLOCKED。③依赖不进仓,用仓外venv。④先读 docs/PROGRESS.md 再动工,跑完追加一段不删别人的。
+接缝:书N依赖书N-1产物,开工先跑上一份验收命令确认前置,数字不对就停。
+
+════ 任务书 6/6:单一入口 + 续跑 + 端到端真跑 ════
+【为什么干】前5份把零件造齐了。这份装成整机:一个入口取代手敲命令、断点续跑、等 PM 拍板、台账,最后用一个真实京豆需求端到端真跑一遍。realprd 最大的遗憾是"8节点版从没真跑过"——优化未观测的系统=优化幻觉。这份必须真跑,不许只 mock。
+
+【先读】docs/PROGRESS.md;跑书1-5验收命令确认前置全绿。逐字读 realprd 的 engine/run.py、engine/status.py(你要写 jdknowledge 版)。先写≤10行开工回执再动手。
+
+【必知的坑(realprd 血泪)】interrupt resume 后,含 interrupt 的节点会从头重跑一遍(LangGraph 官方明写的行为)。所以 interrupt 前的副作用必须幂等:所有 spawn 结果先落 state,interrupt 之前只读不重复 spawn。书3已按这个拆了 writer/gate,这份别破坏它。
+
+【干什么】
+1. engine/run.py:单一入口。首跑 python run.py <PRD_ID>,SqliteSaver(checkpointer)+ thread_id=PRD_ID 驱动整张图;遇 interrupt 暂停,打印待答问题+resume 指引。续跑 python run.py <PRD_ID> --resume,Command(resume=True) 从断点恢复,不重跑已完成节点。
+2. engine/status.py:台账。python status.py <PRD_ID> 打印各阶段过没过、门禁层级、findings、产物路径、下一步。用 app.get_state 读快照,不重跑。
+3. checkpoint sqlite 落 engine/ 下并已 gitignore(书1做过)。
+4. 端到端真跑:选真实京豆需求(非asset,如营销豆过期/返豆黑名单一类有域包支撑的),放进 docs/prd/{prd_id}/ 输入,run.py 跑通全流程。该 interrupt 就 interrupt,答完 resume 走完。
+
+【我替领导拍的板】入口用 python run.py(不发明花哨命令);旧的 12 个 slash command 先留着不删(新旧并存,别一上来拆了没退路);端到端用真实历史需求,不造假 BRD。
+
+【完成条件(全命令,自己跑)】
+1. python engine/run.py <真实PRD_ID> → 从头跑,该暂停时打印出待答问题和 resume 指引,退出码0。
+2. 答题后 python engine/run.py <PRD_ID> --resume → 从断点继续,不重跑已完成的上游节点(看轨迹确认)。
+3. python engine/status.py <PRD_ID> → 打印完整台账,各阶段状态真实。
+4. 端到端产出 docs/prd/{prd_id}/deliver/ 有终版,且是业务语言、带溯源、asset 相关处标 BLOCKED。
+5. ls engine/*.sqlite && git status --short → sqlite 在但不在待提交列表(gitignore 生效)。
+
+【止损】①只 mock 不真跑=不合格(这份全部意义就是真跑)。②真跑成本高(realprd:一个完整 PRD 可能几小时/几十美元),卡住先跑 status.py 看卡哪,别盲目重跑烧钱。③resume 若重跑整张图=踩了 interrupt 坑,查节点幂等性。④结果比 /draft 差=如实报告回滚,别硬说成了。
+【反向验证(防假绿灯)】端到端跑完,把 engine 产出的 PRD 和现有 /draft 手动做同一需求的产出比一比:引擎版不能明显更差(漏项/编造/技术泄漏更多)。给一句诚实对比。
+【进度】PROGRESS.md 追加"书6完成",记入口用法、跑通的 PRD_ID、与手动版对比结论、遗留问题。

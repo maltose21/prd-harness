@@ -1,0 +1,32 @@
+# 节点契约：draft（Phase 2 产品PRD，Writer-Reviewer loop）— 仅描述接线与验收
+node: draft
+kind: scenario
+phase: 2
+inputs:
+  - docs/prd/<id>/extract/v*.md
+  - docs/prd/<id>/extract/answers.md
+primarySkill: {pack: common, name: sep-draft-pipeline}
+additionalSkills:
+  - {pack: common, name: sep-knowledge-loader}       # 前置加载 7 层知识上下文 + 新鲜度告警
+  - {pack: domains/finance, name: sep-scope-filter}  # Phase 2a Step 5 维度扫描追问越界过滤（skill，context:fork 独立判定）
+  - {pack: common, name: sep-prd-writer}             # Writer：前向构建 + 类型路由（Phase 2b，skill，context:fork 独立写作）
+  - {pack: domains/finance, name: sep-prd-reviewer}  # Reviewer：反向验证 + D7 思维完整性（Writer-Reviewer loop，skill，context:fork + agent:Explore 中立独立判定）
+outputs:
+  - docs/prd/<id>/draft/v*.md
+  - docs/prd/<id>/draft/v*.reasoning.md          # 推理轨迹（类型判定/架构归属/CN5闸/因子扫描），Reviewer D7 对照消费，deliver 不读
+  - docs/prd/<id>/draft/review-report-v*.md
+  - docs/prd/<id>/draft/corrections.md
+  - docs/prd/<id>/process/metrics.md             # Phase 2 指标表（每轮更新）
+manualConfirmation: true
+qualityGates:
+  - L0/L1/L2 分层质量标准（见 common/knowledge/prd-standard.md）
+  - 无代码/类名/HTTP码/表名（rules/no-code-in-prd；v*.reasoning.md 豁免术语检查，允许引用类名）
+  - 每字段有 [from:xxx]，无来源先过自决闸：能自决写 ⚠️[代拍决策:产品] + 依据 + “不对就改”；真不可自决且挤进唯一问题名额才写 ⚠️[需确认:产品]（rules/source-annotation）
+  - 边界/异常先自决并留痕，只有真取决于 PM 主观意图且破坏半径最大的唯一问题才当场追问
+  - 新鲜度消费（必须把 knowledge-loader 的「新鲜度告警」传给 Writer/Reviewer；过期代码/架构/前端来源不能单独支撑“现状/已支持/复用/入口/字段/已确认”，需补 `~/jd-repos/<repo>` + `origin/release`、codegraph 或真实前端取证，否则写成待复核/推断/待产研讨论）
+  - "上游风险闭环（Layer 7 风险落点闸 + Reviewer D8，仅走过 /design 的需求点）：design 正文每条风险（§4影响面/§5B放大存量坑/§七需确认）+ adversary.md 每个致命/中等洞/资损相关小洞必须在 PRD 正文有业务语言落点——§6待产研/§5非功能/边界异常/§7结论性未决，二选一不许静默丢；放大存量坑须落①现状老行为②怎么被放大③缓解建议三段。Reviewer D8 逐条核对，无落点=[严重]上游风险丢失、只标注没缓解=[严重]未闭环，L1阻塞不可降级返回Writer补。无 design 产出的需求点本项 n/a；有 design 正文但缺 adversary.md 先标一般 finding"
+  - 质量下限前移（S3）：涉交互功能点在 draft 就该写到 L1-7 字段级取值范围/校验的雏形、过 L1-8 四问（不甩产研/不矛盾/推断收敛/交代衔接），别全留到 deliver 才补——Reviewer 判 draft 时带上 L1-7/L1-8，不是 deliver 专属
+  - "集合化/批处理/扩量专项（Reviewer D9）：单条→批量、单对象→多对象、定时/周期、后台job、放开查询、提频扩量必须落 6 项：批次/集合键、批级vs单项级原子性+单条基线语义守恒（部分插入失败时整批回滚还是可见部分成功，避免半批成功+批次号不全）、幂等/重跑安全、触发时资源复核、并发竞态、特殊路径自查（分片热点/青绿父子/伊藤）。缺项=L1 fail；资损/库存/限购场景缺原子性或幂等=[严重]"
+constraints:
+  - 此阶段不写入知识库
+  - Writer 产双文件（v*.md 纯PRD + v*.reasoning.md 推理轨迹）；隔离：Reviewer 阶段1(D1-D6+D7独立判定)只读 v*.md，阶段2(D7对照)才读 reasoning 文件，trace 是靶子不是答案

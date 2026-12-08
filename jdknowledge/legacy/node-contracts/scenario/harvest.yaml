@@ -1,0 +1,70 @@
+# node-contract · scenario/harvest
+# Contract-only metadata. No PRD/template prose bodies.
+contract:
+  id: scenario.harvest
+  title: 终版 PRD 知识采集
+  purpose: 从已通过评审且保留来源标注的 PRD 版本提取已确认知识，三角验证后经 PM 确认沉淀；只写产品认知层 + 财经域，永不写应用代码真相。
+
+phase: harvest
+entryCommand: /harvest
+
+inputs:
+  - name: finalPrd
+    desc: 已通过评审、PM 确认且保留来源标注的 PRD 文件路径（output.md 或已确认 draft/vN.md；非未确认草稿、非评审中、非 deliver/final.md）
+    required: true
+
+outputs:
+  artifacts:
+    harvest.report:
+      path: docs/prd/{prd_id}/process/harvest-report.md
+      desc: 采集报告（新增/代码偏差/冲突/跳过/被拒计数 + 涉及文件）
+  knowledgeWrites:
+    allowed:
+      - path: applications/<repo>/knowledge/product-cognition.md
+        desc: 产品验证层沉淀（按能力→主仓库归属）
+      - path: domains/finance/knowledge/business-rules-registry.md
+        desc: 跨应用规则注册表（ID + 一行精华 + 应用归属）
+      - path: domains/finance/knowledge/glossary.md
+        desc: 京豆术语
+      - path: domains/finance/knowledge/learned-rules.md
+        desc: 京豆/财经域确认规则
+    forbidden:
+      - applications/<repo>/knowledge/responsibilities.md
+      - applications/<repo>/knowledge/api.md
+      - applications/<repo>/knowledge/events.md
+      - applications/<repo>/knowledge/data-model.md
+      - applications/<repo>/knowledge/common-risks.md
+      - applications/<repo>/knowledge/business-rules.md
+      - common/**
+
+primarySkill:
+  pack: domains/finance
+  name: jdbean-knowledge-harvest
+additionalSkills:
+  - pack: common
+    name: jdbean-knowledge-loader      # 加载现有 KB 做去重/冲突比对
+
+mcp:
+  - name: codegraph
+    tools: [codegraph_search, codegraph_explore, codegraph_callers, codegraph_callees]
+    desc: 对有代码对应的候选规则做三角验证；验证结果只进入采集报告/置信度判断，不写入 code-truth。
+
+qualityGates:
+  - id: final-confirmed-only
+    desc: 仅接受 PM 明确确认的终版 PRD 对应带来源版本；回复「否」即终止。
+    source: commands/harvest.md
+  - id: source-annotated-input-only
+    desc: 拒绝 deliver/final.md；采集源必须是 output.md 或已确认 draft/vN.md，并保留 [from:] / [ref:] / [来源:] 等溯源标注。
+    source: commands/harvest.md
+  - id: core-write-ban
+    desc: 严禁写入 applications/<repo> 代码真相文件（responsibilities/api/events/data-model/common-risks/business-rules）；只允许 product-cognition.md 与 domains/finance。code-truth 只能经 sync-core 从代码同步。
+    source: CLAUDE.md#知识库使用规则-6 + asset-index.yaml#applications
+  - id: bean-type-dedup
+    desc: 普通豆/营销豆双体系不混写；写入前按豆种归属去重，冲突展示双方内容待裁决。
+    source: commands/harvest.md + domains/finance/knowledge/bean-types.md
+  - id: triangulation
+    desc: 对有代码对应的规则做三角验证（业务规则+代码实现+PRD 决策），标 [三角验证:通过/代码偏差/无代码对应]，不阻塞流程。
+    source: commands/harvest.md
+  - id: confirm-before-write
+    desc: 禁止静默写入；按类型分组展示，PM 选 [全部写入]/[逐条确认]/[跳过] 后才写。
+    source: commands/harvest.md

@@ -1,0 +1,40 @@
+name: point-shop-sep
+role: 积分商城SEP积分市场/通兑适配（score market & external-score adapter）
+description: >-
+  积分商城（SEP）的"积分市场（通兑）服务 + 外部积分体系适配防腐层"：事业群积分与集团积分
+  按汇率双向兑换（通兑），并通过策略模式适配多种积分提供方（POINTS=积分中台/京豆为主）。
+  对外屏蔽京豆等底层积分系统协议差异。京豆下游消费方：经 JSF 调京豆中台增/减/查/明细/
+  回滚/过期/建池，不承载京豆账户记账/过期/分桶核心逻辑。表外仓（point-shop 组）。
+domain: mall
+sourceOfTruth:
+  # 本应用是京豆消费方，不持有京豆余额/账户 SoT；自身 SoT 见下
+  - 通兑单（ScoreExchange）
+  - 本地通兑积分流水台账（UserScoreFlow）
+  - 积分池（ScorePool）/事业群（BusinessPartner）配置
+consumesBeanSoT: true   # 京豆余额/账户/过期 SoT 在 jifen-soa / marketingbeans，本仓仅消费
+repo: ~/jd-repos/point-shop-sep
+gitRemote: git@coding.jd.com:point-shop/sep.git
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  # 通兑编排（事业群↔集团积分兑换）
+  exchange: [BR-PSS-01, BR-PSS-02, BR-PSS-03, BR-PSS-04, BR-PSS-05, BR-PSS-06, BR-PSS-07, BR-PSS-08, BR-PSS-09, BR-PSS-10]
+  # 京豆调用契约 / 适配防腐层（消费京豆中台的契约佐证）
+  jingbean_contract: [BR-PSS-11, BR-PSS-12, BR-PSS-13, BR-PSS-14, BR-PSS-15, BR-PSS-16, BR-PSS-17, BR-PSS-18, BR-PSS-19, BR-PSS-20, BR-PSS-21, BR-PSS-22, BR-PSS-23, BR-PSS-31]
+  # 积分池 / 事业群管理
+  scorepool_partner: [BR-PSS-24, BR-PSS-25, BR-PSS-26]
+  # 本地通兑流水台账
+  local_flow: [BR-PSS-27]
+  # 京豆冻结查询适配
+  frozen: [BR-PSS-28, BR-PSS-29]
+  # 外部用户登录态/数据权限适配
+  outuser: [BR-PSS-30]
+  # 老版普通豆 HTTP 适配（@Deprecated，幂等性弱）
+  legacy_http: [BR-PSS-32, BR-PSS-33]

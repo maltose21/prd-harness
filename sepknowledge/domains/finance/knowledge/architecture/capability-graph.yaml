@@ -1,0 +1,1252 @@
+# 能力全景关联图（capability-graph）— 机器可读索引
+#
+# 用途：PRD 生成器的贯通线索引。每条能力=一个节点，只存"指针"（指向三层唯一真相源），不抄内容。
+# schema v0.3：经四视角(产品/研发/测试/架构)对抗+真实限购需求模拟实战校准（2026-07-15）。
+#   v0.2 基础上定死【两段式指针规则】——见下方 ★指针规则，agent team 铺 56 条必严格执行。
+#   ① shape 复用 requirement-type-spines 四类（不新增概念）
+#   ② frontends 改可空 map，枚举含 external(兑鸥)/none(无前端)
+#   ③ 新增 trigger 给事件驱动/job/config 类能力入口槽
+#   ④ 指针两段式：真锚(##/### 逐字标题) + 定位符(章节内逐字业务语言关键词)；禁裸类名做锚
+#   ⑤ by_action→by_intent 兼容看/查/配置；补 KB 核心消歧(积分多后端/通兑vs兑换/库存双源)
+#
+# ★ 指针规则（两段式，四视角对抗定型，不可自由发挥）：
+#   格式 = "<文件> <锚段> →<定位符段>"
+#   - 锚段：目标文件里【逐字存在】的 ## 章节 或 ### 子标题（grep '^## X' / '^### Y' 可验）。
+#     三层真相源最细可锚粒度已固定，再细没锚不许臆造类/方法级标题：
+#       · capability-map.md → ## 分类（能力是表格行无标题，用 →行:<行名逐字> 二级定位）
+#       · cross-calls.md    → ## N. 或 ### Path A/### Path B 子标题
+#       · code-context/*.md → ### 模块(如 exchangeorderlimit) 或 ### 流程(如 兑换提交流程)【下限】
+#       · frontend-context  → ## 区块标题；无独立区块则 ## 页级 + 定位符 →查询条件区(逐字)
+#   - 定位符段：锚标题章节内【逐字出现】的业务语言关键词（如『扣限购次数』『限制校验』
+#     『回滚限购次数』『缓存+DB双写』），把读者钉到章节内具体步骤/子域。
+#   - 写动作/校验点/扣减点/回滚点：不新建方法级锚，靠"流程标题 + 步骤关键词"组合表达。
+#   - 双链路(Path A/B)：后端指针两条都给——一条指 fin-pm code-context(新链路)，一条指
+#     cross-calls ## 1 的 Path A(老链路，因 jd-sep.md 只到包级，方法编排在 cross-calls)。
+#     arch 标 both/multi 必须 ≥1 条 cross-calls 链路指针。
+#   - 类名禁令：定位符禁用类名/方法名，除非该 token 正是目标文件 [from:代码] 原文
+#     (如 cross-calls 里的 checkActivityWareExchangeRestriction)，此时须同时给业务语言别名。
+#   - 缺锚诚实：目标文件没有的事实(限购对账job名/C端返回字段/拦截是否落库/Path A方法编排)
+#     填 ⚠️[待补:<缺什么>]+跨文件委派；前端档案文件不存在填 ⚠️[待建]。绝不编假锚。
+#   - ★解析坑(必避)：定位符段里【禁止再用 `行:XXX` 语法引用别的文件的行名】——校验脚本会把
+#     locator 里所有 `行:X` 都当作【本指针目标文件】的定位符去 grep，跨文件引用会被误判假锚。
+#     要指别的文件的行/章节，另起一条独立指针，别塞进当前指针的括号注释里。
+#   指针失效由 scripts 校验（§validation），断链标 ⚠️。
+
+meta:
+  version: 0.3
+  updated: "2026-07-16"
+  total_capabilities: 34          # capability-map 7 大类明细行 33 + 定时追加库存任务(stock-append-task，2026-07-28 从代码补贯通线)
+  status: full                    # 34 条全铺 + 八闸 0 hard error（33基础能力 + stock-append-task，主 agent 逐条 grep 复核）
+  shape_source: "requirement-type-spines.md"   # 四类单一真相源，本图只引用 shape 值
+  pointer_rule: "两段式：真锚(##/### 逐字标题,grep可验) + 定位符(章节内逐字业务语言关键词)；禁裸类名做锚；缺锚标⚠️[待补/待建]不编假锚；详见文件头 ★指针规则"
+
+
+# ── 枚举定义（供 agent 填节点时对齐，避免自由发挥）──
+enums:
+  shape:                          # 复用 requirement-type-spines 轴1四主类型
+    - 决策类
+    - 状态流转类
+    - 消费写类
+    - 展示聚合类
+  trigger:                        # 能力由什么触发（列表，可多值：如看板=worker写+人读双触发）
+    - request                     # 前端请求驱动（有页面）
+    - event                       # MQ 事件驱动（如 ERP 6 topic，无页面）
+    - job                         # 定时任务驱动（web-worker）
+    - config                      # 纯配置态（man 配置后被其它能力读取）
+  arch:                           # 后端归属枚举（对齐 code-context/index.md 标注）
+    - jd-sep
+    - fin-point-mall
+    - point-shop-sep
+    - point-shop-sep-score
+    - jingbean-core
+    - jifen-soa
+    - sep-dc-api                  # 外部统计（DC）
+    - external                    # 其它外部依赖
+  frontend_kind:                  # frontends map 的 value 类型
+    - page                        # 真实页面（有档案锚点）
+    - none                        # 该端无此能力
+  # external 外部方入口不塞进 man/shop/client，单列 external_entry 字段（见节点 schema）
+
+# ── 能力节点（样板：兑换下单，校准版）──
+capabilities:
+  exchange-submit:
+    name: 兑换下单
+    category: 兑换核心              # = capability-map.md ## 一、兑换核心能力（锚点）
+    shape: 状态流转类               # 兑换单生命周期，引 requirement-type-spines
+    trigger: [request]             # 列表；多触发能力可 [request, job] 等
+    arch: [jd-sep, fin-point-mall]
+    # external_entry: 外部方入口(如兑鸥 duiou.com.cn)单列此字段，不塞进 frontends.client；无则省略
+    # 后端指针：两段式【真锚 ## 或 ### 标题（grep 可验）+ 定位符（该标题章节内逐字出现的业务语言关键词）】
+    # 禁裸类名/方法名做锚，除非该 token 正是目标文件 [from:代码] 原文（此时附业务语言别名）
+    backend:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换下单"
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →### Path B — 新链路: rewardNewFinPointMall 转发"
+      - "code-context/fin-point-mall.md ## 关键流程 →### 兑换提交流程（Saga 编排）: 前置校验链『限制校验』(校验点) + saga『扣库存缓存』『扣限购次数』『扣积分』(扣减点)"
+      - "code-context/jd-sep.md ## 业务模块划分 →### 核心交易模块: exchange『兑换下单』(包级；Path A 方法编排 doExchangeStandard 见 cross-calls ## 1 ### Path A)"
+    # 三端：可空 map，标 kind（无则显式 none，不硬凑）
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/activity.md", note: "兑换活动配置 ⚠️[待建]" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/_menu-and-pages.md ## 订单管理 →查询条件区(12项)/表格列(13)" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/product-detail.md", note: "立即兑换 ⚠️[待建]" }
+    # 接口契约（前端抓包真实值 + 后端 JSF）
+    api:
+      - "client: functionId=SEP_ACTIVITY_WARE_DETAIL (已抓)"
+      - "backend: ExchangeOrderCommandApi.submitExchange (JSF, Path B 转发)"
+    risk:
+      - "cross-calls.md ## 1 →★多后端扣减:京豆租户(七鲜)vs非京豆(千喜/互动/万家)不可一概而论"
+      - "../thinking-factors.md →CN5 逆向辨别闸(退/回滚先过)"
+      - "../cross-module-rules.md →XM-9 退款不经积分商城域"
+    reuse: "jd-sep web-soa 是兑换入口双判断链分流；勿臆造'新系统调老系统扣分'方向(旧文档已证错)"
+
+  # ── 兑换查询（agent 铺，采样22定位符0假锚）──
+  exchange-query:
+    name: 兑换查询
+    category: 兑换核心
+    shape: 展示聚合类
+    trigger: [request]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换查询"
+      - "cross-calls.md ## 2. jd-sep → fin-point-mall（兑换单写命令 + 反向查询） →『老架构反向查询新架构兑换单』(client侧)/『商家侧反向查询新架构兑换单』(shop侧)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### exchange（兑换订单 — 核心模块）: 『兑换单查询』『ES搜索查询』(读模型，含 ES)"
+      - "code-context/jd-sep.md ## 与 fin-point-mall 的交互点 →『老架构 jd-sep 开始消费新架构 fin-point-mall 的兑换单命令/查询接口』(web-soa/client/shop 反向 JSF 消费)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/order-query.md", note: "运营侧兑换单查询页 ⚠️[待建]（369路由运营后台+cross-calls ## 2 证反向查询存在，通用查询页档案未建；order-log.md 仅日志查询）" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/_menu-and-pages.md ## 订单管理 →『兑换订单查询/发货/核销』(查询条件12项/表格13列)" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/order-list.md ## 后端能力关联表（用户操作 × 后端能力 × functionId × 落点） →『按商家查兑换记录』" }
+    api:
+      - "client: functionId=SEP_EXCHANGE_ORDER_LIST (已抓, 列表)"
+      - "client: functionId=SEP_EXCHANGE_DETAIL (已抓, 详情)"
+      - "backend: ExchangeOrderQueryApi.queryExchangeOrderList / queryExchangeOrderDetail (JSF, fin-pm 读模型；老架构反向 JSF 消费)"
+    risk:
+      - "cross-calls.md ## 2. jd-sep → fin-point-mall（兑换单写命令 + 反向查询） →★兑换单权威源 jd-sep→fin-pm 迁移中：老架构反向消费新架构查询，查询落点按迁移态可能新老不一致，勿假设单一数据源"
+      - "frontend-context/jdreact-client/order-list.md ## 关键机制：新老版本切量（跳详情路径分流） →页面级灰度与后端新老链路正交，勿混"
+    reuse: "查询=展示聚合类(字段来源/排序/空态/降级)；跨三端+反向JSF，兑换单权威源迁移中(jd-sep→fin-pm)，查询可能读到新老两源"
+
+  # ── 兑换取消/回滚（agent 铺，铺实样板 by_intent 里的⚠️[待建]）──
+  exchange-cancel:
+    name: 兑换取消/回滚
+    category: 兑换核心
+    shape: 状态流转类
+    trigger: [request, event]      # request=用户主动取消；event=ERP订单取消MQ驱动
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换取消/回滚"
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →『兑换单 ID 长度』(取消分流：长度==16 转发新架构，否则老链路)"
+      - "code-context/fin-point-mall.md ## 关键流程 →### 兑换取消流程（Saga 编排）: 『取消权益』『回滚积分』『回滚限购次数』『回滚库存』(cancel saga 完整回滚)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 核心交易模块: 『兑换下单、取消、状态管理』(包级；Path A 补偿 task 扇出编排在 web-soa)"
+    frontends:
+      man:    { kind: none, note: "运营侧无独立取消页档案；主动取消主入口在 C 端，失败补偿由 web-soa task、ERP 取消由 MQ 后端驱动。⚠️ 运营强制取消能力未验证" }
+      shop:   { kind: none, note: "商家侧订单管理仅查询/发货/核销，无取消入口" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/order-detail.md ## 移动端信息架构（楼层自上而下，条件拼装） →### 底部固定操作区（条件）: 『取消订单』『是否取消当前兑换订单？』(是否可取消由后端下发)" }
+    api:
+      - "client: functionId=SEP_EXCHANGE_CANCEL (已抓；order-list/order-detail 均触发)"
+      - "backend: ExchangeOrderCommandApi.cancelExchange (JSF, Path B 转发；老链路 jd-sep 内完成)"
+    risk:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换取消/回滚 ★两个不同 Saga 别混：cancel saga(主动取消)完整6步回滚 vs submit saga 失败补偿(权益已发放则强制成功/跳过补偿/不回滚积分库存)"
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →取消按『兑换单 ID 长度』==16 分流新老链路，勿走错链路"
+      - "../thinking-factors.md →CN 逆向辨别闸；../cross-module-rules.md →XM-9 退款不经积分商城域(取消≠现金退款)"
+    reuse: "取消=状态流转类(失败非对称路由/终态/回滚补偿)；回滚回到原扣减同后端(京豆回京豆账本/非京豆回各自系统)；取消≠退款(现金退款走京东支付平台，XM-9)"
+
+  # ── 兑换限制（限购）（agent 铺）──
+  exchange-limit:
+    name: 兑换限制（限购）
+    category: 兑换核心
+    shape: 消费写类                 # 限购次数扣减/回滚(幂等/并发)为核心
+    trigger: [request, job]        # request=兑换校验+扣减；job=异步对账落库/缓存清理
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换限制（限购）"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### exchangeorderlimit（兑换限制）: 『兑换频次限制（活动级/商品级/用户级）』『缓存+DB双写限制计数』"
+      - "code-context/fin-point-mall.md ## 关键流程 →### 兑换提交流程（Saga 编排）: 『扣限购次数』(扣减点) / ### 兑换取消流程（Saga 编排）: 『回滚限购次数』(回滚点)"
+      - "code-context/fin-point-mall.md ## 运维工具能力（release 216945b，2026-06 新增） →### 兑换限购缓存清理（ExchangeOrderLimitCacheCleanApi）: 『兑换限制 Key』(仅STOP/FINISH活动可清，业务别名: 兑换限购缓存清理接口)"
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →### Path A — 老链路（jd-sep 自处理）: 『checkActivityWareExchangeRestriction』(业务别名: 活动商品兑换限制校验)"
+    frontends:
+      man:    { kind: none, note: "限购主配置在 shop「限购管理」；man 侧限购策略元数据为后端服务，非独立配置页" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/limit-manage.md", note: "shop端「限购管理」页真图已截(index.md 35页清单含此页)但档案未建 ⚠️[待建]" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/product-detail.md ## 后端能力关联（页面 → BFF → web-soa） →『限购校验(LIM)』(命中显『可兑换次数已超限』按钮态)" }
+    api:
+      - "client: functionId=SEP_EXCHANGE_LIMIT (已抓, 登录后限购校验)"
+      - "backend: 限购次数扣减/回滚 (fin-pm exchangeorderlimit 模块，缓存+DB双写)"
+      - "backend: ExchangeOrderLimitCacheCleanApi (限购缓存清理，query/delete 双模式，仅 STOP/FINISH 活动)"
+    risk:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换限制（限购） ★STK超卖类：限购缓存扣减+DB异步对账落库，缓存与DB短暂不一致；并发绕过(LIM绕过)→幂等/原子扣减是关键"
+      - "code-context/fin-point-mall.md ## 关键流程 →『回滚限购次数』必须与 cancel saga 对齐(第4步)，漏回滚=用户少一次兑换资格"
+      - "code-context/fin-point-mall.md ## 运维工具能力（release 216945b，2026-06 新增） →缓存清理仅限 STOP/FINISH 活动，误清运行中活动=限购失效超卖"
+      - "../requirement-analysis-spines.md →LIM绕过 / STK超卖 失效模式(破坏半径★)"
+    reuse: "限购=消费写类(幂等键/扣减顺序/不可逆写冲正)；扣减(submit saga)与回滚(cancel saga)必须成对；缓存实时真相+DB异步一致(对账Job)，勿假设DB即时一致；校验face在C端(决策)但核心是次数扣减写"
+
+  # ── 兑换日志（agent 铺）──
+  exchange-log:
+    name: 兑换日志
+    category: 兑换核心
+    shape: 展示聚合类               # 操作日志审计查询为主(写入是各操作副作用)
+    trigger: [request]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换日志"
+      - "cross-calls.md ## 2. jd-sep → fin-point-mall（兑换单写命令 + 反向查询） →『运营后台反向查询新架构兑换单操作日志』(web-man→fin-pm 日志查询)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### exchange（兑换订单 — 核心模块）: 『ExchangeOrderLogService』(业务别名: 兑换操作日志服务)"
+      - "code-context/jd-sep.md ## 与 fin-point-mall 的交互点 →『老架构 jd-sep 开始消费新架构 fin-point-mall 的兑换单命令/查询接口』(web-man 反向查日志)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/order-log.md ## 后端能力关联 →『兑换订单操作日志查询』(接口 /exchangeOrderLog/pageQuery；跨租户只读的兑换订单操作审计)" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/order-log-shop.md", note: "order-log.md 载明『商家只能看本店』，暗示 shop 有本店级日志视图，但档案未建 ⚠️[待建]" }
+      client: { kind: none, note: "C端用户不可见操作审计日志" }
+    api:
+      - "man: POST /exchangeOrderLog/pageQuery (已核实, 入参 交易订单ID+用户PIN+分页)"
+      - "backend: fin-pm ExchangeOrderLogService (操作日志记录/查询) + jd-sep 兑换域日志 (两边各自记录)"
+    risk:
+      - "capability-map.md ## 一、兑换核心能力 →行:兑换日志 两边各自记录(jd-sep+fin-pm)：迁移期同一兑换单日志可能分散两系统，查询需覆盖两源"
+    reuse: "日志=展示聚合类(审计查询为主，写入是各操作副作用)；jd-sep 与 fin-pm 各记各的，运营 man 反向查 fin-pm 日志(cross-calls ## 2)；枚举含义未翻译"
+
+  # ═══ 六、后台 · 入口（agent 铺，21指针 grep 全过）═══
+  # ── 运营管理后台（web-man 整端入口）──
+  ops-admin:
+    name: 运营管理后台
+    category: 后台 · 入口
+    shape: 展示聚合类
+    trigger: [request]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:运营管理后台"
+      - "cross-calls.md ## 9. 外部入口 → jd-sep 7 部署单元 →『web-man（运营后台）』(369 路由/68 controller，含 PaaS 租户管理)"
+      - "code-context/jd-sep.md ## 工程结构（20+ 子模块） →### Web 接入层: 『运营管理后台』(jd-sep-web-man 模块)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/index.md ## 菜单结构（真实渲染，router.tsx） →『租户管理』『权限列表』", note: "整端入口(汇总档案，非单页)：man 端 16 子页集合，跨租户视角" }
+      shop:   { kind: none, note: "运营后台仅 man 端" }
+      client: { kind: none, note: "运营后台仅 man 端" }
+    api:
+      - "man: 直连 web-man controller（369 路由/68 controller，不经 BFF），非单接口；子页接口见各页档案"
+    risk:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:运营管理后台 ★旧文档把 770(全 WAR 总路由)误记为 web-man 一个单元；web-man 实为 369 路由"
+    reuse: "运营后台是三层下放配置源头(man 配置→shop 商家设置→C 端使用)；本节点是整端入口聚合，具体管理能力(商品/活动/租户/权限/渠道/日志)各有独立节点，PRD 涉及具体功能应定位到子能力"
+
+  # ── 商铺后台（web-shop 整端入口）──
+  shop-admin:
+    name: 商铺后台
+    category: 后台 · 入口
+    shape: 展示聚合类
+    trigger: [request]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:商铺后台"
+      - "cross-calls.md ## 9. 外部入口 → jd-sep 7 部署单元 →『web-shop（商家后台 BFF）』『不依赖 jd-sep-service』(293 路由/61 controller 瘦 BFF)"
+      - "code-context/jd-sep.md ## 工程结构（20+ 子模块） →### Web 接入层: 『商铺管理后台』(jd-sep-web-shop 模块)"
+    frontends:
+      man:    { kind: none, note: "商铺后台仅 shop 端" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/_menu-and-pages.md ## 主菜单（5 项，实测） →『商品管理』『订单管理』", note: "整端菜单汇总(非单页)：京东健康租户实测 5 主菜单，菜单由 man 端租户权限动态下发" }
+      client: { kind: none, note: "商铺后台仅 shop 端" }
+    api:
+      - "shop: 经 login4shop BFF → web-soa（293 路由/61 controller，157 JSF consumer），非单接口；子页接口见各页档案"
+    risk:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:商铺后台 部署名 login4shop；前端 SPA sep.shop.jd.com 在 monorepo 之外(卫星前端仓库⚠️[待补])"
+      - "frontend-context/shop-brand/_menu-and-pages.md ## 主菜单（5 项，实测） →菜单/字段由租户权限动态下发，不同租户可见项不同(本档以京东健康租户实测为准)"
+    reuse: "商家后台是瘦 BFF(不依赖 jd-sep-service，157 consumer 回调 web-soa)；本节点是整端入口聚合，具体能力(商品/订单/数据中心/活动)各有独立节点"
+
+  # ── C 端入口（web-client 整端入口）──
+  client-entry:
+    name: C 端入口
+    category: 后台 · 入口
+    shape: 展示聚合类
+    trigger: [request]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:C 端入口"
+      - "cross-calls.md ## 9. 外部入口 → jd-sep 7 部署单元 →『web-client（C 端 BFF）』『JD Color / JOS 开放网关』(68 路由/25 controller)"
+      - "code-context/jd-sep.md ## 工程结构（20+ 子模块） →### Web 接入层: 『前端客户端』(jd-sep-web-client 模块)"
+    frontends:
+      man:    { kind: none, note: "C 端入口仅 client 端" }
+      shop:   { kind: none, note: "C 端入口仅 client 端" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/index.md ## 页面档案导航 →『商品详情』『结算页』", note: "整端入口(汇总档案，非单页)：JDReact 9 页集合，京东 APP 内积分兑换界面" }
+    api:
+      - "client: 经 web-client BFF → web-soa（68 路由/25 controller，47 consumer）；走统一网关靠 functionId 区分，非 REST 路径；子页 functionId 见各页档案"
+    risk:
+      - "frontend-context/jdreact-client/index.md ## 接口契约（C 端特有） →★成功契约 errorCode===1000(不是 0！errorCode:0 触发兜底页)；敏感字段(手机号/卡密/地址)3DES 加密下发"
+    reuse: "C 端是三层下放使用环(man 配置→shop 设置→C 端使用)；本节点是整端入口聚合，具体能力(兑换下单/查询/取消/限购/积分明细)各有独立节点；C 端 functionId→web-soa JSF provider 方法名⚠️[待补:codegraph可核实]"
+
+  # ── 对外兑换接入（兑鸥）──
+  duiou-access:
+    name: 对外兑换接入（兑鸥）
+    category: 后台 · 入口
+    shape: 状态流转类
+    trigger: [request]
+    arch: [point-shop-sep]
+    external_entry: "duiou.com.cn（兑鸥 SaaS 域，[from:部门架构清单]；代码内为 duiou 别名/duiouGroups 配置）"
+    backend:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:对外兑换接入（兑鸥）"
+      - "cross-calls.md ## 6. 通兑平台链路（跨事业群积分清算 + 兑鸥接入） →『兑鸥』"
+      - "code-context/point-shop-sep.md ## sep-export-web — 兑鸥接入 →『对外 HTTP 兑换』(薄接入网关，转发通兑 SOA)"
+    frontends:
+      man:    { kind: none, note: "兑鸥是外部方接入" }
+      shop:   { kind: none, note: "兑鸥是外部方接入" }
+      client: { kind: none, note: "外部方入口在 duiou.com.cn(见 external_entry)" }
+    api:
+      - "external: 兑鸥对外 HTTP 兑换提交 → sep-export-web(Spring Boot)"
+      - "backend: sep-export-web 转发消费通兑 SOA(sep-score-market-soa)"
+    risk:
+      - "code-context/point-shop-sep.md ## sep-export-web — 兑鸥接入 →『薄接入网关』(仅转发，业务逻辑在通兑平台，无自有业务库)"
+      - "code-context/point-shop-sep.md ## sep-score-market-soa — 通兑平台 →⚠️通兑幂等弱点(UUID 预查与写入非原子)+核心编排留 TODO 添加回滚(补偿未补全)"
+    reuse: "⚠️通兑(跨事业群积分清算)≠兑换(商品兑换)，勿混(disambiguation 通兑vs兑换)；兑鸥仅是通兑平台的对外接入层，实际清算在 sep-score-market-soa；扣分经防腐层 adapter(见 anticorruption-adapter)"
+
+  # ── 积分操作统一契约（防腐层）──
+  anticorruption-adapter:
+    name: 积分操作统一契约（防腐层）
+    category: 后台 · 入口
+    shape: 消费写类
+    trigger: [request]
+    arch: [point-shop-sep]
+    backend:
+      - "capability-map.md ## 六、后台 · 入口（落具体部署单元） →行:积分操作统一契约（防腐层）"
+      - "cross-calls.md ## 5. → point-shop/sep 防腐层 adapter（积分操作统一契约） →『积分操作走统一契约』『积分冻结』(jd-sep/通兑/sep-score 三方调用)"
+      - "code-context/point-shop-sep.md ## sep-external-adapter — 防腐层 →『统一契约』『supplier 策略』(无状态，无自有业务库)"
+    frontends:
+      man:    { kind: none, note: "防腐层是后端 façade，无前端页" }
+      shop:   { kind: none, note: "防腐层是后端 façade，无前端页" }
+      client: { kind: none, note: "防腐层是后端 façade，无前端页" }
+    api:
+      - "backend: HTTP 面 /api/jingbean/score/(appId+token 校验) + JSF ScoreSupplier 契约(新版 5 类)"
+      - "backend: 冻结契约(唯一实现仅京东积分体系)"
+    risk:
+      - "code-context/point-shop-sep.md ## sep-external-adapter — 防腐层 →⚠️商羚是 auth/login supplier 非积分下游，勿误列；两代 supplier 并行(旧全废弃/新版)"
+      - "cross-calls.md ## 7. 各系统 → 京豆余额能力（门面 jifen-soa + 账本 jingbean-core 分层） →京豆计价分支经门面落 jingbean-core；非京豆 supplier 落各自后端不汇入京豆"
+    reuse: "防腐层=消费写类(积分 income/consume/frozen/rollback 统一契约)；是积分操作统一入口层，与 jd-sep 内部 supplier 选择(se_score_channel.supplier=Spring bean id)是不同系统两层适配，勿混；冻结编排在 sep-score，经此 adapter 执行"
+
+  # ═══ 四、风控 · 黑名单 · 冻结（agent 铺，定位符 grep 全过）═══
+  # ── 风控（多套并存，分属不同层）──
+  risk-control:
+    name: 风控
+    category: 风控 · 黑名单 · 冻结
+    shape: 决策类
+    trigger: [request]
+    arch: [jd-sep, fin-point-mall, point-shop-sep, point-shop-sep-score]
+    backend:
+      - "capability-map.md ## 四、风控 · 黑名单 · 冻结 →行:风控"
+      - "cross-calls.md ## 4. jd-sep ↔ point-shop/sep-score（积分发放/风控，双向） →『风控门控结果』(jd-sep 调 sep-score 获取风控门控)"
+      - "cross-calls.md ## 6. 通兑平台链路（跨事业群积分清算 + 兑鸥接入） →『门控』(通兑调 sep-score 风控 SepRiskRuleService 门控)"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →『风控子系统』(正常/白名单→放行，疑似→延迟，命中→拦截)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### rights（权益）: 『风控』(ERP订单/优惠券/PLUS异业/科技券 4类 + Ducc开关)"
+    frontends:
+      man:    { kind: none, note: "运营侧无独立风控配置页档案；man/whitelist.md 是一品多商供应商准入(零风控内容)，非本能力勿复用；风控规则本体多在后端/DUCC ⚠️[待建:man风控规则配置页]" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/blacklist-manage.md ## 后端能力关联（全链路） →『风控用户查询』(riskUser/list→web-soa 风控 provider)", note: "★仅 jd-sep web-soa 风控 provider 有此前端读入口(嵌在积分黑名单页的列表查询)，非独立风控配置页；另 3 套风控(fin-pm rights/sep-score 子系统/通兑门控)均在后端，无积分商城标准前端页" }
+      client: { kind: none, note: "风控对C端用户不可见(命中仅表现为兑换失败)" }
+    api:
+      - "backend: sep-score 风控门控 JSF(正常/白名单/疑似/命中四态) + jd-sep 返利渠道风控 + fin-pm rights层风控"
+    risk:
+      - "capability-map.md ## 四、风控 · 黑名单 · 冻结 →行:风控 ★多套风控并存分属不同层不可合并：jd-sep返利渠道风控/fin-pm rights层(4类Ducc开关)/sep-score风控子系统(多张风控表)/通兑门控"
+      - "../thinking-factors.md →AUTH鉴权因子；风控命中的降级/延迟策略需产品明确"
+    reuse: "风控=决策类(反向穷举风控命中场景+四态路由:正常/白名单→放行、疑似→延迟、命中→拦截)；★四套风控分属不同系统层次(jd-sep/fin-pm/sep-score/通兑)，PRD 涉及风控必先定位是哪一套，勿假设统一风控中心"
+
+  # ── 黑名单 ──
+  blacklist:
+    name: 黑名单
+    category: 风控 · 黑名单 · 冻结
+    shape: 决策类
+    trigger: [request]
+    arch: [point-shop-sep-score]
+    backend:
+      - "capability-map.md ## 四、风控 · 黑名单 · 冻结 →行:黑名单"
+      - "code-context/point-shop-sep-score.md ## 发放链路（9 步） →『黑名单』(发放编排首步校验)"
+      - "code-context/point-shop-sep-score.md ## PaaS 多租户 →『伊藤』(伊藤租户垂直覆盖黑名单扩展点)"
+      - "⚠️[待补:jd-sep web-soa 黑名单 provider 代码事实源] shop 两页黑名单(积分风控黑名单 riskUser/list+exchangeManage、购物返积分黑名单 marketingReturnPoints/)落 jd-sep web-soa，capability-map ## 四 黑名单行 jd-sep 列=—未记，需 codegraph 在 jd-sep 仓核实是本地引擎还是透传 sep-score"
+    frontends:
+      man:    { kind: none, note: "运营侧无独立黑名单配置页档案；man/whitelist.md 是一品多商供应商准入白名单(零风控/黑名单内容)，非本能力勿复用 ⚠️[待建:man黑名单配置页]" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/blacklist-manage.md ## 页面定位 →『积分风控黑名单』(按 pin 加黑限制积分获取/兑换，单条/批量/Excel 导入)", note: "★shop 两页黑名单均落 jd-sep web-soa：①积分风控黑名单 blacklist-manage.md ②购物返积分商品黑名单 consume-give-blacklist.md；与后端 sep-score 发放编排黑名单是不同层" }
+      client: { kind: none, note: "黑名单对C端不可见(命中表现为发放/兑换失败)" }
+    api:
+      - "shop: POST riskUser/list(查)+exchangeManage/batchAddBlacklist(增)+batchRemoveBlacklist(删) — 积分风控黑名单，已核实，落 jd-sep web-soa"
+      - "shop: GET marketingReturnPoints/queryWareList+addWareList/delWareList(wareListType=2) — 购物返积分商品黑名单，已核实，落 jd-sep web-soa"
+      - "backend: sep-score 发放编排首步黑名单校验 JSF；伊藤租户垂直扩展点覆盖"
+    risk:
+      - "capability-map.md ## 四、风控 · 黑名单 · 冻结 →行:黑名单 ★多套黑名单并存分属不同层：sep-score 发放编排黑名单(capability-map 记载) vs jd-sep web-soa 积分风控黑名单/购物返积分黑名单(shop 前端档案佐证，capability-map ## 四 未记)——PRD 必须点明改哪一套"
+      - "code-context/point-shop-sep-score.md ## PaaS 多租户 →『伊藤』租户有黑名单垂直覆盖扩展点，多租户下黑名单行为可能因租户而异"
+    reuse: "黑名单=决策类(命中→拦截的前置门控)；★至少三套分属不同层：sep-score 发放编排黑名单(唯一有 code-context 事实源) / jd-sep web-soa 积分风控黑名单(pin 级) / jd-sep web-soa 购物返积分商品黑名单(SKU 级)；后两套 code-context 待补，勿假设都在 sep-score"
+
+  # ── 冻结编排 ──
+  freeze-orchestration:
+    name: 冻结编排
+    category: 风控 · 黑名单 · 冻结
+    shape: 状态流转类
+    trigger: [request]
+    arch: [point-shop-sep, point-shop-sep-score]
+    backend:
+      - "capability-map.md ## 四、风控 · 黑名单 · 冻结 →行:冻结编排"
+      - "cross-calls.md ## 5. → point-shop/sep 防腐层 adapter（积分操作统一契约） →『积分冻结』(sep-score 调 adapter 的冻结契约)"
+      - "code-context/point-shop-sep.md ## sep-external-adapter — 防腐层 →『冻结』(adapter 提供冻结契约能力)"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →『冻结』(冻结编排调 adapter 冻结能力)"
+    frontends:
+      man:    { kind: none, note: "冻结是后端编排(发放/风控触发)，无独立运营配置页 ⚠️[待补:是否有冻结记录查询页]" }
+      shop:   { kind: none, note: "冻结对商家侧无页面" }
+      client: { kind: none, note: "冻结对C端不可见" }
+    api:
+      - "backend: sep-score 冻结编排 → point-shop-sep 防腐层冻结契约"
+    risk:
+      - "capability-map.md ## 四、风控 · 黑名单 · 冻结 →行:冻结编排 冻结编排在sep-score，经防腐层adapter执行；余额落点在积分中台"
+      - "capability-graph.yaml disambiguation.逆向三态 →★冻结(可逆挂起) vs 回滚(cancel saga主动取消) vs 补偿(submit saga失败)三态勿混"
+    reuse: "冻结=状态流转类(冻结→解冻/扣除的可逆挂起)；编排在sep-score、执行经point-shop-sep防腐层adapter(两系统协作)；★冻结≠回滚≠补偿(逆向三态)，冻结是可逆挂起非终态回滚"
+
+  # ═══ 五、履约 · 支付 · 物流 · 退款（agent 铺，定位符 grep 全过，避开 ##8 的→坑）═══
+  # ── 优惠券 ──
+  coupon:
+    name: 优惠券
+    category: 履约·支付·物流·退款
+    shape: 状态流转类
+    trigger: [request]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:优惠券"
+      - "cross-calls.md ## 10. 共享/外部依赖 →『jd-sep、fin-pm 均可发放优惠券』(优惠券系统 external 依赖，两侧都可发放)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### rights（权益）: 『权益商品的领取与核销』(COUPON 类型码2，rights handler 之一)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 商品与库存模块: 『优惠券』(coupon 包，发放/核销)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/coupon-type.md ## 后端能力关联（全链路） →『优惠券类型查询（系统级）』(系统级优惠券类型清单只读页)" }
+      shop:   { kind: none, note: "优惠券作为商品类型经 shop「商品管理」建品，无独立优惠券配置页档案 ⚠️[待补:确认 sep-good-manage 是否有券专属区块]" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/product-detail.md ## 区块化信息架构（移动端，从上到下） →### 区块 1 — 顶部商品图区（按商品类型三选一）: 『券样式卡片，无轮播』(优惠券=2 券变体展示)" }
+    api:
+      - "man: GET /ware/couponInfo/system/list (已核实, 系统级优惠券类型清单)"
+      - "client: functionId=SEP_ACTIVITY_WARE_DETAIL / SEP_EXCHANGE_SUBMIT (已抓, 券作为商品类型走兑换商详/提单)"
+      - "backend: jd-sep coupon 发放/核销 + fin-pm rights COUPON(类型码2) (两侧都可发放)"
+    risk:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:优惠券 两边都可发放：券发放落点随链路(Path A jd-sep coupon / Path B fin-pm rights)，迁移期同类券可能分散两侧"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### rights（权益）: COUPON 一经发放不可回滚，与实物(SKU 可取消)逆向路径不同(CN5)"
+    reuse: "券=状态流转类(发放→核销→过期)；COUPON 在 fin-pm 是权益处理器之一(类型码2·不可取消)，在 jd-sep 是 coupon 独立模块；发放属兑换履约(saga 发放权益步)，勿与'优惠券中台/外部券'混"
+
+  # ── 权益商品（新系统独有）──
+  rights-goods:
+    name: 权益商品
+    category: 履约·支付·物流·退款
+    shape: 状态流转类
+    trigger: [request, event]
+    arch: [fin-point-mall]
+    backend:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:权益商品"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### rights（权益）: 『权益商品的领取与核销』(业务别名: 9 类权益处理器 RightsHandler)"
+      - "code-context/fin-point-mall.md ## 商品类型（27种活跃） →『共27种活跃』(当前 9 类有权益适配器接入)"
+      - "code-context/fin-point-mall.md ## 关键流程 →### 兑换提交流程（Saga 编排）: 『发放权益』(saga 发放点) / ### 兑换取消流程（Saga 编排）: 『取消权益』(cancel saga 回滚点)"
+      - "code-context/fin-point-mall.md ## 外部集成 →### 与权益中心的交互: 『权益商品领取/核销』(权益过期通知 MQ)"
+    frontends:
+      man:    { kind: none, note: "运营侧无独立权益商品配置页档案；权益类型元数据/适配器为 fin-pm 后端能力 ⚠️[待建]" }
+      shop:   { kind: none, note: "权益商品为 fin-pm 独有履约，shop 侧建品是否覆盖权益类型未在档案确认 ⚠️[待补]" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/order-detail.md ## 移动端信息架构（楼层自上而下，条件拼装） →### 楼层 3 — 商品信息（按兑换商品类型分流）: 『权益虚拟品卡』(exchangeWareType=8 独立信息块)" }
+    api:
+      - "client: functionId=SEP_ACTIVITY_WARE_DETAIL / SEP_EXCHANGE_SUBMIT / SEP_EXCHANGE_DETAIL (已抓, 权益/虚拟类当页提单+详情)"
+      - "backend: ExchangeOrderCommandApi.submitExchange (JSF, Path B 转发) + fin-pm 权益领取/核销 (9 handler 按类型路由)"
+    risk:
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →### Path B — 新链路（jd-sep 按白名单转发 fin-pm）(入口仍在 jd-sep web-soa 双判断链，履约主体才在 fin-pm，勿误判入口在新系统)"
+      - "capability-map.md ## 待补 / 未代码验证 →『fin-point-mall 未接入权益适配器的商品类型是否回落 jd-sep 处理，待确认』(27 类型仅 9 类有适配器)"
+    reuse: "权益=状态流转类(发放/核销/取消 Saga 补偿)；新系统独有(jd-sep ❌)但入口经 jd-sep web-soa Path B 转发；27 商品类型当前 9 类有适配器，未接入类型是否回落 jd-sep 待确认"
+
+  # ── 支付 ──
+  payment:
+    name: 支付
+    category: 履约·支付·物流·退款
+    shape: 状态流转类
+    trigger: [request, event]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:支付"
+      - "cross-calls.md ## 10. 共享/外部依赖 →『混合支付链接生成』(京东支付平台 external；现金走主站黄金收银台)"
+      - "code-context/fin-point-mall.md ## 外部集成 →### 与支付系统的交互: 『需支付的兑换单生成支付链接』(业务别名: 支付平台服务)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 核心交易模块: 『支付』(pay 包，支付流程、回调处理；web-soa 混合支付回调)"
+    frontends:
+      man:    { kind: none, note: "运营侧不发起支付，无支付页" }
+      shop:   { kind: none, note: "商家侧订单管理无支付入口(仅查询/发货/核销)" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/settlement.md ## 模板 B：混合支付/自营（ErpSettlement）信息架构 →『跳收银台』(混合支付提交成功返回后跳京东收银台)" }
+    api:
+      - "client: functionId=SEP_EXCHANGE_GET_PAY_URL (已抓, order-detail 继续支付取支付链接)"
+      - "client: functionId=SEP_EXCHANGE_SUBMIT (已抓, 提交后返 payReturnUrl 触发跳收银台)"
+      - "backend: fin-pm 支付链接生成 + jd-sep web-soa 混合支付回调"
+    risk:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:支付 ★混合支付订单走 ERP、现金部分走主站收银台，fin-pm 从不发起现金退款(退款越界 XM-9)"
+      - "../cross-module-rules.md ## 五、逆向退款/物流边界 →### XM-9 逆向退款不经过积分商城域（已代码确认）: 『新架构兑换系统从不发起现金退款』"
+    reuse: "支付=状态流转类(待支付→已支付，回调驱动)；混合支付=积分扣减+现金补差，现金部分走主站黄金收银台+ERP 消息，积分商城不持现金也不发起现金退款；支付链接生成 Path B fin-pm/Path A jd-sep 回调"
+
+  # ── 物流履约 ──
+  logistics-fulfillment:
+    name: 物流履约
+    category: 履约·支付·物流·退款
+    shape: 状态流转类
+    trigger: [request, event]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:物流履约"
+      - "cross-calls.md ## 8. ERP 6 类 MQ → jd-sep 与 fin-point-mall 并行监听 →『jd-sep web-mq 与 fin-pm 并行各自监听同一组 topic』(ERP 订单生命周期 6 topic，互不代理)"
+      - "code-context/fin-point-mall.md ## 外部集成 →### 与 ERP/物流系统的交互: 『自营出库』(MQ 更新兑换单发货状态)"
+      - "code-context/fin-point-mall.md ## 兑换单状态机 →『实物商品已发货』(状态码9 SHIPPED)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 核心交易模块: 『物流发货』(delivery 包)/『物流轨迹』(logisticsRecord 包；web-mq 监听 ERP 订单生命周期)"
+    frontends:
+      man:    { kind: none, note: "运营侧无独立物流页档案 ⚠️[待建]" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/delivery-template.md ## 信息架构 →### 区块 2 — 模板表格（7 列 + 操作列）: 『发货模板名称』『商家配送编码』(自营实物发货信息模板配置)" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/logistics.md ## 移动端信息架构（自上而下） →### 主体 — 物流轨迹时间线（竖向节点列表）: 『物流轨迹时间线』(承运公司/运单号/逐条跟踪节点，纯查看)" }
+    api:
+      - "client: functionId=SEP_LOGISTICS_DETAIL (已抓, 物流公司/单号/轨迹节点)"
+      - "shop: 发货模板 CRUD (queryDeliveryTemplate/add/update/delete，经 login4shop BFF)"
+      - "backend: jd-sep web-mq ERP MQ 监听 + fin-pm 并行监听同 topic (物流数据来自 ERP/承运商，积分商城透传)"
+    risk:
+      - "../cross-module-rules.md ## 五、逆向退款/物流边界 →### XM-9 逆向退款不经过积分商城域（已代码确认）: 『积分商城只记录状态/监听退款消息做积分回滚』(物流走 ERP/京东物流，积分商城仅透传轨迹)"
+      - "cross-calls.md ## 8. ERP 6 类 MQ → jd-sep 与 fin-point-mall 并行监听 →『自营出库』发货状态源自 ERP 出库 MQ，新老两侧各自消费，迁移期状态可能双写不一致"
+    reuse: "物流履约=状态流转类(已发货/完成，ERP MQ 事件驱动)；jd-sep web-mq 与 fin-pm 并行各自监听同一组 ERP 6 topic(互不代理)；物流数据非积分商城域产生(走 ERP/承运商，透传)；发货模板(shop)存于 sep 侧但 ECLP 编码校验在物流系统"
+
+  # ── 退货退款（★能力主体不在本域）──
+  refund:
+    name: 退货退款
+    category: 履约·支付·物流·退款
+    shape: 状态流转类
+    trigger: [event]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 五、履约 · 支付 · 物流 · 退款 →行:退货退款"
+      - "../cross-module-rules.md ## 五、逆向退款/物流边界 →### XM-9 逆向退款不经过积分商城域（已代码确认）: 『积分商城只记录状态/监听退款消息做积分回滚』(★能力主体边界，现金退款/退货物流越界不展开)"
+      - "cross-calls.md ## 8. ERP 6 类 MQ → jd-sep 与 fin-point-mall 并行监听 →『退款完成』(topic，jd-sep+fin-pm 并行监听→仅做积分回滚)"
+      - "code-context/fin-point-mall.md ## 外部集成 →### 与 ERP/物流系统的交互: 『退款』(ERP 退款监听，触发退积分流程；本系统从不发起现金退款)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 其他模块: 『退货退款』(back 包，老架构同样仅监听退款消息做积分回滚)"
+    frontends:
+      man:    { kind: none, note: "退款主体不在积分商城域，运营侧无退款页" }
+      shop:   { kind: none, note: "退款主体不在积分商城域，商家侧无退款页" }
+      client: { kind: none, note: "退款主体不在积分商城域(现金退款走京东支付平台)，C 端无本域退款页；用户侧退款入口在京东主站/客服" }
+    api:
+      - "backend(本域): ERP 退款 MQ → 积分回滚(jd-sep 冲正 / fin-pm cancel 补偿，复用原扣减凭据保幂等)"
+      - "external(越界): 现金退款=京东支付平台，退货物流=ERP/京东物流，积分商城不实现、不编造其内部逻辑"
+    risk:
+      - "../cross-module-rules.md ## 五、逆向退款/物流边界 →### XM-9 逆向退款不经过积分商城域（已代码确认）: 资金退款走京东支付平台、退货物流走 ERP，积分商城仅记录状态+积分回滚"
+      - "../thinking-factors.md →CN5 逆向辨别闸(退/回滚先过：退款≠取消≠冻结，现金退款越界)"
+      - "cross-calls.md ## 8. ERP 6 类 MQ → jd-sep 与 fin-point-mall 并行监听 →『退款完成』退款回滚回到原扣减同一后端(京豆→京豆账本/非京豆租户→各自会员积分系统)"
+    reuse: "★能力主体不在本域：现金退款走京东支付平台、退货物流走 ERP(XM-9/CN5)；积分商城本域只做『监听退款 MQ→积分回滚』(两侧并行)，不写完整退款/物流流程，不编造积分商城内的退款实现；退款回滚回到原扣减同一后端(京豆/非京豆各自系统)"
+
+  # ═══ 三、积分能力（agent 铺，★KB 最易错分类，22采样定位符0假锚）═══
+  # ── 积分扣减/回滚（全 KB 最复杂：6-arch 多后端，门面≠账本）──
+  score-deduct:
+    name: 积分扣减 / 回滚
+    category: 积分能力
+    shape: 消费写类
+    trigger: [request]
+    arch: [jd-sep, fin-point-mall, point-shop-sep, point-shop-sep-score, jifen-soa, jingbean-core]
+    backend:
+      - "capability-map.md ## 三、积分能力（本次重点修正） →行:积分扣减 / 回滚"
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →### Path A — 老链路（jd-sep 自处理）: 『路由到每个租户各自的积分后端』(京豆租户经门面落账本，非京豆租户落各自会员积分系统)"
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →### Path B — 新链路（jd-sep 按白名单转发 fin-pm）: 『不经 jd-sep、不经 sep-score』『回滚复用同 sn』(fin-pm 京豆-only 直连门面)"
+      - "cross-calls.md ## 7. 各系统 → 京豆余额能力（门面 jifen-soa + 账本 jingbean-core 分层） →『门面层』『账本层』(京豆计价租户扣减/回滚经门面落账本；门面=jifen-soa/账本=jingbean-core)"
+      - "cross-calls.md ## 4. jd-sep ↔ point-shop/sep-score（积分发放/风控，双向） →『反向回调』(sep-score 标准租户京兑规则层→回调 jd-sep 执行)"
+      - "cross-calls.md ## 5. → point-shop/sep 防腐层 adapter（积分操作统一契约） →『debit 乙方』(通兑/jd-sep 经防腐层 adapter 落具体积分后端)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 积分与账户模块: 『积分扣减/回滚』(score 包，多后端 supplier 选择)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### point（积分）: 『积分扣减与回滚』(经门面)"
+      - "code-context/jifen-soa.md ## 核心能力（对外 JSF 接口，全部业务化封装） →『京豆发放/扣减/余额（核心）』(门面：发放/扣减/回滚，自身不持余额)"
+      - "code-context/jingbean-core.md ## 核心事实（对积分商城最关键，必读） →『统一支付扣豆走 TCC 两阶段』(账本乐观锁扣减，京豆余额真正权威)"
+      - "code-context/point-shop-sep-score.md ## 核心事实：本系统不存积分余额 →『标准租户（京兑）发放/扣减反向调 [arch:jd-sep]』(只编排不持余额)"
+    frontends:
+      man:    { kind: none, note: "扣减/回滚是后端动作，无运营配置页" }
+      shop:   { kind: none, note: "商家侧不直接操作扣减；商家侧积分统计见 score-ledger" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/score-list.md ## 后端能力关联表（用户操作 × 后端能力 × functionId × 落点） →『积分账户查询』", note: "此页展示扣减/回滚后的余额与流水(结果面)；扣减触发面在兑换提交见 exchange-submit" }
+    api:
+      - "client: functionId=SEP_USER_SCORE_NAME_QUERY (余额=扣减/回滚结果)"
+      - "backend: 多后端 supplier 扣减/回滚 (jd-sep) / fin-pm 直连门面 / jifen-soa 门面 → jingbean-core 账本 TCC"
+    risk:
+      - "cross-calls.md ## 1. 兑换两链路（核心修正） →★多后端不可一概而论：京豆计价租户落京豆账本，非京豆租户(千喜/互动/万家)落各自会员积分系统"
+      - "cross-calls.md ## 7. 各系统 → 京豆余额能力（门面 jifen-soa + 账本 jingbean-core 分层） →★门面≠账本：jifen-soa/sep-score 都不持余额，余额真相在 jingbean-core 账本"
+    reuse: "消费写类(幂等/扣减顺序/不可逆冲正)；扣与回滚成对、回到同一后端；★勿臆造'用户→fin-pm→jd-pm 扣分'(disambiguation 已证错)，jd-sep web-soa 才是入口按双判断链分流"
+
+  # ── 积分渠道管理（双层并存：适配选择层≠SaaS发放规则层）──
+  score-channel:
+    name: 积分渠道管理
+    category: 积分能力
+    shape: 决策类
+    trigger: [config, request]
+    arch: [jd-sep, point-shop-sep-score]
+    backend:
+      - "capability-map.md ## 三、积分能力（本次重点修正） →行:积分渠道管理"
+      - "cross-calls.md ## 4. jd-sep ↔ point-shop/sep-score（积分发放/风控，双向） →『积分渠道是双层并存』(jd-sep 适配选择层+返利配置 vs sep-score SaaS 发放规则层，非迁移关系)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 积分与账户模块: 『积分来源渠道管理』(scoreChannel 包，se_score_channel.supplier=Spring bean id 适配选择层)"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →『积分渠道（SaaS 发放规则层）』(租户维度积分来源渠道规则)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/integral-channel.md ## 后端能力关联 →『积分通道查询』(通道=对接某积分后端的集成配置)", note: "运营侧维护积分通道 CRUD，对应 jd-sep 适配选择层，跨租户共享" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/channel-manage.md ## 后端能力关联（全链路） →『积分渠道列表/条件查询』(创建/启用禁用/编辑渠道)", note: "商家侧'积分计划/渠道管理'对外称'积分计划'=sep-score 发放规则层前端面" }
+      client: { kind: none, note: "C 端不配置渠道" }
+    api:
+      - "man: POST /scoreChannel/list、add、del、update (通道 CRUD)"
+      - "shop: POST scoreChannel/list、add、edit、operate；GET scoreChannel/detail (渠道/计划 CRUD)"
+      - "backend: jd-sep scoreChannel 适配选择层(supplier=bean id) + sep-score 自有渠道表(SaaS 发放规则)"
+    risk:
+      - "cross-calls.md ## 4. jd-sep ↔ point-shop/sep-score（积分发放/风控，双向） →★双层并存别混：jd-sep=扣分后端选择+返利配置，sep-score=SaaS 发放规则，引用须标清在哪层"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →★'积分渠道老系统独有'是旧文档错误结论，实为双层"
+    reuse: "决策类(渠道路由=调用场景×租户分群选 supplier)+CRUD 配置；双层并存非迁移，man 侧偏适配选择层、shop 侧偏 SaaS 发放规则层"
+
+  # ── 积分发放规则（编排在 sep-score，标准租户实际发放反向调 jd-sep）──
+  score-grant-rule:
+    name: 积分发放规则
+    category: 积分能力
+    shape: 消费写类
+    trigger: [request, event]
+    arch: [point-shop-sep-score, jd-sep]
+    backend:
+      - "capability-map.md ## 三、积分能力（本次重点修正） →行:积分发放规则"
+      - "cross-calls.md ## 4. jd-sep ↔ point-shop/sep-score（积分发放/风控，双向） →『反向回调』(sep-score 规则层编排后→回调 jd-sep 执行)"
+      - "code-context/point-shop-sep-score.md ## 发放链路（9 步） →『黑名单校验』『风控规则校验』(income 编排：黑名单→幂等→订单去重→积分计划→规则→风控→发放/冻结→兜底→清理)"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →『积分计划』(发放计划/批次配置)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 积分与账户模块: 『积分扣减/回滚』(score 包，标准租户实际发放执行方，被 sep-score 反向回调)"
+    frontends:
+      man:    { kind: none, note: "运营侧无发放规则配置页；man/score-private.md 为私有积分只读盘点" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/channel-manage.md ## 后端能力关联（全链路） →『积分渠道列表/条件查询』(积分计划=发放渠道，定义积分来源与发放规则)", note: "另一发放规则形态见 consume-give-score.md(购物返积分名单=消费返利)" }
+      client: { kind: none, note: "C 端不配置发放规则" }
+    api:
+      - "shop: POST scoreChannel/add、edit、operate；POST marketingReturnPoints/addWareList (购物返积分名单)"
+      - "backend: sep-score 发放编排(9 步)；标准租户反向回调 jd-sep 执行实际余额加减"
+    risk:
+      - "code-context/point-shop-sep-score.md ## 发放链路（9 步） →发放=消费写，幂等键 sn 防重复发放；冻结不是独立步骤(风控返回含 unfreezeTime 时走冻结分支)"
+      - "cross-calls.md ## 4. jd-sep ↔ point-shop/sep-score（积分发放/风控，双向） →标准租户实际发放在 jd-sep(互相依赖，非单向)"
+    reuse: "消费写类(幂等/防重/订单去重)；规则层(sep-score 编排)与执行层(jd-sep 实际加减)分离；与 score-deduct 互为 income/consume 两方向"
+
+  # ── 通兑（跨事业群积分清算，★通兑≠兑换，无积分商城前端页）──
+  score-clearing:
+    name: 通兑（跨事业群积分清算）
+    category: 积分能力
+    shape: 状态流转类
+    trigger: [request, job]
+    arch: [point-shop-sep]
+    external_entry: "兑鸥 duiou.com.cn（sep-export-web 对外 HTTP 兑换提交 → 转发通兑 SOA）"
+    backend:
+      - "capability-map.md ## 三、积分能力（本次重点修正） →行:通兑（跨事业群积分清算）"
+      - "cross-calls.md ## 6. 通兑平台链路（跨事业群积分清算 + 兑鸥接入） →『SepRiskRuleService』门控(NORMAL/WHITE 放行→SUSPECTED 延迟→RISK 拦截)"
+      - "cross-calls.md ## 5. → point-shop/sep 防腐层 adapter（积分操作统一契约） →『debit 乙方』(通兑清算经防腐层 adapter 落具体积分后端)"
+      - "code-context/point-shop-sep.md ## sep-score-market-soa — 通兑平台 →『积分池出资』『风控门控』(甲方集团↔乙方事业群按汇率换分，自有清算表，无 MQ)"
+      - "code-context/point-shop-sep.md ## sep-export-web — 兑鸥接入 →『对外 HTTP 兑换』(兑鸥入口转发通兑 SOA)"
+    frontends:
+      man:    { kind: none, note: "通兑运营配置在通兑自己后台/DUCC，无积分商城运营页" }
+      shop:   { kind: none, note: "通兑非商家侧能力" }
+      client: { kind: none, note: "通兑非积分商城 C 端；对外入口是兑鸥(见 external_entry)" }
+    api:
+      - "external: 兑鸥 web(sep-export-web) HTTP 兑换提交 → 通兑 SOA"
+      - "backend: 通兑清算(扣乙方→记甲方→失败回滚)；sep-score 风控门控"
+    risk:
+      - "code-context/point-shop-sep.md ## 关键陷阱 / UNVERIFIED →★幂等弱点：UUID 预查与写入非原子；核心编排两处 TODO 添加回滚 未补全"
+      - "code-context/point-shop-sep.md ## sep-score-market-soa — 通兑平台 →风控返回 null 也走 RISK 拦截分支(null=拦截非放行)；纯同步无 MQ"
+      - "cross-calls.md ## 6. 通兑平台链路（跨事业群积分清算 + 兑鸥接入） →★通兑(跨事业群积分清算)≠兑换(商品兑换)，勿混(disambiguation 通兑vs兑换)"
+    reuse: "状态流转类(清算订单生命周期+三段补偿回滚)；跨事业群清算≠商品兑换≠积分发放；经防腐层 adapter 落积分后端；风控在 sep-score 为上游依赖"
+
+  # ── 积分台账/流水（★三源别混：jd-sep 台账/sep-score 镜像非真相/jingbean-core 账本真相）──
+  score-ledger:
+    name: 积分台账 / 流水
+    category: 积分能力
+    shape: 展示聚合类
+    trigger: [request, event]
+    arch: [jd-sep, point-shop-sep-score, jingbean-core, jifen-soa]
+    backend:
+      - "capability-map.md ## 三、积分能力（本次重点修正） →行:积分台账 / 流水"
+      - "cross-calls.md ## 7. 各系统 → 京豆余额能力（门面 jifen-soa + 账本 jingbean-core 分层） →『账本层』(收支流水/明细，余额真相)『门面层』(门面查明细；账本=jingbean-core/门面=jifen-soa)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 积分与账户模块: 『积分台账』(standingbook 包，jd-sep 本地台账)"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →『积分流水镜像』(发放/消费/回滚流水本地镜像，非余额账本、是事件记录)"
+      - "code-context/jingbean-core.md ## 数据模型（自有库表，分库分表） →『TransactionDetail』(用户京豆收支流水/明细，权威账本)"
+      - "code-context/jifen-soa.md ## 核心能力（对外 JSF 接口，全部业务化封装） →『京豆发放/扣减/余额（核心）』(门面查流水)"
+    frontends:
+      man:    { kind: none, note: "运营侧无独立台账/流水页；man/score-private.md '查看积分记录'为占位按钮(未接功能)" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/integral-manage.md ## 后端能力关联（全链路） →『积分变动情况查询』(5 统计卡 累计可用/发放/消耗/过期/冻结 + 变动趋势)", note: "渠道维度发放统计另见 channel-analysis.md" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/score-list.md ## 后端能力关联表（用户操作 × 后端能力 × functionId × 落点） →『积分账户查询』(当前可用余额 + 可用明细/7天内过期)" }
+    api:
+      - "client: functionId=SEP_USER_SCORE_NAME_QUERY(余额)、SEP_USER_SCORE_DETAIL_QUERY(收支明细)、SEP_USER_EXPIRE_SCORE_DETAIL_QUERY(过期明细)"
+      - "shop: POST scoreChangeSta/scoreProductTotalSta(统计卡)、queryScoreChangeSituation(变动明细)、changePlanSta(渠道维度)"
+      - "backend: jd-sep standingbook 本地台账 + sep-score 流水镜像 + jingbean-core 权威流水 + jifen-soa 门面"
+    risk:
+      - "cross-calls.md ## 7. 各系统 → 京豆余额能力（门面 jifen-soa + 账本 jingbean-core 分层） →★三源别混：jd-sep 台账 / sep-score 流水镜像(非余额真相) / jingbean-core 账本(余额真相)，各记各的"
+      - "code-context/point-shop-sep-score.md ## 核心事实：本系统不存积分余额 →流水镜像≠账本，把 sep-score 当账本会误判数据权威源"
+    reuse: "展示聚合类(查询展示为主，写入是副作用)；流水镜像≠余额账本(sep-score 镜像非真相，真相在 jingbean-core)；余额真相在积分中台(disambiguation 谁存余额)"
+
+  # ═══ 二、商品 · 活动 · 库存（agent 铺，采样19定位符0假锚）═══
+  # ── 商品管理 ──
+  ware-manage:
+    name: 商品管理
+    category: 商品·活动·库存
+    shape: 决策类
+    trigger: [request, config]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:商品管理"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 商品与库存模块: 『商品上架/下架/编辑』(ware 包，业务别名:商品管理)"
+      - "cross-calls.md ## 3. fin-point-mall 获取 jd-sep 数据（商品/活动/库存只读） →『共享 DB 直读 + binlog MQ 同步 + 少量 JSF』(fin-pm 只读依赖，master 在 jd-sep)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### ware（商品）: 『商品基础信息管理』(fin-pm 只读侧)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/product-list.md ## 页面定位 →『只做查看 + 上架/下架』(man端不建品/不编辑/无批量，跨租户视角)" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/sep-good-manage.md ### 区块 2 — 工具栏（新建 + 批量） →『批量上传京东商品』(shop独有建品/批量上传/编辑，capability-map二类点名的商家主入口)" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/goods-list.md ### 区块 3 — 商品卡片列表（GoodListItem，上拉加载更多） →『剩余数量』(商品在C端货架的呈现，只读展示)" }
+    api:
+      - "shop: POST ware/list / ware/detail, PUT ware/modify/status (login4shop BFF→web-soa，已核实)"
+      - "man: POST /ware/list / /ware/detail / /ware/modify/status (web-man直连)"
+      - "client: functionId=SEP_ACTIVITY_WARE_LIST / SEP_ACTIVITY_WARE_DETAIL (已抓)"
+      - "backend: web-soa 商品 provider ⚠️[待补:JSF方法名]（codegraph 在 jd-sep 仓可核实）"
+    risk:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:商品管理 ★master在jd-sep，fin-pm经共享DB+binlog只读同步(非纯JSF)；改商品字段先判是否需同步fin-pm只读侧"
+      - "../requirement-type-spines.md →配置型专属 Step 2-3 清单(运营端鉴权AUTH/配置三层下放/值域/历史空值/校验时机)"
+    reuse: "商品管理=决策类(配置型CRUD)；man只查看+上下架、shop才建品/批量/编辑，三层下放差异勿混；fin-pm只读(共享DB+binlog)，C端货架只读展示"
+
+  # ── 活动管理 / 活动规则 ──
+  activity-manage:
+    name: 活动管理 / 活动规则
+    category: 商品·活动·库存
+    shape: 决策类
+    trigger: [request, config]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:活动管理 / 活动规则"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 商品与库存模块: 『活动创建/配置/状态』(activity/activityRule 包)"
+      - "cross-calls.md ## 3. fin-point-mall 获取 jd-sep 数据（商品/活动/库存只读） →『共享 DB 直读 + binlog MQ 同步 + 少量 JSF』(fin-pm 只读依赖)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### activity（活动）: 『活动配置查询、活动状态管理』(fin-pm 只读侧)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/activity-list.md ## 兑换活动列表页信息架构 →『终止』(运营跨租户查看+终止进行中活动)" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/_menu-and-pages.md ## 活动管理 →『活动展示时间』『活动可兑时间』(shop有新建/查看活动商品；展示时间≠可兑时间双时间窗)" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/goods-list.md ## 页面定位 →『积分兑换商品列表页』(进入必带 businessGroup/activityId，活动的C端货架呈现)" }
+    api:
+      - "man: POST /activity/list, GET /activity/detail, POST /activity/stop (web-man直连)"
+      - "shop: 活动列表/新建/查看活动商品 ⚠️[待补:shop活动路由 path]"
+      - "client: functionId=SEP_ACTIVITY_WARE_LIST / SEP_ACTIVITY_WARE_DETAIL (带 activityId)"
+      - "backend: web-soa 活动 provider + fin-pm activity 只读 ⚠️[待补:JSF方法名]"
+    risk:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:活动管理 / 活动规则 ★活动含审批态+终止(状态流转)：终止/审批走状态全枚举+错误码白名单，非纯配置"
+      - "frontend-context/man-fe/activity-list.md ## 兑换活动列表页信息架构 →『展示时间』『可兑时间』是两个不同时间窗(四象限语义)，回扫 T 系列因子"
+      - "../requirement-type-spines.md →活动建档A级并集(配置型 ∪ 审批状态机 ∪ STK活动库存分配归还 ∪ AUTH)"
+    reuse: "活动管理=配置型(决策类)为主+审批状态机+STK活动库存(开始分配/结束归还非清零)多类型叠加，A级取并集；man可跨租户终止、shop建活动商品；展示时间≠可兑时间双窗"
+
+  # ── 商品分类 ──
+  category-manage:
+    name: 商品分类
+    category: 商品·活动·库存
+    shape: 决策类
+    trigger: [request, config]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:商品分类"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 商品与库存模块: 『分类树管理』(category 包，业务别名:商品分类)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/category-list.md ## 类目列表页信息架构 →『新增类目』(运营跨租户建类目;类目是商品分组的上层维度)", note: "编辑功能前端已注释禁用，/category/update 接口保留待启用" }
+      shop:   { kind: none, note: "shop 不建类目，仅建品时用商品分组下拉；商品分组≠类目(类目是分组上层维度)" }
+      client: { kind: none, note: "C端商品列表排序栏为综合/积分/价格/销量/可兑，无类目筛选入口 ⚠️[待补:C端是否有分类筛选]" }
+    api:
+      - "man: POST /category/list / /category/add / /category/update(UI禁用保留) (web-man直连)"
+      - "shop: getCategoryInfo (商品分组下拉，shop只消费不建类目)"
+      - "backend: web-soa 分类缓存(读) + web-man 类目CRUD(写) ⚠️[待补:JSF方法名]"
+    risk:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:商品分类 ★fin-pm 只读(共享缓存)；分类缓存(web-soa)与类目CRUD(web-man)是读写两侧，改类目需判缓存刷新"
+    reuse: "商品分类=决策类(配置型类目CRUD)；类目(man建,category)≠商品分组(shop建品挂靠,group)，类目是分组上层维度勿混；web-soa分类缓存为读侧、web-man为CRUD写侧；shop/C端不建类目"
+
+  # ── 库存管理（arch:both，已给 cross-calls 链路）──
+  stock-manage:
+    name: 库存管理
+    category: 商品·活动·库存
+    shape: 消费写类
+    trigger: [request, job, event]
+    arch: [jd-sep, fin-point-mall]
+    backend:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:库存管理"
+      - "cross-calls.md ## 3. fin-point-mall 获取 jd-sep 数据（商品/活动/库存只读） →『共享 DB 直读 + binlog MQ 同步 + 少量 JSF』(库存 master 在 jd-sep，fin-pm 只读同步)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 商铺端 API（jd-sep-web-shop / jd-sep-shop-api）: 『归还活动商品盈余库存』(活动商品盈余库存归还在 web-shop，release 2026-06)"
+      - "code-context/jd-sep.md ## 与 fin-point-mall 的交互点 →### release 2026-06 其他业务变动（jd-sep）: 『商品库存全量回写』(updateAllStock 覆盖四字段，支撑库存归还落库)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### stock（库存）: 『库存预占、扣减、回滚』(分片库存默认16片)"
+      - "code-context/fin-point-mall.md ## 关键流程 →### 库存同步流程: 『定期从 jd-sep 同步商品库存数据』(SyncStockJob 定时任务)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/product-list.md ### 区块 2 — 商品表格（11 列 + 操作列） →『活动预占库存』(库存/预占/已兑随商品列表只读展示)", note: "库存写操作(归还/补库存)无独立 man 前端档案，主体在后端" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/sep-good-manage.md ### 区块 3 — 商品表格（9 列 + 操作列） →『预占库存』(库存随商品列表展示)", note: "活动商品盈余库存归还是 web-shop 后端能力(release 2026-06)；shop 活动商品页档案 ⚠️[待建]" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/goods-list.md ### 区块 3 — 商品卡片列表（GoodListItem，上拉加载更多） →『剩余数量』(C端展示剩余可兑量)" }
+    api:
+      - "shop: POST /api/activity/ware/inventory/returnSurplus (归还活动商品盈余库存，release 2026-06，仅下架态+CUSTOM/COUPON/SKU+无分片)"
+      - "backend: jd-sep web-soa 库存 master (DB乐观CAS + legacy/Lua双缓存) + fin-pm stock 分片缓存(默认16片)+异步对账落库 ⚠️[待补:JSF方法名]"
+      - "client: 无独立库存接口，剩余数量随 SEP_ACTIVITY_WARE_LIST/DETAIL 返回"
+    risk:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:库存管理 ★库存双真相源:jd-sep DB乐观CAS为master真相 vs fin-pm分片缓存实时真相+DB最终一致，写库存必须明确落哪(呼应 disambiguation 库存双真相源)"
+      - "../requirement-analysis-spines.md →F-库存超卖(STK域专属，破坏半径★★★★★)"
+      - "../thinking-factors.md →STK4活动结束库存归还(勿清零)/STK5缓存与主库一致性/STK1预占vs实扣时机"
+      - "../cross-module-rules.md →XM-1库存占用时序 / XM-3库存占用与积分扣减顺序(先占库存后扣积分)"
+    reuse: "库存=消费写类(STK族:预占/实扣/缓存一致/为负兜底)；双真相源(jd-sep master DB CAS + fin-pm分片缓存)写前先判落哪；活动库存从基础库存分配(STK4)结束归还非清零；盈余归还仅下架态+CUSTOM/COUPON/SKU；fin-pm经共享DB+binlog只读同步"
+
+  # ── 定时追加库存任务（shop 配置未来时刻自动追加活动库存，trigger:config+job）──
+  stock-append-task:
+    name: 定时追加库存任务
+    category: 商品·活动·库存
+    shape: 消费写类               # 写"库存追加任务"记录，到点由 job 执行追加；配置态+定时驱动
+    trigger: [request, config, job]  # request=shop 配置任务；config=任务是预设态；job=到点自动追加库存
+    arch: [jd-sep]                # 商铺端 API 在 jd-sep web-shop（同活动商品盈余归还所在层）
+    backend:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:库存管理 (定时追加是库存管理下的商铺端配置能力，master 同库存在 jd-sep web-soa)"
+      - "code-context/jd-sep.md ### release 2026-07~10 增量（2ac90a1d→4841d4baa1，2026-11-03 同步） →#### 定时追加库存任务批量化（feature_20260920_batchstock，PRD-2026-005 落地）: 批量版 4 接口+worker 回扫/校验/actual_stock 回写完整规则（批量能力 2026-10 已上线 release）"
+    frontends:
+      man:    { kind: none, note: "运营端无此配置入口；定时追加库存任务是商家(shop)对自己活动商品的操作" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/_menu-and-pages.md ## 活动商品管理 →『设置库存任务』(活动库存列齿轮按钮→设置库存任务弹窗，含新增/删除任务)。⚠️齿轮=**单条版现状入口**(语义=对该行这一个活动商品操作)；批量能力后端已上线（batchAddJob/batchCancel/pageList/queryWareForBatch），前端批量入口形态以实际改版为准——见 entry_form_note" }
+      client: { kind: none, note: "C 端不可见；到点追加后仅体现为活动库存增加，无独立 C 端入口" }
+    api:
+      - "shop 单条版: POST /activity/ware/inventory/job/list (任务列表) / /addJob (新增追加任务，含追加时间+数量) / /deleteJob (删除未执行任务) [from:代码 fed.shop-brand api/index.js]"
+      - "shop 批量版(2026-10 release 新增): POST /inventory/job/batchAddJob (批量创建:多商品×日期范围≤30天×每日≤2时刻×追加量≤99999999，幂等键uuId) / /inventory/job/batchCancel (批量撤销:仅撤待执行任务,软删,撤0条不报错) / /inventory/job/pageList (执行结果查询页:全状态+yn=1过滤,⚠️按skuid搜索当前不生效) / /inventory/job/queryWareForBatch (批量选品:≤100个活动商品id,返回可追加数量+skipped清单,无分页) [from:代码 jd-sep-web-shop ActivityWareController.java:277-329]"
+      - "backend: JSF SepShopActivityWareService.batchAddInventoryJob / queryWareForBatchInventoryJob / batchCancelInventoryJob / pageInventoryJobList（L284-300）；到点执行落库走库存 master(同 stock-manage)，worker 支持回扫窗口配置 inventoryJobScanBacktrackMinutes(0-60分钟)"
+    trigger_detail:
+      - "config: 商家在活动商品管理页为某活动商品预设『指定时间 + 追加数量』的追加任务(可多条)"
+      - "job: 到设定时刻由定时任务自动把预设数量追加进活动库存(STK 域，追加非清零)"
+    frontend_interaction:         # ★ 真实完整交互链(治§3A只画填表+看列表)
+      - "进入: 活动管理→查看活动商品→活动商品管理页→活动库存列齿轮按钮"
+      - "列表: 设置库存任务弹窗(补充时间/补充数量/删除操作 + 分页 + 空态)"
+      - "填写: 新增任务→新增追加库存任务子弹窗(追加时间/设置时间/限购数量1~99999999件)"
+      - "结果反馈: 确定成功轻提示『追加库存任务成功』+刷新列表；校验失败(必填)拦在弹窗内"
+      - "二次操作: 任务行『删除』撤销未执行任务+刷新"
+    risk:
+      - "capability-map.md ## 二、商品 · 活动 · 库存 →行:库存管理 ★到点追加走库存 master(jd-sep DB CAS)，须判 fin-pm 分片缓存同步；追加是活动库存增量非基础库存"
+      - "../requirement-analysis-spines.md →F-库存超卖(STK域，定时追加若与实时扣减并发须防超卖)"
+      - "../thinking-factors.md →STK4活动库存(追加是增量分配非清零)/STK5缓存与主库一致性；T6定时触发(到点执行的失败重试/幂等)"
+      - "frontend-context/shop-brand/_menu-and-pages.md ## 活动商品管理 →★PRD §3A 须覆盖完整操作链(进入→填写→提交结果反馈→异常态→二次操作→空态)，历史 PRD-2026-007* 只画填表+看列表=交互太薄的机制病样本"
+    reuse: "定时追加库存任务=消费写类(写任务记录)+config预设+job到点执行；入口在 shop 活动商品管理页(/activityShopManage)活动库存列齿轮，非 man；批量能力后端已上线(2026-10)：批量入口为页面级新接口(batchAddJob 等 4 接口)而非单商品齿轮弹窗内扩展，对齐 entry_form_note 预判；到点追加走库存 master(同 stock-manage 双真相源)；交互链完整含新增/删除/空态/结果反馈，勿只画填表+列表；父子店共享父库存(stockType=2)商品禁止创建定时追加任务"
+    entry_form_note: "★入口形态判断(治 PRD-2026-010/011 实证病灶：把批量硬塞进单商品齿轮弹窗)：现状齿轮按钮是**单条版入口**——它在活动商品列表某一行的『活动库存』列内，语义=对**这一行这一个活动商品**设任务。当需求升级为**批量**(一次跨多个活动商品 × 多天 × 多时刻)时，操作范围已越过'单个商品'，继续挂在单商品行内齿轮里逻辑不通(用户从'某一个商品'的入口进不去'跨多商品'的事)。批量入口应升为**页面级独立入口**：活动商品管理页上的独立按钮/页签(如『新建追加计划』『计划管理』『查看追加记录』)，与齿轮并存(齿轮留作单条现状)。这是产品自决(UX 形态自己拍)，但『单条→批量要不要换入口形态』这一判断必须显式过一遍、结论写进 §3A，不默认沿用齿轮。对齐 requirement-analysis-spines.md F-入口形态错配。**2026-10 后端已落地批量 4 接口（batchAddJob/batchCancel/pageList/queryWareForBatch），验证了页面级入口预判；前端改版情况以下次前端档案刷新为准。**"
+
+  # ═══ 七、平台 · 数据 · 通用（agent 铺增强版，前端锚到区块级+后端三套完整链路）═══
+  # ── 数据统计 / 看板（真相在外部 sep-dc-api）──
+  data-board:
+    name: 数据统计 / 看板
+    category: 平台·数据·通用
+    shape: 展示聚合类
+    trigger: [job, request]
+    arch: [jd-sep, sep-dc-api]
+    backend:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:数据统计 / 看板"
+      - "cross-calls.md ## 9. 外部入口 → jd-sep 7 部署单元 →『web-worker』(定时统计写入)"
+      - "cross-calls.md ## 10. 共享/外部依赖 →『sep-dc-api（数据中心/统计）』(worker 写、shop/man 读，外部 artifact)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 其他模块: 『数据看板』(dashboard 包)/『统计』(stat 包，数据统计)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/data-center.md ## 7 个数据 Tab（页签） →『概况数据』(7 tab，全局选择商家做跨租户切换)" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/channel-analysis.md ## 区块化信息架构 →『统计表格』(渠道分析，积分发放按渠道维度)" }
+      client: { kind: none, note: "C 端用户不可见运营看板；C 端仅可用积分等个人数据，属积分台账能力" }
+    api:
+      - "man: POST /stat/coreQuota、/ranking/*、/statExchange/* (已核实, web-man 统计服务)"
+      - "shop: POST scoreChangeSta/changePlanSta (已核实, 渠道分析)"
+      - "backend: 统计数据真正落 sep-dc-api（外部）；jd-sep web-worker 写、web-shop/web-man 读 ⚠️[待补] provider 方法名"
+    risk:
+      - "cross-calls.md ## 10. 共享/外部依赖 →★统计真相在外部 sep-dc-api，其内部实现 ⚠️[待补/未代码验证]（未克隆），jd-sep 只是写入/读取入口"
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:数据统计 / 看板 ★修正旧文档『全部在老系统』——统计落外部 DC，非 jd-sep 本地"
+    reuse: "看板=展示聚合类（字段来源/排序/空态/降级）；统计写-读分离：worker 写 sep-dc-api、shop/man 读；数据源是外部 DC 非 jd-sep 本地库，PRD 涉及新增统计维度须确认 DC 侧能否供数"
+
+  # ── SaaS / 多租户（三套机制分属不同层）──
+  saas-multitenant:
+    name: SaaS / 多租户
+    category: 平台·数据·通用
+    shape: 决策类
+    trigger: [config, request]
+    arch: [jd-sep, point-shop-sep, point-shop-sep-score]
+    backend:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:SaaS / 多租户"
+      - "cross-calls.md ## 9. 外部入口 → jd-sep 7 部署单元 →『PaaS』(170 扩展点→约 9 垂直租户包/13 类租户身份，仅 soa/worker/man 加载)"
+      - "code-context/jd-sep.md ## PaaS 扩展机制 →『扩展点』(paas-core/ext/horz/vert 代码级扩展点)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 平台与配置模块: 『SaaS』(saas 包)/『多租户配置』(tenantConfig 包)"
+      - "code-context/point-shop-sep.md ## 多租户机制 →『DUCC』(DUCC 配置 + alias 路由，通兑非代码级 PaaS)"
+      - "code-context/point-shop-sep-score.md ## 工程结构（11 模块 monorepo，含 PaaS 层） →『泛 PaaS SPI』(sep-score 标准版 horz/伊藤 vert)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/tenant-list.md ## 区块化信息架构 →『子租户展开行』(租户层，父子租户+启停)", note: "另见 business-list.md 业务组(租户上层分组)+ business-identity.md 四要素(业务身份映射)" }
+      shop:   { kind: none, note: "商家侧只看自己单店，无跨租户配置页；租户/业务组配置是运营(man)职责" }
+      client: { kind: none, note: "多租户对 C 端透明，无用户可见页面(租户身份经四要素在入站流量识别)" }
+    api:
+      - "man: POST /operation/tenant/list、/businessGroup/list、/businessIdentity/list (已核实, web-man 租户/业务组/业务身份管理)"
+      - "backend: PaaS 扩展点在 web-soa/worker/man 加载(Matrix SDK)；通兑 DUCC+alias；sep-score 泛 PaaS SPI(三层各自实现)"
+    risk:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:SaaS / 多租户 ★三套多租户机制分属不同层不可合并：jd-sep 代码级扩展点 vs 通兑 DUCC+别名 vs sep-score 泛 PaaS SPI；fin-point-mall ❌ 无 PaaS 层"
+      - "cross-calls.md ## 9. 外部入口 → jd-sep 7 部署单元 →PaaS 仅 soa/worker/man 加载(shop/client BFF 不加载)，改扩展点须确认部署单元覆盖"
+    reuse: "配置型需求归决策类，走配置型专属 Step2-3(运营端鉴权 AUTH+配置三层下放 P8)；★三套多租户是不同层次不是同一套，PRD 标清落 jd-sep 扩展点/通兑 DUCC/sep-score SPI 哪层；业务身份四要素是入站识别"
+
+  # ── ES 搜索（各系统各自维护索引经 MQ 同步）──
+  es-search:
+    name: ES 搜索
+    category: 平台·数据·通用
+    shape: 展示聚合类
+    trigger: [event, request]
+    arch: [jd-sep, fin-point-mall, point-shop-sep-score]
+    backend:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:ES 搜索"
+      - "cross-calls.md ## 10. 共享/外部依赖 →『Elasticsearch』(各系统各自维护索引，经 binlog MQ 同步)"
+      - "cross-calls.md ## 3. fin-point-mall 获取 jd-sep 数据（商品/活动/库存只读） →『sep_es_sync』(fin-pm 消费 jd-sep binlog 维护自有兑换/商品 ES 索引)"
+      - "code-context/jd-sep.md ## 工程结构（20+ 子模块） →### 核心业务层: 『Elasticsearch 服务』(jd-sep-es 老架构 ES)"
+      - "code-context/fin-point-mall.md ## 领域模块划分 →### exchange（兑换订单 — 核心模块）: 『ES搜索查询』(兑换单 ES 读模型)"
+      - "code-context/point-shop-sep-score.md ## 自有能力（不下沉给 jd-sep 的部分） →『积分流水镜像』(本地镜像 + ES 检索)"
+    frontends:
+      man:    { kind: none, note: "ES 是基础设施层，无独立搜索配置页；各列表页检索经各自 ES 索引，属对应能力(商品管理/兑换查询/积分流水)" }
+      shop:   { kind: none, note: "同上，ES 为 infra，无独立页面" }
+      client: { kind: none, note: "C 端商品列表筛选/排序底层可能走 ES，但属兑换查询能力(exchange-query)，ES 本身无 C 端页" }
+    api:
+      - "backend: jd-sep-es(老架构 ES)/ fin-pm 兑换单 ES 读模型 / sep-score 流水镜像 ES(se_score_change)——三套独立索引"
+      - "backend: 索引同步经 binlog MQ(sep_es_sync 等)，无对外统一搜索接口，检索附着在各业务查询接口内"
+    risk:
+      - "cross-calls.md ## 10. 共享/外部依赖 →★三系统各自维护 ES 索引(jd-sep-es/fin-pm 兑换 ES/sep-score 流水镜像 ES)，经 MQ 最终一致同步，非单一索引；跨系统搜索勿假设一个 ES"
+      - "cross-calls.md ## 3. fin-point-mall 获取 jd-sep 数据（商品/活动/库存只读） →fin-pm ES 索引由 binlog MQ 异步同步，与 jd-sep 主库有同步时延(最终一致)"
+    reuse: "ES=基础设施能力，无独立前端页；检索面附着在商品管理/兑换查询/积分流水各能力列表页；★各系统各建各的索引经 binlog MQ 同步，PRD 涉及搜索须标清查哪套索引及同步时延"
+
+  # ── 商户管理 / 商户账户 / 供应商管理（合并能力）──
+  merchant-manage:
+    name: 商户管理 / 商户账户 / 供应商管理
+    category: 平台·数据·通用
+    shape: 决策类
+    trigger: [request]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:商户管理 / 商户账户 / 供应商管理"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 商铺与运营模块: 『商户入驻/信息管理』(business 包)/『供应商管理』(vender 包)/『供应商准入控制』(venderSupplierWhite 包)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/whitelist.md ## 信息架构 →『白名单表格』(一品多商供应商准入，对应供应商管理子能力)", note: "商户信息/商户账户运营侧无独立档案(散在 business/businessAccount 后端)，⚠️[待建]" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/merchant-manage.md ## 信息架构 →『商户主账号』(查看/更换主账号 + 商户基本信息 + 商城配置)", note: "另见 account-manage.md 主/子账号管理" }
+      client: { kind: none, note: "C 端用户不涉及商户/供应商管理" }
+    api:
+      - "man: GET /venderSupplierWhite/list + POST add|del (已核实, web-man 供应商白名单)"
+      - "shop: GET /business/info、POST /business/changeMainAccount、/account/accountList (已核实, shop BFF→web-soa)"
+      - "backend: web-man 配置 / web-soa 读(business/vender 模块)⚠️[待补] JSF provider 方法名"
+    risk:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:商户管理 / 商户账户 / 供应商管理 全部在 jd-sep（fin-pm ❌）"
+      - "frontend-context/shop-brand/merchant-manage.md ## 信息架构 →更换主账号仅当前登录用户是主账号时可点(否则置灰)；主账号受保护(不可停用/删除)"
+    reuse: "合并能力=商户信息+商户账户+供应商准入三子域，均 jd-sep；配置型走决策类专属 Step2-3(运营端鉴权 AUTH+身份双主体 自营vs供应商)；★商户账户是'商户积分账户管理'配置，非 jingbean-core 京豆余额账本，勿混"
+
+  # ── 用户管理 / 用户中心 / 权限管理 / 人群圈选（合并能力）──
+  user-permission:
+    name: 用户管理 / 用户中心 / 权限管理 / 人群圈选
+    category: 平台·数据·通用
+    shape: 决策类
+    trigger: [request]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:用户管理 / 用户中心 / 权限管理 / 人群圈选"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 用户与权限模块: 『用户管理』(user 包)/『会员中心』(userCenter 包)/『后台权限控制』(permission 包)/『人群圈选/白名单』(exchangUserScope 包)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/permission-list.md ## 区块化信息架构 →『权限表格』(跨租户给用户 Pin 授予角色权限)", note: "另见 account-list.md 跨租户账号查询" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/user-record.md ## 页面定位 →『人工干预积分』(按用户查积分持有+流水+手动/批量发放扣除，商家侧用户级审计)" }
+      client: { kind: none, note: "C 端用户中心(会员中心 userCenter)面向用户但无档案 ⚠️[待建]；人群圈选(exchangUserScope)是运营配置无 C 端页" }
+    api:
+      - "man: POST /permission/list|add|delete、/operation/account/outsideBusList (已核实, web-man 权限/账号管理)"
+      - "shop: 用户记录查询+人工发放/扣除积分 (user-record 页, shop BFF→web-soa)"
+      - "backend: user/userCenter/permission/exchangUserScope 模块，跨 web-man/web-soa/web-client"
+    risk:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:用户管理 / 用户中心 / 权限管理 / 人群圈选 全部 jd-sep（fin-pm ❌），跨 web-man/web-soa/web-client 三部署单元"
+      - "../thinking-factors.md →AUTH 鉴权因子；★区分 后台权限(permission,运营授权) vs 兑换人群圈选(exchangUserScope,兑换准入) 两个不同子域，勿混"
+    reuse: "合并能力=后台权限(permission)+用户/用户中心(user/userCenter)+人群圈选(exchangUserScope)四子域，均 jd-sep；权限=man 跨租户角色授予(决策类分群 G)；人群圈选服务兑换资格判定(F1 屏蔽)；C 端用户中心/人群圈选页 ⚠️[待建]"
+
+  # ── 配置管理 / 文件上传 / 内容管理（合并能力）──
+  config-content:
+    name: 配置管理 / 文件上传 / 内容管理
+    category: 平台·数据·通用
+    shape: 决策类
+    trigger: [config, request]
+    arch: [jd-sep]
+    backend:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:配置管理 / 文件上传 / 内容管理"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 平台与配置模块: 『系统配置管理』(config 包)/『配置分发』(configProvider 包)/『多租户配置』(tenantConfig 包)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 平台与配置模块: 『文件上传』(fileupload 包，文件/图片上传)"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 其他模块: 『内容管理』(article 包，文章)"
+    frontends:
+      man:    { kind: page, ref: "frontend-context/man-fe/system-config.md ## 信息架构 →『配置表格』(按业务类型/租户维护系统级配置项，跨租户视角)" }
+      shop:   { kind: page, ref: "frontend-context/shop-brand/merchant-manage.md ## 信息架构 →商城通用配置/兑换流水配置(商家侧商城级配置)", note: "属配置管理子能力" }
+      client: { kind: page, ref: "frontend-context/jdreact-client/rule-info.md ## 移动端信息架构（375 宽） →活动规则富文本(内容管理 article 在 C 端漏出)" }
+    api:
+      - "man: POST /config/system/list|add|update (已核实, web-man 系统配置服务)"
+      - "shop: POST /business/updateBusinessConfig (已核实, 商城通用配置)"
+      - "client: SEP_SCORE_RULE (活动规则富文本, web-client BFF→web-soa)"
+      - "backend: config/configProvider/tenantConfig(配置)+ fileupload(文件上传)+ article(内容)三子模块 ⚠️[待补] provider 方法名"
+    risk:
+      - "capability-map.md ## 七、平台 · 数据 · 通用 →行:配置管理 / 文件上传 / 内容管理 全部 jd-sep（fin-pm ❌）"
+      - "code-context/jd-sep.md ## 业务模块划分（基于 service 层 60+ 包） →### 平台与配置模块 tenantConfig 与 SaaS/多租户(saas-multitenant)交叉：配置分租户下发，改配置须确认租户维度隔离"
+    reuse: "合并能力=系统配置(config/tenantConfig)+文件上传(fileupload)+内容管理(article)三子域，均 jd-sep；配置型走决策类专属 Step2-3(配置三层下放 P8：man 配→shop 漏出→C 端分支)；★区分『系统级配置项』vs『租户 PaaS 扩展点』(saas-multitenant)"
+
+# ── 多入口反查索引（33 节点全量，跨类冲突键已去重合并 caps）──
+indexes:
+  by_page:                        # 页面→能力（整端入口标(整端)；无前端能力不在此）
+    # 兑换核心
+    "shop/订单管理": [exchange-submit, exchange-query]
+    "client/商品详情": [exchange-submit, exchange-limit, coupon, rights-goods]
+    "man/兑换活动": [exchange-submit, activity-manage]
+    "client/订单列表": [exchange-query]
+    "client/订单详情": [exchange-query, exchange-cancel, payment, logistics-fulfillment, rights-goods]
+    "shop/限购管理": [exchange-limit]       # ⚠️[待建] 档案
+    "man/订单日志查询": [exchange-log]
+    # 商品活动库存
+    "man/商品列表": [ware-manage, stock-manage]
+    "shop/商品管理": [ware-manage, stock-manage, merchant-manage, config-content]
+    "client/商品列表": [ware-manage, activity-manage, stock-manage]
+    "shop/活动管理": [activity-manage, stock-append-task]
+    "man/类目列表": [category-manage]
+    # 积分
+    "man/积分渠道列表": [score-channel]
+    "man/私有积分": [score-channel, score-grant-rule, score-ledger]
+    "shop/积分管理": [score-ledger, score-grant-rule]
+    "shop/积分计划": [score-channel, score-grant-rule]
+    "shop/渠道分析": [score-ledger, data-board]
+    "shop/购物返积分": [score-grant-rule]
+    "client/积分明细": [score-ledger, score-deduct]
+    # 履约
+    "man/优惠券类型": [coupon]
+    "client/结算页": [payment]
+    "client/物流详情": [logistics-fulfillment]
+    "shop/发货模板": [logistics-fulfillment]
+    # 风控
+    "shop/积分风控黑名单": [blacklist, risk-control]
+    "shop/购物返积分黑名单": [blacklist]
+    # 后台入口
+    "man/运营后台(整端)":   [ops-admin]
+    "shop/商家后台(整端)":  [shop-admin]
+    "client/C端入口(整端)": [client-entry]
+    # 平台通用
+    "man/数据中心": [data-board]
+    "man/租户列表": [saas-multitenant]
+    "man/业务组列表": [saas-multitenant, merchant-manage]
+    "man/权限列表": [user-permission]
+    "shop/用户记录": [user-permission]
+    "man/一品多商白名单": [merchant-manage]
+    "shop/商家管理": [merchant-manage, config-content]
+    "man/系统配置": [config-content]
+    "client/活动规则": [config-content]
+
+  by_intent:                      # 意图→能力（兼容 做/看/查/配置；越界/易混词带 note 边界说明）
+    # 兑换核心
+    "兑换": [exchange-submit]
+    "下单": [exchange-submit]
+    "查询": [exchange-query]
+    "兑换记录": [exchange-query]
+    "限购": [exchange-limit]
+    "限制": [exchange-limit]
+    "日志": [exchange-log]
+    "操作日志": [exchange-log]
+    "审计": [exchange-log]
+    # 商品活动库存
+    "商品": [ware-manage]
+    "商品管理": [ware-manage]
+    "上下架": [ware-manage]
+    "建品": [ware-manage]
+    "活动": [activity-manage]
+    "活动管理": [activity-manage]
+    "活动规则": [activity-manage]
+    "终止活动": [activity-manage]
+    "分类": [category-manage]
+    "类目": [category-manage]
+    "库存": [stock-manage]
+    "库存管理": [stock-manage]
+    "补库存": [stock-manage, stock-append-task]
+    "追加库存": [stock-append-task]
+    "定时追加": [stock-append-task]
+    "设置库存任务": [stock-append-task]
+    "库存任务": [stock-append-task]
+    "自动补库存": [stock-append-task]
+    "库存归还": [stock-manage]
+    "超卖":
+      note: "⚠️库存双真相源:jd-sep DB乐观CAS master vs fin-pm分片缓存;防超卖=STK扣减校验前置+缓存一致性(cross-calls ## 3)"
+      caps: [stock-manage]
+    # 积分
+    "积分扣减": [score-deduct]
+    "扣积分": [score-deduct]
+    "积分渠道": [score-channel]
+    "积分计划": [score-channel, score-grant-rule]
+    "积分发放": [score-grant-rule]
+    "发放规则": [score-grant-rule]
+    "购物返积分": [score-grant-rule]
+    "消费返利": [score-grant-rule]
+    "清算": [score-clearing]
+    "积分台账": [score-ledger]
+    "积分流水": [score-ledger]
+    "积分明细": [score-ledger]
+    # 履约
+    "优惠券": [coupon]
+    "券": [coupon]
+    "权益": [rights-goods]
+    "权益商品": [rights-goods]
+    "支付": [payment]
+    "混合支付": [payment]
+    "物流": [logistics-fulfillment]
+    "物流履约": [logistics-fulfillment]
+    "发货": [logistics-fulfillment]
+    "履约": [logistics-fulfillment]
+    # 风控
+    "风控": [risk-control]
+    "风险控制": [risk-control]
+    "风控门控": [risk-control]
+    "黑名单": [blacklist]
+    "拉黑": [blacklist]
+    "解冻": [freeze-orchestration]
+    # 后台入口
+    "运营后台": [ops-admin]
+    "管理后台": [ops-admin]
+    "商家后台": [shop-admin]
+    "商铺后台": [shop-admin]
+    "商家端": [shop-admin]
+    "C端": [client-entry]
+    "用户端": [client-entry]
+    "京东APP": [client-entry]
+    "对外接入": [duiou-access]
+    "防腐层": [anticorruption-adapter]
+    "积分操作契约": [anticorruption-adapter]
+    "统一契约": [anticorruption-adapter]
+    # 平台通用
+    "统计": [data-board]
+    "看板": [data-board]
+    "报表": [data-board]
+    "数据分析": [data-board]
+    "多租户": [saas-multitenant]
+    "租户": [saas-multitenant]
+    "业务组": [saas-multitenant]
+    "SaaS": [saas-multitenant]
+    "PaaS": [saas-multitenant]
+    "扩展点": [saas-multitenant]
+    "搜索": [es-search]
+    "检索": [es-search]
+    "商户": [merchant-manage]
+    "供应商": [merchant-manage]
+    "商户账户": [merchant-manage]
+    "权限": [user-permission]
+    "角色": [user-permission]
+    "文件上传": [config-content]
+    "内容管理": [config-content]
+    # ── 跨类冲突键：去重合并 caps + note 边界 ──
+    "退款":
+      note: "⚠️能力主体不在积分商城域：现金退款走京东支付平台、退货物流走ERP(XM-9/CN5)。refund 节点仅记录本域『监听退款MQ→积分回滚』"
+      caps: [refund]
+    "退货":
+      note: "⚠️退货物流走ERP不在本域(XM-9)，本域仅积分回滚"
+      caps: [refund]
+    "取消":
+      note: "⚠️两个不同Saga：主动取消(cancel saga完整回滚) vs 提交失败补偿(submit saga跳过补偿)，勿混"
+      caps: [exchange-cancel]
+    "回滚":
+      note: "⚠️多处回滚：cancel saga回滚(积分/限购/库存) / 限购次数回滚 / 积分扣减回滚(回原后端)；退款回滚不在本域(XM-9)"
+      caps: [exchange-cancel, exchange-limit, score-deduct]
+    "冻结":
+      note: "⚠️两义：①积分发放风控命中的冻结编排(可逆挂起,sep-score)=freeze-orchestration ②兑换逆向三态的冻结(取消/补偿语境,disambiguation.逆向三态)，不同域勿混"
+      caps: [freeze-orchestration]
+    "白名单":
+      note: "⚠️散见多处非单一能力：风控白名单放行(risk-control) / man 一品多商供应商准入(merchant-manage) / shop 购物返积分白名单(score-grant-rule)，按语境定位"
+      caps: [risk-control, merchant-manage]
+    "通兑":
+      note: "⚠️通兑(跨事业群积分清算,point-shop-sep)≠兑换(商品兑换,jd-sep/fin-pm)，勿混(disambiguation 通兑vs兑换 / cross-calls ## 6)"
+      caps: [score-clearing, duiou-access]
+    "兑鸥":
+      note: "⚠️兑鸥是通兑平台的对外接入层(external duiou.com.cn)，实际清算在 score-clearing"
+      caps: [duiou-access]
+    "余额":
+      note: "⚠️门面≠账本：jifen-soa门面/sep-score都不持余额；京豆余额真相在jingbean-core账本，非京豆租户落各自系统；积分商城本身不持余额(cross-calls ## 7)"
+      caps: [score-ledger]
+    "京豆":
+      note: "⚠️京豆计价租户经门面落账本jingbean-core；非京豆租户落各自系统不汇入京豆(cross-calls ## 1/## 7)"
+      caps: [score-deduct, score-ledger]
+    "流水镜像":
+      note: "⚠️sep-score流水镜像非余额真相,真相在jingbean-core账本"
+      caps: [score-ledger]
+    "配置":
+      note: "⚠️区分系统级配置项(config-content) vs 租户PaaS扩展点(saas-multitenant)"
+      caps: [config-content, saas-multitenant]
+    "用户中心":
+      note: "⚠️C端会员中心页[待建]；运营侧用户管理在 man permission-list/account-list"
+      caps: [user-permission]
+    "人群圈选":
+      note: "⚠️exchangUserScope 服务兑换资格判定，与后台权限(permission)是不同子域；无独立配置页[待建]"
+      caps: [user-permission]
+
+  by_term:                        # 术语→能力（键取自 glossary，部分待 harvest 补入）
+    "兑换单": [exchange-submit]
+    "双判断链": [exchange-submit]
+    "兑换单查询": [exchange-query]
+    "取消saga": [exchange-cancel]
+    "限购次数": [exchange-limit]
+    "活动可兑时间": [activity-manage]
+    "活动展示时间": [activity-manage]
+    "预占库存": [stock-manage, ware-manage]
+    "分片库存": [stock-manage]
+    "库存双真相源": [stock-manage]
+    "积分渠道": [score-channel]
+    "通兑平台": [score-clearing]
+    "积分流水镜像": [score-ledger]
+    "京豆余额账本": [score-deduct, score-ledger]
+    "京豆对外门面": [score-deduct, score-ledger]
+    "混合支付": [payment]
+    "物流履约": [logistics-fulfillment]
+    "发货模板": [logistics-fulfillment]
+    "风控门控": [risk-control]
+    "冻结编排": [freeze-orchestration]
+    "逆向三态": [freeze-orchestration]
+    "业务身份": [saas-multitenant]
+    "四要素": [saas-multitenant]
+    "一品多商": [merchant-manage]
+    "供应商白名单": [merchant-manage]
+    "系统配置": [config-content]
+    "数据中心": [data-board]
+
+  by_backend:                     # 后端节点→能力（键用业务语言，禁嵌裸类名）
+    "fin-point-mall/兑换提交saga": [exchange-submit]
+    "jd-sep/web-soa兑换编排": [exchange-submit]
+    "jifen-soa/京豆门面扣减": [exchange-submit, score-deduct]
+    "fin-point-mall/兑换单查询ES": [exchange-query]
+    "jd-sep/web-soa兑换反向查询": [exchange-query]
+    "fin-point-mall/兑换取消saga": [exchange-cancel]
+    "jd-sep/web-soa补偿task扇出": [exchange-cancel]
+    "fin-point-mall/限购缓存扣减": [exchange-limit]
+    "fin-point-mall/限购缓存清理运维": [exchange-limit]
+    "fin-point-mall/兑换操作日志": [exchange-log]
+    "jd-sep/web-man日志反向查询": [exchange-log]
+    "jd-sep/web-man商品配置": [ware-manage]
+    "fin-point-mall/商品活动只读同步": [ware-manage, activity-manage]
+    "jd-sep/web-man活动生命周期终止": [activity-manage]
+    "jd-sep/web-man类目CRUD": [category-manage]
+    "jd-sep/web-soa库存master(DB乐观CAS)": [stock-manage]
+    "jd-sep/web-shop活动商品盈余归还": [stock-manage]
+    "fin-point-mall/库存分片缓存": [stock-manage]
+    "jd-sep/多后端扣分层": [score-deduct]
+    "fin-point-mall/积分网关扣减": [score-deduct]
+    "jingbean-core/京豆余额账本": [score-deduct, score-ledger]
+    "jd-sep/店铺积分操作回调执行": [score-grant-rule, score-deduct]
+    "point-shop-sep-score/发放规则编排": [score-grant-rule]
+    "point-shop-sep-score/流水镜像": [score-ledger, es-search]
+    "jd-sep/积分渠道适配选择层": [score-channel]
+    "point-shop-sep-score/SaaS发放渠道层": [score-channel]
+    "point-shop-sep/通兑清算": [score-clearing]
+    "jd-sep/积分台账": [score-ledger]
+    "jd-sep/coupon优惠券发放核销": [coupon]
+    "fin-point-mall/权益履约9处理器": [rights-goods]
+    "jd-sep/web-soa混合支付回调": [payment]
+    "fin-point-mall/支付平台服务": [payment]
+    "jd-sep/web-mq-ERP物流监听": [logistics-fulfillment]
+    "jd-sep/web-mq退款监听积分回滚": [refund]
+    "point-shop-sep-score/风控子系统": [risk-control]
+    "jd-sep/web-soa返利渠道风控": [risk-control]
+    "fin-point-mall/rights层权益风控": [risk-control]
+    "point-shop-sep-score/发放编排黑名单首校": [blacklist]
+    "jd-sep/web-soa积分风控黑名单": [blacklist, risk-control]
+    "jd-sep/web-soa购物返积分黑名单": [blacklist]
+    "point-shop-sep-score/冻结编排": [freeze-orchestration]
+    "point-shop-sep/防腐层冻结契约": [freeze-orchestration]
+    "jd-sep/web-man运营后台": [ops-admin]
+    "jd-sep/web-shop商家BFF": [shop-admin]
+    "jd-sep/web-client C端BFF": [client-entry]
+    "point-shop-sep/兑鸥接入web": [duiou-access]
+    "point-shop-sep/防腐层积分契约": [anticorruption-adapter]
+    "sep-dc-api/数据中心统计": [data-board]
+    "jd-sep/web-worker统计写入": [data-board]
+    "jd-sep/PaaS扩展点多租户": [saas-multitenant]
+    "point-shop-sep/通兑DUCC别名路由": [saas-multitenant]
+    "point-shop-sep-score/泛PaaS-SPI": [saas-multitenant]
+    "jd-sep/老架构ES索引": [es-search]
+    "fin-point-mall/兑换单ES读模型": [es-search]
+    "jd-sep/商户供应商管理": [merchant-manage]
+    "jd-sep/后台权限管理": [user-permission]
+    "jd-sep/兑换人群圈选": [user-permission]
+    "jd-sep/系统配置分发": [config-content]
+
+# ── KB 核心消歧词典（本 KB 反复纠正的高频混淆，索引命中时必带此说明）──
+disambiguation:
+  兑换方向:
+    warn: "★最高频纠正：'用户→fin-pm→jd-pm 扣分'方向是错的。实际 jd-sep web-soa 才是兑换入口，按双判断链(businessType白名单/activityWareId白名单)分流：Path A 老链路自处理 / Path B 转发 fin-pm。勿臆造新系统调老系统扣分"
+    ref: "cross-calls.md ## 1"
+  谁存余额:
+    warn: "★门面≠账本：jifen-soa(门面)和 sep-score 都不持余额；C端京豆余额真相在 jingbean-core 账本(UserAccounts分表乐观锁)。写'积分/京豆余额'先判属哪层"
+    ref: "cross-calls.md ## 7"
+  积分余额多后端:
+    warn: "积分/京豆扣减是多后端，不可一概而论：京豆计价租户→jifen-soa门面→jingbean-core账本；非京豆租户(千喜→omni.membership/互动→interact.niffler/万家→xstore.point)落各自系统不汇入京豆"
+    ref: "cross-calls.md ## 1 / ## 7"
+  通兑vs兑换:
+    warn: "通兑(跨事业群积分清算,point-shop-sep)≠兑换(商品兑换,jd-sep/fin-pm)，勿混"
+    ref: "cross-calls.md ## 6 / ## 11"
+  库存双真相源:
+    warn: "库存 jd-sep DB乐观CAS 为master真相 vs fin-pm 分片缓存实时真相+DB最终一致，写库存需明确落哪"
+    ref: "capability-map.md ## 二 →库存管理"
+  逆向三态:
+    warn: "冻结(可逆挂起) vs 回滚(cancel saga主动取消) vs 补偿(submit saga失败) 是三种不同逆向，勿混"
+    ref: "capability-map.md ## 一 →兑换取消/回滚"
+
+# ── 指针有效性校验（防假锚断链，v0.3 八闸，脚本 scripts/validate-capability-graph.py 实现）──
+validation:
+  checks:
+    - "锚段存在：backend/frontends.ref 里每个 ## X 和 ### Y 必须逐字为标题行存在于目标文件"
+    - "定位符存在(最关键)：→ 后的定位符关键词必须逐字出现在目标文件(优先所锚章节范围内，最低全文)。抓 'submit saga 8步'/'ExchangeWareStandardServiceImpl in jd-sep.md' 这类假锚"
+    - "类名lint：定位符若是裸类名/方法名(CamelCase 结尾 Impl/Service/Api/Handler/Job 或含 checkXxx)，仅当逐字存在于目标文件才放行，否则报警"
+    - "arch覆盖：arch[] 每个系统至少一条 backend 指针可对应到该系统事实源(含 jd-sep→≥1条指 jd-sep.md 或 cross-calls Path A)"
+    - "跨层链路可达：arch 标 both/multi 的能力必须 ≥1 条 cross-calls.md 指针(链路必须被点名)"
+    - "待补诚实闸：定位符 grep 不到且无 ⚠️[待补]/⚠️[待建] 标记 → hard error(假锚)；带 ⚠️ 标记 → warning(计入 gap 清单)"
+    - "前端档案存在：frontends.ref 指向的 .md 不存在 → 必须带 ⚠️[待建]，否则报错"
+    - "索引一致：by_backend/by_page/by_intent 键指向的 slug 必须在 capabilities 下存在；by_backend 键不得嵌裸类名"
+  script: "scripts/validate-capability-graph.py（铺开前必做，exchange-submit 为已过闸验证用例）"

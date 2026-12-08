@@ -1,0 +1,43 @@
+# 节点契约：design（Phase 2.5 技术方案草案）— 仅描述接线与验收
+node: design
+kind: scenario
+phase: 2.5
+optional: true                            # 按需触发：仅 extract 判"要改底层"的需求点走本节点
+inputs:
+  - docs/prd/<id>/extract/v*.md           # 前置：需求点已判"要改底层"(Step 4.5 标 🔧建议走/design)
+primarySkill: {pack: domains/finance, name: sep-solution-design}
+additionalSkills:
+  - {pack: common, name: sep-knowledge-loader}       # 前置加载 gap/失效模式/架构/code-context 上下文
+tools:
+  - codegraph                             # cd ~/jd-repos/<repo> && codegraph query/callees/impact（fin-point-mall + jd-sep 均有索引）
+additionalAgents:
+  # 对抗 subagent 用 Agent 工具即时起（subagent_type: Explore，带 Bash 查 codegraph），非常驻 agent
+  - {adversary: true, note: "干净上下文敌对产研，默认方案有错、尽力打穿。两阶段：①查产出物(验方案五段实锤/影响面,含检查是否放大存量坑维度——触碰存量链路却零讨论F-放大存量坑→中等及以上洞回退,落盘洞分级) ②查思考过程(读reasoning方案决策块,拿代码事实反驳why/取舍轴/置信/排除,附file:line)。产出落 adversary.md"}
+outputs:
+  - docs/prd/<id>/design/<需求名>.md              # 方案草案，供产研评审
+  - docs/prd/<id>/design/<需求名>.reasoning.md    # 推理轨迹（file:line级技术引用只进这里）
+  - docs/prd/<id>/design/<需求名>.adversary.md    # 对抗报告（阶段1洞分级+阶段2 reasoning反驳），供审计对抗真做了两阶段
+manualConfirmation: true
+# ⚠️ 执行力说明：本节点 qualityGates 由**执行模型自检**保障，design 目录**无 hard-hook 覆盖**
+#   （common/hooks/validate-prd-write.sh 作用域仅 extract|draft|deliver，且 design 正文合法含类名/file:line，
+#    术语硬拦截对 design 天然不适用）。故下列 gate 是执行指引、非脚本强制。design 实跑暴露高频错误后，
+#    再按 flow-gate 教训把验证过的规则固化成 hook。
+qualityGates:
+  - 五段证据链完整（现状/gap/改造/影响面/验证），每段有 codegraph 实锤或诚实标盲区；验证层两视角并列都强制：5A自身失效扫描(超卖/幂等/限购/逆向)+5B放大扫描(F-放大存量坑：批量/定时/放开/提频/扩量抬高下游存量坑触发条件→方案正文写明存量坑+怎么放大+≥1缓解建议,只标注不给缓解=不合格)
+  - 新鲜度消费（必须读取 knowledge-loader 的「新鲜度告警」；过期 code-context/architecture/gap 资料只能作待复核线索，现状/gap/影响面/复用结论必须补 `~/jd-repos/<repo>` + `origin/release`、codegraph 或 `/sync-core` 后的实时证据）
+  - 影响面层必须附 codegraph impact 结果（数量+要害点file:line），禁止靠猜
+  - 每个技术判断有 [from:]（实锤/推测/盲区三态严格分开，不得把推测写成实锤）
+  - 必过对抗（干净subagent带codegraph打穿）——两阶段：①查产出物(独立验方案五段实锤/影响面,含放大存量坑维度：触碰存量链路却对F-放大存量坑零讨论→中等及以上洞回退,落盘洞分级) ②查思考过程(读reasoning「方案决策」块,拿代码事实反驳:why的file:line/取舍轴/置信/排除候选,附据)；产出落 adversary.md；致命洞→回退重做或回弹extract重判
+  - 降级前查全两个核心仓(fin-point-mall/jd-sep)+裸grep，仍无才标 🔧待产研确认
+  - 正文§七先过自决闸：代码事实/既有规则/技术必然后果/UX默认能定的写入「已自决」子块；只有过闸后的少数项进入「需确认行动表」，每个确认点带具体原因（什么盲区/风险逼出的），不空标；[产品] 类仍受全流程唯一问题名额约束，名额已用则转「代拍决策+依据+不对就改」
+  - reasoning.md「方案决策」块（选中/why/取舍轴/排除/置信）必写，且经得起对抗阶段2反驳（why的file:line查无实据/取舍轴与why矛盾/置信虚高=不合格；纯方案口味分歧不算——方案选择无客观标尺）
+  - 达 MAX 3 轮未收敛时，reasoning.md 必含「不收敛诊断」块 + 🔁 规则候选行（供 /learn 回流）
+constraints:
+  - 供产研评审的草案，不替代产研评审、不担终责
+  - 不生成代码（不做 codegen/test）——沿用项目"截断在方案草案"精神
+  - 技术细节不进产品 PRD 正文（draft 读 design 翻译成产品语言，代码映射留 design 文件）
+  - 此阶段不写入知识库
+loop:
+  - 步内: 方案层洞→重做方案(MAX_ROUNDS=3)
+  - 步间: 根因在判定(有现成解法/其实配置级)→回弹 extract Step 4.5 重判
+  - 刹车: 达MAX轮次不收敛→降级：正文标🔧待产研确认交人拍板 + reasoning.md落盘「不收敛诊断」块(卡哪层/分歧根因/交人点/🔁 规则候选)→供/learn回流

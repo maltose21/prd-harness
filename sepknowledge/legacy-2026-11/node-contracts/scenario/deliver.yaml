@@ -1,0 +1,32 @@
+# 节点契约：deliver（Phase 3 交付版PRD）— 仅描述接线与验收
+node: deliver
+kind: scenario
+phase: 3
+inputs:
+  - docs/prd/<id>/draft/v*.md            # 前置：draft 纠错清零 + Reviewer >= L1
+  - docs/prototypes/<id>/*.png           # 前置：prototype 节点的真实渲染截图（§3A 强依赖；纯后端需求可显式豁免）
+primarySkill: {pack: common, name: sep-deliver-pipeline}
+additionalSkills:
+  # Step 3 并行启动的 2 维精简验证 skill（均 context:fork + agent:Explore 独立判定）
+  - {pack: common, name: sep-language-compliance}    # 语言合规：交付版尤其不能有技术术语
+  - {pack: common, name: sep-completeness-checker}   # 结构完整：确保裁剪没丢失必要内容
+outputs:
+  - docs/prd/<id>/deliver/final.md
+  - docs/prd/<id>/deliver/final.docx     # Word 双版：pandoc 从 final.md 转，§3A 原型 png 自动嵌入（Step 2.5，通用样式不套品牌模板）
+  - docs/prd/<id>/process/metrics.md     # Phase 3 指标（裁剪后行数/2维通过率）
+manualConfirmation: true
+qualityGates:
+  - 2 维精简验证（language-compliance + completeness-checker 全通过）
+  - 零技术术语（无类名/接口名/HTTP状态码/表名）
+  - 零来源标注（去掉 [from:xxx]/置信度/⚠️隐式关联提醒）
+  - 裁剪不得丢失功能需求的场景/规则/边界/异常
+  - "风险硬保留（Step 1.4 硬保留闸 + completeness-checker G 维）：裁 §6/§7 前逐条扫，命中资损/成本、放大存量坑缓解建议、跨系统依赖失败处置、产品已拍板风险应对的条目是硬保留白名单——必须迁入交付版 §5 非功能或待确认事项（业务语言、去技术细节），不许随 §6 整段当'技术分析'删掉；放大存量坑只留'有风险'没留缓解=未闭环不合格。completeness-checker G 维独立核对上游 draft 风险条目在 final.md 是否幸存，命中即 completeness 不通过（阻塞非WARNING）退回补。纯技术分析无业务后果才可随 §6 删"
+  - §3A 交互与页面必含 + 真实渲染截图（Step 1.5 自检：现状入口路径 + 逐 §3.N 对应 §3A.N + 引 docs/prototypes/<id>/*.png 当前 PRD 真图；缺失阻断）
+  - §3A 逐 §3.N 投影（涉交互必满足，形状由 prd-deliver-template.md §3A 槽+投影规则写死，判据 prd-standard.md L1-7）：①§3A.N↔§3.N 一一映射，涉交互 §3.N 缺对应 §3A.N 即 fail ②§3.N 业务规则每条字段规格(取值范围/校验/默认)必须绑定到 §3A.N 某控件(投影，非重复写) ③展示字段给来源/空态/状态语义。**结构可数非主观颗粒度**；completeness-checker F 维独立核对同项(context:fork)。取值范围优先从代码抽(前端rules+后端checkParam)；代码确无则按自决闸坐实默认值，真未定项移入待确认事项并标明确认对象，交付版不得残留推断/推测标签，也不得残留过期知识/待复核标签（如 过期知识待复核/TTL到期/待复核线索/需 /sync-core/需 /ground-check）。纯后端 not-applicable
+  - 下游可开工度（Step 1.6 全篇自检，判据 prd-standard.md L1-8）：①不把产品该拍的判定(阈值/上限/并发裁决/优先级)甩产研 ②正文↔配图↔验收不自相矛盾(不可降级) ③影响下游断言的⚠️[推断]收敛为确定值 ④增量需求交代与现状衔接(入口/旧能力去留/历史兼容)。尺子=前端/后端/测试能否直接开工，高价值需求可派三视角subagent实测
+  - Word 双版失败即未完成：pandoc 非 0、final.docx 不存在、§3A 有图但 docx media 为 0、或 media 数少于 §3A 唯一原型图数，必须修路径/补环境后重转，不能只交 final.md
+  - "★hard-hook 强制（validate-prd-write.sh Check9）：final.md 落盘时校验 §3A 章节 + 引当前 PRD 目录下的有效 png（存在且为 PNG，解析真实路径仍在 docs/prototypes/<id>/ 下，且每张 PNG 有同路径同名 .html 存证），并拦截 deliver 残留来源/置信度标注、推断/推测标签、过期知识/待复核标签、代拍/口语化决策标记、产品待确认项；否则 exit2 block。该闸只挡无图/假路径/坏 png/跨 PRD 借图(含 ../ 路径逃逸)/缺 html 存证/不确定性标签残留/过期知识拖尾/草稿措辞残留/产品问题拖尾，不判断 png 是否真实渲染，也不判断 html 内是否真实渲染；真伪由 completeness-checker/PM 复核。纯后端需求须显式标「本需求无页面变更」豁免"
+constraints:
+  - 不自动触发 /harvest，仅提示 PM 手动运行
+  - "§3A 真图硬依赖 prototype 节点产出：有页面变更的需求，deliver 前必须先跑 prototype(路径A真实渲染)出 *.png；draft/prototype 未出图时 deliver 被 hook 阻断，不得静默交纯文字或只带手写 html 的 PRD"
+  - 纯后端无页面变更需求：§3A 显式标「本需求无页面变更」豁免（显式声明，非默默跳过）

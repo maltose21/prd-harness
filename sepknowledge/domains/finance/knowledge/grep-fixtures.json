@@ -1,0 +1,28 @@
+{
+  "probes": [
+    {
+      "query": "exchange-business-rules-001",
+      "expected": [
+        "EXCHANGE-RULE-001"
+      ]
+    },
+    {
+      "query": "finance-R061",
+      "expected": [
+        "FINANCE-RULE-018"
+      ]
+    },
+    {
+      "query": "finance-EC-3021-L464",
+      "expected": [
+        "FINANCE-RULE-398"
+      ]
+    },
+    {
+      "query": "finance:writer-step-checklist.md#积分商城域专属高频坑（G5-G7）",
+      "expected": [
+        "FINANCE-RULE-713"
+      ]
+    }
+  ]
+}

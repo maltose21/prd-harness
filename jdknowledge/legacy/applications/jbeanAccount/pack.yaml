@@ -1,0 +1,32 @@
+name: jbeanAccount
+role: 京豆收支明细与普通豆年度过期引擎（income/expend stats & ordinary-bean annual expiry engine）
+description: >-
+  离线 Job + 批处理流水线系统：消费京豆交易消息实时累加用户月度/年度收支（只统计普通豆），
+  定时批处理计算每个用户当年底应过期的普通京豆数量，经五步流水线落地并调 JPOS 扣豆接口执行扣除，
+  向用户推送过期提醒、向风控系统转发富化了活动元数据的交易流水。不持有京豆余额台账（在 JPOS/jifen-soa），
+  是财务明细的下游消费者与扣豆接口的调用方。只处理普通豆，营销豆在统计中被显式剔除。
+sourceOfTruth:
+  - 京豆收支明细汇总：年度明细 + 对账后月度汇总行（HBase 持久）；月度实时累加在 Jimdb 缓存（63天，非持久）
+  - 普通豆过期任务台账（过期账户表 + 扣除成功/失败台账）
+repo: ~/jd-repos/jbeanAccount
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  monthly_stats: [BR-JBA-01, BR-JBA-02, BR-JBA-03, BR-JBA-04]
+  yearly_stats: [BR-JBA-32, BR-JBA-33]
+  expire_calc: [BR-JBA-09, BR-JBA-10, BR-JBA-21, BR-JBA-24, BR-JBA-25]
+  expire_pipeline: [BR-JBA-17, BR-JBA-18, BR-JBA-19, BR-JBA-20]
+  expire_deduct: [BR-JBA-11, BR-JBA-12, BR-JBA-13, BR-JBA-14, BR-JBA-15, BR-JBA-22, BR-JBA-23]
+  total_agent_exempt: [BR-JBA-16]
+  expire_rpc: [BR-JBA-29]
+  expire_push: [BR-JBA-30, BR-JBA-31]
+  risk_forward: [BR-JBA-05, BR-JBA-06, BR-JBA-07, BR-JBA-08]
+  sharding: [BR-JBA-26, BR-JBA-27, BR-JBA-28, BR-JBA-34]
+  multi_machine: [BR-JBA-35]

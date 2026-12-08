@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "scenes": {
+    "prd-review": {
+      "types": [
+        "glossary",
+        "business-rule",
+        "integration"
+      ],
+      "slots": [
+        "定义",
+        "边界",
+        "路由"
+      ],
+      "confirmed_only": false
+    },
+    "brd-review": {
+      "types": [
+        "business-rule",
+        "change-item"
+      ],
+      "slots": [
+        "定义",
+        "结构",
+        "动作"
+      ],
+      "confirmed_only": false
+    },
+    "impact-analysis": {
+      "types": [
+        "integration",
+        "program",
+        "change-item"
+      ],
+      "slots": [
+        "结构",
+        "边界",
+        "动作"
+      ],
+      "confirmed_only": false
+    },
+    "change-list": {
+      "types": [
+        "change-item",
+        "business-rule"
+      ],
+      "slots": [
+        "结构",
+        "动作",
+        "路由"
+      ],
+      "confirmed_only": false
+    },
+    "newcomer-qa": {
+      "types": [
+        "glossary",
+        "faq",
+        "case"
+      ],
+      "slots": [
+        "定义",
+        "答"
+      ],
+      "confirmed_only": true
+    },
+    "incident-triage": {
+      "types": [
+        "integration",
+        "faq"
+      ],
+      "slots": [
+        "结构",
+        "边界"
+      ],
+      "confirmed_only": false
+    }
+  }
+}

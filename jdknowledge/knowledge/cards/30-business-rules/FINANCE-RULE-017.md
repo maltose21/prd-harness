@@ -1,0 +1,63 @@
+---
+schema_version: 1
+id: FINANCE-RULE-017
+type: business-rule
+title: 抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更…
+domain: finance
+tags:
+- 抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更新或新增
+- 消费
+- 扣减
+- 使用京豆
+- 扣豆
+- 强制消费
+- 扣负
+- SKU
+summary: 抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更新或新增；包销3.0配置化需求不能绕过平台规则保存链路直接改库
+confidence: tentative
+source_refs:
+- applications/bean-deduction-rule/system_facts/business-rules.md#TRD-批次6-bean-deduction-rule
+owner: 待确认
+effective_from: 待确认
+last_verified: '2026-09-06'
+review_cycle_days: 60
+version: 1
+related: []
+fields:
+  legacy_id: bean-deduction-rule-R013
+  legacy_type: rule
+  legacy_path: applications/bean-deduction-rule/system_facts/business-rules.md
+  legacy_line: 29
+  legacy_end_line: 29
+  last_verified_basis: legacy_last_verified
+  code_anchor: CategorysController.save
+  source: TRD-批次6
+  repo: bean-deduction-rule
+  rule_type: rule
+  trigger: TRD-批次6-bean-deduction-rule
+  conclusion: 抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更新或新增；包销3.0配置化需求不能绕过平台规则保存链路直接改库
+  exception: 原文未列条件待确认
+  failure: 条件不满足或证据不足时不得套用本卡结论，回查来源并登记待确认
+code_refs: []
+gaps:
+- 动作
+---
+
+# 抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更…
+
+## 定义
+抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更新或新增；包销3.0配置化需求不能绕过平台规则保存链路直接改库
+
+## 结构
+- [bean-deduction-rule-R013] `CategorysController.save`：抵扣平台类目/组套规则保存时会做参数校验、查询已有类目并在事务内更新或新增；包销3.0配置化需求不能绕过平台规则保存链路直接改库(来源:TRD-2025-Q3-22-包销3.0设计,代码已验证CategorysController.save,last_verified:2026-09-06)。
+
+## 边界
+| 情形 | 结论 |
+|---|---|
+| 来源明确列出的对象与触发条件 | 按本卡「结构」中的原始结论执行 |
+| 来源未列出的对象、条件或时间窗 | 错误：直接外推 → 正确：登记待确认并回查 `source_refs` / `code_refs` |
+
+## 路由
+| 类型 | 入口 |
+|---|---|
+| 原始来源 | `applications/bean-deduction-rule/system_facts/business-rules.md#TRD-批次6-bean-deduction-rule` |

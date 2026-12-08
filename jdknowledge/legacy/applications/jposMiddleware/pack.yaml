@@ -1,0 +1,47 @@
+name: jposMiddleware
+domain: sep
+role: 商业化_对外服务（points-sep-biz-soa / 积分对外 SOA 中间件门面）
+description: >-
+  对外积分/京豆操作的 SOA 中间件门面层：对所有外部调用方暴露发豆/扣豆/强扣/冻结/回滚/
+  逆向退豆/退款退豆/余额查询/流水查询等能力，负责参数校验、签名验证、豆池（活动）规则校验、
+  风控拦截、多租户多站点适配、抵扣规则查询与扩展点路由。真正的积分增减全部委托下游台账
+  系统（marketingbeans）落库；本仓不持有用户积分账户/流水，本地库仅存豆池活动规则与抵扣规则。
+sourceOfTruth:
+  - 豆池（活动）规则配置  # activity_rule 本地表（门面层口径）
+  - 京豆抵扣规则与渠道    # rule_expression / channels 本地表
+  - 站点↔积分类型映射     # PointsTypeToSiteEnum
+  - 退款退豆尾差计算口径  # B 商城 SKU 维度应退豆数（门面层计算）
+notSourceOfTruth:
+  - 用户京豆余额/营销豆余额  # 物理台账在 marketingbeans
+  - 京豆收支流水/明细        # 物理台账在 marketingbeans
+  - 营销豆/普通豆有效期·分桶·扣减顺序·过期算法  # 落账口径以 marketingbeans 为 Core 真相源
+repo: ~/jd-repos/jposMiddleware
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  income: [BR-JPOS-001, BR-JPOS-021, BR-JPOS-022, BR-JPOS-023, BR-JPOS-024, BR-JPOS-025, BR-JPOS-046, BR-JPOS-054, BR-JPOS-055]
+  validation: [BR-JPOS-002, BR-JPOS-003, BR-JPOS-004, BR-JPOS-026, BR-JPOS-031, BR-JPOS-040, BR-JPOS-053]
+  signature: [BR-JPOS-005]
+  risk: [BR-JPOS-006, BR-JPOS-007, BR-JPOS-008, BR-JPOS-009]
+  consume: [BR-JPOS-010]
+  refund: [BR-JPOS-011, BR-JPOS-012, BR-JPOS-013, BR-JPOS-014, BR-JPOS-015, BR-JPOS-016]
+  reverse: [BR-JPOS-017, BR-JPOS-018, BR-JPOS-019]
+  tenant_routing: [BR-JPOS-020, BR-JPOS-032, BR-JPOS-033, BR-JPOS-047]
+  deduction_rule: [BR-JPOS-034, BR-JPOS-035, BR-JPOS-036, BR-JPOS-037]
+  jos_open: [BR-JPOS-027, BR-JPOS-028, BR-JPOS-029]
+  cfb: [BR-JPOS-030]
+  activity_rule: [BR-JPOS-038, BR-JPOS-057]
+  freeze: [BR-JPOS-039]
+  transaction: [BR-JPOS-041, BR-JPOS-058]
+  interactive: [BR-JPOS-042, BR-JPOS-043]
+  downstream_delegate: [BR-JPOS-044, BR-JPOS-045]
+  balance: [BR-JPOS-048]
+  use_rule: [BR-JPOS-049, BR-JPOS-050, BR-JPOS-051, BR-JPOS-052]
+  expire_query: [BR-JPOS-056]

@@ -1,0 +1,34 @@
+【全局·每份都含】
+目标:把 jdknowledge 从"Claude 读 md 软执行 PRD 流程"升级为"LangGraph 确定性执行"。同架构成品在 ~/Documents/trae_projects/realprd/engine/(8节点图,可读可抄,别改它)。分6份按序跑,你拿第N份:书1装环境骨架/书2修活skill层/书3状态+图空跑/书4节点接活skill/书5门禁+熔断+异构gate/书6入口+续跑+端到端。
+铁律(违反即不合格):①知识库正文一行不改——product-prd-framework/、capability-map/、applications/ 只读,只新增 engine/。②asset、asset-shop 永远 BLOCKED。③依赖不进仓,用仓外venv。④先读 docs/PROGRESS.md 再动工,跑完追加一段不删别人的。
+接缝:书N依赖书N-1产物,开工先跑上一份验收命令确认前置,数字不对就停。
+
+════ 任务书 5/6:门禁 gate + 熔断 + 异构评审 ════
+【为什么干】书4的 writer 会产出但没人验对错。这份加 gate:独立评审够不够推进、finding分级真参与路由、能规则判的先规则判。gate 引擎可配置:claude-self(Claude全新context独立评审)或 codex(异构隔离),显式选。这是"更少纠错更准确"的核心。realprd 这层踩了4个坑,本份专门绕开。
+
+【先读】docs/PROGRESS.md;跑书1-4验收命令确认前置。逐字读 realprd 的 engine/nodes.py(重点 gate_node、_spawn_codex_or_fallback、_repair_hint)、docs/research/07-adversarial-review.md。读 product-prd-framework/07_reviewers/、evidence_and_confidence_rules.md。先写≤10行开工回执再动手。
+
+【必知的4个坑(realprd 血泪,这份来还债,做法见下)】
+1. severity 死代码:realprd 算了严重finding数却只写日志,放行只看 pass 布尔,分级白算。
+2. 确定性护栏丢了:realprd 把 12+ shell 校验器扔了,让 LLM 兼任规则警察,慢且不可靠。
+3. gate 自评偏见未证:realprd 想用 codex 异构但没装,退化成 Claude 评自己还不自知、不记录。
+4. except 一律 blocked:没分"判不过(该repair)"和"评审器崩了(该重试/交人)"。
+
+【干什么(逐条对应上面的坑)】
+1. nodes.py 加 gate_node:先跑确定性校验器(治坑2:引用率/技术泄漏/asset误碰/BLOCKED标注齐,能正则判的都在这拦),硬伤直接 finding;再按配置引擎做语义评审——claude-self 用 Claude 全新context+独立prompt,codex 用 codex exec+json schema。回报 pass/level/findings/goal_progress/open_questions,gate引擎如实记进 state(治坑3:配了codex没装就记claude-self,不许假装)。
+2. finding 分级真参与路由(治坑1):有未resolved严重→repair(哪怕pass=true);全过无严重→can_advance;达上限→blocked。
+3. _repair_hint:未resolved finding 拼成"只修这些、别整篇重写"塞回 writer。
+4. 区分异常(治坑4):判不过走 repair;spawn 崩了别一律 blocked,该重试/交人。
+
+【我替领导拍的板】gate 引擎可配 claude-self / codex,默认 claude-self;codex 装了才可选。
+
+【完成条件(全命令,自己跑)】
+1. 造"含类名泄漏"假产物喂 gate → 确定性校验器拦下(finding 有技术泄漏),不放行。
+2. 造"带未resolved严重finding但pass=true"的 gate 结果 → 路由走 repair,不是 can_advance。写小测试证明。
+3. gate 真跑一次 → state 的 gate引擎字段和实际用的一致;配了 codex 但没装必须记 claude-self,不许假装 codex。
+4. grep -E "severity|严重" engine/nodes.py → severity 真进路由判断(不只日志)。
+5. python engine/test_flow.py → 控制流冒烟仍全过。
+
+【止损(违反即不合格)】①severity 不参与路由。②gate 实际用了哪个引擎没如实记进 state。③能正则判的塞给 LLM。
+【反向验证(防假绿灯)】亲手造一次该被拦的产物(技术泄漏/引用率不达标/误碰asset),确认 gate 报 fail 回炉;再造一次干净的确认放行。两次输出都贴。
+【进度】PROGRESS.md 追加"书5完成",记校验器清单、gate引擎、severity路由、反向验证结论。

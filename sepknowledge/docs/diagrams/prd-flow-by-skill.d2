@@ -1,0 +1,129 @@
+direction: down
+
+# ============ 起点 ============
+start: "需求提出\nPM 抛需求 / 会议纪要" {
+  shape: oval
+  style: { fill: "#E7E7E7"; stroke: "#333333"; stroke-width: 2; font-size: 20; bold: true }
+}
+
+# ============ ① 澄清需求 ============
+extract: "①  澄清需求 · /extract　（skill: extract-pipeline）" {
+  style: { fill: "#FFF8E1"; stroke: "#D39E00"; stroke-width: 3; font-size: 26; bold: true }
+
+  ep1: "拆需求点\n8 个维度拆开 · 先扫一遍「哪会出错」\n按类型选思考因子" {
+    style: { fill: "#EEF2FF"; stroke: "#6366F1"; stroke-width: 2; font-size: 18 }
+  }
+  gate1: "闸① 自决优先\n这问题该不该问人？" {
+    shape: diamond
+    style: { fill: "#FDE68A"; stroke: "#D39E00"; stroke-width: 2; font-size: 18; bold: true }
+  }
+  self: "能自己定的\n界面自己拍 · 代码去查 · 知识库现成的直接用\n→ 写进正文附一句依据，不打扰人" {
+    style: { fill: "#DCFCE7"; stroke: "#15803D"; stroke-width: 2; font-size: 18 }
+  }
+  ask: "真得问人的\n只有取决于 PM 意图 / 优先级的\n→ 才列进待办" {
+    style: { fill: "#EEF2FF"; stroke: "#6366F1"; stroke-width: 2; font-size: 18 }
+  }
+  qr: "顺手用 question-router\n把待办分派清楚：\n产品 / 业务 / 研发 / 待产研 / 架构决策" {
+    style: { fill: "#EDE7F6"; stroke: "#5E35B1"; stroke-width: 2; stroke-dash: 4; font-size: 17 }
+  }
+  sf: "顺手用 scope-filter（换干净上下文重判）\n越界的（退款 / 物流 / 卡中台）才过滤\n本域的不误杀" {
+    style: { fill: "#EDE7F6"; stroke: "#5E35B1"; stroke-width: 2; stroke-dash: 4; font-size: 17 }
+  }
+  gate2: "闸② 判定闸门\n现有能力撑得住吗？\ncodegraph 查全清单 · 不抽样 · 两仓都查\n→ 复用 / 配置 / 要改底层" {
+    shape: diamond
+    style: { fill: "#FDE68A"; stroke: "#D39E00"; stroke-width: 2; font-size: 18; bold: true }
+  }
+  fx: "效果　需求一进门就判好类型、扫过风险\n能定的 AI 都定了，只把真该问的留给人" {
+    shape: text
+    style: { font-size: 17; italic: true; font-color: "#8a6d00" }
+  }
+
+  ep1 -> gate1
+  gate1 -> self: "能自己定"
+  gate1 -> ask: "真得问人"
+  ask -> qr -> sf
+  self -> gate2
+  sf -> gate2
+  gate2 -> fx: { style: { stroke-dash: 3; stroke: "#c9a227"; stroke-width: 1 } }
+}
+
+# ============ 对抗关 A ============
+advj: "对抗关 A · 判定对抗\n换干净 subagent + codegraph 再查一遍\n现有能力真没有？别漏了现成解法" {
+  shape: diamond
+  style: { fill: "#FECACA"; stroke: "#991B1B"; stroke-width: 2; font-color: "#991B1B"; font-size: 18; bold: true }
+}
+
+# ============ ② 出方案 ============
+design: "②  出方案 · /design　（skill: solution-design）　只有『要改底层』才走" {
+  style: { fill: "#E1F4F8"; stroke: "#0C5460"; stroke-width: 3; font-size: 26; bold: true }
+
+  sd1: "五段证据链　每段都要 codegraph 实锤\n现状 → 缺口 → 怎么改 → 影响面 → 自己先找漏洞" {
+    style: { fill: "#EEF2FF"; stroke: "#0C5460"; stroke-width: 2; font-size: 18 }
+  }
+  advd: "对抗关 B · 方案对抗\n干净 subagent 扮挑剔资深研发\n揪『假装实锤的推测』+ 抽样漏掉的要害" {
+    shape: diamond
+    style: { fill: "#FECACA"; stroke: "#991B1B"; stroke-width: 2; font-color: "#991B1B"; font-size: 18; bold: true }
+  }
+  sdout: "输出方案草案 design/需求.md\n没查清的盲区诚实标出来" {
+    style: { fill: "#DCFCE7"; stroke: "#15803D"; stroke-width: 2; font-size: 18 }
+  }
+  fx: "效果　要改底层的点 AI 先出草案\n人从『白纸设计』变成『审草案』" {
+    shape: text
+    style: { font-size: 17; italic: true; font-color: "#0c5460" }
+  }
+
+  sd1 -> advd
+  advd -> sd1: "方案层错 · 重出"
+  advd -> sdout: "无洞 / 达 3 轮上限"
+  sdout -> fx: { style: { stroke-dash: 3; stroke: "#c9a227"; stroke-width: 1 } }
+}
+
+# ============ ③ 写 PRD ============
+draft: "③  写 PRD · /draft　（skill: draft-pipeline = prd-writer ↔ prd-reviewer）" {
+  style: { fill: "#E6F5EA"; stroke: "#155724"; stroke-width: 3; font-size: 26; bold: true }
+
+  writer: "Writer 前向构建\n读 design 翻成产品话往前写\n非决策类内容必须结构化块（状态表 / 扣减表）" {
+    style: { fill: "#EEF2FF"; stroke: "#155724"; stroke-width: 2; font-size: 18 }
+  }
+  reviewer: "对抗关 C · 评审对抗\nReviewer 换干净上下文（fork + Explore）三阶段反向挑错\nD7-A 独立判定先落盘 · 不得回改 · 分歧才是信号\n判质量层级 L0 / L1 / L2" {
+    shape: diamond
+    style: { fill: "#FECACA"; stroke: "#991B1B"; stroke-width: 2; font-color: "#991B1B"; font-size: 18; bold: true }
+  }
+  fx: "效果　一个写一个审互相较劲、独立上下文防串通\n技术细节留在 design，不塞进正文" {
+    shape: text
+    style: { font-size: 17; italic: true; font-color: "#155724" }
+  }
+  writer -> reviewer
+  reviewer -> writer: "未达 L1 · 打回重写（≤ 3 轮）"
+  reviewer -> fx: { style: { stroke-dash: 3; stroke: "#c9a227"; stroke-width: 1 } }
+}
+
+# ============ ④ 交付 ============
+deliver: "④  交付 · /deliver　（skill: deliver-pipeline）" {
+  style: { fill: "#E6F5EA"; stroke: "#155724"; stroke-width: 3; font-size: 26; bold: true }
+
+  dv1: "裁成简洁交付版\n§3A 交互与页面必须有，缺了就卡住不让交\nlanguage-compliance + completeness-checker 双重把关" {
+    style: { fill: "#EEF2FF"; stroke: "#155724"; stroke-width: 2; font-size: 18 }
+  }
+  fx: "效果　交付版干净，且一定带交互页面\n不许交纯文字" {
+    shape: text
+    style: { font-size: 17; italic: true; font-color: "#155724" }
+  }
+  dv1 -> fx: { style: { stroke-dash: 3; stroke: "#c9a227"; stroke-width: 1 } }
+}
+
+# ============ 终点 ============
+human: "人 = 只做终审拍板\n能定的 AI 都定了，3 轮谈不拢才叫人" {
+  shape: oval
+  style: { fill: "#CCE5FF"; stroke: "#004085"; stroke-width: 3; font-size: 20; bold: true }
+}
+
+# ============ 主线连接 ============
+start -> extract.ep1
+extract.gate2 -> advj: "要改底层"
+advj -> extract.gate2: "打回 · 查出现成能力"
+advj -> design.sd1: "确认要改底层"
+extract.gate2 -> draft.writer: "复用 / 配置 · 不用改底层"
+design.sdout -> draft.writer
+draft.reviewer -> deliver.dv1: "达 L1 · 收敛"
+deliver.dv1 -> human

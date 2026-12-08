@@ -1,0 +1,32 @@
+{
+  "name": "realprd",
+  "description": "卡中台需求清单、知识查证、写作与独立审核",
+  "version": "1.1.0",
+  "author": {
+    "name": "RealPRD Team"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "keywords": [
+    "prd",
+    "requirements",
+    "product-management",
+    "knowledge-base",
+    "card-platform",
+    "core-product"
+  ],
+  "interface": {
+    "displayName": "RealPRD",
+    "shortDescription": "Generate product-grade PRDs from business inputs",
+    "longDescription": "卡中台需求清单、知识查证、写作与独立审核",
+    "developerName": "RealPRD Team",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#2563EB",
+    "defaultPrompt": "根据本项目生成流程，把需求材料写成可评审的 PRD。"
+  }
+}

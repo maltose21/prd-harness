@@ -1,0 +1,44 @@
+{
+  "_comment": "本文件是 hooks 配置的说明性副本。真正生效的配置在 .claude/settings.json 的 hooks 字段——改这里不会生效，改完需同步过去。",
+  "active_config": ".claude/settings.json",
+  "SessionStart": [
+    {
+      "type": "prompt",
+      "prompt": "jdknowledge 知识检索先查 L0 索引（bash hooks/query-cards.sh，支持关键词/--anchor/--id/--repo/--domain/--source 组合）；route_index 是唯一路由网关；legacy/ 禁作事实来源；asset 与 asset-shop 涉及时标 BLOCKED；system_facts 变更后跑 bash hooks/build-card-index.sh 重建索引。"
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "Write|Edit|MultiEdit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/hooks/check_source_lookup.py\" --hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "Read|Grep|Glob",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/hooks/record_read.py\" --hook",
+          "timeout": 10
+        }
+      ]
+    },
+    {
+      "matcher": "Write|Edit|MultiEdit",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/hooks/check_prd_focus.py\" --hook",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}

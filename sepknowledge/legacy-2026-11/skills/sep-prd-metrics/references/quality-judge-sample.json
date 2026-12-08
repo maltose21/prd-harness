@@ -1,0 +1,21 @@
+{
+  "_comment": "Hand-authored SAMPLE judgment fixture for quality_score.py — proves the LLM-as-Judge data flow end-to-end WITHOUT running a real judge this phase (see references/quality-judge-rubric.md). Keyed by prd_id. Scores are illustrative but grounded in PRD-2026-004's actual delivered content (L2, pure business language, field-level price tips). judge_model is deliberately DIFFERENT from generator_model to satisfy the hard different-model rule. Replace this fixture with real judge output when a distinct judge model is wired into quality_score._judge().",
+  "PRD-2026-004": {
+    "scores": {
+      "source_annotation": 88,
+      "field_coverage": 90,
+      "business_language": 96,
+      "risk_closure": 82
+    },
+    "evidence": {
+      "source_annotation": "价格提示三条规则均标注来源(创促规则复核无误)；仅个别默认值口径为产品自决",
+      "field_coverage": "四类活动分区(加价购/营销/普通/会创促)交互分支穷尽，字段级到位",
+      "business_language": "全文零技术术语泄漏，'创建促销/京东价/划线价'均业务语言",
+      "risk_closure": "'会创促'白名单式措辞的回归风险已在评审澄清并收敛，非阻塞"
+    },
+    "overall": 89,
+    "band": "L2",
+    "judge_model": "claude-sonnet-5",
+    "generator_model": "claude-opus-4-8"
+  }
+}

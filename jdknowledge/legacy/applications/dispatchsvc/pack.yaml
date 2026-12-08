@@ -1,0 +1,36 @@
+name: dispatchsvc
+role: 商业化_豆池报警 job2 / 京采豆→积分中台数据同步与对账报警 worker（sep 域）
+description: >-
+  京采豆（B2B 返利豆，积分种类 points_type=7）向积分中台迁移的数据分发/同步 worker。
+  消费京采豆数据变更消息，实时把账户余额、收支流水、售后单同步写入积分中台分库分表与搜索索引；
+  并以一组定时巡检 Job 提供豆池发放阈值预警（仅扫描派发，阈值判定+短信报警在下游台账服务）、
+  活动规则状态自动流转、京采豆与积分余额一致性对账、数据行级全量比对等监控报警能力。
+  不持有发放/扣减/过期核心算法，是 sep 域的数据同步与对账基础设施，非交易主链路。
+sourceOfTruth:
+  # dispatchsvc 是下游消费/同步方，不持有核心账务 SoT。以下为本仓真正自产、不依赖他仓的产物：
+  - 京采豆(points_type=7)→积分中台数据同步链路执行
+  - 豆池预警/余额对账/行级比对巡检报警信号（UMP businessAlarm）
+  # 注：活动规则(activity_rule)只读+委托 jpos 改状态、京采豆源库只读、积分中台目标库为写入目标，三者属主均在他仓（表外仓）。
+isConsumer: true
+repo: ~/jd-repos/dispatchsvc
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  poolWarning: [BR-DSP-001, BR-DSP-002, BR-DSP-003, BR-DSP-004, BR-DSP-005]
+  commonScan: [BR-DSP-006]
+  activityStatusFlow: [BR-DSP-007, BR-DSP-008]
+  scheduler: [BR-DSP-009, BR-DSP-010]
+  accountReconcile: [BR-DSP-011, BR-DSP-012, BR-DSP-013, BR-DSP-014, BR-DSP-015, BR-DSP-016, BR-DSP-017, BR-DSP-018]
+  rowCompare: [BR-DSP-019, BR-DSP-020, BR-DSP-021]
+  binlogSync: [BR-DSP-022, BR-DSP-023, BR-DSP-024, BR-DSP-025, BR-DSP-026, BR-DSP-027, BR-DSP-028, BR-DSP-029, BR-DSP-030, BR-DSP-031, BR-DSP-032]
+  backAmountFix: [BR-DSP-033, BR-DSP-034, BR-DSP-035]
+  dataRepair: [BR-DSP-036, BR-DSP-037]
+  freezeCleanup: [BR-DSP-038]
+  binlogChain: [BR-DSP-039, BR-DSP-040]

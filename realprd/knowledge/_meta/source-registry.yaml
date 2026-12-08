@@ -1,0 +1,131 @@
+---
+# 来源可信度分级
+confidence_levels:
+  - level: confirmed
+    description: "PM 亲口确认或评审会决议"
+    can_output: true
+    label: "[已确认]"
+    layer: product
+
+  - level: code_backed
+    description: "virtual-card-sdk 代码库验证存在对应实现"
+    can_output: true
+    label: "[代码验证]"
+    layer: core
+
+  - level: inferred
+    description: "AI 从代码/文档推断，待 PM 确认"
+    can_output: false
+    label: "⚠️ [AI推断:待确认]"
+    layer: product
+
+  - level: stale
+    description: "关联代码已变更，需重新确认"
+    can_output: false
+    label: "⚠️ [需验证:代码已变更]"
+    layer: core
+
+# 知识层定义
+layers:
+  - layer: core
+    description: "代码真相层 — 从 virtual-card-sdk 代码/研发文档提取的事实"
+    path_prefix: "knowledge/core/"
+    update_mechanism: "/sync-core 或 /distill（代码材料）"
+    priority: primary
+    tag_format: "[core:xxx]"
+
+  - layer: product
+    description: "产品验证层 — PM 确认/口述/PRD 沉淀的业务规则"
+    path_prefix: "knowledge/modules/"
+    update_mechanism: "/harvest, /learn, /intake"
+    priority: secondary
+    tag_format: "[来源:xxx]"
+
+  - layer: process
+    description: "过程规则层 — PRD 生成方法、需求类型骨架、现状接地闸门等流程约束"
+    path_prefix: "knowledge/process/"
+    update_mechanism: "PM 确认的方法论演进，或 /learn 晋升后人工更新"
+    priority: methodology
+    tag_format: "过程规则文件路径"
+
+  - layer: judgment
+    description: "判断依据层 — 从真实深查沉淀的现状能力清单和常见误判"
+    path_prefix: "knowledge/judgment-cards/"
+    update_mechanism: "终版 PRD 评审通过并上线落地后，经 PM 确认沉淀/更新"
+    priority: evidence_support
+    tag_format: "判断卡文件路径"
+
+  - layer: meta
+    description: "知识元数据层 — 图谱、来源注册、新鲜度、冲突、缺口和演进日志"
+    path_prefix: "knowledge/_meta/"
+    update_mechanism: "随实际知识写入、复核或确定性校验结果同步；不得为消除告警空刷"
+    priority: governance
+    tag_format: "元数据文件路径"
+
+# 冲突处理
+conflict_resolution:
+  rule: "Core 优先，差异标注到 PRD §7 待确认事项"
+  format: "⚠️ [core-product冲突] Core说：{core_claim}；产品层说：{product_claim} — 请确认"
+  action: "PM 确认后更新对应层"
+
+# 来源类型
+source_types:
+  - type: code_analysis
+    description: "virtual-card-sdk 代码库静态分析"
+    confidence: code_backed
+    layer: core
+    example: "代码库分析 2026-06"
+
+  - type: dev_docs
+    description: "研发团队提供的技术文档"
+    confidence: code_backed
+    layer: core
+    example: "研发文档 03-核心业务流程.md"
+
+  - type: pm_confirmation
+    description: "PM 在需求分析 session 中明确确认"
+    confidence: confirmed
+    layer: product
+    example: "PM确认 PRD-2026-001 Round1"
+
+  - type: meeting_decision
+    description: "评审会/讨论会决议"
+    confidence: confirmed
+    layer: product
+    example: "MTG-2026-0602 评审决议"
+
+  - type: prd_archive
+    description: "历史 PRD 文档记录"
+    confidence: code_backed
+    layer: product
+    example: "原始PRD PRD-2026-001"
+
+  - type: customer_qa
+    description: "客服 QA 对话记录提取"
+    confidence: inferred
+    layer: product
+    example: "客服QA 2026-06 导入"
+
+  - type: process_rule
+    description: "PRD 分析流程、骨架、质量标准等方法论规则"
+    confidence: confirmed
+    layer: process
+    example: "knowledge/process/reality-grounding.md"
+
+  - type: judgment_card
+    description: "真实需求深查后沉淀的能力判断卡"
+    confidence: code_backed
+    layer: judgment
+    example: "knowledge/judgment-cards/recommendation-recharge-tiers.md"
+
+# 三角验证规则
+triangle_verification:
+  three_sides: "Core层(代码事实) + Product层(PM确认) + 历史决策(来源可追溯)"
+  rules:
+    - match: 3
+      result: "[已确认] — 直接应用（core+product一致）"
+    - match: 2
+      result: "[高置信] — 可输出但标注来源"
+    - match: 1
+      result: "⚠️ [需验证] — 不作为确定性输出"
+  conflict_rule: "Core 与 Product 不一致时不算 match，标注为冲突"

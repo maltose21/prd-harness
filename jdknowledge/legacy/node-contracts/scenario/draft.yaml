@@ -1,0 +1,95 @@
+# node-contract · scenario/draft
+# Contract-only metadata. No PRD/template prose bodies.
+contract:
+  id: scenario.draft
+  title: Phase 2 产品 PRD
+  purpose: 基于已收敛 extract 结果生成含分析+溯源的产品级 PRD，Writer-Reviewer 迭代至纠错清零且 Reviewer 达 L1+（含 D7）。
+
+phase: draft
+entryCommand: /draft
+
+inputs:
+  - name: artifacts.extract.document
+    desc: extract 阶段收敛结果（须标注「可进入 Phase 2」或「可进入 Phase 1.5」）
+    required: true
+  - name: artifacts.design.document
+    desc: design 阶段方案草案（若上游走了 /design；判"复用/配置"直接进 draft 时无此输入）
+    required: false
+  - name: artifacts.extract.answers
+    desc: PM 对 [产品] 问题的回答
+    required: false
+
+outputs:
+  artifacts:
+    draft.document:
+      path: docs/prd/{prd_id}/draft/v{n}.md
+      desc: 产品级 PRD（全文业务语言 + 每字段溯源 + 置信度）
+    draft.reasoning:
+      path: docs/prd/{prd_id}/draft/v{n}.reasoning.md
+      desc: 推理轨迹（why + alt-rejected + 证据三态）；仅内部流转，deliver/harvest 不带
+    draft.review:
+      path: docs/prd/{prd_id}/draft/review-log.md
+      desc: Reviewer D1-D8 反向验证报告（两阶段隔离读：阶段1独立判定钉死 + 阶段2对照 + 达级判定）
+
+# draft-pipeline 编排 skill 未迁入 common/skills；流程由 /draft 命令驱动。
+orchestration:
+  driver: command:/draft
+  flow: 7 层知识接地 → 职责边界过滤 → Core-Modules 冲突检测 → 隐式关联扫描 → Writer-Reviewer Loop
+  note: domains/finance:jdbean-draft-pipeline 为域编排指引；primarySkill 取 domains/finance:jdbean-prd-writer，流程由 /draft 命令驱动。
+
+primarySkill:
+  pack: domains/finance
+  name: jdbean-prd-writer            # 按需求类型路由思维骨架撰写（D-skeleton/豆种/SN/CN5/MG）
+additionalSkills:
+  - pack: domains/finance
+    name: jdbean-prd-reviewer        # D1-D8 反向验证；D7 类型化思维完整性 + D8 独立底线追问
+  - pack: domains/finance
+    name: jdbean-scope-filter        # 接地阶段职责边界二次确认
+  - pack: common
+    name: jdbean-knowledge-loader    # 加载 global + 模块产品认知
+  - pack: common
+    name: jdbean-terminology-verifier # 并行校验术语一致性/系统归属
+  - pack: common
+    name: jdbean-constitution-checker # 并行校验财经宪法与核心原则
+
+mcp:
+  - name: codegraph
+    tools: [codegraph_search, codegraph_explore, codegraph_callers, codegraph_callees]
+    desc: draft 接地时按需做实时调用链/影响面核验；知识库 code-truth 仍只作静态摘要，冲突时抛问题。
+
+qualityGates:
+  - id: no-kb-write
+    desc: draft 阶段不写入知识库（中间产物，评审可反复改）。
+    source: commands/draft.md
+  - id: business-language
+    desc: 全文业务语言；每字段有溯源标注 + 置信度。
+    source: commands/draft.md
+  - id: reviewer-l1-plus
+    desc: 迭代至纠错清零且 Reviewer 报告达 L1+（含 D7 思维完整性）方可进入 Phase 3。
+    source: commands/draft.md
+  - id: reasoning-externalized
+    desc: Writer 除正文外产 v{n}.reasoning.md（why + alt-rejected + 证据三态）；正文纯业务语言，推理细节全进 reasoning。reasoning 仅内部流转。
+    source: domains/finance/skills/jdbean-draft-pipeline/SKILL.md
+  - id: reviewer-two-phase-isolation
+    desc: 存在 reasoning.md 时 Reviewer 两阶段隔离读——阶段1只读正文独立判并落盘钉死，阶段2才读 reasoning 对照，虚标/跳步为扣级信号。
+    source: domains/finance/skills/jdbean-prd-reviewer/SKILL.md
+  - id: d7-thinking-completeness
+    desc: PostWrite D7 快检——按需求类型核对核心模式存在性（决策类 M4/F2/M17；状态流转类 SM/E3/COMP/CN5/CN6；消费写类 SN/E6/CN1；展示聚合类 M10/DISP4）。核心模式缺失属 L1-6 不可降级。
+    source: hooks/hooks.json#PostToolUse.Write.d7
+    refs:
+      - { pack: common, name: prd-reviewer-checklist, path: common/knowledge/thinking-model-checklist.md }
+      - { pack: common, path: common/knowledge/thinking-model-grading.md }
+  - id: no-code-terms
+    desc: PreWrite 硬拦截——PRD 正文禁止 Java 类名/接口名/HTTP 状态码/表名（validate-prd-write.sh）。
+    source: hooks/hooks.json#PreToolUse.Write.command
+    refs:
+      - { pack: common, path: common/knowledge/standards/no-code-in-prd.md }
+  - id: source-annotation-coverage
+    desc: PostWrite 溯源标注覆盖率——§3 每条规则/边界/异常须有 [from:xxx] 或 ⚠️ [需确认:产品]。
+    source: hooks/hooks.json#PostToolUse.Write.source
+  - id: terminology-consistency
+    desc: 术语一致性 + 同义词冲突 + 系统归属校验（jdbean-terminology-verifier）。
+    source: common/skills/jdbean-terminology-verifier/SKILL.md
+  - id: constitution-compliance
+    desc: 财经宪法与 CLAUDE.md 核心原则合规（jdbean-constitution-checker）。
+    source: common/skills/jdbean-constitution-checker/SKILL.md

@@ -1,0 +1,45 @@
+# 节点契约：prototype（原型生成）— 仅描述接线与验收
+node: prototype
+kind: scenario
+phase: 2.7                                 # draft(2) 之后、deliver(3) 之前：为 deliver §3A 提供真实渲染产出
+optional: true                            # 按需：需求确无页面变更时豁免（见 constraints 显式豁免）
+inputs:
+  - docs/prd/<id>/draft/v*.md             # 前置：draft 已出，知道要可视化哪些功能点/字段/状态
+  - docs/prd/<id>/deliver/final.md        # 或从交付版取（二者皆可作为 PRD 输入）
+  - domains/finance/knowledge/architecture/frontend-context/   # 前端渲染档案 + design-tokens（视觉基座）
+primarySkill: {pack: domains/finance, name: sep-prototype-generate}
+additionalSkills:
+  - {pack: common, name: sep-knowledge-loader}       # 前置加载 capability-graph、design-tokens、frontend-context 入口锚
+tools:
+  - playwright                            # 路径A真实渲染：起前端仓 dev server + 拦截 mock + 截图（装在 ~/.npm-global）
+  - bash                                  # 起 ~/jd-repos/fed.shop-brand(shop) / 对应前端仓 dev server
+outputs:
+  - docs/prototypes/<id>/*.png            # ★真实渲染截图（deliver §3A 的强依赖输入，hook 校验此产物）
+  - docs/prototypes/<id>/*.html           # 与每张 png 同名的自包含原型存证（frame-01.png → frame-01.html）
+manualConfirmation: true
+# ⚠️ 执行力说明：本节点产出的 *.png 被 deliver 的 hard-hook 强依赖
+#   （common/hooks/validate-prd-write.sh Check9：deliver §3A 必须引用 docs/prototypes/<id>/*.png、
+#    且 png 磁盘存在、可识别为有效 PNG、路径归属当前 PRD 的 prototypes/<id>/，并有同名 html 存证，否则 Write 落盘 block）。这是"prototype 必须真跑、且产真图+存证"的硬齿轮——deliver 绕不过。
+#   ⚠️ 但"png 是真渲染还是手写"这层【无硬闸】：原「真实渲染硬闸(查 html el-*=0→block)」已删——
+#   查组件数=查AI质量判断，被 PRD-013 vendor 真组件库到虚构页轻松绕过（见 _meta/gate-design-principles.md）。
+#   Check9 只硬拦 html 存证是否存在，不判断 html 内容是否真渲染；真伪现由 completeness-checker + PM 靠 html 存证【人工复核】。
+qualityGates:
+  - 【PM 硬规则·2026-07-30】所有页面不许手写、C 端更要求真实。源码在(fed.shop-brand 已证实可真实渲染)=无合法降级理由；直接手写 C = 不合格。⚠️原「真实渲染硬闸(查 html el-*=0→block)」已删(查AI质量判断被绕，见 _meta/gate-design-principles.md)，现由 completeness-checker + PM 人工核 html 把关；"标了非真实渲染"不是免死金牌
+  - 新鲜度消费（必须读取 knowledge-loader 的「新鲜度告警」；过期 capability-graph/frontend-context/design-tokens 只能作为入口候选，截图前需用前端仓源码或真实渲染确认；确认不了就标 ⚠️[待补真锚]/⚠️[推断]，不得把过期入口锚当真实页面）
+  - 【降级门槛】走 C 手写前必须先真试 A/B 并在 docs/prototypes/<id>/_render-notes.md 留"A 具体卡在哪"的书面证据(起服务命令+报错/白屏+排查过程)，证明穷尽不通而非没试。无此文件=视为未穷尽 A/B，不得走 C
+  - 【html 存证】每张 png 必须保存同名 html(含真实 el-* 组件或 C 路径自包含页面)到 docs/prototypes/<id>/，如 frame-01.png → frame-01.html；这是 hard-hook Check9 的落盘条件，也是 completeness-checker/PM 人工复核真伪的凭据，并被 metrics deliver_validation 复检为 prototype_html_missing；只留 png 不留 html 会被阻断/判存疑
+  - 逐帧对照 ../../common/knowledge/interaction-path-matrix.md 的 7 必需帧矩阵，缺帧即不合格（不是"参考"，是逐帧点数的出图目标）。两帧最易漏、必查：第1帧「入口发起帧」(发起按钮须落在真实渲染入口页，非只画在手写目标弹窗) + 第7帧「确认后结果帧」(二次确认点确认之后的成功提示+列表刷新，不能只画到确认弹窗为止)
+  - 路径优先级：A(真实渲染截图) > B(真图DOM上改造) > C(手写兜底)。源码在、能起服务，就必须走 A/B；C 仅 A/B 穷尽不通时用
+  - 走 C 手写兜底的产物，必须显式标注"⚠️ 非真实渲染，样式来自 design-tokens 源码值"，不得冒充真实
+  - 字段真实性：表格列/表单字段/枚举来自前端信息架构或 PRD 真实值；编造字段是本节点最严重错误
+  - 入口上下文页必截且必真（治 PRD-2026-008* 病灶）：全状态清单第0张=功能所在真实入口页（按 capability-graph flow.进入 定位，画出菜单选中态+列表+入口按钮/齿轮）。三种不合格：①拿别的现成页凑背景(弹窗盖在错页上) ②只截脱离页面的孤立弹窗 ③入口页 caption 与贯通线真锚不符。对齐 completeness-checker F1.4 入口图核对 + interaction-path-matrix 第1帧
+  - 四动作入口各自截真页（治 007→013 系列真实同坑：查看执行结果蹭创建/设置弹窗、无独立入口，7篇实测5/7中招）：需求含「批量创建 + 查看执行结果」多动作时，查看结果帧的入口页应是**与创建帧不同的真实渲染入口页**（独立「计划管理·批次管理」菜单/常驻列表页，非创建弹窗内的任务列表）。对齐 completeness-checker F1.5 人工核 + action-entry-path-matrix 判据B。⚠️注意：判"独不独立"是设计判断非机械 grep，"齿轮"出现在现状痛点描述里不算挂齿轮
+  - 样式值只从 design-tokens.md 取，保证多原型观感统一
+  - 产出真图 png（路径A/B 截图）作为 deliver §3A 的输入——纯手写 html 无 png 会导致 deliver 被 hook 拦
+constraints:
+  - "产物只落 docs/prototypes/<id>/，不写知识库（原则 #13：PRD 阶段产物与知识分离）"
+  - 显式豁免：需求确无页面变更（纯后端）时，本节点可不产出，但 deliver §3A 须显式标注「本需求无页面变更」——豁免是显式声明，不是默默跳过
+  - 不替代 /draft、/deliver 的文本生成；不做知识沉淀（那是 /harvest）
+loop:
+  - 路径降级：A 起服务失败且穷尽排查(白屏/端口/mock结构) → 记录为什么不通 → 降 B/C
+  - 真实性回弹：若 deliver §3A 被 hook 拦(无 png) → 回本节点补真实渲染截图

@@ -1,0 +1,66 @@
+flowchart TB
+    subgraph Phase1["Phase 1: /extract 需求提取"]
+        BRD[BRD 输入] --> SCOPE[职责边界过滤]
+        SCOPE -->|不归我管| EXCLUDE[排除/标注为上游依赖]
+        SCOPE -->|归我管| EXTRACT[提取需求项]
+        EXTRACT --> TYPE0{先判需求类型}
+        TYPE0 --> SPLIT{按类型选拆分轴}
+        SPLIT -->|主轴/QPS/承接方/逻辑有差异| SPLIT_OUT[拆为独立功能点]
+        SPLIT -->|无差异| MERGE[合并描述]
+        SPLIT_OUT --> SIGNAL[模块维度 + 失效模式库 + 类型因子扫描]
+        MERGE --> SIGNAL
+        SIGNAL -->|触发| SELF_DECIDE{第0关自决闸}
+        SIGNAL -->|未触发| CLEAN[标记为已明确]
+        SELF_DECIDE -->|KB/BRD/代码可推| DELEGATE[代拍并留否决]
+        SELF_DECIDE -->|仍不可自决| QUESTION[生成追问候选]
+        QUESTION --> FILTER{自决检查\n+ 职责边界过滤}
+        FILTER -->|知识库已有/BRD已答| DROP[不追问]
+        FILTER -->|只能人定| ROUTE[三方路由输出]
+        ROUTE --> PM_ANS[PM 回答]
+        DELEGATE --> PHASE15_READY[进入 Phase 1.5]
+        PM_ANS -->|问题清零| PHASE15_READY
+        PM_ANS -->|还有问题| QUESTION
+    end
+
+    subgraph Phase15["Phase 1.5: /design 产品方案 feature list"]
+        PHASE15_READY --> DIM[维度分解 + 组合矩阵]
+        DIM --> TYPE{判需求类型}
+        TYPE -->|决策/状态流转\n消费写/展示聚合| SPLIT_FEATURE[按类型主轴拆 feature list]
+        SPLIT_FEATURE --> SOL_REVIEW[Solution Reviewer 独立审核]
+        SOL_REVIEW --> DESIGN_FINDINGS{严重问题?}
+        DESIGN_FINDINGS -->|有| SPLIT_FEATURE
+        DESIGN_FINDINGS -->|无/降级| DESIGN_READY[进入 Phase 2]
+    end
+
+    subgraph Phase2["Phase 2: /draft Writer-Reviewer Loop"]
+        DESIGN_READY --> WRITER[Writer skill 照 feature list 撰写]
+        WRITER -->|知识前置读取| KB[(知识库\nCore + Product)]
+        WRITER --> PRD_V1[PRD v1]
+        PRD_V1 --> REVIEWER[Reviewer skill 独立验证]
+        REVIEWER -->|从 KB 出发反查| KB
+        REVIEWER --> FINDINGS{发现问题?}
+        FINDINGS -->|有| FIX[Writer 修正]
+        FIX --> REVIEWER
+        FINDINGS -->|无,达到 L1+| PM_REVIEW[PM 审阅]
+        PM_REVIEW -->|有纠错| CORRECTIONS[记录 corrections.md + 候选规则]
+        CORRECTIONS --> WRITER
+        PM_REVIEW -->|零纠错| PHASE3[进入 Phase 3]
+    end
+
+    subgraph Phase3["Phase 3: /deliver 交付"]
+        PHASE3 --> TRIM[裁剪为交付版]
+        TRIM --> FINAL[交付 PRD]
+        FINAL --> WAIT_REVIEW[等待线下评审与上线]
+    end
+
+    subgraph PostLaunch["上线后知识治理"]
+        WAIT_REVIEW --> REVIEW_DONE{线下评审通过\n且上线落地?}
+        REVIEW_DONE -->|是, PM 主动发起| HARVEST[/harvest 知识采集]
+        REVIEW_DONE -->|否| NO_HARVEST[PRD 阶段不沉淀]
+    end
+
+    style Phase1 fill:#f0f4ff,stroke:#4a6fa5
+    style Phase15 fill:#eefcf8,stroke:#349980
+    style Phase2 fill:#f0fff4,stroke:#4aa56f
+    style Phase3 fill:#fff8f0,stroke:#a5854a
+    style PostLaunch fill:#fff8f0,stroke:#a5854a,stroke-dasharray: 5 5

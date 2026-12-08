@@ -1,0 +1,64 @@
+# node-contract · scenario/deliver
+# Contract-only metadata. No PRD/template prose bodies.
+contract:
+  id: scenario.deliver
+  title: Phase 3 交付版 PRD
+  purpose: 从已收敛 draft 裁剪生成简洁交付版 PRD（去分析、去来源），4 维精简验证全通过后收尾。
+
+phase: deliver
+entryCommand: /deliver
+
+inputs:
+  - name: artifacts.draft.document
+    desc: draft 阶段收敛结果（须标注「可进入 Phase 3」、Reviewer D1-D8 验证通过）
+    required: true
+
+outputs:
+  artifacts:
+    deliver.document:
+      path: docs/prd/{prd_id}/deliver/final.md
+      desc: 交付版 PRD（零技术术语、零来源标注、简洁准确）
+
+# deliver-pipeline 编排 skill 未迁入 common/skills；流程由 /deliver 命令驱动。
+orchestration:
+  driver: command:/deliver
+  flow: 裁剪 → 输出 → 4 维精简验证（语言合规 + 完整性 + 术语一致 + 宪法合规）
+  note: domains/finance:jdbean-deliver-pipeline 为域编排指引；primarySkill 取 common:jdbean-language-compliance，流程由 /deliver 命令驱动。
+
+primarySkill:
+  pack: common
+  name: jdbean-language-compliance   # 业务语言合规（含软技术表达捕捉）
+additionalSkills:
+  - pack: common
+    name: jdbean-completeness-checker # 6 段交付版结构完整性 + 功能点子字段/结构化块保全
+  - pack: common
+    name: jdbean-terminology-verifier # 术语一致性 + 系统归属
+  - pack: common
+    name: jdbean-constitution-checker # 财经宪法 + deliver 去溯源合规
+
+qualityGates:
+  - id: zero-tech-zero-source
+    desc: 交付版零技术术语、零来源标注。
+    source: commands/deliver.md
+  - id: trim-preserves-requirements
+    desc: 裁剪不得丢失功能需求的场景/规则/边界/异常。
+    source: commands/deliver.md
+  - id: six-delivery-sections
+    desc: 6 段交付版章节齐全，且不得残留 draft-only 章节（jdbean-completeness-checker 校验）。
+    source: commands/deliver.md
+    refs:
+      - { pack: common, path: common/templates/deliver-prd.md }
+  - id: business-language-final
+    desc: 终稿全文业务语言（jdbean-language-compliance 校验）。
+    source: commands/deliver.md
+    refs:
+      - { pack: common, path: common/knowledge/standards/no-code-in-prd.md }
+  - id: terminology-consistency
+    desc: 交付版术语一致性 + 系统归属准确（jdbean-terminology-verifier 校验）。
+    source: commands/deliver.md
+  - id: constitution-compliance
+    desc: 交付版不违反财经宪法与 CLAUDE.md 核心原则，且无来源/置信度/路由标注残留（jdbean-constitution-checker 校验）。
+    source: commands/deliver.md
+  - id: no-auto-harvest
+    desc: 不自动触发 /harvest，仅提示手动运行；harvest 须终版确认且使用带来源标注的 output/draft 版本，不使用 deliver/final.md。
+    source: commands/deliver.md

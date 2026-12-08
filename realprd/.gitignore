@@ -1,0 +1,31 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
+*.tmp
+*.bak
+*.pyc
+
+# Python venv / LangGraph 迁移(路B)
+.venv/
+venv/
+*.egg-info/
+.python-version
+
+# Historical all-in-one package is archived under deliverables/ and must not be
+# restored as an active plugin skill.
+skills/card-prd-allinone/
+
+# 卡平台源码(外部克隆自 GitLab,只读参考,自带git,不进基线)
+knowledge/code-context/virtual-card-sdk/
+.engine-checkpoints.sqlite*
+
+# L0 card index: deterministic derived artifact (rebuilt by hooks/build-card-index.sh
+# on every indexed-layer write via postwrite hook; also rebuilt by tests).
+knowledge/_index/
+
+# 复盘采集的个人会话快照（隐私，不入库；新脚本默认落系统临时区）
+source-snapshots/

@@ -1,0 +1,44 @@
+flowchart TD
+    Start(["需求提出（/extract）"]) --> Gate0
+
+    Gate0{"闸1 · 自决优先闸<br/>【skill: extract-pipeline + question-router】<br/>这问题该问人吗？"}
+    Gate0 -->|"UX/交互 → 自己拍<br/>代码能查 → 去查<br/>知识库有 → 直接用"| SelfDecide["AI 自己定<br/>写进正文 + 一句依据"]
+    Gate0 -->|"真取决于 PM 主观意图<br/>/ 业务约束 / 优先级"| AskPM["列入待办问 PM<br/>（只剩真该问的）"]
+
+    SelfDecide --> Gate1
+    AskPM --> Gate1
+
+    Gate1{"闸2 · 判定闸门<br/>【skill: extract-pipeline · Step4.5】<br/>现状能力撑得住吗？<br/>(codegraph 查全清单·不抽样·两仓都查)"}
+    Gate1 -->|"复用 / 配置<br/>有现成解法"| Draft
+    Gate1 -->|"要改底层<br/>gap 真实存在"| AdvJudge
+
+    AdvJudge{"对抗关 A · 判定对抗<br/>【干净 subagent + codegraph】<br/>现有能力真覆盖？有没有漏掉现成解法？"}
+    AdvJudge -->|"打回：查出现成能力"| Gate1
+    AdvJudge -->|"确认要改底层"| Design
+
+    Design["闸3 · 方案设计<br/>【skill: solution-design】<br/>五段证据链（每段 codegraph 实锤）<br/>现状→gap→改造→影响面→失效自审"]
+    Design --> AdvDesign
+
+    AdvDesign{"对抗关 B · 方案对抗<br/>【干净 subagent · 挑剔资深研发】<br/>揪冒充实锤的推测 / 抽样漏的要害"}
+    AdvDesign -->|"致命洞 · 方案层错"| Design
+    AdvDesign -->|"致命洞 · 判定层错"| Gate1
+    AdvDesign -->|"无洞 / 达3轮上限"| DesignOut
+
+    DesignOut(["方案草案 design/&lt;需求&gt;.md<br/>盲区诚实标·未收敛→🔧待产研确认"]) --> Draft
+
+    Draft["写 PRD（/draft）<br/>【skill: prd-writer ↔ prd-reviewer loop】<br/>读 design 翻译成产品语言<br/>技术细节留 design 不进正文"]
+    Draft --> Deliver
+
+    Deliver(["交付（/deliver）<br/>【skill: deliver-pipeline】<br/>§3A 交互与页面必含（缺失阻断）"])
+    Deliver --> Human(["人 = 终审拍板<br/>（AI 已把能定的都定了）"])
+
+    style Gate0 fill:#fff3cd,stroke:#d39e00,stroke-width:2px
+    style Gate1 fill:#fff3cd,stroke:#d39e00,stroke-width:2px
+    style Design fill:#d1ecf1,stroke:#0c5460,stroke-width:2px
+    style AdvJudge fill:#f8d7da,stroke:#721c24,stroke-width:2px
+    style AdvDesign fill:#f8d7da,stroke:#721c24,stroke-width:2px
+    style SelfDecide fill:#d4edda,stroke:#155724
+    style Draft fill:#d4edda,stroke:#155724
+    style DesignOut fill:#d4edda,stroke:#155724
+    style Deliver fill:#d4edda,stroke:#155724
+    style Human fill:#cce5ff,stroke:#004085,stroke-width:2px

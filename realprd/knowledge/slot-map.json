@@ -1,0 +1,4765 @@
+{
+  "schema_version": 1,
+  "generated_from": "cards/**/*.md",
+  "count": 11,
+  "slots": {
+    "business-rule:定义": [
+      {
+        "id": "AGGREGATE-RULE-001",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-001.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-002",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-002.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-003",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-003.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-004",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-004.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-005",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-005.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-006",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-006.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-007",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-007.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-008",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-001",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-001.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-002",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-002.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-003",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-003.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-004",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-004.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-005",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-005.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-006",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-006.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-007",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-007.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-008",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-009",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-009.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-010",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-010.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-011",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-011.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-012",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-012.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-001",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-001.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-002",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-002.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-003",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-003.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-004",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-001",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-001.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-002",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-002.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-003",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-003.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-004",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-005",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-005.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-006",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-006.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-007",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-007.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-008",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-008.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-009",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-009.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-010",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-010.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-011",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-011.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-012",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-012.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-013",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-013.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-014",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-014.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-015",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-015.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-016",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-016.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-017",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-017.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-018",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-018.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-019",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-019.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-020",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-020.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-021",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-021.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-022",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-022.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-023",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-023.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-024",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-024.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-001",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-001.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-002",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-002.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-003",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-003.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-004",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-004.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-005",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-005.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-006",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-006.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-007",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-001",
+        "path": "cards/30-business-rules/GLOBAL-RULE-001.md"
+      },
+      {
+        "id": "GLOBAL-RULE-002",
+        "path": "cards/30-business-rules/GLOBAL-RULE-002.md"
+      },
+      {
+        "id": "GLOBAL-RULE-003",
+        "path": "cards/30-business-rules/GLOBAL-RULE-003.md"
+      },
+      {
+        "id": "GLOBAL-RULE-004",
+        "path": "cards/30-business-rules/GLOBAL-RULE-004.md"
+      },
+      {
+        "id": "GLOBAL-RULE-005",
+        "path": "cards/30-business-rules/GLOBAL-RULE-005.md"
+      },
+      {
+        "id": "GLOBAL-RULE-006",
+        "path": "cards/30-business-rules/GLOBAL-RULE-006.md"
+      },
+      {
+        "id": "GLOBAL-RULE-007",
+        "path": "cards/30-business-rules/GLOBAL-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-008",
+        "path": "cards/30-business-rules/GLOBAL-RULE-008.md"
+      },
+      {
+        "id": "GLOBAL-RULE-009",
+        "path": "cards/30-business-rules/GLOBAL-RULE-009.md"
+      },
+      {
+        "id": "GLOBAL-RULE-010",
+        "path": "cards/30-business-rules/GLOBAL-RULE-010.md"
+      },
+      {
+        "id": "GLOBAL-RULE-011",
+        "path": "cards/30-business-rules/GLOBAL-RULE-011.md"
+      },
+      {
+        "id": "GLOBAL-RULE-012",
+        "path": "cards/30-business-rules/GLOBAL-RULE-012.md"
+      },
+      {
+        "id": "GLOBAL-RULE-013",
+        "path": "cards/30-business-rules/GLOBAL-RULE-013.md"
+      },
+      {
+        "id": "GLOBAL-RULE-014",
+        "path": "cards/30-business-rules/GLOBAL-RULE-014.md"
+      },
+      {
+        "id": "GLOBAL-RULE-015",
+        "path": "cards/30-business-rules/GLOBAL-RULE-015.md"
+      },
+      {
+        "id": "GLOBAL-RULE-016",
+        "path": "cards/30-business-rules/GLOBAL-RULE-016.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-001",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-001.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-002",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-002.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-003",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-003.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-004",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-004.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-005",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-005.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-006",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-006.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-007",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-007.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-008",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-008.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-009",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-001",
+        "path": "cards/30-business-rules/MEALCARD-RULE-001.md"
+      },
+      {
+        "id": "MEALCARD-RULE-002",
+        "path": "cards/30-business-rules/MEALCARD-RULE-002.md"
+      },
+      {
+        "id": "MEALCARD-RULE-003",
+        "path": "cards/30-business-rules/MEALCARD-RULE-003.md"
+      },
+      {
+        "id": "MEALCARD-RULE-004",
+        "path": "cards/30-business-rules/MEALCARD-RULE-004.md"
+      },
+      {
+        "id": "MEALCARD-RULE-005",
+        "path": "cards/30-business-rules/MEALCARD-RULE-005.md"
+      },
+      {
+        "id": "MEALCARD-RULE-006",
+        "path": "cards/30-business-rules/MEALCARD-RULE-006.md"
+      },
+      {
+        "id": "MEALCARD-RULE-007",
+        "path": "cards/30-business-rules/MEALCARD-RULE-007.md"
+      },
+      {
+        "id": "MEALCARD-RULE-008",
+        "path": "cards/30-business-rules/MEALCARD-RULE-008.md"
+      },
+      {
+        "id": "MEALCARD-RULE-009",
+        "path": "cards/30-business-rules/MEALCARD-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-010",
+        "path": "cards/30-business-rules/MEALCARD-RULE-010.md"
+      },
+      {
+        "id": "MEALCARD-RULE-011",
+        "path": "cards/30-business-rules/MEALCARD-RULE-011.md"
+      },
+      {
+        "id": "MEALCARD-RULE-012",
+        "path": "cards/30-business-rules/MEALCARD-RULE-012.md"
+      },
+      {
+        "id": "MEALCARD-RULE-013",
+        "path": "cards/30-business-rules/MEALCARD-RULE-013.md"
+      },
+      {
+        "id": "MEALCARD-RULE-014",
+        "path": "cards/30-business-rules/MEALCARD-RULE-014.md"
+      },
+      {
+        "id": "MEALCARD-RULE-015",
+        "path": "cards/30-business-rules/MEALCARD-RULE-015.md"
+      },
+      {
+        "id": "MEALCARD-RULE-016",
+        "path": "cards/30-business-rules/MEALCARD-RULE-016.md"
+      },
+      {
+        "id": "MEALCARD-RULE-017",
+        "path": "cards/30-business-rules/MEALCARD-RULE-017.md"
+      },
+      {
+        "id": "MEALCARD-RULE-018",
+        "path": "cards/30-business-rules/MEALCARD-RULE-018.md"
+      },
+      {
+        "id": "MEALCARD-RULE-019",
+        "path": "cards/30-business-rules/MEALCARD-RULE-019.md"
+      },
+      {
+        "id": "MEALCARD-RULE-020",
+        "path": "cards/30-business-rules/MEALCARD-RULE-020.md"
+      },
+      {
+        "id": "MEALCARD-RULE-021",
+        "path": "cards/30-business-rules/MEALCARD-RULE-021.md"
+      },
+      {
+        "id": "MEALCARD-RULE-022",
+        "path": "cards/30-business-rules/MEALCARD-RULE-022.md"
+      },
+      {
+        "id": "MEALCARD-RULE-023",
+        "path": "cards/30-business-rules/MEALCARD-RULE-023.md"
+      },
+      {
+        "id": "MYCARDS-RULE-001",
+        "path": "cards/30-business-rules/MYCARDS-RULE-001.md"
+      },
+      {
+        "id": "MYCARDS-RULE-002",
+        "path": "cards/30-business-rules/MYCARDS-RULE-002.md"
+      },
+      {
+        "id": "MYCARDS-RULE-003",
+        "path": "cards/30-business-rules/MYCARDS-RULE-003.md"
+      },
+      {
+        "id": "MYCARDS-RULE-004",
+        "path": "cards/30-business-rules/MYCARDS-RULE-004.md"
+      },
+      {
+        "id": "MYCARDS-RULE-005",
+        "path": "cards/30-business-rules/MYCARDS-RULE-005.md"
+      },
+      {
+        "id": "MYCARDS-RULE-006",
+        "path": "cards/30-business-rules/MYCARDS-RULE-006.md"
+      },
+      {
+        "id": "MYCARDS-RULE-007",
+        "path": "cards/30-business-rules/MYCARDS-RULE-007.md"
+      },
+      {
+        "id": "MYCARDS-RULE-008",
+        "path": "cards/30-business-rules/MYCARDS-RULE-008.md"
+      },
+      {
+        "id": "MYCARDS-RULE-009",
+        "path": "cards/30-business-rules/MYCARDS-RULE-009.md"
+      },
+      {
+        "id": "MYCARDS-RULE-010",
+        "path": "cards/30-business-rules/MYCARDS-RULE-010.md"
+      },
+      {
+        "id": "MYCARDS-RULE-011",
+        "path": "cards/30-business-rules/MYCARDS-RULE-011.md"
+      },
+      {
+        "id": "MYCARDS-RULE-012",
+        "path": "cards/30-business-rules/MYCARDS-RULE-012.md"
+      },
+      {
+        "id": "MYCARDS-RULE-013",
+        "path": "cards/30-business-rules/MYCARDS-RULE-013.md"
+      },
+      {
+        "id": "MYCARDS-RULE-014",
+        "path": "cards/30-business-rules/MYCARDS-RULE-014.md"
+      },
+      {
+        "id": "MYCARDS-RULE-015",
+        "path": "cards/30-business-rules/MYCARDS-RULE-015.md"
+      },
+      {
+        "id": "MYCARDS-RULE-016",
+        "path": "cards/30-business-rules/MYCARDS-RULE-016.md"
+      },
+      {
+        "id": "MYCARDS-RULE-017",
+        "path": "cards/30-business-rules/MYCARDS-RULE-017.md"
+      },
+      {
+        "id": "MYCARDS-RULE-018",
+        "path": "cards/30-business-rules/MYCARDS-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-001",
+        "path": "cards/30-business-rules/RECHARGE-RULE-001.md"
+      },
+      {
+        "id": "RECHARGE-RULE-002",
+        "path": "cards/30-business-rules/RECHARGE-RULE-002.md"
+      },
+      {
+        "id": "RECHARGE-RULE-003",
+        "path": "cards/30-business-rules/RECHARGE-RULE-003.md"
+      },
+      {
+        "id": "RECHARGE-RULE-004",
+        "path": "cards/30-business-rules/RECHARGE-RULE-004.md"
+      },
+      {
+        "id": "RECHARGE-RULE-005",
+        "path": "cards/30-business-rules/RECHARGE-RULE-005.md"
+      },
+      {
+        "id": "RECHARGE-RULE-006",
+        "path": "cards/30-business-rules/RECHARGE-RULE-006.md"
+      },
+      {
+        "id": "RECHARGE-RULE-007",
+        "path": "cards/30-business-rules/RECHARGE-RULE-007.md"
+      },
+      {
+        "id": "RECHARGE-RULE-008",
+        "path": "cards/30-business-rules/RECHARGE-RULE-008.md"
+      },
+      {
+        "id": "RECHARGE-RULE-009",
+        "path": "cards/30-business-rules/RECHARGE-RULE-009.md"
+      },
+      {
+        "id": "RECHARGE-RULE-010",
+        "path": "cards/30-business-rules/RECHARGE-RULE-010.md"
+      },
+      {
+        "id": "RECHARGE-RULE-011",
+        "path": "cards/30-business-rules/RECHARGE-RULE-011.md"
+      },
+      {
+        "id": "RECHARGE-RULE-012",
+        "path": "cards/30-business-rules/RECHARGE-RULE-012.md"
+      },
+      {
+        "id": "RECHARGE-RULE-013",
+        "path": "cards/30-business-rules/RECHARGE-RULE-013.md"
+      },
+      {
+        "id": "RECHARGE-RULE-014",
+        "path": "cards/30-business-rules/RECHARGE-RULE-014.md"
+      },
+      {
+        "id": "RECHARGE-RULE-015",
+        "path": "cards/30-business-rules/RECHARGE-RULE-015.md"
+      },
+      {
+        "id": "RECHARGE-RULE-016",
+        "path": "cards/30-business-rules/RECHARGE-RULE-016.md"
+      },
+      {
+        "id": "RECHARGE-RULE-017",
+        "path": "cards/30-business-rules/RECHARGE-RULE-017.md"
+      },
+      {
+        "id": "RECHARGE-RULE-018",
+        "path": "cards/30-business-rules/RECHARGE-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-019",
+        "path": "cards/30-business-rules/RECHARGE-RULE-019.md"
+      },
+      {
+        "id": "RECHARGE-RULE-020",
+        "path": "cards/30-business-rules/RECHARGE-RULE-020.md"
+      },
+      {
+        "id": "RECHARGE-RULE-021",
+        "path": "cards/30-business-rules/RECHARGE-RULE-021.md"
+      },
+      {
+        "id": "RECHARGE-RULE-022",
+        "path": "cards/30-business-rules/RECHARGE-RULE-022.md"
+      },
+      {
+        "id": "RECHARGE-RULE-023",
+        "path": "cards/30-business-rules/RECHARGE-RULE-023.md"
+      },
+      {
+        "id": "RECHARGE-RULE-024",
+        "path": "cards/30-business-rules/RECHARGE-RULE-024.md"
+      },
+      {
+        "id": "RECHARGE-RULE-025",
+        "path": "cards/30-business-rules/RECHARGE-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-001",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-002",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-003",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-003.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-004",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-004.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-005",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-005.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-006",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-006.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-007",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-007.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-008",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-008.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-009",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-009.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-010",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-010.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-011",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-011.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-012",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-012.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-013",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-013.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-014",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-014.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-015",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-015.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-016",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-016.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-017",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-017.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-018",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-018.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-019",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-019.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-020",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-020.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-021",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-021.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-022",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-022.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-023",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-023.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-024",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-024.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-025",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-026",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-026.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-027",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-027.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-028",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-028.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-029",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-029.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-001",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-001.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-002",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-002.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-003",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-003.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-004",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-004.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-005",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-005.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-006",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-006.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-007",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-007.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-008",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-008.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-009",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-009.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-010",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-010.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-011",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-011.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-012",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-012.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-013",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-013.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-014",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-014.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-015",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-015.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-016",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-016.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-017",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-017.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-018",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-018.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-019",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-019.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-020",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-020.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-021",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-021.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-022",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-022.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-023",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-023.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-024",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-024.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-025",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-025.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-026",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-026.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-027",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-027.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-028",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-028.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-029",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-029.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-001",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-002",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-003",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-003.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-004",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-004.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-005",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-005.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-006",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-006.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-007",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-007.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-008",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-008.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-009",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-009.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-010",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-010.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-011",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-011.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-012",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-012.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-013",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-013.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-014",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-014.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-015",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-015.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-016",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-016.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-017",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-017.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-018",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-018.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-019",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-019.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-020",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-020.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-021",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-021.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-022",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-022.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-023",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-023.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-024",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-024.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-025",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-025.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-001",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-001.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-002",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-003",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-003.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-004",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-004.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-005",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-005.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-006",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-006.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-007",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-007.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-008",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-008.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-009",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-009.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-010",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-010.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-011",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-011.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-012",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-012.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-013",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-013.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-014",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-014.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-015",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-015.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-016",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-016.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-017",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-017.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-018",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-018.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-019",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-019.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-020",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-020.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-001",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-002",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-002.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-003",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-003.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-004",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-004.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-005",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-005.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-006",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-006.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-007",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-007.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-008",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-008.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-009",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-009.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-010",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-010.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-011",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-011.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-012",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-012.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-013",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-013.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-014",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-014.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-015",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-015.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-016",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-016.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-017",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-017.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-018",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-018.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-019",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-019.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-020",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-020.md"
+      }
+    ],
+    "business-rule:结构": [
+      {
+        "id": "AGGREGATE-RULE-001",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-001.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-002",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-002.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-003",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-003.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-004",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-004.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-005",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-005.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-006",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-006.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-007",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-007.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-008",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-001",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-001.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-002",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-002.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-003",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-003.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-004",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-004.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-005",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-005.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-006",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-006.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-007",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-007.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-008",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-009",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-009.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-010",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-010.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-011",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-011.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-012",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-012.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-001",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-001.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-002",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-002.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-003",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-003.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-004",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-001",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-001.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-002",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-002.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-003",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-003.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-004",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-005",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-005.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-006",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-006.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-007",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-007.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-008",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-008.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-009",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-009.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-010",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-010.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-011",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-011.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-012",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-012.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-013",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-013.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-014",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-014.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-015",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-015.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-016",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-016.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-017",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-017.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-018",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-018.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-019",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-019.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-020",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-020.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-021",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-021.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-022",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-022.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-023",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-023.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-024",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-024.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-001",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-001.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-002",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-002.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-003",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-003.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-004",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-004.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-005",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-005.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-006",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-006.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-007",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-001",
+        "path": "cards/30-business-rules/GLOBAL-RULE-001.md"
+      },
+      {
+        "id": "GLOBAL-RULE-002",
+        "path": "cards/30-business-rules/GLOBAL-RULE-002.md"
+      },
+      {
+        "id": "GLOBAL-RULE-003",
+        "path": "cards/30-business-rules/GLOBAL-RULE-003.md"
+      },
+      {
+        "id": "GLOBAL-RULE-004",
+        "path": "cards/30-business-rules/GLOBAL-RULE-004.md"
+      },
+      {
+        "id": "GLOBAL-RULE-005",
+        "path": "cards/30-business-rules/GLOBAL-RULE-005.md"
+      },
+      {
+        "id": "GLOBAL-RULE-006",
+        "path": "cards/30-business-rules/GLOBAL-RULE-006.md"
+      },
+      {
+        "id": "GLOBAL-RULE-007",
+        "path": "cards/30-business-rules/GLOBAL-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-008",
+        "path": "cards/30-business-rules/GLOBAL-RULE-008.md"
+      },
+      {
+        "id": "GLOBAL-RULE-009",
+        "path": "cards/30-business-rules/GLOBAL-RULE-009.md"
+      },
+      {
+        "id": "GLOBAL-RULE-010",
+        "path": "cards/30-business-rules/GLOBAL-RULE-010.md"
+      },
+      {
+        "id": "GLOBAL-RULE-011",
+        "path": "cards/30-business-rules/GLOBAL-RULE-011.md"
+      },
+      {
+        "id": "GLOBAL-RULE-012",
+        "path": "cards/30-business-rules/GLOBAL-RULE-012.md"
+      },
+      {
+        "id": "GLOBAL-RULE-013",
+        "path": "cards/30-business-rules/GLOBAL-RULE-013.md"
+      },
+      {
+        "id": "GLOBAL-RULE-014",
+        "path": "cards/30-business-rules/GLOBAL-RULE-014.md"
+      },
+      {
+        "id": "GLOBAL-RULE-015",
+        "path": "cards/30-business-rules/GLOBAL-RULE-015.md"
+      },
+      {
+        "id": "GLOBAL-RULE-016",
+        "path": "cards/30-business-rules/GLOBAL-RULE-016.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-001",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-001.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-002",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-002.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-003",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-003.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-004",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-004.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-005",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-005.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-006",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-006.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-007",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-007.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-008",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-008.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-009",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-001",
+        "path": "cards/30-business-rules/MEALCARD-RULE-001.md"
+      },
+      {
+        "id": "MEALCARD-RULE-002",
+        "path": "cards/30-business-rules/MEALCARD-RULE-002.md"
+      },
+      {
+        "id": "MEALCARD-RULE-003",
+        "path": "cards/30-business-rules/MEALCARD-RULE-003.md"
+      },
+      {
+        "id": "MEALCARD-RULE-004",
+        "path": "cards/30-business-rules/MEALCARD-RULE-004.md"
+      },
+      {
+        "id": "MEALCARD-RULE-005",
+        "path": "cards/30-business-rules/MEALCARD-RULE-005.md"
+      },
+      {
+        "id": "MEALCARD-RULE-006",
+        "path": "cards/30-business-rules/MEALCARD-RULE-006.md"
+      },
+      {
+        "id": "MEALCARD-RULE-007",
+        "path": "cards/30-business-rules/MEALCARD-RULE-007.md"
+      },
+      {
+        "id": "MEALCARD-RULE-008",
+        "path": "cards/30-business-rules/MEALCARD-RULE-008.md"
+      },
+      {
+        "id": "MEALCARD-RULE-009",
+        "path": "cards/30-business-rules/MEALCARD-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-010",
+        "path": "cards/30-business-rules/MEALCARD-RULE-010.md"
+      },
+      {
+        "id": "MEALCARD-RULE-011",
+        "path": "cards/30-business-rules/MEALCARD-RULE-011.md"
+      },
+      {
+        "id": "MEALCARD-RULE-012",
+        "path": "cards/30-business-rules/MEALCARD-RULE-012.md"
+      },
+      {
+        "id": "MEALCARD-RULE-013",
+        "path": "cards/30-business-rules/MEALCARD-RULE-013.md"
+      },
+      {
+        "id": "MEALCARD-RULE-014",
+        "path": "cards/30-business-rules/MEALCARD-RULE-014.md"
+      },
+      {
+        "id": "MEALCARD-RULE-015",
+        "path": "cards/30-business-rules/MEALCARD-RULE-015.md"
+      },
+      {
+        "id": "MEALCARD-RULE-016",
+        "path": "cards/30-business-rules/MEALCARD-RULE-016.md"
+      },
+      {
+        "id": "MEALCARD-RULE-017",
+        "path": "cards/30-business-rules/MEALCARD-RULE-017.md"
+      },
+      {
+        "id": "MEALCARD-RULE-018",
+        "path": "cards/30-business-rules/MEALCARD-RULE-018.md"
+      },
+      {
+        "id": "MEALCARD-RULE-019",
+        "path": "cards/30-business-rules/MEALCARD-RULE-019.md"
+      },
+      {
+        "id": "MEALCARD-RULE-020",
+        "path": "cards/30-business-rules/MEALCARD-RULE-020.md"
+      },
+      {
+        "id": "MEALCARD-RULE-021",
+        "path": "cards/30-business-rules/MEALCARD-RULE-021.md"
+      },
+      {
+        "id": "MEALCARD-RULE-022",
+        "path": "cards/30-business-rules/MEALCARD-RULE-022.md"
+      },
+      {
+        "id": "MEALCARD-RULE-023",
+        "path": "cards/30-business-rules/MEALCARD-RULE-023.md"
+      },
+      {
+        "id": "MYCARDS-RULE-001",
+        "path": "cards/30-business-rules/MYCARDS-RULE-001.md"
+      },
+      {
+        "id": "MYCARDS-RULE-002",
+        "path": "cards/30-business-rules/MYCARDS-RULE-002.md"
+      },
+      {
+        "id": "MYCARDS-RULE-003",
+        "path": "cards/30-business-rules/MYCARDS-RULE-003.md"
+      },
+      {
+        "id": "MYCARDS-RULE-004",
+        "path": "cards/30-business-rules/MYCARDS-RULE-004.md"
+      },
+      {
+        "id": "MYCARDS-RULE-005",
+        "path": "cards/30-business-rules/MYCARDS-RULE-005.md"
+      },
+      {
+        "id": "MYCARDS-RULE-006",
+        "path": "cards/30-business-rules/MYCARDS-RULE-006.md"
+      },
+      {
+        "id": "MYCARDS-RULE-007",
+        "path": "cards/30-business-rules/MYCARDS-RULE-007.md"
+      },
+      {
+        "id": "MYCARDS-RULE-008",
+        "path": "cards/30-business-rules/MYCARDS-RULE-008.md"
+      },
+      {
+        "id": "MYCARDS-RULE-009",
+        "path": "cards/30-business-rules/MYCARDS-RULE-009.md"
+      },
+      {
+        "id": "MYCARDS-RULE-010",
+        "path": "cards/30-business-rules/MYCARDS-RULE-010.md"
+      },
+      {
+        "id": "MYCARDS-RULE-011",
+        "path": "cards/30-business-rules/MYCARDS-RULE-011.md"
+      },
+      {
+        "id": "MYCARDS-RULE-012",
+        "path": "cards/30-business-rules/MYCARDS-RULE-012.md"
+      },
+      {
+        "id": "MYCARDS-RULE-013",
+        "path": "cards/30-business-rules/MYCARDS-RULE-013.md"
+      },
+      {
+        "id": "MYCARDS-RULE-014",
+        "path": "cards/30-business-rules/MYCARDS-RULE-014.md"
+      },
+      {
+        "id": "MYCARDS-RULE-015",
+        "path": "cards/30-business-rules/MYCARDS-RULE-015.md"
+      },
+      {
+        "id": "MYCARDS-RULE-016",
+        "path": "cards/30-business-rules/MYCARDS-RULE-016.md"
+      },
+      {
+        "id": "MYCARDS-RULE-017",
+        "path": "cards/30-business-rules/MYCARDS-RULE-017.md"
+      },
+      {
+        "id": "MYCARDS-RULE-018",
+        "path": "cards/30-business-rules/MYCARDS-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-001",
+        "path": "cards/30-business-rules/RECHARGE-RULE-001.md"
+      },
+      {
+        "id": "RECHARGE-RULE-002",
+        "path": "cards/30-business-rules/RECHARGE-RULE-002.md"
+      },
+      {
+        "id": "RECHARGE-RULE-003",
+        "path": "cards/30-business-rules/RECHARGE-RULE-003.md"
+      },
+      {
+        "id": "RECHARGE-RULE-004",
+        "path": "cards/30-business-rules/RECHARGE-RULE-004.md"
+      },
+      {
+        "id": "RECHARGE-RULE-005",
+        "path": "cards/30-business-rules/RECHARGE-RULE-005.md"
+      },
+      {
+        "id": "RECHARGE-RULE-006",
+        "path": "cards/30-business-rules/RECHARGE-RULE-006.md"
+      },
+      {
+        "id": "RECHARGE-RULE-007",
+        "path": "cards/30-business-rules/RECHARGE-RULE-007.md"
+      },
+      {
+        "id": "RECHARGE-RULE-008",
+        "path": "cards/30-business-rules/RECHARGE-RULE-008.md"
+      },
+      {
+        "id": "RECHARGE-RULE-009",
+        "path": "cards/30-business-rules/RECHARGE-RULE-009.md"
+      },
+      {
+        "id": "RECHARGE-RULE-010",
+        "path": "cards/30-business-rules/RECHARGE-RULE-010.md"
+      },
+      {
+        "id": "RECHARGE-RULE-011",
+        "path": "cards/30-business-rules/RECHARGE-RULE-011.md"
+      },
+      {
+        "id": "RECHARGE-RULE-012",
+        "path": "cards/30-business-rules/RECHARGE-RULE-012.md"
+      },
+      {
+        "id": "RECHARGE-RULE-013",
+        "path": "cards/30-business-rules/RECHARGE-RULE-013.md"
+      },
+      {
+        "id": "RECHARGE-RULE-014",
+        "path": "cards/30-business-rules/RECHARGE-RULE-014.md"
+      },
+      {
+        "id": "RECHARGE-RULE-015",
+        "path": "cards/30-business-rules/RECHARGE-RULE-015.md"
+      },
+      {
+        "id": "RECHARGE-RULE-016",
+        "path": "cards/30-business-rules/RECHARGE-RULE-016.md"
+      },
+      {
+        "id": "RECHARGE-RULE-017",
+        "path": "cards/30-business-rules/RECHARGE-RULE-017.md"
+      },
+      {
+        "id": "RECHARGE-RULE-018",
+        "path": "cards/30-business-rules/RECHARGE-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-019",
+        "path": "cards/30-business-rules/RECHARGE-RULE-019.md"
+      },
+      {
+        "id": "RECHARGE-RULE-020",
+        "path": "cards/30-business-rules/RECHARGE-RULE-020.md"
+      },
+      {
+        "id": "RECHARGE-RULE-021",
+        "path": "cards/30-business-rules/RECHARGE-RULE-021.md"
+      },
+      {
+        "id": "RECHARGE-RULE-022",
+        "path": "cards/30-business-rules/RECHARGE-RULE-022.md"
+      },
+      {
+        "id": "RECHARGE-RULE-023",
+        "path": "cards/30-business-rules/RECHARGE-RULE-023.md"
+      },
+      {
+        "id": "RECHARGE-RULE-024",
+        "path": "cards/30-business-rules/RECHARGE-RULE-024.md"
+      },
+      {
+        "id": "RECHARGE-RULE-025",
+        "path": "cards/30-business-rules/RECHARGE-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-001",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-002",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-003",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-003.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-004",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-004.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-005",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-005.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-006",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-006.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-007",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-007.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-008",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-008.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-009",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-009.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-010",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-010.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-011",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-011.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-012",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-012.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-013",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-013.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-014",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-014.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-015",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-015.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-016",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-016.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-017",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-017.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-018",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-018.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-019",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-019.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-020",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-020.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-021",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-021.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-022",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-022.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-023",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-023.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-024",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-024.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-025",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-026",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-026.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-027",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-027.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-028",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-028.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-029",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-029.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-001",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-001.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-002",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-002.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-003",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-003.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-004",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-004.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-005",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-005.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-006",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-006.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-007",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-007.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-008",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-008.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-009",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-009.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-010",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-010.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-011",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-011.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-012",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-012.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-013",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-013.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-014",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-014.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-015",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-015.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-016",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-016.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-017",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-017.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-018",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-018.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-019",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-019.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-020",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-020.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-021",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-021.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-022",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-022.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-023",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-023.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-024",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-024.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-025",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-025.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-026",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-026.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-027",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-027.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-028",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-028.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-029",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-029.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-001",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-002",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-003",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-003.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-004",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-004.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-005",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-005.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-006",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-006.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-007",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-007.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-008",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-008.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-009",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-009.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-010",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-010.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-011",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-011.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-012",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-012.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-013",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-013.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-014",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-014.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-015",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-015.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-016",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-016.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-017",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-017.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-018",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-018.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-019",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-019.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-020",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-020.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-021",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-021.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-022",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-022.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-023",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-023.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-024",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-024.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-025",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-025.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-001",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-001.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-002",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-003",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-003.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-004",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-004.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-005",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-005.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-006",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-006.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-007",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-007.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-008",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-008.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-009",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-009.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-010",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-010.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-011",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-011.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-012",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-012.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-013",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-013.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-014",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-014.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-015",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-015.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-016",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-016.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-017",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-017.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-018",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-018.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-019",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-019.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-020",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-020.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-001",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-002",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-002.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-003",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-003.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-004",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-004.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-005",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-005.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-006",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-006.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-007",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-007.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-008",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-008.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-009",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-009.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-010",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-010.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-011",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-011.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-012",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-012.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-013",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-013.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-014",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-014.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-015",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-015.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-016",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-016.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-017",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-017.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-018",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-018.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-019",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-019.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-020",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-020.md"
+      }
+    ],
+    "business-rule:路由": [
+      {
+        "id": "AGGREGATE-RULE-001",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-001.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-002",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-002.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-003",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-003.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-004",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-004.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-005",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-005.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-006",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-006.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-007",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-007.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-008",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-001",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-001.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-002",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-002.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-003",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-003.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-004",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-004.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-005",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-005.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-006",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-006.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-007",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-007.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-008",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-009",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-009.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-010",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-010.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-011",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-011.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-012",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-012.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-001",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-001.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-002",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-002.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-003",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-003.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-004",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-001",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-001.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-002",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-002.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-003",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-003.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-004",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-005",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-005.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-006",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-006.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-007",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-007.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-008",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-008.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-009",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-009.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-010",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-010.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-011",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-011.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-012",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-012.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-013",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-013.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-014",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-014.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-015",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-015.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-016",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-016.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-017",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-017.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-018",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-018.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-019",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-019.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-020",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-020.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-021",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-021.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-022",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-022.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-023",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-023.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-024",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-024.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-001",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-001.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-002",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-002.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-003",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-003.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-004",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-004.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-005",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-005.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-006",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-006.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-007",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-001",
+        "path": "cards/30-business-rules/GLOBAL-RULE-001.md"
+      },
+      {
+        "id": "GLOBAL-RULE-002",
+        "path": "cards/30-business-rules/GLOBAL-RULE-002.md"
+      },
+      {
+        "id": "GLOBAL-RULE-003",
+        "path": "cards/30-business-rules/GLOBAL-RULE-003.md"
+      },
+      {
+        "id": "GLOBAL-RULE-004",
+        "path": "cards/30-business-rules/GLOBAL-RULE-004.md"
+      },
+      {
+        "id": "GLOBAL-RULE-005",
+        "path": "cards/30-business-rules/GLOBAL-RULE-005.md"
+      },
+      {
+        "id": "GLOBAL-RULE-006",
+        "path": "cards/30-business-rules/GLOBAL-RULE-006.md"
+      },
+      {
+        "id": "GLOBAL-RULE-007",
+        "path": "cards/30-business-rules/GLOBAL-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-008",
+        "path": "cards/30-business-rules/GLOBAL-RULE-008.md"
+      },
+      {
+        "id": "GLOBAL-RULE-009",
+        "path": "cards/30-business-rules/GLOBAL-RULE-009.md"
+      },
+      {
+        "id": "GLOBAL-RULE-010",
+        "path": "cards/30-business-rules/GLOBAL-RULE-010.md"
+      },
+      {
+        "id": "GLOBAL-RULE-011",
+        "path": "cards/30-business-rules/GLOBAL-RULE-011.md"
+      },
+      {
+        "id": "GLOBAL-RULE-012",
+        "path": "cards/30-business-rules/GLOBAL-RULE-012.md"
+      },
+      {
+        "id": "GLOBAL-RULE-013",
+        "path": "cards/30-business-rules/GLOBAL-RULE-013.md"
+      },
+      {
+        "id": "GLOBAL-RULE-014",
+        "path": "cards/30-business-rules/GLOBAL-RULE-014.md"
+      },
+      {
+        "id": "GLOBAL-RULE-015",
+        "path": "cards/30-business-rules/GLOBAL-RULE-015.md"
+      },
+      {
+        "id": "GLOBAL-RULE-016",
+        "path": "cards/30-business-rules/GLOBAL-RULE-016.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-001",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-001.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-002",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-002.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-003",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-003.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-004",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-004.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-005",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-005.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-006",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-006.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-007",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-007.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-008",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-008.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-009",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-001",
+        "path": "cards/30-business-rules/MEALCARD-RULE-001.md"
+      },
+      {
+        "id": "MEALCARD-RULE-002",
+        "path": "cards/30-business-rules/MEALCARD-RULE-002.md"
+      },
+      {
+        "id": "MEALCARD-RULE-003",
+        "path": "cards/30-business-rules/MEALCARD-RULE-003.md"
+      },
+      {
+        "id": "MEALCARD-RULE-004",
+        "path": "cards/30-business-rules/MEALCARD-RULE-004.md"
+      },
+      {
+        "id": "MEALCARD-RULE-005",
+        "path": "cards/30-business-rules/MEALCARD-RULE-005.md"
+      },
+      {
+        "id": "MEALCARD-RULE-006",
+        "path": "cards/30-business-rules/MEALCARD-RULE-006.md"
+      },
+      {
+        "id": "MEALCARD-RULE-007",
+        "path": "cards/30-business-rules/MEALCARD-RULE-007.md"
+      },
+      {
+        "id": "MEALCARD-RULE-008",
+        "path": "cards/30-business-rules/MEALCARD-RULE-008.md"
+      },
+      {
+        "id": "MEALCARD-RULE-009",
+        "path": "cards/30-business-rules/MEALCARD-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-010",
+        "path": "cards/30-business-rules/MEALCARD-RULE-010.md"
+      },
+      {
+        "id": "MEALCARD-RULE-011",
+        "path": "cards/30-business-rules/MEALCARD-RULE-011.md"
+      },
+      {
+        "id": "MEALCARD-RULE-012",
+        "path": "cards/30-business-rules/MEALCARD-RULE-012.md"
+      },
+      {
+        "id": "MEALCARD-RULE-013",
+        "path": "cards/30-business-rules/MEALCARD-RULE-013.md"
+      },
+      {
+        "id": "MEALCARD-RULE-014",
+        "path": "cards/30-business-rules/MEALCARD-RULE-014.md"
+      },
+      {
+        "id": "MEALCARD-RULE-015",
+        "path": "cards/30-business-rules/MEALCARD-RULE-015.md"
+      },
+      {
+        "id": "MEALCARD-RULE-016",
+        "path": "cards/30-business-rules/MEALCARD-RULE-016.md"
+      },
+      {
+        "id": "MEALCARD-RULE-017",
+        "path": "cards/30-business-rules/MEALCARD-RULE-017.md"
+      },
+      {
+        "id": "MEALCARD-RULE-018",
+        "path": "cards/30-business-rules/MEALCARD-RULE-018.md"
+      },
+      {
+        "id": "MEALCARD-RULE-019",
+        "path": "cards/30-business-rules/MEALCARD-RULE-019.md"
+      },
+      {
+        "id": "MEALCARD-RULE-020",
+        "path": "cards/30-business-rules/MEALCARD-RULE-020.md"
+      },
+      {
+        "id": "MEALCARD-RULE-021",
+        "path": "cards/30-business-rules/MEALCARD-RULE-021.md"
+      },
+      {
+        "id": "MEALCARD-RULE-022",
+        "path": "cards/30-business-rules/MEALCARD-RULE-022.md"
+      },
+      {
+        "id": "MEALCARD-RULE-023",
+        "path": "cards/30-business-rules/MEALCARD-RULE-023.md"
+      },
+      {
+        "id": "MYCARDS-RULE-001",
+        "path": "cards/30-business-rules/MYCARDS-RULE-001.md"
+      },
+      {
+        "id": "MYCARDS-RULE-002",
+        "path": "cards/30-business-rules/MYCARDS-RULE-002.md"
+      },
+      {
+        "id": "MYCARDS-RULE-003",
+        "path": "cards/30-business-rules/MYCARDS-RULE-003.md"
+      },
+      {
+        "id": "MYCARDS-RULE-004",
+        "path": "cards/30-business-rules/MYCARDS-RULE-004.md"
+      },
+      {
+        "id": "MYCARDS-RULE-005",
+        "path": "cards/30-business-rules/MYCARDS-RULE-005.md"
+      },
+      {
+        "id": "MYCARDS-RULE-006",
+        "path": "cards/30-business-rules/MYCARDS-RULE-006.md"
+      },
+      {
+        "id": "MYCARDS-RULE-007",
+        "path": "cards/30-business-rules/MYCARDS-RULE-007.md"
+      },
+      {
+        "id": "MYCARDS-RULE-008",
+        "path": "cards/30-business-rules/MYCARDS-RULE-008.md"
+      },
+      {
+        "id": "MYCARDS-RULE-009",
+        "path": "cards/30-business-rules/MYCARDS-RULE-009.md"
+      },
+      {
+        "id": "MYCARDS-RULE-010",
+        "path": "cards/30-business-rules/MYCARDS-RULE-010.md"
+      },
+      {
+        "id": "MYCARDS-RULE-011",
+        "path": "cards/30-business-rules/MYCARDS-RULE-011.md"
+      },
+      {
+        "id": "MYCARDS-RULE-012",
+        "path": "cards/30-business-rules/MYCARDS-RULE-012.md"
+      },
+      {
+        "id": "MYCARDS-RULE-013",
+        "path": "cards/30-business-rules/MYCARDS-RULE-013.md"
+      },
+      {
+        "id": "MYCARDS-RULE-014",
+        "path": "cards/30-business-rules/MYCARDS-RULE-014.md"
+      },
+      {
+        "id": "MYCARDS-RULE-015",
+        "path": "cards/30-business-rules/MYCARDS-RULE-015.md"
+      },
+      {
+        "id": "MYCARDS-RULE-016",
+        "path": "cards/30-business-rules/MYCARDS-RULE-016.md"
+      },
+      {
+        "id": "MYCARDS-RULE-017",
+        "path": "cards/30-business-rules/MYCARDS-RULE-017.md"
+      },
+      {
+        "id": "MYCARDS-RULE-018",
+        "path": "cards/30-business-rules/MYCARDS-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-001",
+        "path": "cards/30-business-rules/RECHARGE-RULE-001.md"
+      },
+      {
+        "id": "RECHARGE-RULE-002",
+        "path": "cards/30-business-rules/RECHARGE-RULE-002.md"
+      },
+      {
+        "id": "RECHARGE-RULE-003",
+        "path": "cards/30-business-rules/RECHARGE-RULE-003.md"
+      },
+      {
+        "id": "RECHARGE-RULE-004",
+        "path": "cards/30-business-rules/RECHARGE-RULE-004.md"
+      },
+      {
+        "id": "RECHARGE-RULE-005",
+        "path": "cards/30-business-rules/RECHARGE-RULE-005.md"
+      },
+      {
+        "id": "RECHARGE-RULE-006",
+        "path": "cards/30-business-rules/RECHARGE-RULE-006.md"
+      },
+      {
+        "id": "RECHARGE-RULE-007",
+        "path": "cards/30-business-rules/RECHARGE-RULE-007.md"
+      },
+      {
+        "id": "RECHARGE-RULE-008",
+        "path": "cards/30-business-rules/RECHARGE-RULE-008.md"
+      },
+      {
+        "id": "RECHARGE-RULE-009",
+        "path": "cards/30-business-rules/RECHARGE-RULE-009.md"
+      },
+      {
+        "id": "RECHARGE-RULE-010",
+        "path": "cards/30-business-rules/RECHARGE-RULE-010.md"
+      },
+      {
+        "id": "RECHARGE-RULE-011",
+        "path": "cards/30-business-rules/RECHARGE-RULE-011.md"
+      },
+      {
+        "id": "RECHARGE-RULE-012",
+        "path": "cards/30-business-rules/RECHARGE-RULE-012.md"
+      },
+      {
+        "id": "RECHARGE-RULE-013",
+        "path": "cards/30-business-rules/RECHARGE-RULE-013.md"
+      },
+      {
+        "id": "RECHARGE-RULE-014",
+        "path": "cards/30-business-rules/RECHARGE-RULE-014.md"
+      },
+      {
+        "id": "RECHARGE-RULE-015",
+        "path": "cards/30-business-rules/RECHARGE-RULE-015.md"
+      },
+      {
+        "id": "RECHARGE-RULE-016",
+        "path": "cards/30-business-rules/RECHARGE-RULE-016.md"
+      },
+      {
+        "id": "RECHARGE-RULE-017",
+        "path": "cards/30-business-rules/RECHARGE-RULE-017.md"
+      },
+      {
+        "id": "RECHARGE-RULE-018",
+        "path": "cards/30-business-rules/RECHARGE-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-019",
+        "path": "cards/30-business-rules/RECHARGE-RULE-019.md"
+      },
+      {
+        "id": "RECHARGE-RULE-020",
+        "path": "cards/30-business-rules/RECHARGE-RULE-020.md"
+      },
+      {
+        "id": "RECHARGE-RULE-021",
+        "path": "cards/30-business-rules/RECHARGE-RULE-021.md"
+      },
+      {
+        "id": "RECHARGE-RULE-022",
+        "path": "cards/30-business-rules/RECHARGE-RULE-022.md"
+      },
+      {
+        "id": "RECHARGE-RULE-023",
+        "path": "cards/30-business-rules/RECHARGE-RULE-023.md"
+      },
+      {
+        "id": "RECHARGE-RULE-024",
+        "path": "cards/30-business-rules/RECHARGE-RULE-024.md"
+      },
+      {
+        "id": "RECHARGE-RULE-025",
+        "path": "cards/30-business-rules/RECHARGE-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-001",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-002",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-003",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-003.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-004",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-004.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-005",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-005.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-006",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-006.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-007",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-007.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-008",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-008.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-009",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-009.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-010",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-010.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-011",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-011.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-012",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-012.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-013",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-013.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-014",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-014.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-015",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-015.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-016",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-016.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-017",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-017.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-018",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-018.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-019",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-019.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-020",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-020.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-021",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-021.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-022",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-022.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-023",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-023.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-024",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-024.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-025",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-026",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-026.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-027",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-027.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-028",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-028.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-029",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-029.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-001",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-001.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-002",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-002.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-003",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-003.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-004",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-004.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-005",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-005.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-006",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-006.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-007",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-007.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-008",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-008.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-009",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-009.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-010",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-010.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-011",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-011.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-012",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-012.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-013",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-013.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-014",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-014.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-015",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-015.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-016",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-016.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-017",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-017.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-018",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-018.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-019",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-019.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-020",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-020.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-021",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-021.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-022",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-022.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-023",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-023.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-024",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-024.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-025",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-025.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-026",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-026.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-027",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-027.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-028",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-028.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-029",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-029.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-001",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-002",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-003",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-003.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-004",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-004.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-005",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-005.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-006",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-006.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-007",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-007.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-008",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-008.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-009",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-009.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-010",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-010.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-011",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-011.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-012",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-012.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-013",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-013.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-014",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-014.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-015",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-015.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-016",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-016.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-017",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-017.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-018",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-018.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-019",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-019.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-020",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-020.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-021",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-021.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-022",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-022.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-023",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-023.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-024",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-024.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-025",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-025.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-001",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-001.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-002",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-003",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-003.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-004",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-004.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-005",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-005.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-006",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-006.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-007",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-007.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-008",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-008.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-009",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-009.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-010",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-010.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-011",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-011.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-012",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-012.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-013",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-013.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-014",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-014.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-015",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-015.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-016",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-016.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-017",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-017.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-018",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-018.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-019",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-019.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-020",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-020.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-001",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-002",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-002.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-003",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-003.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-004",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-004.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-005",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-005.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-006",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-006.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-007",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-007.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-008",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-008.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-009",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-009.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-010",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-010.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-011",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-011.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-012",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-012.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-013",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-013.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-014",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-014.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-015",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-015.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-016",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-016.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-017",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-017.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-018",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-018.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-019",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-019.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-020",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-020.md"
+      }
+    ],
+    "business-rule:边界": [
+      {
+        "id": "AGGREGATE-RULE-001",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-001.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-002",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-002.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-003",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-003.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-004",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-004.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-005",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-005.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-006",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-006.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-007",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-007.md"
+      },
+      {
+        "id": "AGGREGATE-RULE-008",
+        "path": "cards/30-business-rules/AGGREGATE-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-001",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-001.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-002",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-002.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-003",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-003.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-004",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-004.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-005",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-005.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-006",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-006.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-007",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-007.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-008",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-008.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-009",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-009.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-010",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-010.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-011",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-011.md"
+      },
+      {
+        "id": "BUSINESSRULES-RULE-012",
+        "path": "cards/30-business-rules/BUSINESSRULES-RULE-012.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-001",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-001.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-002",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-002.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-003",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-003.md"
+      },
+      {
+        "id": "CARDPLATFORMCONSTITUTION-RULE-004",
+        "path": "cards/30-business-rules/CARDPLATFORMCONSTITUTION-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-001",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-001.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-002",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-002.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-003",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-003.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-004",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-004.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-005",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-005.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-006",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-006.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-007",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-007.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-008",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-008.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-009",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-009.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-010",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-010.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-011",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-011.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-012",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-012.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-013",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-013.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-014",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-014.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-015",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-015.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-016",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-016.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-017",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-017.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-018",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-018.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-019",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-019.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-020",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-020.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-021",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-021.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-022",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-022.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-023",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-023.md"
+      },
+      {
+        "id": "CLAIMFUND-RULE-024",
+        "path": "cards/30-business-rules/CLAIMFUND-RULE-024.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-001",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-001.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-002",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-002.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-003",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-003.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-004",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-004.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-005",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-005.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-006",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-006.md"
+      },
+      {
+        "id": "CROSSMODULERULES-RULE-007",
+        "path": "cards/30-business-rules/CROSSMODULERULES-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-001",
+        "path": "cards/30-business-rules/GLOBAL-RULE-001.md"
+      },
+      {
+        "id": "GLOBAL-RULE-002",
+        "path": "cards/30-business-rules/GLOBAL-RULE-002.md"
+      },
+      {
+        "id": "GLOBAL-RULE-003",
+        "path": "cards/30-business-rules/GLOBAL-RULE-003.md"
+      },
+      {
+        "id": "GLOBAL-RULE-004",
+        "path": "cards/30-business-rules/GLOBAL-RULE-004.md"
+      },
+      {
+        "id": "GLOBAL-RULE-005",
+        "path": "cards/30-business-rules/GLOBAL-RULE-005.md"
+      },
+      {
+        "id": "GLOBAL-RULE-006",
+        "path": "cards/30-business-rules/GLOBAL-RULE-006.md"
+      },
+      {
+        "id": "GLOBAL-RULE-007",
+        "path": "cards/30-business-rules/GLOBAL-RULE-007.md"
+      },
+      {
+        "id": "GLOBAL-RULE-008",
+        "path": "cards/30-business-rules/GLOBAL-RULE-008.md"
+      },
+      {
+        "id": "GLOBAL-RULE-009",
+        "path": "cards/30-business-rules/GLOBAL-RULE-009.md"
+      },
+      {
+        "id": "GLOBAL-RULE-010",
+        "path": "cards/30-business-rules/GLOBAL-RULE-010.md"
+      },
+      {
+        "id": "GLOBAL-RULE-011",
+        "path": "cards/30-business-rules/GLOBAL-RULE-011.md"
+      },
+      {
+        "id": "GLOBAL-RULE-012",
+        "path": "cards/30-business-rules/GLOBAL-RULE-012.md"
+      },
+      {
+        "id": "GLOBAL-RULE-013",
+        "path": "cards/30-business-rules/GLOBAL-RULE-013.md"
+      },
+      {
+        "id": "GLOBAL-RULE-014",
+        "path": "cards/30-business-rules/GLOBAL-RULE-014.md"
+      },
+      {
+        "id": "GLOBAL-RULE-015",
+        "path": "cards/30-business-rules/GLOBAL-RULE-015.md"
+      },
+      {
+        "id": "GLOBAL-RULE-016",
+        "path": "cards/30-business-rules/GLOBAL-RULE-016.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-001",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-001.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-002",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-002.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-003",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-003.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-004",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-004.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-005",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-005.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-006",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-006.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-007",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-007.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-008",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-008.md"
+      },
+      {
+        "id": "LEARNEDRULES-RULE-009",
+        "path": "cards/30-business-rules/LEARNEDRULES-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-001",
+        "path": "cards/30-business-rules/MEALCARD-RULE-001.md"
+      },
+      {
+        "id": "MEALCARD-RULE-002",
+        "path": "cards/30-business-rules/MEALCARD-RULE-002.md"
+      },
+      {
+        "id": "MEALCARD-RULE-003",
+        "path": "cards/30-business-rules/MEALCARD-RULE-003.md"
+      },
+      {
+        "id": "MEALCARD-RULE-004",
+        "path": "cards/30-business-rules/MEALCARD-RULE-004.md"
+      },
+      {
+        "id": "MEALCARD-RULE-005",
+        "path": "cards/30-business-rules/MEALCARD-RULE-005.md"
+      },
+      {
+        "id": "MEALCARD-RULE-006",
+        "path": "cards/30-business-rules/MEALCARD-RULE-006.md"
+      },
+      {
+        "id": "MEALCARD-RULE-007",
+        "path": "cards/30-business-rules/MEALCARD-RULE-007.md"
+      },
+      {
+        "id": "MEALCARD-RULE-008",
+        "path": "cards/30-business-rules/MEALCARD-RULE-008.md"
+      },
+      {
+        "id": "MEALCARD-RULE-009",
+        "path": "cards/30-business-rules/MEALCARD-RULE-009.md"
+      },
+      {
+        "id": "MEALCARD-RULE-010",
+        "path": "cards/30-business-rules/MEALCARD-RULE-010.md"
+      },
+      {
+        "id": "MEALCARD-RULE-011",
+        "path": "cards/30-business-rules/MEALCARD-RULE-011.md"
+      },
+      {
+        "id": "MEALCARD-RULE-012",
+        "path": "cards/30-business-rules/MEALCARD-RULE-012.md"
+      },
+      {
+        "id": "MEALCARD-RULE-013",
+        "path": "cards/30-business-rules/MEALCARD-RULE-013.md"
+      },
+      {
+        "id": "MEALCARD-RULE-014",
+        "path": "cards/30-business-rules/MEALCARD-RULE-014.md"
+      },
+      {
+        "id": "MEALCARD-RULE-015",
+        "path": "cards/30-business-rules/MEALCARD-RULE-015.md"
+      },
+      {
+        "id": "MEALCARD-RULE-016",
+        "path": "cards/30-business-rules/MEALCARD-RULE-016.md"
+      },
+      {
+        "id": "MEALCARD-RULE-017",
+        "path": "cards/30-business-rules/MEALCARD-RULE-017.md"
+      },
+      {
+        "id": "MEALCARD-RULE-018",
+        "path": "cards/30-business-rules/MEALCARD-RULE-018.md"
+      },
+      {
+        "id": "MEALCARD-RULE-019",
+        "path": "cards/30-business-rules/MEALCARD-RULE-019.md"
+      },
+      {
+        "id": "MEALCARD-RULE-020",
+        "path": "cards/30-business-rules/MEALCARD-RULE-020.md"
+      },
+      {
+        "id": "MEALCARD-RULE-021",
+        "path": "cards/30-business-rules/MEALCARD-RULE-021.md"
+      },
+      {
+        "id": "MEALCARD-RULE-022",
+        "path": "cards/30-business-rules/MEALCARD-RULE-022.md"
+      },
+      {
+        "id": "MEALCARD-RULE-023",
+        "path": "cards/30-business-rules/MEALCARD-RULE-023.md"
+      },
+      {
+        "id": "MYCARDS-RULE-001",
+        "path": "cards/30-business-rules/MYCARDS-RULE-001.md"
+      },
+      {
+        "id": "MYCARDS-RULE-002",
+        "path": "cards/30-business-rules/MYCARDS-RULE-002.md"
+      },
+      {
+        "id": "MYCARDS-RULE-003",
+        "path": "cards/30-business-rules/MYCARDS-RULE-003.md"
+      },
+      {
+        "id": "MYCARDS-RULE-004",
+        "path": "cards/30-business-rules/MYCARDS-RULE-004.md"
+      },
+      {
+        "id": "MYCARDS-RULE-005",
+        "path": "cards/30-business-rules/MYCARDS-RULE-005.md"
+      },
+      {
+        "id": "MYCARDS-RULE-006",
+        "path": "cards/30-business-rules/MYCARDS-RULE-006.md"
+      },
+      {
+        "id": "MYCARDS-RULE-007",
+        "path": "cards/30-business-rules/MYCARDS-RULE-007.md"
+      },
+      {
+        "id": "MYCARDS-RULE-008",
+        "path": "cards/30-business-rules/MYCARDS-RULE-008.md"
+      },
+      {
+        "id": "MYCARDS-RULE-009",
+        "path": "cards/30-business-rules/MYCARDS-RULE-009.md"
+      },
+      {
+        "id": "MYCARDS-RULE-010",
+        "path": "cards/30-business-rules/MYCARDS-RULE-010.md"
+      },
+      {
+        "id": "MYCARDS-RULE-011",
+        "path": "cards/30-business-rules/MYCARDS-RULE-011.md"
+      },
+      {
+        "id": "MYCARDS-RULE-012",
+        "path": "cards/30-business-rules/MYCARDS-RULE-012.md"
+      },
+      {
+        "id": "MYCARDS-RULE-013",
+        "path": "cards/30-business-rules/MYCARDS-RULE-013.md"
+      },
+      {
+        "id": "MYCARDS-RULE-014",
+        "path": "cards/30-business-rules/MYCARDS-RULE-014.md"
+      },
+      {
+        "id": "MYCARDS-RULE-015",
+        "path": "cards/30-business-rules/MYCARDS-RULE-015.md"
+      },
+      {
+        "id": "MYCARDS-RULE-016",
+        "path": "cards/30-business-rules/MYCARDS-RULE-016.md"
+      },
+      {
+        "id": "MYCARDS-RULE-017",
+        "path": "cards/30-business-rules/MYCARDS-RULE-017.md"
+      },
+      {
+        "id": "MYCARDS-RULE-018",
+        "path": "cards/30-business-rules/MYCARDS-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-001",
+        "path": "cards/30-business-rules/RECHARGE-RULE-001.md"
+      },
+      {
+        "id": "RECHARGE-RULE-002",
+        "path": "cards/30-business-rules/RECHARGE-RULE-002.md"
+      },
+      {
+        "id": "RECHARGE-RULE-003",
+        "path": "cards/30-business-rules/RECHARGE-RULE-003.md"
+      },
+      {
+        "id": "RECHARGE-RULE-004",
+        "path": "cards/30-business-rules/RECHARGE-RULE-004.md"
+      },
+      {
+        "id": "RECHARGE-RULE-005",
+        "path": "cards/30-business-rules/RECHARGE-RULE-005.md"
+      },
+      {
+        "id": "RECHARGE-RULE-006",
+        "path": "cards/30-business-rules/RECHARGE-RULE-006.md"
+      },
+      {
+        "id": "RECHARGE-RULE-007",
+        "path": "cards/30-business-rules/RECHARGE-RULE-007.md"
+      },
+      {
+        "id": "RECHARGE-RULE-008",
+        "path": "cards/30-business-rules/RECHARGE-RULE-008.md"
+      },
+      {
+        "id": "RECHARGE-RULE-009",
+        "path": "cards/30-business-rules/RECHARGE-RULE-009.md"
+      },
+      {
+        "id": "RECHARGE-RULE-010",
+        "path": "cards/30-business-rules/RECHARGE-RULE-010.md"
+      },
+      {
+        "id": "RECHARGE-RULE-011",
+        "path": "cards/30-business-rules/RECHARGE-RULE-011.md"
+      },
+      {
+        "id": "RECHARGE-RULE-012",
+        "path": "cards/30-business-rules/RECHARGE-RULE-012.md"
+      },
+      {
+        "id": "RECHARGE-RULE-013",
+        "path": "cards/30-business-rules/RECHARGE-RULE-013.md"
+      },
+      {
+        "id": "RECHARGE-RULE-014",
+        "path": "cards/30-business-rules/RECHARGE-RULE-014.md"
+      },
+      {
+        "id": "RECHARGE-RULE-015",
+        "path": "cards/30-business-rules/RECHARGE-RULE-015.md"
+      },
+      {
+        "id": "RECHARGE-RULE-016",
+        "path": "cards/30-business-rules/RECHARGE-RULE-016.md"
+      },
+      {
+        "id": "RECHARGE-RULE-017",
+        "path": "cards/30-business-rules/RECHARGE-RULE-017.md"
+      },
+      {
+        "id": "RECHARGE-RULE-018",
+        "path": "cards/30-business-rules/RECHARGE-RULE-018.md"
+      },
+      {
+        "id": "RECHARGE-RULE-019",
+        "path": "cards/30-business-rules/RECHARGE-RULE-019.md"
+      },
+      {
+        "id": "RECHARGE-RULE-020",
+        "path": "cards/30-business-rules/RECHARGE-RULE-020.md"
+      },
+      {
+        "id": "RECHARGE-RULE-021",
+        "path": "cards/30-business-rules/RECHARGE-RULE-021.md"
+      },
+      {
+        "id": "RECHARGE-RULE-022",
+        "path": "cards/30-business-rules/RECHARGE-RULE-022.md"
+      },
+      {
+        "id": "RECHARGE-RULE-023",
+        "path": "cards/30-business-rules/RECHARGE-RULE-023.md"
+      },
+      {
+        "id": "RECHARGE-RULE-024",
+        "path": "cards/30-business-rules/RECHARGE-RULE-024.md"
+      },
+      {
+        "id": "RECHARGE-RULE-025",
+        "path": "cards/30-business-rules/RECHARGE-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-001",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-002",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-003",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-003.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-004",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-004.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-005",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-005.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-006",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-006.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-007",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-007.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-008",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-008.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-009",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-009.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-010",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-010.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-011",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-011.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-012",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-012.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-013",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-013.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-014",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-014.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-015",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-015.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-016",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-016.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-017",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-017.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-018",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-018.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-019",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-019.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-020",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-020.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-021",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-021.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-022",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-022.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-023",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-023.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-024",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-024.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-025",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-025.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-026",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-026.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-027",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-027.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-028",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-028.md"
+      },
+      {
+        "id": "RECOMMENDATION-RULE-029",
+        "path": "cards/30-business-rules/RECOMMENDATION-RULE-029.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-001",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-001.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-002",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-002.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-003",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-003.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-004",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-004.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-005",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-005.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-006",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-006.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-007",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-007.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-008",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-008.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-009",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-009.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-010",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-010.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-011",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-011.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-012",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-012.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-013",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-013.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-014",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-014.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-015",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-015.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-016",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-016.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-017",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-017.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-018",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-018.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-019",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-019.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-020",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-020.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-021",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-021.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-022",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-022.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-023",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-023.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-024",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-024.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-025",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-025.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-026",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-026.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-027",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-027.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-028",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-028.md"
+      },
+      {
+        "id": "SETTLEMENT-RULE-029",
+        "path": "cards/30-business-rules/SETTLEMENT-RULE-029.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-001",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-002",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-003",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-003.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-004",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-004.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-005",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-005.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-006",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-006.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-007",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-007.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-008",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-008.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-009",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-009.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-010",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-010.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-011",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-011.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-012",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-012.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-013",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-013.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-014",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-014.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-015",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-015.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-016",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-016.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-017",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-017.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-018",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-018.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-019",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-019.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-020",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-020.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-021",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-021.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-022",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-022.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-023",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-023.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-024",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-024.md"
+      },
+      {
+        "id": "SHOPDISPLAY-RULE-025",
+        "path": "cards/30-business-rules/SHOPDISPLAY-RULE-025.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-001",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-001.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-002",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-003",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-003.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-004",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-004.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-005",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-005.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-006",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-006.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-007",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-007.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-008",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-008.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-009",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-009.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-010",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-010.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-011",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-011.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-012",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-012.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-013",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-013.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-014",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-014.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-015",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-015.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-016",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-016.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-017",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-017.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-018",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-018.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-019",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-019.md"
+      },
+      {
+        "id": "THINKINGFACTORS-RULE-020",
+        "path": "cards/30-business-rules/THINKINGFACTORS-RULE-020.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-001",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-002",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-002.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-003",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-003.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-004",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-004.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-005",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-005.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-006",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-006.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-007",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-007.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-008",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-008.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-009",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-009.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-010",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-010.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-011",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-011.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-012",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-012.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-013",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-013.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-014",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-014.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-015",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-015.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-016",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-016.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-017",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-017.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-018",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-018.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-019",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-019.md"
+      },
+      {
+        "id": "TRANSFERGIFT-RULE-020",
+        "path": "cards/30-business-rules/TRANSFERGIFT-RULE-020.md"
+      }
+    ],
+    "integration:定义": [
+      {
+        "id": "AGGREGATE-INT-001",
+        "path": "cards/20-integration/AGGREGATE-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-001",
+        "path": "cards/20-integration/CLAIMFUND-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-002",
+        "path": "cards/20-integration/CLAIMFUND-INT-002.md"
+      },
+      {
+        "id": "GLOBAL-INT-001",
+        "path": "cards/20-integration/GLOBAL-INT-001.md"
+      },
+      {
+        "id": "GLOBAL-INT-002",
+        "path": "cards/20-integration/GLOBAL-INT-002.md"
+      },
+      {
+        "id": "MEALCARD-INT-001",
+        "path": "cards/20-integration/MEALCARD-INT-001.md"
+      },
+      {
+        "id": "MEALCARD-INT-002",
+        "path": "cards/20-integration/MEALCARD-INT-002.md"
+      },
+      {
+        "id": "MYCARDS-INT-001",
+        "path": "cards/20-integration/MYCARDS-INT-001.md"
+      },
+      {
+        "id": "MYCARDS-INT-002",
+        "path": "cards/20-integration/MYCARDS-INT-002.md"
+      },
+      {
+        "id": "RECHARGE-INT-001",
+        "path": "cards/20-integration/RECHARGE-INT-001.md"
+      },
+      {
+        "id": "RECHARGE-INT-002",
+        "path": "cards/20-integration/RECHARGE-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-001",
+        "path": "cards/20-integration/RECOMMENDATION-INT-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-002",
+        "path": "cards/20-integration/RECOMMENDATION-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-003",
+        "path": "cards/20-integration/RECOMMENDATION-INT-003.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-001",
+        "path": "cards/20-integration/SETTLEMENT-INT-001.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-002",
+        "path": "cards/20-integration/SETTLEMENT-INT-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-001",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-002",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-INT-001",
+        "path": "cards/20-integration/THINKINGFACTORS-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-001",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-002",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-002.md"
+      }
+    ],
+    "integration:结构": [
+      {
+        "id": "AGGREGATE-INT-001",
+        "path": "cards/20-integration/AGGREGATE-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-001",
+        "path": "cards/20-integration/CLAIMFUND-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-002",
+        "path": "cards/20-integration/CLAIMFUND-INT-002.md"
+      },
+      {
+        "id": "GLOBAL-INT-001",
+        "path": "cards/20-integration/GLOBAL-INT-001.md"
+      },
+      {
+        "id": "GLOBAL-INT-002",
+        "path": "cards/20-integration/GLOBAL-INT-002.md"
+      },
+      {
+        "id": "MEALCARD-INT-001",
+        "path": "cards/20-integration/MEALCARD-INT-001.md"
+      },
+      {
+        "id": "MEALCARD-INT-002",
+        "path": "cards/20-integration/MEALCARD-INT-002.md"
+      },
+      {
+        "id": "MYCARDS-INT-001",
+        "path": "cards/20-integration/MYCARDS-INT-001.md"
+      },
+      {
+        "id": "MYCARDS-INT-002",
+        "path": "cards/20-integration/MYCARDS-INT-002.md"
+      },
+      {
+        "id": "RECHARGE-INT-001",
+        "path": "cards/20-integration/RECHARGE-INT-001.md"
+      },
+      {
+        "id": "RECHARGE-INT-002",
+        "path": "cards/20-integration/RECHARGE-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-001",
+        "path": "cards/20-integration/RECOMMENDATION-INT-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-002",
+        "path": "cards/20-integration/RECOMMENDATION-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-003",
+        "path": "cards/20-integration/RECOMMENDATION-INT-003.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-001",
+        "path": "cards/20-integration/SETTLEMENT-INT-001.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-002",
+        "path": "cards/20-integration/SETTLEMENT-INT-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-001",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-002",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-INT-001",
+        "path": "cards/20-integration/THINKINGFACTORS-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-001",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-002",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-002.md"
+      }
+    ],
+    "integration:路由": [
+      {
+        "id": "AGGREGATE-INT-001",
+        "path": "cards/20-integration/AGGREGATE-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-001",
+        "path": "cards/20-integration/CLAIMFUND-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-002",
+        "path": "cards/20-integration/CLAIMFUND-INT-002.md"
+      },
+      {
+        "id": "GLOBAL-INT-001",
+        "path": "cards/20-integration/GLOBAL-INT-001.md"
+      },
+      {
+        "id": "GLOBAL-INT-002",
+        "path": "cards/20-integration/GLOBAL-INT-002.md"
+      },
+      {
+        "id": "MEALCARD-INT-001",
+        "path": "cards/20-integration/MEALCARD-INT-001.md"
+      },
+      {
+        "id": "MEALCARD-INT-002",
+        "path": "cards/20-integration/MEALCARD-INT-002.md"
+      },
+      {
+        "id": "MYCARDS-INT-001",
+        "path": "cards/20-integration/MYCARDS-INT-001.md"
+      },
+      {
+        "id": "MYCARDS-INT-002",
+        "path": "cards/20-integration/MYCARDS-INT-002.md"
+      },
+      {
+        "id": "RECHARGE-INT-001",
+        "path": "cards/20-integration/RECHARGE-INT-001.md"
+      },
+      {
+        "id": "RECHARGE-INT-002",
+        "path": "cards/20-integration/RECHARGE-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-001",
+        "path": "cards/20-integration/RECOMMENDATION-INT-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-002",
+        "path": "cards/20-integration/RECOMMENDATION-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-003",
+        "path": "cards/20-integration/RECOMMENDATION-INT-003.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-001",
+        "path": "cards/20-integration/SETTLEMENT-INT-001.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-002",
+        "path": "cards/20-integration/SETTLEMENT-INT-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-001",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-002",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-INT-001",
+        "path": "cards/20-integration/THINKINGFACTORS-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-001",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-002",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-002.md"
+      }
+    ],
+    "integration:边界": [
+      {
+        "id": "AGGREGATE-INT-001",
+        "path": "cards/20-integration/AGGREGATE-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-001",
+        "path": "cards/20-integration/CLAIMFUND-INT-001.md"
+      },
+      {
+        "id": "CLAIMFUND-INT-002",
+        "path": "cards/20-integration/CLAIMFUND-INT-002.md"
+      },
+      {
+        "id": "GLOBAL-INT-001",
+        "path": "cards/20-integration/GLOBAL-INT-001.md"
+      },
+      {
+        "id": "GLOBAL-INT-002",
+        "path": "cards/20-integration/GLOBAL-INT-002.md"
+      },
+      {
+        "id": "MEALCARD-INT-001",
+        "path": "cards/20-integration/MEALCARD-INT-001.md"
+      },
+      {
+        "id": "MEALCARD-INT-002",
+        "path": "cards/20-integration/MEALCARD-INT-002.md"
+      },
+      {
+        "id": "MYCARDS-INT-001",
+        "path": "cards/20-integration/MYCARDS-INT-001.md"
+      },
+      {
+        "id": "MYCARDS-INT-002",
+        "path": "cards/20-integration/MYCARDS-INT-002.md"
+      },
+      {
+        "id": "RECHARGE-INT-001",
+        "path": "cards/20-integration/RECHARGE-INT-001.md"
+      },
+      {
+        "id": "RECHARGE-INT-002",
+        "path": "cards/20-integration/RECHARGE-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-001",
+        "path": "cards/20-integration/RECOMMENDATION-INT-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-002",
+        "path": "cards/20-integration/RECOMMENDATION-INT-002.md"
+      },
+      {
+        "id": "RECOMMENDATION-INT-003",
+        "path": "cards/20-integration/RECOMMENDATION-INT-003.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-001",
+        "path": "cards/20-integration/SETTLEMENT-INT-001.md"
+      },
+      {
+        "id": "SETTLEMENT-INT-002",
+        "path": "cards/20-integration/SETTLEMENT-INT-002.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-001",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-INT-002",
+        "path": "cards/20-integration/SHOPDISPLAY-INT-002.md"
+      },
+      {
+        "id": "THINKINGFACTORS-INT-001",
+        "path": "cards/20-integration/THINKINGFACTORS-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-001",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-INT-002",
+        "path": "cards/20-integration/TRANSFERGIFT-INT-002.md"
+      }
+    ],
+    "open-question:待定": [
+      {
+        "id": "CLAIMFUND-OQ-001",
+        "path": "cards/80-open-questions/CLAIMFUND-OQ-001.md"
+      },
+      {
+        "id": "MEALCARD-OQ-001",
+        "path": "cards/80-open-questions/MEALCARD-OQ-001.md"
+      },
+      {
+        "id": "MYCARDS-OQ-001",
+        "path": "cards/80-open-questions/MYCARDS-OQ-001.md"
+      },
+      {
+        "id": "RECHARGE-OQ-001",
+        "path": "cards/80-open-questions/RECHARGE-OQ-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-OQ-001",
+        "path": "cards/80-open-questions/RECOMMENDATION-OQ-001.md"
+      },
+      {
+        "id": "SETTLEMENT-OQ-001",
+        "path": "cards/80-open-questions/SETTLEMENT-OQ-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-OQ-001",
+        "path": "cards/80-open-questions/SHOPDISPLAY-OQ-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-OQ-001",
+        "path": "cards/80-open-questions/TRANSFERGIFT-OQ-001.md"
+      }
+    ],
+    "open-question:现状": [
+      {
+        "id": "CLAIMFUND-OQ-001",
+        "path": "cards/80-open-questions/CLAIMFUND-OQ-001.md"
+      },
+      {
+        "id": "MEALCARD-OQ-001",
+        "path": "cards/80-open-questions/MEALCARD-OQ-001.md"
+      },
+      {
+        "id": "MYCARDS-OQ-001",
+        "path": "cards/80-open-questions/MYCARDS-OQ-001.md"
+      },
+      {
+        "id": "RECHARGE-OQ-001",
+        "path": "cards/80-open-questions/RECHARGE-OQ-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-OQ-001",
+        "path": "cards/80-open-questions/RECOMMENDATION-OQ-001.md"
+      },
+      {
+        "id": "SETTLEMENT-OQ-001",
+        "path": "cards/80-open-questions/SETTLEMENT-OQ-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-OQ-001",
+        "path": "cards/80-open-questions/SHOPDISPLAY-OQ-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-OQ-001",
+        "path": "cards/80-open-questions/TRANSFERGIFT-OQ-001.md"
+      }
+    ],
+    "open-question:问题": [
+      {
+        "id": "CLAIMFUND-OQ-001",
+        "path": "cards/80-open-questions/CLAIMFUND-OQ-001.md"
+      },
+      {
+        "id": "MEALCARD-OQ-001",
+        "path": "cards/80-open-questions/MEALCARD-OQ-001.md"
+      },
+      {
+        "id": "MYCARDS-OQ-001",
+        "path": "cards/80-open-questions/MYCARDS-OQ-001.md"
+      },
+      {
+        "id": "RECHARGE-OQ-001",
+        "path": "cards/80-open-questions/RECHARGE-OQ-001.md"
+      },
+      {
+        "id": "RECOMMENDATION-OQ-001",
+        "path": "cards/80-open-questions/RECOMMENDATION-OQ-001.md"
+      },
+      {
+        "id": "SETTLEMENT-OQ-001",
+        "path": "cards/80-open-questions/SETTLEMENT-OQ-001.md"
+      },
+      {
+        "id": "SHOPDISPLAY-OQ-001",
+        "path": "cards/80-open-questions/SHOPDISPLAY-OQ-001.md"
+      },
+      {
+        "id": "TRANSFERGIFT-OQ-001",
+        "path": "cards/80-open-questions/TRANSFERGIFT-OQ-001.md"
+      }
+    ]
+  }
+}

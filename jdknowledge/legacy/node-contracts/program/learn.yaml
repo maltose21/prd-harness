@@ -1,0 +1,46 @@
+# node-contract · program/learn
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.learn
+  title: 规则学习
+  purpose: 从当前对话提取 PM 确认/纠正的可复用规则，PM 确认后沉淀，并触发晋升检查。
+
+kind: standalone
+entryCommand: /learn
+
+inputs:
+  - name: hint
+    desc: 留空自动分析当前对话，或描述要沉淀的规则
+    required: false
+
+outputs:
+  artifacts:
+    learn.proposals:
+      desc: 按类型分类的沉淀提议（原则/业务规则/术语/历史决策/踩坑/关联触发规则）
+  knowledgeWrites:
+    allowed:
+      - path: domains/finance/knowledge/constitution.md          # 不可违反原则
+      - path: domains/finance/knowledge/business-rules-registry.md # 业务规则
+      - path: domains/finance/knowledge/glossary.md              # 术语修正
+      - path: domains/finance/knowledge/learned-rules.md         # 关联触发规则
+      - path: applications/<repo>/knowledge/product-cognition.md  # 模块历史坑/决策
+    forbidden:
+      - applications/<repo>/knowledge/{responsibilities,api,events,data-model,common-risks,business-rules}.md  # code-truth 只经 sync-core
+
+primarySkill:
+  pack: common
+  name: jdbean-rule-learning
+additionalSkills:
+  - pack: common
+    name: jdbean-rule-graduation       # Step 5 晋升检查（同类纠正 2+ / 引用 3+）
+
+qualityGates:
+  - id: confirm-before-write
+    desc: 禁止静默写入，PM 选 [全部写入]/[逐条确认]/[跳过] 后才写。
+    source: commands/learn.md
+  - id: dedup
+    desc: 已存在规则不重复写入；规则内容用业务语言。
+    source: commands/learn.md
+  - id: graduation-check
+    desc: 写入后自动触发 rule-graduation，达晋升条件时建议 PM 晋升。
+    source: commands/learn.md

@@ -1,0 +1,106 @@
+---
+# 知识源注册
+
+sources:
+  - id: jd-sep-code
+    type: code
+    repo: git@coding.jd.com:app/jd-sep.git
+    description: 积分商城老架构源码（22模块monorepo→7部署WAR）
+    freshness: 30d
+
+  - id: fin-point-mall-code
+    type: code
+    repo: git@coding.jd.com:finance-asset-group/fin-point-mall.git
+    description: 积分商城新架构源码（兑换）
+    freshness: 30d
+
+  - id: point-shop-sep-code
+    type: code
+    repo: git@coding.jd.com:point-shop/sep.git
+    description: 通兑平台 + 防腐层adapter + 兑鸥接入（3部署app；仅master）
+    freshness: 30d
+
+  - id: point-shop-sep-score-code
+    type: code
+    repo: git@coding.jd.com:point-shop/sep-score.git
+    description: 积分发放/渠道/风控 SaaS中台（11模块含PaaS；仅master）
+    freshness: 30d
+
+  # 京豆/积分生态卫星仓（积分余额能力底座 + 发放来源）。与上方积分商城 sep 核心 4 仓合计 23 仓，详见 architecture/subsystem-registry.md 与 architecture/code-context/<repo>.md
+  - id: jingbean-ecosystem-code
+    type: code
+    repo: 多仓（见 ~/jd-repos/_clone_manifest.tsv）
+    description: >-
+      京豆/积分生态卫星19仓（与上方 sep 核心4仓合计23仓）：jingbean-core京豆余额账本 / jifen-soa京豆对外门面 /
+      bean-deduction-rule抵扣规则 / jbeanAccount / points-expire / jingbean-binlake余额缓存回源 /
+      jpos.work业务方预算池 / jingbean-data-work / jingbean.dataBack.worker /
+      newsoa.jpos运营SOA / newadmin.jpos运营后台 / jpos-board(+frontend)看板 /
+      jposMiddleware商业化对外 / dispatchsvc / marketingbeans+pop-bean+pop-bean-man+admin.shoppingbeans返豆来源）
+    freshness: 60d
+
+  - id: dept-arch-manifest
+    type: document
+    description: 部门架构清单（组织/部署事实：子系统名、仓库地址、部署域名、鉴权、JONE部署名）
+    freshness: never
+
+  - id: pm-confirm
+    type: human
+    description: PM 口头/文字确认
+    freshness: never
+
+  - id: meeting
+    type: document
+    description: 会议纪要
+    freshness: never
+
+  - id: prd-archive
+    type: document
+    description: 历史 PRD
+    freshness: never
+
+  - id: customer-qa
+    type: data
+    description: 客服 QA 数据
+    freshness: 90d
+
+# 来源标签（知识文件行内使用）
+source_tags:
+  - tag: "[from:代码]"
+    means: 代码可验证事实（codegraph + 源码阅读），core/应用/架构层默认
+  - tag: "[from:部门架构清单]"
+    means: 组织/部署事实（部门架构清单权威，非代码可验证：域名/仓库地址/鉴权/部署名）
+  - tag: "⚠️[待补/未代码验证]"
+    means: 清单提及或推断但源码未拿到/未核实，不作确定性输出，不编造内部实现
+
+# 来源可信度分级
+confidence_levels:
+  - level: confirmed
+    description: "PM 亲口确认或评审会决议"
+    can_output: true
+    label: "[已确认]"
+
+  - level: code_backed
+    description: "codegraph 验证存在对应代码实现"
+    can_output: true
+    label: "[代码验证]"
+
+  - level: inferred
+    description: "AI 从代码/文档推断，待 PM 确认"
+    can_output: false
+    label: "⚠️ [AI推断:待确认]"
+
+  - level: stale
+    description: "关联代码已变更，需重新确认"
+    can_output: false
+    label: "⚠️ [需验证:代码已变更]"
+
+# 三角验证规则
+triangle_verification:
+  three_sides: "业务规则(PM确认) + 代码实现(codegraph) + 历史决策(来源可追溯)"
+  rules:
+    - match: 3
+      result: "[已确认] — 直接应用"
+    - match: 2
+      result: "[高置信] — 可输出但标注来源"
+    - match: 1
+      result: "⚠️ [需验证] — 不作为确定性输出"

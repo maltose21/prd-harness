@@ -1,0 +1,31 @@
+flowchart LR
+    classDef prd fill:#4CAF50,color:white
+    classDef kb fill:#FFEB3B,color:black
+    classDef loop fill:#B2DFDB,color:black
+
+    subgraph PRD["PRD 生成"]
+        CK["/checklist"]:::prd
+        PRD1["/prd"]:::prd
+        ASK["/ask"]:::prd
+    end
+
+    KB["知识库"]:::kb
+
+    subgraph FILL["知识完善"]
+        D["/distill"]:::prd
+        I["/intake"]:::prd
+        L["/learn"]:::prd
+        H["/harvest"]:::prd
+    end
+
+    FW1["PRD读取知识\n发现缺口"]:::loop
+    FW2["缺口指导蒸馏"]:::loop
+    FW3["知识越完善\n问题越少PRD越准"]:::loop
+    FW4["终版PRD\n反哺知识库"]:::loop
+
+    CK & PRD1 & ASK -->|"读取"| KB
+    KB -->|"减少问题"| CK
+    KB -->|"提高准确度"| PRD1
+    D & I & L & H -->|"写入"| KB
+
+    FW1 --> FW2 --> FW3 --> FW4 --> FW1

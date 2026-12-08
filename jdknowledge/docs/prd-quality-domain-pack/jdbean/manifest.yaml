@@ -1,0 +1,45 @@
+domain: jdbean
+owner: cuizhaoming1
+version: 2026-09-15
+适用系统:
+  - 京东零售京豆/购物返豆系统
+不可用边界: asset/asset-shop 两仓源码未到,涉及其能力/字段/枚举/PRD前提一律不评
+golden_count: 4
+golden_prds:
+  - golden-prds/PRD.md
+  - golden-prds/11-返豆黑名单plus与大盘分别配置.md
+  - golden-prds/12-PLUS返豆店铺加黑.md
+  - golden-prds/13-大盘返豆场景屏蔽旧.md
+rubric_files:
+  - rubric/quality-check-matrix.md
+  - rubric/impact-radius-standard.md
+  - rubric/complexity-rules.md
+  - source-derived-rules.md
+fallback_inherited:
+  - scoring-rubric.md
+source_refs:
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L26
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L27
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L28
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L29
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L30
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L43
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L45
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/applications/admin.shoppingbeans.jd.local/system_facts/business-rules.md#L46
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/shoppingbeans/05_decision_trees.md#L3
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/shoppingbeans/05_decision_trees.md#L6
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/shoppingbeans/05_decision_trees.md#L7
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/shoppingbeans/09_common_mistakes.md#L6
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/shoppingbeans/09_common_mistakes.md#L8
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L5
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L24
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L28
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L32
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L49
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L52
+  - /Users/cuizhaoming1/.claude/skills/jdbean-prd-reviewer/SKILL.md#L58
+  - /Users/cuizhaoming1/Documents/trae_projects/jdknowledge/product-prd-framework/03_domain_packs/shoppingbeans/05_decision_trees.md#L5
+owner_confirmation:
+  confirmer: cuizhaoming1
+  confirmed_at: 2026-09-15
+  record: owner-confirmation.md

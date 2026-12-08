@@ -1,0 +1,28 @@
+name: jingbean_erp
+role: 京豆ERP预算管控（budget pool governance）
+description: >-
+  京豆预算池（豆池）全生命周期管控中枢：豆池创建/额度追加/池间调拨/预算审批、
+  调用方注册与接口级授权、余额缓存管控、阈值报警。是京豆预算额度从申请、审批到
+  对外授权消费的"账本+闸门"。同时承载商业化场景的京豆使用规则与积分类型配置管理。
+domain: budget
+sourceOfTruth:
+  - 京豆预算池（豆池额度账本）
+  - 调用方注册与接口级授权
+  - 京豆使用规则（UseRule，商业化）
+  - 积分类型（PointInfo，商业化）
+repo: ~/jd-repos/jingbean_erp
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  budget_pool: [BR-BGT-001, BR-BGT-002, BR-BGT-003, BR-BGT-004, BR-BGT-005, BR-BGT-006, BR-BGT-007, BR-BGT-008, BR-BGT-009, BR-BGT-010, BR-BGT-011, BR-BGT-012, BR-BGT-013, BR-BGT-014]
+  authorization: [BR-AUTH-001, BR-AUTH-002, BR-AUTH-003, BR-AUTH-004, BR-AUTH-005, BR-AUTH-006]
+  balance_cache: [BR-CACHE-001, BR-CACHE-002, BR-CACHE-003, BR-CACHE-004]
+  alarm: [BR-ALARM-001, BR-ALARM-002, BR-ALARM-003, BR-ALARM-004]
+  commercialization: [BR-CML-001, BR-CML-002, BR-CML-003, BR-CML-004, BR-CML-005, BR-CML-006]

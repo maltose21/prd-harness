@@ -1,0 +1,16 @@
+{
+  "component": "JoyME desktop SSO extractor",
+  "upstream": "joyspace-access 3.5.4 / scripts/vendor/extract_jdme_cookies.py",
+  "distribution": "internal team use; source attribution retained",
+  "files": {
+    "extract_jdme_cookies.py": "caef8805b0072a569af399ac113722cff3bd3b51f94ee0c99ead6552736a3b16"
+  },
+  "requires_python": ">=3.8",
+  "desktop_dependency": "cryptography==46.0.7",
+  "notes": "Only source code is bundled. No cookies, tokens, account cache or browser profiles.",
+  "upstream_sha256": "939b27d52f07cca11b1564be9a77c35c71ed33611c24cf1eba98ea6243ab1f0c",
+  "local_adaptations": [
+    "ERP validation uses HTTPS login.getUserProfile with the same SSO",
+    "TLS certificate verification stays enabled"
+  ]
+}

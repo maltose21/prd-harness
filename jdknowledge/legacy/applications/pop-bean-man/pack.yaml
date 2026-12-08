@@ -1,0 +1,20 @@
+name: pop-bean-man
+role: POP 京豆运维后台（POP bean ops console）
+description: >-
+  POP 京豆运维管理：商家接入审批（OA）、网关配置、发放监控、接口测试、接口申请。
+  pop-bean 的运维管理上游。接入审批后触发开户，备案授权决定下游发放边界。
+sourceOfTruth:
+  - 接入审批状态
+  - 网关配置
+repo: ~/jd-repos/pop-bean-man
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  pop_approval: [BR-POP-010]  # 接入备案授权闸门，权威正文在此（SoT=接入审批状态）

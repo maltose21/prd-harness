@@ -1,0 +1,24 @@
+# 节点契约：learn（规则学习，知识运营/非线性）— 仅描述接线与验收
+node: learn
+kind: program
+inputs:
+  - 当前对话（PM 确认/纠正/决策/补充/关联信号）
+primarySkill: {pack: domains/finance, name: sep-rule-learning}
+additionalSkills:
+  - {pack: domains/finance, name: sep-rule-graduation}   # 写入后自动触发晋升检查
+outputs:                                             # 经 PM 确认后写入（按类型路由）
+  - domains/finance/knowledge/constitution.md         # 不可违反原则
+  - domains/finance/knowledge/system-overview.md      # 原则/术语/历史决策
+  - domains/finance/knowledge/glossary.md             # 术语修正
+  - domains/finance/knowledge/learned-rules.md        # 关联触发规则（隐式关联）
+  - domains/finance/knowledge/architecture/**         # 架构决策
+  - applications/*/knowledge/{business-rules,common-risks}.md  # 模块规则/踩坑
+  - _meta/evolution-log.md
+  - _meta/graph.md                                    # 涉架构决策时
+manualConfirmation: true
+qualityGates:
+  - 禁止静默写入（[全部写入]/[逐条确认]/[跳过]，被拒不写）
+  - 去重（已存在规则不重复写入）
+  - 业务语言（代码级信息存 code-context）
+  - 架构决策标影响系统（jd-sep/fin-point-mall/两者）
+  - 晋升检查（memory→learned-rules 重复纠正、learned-rules→rules 引用计数 ≥ 3）

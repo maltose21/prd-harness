@@ -1,0 +1,16 @@
+# 节点契约：ground-check（知识库健康检查，知识运营/非线性）— 仅描述接线与验收
+node: ground-check
+kind: program
+inputs:
+  - 留空检查全部，或指定模块名（exchange/ware-stock/point-pay）
+primarySkill: {pack: domains/finance, name: sep-ground-check}
+outputs:
+  - 健康报告（终端输出，8 维度评分；只读检查，不写知识文件）
+manualConfirmation: false                # 只读扫描；过期项只报告处置建议，不强制当场追问/不写知识库
+qualityGates:
+  - 文件完整性（system-overview + applications/*/knowledge + domains 域文件存在）
+  - 架构目录完整（overview/capability-map/cross-calls/migration-status）
+  - _meta 健康（freshness 4-state / source-registry confidence_levels / graph)
+  - 图谱一致性（dangling nodes / orphan rules / broken code links / 宪法覆盖）
+  - 关联触发规则检查（概念定义 / 循环关联 / 矛盾关联 / 过期）
+  - 过期检查（按 _meta/freshness.yaml TTL，过期项只输出处置建议；代码/架构走 /sync-core，产品规则建议 PM 后续确认）

@@ -1,0 +1,2 @@
+# Desktop SSO extraction; verified Python metadata: >=3.8 except 3.9.0/3.9.1
+cryptography==46.0.7

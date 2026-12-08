@@ -1,0 +1,28 @@
+name: jingbean-data-work
+role: 京豆用户收支统计数据任务（income-expend statistics worker）
+description: >-
+  无状态 MQ 消费 worker：订阅京豆交易流水（主站京豆 / 商业化积分双源），经消息去重 + 用户级互斥锁控制，
+  按金额正负拆收入/支出、按总额−营销豆额拆普通豆/营销豆，调台账系统接口写用户日收支统计；
+  另一路订阅月收支统计表变更日志，把月维度统计仅新增补录回台账（只增不覆盖）。
+  本仓不持数据库、不对外提供业务 API（仅一个配置诊断接口），不发 MQ。
+sourceOfTruth:
+  - 用户收支统计拆分口径（收入/支出 × 普通豆/营销豆）
+  - 月维度收支统计重跑补录口径（仅新增不覆盖）
+# 注：本仓只持有"拆分/补录计算口径"逻辑 SoT；统计数据本体落库在台账系统（JSF 实现在 marketingbeans，统计表为 marketingbeans/jingbean-core 同库），本仓为其上游写入方。
+repo: ~/jd-repos/jingbean-data-work
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  split_ledger: [BR-DW-01, BR-DW-02, BR-DW-03, BR-DW-04, BR-DW-05, BR-DW-06, BR-DW-14]
+  dedup_lock: [BR-DW-07, BR-DW-08, BR-DW-09, BR-DW-10, BR-DW-11]
+  source_routing: [BR-DW-12, BR-DW-13, BR-DW-23]
+  time_filter: [BR-DW-15, BR-DW-16, BR-DW-17, BR-DW-18]
+  month_rerun: [BR-DW-19, BR-DW-20, BR-DW-21]
+  date_parsing: [BR-DW-22]

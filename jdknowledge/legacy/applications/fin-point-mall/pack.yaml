@@ -1,0 +1,37 @@
+name: fin-point-mall
+role: 金融积分商城兑换订单服务（point-mall exchange-order service）
+description: >-
+  金融积分商城兑换订单全生命周期服务（SEP 积分兑换平台新版重构，DDD 分层 + Saga）：
+  提交兑换（8 步分布式事务编排）、取消兑换（6 步补偿回滚）、16 步前置校验责任链、
+  按商品类型路由 10 类权益发放、库存缓存先行 + 异步落库、双维度限购、监听 ERP 实物订单
+  取消/完成/退款/出库/对账/权益过期消息驱动状态流转。京豆在本系统中既是可消费积分
+  （经积分中台京豆 JSF 扣减/回滚），又是可兑换商品类型 JING_BEAN=18。京豆消费侧下游，表外仓，com.jd.fin。
+sourceOfTruth:
+  # 消费京豆，不持有京豆余额/账户/有效期/分桶 SoT（京豆台账归 jifen-soa/marketingbeans）。
+  # 自身 SoT 仅限兑换订单域：
+  - 兑换订单（fin_exchange_order）
+  - 兑换订单支付/积分扣减状态（fin_exchange_order_pay）
+  - 兑换限购计数（fin_exchange_order_limit）
+  - 兑换库存缓存与库存日志（fin_exchange_order_log）
+repo: ~/jd-repos/fin-point-mall
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  submit_saga: [BR-FPM-01, BR-FPM-04, BR-FPM-17, BR-FPM-44, BR-FPM-45, BR-FPM-46]
+  idempotent: [BR-FPM-05, BR-FPM-06, BR-FPM-07, BR-FPM-47]
+  cancel_reverse: [BR-FPM-02, BR-FPM-11, BR-FPM-12, BR-FPM-13, BR-FPM-14, BR-FPM-16, BR-FPM-18, BR-FPM-19, BR-FPM-20, BR-FPM-21, BR-FPM-22]
+  point_consume: [BR-FPM-08, BR-FPM-09, BR-FPM-10, BR-FPM-15]
+  stock: [BR-FPM-03, BR-FPM-30, BR-FPM-31, BR-FPM-32, BR-FPM-33]
+  limit: [BR-FPM-23, BR-FPM-24, BR-FPM-48]
+  mix_pay: [BR-FPM-25, BR-FPM-26]
+  rights: [BR-FPM-27, BR-FPM-28, BR-FPM-29]
+  user_check: [BR-FPM-34, BR-FPM-35, BR-FPM-36, BR-FPM-37]
+  ware_type: [BR-FPM-38, BR-FPM-39, BR-FPM-40]
+  erp_mq: [BR-FPM-41, BR-FPM-42, BR-FPM-43]

@@ -1,0 +1,122 @@
+{
+  "description": "京豆知识库 plugin hooks — SessionStart知识提醒+新鲜度告警、PreToolUse PRD硬拦截、PostToolUse溯源/D7反馈、知识格式校验、Stop agent验证+知识沉淀",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "执行两项检查：\n\n**检查1: 知识库就绪性**\n检查 asset-index.yaml 和 applications/_overview.md 是否存在。如果存在，提醒用户：'京豆知识库已就绪（5 层资产库形态）。可用命令：/ask、/extract、/design、/draft、/deliver、/distill、/learn、/intake、/ground-check、/harvest、/sync-core、/extract-thinking。' 检查 applications/<repo>/knowledge/product-cognition.md 中 [AI提取]/[待PM补充] 未确认条目数量并提醒。如果 applications/_overview.md 不存在，提醒运行 /distill 或 /sync-core 初始化。\n\n**检查2: 知识新鲜度告警**\n读取 _meta/freshness.yaml 获取各类型 TTL 规则。读取 _meta/source-registry.yaml 及各应用知识文件的更新标注，检查每个知识源的最后更新时间。根据 TTL 计算是否过期：code_context=30天, business_rules=180天, constitution/glossary=永不过期, learned_rules=180天, product-cognition=30天。对每个过期的知识源，输出告警：'⚠️ 知识新鲜度告警：以下知识源可能已过期：{列表}。建议运行 /ground-check 检查或 /sync-core（代码真相）/ /distill（产品认知）更新。' 如果所有知识源都在保鲜期内，输出：'✅ 知识库全部在保鲜期内。'",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "hooks/validate-prd-write.sh",
+            "timeout": 10
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入的文件路径。如果路径匹配 applications/*/knowledge/product-cognition.md 或 applications/*/knowledge/business-rules.md 或 domains/finance/knowledge/business-rules-registry.md 或 domains/finance/knowledge/constitution.md，则执行矛盾检测：1) 提取待写入内容中的所有业务规则和原则（逐条分解为原子陈述）；2) 读取 domains/finance/knowledge/business-rules-registry.md 全量规则 + 涉及应用的 applications/<repo>/knowledge/business-rules.md 正文；3) 读取 domains/finance/knowledge/constitution.md 全量原则；4) 读取目标文件的当前内容；5) 对每条新规则检测是否与现有知识存在直接矛盾（A说必须、B说禁止同一事项）、隐含冲突（前提与结论不兼容）或覆盖冲突（新规则范围含旧规则但结论不同）；6) 如果发现矛盾 → 返回 'BLOCK: 发现知识矛盾：{矛盾详情}。请先解决矛盾再写入。'；7) 如果无矛盾 → 通过。如果文件路径不匹配上述知识库路径，直接通过。",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "hooks/validate-prd-write.sh",
+            "timeout": 10
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将编辑的文件。如果文件路径匹配 applications/*/knowledge/product-cognition.md 或 applications/_overview.md（产品认知/概览文件），检查编辑内容是否保持知识库可检索、可溯源、可判成熟度。product-cognition 推荐包含模块概述/业务规则/业务流程/上下游依赖/历史坑与已排除方案/待定事项；也接受语义等价标题（定位、PM 认知、上下游关系、待沉淀等）。若是骨架或暂无 PM 一手输入，必须保留“待 PM 沉淀/待确认/骨架/代码实证候选”等成熟度标记，不得写成 [已确认]。概览文件应包含定位与边界、核心概念、不可违反原则、模块/应用地图。若编辑会破坏这些结构或成熟度标记，返回警告。路径不匹配则通过。",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "hooks/validate-prd-write.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 或 docs/prd/*/output.md，执行溯源标注覆盖率检查；如果路径匹配 docs/prd/*/deliver/final.md，则不执行本检查（交付版必须去标注，由 PreToolUse 硬拦截来源标注）。步骤：1) 读取 draft/output PRD 文件；2) 找到所有「业务规则」「边界条件」「异常场景」相关的行（通常在 §3 功能需求中，以 - 开头描述规则/条件/场景的行）；3) 检查每行是否有 [from:xxx] 或 ⚠️ [需确认:产品] 标注；4) 统计缺失数量和行号；5) 如果有缺失，输出反馈：'溯源标注检查：共 {total} 条规则/条件，{missing} 条缺少标注（行 {行号列表}）。请补全 [from:xxx] 或标记 ⚠️ [需确认:产品]。' 如果全部有标注，输出：'溯源标注检查：✅ 全部 {total} 条已标注。' 如果文件路径不匹配上述 PRD 路径，不做任何事。",
+            "timeout": 15
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 或 docs/prd/*/deliver/final.md，执行【思维完整性(D7)快检】，否则不做任何事。步骤：1) 读取该 PRD 文件 + common/knowledge/requirement-type-spines.md（类型路由）+ common/knowledge/thinking-model-grading.md（京豆模式强度表/达标形态）+ domains/finance/knowledge/jingbean-factors.md（京豆特有因子）；2) 对每个 §3.N 功能点先判需求类型（决策/状态流转/消费写/展示聚合，薄篇接入/登记/配置治理/stub 标 C级豁免跳过）；3) 按类型核对核心模式是否出现（**仅检查存在性，不评质量**）：决策类→是否有不执行条件穷举(M4)+多维屏蔽时有优先级裁决(F2)+失败用错误码对照表(M17)；状态流转类→是否有状态流转表(SM)+回滚/补偿(E3/COMP)+含退/回滚是否做了CN5三条逆向辨别(回滚/逆向退豆/过期，见 domains/finance/knowledge/reverse-semantics.md)+领取类是否分离领取有效期与资产有效期(CN6双时钟)；消费写类→是否声明幂等键SN(E6)+扣减/分桶顺序(CN1)；展示聚合类→是否标字段来源(M10)+部分失败降级(DISP4)；4) 含'退/回滚/退豆/冲正'但无逆向语义辨别声明块 → 必报；含'发/发豆/补录/扣减'但无SN/幂等 → 必报；5) 检查是否做了对称性多轴(豆种营销/普通 × 业务线自营/POP × 正逆向)的覆盖或排除声明；6) 输出：'思维完整性(D7)快检：{功能点}[类型] 缺失核心模式：{列表}。参 common/knowledge/thinking-model-checklist.md 补全或标⚠️[待确认]。核心模式缺失属L1-6不可降级。' 若齐全输出'✅ D7快检通过'。这是存在性提醒非阻断，最终判定由 prd-reviewer D7 做。",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 或 docs/prd/*/output.md，执行溯源标注覆盖率检查；如果路径匹配 docs/prd/*/deliver/final.md，则不执行本检查（交付版必须去标注，由 PreToolUse 硬拦截来源标注）。步骤：1) 读取 draft/output PRD 文件；2) 找到所有「业务规则」「边界条件」「异常场景」相关的行（通常在 §3 功能需求中，以 - 开头描述规则/条件/场景的行）；3) 检查每行是否有 [from:xxx] 或 ⚠️ [需确认:产品] 标注；4) 统计缺失数量和行号；5) 如果有缺失，输出反馈：'溯源标注检查：共 {total} 条规则/条件，{missing} 条缺少标注（行 {行号列表}）。请补全 [from:xxx] 或标记 ⚠️ [需确认:产品]。' 如果全部有标注，输出：'溯源标注检查：✅ 全部 {total} 条已标注。' 如果文件路径不匹配上述 PRD 路径，不做任何事。",
+            "timeout": 15
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 或 docs/prd/*/deliver/final.md，执行【思维完整性(D7)快检】，否则不做任何事。步骤：1) 读取该 PRD 文件 + common/knowledge/requirement-type-spines.md（类型路由）+ common/knowledge/thinking-model-grading.md（京豆模式强度表/达标形态）+ domains/finance/knowledge/jingbean-factors.md（京豆特有因子）；2) 对每个 §3.N 功能点先判需求类型（决策/状态流转/消费写/展示聚合，薄篇接入/登记/配置治理/stub 标 C级豁免跳过）；3) 按类型核对核心模式是否出现（**仅检查存在性，不评质量**）：决策类→是否有不执行条件穷举(M4)+多维屏蔽时有优先级裁决(F2)+失败用错误码对照表(M17)；状态流转类→是否有状态流转表(SM)+回滚/补偿(E3/COMP)+含退/回滚是否做了CN5三条逆向辨别(回滚/逆向退豆/过期，见 domains/finance/knowledge/reverse-semantics.md)+领取类是否分离领取有效期与资产有效期(CN6双时钟)；消费写类→是否声明幂等键SN(E6)+扣减/分桶顺序(CN1)；展示聚合类→是否标字段来源(M10)+部分失败降级(DISP4)；4) 含'退/回滚/退豆/冲正'但无逆向语义辨别声明块 → 必报；含'发/发豆/补录/扣减'但无SN/幂等 → 必报；5) 检查是否做了对称性多轴(豆种营销/普通 × 业务线自营/POP × 正逆向)的覆盖或排除声明；6) 输出：'思维完整性(D7)快检：{功能点}[类型] 缺失核心模式：{列表}。参 common/knowledge/thinking-model-checklist.md 补全或标⚠️[待确认]。核心模式缺失属L1-6不可降级。' 若齐全输出'✅ D7快检通过'。这是存在性提醒非阻断，最终判定由 prd-reviewer D7 做。",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "MultiEdit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 或 docs/prd/*/output.md，执行溯源标注覆盖率检查；如果路径匹配 docs/prd/*/deliver/final.md，则不执行本检查（交付版必须去标注，由 PreToolUse 硬拦截来源标注）。步骤：1) 读取 draft/output PRD 文件；2) 找到所有「业务规则」「边界条件」「异常场景」相关的行（通常在 §3 功能需求中，以 - 开头描述规则/条件/场景的行）；3) 检查每行是否有 [from:xxx] 或 ⚠️ [需确认:产品] 标注；4) 统计缺失数量和行号；5) 如果有缺失，输出反馈：'溯源标注检查：共 {total} 条规则/条件，{missing} 条缺少标注（行 {行号列表}）。请补全 [from:xxx] 或标记 ⚠️ [需确认:产品]。' 如果全部有标注，输出：'溯源标注检查：✅ 全部 {total} 条已标注。' 如果文件路径不匹配上述 PRD 路径，不做任何事。",
+            "timeout": 15
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 或 docs/prd/*/deliver/final.md，执行【思维完整性(D7)快检】，否则不做任何事。步骤：1) 读取该 PRD 文件 + common/knowledge/requirement-type-spines.md（类型路由）+ common/knowledge/thinking-model-grading.md（京豆模式强度表/达标形态）+ domains/finance/knowledge/jingbean-factors.md（京豆特有因子）；2) 对每个 §3.N 功能点先判需求类型（决策/状态流转/消费写/展示聚合，薄篇接入/登记/配置治理/stub 标 C级豁免跳过）；3) 按类型核对核心模式是否出现（**仅检查存在性，不评质量**）：决策类→是否有不执行条件穷举(M4)+多维屏蔽时有优先级裁决(F2)+失败用错误码对照表(M17)；状态流转类→是否有状态流转表(SM)+回滚/补偿(E3/COMP)+含退/回滚是否做了CN5三条逆向辨别(回滚/逆向退豆/过期，见 domains/finance/knowledge/reverse-semantics.md)+领取类是否分离领取有效期与资产有效期(CN6双时钟)；消费写类→是否声明幂等键SN(E6)+扣减/分桶顺序(CN1)；展示聚合类→是否标字段来源(M10)+部分失败降级(DISP4)；4) 含'退/回滚/退豆/冲正'但无逆向语义辨别声明块 → 必报；含'发/发豆/补录/扣减'但无SN/幂等 → 必报；5) 检查是否做了对称性多轴(豆种营销/普通 × 业务线自营/POP × 正逆向)的覆盖或排除声明；6) 输出：'思维完整性(D7)快检：{功能点}[类型] 缺失核心模式：{列表}。参 common/knowledge/thinking-model-checklist.md 补全或标⚠️[待确认]。核心模式缺失属L1-6不可降级。' 若齐全输出'✅ D7快检通过'。这是存在性提醒非阻断，最终判定由 prd-reviewer D7 做。",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "你是一个 PRD 完成度验证 agent。检查本次 session 的工作成果：\n\n**Step 1: 判断是否生成了 PRD**\n检查 docs/prd/ 目录下是否有 draft/v*.md、output.md 或 deliver/final.md 文件。如果没有 PRD 文件，跳到 Step 5。\n\n**Step 2: 宪法合规检查**\n- 读取 domains/finance/knowledge/constitution.md 提取所有原则\n- 读取 applications/_overview.md 的「不可违反原则」章节\n- 读取 PRD 文件，逐条检查是否违反宪法原则\n\n**Step 3: 技术用语检查**\n- 检查 PRD 是否包含 Java 类名（CamelCase + Service/Strategy/Controller/DAO 后缀）\n- 检查是否包含 HTTP 状态码、数据库表名、接口路径\n\n**Step 4: Draft/Deliver 分流检查**\n- 若是 draft/v*.md 或 output.md：检查 §3 中每条业务规则/边界条件/异常场景是否有 [from:xxx] 或 ⚠️ [需确认:产品]；检查 §8 溯源记录章节是否存在且非空\n- 若是 deliver/final.md：不得要求 §8 溯源记录；检查全文不得出现 [from:]、[ref:]、[来源:]、[已确认]、[高置信]、[AI提取]、[代码验证]、⚠️ [需确认]、⚠️ [需验证]、三方路由、知识库变更提议、分析过程\n\n**Step 5: 知识沉淀建议**\n- 如果生成了 draft/output PRD → 输出：'PRD 为中间产物。终版确认后建议运行 /deliver 生成交付版；终版确认后建议运行 /harvest 进行知识采集。'\n- 如果生成了 deliver/final.md → 输出：'交付版确认后建议运行 /harvest 进行知识采集。'\n- 如果 PM 在对话中确认/纠正了业务规则 → 建议运行 /learn\n- 如果发现知识缺口 → 提醒记录到 _meta/gaps.md\n\n**判定**：\n- Step 2-4 全部通过 → 输出 '✅ PRD 验证通过' + Step 5 建议\n- 任何一步有违规 → 输出违规详情，建议修复后再结束",
+            "tools": [
+              "Read",
+              "Grep",
+              "Bash"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

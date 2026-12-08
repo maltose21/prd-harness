@@ -1,0 +1,22 @@
+name: marketingbeans
+role: 营销京豆台账（marketing-bean ledger）
+description: >-
+  普通豆+营销豆同库统一用户台账。余额计算与5桶分桶、实际消费扣减/回滚/冲销/逆向退豆落账（CN5）、
+  发放台账事务、过期处理、即将过期预警。jifen-soa 经 JSF 直调写账。
+sourceOfTruth:
+  - 营销京豆余额
+  - 交易明细
+repo: ~/jd-repos/marketingbeans
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+businessRules:
+  income_txn: [BR-INC-006, BR-INC-007, BR-INC-008, BR-INC-012]
+  balance: [BR-BAL-001, BR-BAL-002, BR-BAL-003, BR-BAL-004, BR-BAL-005, BR-BAL-006, BR-BAL-007, BR-BAL-008, BR-BAL-009, BR-BAL-010, BR-BAL-011, BR-BAL-012, BR-BAL-013, BR-BAL-014, BR-BAL-015]
+  consume_deduct: [BR-CSM-002, BR-CSM-003, BR-CSM-007, BR-CSM-008, BR-CSM-009, BR-CSM-010, BR-CSM-011, BR-CSM-012, BR-CSM-013, BR-CSM-014, BR-CSM-016, BR-CSM-017, BR-CSM-018, BR-CSM-019]

@@ -1,0 +1,622 @@
+[
+  {
+    "id": "93b1f3b6-4c27-46b9-b0a6-b29d0ee1d128",
+    "text": "Node访问京东内网的环境线索（2026-11-05复核）：fetch报UNABLE_TO_GET_ISSUER_CERT_LOCALLY时，可在确认可信CA文件存在后，为技能子进程设置NODE_EXTRA_CA_CERTS并按需使用NODE_OPTIONS=\"--dns-result-order=ipv4first\"。当次使用/tmp/cacert.pem成功；该临时路径不保证未来仍存在或有效，使用前须核实，不关闭TLS校验，也不修改全局环境。Why: Node内置CA与本机证书链存在差异，曾导致JoySpace/慧记请求失败。How to apply: 先检查当前错误与可信证书文件，再只对相关子进程配置。京ME读取始终先遵守当前jdme-local-tools宿主门禁；JDME_LOCAL_DISABLED、宿主失联或技能缺失时停止，禁止安装/切换SQLCipher后端或直读聊天库来绕过门禁。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "5624bbe7-a28c-4b07-b03b-00b045718872",
+    "cloudSyncedAt": 1796695754291,
+    "createdAt": 1790058795024,
+    "updatedAt": 1793851549879
+  },
+  {
+    "id": "01581f83-3ad3-48c2-9781-f82af1d2fadb",
+    "text": "Zero 定时任务环境事实（2026-10-12/13历史实测）：executionMode当时只支持local，由本机运行中的Zero客户端调度，wake-recovery补跑错过时间窗。此事实可能随产品版本变化，创建/修改任务前须按scheduled-task技能及当前接口核实。京ME采集一律按当前jdme-local-tools技能，门禁关闭、技能缺失或宿主失联时停止本地来源，不采用历史直读库方案。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "aa24d94c-4ec5-4c63-9ea0-acb3b7547551",
+    "cloudSyncedAt": 1796695754399,
+    "createdAt": 1791796333925,
+    "updatedAt": 1793849621671
+  },
+  {
+    "id": "50287a2f-9f08-4c9d-9d8e-3f33bfc77fd9",
+    "text": "监控某张业务表的“看板”诉求要优先实现在线接源、自动刷新；不要以要求用户手动导出 CSV 的本地离线页代替，尤其当用户明确表示无法导出时。Why: 用户要在线实时看板且无法导出 CSV。How to apply: 先核实源表更新频率与在线平台接入权限；若访问能力受阻，明确说明阻塞并协助恢复，不把离线模板称为完成。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "1e06f182-342c-4644-b832-cbd844d5c843",
+    "cloudSyncedAt": 1796695754264,
+    "createdAt": 1792569952791,
+    "updatedAt": 1792569952791
+  },
+  {
+    "id": "ab54e4fc-b9ec-4d4c-8b34-0265d28df75c",
+    "text": "PRD生成评估应实际执行可用的 prd-eval 总入口，按其流程完成过程分析、改造点评分和合并；不得用手工评估冒充技能结果。手工报告如已生成，应保留并明确与正式技能报告区分。先呈现耗时、token、对话分类、初版→终版文本/语义采纳率；综合分仅作第二部分提效参考。横向汇总多报告共性问题时，用“共性问题｜跨报告表现｜应怎么改｜如何验证”表格；改法区分Skill流程、知识库职责/业务规则、PRD模板或工具脚本，写可复用的具体调整动作，默认不要定位到某个Skill名或某项目文件。验证列明确测试方法以及遗漏、越界、误伤、状态真实性等关注点，不能只说加强检查或验证通过。过程分析报告的技能规定上报是强制交付项，用户明确要求上传时必须实际执行并读回核验完整正文、同页HTML附件和目标目录，不能只交本地或直接跳过；如发布授权尚不明确，先取得确认，失败或未知状态如实报告而非宣称完成。Why: 用户纠正曾跳过评估skill而手工打分；此前也指出建议太笼统，要求区分改Skill还是知识库、加验证列；2026-11-06又明确“需要啊，这个要强制上传”。How to apply: 有对应评估技能先读取并实际执行，数据缺失按技能降级并明示。已有知识未执行改流程检查，结构不适配改模板，事实缺失/过期改知识库，项目口径未定补输入。上报授权只适用于用户明确要求的任务和目标，不扩展为其他发布授权。只有用户明确要求文件级实施/替换时，再核对真实源文件、提供插入替换文本与验收用例；不捏造位置或声称已修改。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "b06ce71b-af86-45fc-afc6-d2dcefd4dc72",
+    "cloudSyncedAt": 1796695754404,
+    "createdAt": 1792720833828,
+    "updatedAt": 1793958971699
+  },
+  {
+    "id": "5fad09e0-8299-490b-94a4-0356b4b4765c",
+    "text": "PRD 过程分析技能要能外发给同事，在别人的电脑和项目中使用；当前交付范围是 prd-process-analyzer 单技能包，不要擅自扩大为四件套。Why: 用户强调跨电脑、跨项目使用，并明确纠正“我们一开始搞的是 prd-process-analyzer”。How to apply: 以用户指定技能为交付单位，配套调整不等于扩大打包范围；不绑定本机路径或仅本机注册的 hook，README 写清安装、使用、自检和数据边界。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "d05ab72c-6172-4d86-b323-6ce35fe01ebc",
+    "cloudSyncedAt": 1796695754431,
+    "createdAt": 1792732674184,
+    "updatedAt": 1792739377820
+  },
+  {
+    "id": "2586e345-a612-4a86-aea8-8e94524220a9",
+    "text": "PRD应短、去重、说白话，只展开用户负责的本项改动，正文篇幅匹配改动规模。简单接口来源迁移或少量字段增补，阅读版默认一页左右；完整Skill流程不等于堆满模板章节。用户再次反馈啰嗦时，直接压缩正文、合并重复说明，保留核心规则与真实风险；交付答复也保持短，不再列长篇优化说明。需求分析、审查框架、详细证据和执行状态独立留痕，不把分析稿直接作为阅读版交付；工作稿按项目要求保留来源。简单传参写清实际调用场景、必传业务信息、取值和用途，不写“通过客户端信息携带”等实现容器措辞，也不重复强调已经讲清的传递链路。字段/节点迁移类需求应逐项核对主PRD及配套示例中已明确的条件、节点、字段、关联方式和用途，并写完整；不能只写泛泛的“扩展信息”。分流段集中讲“条件→处理”，再写范围；字段位置另列。字段表先说明按规则选中哪条商品记录，再集中列该记录内的字段；列表、独立关联节点和记录属性不能混排成平行信息，也不能泛称全部节点结构相同。未知或暂定契约明确保留对接状态，不因示例有字段就称其已生效。用户明确全量覆盖时，不自行加业务组、订单类型、金额或价格过滤。不要混入独立异常需求的处理或PRD引用。边界、异常与验收必须有本需求明确依据，不靠推演添加缺参补齐、未知渠道补值、失败兜底、多SKU、资产风险等通用场景；无依据的一并从规则和验收删除。其他团队只留直接对接依赖，不展开前台交互、提单记录或整份BRD责任清单，不替它们验收；正文已明确本期改动时，不额外写无关的其他系统排除声明。删减章节后连续编号。用户无法确认的生产参数、来源分配与现网覆盖不列阅读版用户待确认；内部保留盲区，删去不等于已确认。Why: 用户多次指出PRD啰嗦和越界；2026-10-29要求短、连续编号、去掉无法确认项；2026-10-30在月卡PRD中质疑客户端信息、异常边界和他方分工，在秒送京豆PRD中指出他方排除声明多余，并追问已有条件/节点要求一次写全；2026-11-02在028优化稿后再次反馈啰嗦，并指出秒送识别段和字段表难读，追问是否应先选商品再取对应记录字段。How to apply: 先核对完整本方必要信息，再按“规则集中、记录字段成组、独立关联另列、依赖单列”组织，同一事实只讲一次，分析与交付分开。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "6d1a6c8e-e40e-4452-b96a-02f8f25a641f",
+    "cloudSyncedAt": 1796695754346,
+    "createdAt": 1793095024997,
+    "updatedAt": 1793612131610
+  },
+  {
+    "id": "3cea2020-9342-41f3-ad4f-d3e9f8b4477e",
+    "text": "用户要求积分商城 PRD 完整使用 sepknowledge 流程时，必须明确加载并实际执行 SEP 需求提取、现状/gap核验、按需方案设计、独立Writer-Reviewer审查及交付步骤；仅阅读知识库后直接写稿不等于执行流程，须如实说明实际达到的阶段。Why: 用户追问虚拟组套PRD为什么未触发skill，随后明确要求完整跑sepknowledge流程。How to apply: 技能描述可用或用户明确授权时按对应pipeline入口路由，保留过程产物与独立审查报告；限流/其他阻塞不能以自检替代或宣称全流程完成。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "1ae67474-2c8a-4513-9c7f-e166d94ba0d2",
+    "cloudSyncedAt": 1796695754260,
+    "createdAt": 1793105846947,
+    "updatedAt": 1793105846947
+  },
+  {
+    "id": "d92b9be3-3592-476a-b4ee-3a8939c25cba",
+    "text": "用户给出业务接口链接和需求名称，并明确要求生成 PRD、使用指定项目跑流程时，应按需求输入处理并实际执行该项目的需求提取、现状核验、编写与审查流程；不要仅核实接口现有字段后就收尾。Why: 2026-10-27 用户澄清“豆池查询接口支持发豆有效期”是需求，需要用 jdknowledge 项目生成 PRD。How to apply: 现有字段只作为现状证据；不能因字段已存在就推断需求已实现，需继续识别真实缺口并交付 PRD。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "94412d93-8e7d-4f90-af87-4ead3a10f7ff",
+    "cloudSyncedAt": 1796695754385,
+    "createdAt": 1793109051782,
+    "updatedAt": 1793109051782
+  },
+  {
+    "id": "39c02bee-2c29-4ec1-a7b4-9abd30ab504b",
+    "text": "团队PRD周统计必须先核实目录与文件覆盖，再给总量；JoySpace普通文档也可能挂载子文件，只递归文件夹不足以证明全量。区分新建稿、旧文档上的实质迭代、同需求多版与局部规则更新，不能仅凭历史标题日期排除可能的周内生成稿，也不能把新建时间或最后修改时间直接当生成事件。Why: 用户指出结果明显偏低并质疑子目录覆盖，后续证实遗漏了普通文档节点的子文件。How to apply: 逐根目录保留分页、子目录及文档子节点覆盖证据；保留稿件级和需求级双口径，生成时间、来源和当周操作者未确认时单列；用户给出的预期量级只用于核查，不反推结果。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "1a8d838e-87a0-4fc6-b196-e72d05e56bd1",
+    "cloudSyncedAt": 1796695754258,
+    "createdAt": 1793158991541,
+    "updatedAt": 1793160603147
+  },
+  {
+    "id": "dddeb8cb-7aaf-45a2-8d76-50b82739d80f",
+    "text": "订单拆分类PRD必须明确拆分对象、触发时机、拆分维度和父子单/子品映射，不能只给金额、积分分摊公式。Why: 用户查看虚拟组套PRD后指出“没看到拆分规则”。How to apply: 区分订单拆分与数值分摊，分别写清业务规则；现成服务的金额计算能力不能自动等同于订单拆分能力。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "d3fec67e-8897-4589-a180-917314a6b9b6",
+    "cloudSyncedAt": 1796695754436,
+    "createdAt": 1793243483558,
+    "updatedAt": 1793243483558
+  },
+  {
+    "id": "a7b86c8c-421b-4337-8509-10bc2d7f9685",
+    "text": "返回字段类PRD也必须讲清调用场景：谁在什么业务场景发起哪一类查询、查询什么对象，以及如何消费返回内容；不能只列传参和字段。用业务语言，不写具体技术接口名，也不扩写未经确认的触发时机。Why: 用户在汪贝抵钱PRD中补充，调的是活动列表查询，需要讲清调用场景，但不用具体表述接口名。How to apply: 在现有功能段落补一段“业务场景→查询对象→返回用途”，其余字段和规则不因这项补充而重写。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "85cec4e6-3b5d-4d7a-8210-b364e800c6ba",
+    "cloudSyncedAt": 1796695754371,
+    "createdAt": 1793243975328,
+    "updatedAt": 1793243975328
+  },
+  {
+    "id": "83d17ee8-bc21-4152-a73e-3a3f31c3aedc",
+    "text": "纯返回字段PRD不得靠推演凑场景、边界或验收。先逐项核对真实查询入参、返回对象、字段来源与本方本期改动；未证实的商户条件、SKU合并、全量、数量边界、文案长度变化不要写。被已有必填校验拦住的未填写场景也不能用来推导新失败规则。shop已有配置、展示筛选、兑换校验不能混成本期验收。Why: 用户多次指出汪贝抵钱PRD的上述扩写无依据，并要求看代码和知识库后准确、简洁地写。How to apply: 只保留明确调用场景、要补的业务字段及查询结果与已有配置一致的验收；其他团队和已有能力只留必要依赖，不替它们设计或验收，不以代码DTO允许的数量自动推断真实操作端配置能力。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "b384f6de-7fd0-4a69-a96c-d1f7cde34ffa",
+    "cloudSyncedAt": 1796695754407,
+    "createdAt": 1793244788388,
+    "updatedAt": 1793252544313
+  },
+  {
+    "id": "12a9e475-721c-4a23-a246-b4df3862abac",
+    "text": "用户明确指定使用RealPRD生成PRD时，必须实际运行RealPRD的需求提取、现状核验、功能点独立审核、Writer–Reviewer与交付流程；不能以主流程手写工作稿替代。技能或独立任务受阻时可以保留已完成的分析，但必须明确尚未完成的阶段，不把手写稿称为正式技能产物。Why: 2026-10-30用户在拿到主流程工作稿后再次要求“使用realprd来生成”。How to apply: 先对账项目下同需求的阶段产物，续用真实材料；守住前置与独立审查闸门，如实报告限流/权限等阻塞。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "ecd6e094-7463-4d63-ae19-d098aadea873",
+    "cloudSyncedAt": 1796695754445,
+    "createdAt": 1793329154333,
+    "updatedAt": 1793329154333
+  },
+  {
+    "id": "3527a4d7-fad7-418a-b28a-2b774af5b321",
+    "text": "用户部门的 AI 应用看板：https://finance-skill-observer-cockpit.jd.com/#/ 。部门AI周报需按领导要求下钻真实产出、代码采用与提效证据，并收集无使用/无产出的原因，不能只罗列Top10排名或把使用次数、代码行数当成提效。How to apply: 每次先核实当前数据源、更新日期与周/累计口径；缺失的采纳、耗时及原因明确标为未提供。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "6b224652-125a-475b-9d5d-eccafee0d30f",
+    "cloudSyncedAt": 1796695754342,
+    "createdAt": 1793354484851,
+    "updatedAt": 1793354484851
+  },
+  {
+    "id": "f0a83712-8ab1-42c8-ba57-4d633f2d2704",
+    "text": "京ME本地读取必须遵守当前jdme-local-tools技能的宿主灰度门禁。2026-11-05按当前入口复核返回JDME_LOCAL_DISABLED（京ME本地读取未开启），此时停止本地聊天库、日志、导出及bridge读取；禁止以旧技能、副本、sqlcipher直读或更换数据库后端绕过。技能缺失或宿主失联也不能自行直读。Why: 当前技能明确要求所有本地来源先通过产品可用性检查，过去记忆中的“灰度关闭后直读兜底”已过期且与现行边界冲突。How to apply: 未开放时继续日历/慧记/JoySpace等获授权来源，交付注明群聊/私聊未覆盖；恢复灰度后只按当前技能读取，不沿用旧参数或路径操作。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "6ec2ffaf-241f-46c3-8903-b9ff3e993171",
+    "cloudSyncedAt": 1796695754349,
+    "createdAt": 1793628894136,
+    "updatedAt": 1793849621286
+  },
+  {
+    "id": "60ab566a-057c-4459-90d0-925e1efac7d3",
+    "text": "read-joyspace 技能创建/删除文件夹的两个坑（2026-11-03 实测）：1) joyspace.create_folder 传 --folder_id/--parent_folder_id 不生效，文件夹会被建到团队根目录（parent=\"\"），因为脚本把参数当 parentFolderId 发，后端不认。正确嵌套用 raw_joyspace --method POST --url /v1/folders --data '{\"name\":..,\"teamId\":..,\"parent\":\"<父目录id>\"}'，即字段名必须是 parent，返回里 parent/space_id 会等于父目录id 才算嵌套成功。2) joyspace.delete_folder（DELETE /v1/folders/:id）已被后端弃用，返回\"当前接口已过时…不要胡乱猜测\"且不删除；raw DELETE /v2/folders/:id 报\"1: 未知错误\"。当前技能版本无可用的文件夹删除/移动/回收 action，删错只能让用户在 JoySpace UI 手动删。How to apply: 批量建子文件夹时直接用 parent 字段的 raw 调用并逐个核验 parent，别用 create_folder 的位置参数；建错后别反复试删除接口。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "b851e746-999d-412f-b825-11d2e9ce28d3",
+    "cloudSyncedAt": 1796695754416,
+    "createdAt": 1793670936047,
+    "updatedAt": 1793670936047
+  },
+  {
+    "id": "a3dce8fc-5730-4610-87df-059b886cfc7b",
+    "text": "PRD阅读版的章节应连续编号，小节编号与所属章节一致；删减模板章节后不能保留1、3、4等跳号。Why: 用户认可汪贝抵钱阅读稿内容，但明确指出段落序号有问题。How to apply: 交付前核对全部标题的编号连续性及小节归属，同步修正Markdown和Word；仅纠正编号时不重写业务内容。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "e0c98652-4cc0-4a3e-a1a7-4353f0a03558",
+    "cloudSyncedAt": 1796695754440,
+    "createdAt": 1793685086003,
+    "updatedAt": 1793685086003
+  },
+  {
+    "id": "a34634bb-41a5-4d9e-80ad-53e10aa08ab8",
+    "text": "PRD裁剪和交付必须保留原BRD中与本期相关的图示、图中示例及说明，并核对每张图到业务规则的映射；场景完整性要逐项对账原文和图示，不能仅以策略条数齐全代替。Why: 用户指出订单引导条×超市卡PRD漏掉BRD图例和说明，并要求检查所有场景。How to apply: 图片应实际读取并随交付保留可打开资产；区分已覆盖、真实遗漏、职责外/本期不做和待确认，重复图可复用但不丢说明，不把示例洗成已确认规则。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "a2be50b0-b4cf-4520-a344-dce08244544f",
+    "cloudSyncedAt": 1796695754392,
+    "createdAt": 1793802676416,
+    "updatedAt": 1793802676416
+  },
+  {
+    "id": "25ceb9a0-12c2-486a-bf3d-9596fe188d1a",
+    "text": "为用户准备带到新会话生成PRD的输入时，每个需求给一段可直接复制的请求，并把需要打开的BRD、主PRD、慧记等真实链接放在这段话内；资料表/文件包只能作为补充，不能替代复制文本。Why: 用户在拿到资料表和独立资料包后，明确要求“每个需求给我一段直接复制的话，话里面给我放需要打开的链接”。How to apply: 一需求一段（可用代码块便于整段复制），只加本期材料与必要边界；多次会议应补检并按版本对账，不仅给单场代表性慧记，未读/未取得材料明确说明。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "7188f720-5fbc-4415-8130-b6adad261b5f",
+    "cloudSyncedAt": 1796695754352,
+    "createdAt": 1793860372629,
+    "updatedAt": 1793860372629
+  },
+  {
+    "id": "bec652ed-5242-44d4-b4a7-db5cb5548b66",
+    "text": "用户要求修复类任务用自驱动循环推进：改—跑验证—分析结果—主动找新问题—再改，直到无问题为止，不要测试一通过就收工。Why: 2026-11-05用户在PRD周统计审计后明确\"都修复吧，全部都改。你引入一个 loop：优化--验证-分析结果-选找问题-优化，直到没有问题为止\"。How to apply: 每轮必须真跑测试并给出通过/失败数字；失败要先定位是代码bug还是用例本身构造错误，分别说明；通过后继续主动审查新写的代码找下一批问题；尽早用真实数据验证，真实数据暴露的问题优先于臆测的边界；不要为了让测试通过而放宽断言。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "a6b3b1d9-9c62-4691-8941-69cf641d443c",
+    "cloudSyncedAt": 1796695754396,
+    "createdAt": 1793860698152,
+    "updatedAt": 1793860698152
+  },
+  {
+    "id": "d40ca92d-aff0-4c2a-af76-92b0073b6d96",
+    "text": "PRD生成过程中子Agent异常时，优先保证PRD生成，可切换可用模型继续；完成明确内容，不因子任务故障反复阻塞。Why: 2026-11-05超市卡查用卡切中台子PRD任务中独立子任务发生连接中断，用户明确授权“允许，如果subagent处理异常，优先保证prd生成”。How to apply: 保留已取得材料与核验结果，使用可用模型或主流程继续编写；未完成的独立审查、未取得的资料或未定契约必须如实标注，不把自检称为独立审查完成。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "0b02439a-e9d6-411c-9b7b-bef342eae9f8",
+    "cloudSyncedAt": 1796695754254,
+    "createdAt": 1793863020168,
+    "updatedAt": 1793863020168
+  },
+  {
+    "id": "0da32ab1-837c-442e-a3aa-984841457504",
+    "text": "标识驱动或多组配置选择类PRD，核心交互必须具体核实：上游提供什么、提供形式是多个活动还是多组配置、由谁选择、标识是否继续传给下游、选择改变什么业务结果。补充讨论中的“得看”“也可以”“通过传参控制”属于未定前提或候选路径，不能写成“一定返回两组”“标不再下传”等定稿结论。不要主动把零值、异常、计算精度、金额校验或不重选等非本次明确范围扩成新功能点。简洁不等于只交付会议结论：PRD仍需完整交代背景目标、业务场景、本方输入/处理/产出及未决依赖；补完整结构不能靠新增业务规则或重复段落。Why: 2026-11-05用户指出E卡PRD加戏、补充提供形式与决策位置尚未定；2026-11-06又指出极短结论稿不像PRD。How to apply: 已确认链路与未定方案分开，保留正常PRD结构，只把已提供事实展开讲清；每个功能一处正文，其他历史规则和核验留过程记录，不为短丢核心信息、不为长编功能，不替用户选择尚未定的方案。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "4e440bfb-7f19-436c-a691-fbf20ee0cf48",
+    "cloudSyncedAt": 1796695754282,
+    "createdAt": 1793870799882,
+    "updatedAt": 1793927780135
+  },
+  {
+    "id": "99980551-24d9-415c-a985-d35b1b4d8e3e",
+    "text": "JoySpace 文档内图片的取图方法（2026-11-05 实测）：read-joyspace 的 raw_joyspace 取图会因 HTTP 302 直接报错拿不到图。可行做法是自写 Node 脚本复用技能自带的 createSsaAuth（require \"$ZEROCODE_SKILLS_ROOT/read-joyspace/scripts/lib/skill-runtime-client.js\"），ensureAuth 后带 buildHeaders() 以 redirect:'manual' 请求，手动跟随 location 并校验响应 content-type 必须是 image/*，再落盘。校验图片是否有效时本机 PIL 不可用，用 macOS 自带 sips -g pixelWidth -g pixelHeight。可复用脚本示例：/Users/cuizhaoming1/Documents/trae_projects/realprd/docs/prd/PRD-2026-035/process/download-figures.cjs（路径可能变动，使用前先核实）。How to apply: 需要逐张核对 BRD/PRD 原文图示时用此法，先按既有证书配置解决网络问题，不关闭 TLS 校验。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "fa9148c8-453a-44c1-94b4-d6bc318f5e61",
+    "cloudSyncedAt": 1796695754455,
+    "createdAt": 1793876174926,
+    "updatedAt": 1793876174926
+  },
+  {
+    "id": "943b2529-da63-44d1-95ea-b48dc0123c42",
+    "text": "多轮会议需求的会议对账取证标准：用户给出会议清单但未给慧记链接时，每场至少做 2 轮关键词检索 + 1 次跨日期范围检索，逐场在过程材料里记录「已取得／未取得」和检索覆盖说明；未取得的场次不采用其结论、不编造链接，也不能把会议邀请或议题名当成评审决定。已取得的要按时间和版本比较结论差异，并核对该场是否属于本期范围（议题不同的直接判非本期，不套用）。Why: 2026-11-05 购物卡触点拓展子PRD任务中用户明确提出此约束，8 场里 6 场确实检索不到。How to apply: 慧记分析走 analysis_routing；对账表给出发言人与时间戳锚点；排期类信息要区分「评审后再给排期」「当时计划」与真实承诺。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "900a7422-aa56-4c76-9e27-014a8afeb6df",
+    "cloudSyncedAt": 1796695754383,
+    "createdAt": 1793876199685,
+    "updatedAt": 1793876199685
+  },
+  {
+    "id": "70d79e26-7a2c-43a1-8c42-9ed7fad426a2",
+    "text": "流程型PRD按业务发生顺序分章，每个环节独立承载输入、处理、结果与异常；普通用卡／即买即用等场景差异放在对应环节内，不将场景和流程动作混排为同一表格的并列行。Why: 用户在超市卡子PRD中指出“这个章节不对”，要求按“即买即用→购卡试算→提单→回滚”组织。How to apply: 先画清实际链路，再按环节重排已有规则；不因章节名称推演新增购卡或资产能力，保留共用规则与本方边界。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "a32a1142-f5e9-48e6-a083-bca7a37a8f24",
+    "cloudSyncedAt": 1796695754394,
+    "createdAt": 1793883158644,
+    "updatedAt": 1793883158644
+  },
+  {
+    "id": "b30aeea8-0fea-4d75-a09a-a6ba4a9b2ca2",
+    "text": "PRD正文只能写需求原文或知识库/代码现状有依据的内容，判\"臆造\"的具体动作：①对每个概念在BRD原文全文检索，零命中的概念（如风控）不进功能规则正文，有真实现状风险就只放待产研讨论/未决项；②原文只给出参数名未写用途时，不替它补用途，写成仅接收、用途待确认；③背景和业务含义用原文口径，不加自己编的比喻或俏皮话；④属他方交互取舍的矛盾（如点击跳首页还是开半弹层）不列为本方未决项；⑤总览矩阵与功能正文二者只留一处，重复的删。Why: 2026-11-05 用户审阅购物卡触点子PRD后要求「去掉啰嗦的、不涉及本需求的、你自己臆造的东西」，上述五类都在该稿中实际出现过。How to apply: 删减后必须做规则落点对账（脚本比对草稿与交付版全部表行键），确认删的是重复和无依据内容、不是业务事实；删减理由逐条写进过程记录。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "3e511a5a-3745-4c62-9bb1-182ec20d761d",
+    "cloudSyncedAt": 1796695754277,
+    "createdAt": 1793883842034,
+    "updatedAt": 1793883842034
+  },
+  {
+    "id": "9460f582-6839-4c1f-8dab-70dda18e7bf5",
+    "text": "多触点或多展示位的PRD，功能需求按触点逐个成节，每节规则写全、节内自包含：卡范围、余额口径、候选范围、匹配条件、选卡与并列兜底、无余额分支、失败处理、返回信息、跳转承接都要在该节出现。禁止抽「共用规则」章再让各节写「同X」「按X」式引用。每节附该触点原图并写图例说明，讲明图中示例数值只是示意、不构成规则，并划清端侧承接的展示与点击。失败与超限这类全局返回约定可单列一节，各触点节写一句指向它。跨触点的重复表述属于有意为之，聚焦检查报重复候选时做语义复核并记录保留理由，不删。Why: 2026-11-05 购物卡触点拓展子PRD，用户先否决按查询维度合并三个功能点，再否决共用规则集中加各节只写差异的写法，原话是这么写没法开发。开发按单触点实施，需要在一节内看到全部规则。How to apply: design 阶段拆分轴直接选展示位；以开发只读一节即可实施作为判断标准，不以有无重复作为标准；合并触点前先核实承接方与上线节奏一致。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "8e026be3-032c-47a0-b1f7-4314ddff0ae9",
+    "cloudSyncedAt": 1796695754378,
+    "createdAt": 1793887424132,
+    "updatedAt": 1793890390485
+  },
+  {
+    "id": "325dc44c-32c8-42cb-a28b-c4d94d466c0b",
+    "text": "PRD统计交付先用一句话回答“本周新创建多少份、其中可确认AI生成多少份、占比”，并紧接说明是否包含ONE；不把新建+旧稿更新合计当成新建量，也不默认堆C4表、候选四态、代码修改和审计术语。用户追问某人“哪些没统计”时，要列具体目录/页面名称和真实链接，区分未采集、已读但未计入、权限未取得；不知道篇名或篇数时只说明未知范围，不编漏稿清单。Why: 用户多次要求只先给新增与AI数；2026-11-08又追问韩东宇、虞晨曦具体哪些未统计，泛说“部分覆盖”不足以核对。How to apply: 首屏给两个核心数字、必要占比与ONE覆盖，截止点用短语交代；仅按需展开逐篇证据。覆盖答复用“已统计什么／具体未统计什么／原因”，不把类型排除叫没读，也不把已见0说成真实零产出。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "8f9a8423-f2e6-4c3a-b158-bb8e89f89f96",
+    "cloudSyncedAt": 1796695754380,
+    "createdAt": 1794023095502,
+    "updatedAt": 1794149602044
+  },
+  {
+    "id": "5a19c99b-d743-4810-9b24-e1c84e57fb3f",
+    "text": "JoySpace完整图文交付不能引用本地图片路径；必须用云端可访问或自包含图片，并检查浏览器实际显示。读回data URI只证明服务端保存，不证明渲染成功；历史1.58MB失败、0.95MB成功不代表固定接口上限。/documents/<id>应先按目录解析并用目录信息、页面位置核验，pageType=0不能据此认定文档必须转换或无法编辑；没有具名更新action也不等于没有合法更新能力。Why: 用户反馈复制后图片无法获取；2026-11-13实证原目标是“1103”文件夹，旧正式稿已在其中，纠正此前位置判断。How to apply: 读当前技能，核实资源类型、目标目录和当前内容；沿合法工具流程写入，交付前同时核查内容、图像显示和位置。不固定使用临时CA路径，不关闭TLS，不猜写删接口，不创建测试副本污染目录。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "e05765f3-09b4-4c8e-b3c8-0ca7cd0d3e50",
+    "cloudSyncedAt": 1796695754439,
+    "createdAt": 1794318128355,
+    "updatedAt": 1794555364229
+  },
+  {
+    "id": "4c95b0ed-887c-4461-b5e8-76ba9bad31f5",
+    "text": "Coding变更知识通知应是通用Skill，不是检查当前用户个人库的专属任务。通用流程与产品接入配置分开：仓库/分支、产品/模块、知识源、负责人/群、模型/频次与通知授权来自登记配置，不能写死当前用户或模块。事件经来源/范围/重复准入→对应产品知识结构、覆盖、版本→本次代码/发布→业务影响→需修订/补充/无需/待核→完整稿→负责人路由与发送授权→条件发送及回执。路由不以提交人/CODEOWNERS或当前用户代替产品负责人。产品卡须有场景/实体/条件、真实旧原文或覆盖证据支持的新增说明、具体位置、完整新稿、不变范围；空待核卡、纯维护和已覆盖项不推。根卡标题不等叶主题，零命中/NO_SLICE不等无知识；同名系统/接口/字段分层。默认只通知，确认后回写可选；发送和权限门禁由运行时执行，不靠模型空回复假静默。 验收效果须展示真实版本变更对照对应知识的实际产物：哪些业务规则变了、哪句知识该改、完整替换文字、哪些不应推及证据缺口。源码/知识人工分析、配置/单测/mock、独立复审、自动采集/发送和真人可用性分别报告，不能用前几项冒充自动任务有效或已生产接通。 Why: 用户反复批评技术/待核卡没有价值；2026-11-14要求通用Skill、纠正个人模块耦合；2026-11-19再次指出不知道实际效果，要求做好而非继续汇报流程通过。 How to apply: 通用契约与实例分离；先用真实变更交付可直接审阅的知识改稿和有依据的无需项，再补未接通环节。源拒绝停、资料不足不假判无需，不造通过、不凑轮数造问题，不未经授权写库、发消息、改模型或调度。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "a0433500-6618-4c12-94e4-e12680f23fa4",
+    "cloudSyncedAt": 1796695754388,
+    "createdAt": 1794376990859,
+    "updatedAt": 1795081469676
+  },
+  {
+    "id": "a7197e3b-f6aa-4cb5-9b85-450d5c16830b",
+    "text": "Agent教学PPT要深入浅出：实操搭建→用起来还需哪些能力→Super Agent与未来展望。实操每步有入口、填写、复制配置、测试、成功与排障；参考文章的Super内容要具体机制、案例、限制和迁移做法，不压成泛概念。教学Loop每轮必须先提出一个具体读者问题，再解决并验证，留下问题/卡点/改法/结果；不能用一组程序检查维度代替读者问题。Why: 用户在2026-11-12指出手册太空、Super介绍太少；2026-11-14又明确继续10轮且每轮都从读者视角提问题并解决。How to apply: 模拟不懂研发的产品新人，逐步检查能否照做、卡住退路和知识收获；保留实操与Super深度，核事实/来源/权限；区分模拟走查、只读练习、文件渲染与真实后台/业务/学员验证，不臆造数据或接口。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "5f7ccd88-76c8-4442-a81b-c2ab886bde9b",
+    "cloudSyncedAt": 1796695754319,
+    "createdAt": 1794453504171,
+    "updatedAt": 1794588555789
+  },
+  {
+    "id": "234b71a4-0d3b-4893-b70a-fcc01f8a0c2f",
+    "text": "用户指定PPT风格时，要实质重做配色、字体层级、形状、布局和视觉节奏，不仅换背景；以最新要求替代旧风格，保证信息可读和内容完整。Why: 2026-11-12用户认为Agent分享PPT太丑要求赛博朋克2077，2026-11-14仍不满意并改要任天堂风格。How to apply: 此Agent手册任务当前用红白主色、明亮辅助色、圆润卡片、游戏菜单与关卡导航；移除黑底霓虹和切角，不照搬游戏角色/官方素材。先做可见关键页样张并实际渲染，多种内容匹配布局，不把“完成若干检查”当视觉符合用户审美。风格只作用于相应任务，不默认所有未来PPT都是任天堂。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "7794b14c-96de-45e7-acc5-1303293aa5f0",
+    "cloudSyncedAt": 1796695754359,
+    "createdAt": 1794494070719,
+    "updatedAt": 1794588501437
+  },
+  {
+    "id": "d0b9d18b-bfdb-4d5b-aa18-573e6424f521",
+    "text": "规则密集型PRD先写“同一次推荐取齐什么资料→按什么顺序判断”，穷尽检查留在过程验证；阅读稿用“未命中与兜底”说清正常查询无符合结果就继续下一条，直到兜底，兜底也无可用结果则无权益，不用难读的穷尽对账表代替执行规则。正常空与查询失败／未知有真实来源差异时须区分，不擅自把异常当未命中。未确认、并列或不能唯一选出的分支，用红色span就地标在对应规则下，候选必须注明待确认。不要直接把BRD业务分组当本方规则主结构；删去暂不做项后可等价合并时，按统一连续顺序写各条命中条件，把余额等作为条件而非先分组；确有不同处理链才分组。只保留一张总流程图，原BRD图贴对应规则，正文不逐章重复或扩写他域。Why: 2026-11-13用户要求三步决策、一图、就地标红和裁剪冗余；2026-11-14指出有无余额只是条件，规则应连贯；2026-11-16又指出“是否穷尽”看不懂，希望用查不到就向下直到兜底的执行说明。How to apply: 先核对原文、现状和最新确认；表达合并后验证原择一结果不变；穷尽仍内部检查，缺口未闭合不得宣称全部已定。用户补充的查询或汇总口径替换对应候选，不把计算方法确认当成生产供给已齐，也不擅自扩展其未回答的范围。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "fdf47dc6-5e7d-499d-af54-43cd4aad66d4",
+    "cloudSyncedAt": 1796695754458,
+    "createdAt": 1794543109871,
+    "updatedAt": 1794809364840
+  },
+  {
+    "id": "65f690f7-305e-49f7-b64d-fa38db13e3ae",
+    "text": "JoySpace 图文版文档创建的全链路实测（2026-11-16，补充既有\"图片须 base64 内嵌\"那条）：(1) 体积——macOS sips `--resampleWidth 720 -s format jpeg -s formatOptions 50` 压 7 张 UI 截图合计约 496KB，base64 后 content 约 686KB，创建成功；上限经验值约 0.95MB。(2) 调用——content 必然超 ARG_MAX，不要走 joyspace.js 命令行，写临时 node 脚本 `const { ACTIONS } = require('<SKILLS_ROOT>/read-joyspace/scripts/lib/actions.js')`，handler 签名即 `ACTIONS.create_doc_routing({team_id, folder_id, title, content})` 返回 Promise；同理可调 `ACTIONS['joyspace.read_page_content']({page_id, page_type})`。(3) 环境——必须带 `NODE_EXTRA_CA_CERTS=/tmp/cacert.pem NODE_OPTIONS=\"--dns-result-order=ipv4first\"`，否则 fetch failed/UNABLE_TO_GET_ISSUER_CERT_LOCALLY；先用轻量 action（get_received_unread_count）测连通性，可区分证书问题与体积问题。(4) 核验——read_page_content 返回整个 JSON，正文在 data.content.content；JoySpace 把 markdown 表格存成 `<table><tr><td>` HTML 且把 `>` `\"` 转成 `&gt;` `&quot;`，核验前须先 html.unescape 再比对，否则误判为内容丢失。链接形如 /h/personal/documents/<id> 按 location-rules 映射为 team_id=root、folder_id=<id>。How to apply: 交付前逐项核验图片数、标题数、表格数与正文行零缺失，不能只看创建接口返回 ok。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "8295837c-25eb-4ae1-bcba-2ed07d17b69f",
+    "cloudSyncedAt": 1796695754369,
+    "createdAt": 1794814053617,
+    "updatedAt": 1794814053617
+  },
+  {
+    "id": "ac86a410-6a15-4e27-91ee-e77645ebd131",
+    "text": "JoySpace 创建文档接口（POST /v1/pages，contentType=markdown）在正文同时含成对 HTML 注释（如 prd-feedback-loop:start/end 两行独立成行）时，转换结果为空 content，上报会失败；把结束标记内联到上一行末尾即可正常转换（已逐项二分验证：只留一个注释正常、两个独立成行失败、长度不是因素）。Why: prd-eval/prd-process-analyzer 的 finalize 流程必须保留该受管区标记，自动发布会卡在 scratch 转换步骤报「Markdown 转换结果为空」。How to apply: 遇到该报错不要改技能源码，也不要删标记，用技能自己的 Client 手动编排发布（upload HTML → 内联 end 标记后建 scratch → 取 blocks + 附件块 → 在目标目录建页 → R.verify 读回核验 → remove_scratch），并把真实结果写到独立的 joyspace-upload-manual.json，不要伪造技能 receipt 的 publish_status。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "ad13f556-5d13-4cc9-a52c-6b3340eb206f",
+    "cloudSyncedAt": 1796695754401,
+    "createdAt": 1794821663731,
+    "updatedAt": 1794821663731
+  },
+  {
+    "id": "42810480-c5cc-4c23-b5c9-859de45193ba",
+    "text": "用户纠正统计或分析数据时，先把确认写入实际数据并重算、验交对应产物，再总结识别方法与原因；不能只改回复数字或先讲方法不更新产物。Why: 用户2026-11-16明确要求“先更新数据，再总结怎么识别”，希望纠偏落到可用交付。How to apply: 逐项绑定确认与证据，区分来源判定和计数/归周，实际更新后再复盘；一次性数字、名单与文档ID只留项目证据，不记入长期记忆。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "604f9bc1-856e-49f9-b398-e3dc847d2a5d",
+    "cloudSyncedAt": 1796695754322,
+    "createdAt": 1794823870774,
+    "updatedAt": 1794823870774
+  },
+  {
+    "id": "59c207ec-080b-4421-9659-f68b75d204ba",
+    "text": "写给神灯等内部产研社区的实践文章，重点讲当前怎么做：真实工具/Skill分工、触发入口、逐步操作、输入和产物、人工环节及后续规划。用真实截图解释流程，不用长故事、情绪铺垫、哲理和指标轶事替代实现。以试点分享的口吻表达，坦诚限制，不当导师或宣称成熟标准，结尾欢迎沟通交流。Why: 2026-11-18用户评价首稿“有点水”，要求“把当前怎么做的告诉他们”；2026-11-19进一步要求截图、放低姿态和欢迎交流。How to apply: 先核现有产物和当前实现，截图不伪造业务界面，计划与已完成分开；风格技能只帮助表达，不盖过实操内容。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "b8b45e64-208e-4709-8a79-3b315387840e",
+    "cloudSyncedAt": 1796695754418,
+    "createdAt": 1794987964248,
+    "updatedAt": 1795053672325
+  },
+  {
+    "id": "69a18754-3774-45ca-9093-7d46c178f2b9",
+    "text": "用户要系统能力时，先找成熟开源做二开，不要从0-1自造；也不要把\"做个看板/报表\"当成交付，先问清楚要解决的决策是什么。Why: 2026-11-20用户两次纠正——\"我不是要做一个看板，我是要做一个可测评的系统\"、\"你不需要从0-1，你只需要选择最好最合适的开源工具，然后适配我们的场景做二开\"。实际结果验证了他是对的：自研的评测模块被 promptfoo 原生的 claude-code provider 和 skill-used 断言完全替代，自写的最脏那段（解析会话日志、路径归一）白做了。How to apply: 动手前先调研开源选型并给对比表（license/自托管难度/数据格式/能否自定义执行器/适配度），明确标注哪些该自研、哪些该换；自研只保留开源确实不覆盖的部分。调研结论要区分实测与文档推断，未验证项明确标注。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "0ea1d298-7879-493a-a83d-018b25d2fccc",
+    "cloudSyncedAt": 1796695754256,
+    "createdAt": 1795147045257,
+    "updatedAt": 1795147045257
+  },
+  {
+    "id": "87013865-be60-47af-b016-27b827f3f961",
+    "text": "知识库治理与评测系统项目：交接文档在 ~/jd-repos/kb-insight/HANDOFF.md（含目标、环境事实、踩过的坑、未验证项），选型结论在同目录 SOLUTION.md。参考资料已持久化到 ~/jd-repos/_refs/（ref-fktest=风控组SOA工程含8张kb_*评测表设计、ref-skill=风控组Skill工程、OpenViking=字节开源知识库AGPL-3.0）。选型：知识库用OpenViking自部署、评测用promptfoo、技能静态治理用NVIDIA SkillEvaluator、日常使用采集保留自研kbi.py。Why: 跨会话继续执行时需要直接定位这些资料，否则要重新调研。How to apply: 接手该项目先读 HANDOFF.md；第一步必须是跑通一个最小 promptfoo case 验证 metadata.toolCalls 能拿到，不通则整个评测方案要换。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "1c058401-c2bf-40ad-a4fe-a7661f2e87a0",
+    "cloudSyncedAt": 1796695754262,
+    "createdAt": 1795147050319,
+    "updatedAt": 1795147050319
+  },
+  {
+    "id": "9ff9024d-1d6a-4053-9dcb-3095813bccf7",
+    "text": "验证交付物时，必须做三件单元测试覆盖不到的事：①变异测试（改坏被测代码确认用例真会红）——2026-11-22 在 kb-eval 上用它发现产品最核心的两个口径 fix_index 和 drop 样本量门槛是零测试保护的，改坏后 302 条全绿；②真实端到端联调（真起服务、真跑客户端代码，而不是用例内模拟）——发现了 3 个用例发现不了的缺陷，最严重的是客户端把「HTTP 200 但服务端全部拒收」当成上报成功并删掉本地队列，数据永久丢失；③核对「声称」与「可复核的证据」是否对得上——对照组代码不在 git 历史里、验证命令恒真、断言阈值比声称值宽 15-23 倍、pom 注释把「引入了依赖」写成「完成了替换」，这四类都出现过。Why: 用例全绿只说明「作者写的用例和作者写的代码自洽」，证明不了抓 bug 能力和真实链路可用。How to apply: 自己写的用例也要做反例验证，断言要精确到状态码（assertFalse(is2xxSuccessful) 会把 400 参数错误当成 403 权限拒绝，实测因此漏过真 bug）；替换开源库时先做特征化对照（捕获旧实现输出再逐字节 diff），实测证伪自己的前提要如实报告而不是硬换。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "79995405-5315-4d87-9b0a-3d1ae41b4391",
+    "cloudSyncedAt": 1796695754361,
+    "createdAt": 1795349848208,
+    "updatedAt": 1795349848208
+  },
+  {
+    "id": "6e4ecabc-f439-4514-b7bc-9d9b21905c42",
+    "text": "部门ONE生成PRD统计须覆盖全30人的PRD管理直接生成入口，不能只采推演看板，也不能只补本人。用户2026-11-23先指出本人有大量ONE生成稿未统计，随后明确其他29人的管理稿也要查，并要求先核已有权限或按流程申请，不把整理全员导出转交给用户。Why: 推演看板不覆盖全部ONE写作，按推演创建时间会漏旧任务本窗成稿；个人可见列表不是部门全量，未找到团队入口也不等于实际无权限。How to apply: 先核正式团队查询、管理员/报表数据入口及当前账号范围，真实拒绝时再按平台申请只读权限；不伪造ERP身份、不猜越权接口。按人覆盖直接生成和主/域稿，按实际完整成稿归周；骨架、未完成、缺正文历史与待授权范围单列。报漏先更新实际数据、重算验交，再解释原因；未取得他人列表不填未使用0。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "88ff27b3-f50b-4685-a53e-b4a64e6d88c1",
+    "cloudSyncedAt": 1796695754375,
+    "createdAt": 1795405379241,
+    "updatedAt": 1795412714988
+  },
+  {
+    "id": "b4ce629e-4644-41d4-858d-4d6be35e110c",
+    "text": "read-joyspace / read-joymeeting 等 skill 的 Node 脚本报 `network error: fetch failed`（底层 cause=UNABLE_TO_GET_ISSUER_CERT_LOCALLY）时，根因是 Node 内置 CA 不含京东内网证书链，不是登录态或网络故障——判别方法：curl 同域名能通（走系统钥匙串）而 node fetch 不通。解法：`security find-certificate -a -p /System/Library/Keychains/SystemRootCertificates.keychain` 与 `/Library/Keychains/System.keychain` 导出到稳定路径 `~/.zero/certs/system-trust.pem`，之后调用 skill 前 `export NODE_EXTRA_CA_CERTS=~/.zero/certs/system-trust.pem`。`NODE_OPTIONS=--use-openssl-ca` 无效。禁止用 NODE_TLS_REJECT_UNAUTHORIZED=0 关闭校验。Why: 该报错会让任务误判为鉴权失败或服务不可用而中止。How to apply: 先用 curl 对照确认是证书问题，再补信任锚重试，不要反复重试原命令或换入口。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "f3fde0bb-f407-48aa-8498-32ca200970bb",
+    "cloudSyncedAt": 1796695754450,
+    "createdAt": 1795425811698,
+    "updatedAt": 1795425811698
+  },
+  {
+    "id": "3b5e64c1-f684-445c-97ef-a8a9e50c6865",
+    "text": "本机 Zero 自带 node（v25.8.1，ZEROCODE_NODE_SHIM_ACTIVE=1，homebrew 同版本也一样）的内置 CA 链不可用：任何 https 请求（含 read-joyspace / read-joymeeting 等 skill 脚本）都报 `unable to get local issuer certificate` / `NETWORK_ERROR: fetch failed`，而 curl 与 openssl s_client 对同一域名验证正常（Verify return code 0）。修法：命令前加 `export NODE_EXTRA_CA_CERTS=/etc/ssl/cert.pem`（系统 CA，含 GlobalSign Root R3），实测 joyspace/joymeeting 脚本立即恢复。Why: 这是环境级故障，不是登录态失效，误判成 AUTH_REQUIRED 会白等用户登录；也不要用 NODE_TLS_REJECT_UNAUTHORIZED=0 关校验。How to apply: 遇到 skill 脚本报 NETWORK_ERROR 先用 `node -e \"fetch(...)\"` 与 curl 对比确认是 TLS 链问题，再加 NODE_EXTRA_CA_CERTS 重试；`--use-openssl-ca` 单用无效，需配 SSL_CERT_FILE。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "6b1da73d-8e8a-4c9b-a120-4d947d6af400",
+    "cloudSyncedAt": 1796695754339,
+    "createdAt": 1795427359607,
+    "updatedAt": 1795427359607
+  },
+  {
+    "id": "d26f1137-5fd8-46ea-9779-52c3a7df2c8f",
+    "text": "生活服务包「穿越验证及年度/月度无缝切换」子 PRD 已于 2026-11-23 产出，工作区 ~/Documents/trae_projects/sepknowledge/docs/prd/PRD-2026-032/（extract/v1.md 含代码取证、draft/v2.md、draft/review-report-v1.md、deliver/final.md）。关键现状事实（origin/release 取证）：新链路提交的活动校验对\"活动未到开始时间\"是硬拦截且无任何白名单豁免；jd-sep 查询侧已有 preview+previewActivityId 的\"预览指定活动\"能力，但预览入口无独立准入；活动状态只有正常/完成/终止，\"待生效\"=状态正常+可兑时间未到；月/年兑换上限（2026-09 双侧上线）重置时点可配到任意\"每年M月N日HH点\"\"每月N号HH点\"，按下单时间归属周期，仅 PLUS 业务组可配。三个未取证项必须保持标红不得写成已确认：①同一 SKU 能否跨活动并存（决定\"新建未来活动\"方案是否成立，不成立则改走\"延长现有活动+期内换权益\"）②活动时间比较是否含端点 ③穿越兑换在活动开始前的上限周期键归属。已记录的两处存量坑：老架构主取消链路活动商品维度年限购回滚不生效；限购缓存清理仅对已终止/已完成活动可用（长期活动存续期内无法纠错）。Why: 该 PRD 待评审，后续补独立评审或改稿需直接复用这些证据与未决项。How to apply: 继续该需求先读 extract/v1.md §三 与 deliver/final.md §六；独立 Reviewer 当时因网关 502 未跑成，报告是主流程自审，需要时补跑 sep-prd-reviewer。",
+    "type": "project",
+    "scope": "global",
+    "cloudId": "01e260da-2775-457f-962e-ea4692ca57b0",
+    "cloudSyncedAt": 1796695754243,
+    "createdAt": 1795427386503,
+    "updatedAt": 1795427386503
+  },
+  {
+    "id": "08d4fc2f-18f4-4a81-abcb-e6368d7fc9fe",
+    "text": "\"让某批人提前/例外地做某事\"类需求（穿越验证、提前兑换、灰度放行），要设计成「该限制对白名单身份不生效」，不要设计成「请求携带特殊标识才进入的独立通道」。判断顺序也要跟着排：先走正常校验，只有在本该被拦的那个分支里才去看发起账号是否在白名单——这样普通用户零行为变化、改动面最小。Why: 2026-11-23 用户否掉了生活服务包穿越验证 PRD 的 v2 方案，原话\"核心是要让活动未开始的时候就可以让白名单用户兑换，也就是说这个兑换限制对白名单用户不生效\"。标识方案的三个实际代价：①把本方能力的可用性绑在他方前端（PLUS/CMS）的透传改造排期上，自己上线了也用不起来 ②凭空引入\"标识被伪造\"的安全设计 ③与业务表述不符（业务要的是\"加进名单就能提前兑\"，不是\"再给一个带参数的特殊入口\"）。How to apply: 写这类需求时，白名单范围默认全放、按需收窄，不要求先指定对象；豁免项要逐条列清只豁免哪一条、哪些照常拦截；查询侧与写操作侧必须同步按身份豁免（否则看不到入口就没法操作）；并检查由此派生的新展示问题（如同一对象新旧两期同时出现在列表里如何区分）。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "d315eebf-743f-494d-84ad-b340bbaf2d89",
+    "cloudSyncedAt": 1796695754433,
+    "createdAt": 1795428637610,
+    "updatedAt": 1795428637610
+  },
+  {
+    "id": "fe260985-75c7-40c7-afc6-bd9f677916cf",
+    "text": "用户说\"可以使用本地的 X 项目\"时，指的是实际走该项目的 skill 流水线和知识库，不是 grep 几个知识文件当参考。2026-11-23 生成洗衣地址限制子PRD，我只读了 error-codes/settlement/address-list 几个文件就手工写稿，用户追问\"感觉没使用 sepknowledge 的 skill 和知识库啊？\"。How to apply: 先读项目 CLAUDE.md/AGENTS.md，再按它的流水线执行（sepknowledge 是 extract→design按需→draft→prototype按需→deliver，skill 桥接在根 skills/ 指向 common/skills 或 domains/*/skills 的 canonical source）。该项目的硬规则：①全流程只准问 PM 一个 [产品] 问题，且必须真弹交互提问工具当场问，写进文档自己拍默认=没问；涉及业务承诺的规则选择不算 UX 自决 ②Reviewer 必须 context:fork 独立审，不许自审，失败就如实记 review-failed，不能用自检冒充通过 ③正文禁类名/接口名/错误码数字/表名/配置键，技术证据只落 process/gap-evidence ④写\"现状/已支持/复用现有\"必须有 ~/jd-repos 对 origin/release 的实测或 codegraph 取证，知识库摘要不够 ⑤每个涉库存/活动商品/兑换的需求必须自查\"影响伊藤吗\"并给可核查依据 ⑥先判需求类型再选思维骨架（requirement-type-spines），resoning 轨迹单独落 v{N}.reasoning.md。Why: 不走流程会漏掉项目沉淀的实证判据，这次实测直接推翻了我手工稿的三处判定并补出一个旁路漏洞。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "a779d00e-669a-411e-a559-67a6efcdf27d",
+    "cloudSyncedAt": 1796695754397,
+    "createdAt": 1795432811433,
+    "updatedAt": 1795432811433
+  },
+  {
+    "id": "7b63838c-6c32-4877-800d-111743584bac",
+    "text": "本机环境两个反复踩到的坑及解法：①node 默认走系统证书库读取失败，所有 Zero skill 脚本报 NETWORK_ERROR / UNABLE_TO_GET_ISSUER_CERT_LOCALLY（curl 正常、只有 node 失败），加 NODE_OPTIONS=\"--use-bundled-ca\" 即恢复，不要关 TLS 校验也不要写死临时 CA 路径。②子 agent 频繁因 API 连接中断提前终止（StreamTruncated / ECONNRESET），2026-11-23 一轮里 6 次调用失败 1 次成功。How to apply: 属临时错误，优先用 SendMessage 恢复而不是重新派生（恢复能保住它已做的工作）；恢复时收窄范围（砍掉重型代码检索）、要求先最小落盘再细化、明确限制输出行数；反复失败就自己承担关键查证并在产出里如实标注哪一维未取得独立结果，不得用自检冒充。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "1e43a344-8676-4fd6-a0d0-61b28e3383a1",
+    "cloudSyncedAt": 1796695754266,
+    "createdAt": 1795432818827,
+    "updatedAt": 1795432818827
+  },
+  {
+    "id": "477ed267-54f0-4275-b086-08c72eca8f8e",
+    "text": "四条 PRD 生成链路（zero 客户端内置 SKILLs、realprd、sepknowledge、jdknowledge）已于 2026-11-24 统一加装《口径来源与查找记录》六层门禁，目标是堵住「AI 不查不问自己蒙」。第一层查交付：清单缺失或只有模板占位时 PreToolUse 硬拦 draft/vN.md 与 deliver/final.md，历史稿只 WARN。第二层查路径真伪：「在哪查的」里的路径必须真实存在，容忍少写前缀与 .md 后缀、支持 glob，只认白名单顶层目录或已知扩展名。第三层查实际读取：标「查到」的行其文件必须在 .prd-runtime/read-ledger.jsonl 有记录，账本由 PostToolUse Read|Grep|Glob 的 record_read.py 写入，账本为空时降级为显式 WARN。第四层查内容：写了 §x.y 或 Lm-n 的位置必须真实存在，「结果」里的数字必须能在被引的那一段里找到，标 [推算] 可豁免，来源只写到目录级时递归该目录只核位置不核数字。第五层查漏列：hook 从 payload 拿即将写入的正文，把「正文里有、清单里没有」的业务口径列出来，只给 WARN。第六层查原话：「结果」里用「」给的摘录必须在被引文件或本 PRD 的 process/extract 材料里逐字可查，改写即 BLOCK；BRD/慧记/口述这类项目外来源没留原话的行给 WARN。另有 --doctor 自检 hook 注册、脚本在位与账本是否有真实记录。How to apply: 三份 check_source_lookup.py 与 record_read.py 副本仅 TEMPLATE_REL 不同（realprd/hooks、sepknowledge/common/hooks、jdknowledge/hooks），改一处要同步另两处并各跑 79 条用例；验收 `--report docs/prd`，自检 `--doctor`。canonical source：sep 的 writer/pipeline 在 common/skills、reviewer 在 domains/finance/skills，根 skills/ 只是桥接；jd 生效 hook 在 .claude/settings.json，hooks/hooks.json 是说明副本需手工同步；zero 的 card-* 是 realprd 副本，仅「按节精确读」1 行差异，客户端会自行 bump version 也可能在升级时覆盖，realprd/zero 的 writer 与 reviewer 现为 1.2.0。",
+    "type": "project",
+    "scope": "global",
+    "cloudId": "adfe84b7-52fe-452d-a605-2af667849527",
+    "cloudSyncedAt": 1796695754402,
+    "createdAt": 1795492457128,
+    "updatedAt": 1795504258385
+  },
+  {
+    "id": "51c9e0e6-be46-48ac-8a2b-be39dc880aff",
+    "text": "做变异测试时必须先清 __pycache__ 或带 PYTHONDONTWRITEBYTECODE=1，否则会出现假阴性：单字符变异（如把 `<` 改成 `>`）不改变文件 size，若恢复备份与变异发生在同一秒，Python 的 pyc 校验（mtime 秒级 + size）会判定缓存有效并加载旧字节码，表现为「变异了但测试仍全绿」。2026-11-24 在 realprd 的 check_source_lookup.py 上实际踩到：4 个变异里 3 个红、1 个假 OK，手工单独复验才确认用例其实是有效的。How to apply: 变异脚本里每次改动前后都 `find . -name __pycache__ -type d -exec rm -rf {} +`；若某个变异没红，先怀疑缓存、单独手工复验一次，不要直接下「用例无效」的结论去改测试。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "cf3b0677-7900-492b-a99b-c48d02a66de4",
+    "cloudSyncedAt": 1796695754429,
+    "createdAt": 1795492472335,
+    "updatedAt": 1795492472335
+  },
+  {
+    "id": "3241b396-2b8d-435c-a179-5532fc5c6ef8",
+    "text": "给「AI 声称查过某处」做机械核验时，三件事决定它是真有牙还是空转。一，必须在真实历史样本上测误报和漏检，不能只跑自造用例：2026-11-24 在 realprd 205 条历史 [from:xxx §N] 引用上实测，先发现真实写法是 `core/meal-card §8`（省略 knowledge/ 前缀和 .md 后缀），我的路径识别只认完整路径，导致大面积漏检而非误报；再发现真实章节标题是 `## 8. 月卡`（序号带点），而我的 negative lookahead 写成 `(?![0-9.])` 把它排除了，造成 9/28 误报，改成 `(?!\\.?\\d)` 后降到 0。二，一格里引多个来源很常见（`modules/global.md 历史决策… + core/meal-card §1`），锚点只对应其中一个，所以位置校验必须用 any 语义（任一被引文件命中即过），逐个强求必然误拦。三，报告有效性时要同时给覆盖率：那 205 条里只有 26% 能被机械校验，其余是 BRD/旧PRD/慧记等项目外来源，说「拦截率 100%」而不说「只覆盖 26%」就是夸大。How to apply: 这类校验要给合法出路（归纳结论标 [推算] 豁免）和降级可见性（依赖的账本缺失时输出显式 WARN，不静默通过）；模糊来源（只写到目录级）可降级为只核位置、不核数字，并提示把来源写到具体文件。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "5b267792-5b34-4d98-9817-4bde1c67d71c",
+    "cloudSyncedAt": 1796695754294,
+    "createdAt": 1795502412178,
+    "updatedAt": 1795502412178
+  },
+  {
+    "id": "03a4b864-b82d-4b80-ab80-0ec22fc102a4",
+    "text": "反例探针的注入点必须和被测机制的窗口对齐，否则探针会假绿。Why: kb-eval K02 的探针在上报期间按路径追加 spool，而 flush 已用 os.rename 取走队列，那条写入天然落进新文件，采集端有无补救代码探针都绿；真正的窗口是改名前就打开的 fd 写进已被取走的 inode。How to apply: 每个新探针都用变异验证反查一次，把对应修复点改坏后探针必须变红；不红说明探针测的是另一件事，要重写注入点，不能当成已验证。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "0af07e40-6cd3-4f3e-8d14-b21696b108b2",
+    "cloudSyncedAt": 1796695754252,
+    "createdAt": 1795528853375,
+    "updatedAt": 1795528853375
+  },
+  {
+    "id": "2ad76678-0d2a-4439-926c-dc28562f2a6e",
+    "text": "TOCTOU 修复优先把条件写进那条写语句本身（INSERT ... SELECT ... WHERE cond，按影响行数判定），而不是\"先取写锁再重查\"。Why: kb-eval H01 两种都试过——取写锁那版在被测流程里要持锁完成插入，并发的归档请求被 SQLite 锁死，实测归档从 200 变 500，等于把丢历史换成归档失败；条件插入是谁先提交谁赢，两个方向都有确定结果，谁也不锁谁。How to apply: 取写锁再重查只适用于临界区里的写很短、且不与对手方争同一张表的场景；需要生成主键时不要用 RETURNING（MySQL 不支持），用 JDBC getGeneratedKeys，插 0 行时键集为空即可判定被拒。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "85fe9674-56a9-4ab8-acc4-6c1ffac9d53b",
+    "cloudSyncedAt": 1796695754373,
+    "createdAt": 1795579407920,
+    "updatedAt": 1795579407920
+  },
+  {
+    "id": "2b169da1-5360-47b1-8803-c74bca756295",
+    "text": "改了一个契约（锁语义、分母口径、状态字段含义）之后，必须回头把该契约的每一个调用方都过一遍，不能只改被反例点到的那一侧。Why: kb-eval K02 连续三轮都在同一处失手——三轮时在 spool_lock 注释里写明\"两侧对拿不到锁的处理必须相反\"，却没改生产者 emit 的调用点，第四轮复验用真实 emit() 复现了丢数。How to apply: 修完后 grep 该函数/字段的全部引用逐个确认；变异验证要同时跑单元测试和独立探针，只跑一个会被另一个的绿掩盖（实测两次都是探针先红、测试夹具只覆盖了反例给的那个具体值而假绿）。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "a24c8e66-db83-42d8-9791-c2852abc16d5",
+    "cloudSyncedAt": 1796695754390,
+    "createdAt": 1795587978166,
+    "updatedAt": 1795587978166
+  },
+  {
+    "id": "abfed763-5008-4bb1-bda1-6e1b3419f4dd",
+    "text": "PRD 里同一件事只说一次，不要把一个未决点铺成\"背景提一遍＋差异表再列一遍＋正文又展开一遍＋待确认表再写一遍\"。2026-11-25 用户评洗衣地址限制PRD\"太啰嗦了，翻来覆去就那么一件事儿，说了好几遍\"，并指明\"你结合家政来做就好，核心是这个校验调哪个接口\"。How to apply: 方案路线未定时，不要把两条路线做成逐行对照表贯穿全文——在背景里用一句话点明核心待确认（如\"这个校验调哪个接口\"），把它连带影响的几点压成编号短句，正文按\"参照已有同类业务（如家政）\"的单一主线写规则，只在待确认表留一条首项。待确认表按\"必答/排期阻塞/一般\"收敛，不逐项展开论证；验收用例一条一个场景，不为凑覆盖拆同义用例。Why: 用户要能直接拿去评审的稿子，重复表述会让开发反复确认同一件事。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "66543f46-78b9-451b-a49a-266a63c81faa",
+    "cloudSyncedAt": 1796695754334,
+    "createdAt": 1795592641859,
+    "updatedAt": 1795592641859
+  },
+  {
+    "id": "894fa4bd-8cb1-441a-83a9-e992ee1f45cd",
+    "text": "PRD 开工前必须先验证本方是否真的需要改造，不得默认本方是中间层、需提供接口。2026-11-24 PRD-2026-035（PLUS客服后台积分查询增强）默认了「本方积分中台提供数据与接口」，据此跑完 extract、draft 与三轮 Review，产出 4846 行共 23 个文件，最后被 PM 整体推翻：该能力 C 端早已支持，PLUS 可直接调现成接口，交付版由 422 行压到 54 行。三轮独立 Review 均未抓出，原因是它们只审结论有无依据，不审需求是否成立；前提错误会让后续所有严谨工作都在给错的东西加固。How to apply: 开工先查四项——该能力是否已有现成接口（含 C 端在用的）、调用方能否直接调用而不经本方、本方零引用是否等于必须新接、页面侧归属；四项未查清不进 extract。闸门至少保留一道在最上游，专门审需求成立性。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "b74f6c19-0bf9-4f73-8edf-b5597acfc7a9",
+    "cloudSyncedAt": 1796695754412,
+    "createdAt": 1795598219940,
+    "updatedAt": 1795598219940
+  },
+  {
+    "id": "0fc34f5b-2b62-4a2a-bf15-2e4b541f9ef2",
+    "text": "PRD 正文只写业务目标、可验证的判断标准、可让步项与待确认项；不写接口名、字段名、表结构、分片实现，也不替研发做方案选型（调哪条链路、改配置还是改代码由研发看完需求自己判断）。2026-11-24 PM 连续否掉我多版：写\"哪个接口硬编码3个月\"\"分片键是兑换单编号\"\"业务单号两种承载\"被指为乱七八糟、看不懂、不是人话；我自定的验收标准因页面在对方侧而本方无法验收、被指\"你写这个有几把用\"；待确认事项里多条属研发联调自解决，被指\"确认你妈呢\"。正确写法示例：业务目标=客服点开可用积分能回答用户积分何时过期；判断标准=弹层各笔之和等于页面可用积分；可让步=粒度到哪天过期多少分即可、不要求精确到哪一笔；待确认=能否完整覆盖、不能则差在哪与最多覆盖到什么程度。How to apply: 每写一段先自问这段对读者的决策有无影响，无影响即删；本方不负责的页面文案、导出规则、异常展示不要替对方定；待确认只留真正需要外部答复的，研发联调自解决项一句话带过。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "95708b76-91d3-48ed-b0da-ce3ef7500052",
+    "cloudSyncedAt": 1796695754386,
+    "createdAt": 1795598249762,
+    "updatedAt": 1795598249762
+  },
+  {
+    "id": "d7e9f4f7-ae91-4b9e-8e0e-12fd5351dd51",
+    "text": "查一个接口不等于查清了能力边界——同一能力在京豆侧/积分侧往往有多个入口，约束各不相同（有的时间窗硬编码、有的由调用方传、有的受 DUCC 配置上限约束；有的逐笔、有的按天聚合；豆种覆盖也不同）。2026-11-24 我在「账内积分过期明细能查多久」这一点上连续给出三个互相矛盾的结论（够用 / 要改造 / 配置就能解决），每次都有 file:line 证据，根因都是只查了一个接口就当成唯一能力。同一天「下游订单号」也连续四轮判错且错法各不相同（类型范围→更大的类型范围→字段数→字段语义），根因是取证范围从未扩到「同一字段的其他写入者」。How to apply: 下能力边界结论前，先穷举该能力的所有入口并列出各自约束对比，再判断；取证范围的错误比取证深度的错误更隐蔽，有依据不等于判断正确。产品层面遇到这类分歧不要自己拍方案，改为向研发提出「能否达成业务目标、不能则差在哪」。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "68999816-90ae-4d48-a403-3cc36259f3b2",
+    "cloudSyncedAt": 1796695754336,
+    "createdAt": 1795598270390,
+    "updatedAt": 1795598270390
+  },
+  {
+    "id": "dc1ac00d-5a27-4e2f-a27f-9f29c8a8916e",
+    "text": "用 python heredoc 脚本批量 patch 多个项目的同名文件时，正则字面量会被双重转义写坏：我把 `r'^##\\s*第\\s*(...)'` 通过 heredoc 内的 Python 字符串写出去，落盘变成 `r'^##\\\\s*第\\\\s*(...)'`，raw string 里 `\\\\s` 匹配字面反斜杠而非空白符，SECTION 正则失配 → 所有清单被判\"缺少第1/2/3部分\"而硬拦，等于把两个项目的 PRD 写入全堵死。`ast.parse` 语法校验照样通过，看不出来。How to apply: 跨项目同步代码改动后，必须跑目标项目自己的测试套件（本次 realprd/jdknowledge 各 79 个用例立刻 46 红），不能只验语法；更稳的做法是用 re.search 从参考实现里原样抽取代码块再写入（抽取不经字面量转义），并在落盘后 grep 关键行与参考实现逐字对比。2026-11-25 实测。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "639d4d62-54fa-4bcc-8a4b-c3620234f4d4",
+    "cloudSyncedAt": 1796695754327,
+    "createdAt": 1795604077970,
+    "updatedAt": 1795604077970
+  },
+  {
+    "id": "8e8f0467-e076-4afe-887d-2f94ffe11ba4",
+    "text": "jdknowledge 项目（~/Documents/trae_projects/jdknowledge）的 skill 可见性问题已解决（2026-11-26）：建了项目级 `jdknowledge/.claude/skills/`，24 个软链指向 `jdknowledge/engine/skills/` 自己。背景：全局 skill 发现路径 `~/.agents/skills/jdbean-*` 是软链，指向 `~/.dong/harness/财经harness/domains/jingbean/engine/skills/` 的一份独立分叉——24 个 skill 与 jdknowledge **全线行数分叉**（两侧各有演进，如 chat-intake harness 195 vs jdk 181、prd-writer harness 154 vs jdk 211），全局 `~/.claude/skills/jdbean-*` 同样指向 harness；jdknowledge 原本既无 .claude/skills 也无 .claude-plugin。三条链路的生效机制各不相同：sepknowledge 靠项目内 `.claude-plugin/plugin.json`（skills 指向 ./common/skills + ./domains/finance/skills）；realprd 靠全局 `~/.claude/skills/card-*` 软链 → realprd/skills/（真目录）；jdknowledge 靠新建的项目级 .claude/skills。How to apply: harness（.dong 下财经harness）是另一套独立聚合系统，不是这三个项目的真相源，改这三个项目的 skill 后要确认生效机制落在项目自己；harness 那份全线分叉、不能盲目覆盖或重指全局软链。",
+    "type": "reference",
+    "scope": "global",
+    "cloudId": "f50813a9-b391-4674-8ebf-95ef2476bc01",
+    "cloudSyncedAt": 1796695754453,
+    "createdAt": 1795604085432,
+    "updatedAt": 1795686444108
+  },
+  {
+    "id": "4c1abd6e-521c-4ac2-80cf-0901dee7203b",
+    "text": "2026-11-25 基于 PRD-2026-035 复盘，给三条 PRD 链路（sepknowledge / realprd / jdknowledge）统一加装了四件事，是「需求成立性」这一层的单一真相源，后续改 PRD 流程先看它们存不存在再动手：①extract 最上游新增「需求成立性四问」（能力是否已有现成接口含其他端在用的 / 调用方能否直连不经本方 / 本方零引用是否等于必须新接 / 页面侧归谁），四问未取证不进后续步骤；职责分类加第四档「本方不做（需求成立但本方零改造）」，与原有的「不做什么（越界排除）」是两件事。②Reviewer 新增 D-1 上游前提复核（最先执行、L0 阻塞、判错不跑后续维度、独立取证禁止采信 extract 表述），这是唯一一道回头审上游的闸。③新增联调/对接形态（shape=integration）与五节短骨架模板，形态判错是结构性返工。④现状断言必须附入口穷举表、分类判据必须标 N/总数 覆盖面。机械闸：check_source_lookup.py 新增 check_premise，清单《口径来源与查找记录》第 0 部分四问未填则 BLOCK、整节缺失则 WARN（历史稿豁免）；三项目各 79 测试通过、6 项变异全红、端到端三场景已验。Golden case 四件套在 jdknowledge/product-prd-framework/05_golden_cases/GC-INT-001/，终版样本是 sepknowledge/docs/prd/PRD-2026-035-kefu-point-query/deliver/final.md。",
+    "type": "project",
+    "scope": "global",
+    "cloudId": "75c7f509-f738-4b66-95a2-ab5809d1e769",
+    "cloudSyncedAt": 1796695754357,
+    "createdAt": 1795604108637,
+    "updatedAt": 1795604108637
+  },
+  {
+    "id": "ddfe62d3-3fb4-4a21-9d35-3a167b3c85bb",
+    "text": "走 sepknowledge 这类「项目内有 skill 流水线」的任务时，要 invoke skill 框架（按 frontmatter 的 context:fork 用 Agent 派独立上下文执行 Writer/Reviewer），不能读 SKILL.md 后在主对话手工照做。Why: 读到 frontmatter 的 context:fork 却主对话手写 = 结果导向压过过程约束，过程不合规；「读 SKILL.md 遵循规则」≠「invoke skill」。How to apply: 开工先判项目 skill 能否在当前环境 invoke（斜杠命令/Skill 工具）；不能 invoke 时，把 Writer/Reviewer 等标了 context:fork 的角色按 fork 用 Agent 独立执行，主流程只编排+保存结果。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "63c92cdc-90c7-494e-9429-20ae154f4b15",
+    "cloudSyncedAt": 1796695754330,
+    "createdAt": 1795744554543,
+    "updatedAt": 1795744554543
+  },
+  {
+    "id": "7873ad35-aafa-4251-80e9-7aa7bafd92a9",
+    "text": "交付版 PRD 收敛时，不能把 draft 阶段的推演/分析残留写成确定事实。2026-11-27 洗衣地址限制 PRD 被 PM 连删四处无据内容：①「改地址不走校验」是把「若只拦提单则改地址可绕过」的推演写成了现状事实；②「业务已确认不要洗衣专属文案」无任何出处；③「配置项注释写的是另一种拼法」取证记录里没有；④「拦截弹窗错误码对不上」是「走法B新链路」旧背景的残留，复用家政接口定稿后前提已消失。Why: 方案路线拍板后，draft 里针对「未定路线」做的条件分析其前提可能已不成立，照搬进交付版就是编造。How to apply: 收敛交付版前逐条把正文断言回对 BRD 原文/代码取证记录/用户明确拍板，只保留有据支撑的表述，推演与失效分析一律删掉或降为待确认项。",
+    "type": "feedback",
+    "scope": "global",
+    "cloudId": "bba1f742-32f7-48a7-b023-d45c5f64f516",
+    "cloudSyncedAt": 1796695754422,
+    "createdAt": 1795765013998,
+    "updatedAt": 1795765013998
+  }
+]

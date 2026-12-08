@@ -1,0 +1,21 @@
+# 节点契约：ask（积分商城业务问答，知识运营/非线性）— 仅描述接线与验收
+# 注：/ask 是纯命令编排；核心由 knowledge-loader skill 驱动 → 用 primarySkill 表示
+node: ask
+kind: program
+inputs:
+  - 问题文本（如"积分兑换有哪些限制？"）
+primarySkill: {pack: common, name: sep-knowledge-loader}   # 命令直接驱动该 skill（已从 agent 转 skill）
+outputs:
+  - 回答（终端输出，附来源标注 + 涉及仓库 jd-sep/fin-point-mall/两者）
+  - _meta/gaps.md                        # 知识缺口记录（仅用户确认后写入，不阻塞回答）
+tools:
+  - codegraph                            # 按需深查：cd ~/jd-repos/<repo> && codegraph query/callees/impact；输出翻译为业务语言
+manualConfirmation: partial              # 问答即时返回；写 gaps 或沉淀新认知时才需用户确认
+qualityGates:
+  - 精确检索优先（规则/术语/案例先 query-cards 查 L0 索引拿行范围按需读；宽词加第二关键词/维度过滤/--limit 收窄，禁止宽词全量倾倒；无命中显式回退整文件，禁止静默跳过）
+  - 不编造（无来源信息标 ⚠️[需验证]，知识库未覆盖标 ⚠️[知识库未覆盖]）
+  - 新鲜度消费（必须读取 knowledge-loader 的「新鲜度告警」；命中过期代码/架构/前端来源时，不能直接回答“已确认/当前支持”，需补 ~/jd-repos/<repo> + origin/release、codegraph 或真实前端仓证据；补不了则标 ⚠️[过期知识待复核] 并建议 /sync-core 或 /ground-check）
+  - 代码术语翻译为业务语言
+  - 架构差异明确标注仓库归属
+  - 深查使用 ~/jd-repos/<repo> release 双基线，不使用冻结 .repos；原始类名/file:line 只作证据，不进业务正文
+  - 知识缺口先提议记录到 _meta/gaps.md；用户确认后才写入，禁止静默改知识库

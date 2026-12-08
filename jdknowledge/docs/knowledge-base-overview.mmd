@@ -1,0 +1,29 @@
+flowchart LR
+  DEV["研发"]
+  PM["产品"]
+  DEV ~~~ PM
+
+  subgraph KB["知识库（git 仓）"]
+    direction TB
+    FACT["共性事实层（底座）<br/>代码真相：职责·接口·事件·数据·规则<br/>applications · 24 仓"]
+    PROD["产品补充层<br/>领域规则·方法论·产品认知<br/>domains · common · product-cognition"]
+  end
+
+  GATE{"三角验证闸<br/>仅 [已确认]/[代码验证] 可输出"}
+
+  subgraph OUT["下游用途"]
+    PRD["PRD 生成<br/>extract→design→draft→deliver"]
+    ASK["业务问答 /ask"]
+  end
+
+  DEV -->|"① 代码发布 · hooks 自动更新"| FACT
+  FACT -.->|"② 产品 git pull 同步"| PM
+  PM -->|"③ 补充·沉淀<br/>harvest·distill·learn·intake"| PROD
+
+  FACT --> GATE
+  PROD --> GATE
+  GATE --> PRD
+  GATE --> ASK
+
+  FRESH["保鲜状态机<br/>fresh → stale（代码变更/到期）→ expired（30d）→ confirmed（PM）"]
+  FACT -.->|"变更触发新鲜度"| FRESH

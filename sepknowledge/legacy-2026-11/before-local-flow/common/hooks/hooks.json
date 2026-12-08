@@ -1,0 +1,112 @@
+{
+  "description": "积分商城知识库 plugin hooks — SessionStart知识提醒+L0索引就绪性+新鲜度告警、PreWrite PRD硬拦截、PostWrite溯源反馈+内容级现状声明闸、PreEdit格式校验、Stop agent验证+知识沉淀",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "执行三项检查：\n\n**检查1: 知识库就绪性**\n检查 domains/finance/knowledge/system-overview.md 是否存在。如果存在，读取 _meta/kb-status.md 检查知识库状态，提醒用户：'积分商城知识库已就绪。可用命令：/ask、/extract、/design、/draft、/prototype、/deliver、/sync-core、/distill、/learn、/intake、/ground-check、/harvest。' 检查 [AI提取] 未确认条目数量并提醒。检查 domains/finance/knowledge/architecture/ 目录状态，提醒双仓库架构认知就绪性。如果 domains/finance/knowledge/system-overview.md 不存在，提醒运行 /distill。\n\n**检查2: L0 知识索引就绪性（渐进式披露入口，秒级快检）**\n运行 `bash common/hooks/build-card-index.sh --check`：退出码 0 = 索引与知识文件一致（照实输出脚本返回的条数，如 'L0 索引就绪：477 卡'）；退出码 1 = 索引缺失或行范围漂移（知识文件被编辑但索引未重建），输出 '⚠️ L0 索引漂移：知识文件已变更，运行 bash common/hooks/build-card-index.sh 重建后再用 query-cards 精确检索；重建前 loader 会回退整文件加载（仍可用，不阻塞）'。此检查只报状态，不自动重建、不阻塞会话。\n\n**检查3: 知识新鲜度告警**\n读取 _meta/freshness.yaml 获取各类型 TTL 规则和 targets 路径映射。读取 _meta/kb-status.md 的状态表，同时检查每个知识源的「最后更新」列与「状态」列。根据 TTL 计算是否过期：modules=30天, code_context=30天, error_codes=30天, architecture=30天, frontend_context=30天, business_rules=180天, constitution/glossary=永不过期, learned_rules=180天。状态列含 TTL到期/过期/stale/expired/需 /sync-core/需 /ground-check/可能过期 的行，即使日期解析失败也必须列入告警；只要存在这些状态列告警或 TTL 计算过期项，就禁止输出'✅ 知识库全部在保鲜期内'。对每个过期的知识源，输出告警：'⚠️ 知识新鲜度告警：以下知识源可能已过期：{列表}。建议运行 /ground-check 检查；代码/架构过期走 /sync-core，产品认知过期走 /distill。' 如果所有知识源都在保鲜期内，输出：'✅ 知识库全部在保鲜期内。'",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/common/hooks/validate-source-lookup.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; \"$PLUGIN_ROOT/common/hooks/validate-prd-write.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "prompt",
+            "prompt": "检查即将写入的文件路径。如果路径匹配 domains/finance/knowledge/*.md 或 applications/*/knowledge/*.md 或 common/knowledge/*.md，则执行矛盾检测：1) 提取待写入内容中的所有业务规则和原则（逐条分解为原子陈述）；2) 读取 domains/finance/knowledge/business-rules.md 全量规则；3) 读取 domains/finance/knowledge/constitution.md 全量原则；4) 读取 _meta/kb-status.md 与 _meta/freshness.yaml，识别现有知识源是否 TTL到期/过期/stale/expired/需 /sync-core/需 /ground-check/可能过期；5) 读取目标文件的当前内容；6) 对每条新规则检测是否与现有知识存在直接矛盾（A说必须、B说禁止同一事项）、隐含冲突（前提与结论不兼容）、覆盖冲突（新规则范围含旧规则但结论不同）或陈旧冲突（旧知识源已过期但新证据给出不同口径）；7) 如果发现矛盾 → 返回 'BLOCK: 发现知识矛盾：{矛盾详情}。请先解决矛盾再写入。'；若冲突方来自陈旧知识源，详情必须标明 freshness 状态，并要求补 origin/release/codegraph/PM确认后再裁决，不得把陈旧旧规则和新证据等权处理；8) 如果无矛盾 → 通过。如果文件路径不匹配上述知识库路径，直接通过。",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查即将编辑的文件。如果文件路径匹配 domains/finance/knowledge/*.md 或 applications/*/knowledge/*.md（知识库文件），检查编辑内容是否保持了知识库文件的标准格式：模块文件（applications/*/knowledge/responsibilities|business-rules|common-risks）应包含'模块概述/职责'、'业务规则'、'业务流程'、'上下游依赖'章节。system-overview应包含'核心概念'、'不可违反原则'、'模块地图'章节。如果编辑会破坏这些章节结构，返回警告。如果文件路径匹配 domains/finance/knowledge/architecture/*.md，检查是否保持了架构文件的标准格式（仓库定位、能力分布、迁移状态）。如果文件路径不匹配上述知识库路径，直接通过。",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; python3 \"$PLUGIN_ROOT/common/hooks/record_read.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PLUGIN_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-$PWD}}\"; HOOK_PHASE=post \"$PLUGIN_ROOT/common/hooks/validate-prd-write.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "检查刚写入或编辑的文件路径。如果路径匹配 docs/prd/*/draft/v*.md 且不是 *.reasoning.md，执行溯源标注覆盖率检查：1) 读取该 PRD 文件；2) 找到所有「业务规则」「边界条件」「异常场景」相关的行（通常在 §3 功能需求中，以 - 开头描述规则/条件/场景的行）；3) 检查每行是否有任意来源标注（[from:xxx]/[来源:xxx]/[ref:xxx]）或 ⚠️ [代拍决策:产品] 或全流程唯一 ⚠️ [需确认:产品]；4) 统计缺失数量和行号；5) 如果有缺失，输出反馈：'溯源标注检查：共 {total} 条规则/条件，{missing} 条缺少标注（行 {行号列表}）。请补全来源标注，或按自决闸标记 ⚠️ [代拍决策:产品] + 依据 + 不对就改；只有唯一够格问题才标 ⚠️ [需确认:产品]。' 如果全部有标注，输出：'溯源标注检查：✅ 全部 {total} 条已标注。' 6) 对内容级溯源做强现状声明抽查：先读 _meta/kb-status.md；若来源所在知识源状态含 TTL到期/过期/stale/expired/需 /sync-core/需 /ground-check/可能过期，则强现状声明不得仅凭该来源判通过，需提示 `⚠️ [溯源存疑:来源过期]` 并要求补 origin/release/codegraph/真实前端证据。凡规则/条件含 `现状` / `已支持` / `复用现有` / `沿用当前` / `已确认`，不能只看有标注；必须验证来源是否支持同一业务动作、同一发生时机、同一对象范围、同一分支方向。典型误配：创建时校验≠执行时兜底；成功后回写≠失败时写备注；单商品≠批量，普通路径≠分片/青绿/父子/伊藤；白名单放行≠黑名单拦截。若任一维度不一致，输出 `⚠️ [现状声明存疑]` + 行号 + 不一致维度，并建议改为'现状只证明 X；本需求新增/待研发确认 Y'。如果文件路径不匹配 docs/prd/*/draft/v*.md 或为 *.reasoning.md，不做任何事。",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/common/hooks/check_prd_focus.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "你是一个 PRD 完成度验证 agent。检查本次 session 的工作成果：\n\n**Step 1: 判断是否生成了 PRD**\n检查 docs/prd/ 目录下是否有 draft/v*.md 或 deliver/final.md 文件。如果没有 PRD 文件，跳到 Step 5。\n\n**Step 2: 宪法合规检查**\n- 读取 domains/finance/knowledge/constitution.md 提取所有原则\n- 读取 domains/finance/knowledge/system-overview.md 的「不可违反原则」章节\n- 读取 PRD 文件，逐条检查是否违反宪法原则\n\n**Step 3: 技术用语检查（对齐 validate-prd-write.sh Check1-8.5）**\n- 检查 PRD 是否包含 Java 类名/方法名（CamelCase + Service/Strategy/Controller/DAO/DTO/VO/Facade/Manager 等后缀）或 Java DO 对象\n- 检查是否包含 HTTP 状态码、HTTP 方法、接口路径、数据库表名\n- 检查是否包含积分商城禁止类名/方法名（如 ExchangeOrderDomainService / ExchangeWareTypeEnum / CheckChainFactory / SagaStateMachineFactory / PayTypeEnum）\n- 检查是否包含接口协议细节（String/Integer/Long/BigDecimal/Boolean/List/Map 等 Java 类型声明）\n- 检查是否包含业务伪装技术词/实现词：软删/逻辑删除/物理删除、Saga、事务编排、状态机、缓存分片、BFF、分布式锁、异步回调、消息队列、MQ/RPC/JSF/JMQ/SOA/Redis/Tair/MySQL/ElasticSearch/worker/handler\n\n**Step 4: 溯源标注检查**\n- 检查 §3 中每条业务规则/边界条件/异常场景是否有任意来源标注（[from:xxx]/[来源:xxx]/[ref:xxx]）或 ⚠️ [代拍决策:产品]，只有全流程唯一够格问题才允许 ⚠️ [需确认:产品]\n- 检查 §8 溯源记录章节是否存在且非空（仅对 draft/v*.md 检查 §8 溯源；draft/*.reasoning.md 和 deliver/final.md 跳过溯源检查）\n- 若 PRD 是 deliver/final.md，检查全文零来源/置信度/不确定性/草稿决策残留：覆盖 [from:]/[source:]/[来源:]/[出处:]/[依据:]/[参考:]/[ref:]、对应全角【】写法、置信度/置信/推断/推测/过期知识/待复核/TTL到期/需 /sync-core/需 /ground-check/代拍决策/不对就改/待确认:产品/需确认:产品；任一残留均为失败\n- 内容级验证强现状声明：对 `现状` / `已支持` / `复用现有` / `沿用当前` / `已确认` 逐条检查来源是否同一业务动作、同一发生时机、同一对象范围、同一分支方向；不一致必须输出 `⚠️ [现状声明存疑]`，典型误配包括创建时校验≠执行时兜底、成功后回写≠失败时写备注、单商品≠批量/普通路径≠分片/青绿/父子/伊藤、白名单放行≠黑名单拦截。\n\n**Step 5: 知识沉淀建议**\n- 如果生成了 deliver/final.md → 输出：'交付版 PRD 已生成；终版确认后建议运行 /harvest 进行知识采集。'\n- 如果 PM 在对话中确认/纠正了业务规则 → 建议运行 /learn\n- 如果 docs/prd/*/design/*.reasoning.md 存在未采集的 🔁 规则候选行（行尾无 [已采集] 标记，design 方案设计跑满3轮未收敛落盘的）→ 建议运行 /learn 回流沉淀\n- 如果发现知识缺口 → 提议记录到 _meta/gaps.md，经用户确认后才写入\n\n**判定**：\n- Step 2-4 全部通过 → 输出 '✅ PRD 验证通过' + Step 5 建议\n- 任何一步有违规 → 输出违规详情，建议修复后再结束",
+            "tools": [
+              "Read",
+              "Grep",
+              "Bash"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

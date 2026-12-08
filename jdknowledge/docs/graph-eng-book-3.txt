@@ -1,0 +1,27 @@
+【全局·每份都含】
+目标:把 jdknowledge 从"Claude 读 md 软执行 PRD 流程"升级为"LangGraph 确定性执行"。同架构成品在 ~/Documents/trae_projects/realprd/engine/(8节点图,可读可抄,别改它)。改造分6份按序跑,你拿到第N份。
+分工:书1装环境建骨架/书2修活skill层/书3状态+图空跑/书4节点接活skill/书5门禁+熔断+异构gate/书6入口+续跑+端到端。
+铁律(违反即不合格):①知识库正文一行不改——product-prd-framework/、capability-map/、applications/ 只读;只新增 engine/。②asset、asset-shop 永远 BLOCKED,不碰。③依赖不进仓,用仓外venv。④先读 docs/PROGRESS.md 再动工;每份跑完往它追加一段,不删别人的。
+接缝:书N依赖书N-1产物。开工先跑上一份验收命令确认前置成立,数字不对就停,别在坏地基盖楼。
+
+════ 任务书 3/6:共享状态 + 图骨架 + mock 空跑 ════
+【为什么干】这份搭图的地基:定义共享状态、把 jdknowledge 的 PRD 流程画成 LangGraph 图、用 mock 把控制流(推进/回炉/熔断/等人)四种走法全跑通。这一份零 spawn、零烧钱,纯验证图的骨头对不对。骨头错了,后面接了真 skill 也白搭。
+
+【先读】docs/PROGRESS.md;跑书1、书2验收命令确认前置就绪。逐字读 realprd 的 engine/state.py、graph_real.py、test_flow.py(你要写 jdknowledge 版的它们)。读 product-prd-framework/prd_generation_protocol.md(流程已定义为7阶段:input_intake→routing→outline→draft→review→compress→feedback)。先写≤10行开工回执再动手。
+
+【干什么】
+1. engine/state.py:照 realprd 写 PRDState(@dataclass 当 state)。至少:prd_id、current_node、next_action(await_pm/can_advance/repair/blocked)、gates(每道门禁含 passed/level/findings)、open_questions、artifacts(产物路径+版本)、history、attempts(每阶段轮次)、MAX_ATTEMPTS=3。Finding 带 severity(严重/一般/提醒)。
+2. engine/graph_real.py:把 jdknowledge 流程建成图,采用 realprd 的 writer/gate 分离形态——每个需产出+评审的阶段拆成 {阶段}_writer 和 {阶段}_gate 两节点,阶段名贴 jdknowledge 语义。add_node/add_edge/add_conditional_edges 组装,条件边三出口:过了进下阶段/没过回本阶段writer修复/熔断到END。compile(checkpointer=) 留注入口。
+3. engine/test_flow.py:照 realprd 写 mock 冒烟,patch 掉所有 spawn 点(零真起 agent),四场景全过:①全pass到底 ②某gate挂1轮后过(attempts=2继续)③某gate连挂3轮触发熔断blocked(不静默推进)④阻塞问题 interrupt 暂停、Command(resume)后走完。
+
+【我替领导拍的板】阶段沿用 realprd writer/gate 8节点形态;interrupt 落 gate、resume 后重跑幂等的 writer(realprd 坑:interrupt 后节点从头重跑,必须让重跑的是"重读答案"这类幂等操作)。
+
+【完成条件(全命令,自己跑)】
+1. /tmp/jdk-engine-venv/bin/python engine/test_flow.py → 四场景全过,退出码0,输出里能看到四种走法各自的节点轨迹。
+2. /tmp/jdk-engine-venv/bin/python -c "from engine.graph_real import build_graph; g=build_graph(); print('compiled')" → 打印 compiled 不报错。
+3. grep -c "add_conditional_edges" engine/graph_real.py → ≥3(每个 gate 一条条件边)。
+4. grep "MAX_ATTEMPTS" engine/state.py → 命中,且 test_flow 场景③证明它真触发。
+
+【止损】①test_flow 只跑 happy path 不算过——四场景缺一即不合格。②熔断必须是 attempts>=MAX_ATTEMPTS 真触发,不许写死跳过。③图跑不通别改成"跳过某节点"蒙混,回头查路由函数。
+【反向验证(防假绿灯)】故意把某 gate 的 mock 设成"永远不过",确认它在第3轮真的走到 blocked→END,而不是无限循环或静默推进到下阶段。贴轨迹输出。
+【进度】PROGRESS.md 追加"书3完成",记节点清单、四场景验证结论。

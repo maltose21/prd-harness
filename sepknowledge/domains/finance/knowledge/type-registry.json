@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "types": {
+    "glossary": {
+      "directory": "10-glossary",
+      "id_code": "GLS",
+      "slots": [
+        "定义",
+        "结构",
+        "边界",
+        "路由"
+      ],
+      "required_slots": [
+        "定义",
+        "结构",
+        "路由"
+      ],
+      "fields_required": [
+        "term",
+        "scope",
+        "primary_field",
+        "formula_field"
+      ]
+    },
+    "integration": {
+      "directory": "20-integration",
+      "id_code": "INT",
+      "slots": [
+        "定义",
+        "结构",
+        "边界",
+        "动作",
+        "路由"
+      ],
+      "required_slots": [
+        "定义",
+        "结构",
+        "边界",
+        "路由"
+      ],
+      "fields_required": [
+        "upstream",
+        "downstream",
+        "sink_flag"
+      ]
+    },
+    "business-rule": {
+      "directory": "30-business-rules",
+      "id_code": "RULE",
+      "slots": [
+        "定义",
+        "结构",
+        "边界",
+        "动作",
+        "路由"
+      ],
+      "required_slots": [
+        "定义",
+        "结构",
+        "边界",
+        "路由"
+      ],
+      "fields_required": [
+        "rule_type",
+        "trigger",
+        "conclusion",
+        "exception",
+        "failure"
+      ]
+    },
+    "change-item": {
+      "directory": "40-change-points",
+      "id_code": "CHG",
+      "slots": [
+        "定义",
+        "结构",
+        "边界",
+        "动作",
+        "路由"
+      ],
+      "required_slots": [
+        "定义",
+        "结构",
+        "边界",
+        "路由"
+      ],
+      "fields_required": [
+        "change_type",
+        "trigger_ref",
+        "owner",
+        "downstream_owner",
+        "status"
+      ]
+    },
+    "program": {
+      "directory": "50-programs",
+      "id_code": "PROG",
+      "slots": [
+        "定义",
+        "结构",
+        "边界",
+        "动作",
+        "路由"
+      ],
+      "required_slots": [
+        "定义",
+        "结构",
+        "边界",
+        "路由"
+      ],
+      "fields_required": [
+        "program_type",
+        "affected_systems",
+        "domain_variance"
+      ]
+    },
+    "case": {
+      "directory": "60-cases",
+      "id_code": "CASE",
+      "slots": [
+        "背景",
+        "做法",
+        "结果",
+        "复用点"
+      ],
+      "required_slots": [
+        "背景",
+        "做法",
+        "复用点"
+      ],
+      "fields_required": [
+        "scene",
+        "verdict"
+      ]
+    },
+    "faq": {
+      "directory": "70-faq",
+      "id_code": "FAQ",
+      "slots": [
+        "问",
+        "答",
+        "依据"
+      ],
+      "required_slots": [
+        "问",
+        "答",
+        "依据"
+      ],
+      "fields_required": [
+        "question_pattern"
+      ]
+    },
+    "open-question": {
+      "directory": "80-open-questions",
+      "id_code": "OQ",
+      "slots": [
+        "问题",
+        "现状",
+        "待定",
+        "影响"
+      ],
+      "required_slots": [
+        "问题",
+        "现状",
+        "待定"
+      ],
+      "fields_required": [
+        "blocking",
+        "ask_to"
+      ]
+    }
+  }
+}

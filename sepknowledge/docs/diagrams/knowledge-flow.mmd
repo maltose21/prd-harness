@@ -1,0 +1,53 @@
+flowchart TD
+    classDef cmd fill:#4CAF50,color:white
+    classDef skill fill:#2196F3,color:white
+    classDef agent fill:#FF9800,color:white
+    classDef hook fill:#9C27B0,color:white
+    classDef rule fill:#F44336,color:white
+    classDef kb fill:#FFEB3B,color:black
+
+    IN1["代码/文档/对话/PRD"]
+
+    CMD1["/distill"]:::cmd
+    CMD2["/intake"]:::cmd
+    CMD3["/learn"]:::cmd
+    CMD4["/harvest"]:::cmd
+    CMD5["/ground-check"]:::cmd
+
+    SK1["knowledge-distill"]:::skill
+    SK2["chat-intake"]:::skill
+    SK3["rule-learning"]:::skill
+    SK4["knowledge-harvest"]:::skill
+    SK5["ground-check"]:::skill
+
+    AG1["distill-extractor"]:::agent
+    AG2["chat-parser"]:::agent
+    AG3["contradiction-detector"]:::agent
+
+    HK1["PreWrite 矛盾检测"]:::hook
+    HK2["PreEdit 格式校验"]:::hook
+    HK3["SessionStart 新鲜度"]:::hook
+    HK4["Stop 沉淀提醒"]:::hook
+
+    RL1["knowledge-format"]:::rule
+
+    KB["知识库\nmodules + domain\narchitecture\ncode-context"]:::kb
+
+    IN1 --> CMD1 & CMD2 & CMD3 & CMD4
+    CMD1 --> SK1 --> AG1
+    CMD2 --> SK2 --> AG2
+    CMD3 --> SK3
+    CMD4 --> SK4
+    CMD5 --> SK5
+
+    AG1 -->|PM审核后| KB
+    AG2 -->|PM确认后| KB
+    SK3 -->|规则沉淀| KB
+    SK4 -->|终版采集| KB
+    SK5 -->|健康修复| KB
+
+    HK1 -->|写入前| AG3
+    AG3 -->|检测矛盾| KB
+    HK2 -->|编辑时| RL1
+    HK3 -->|启动时| KB
+    HK4 -.->|建议| CMD3

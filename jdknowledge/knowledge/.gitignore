@@ -1,0 +1,2 @@
+# L0 索引是派生物（bash hooks/build-card-index.sh 可重建），不提交避免 diff 噪音
+_index/

@@ -1,0 +1,16 @@
+{
+  "_comment": "Normalization word lists for the repeat_error (Sentry-style fingerprint) metric. Lives under references/ (NOT scripts/) so business-specific terms never get hardcoded into framework code — this keeps `grep business-name scripts/` empty. Swap these lists per product line. If this file is absent, repeat_error.py falls back to generic-only normalization (numbers/IDs/section markers) with empty term/stopword lists.",
+  "business_terms": [
+    "青绿", "茅台", "伊藤", "七鲜", "华冠", "兑鸥", "商羚", "新百货",
+    "积分商城", "京豆", "京东", "加价购", "优惠券"
+  ],
+  "stopwords": [
+    "的", "了", "是", "在", "和", "与", "或", "对", "把", "被", "为", "着",
+    "未", "无", "有", "已", "非", "该", "本", "其", "此", "即", "等", "及",
+    "建议", "问题", "位置", "结论", "说明", "见", "属", "作", "标", "改",
+    "the", "a", "an", "to", "of", "in", "is", "and", "or", "for", "on", "with"
+  ],
+  "index_prefix_regex": "^\\s*(?:[A-Z]+-\\d+|[必建]修?[问题]*[①②③④⑤⑥⑦⑧⑨⑩\\d]+|R\\d+|F\\d+|L\\d+-\\d+)\\s*[—\\-：:]*\\s*",
+  "jaccard_threshold": 0.5,
+  "min_shingle": 3
+}

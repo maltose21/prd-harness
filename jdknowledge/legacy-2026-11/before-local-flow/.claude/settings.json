@@ -1,0 +1,275 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/cuizhaoming1/.claude/skills/jdbean-qa/assets *)",
+      "Edit(~/.claude/skills/jdbean-qa/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/cuizhaoming1/.claude/skills/jdbean-qa"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "jdknowledge 知识库会话启动须知：知识检索先查 L0 索引 knowledge/_index/cards.json 或跑 bash hooks/query-cards.sh（关键词/--anchor/--id/--repo/--domain/--source，命中即按行范围精确读，不整文件加载）；route_index 是唯一路由网关；legacy/ 只作历史保留禁作事实来源；asset 与 asset-shop 源码未到涉及时标 BLOCKED；system_facts 变更后跑 bash hooks/build-card-index.sh 重建索引。"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/hooks/check_source_lookup.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/hooks/record_read.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PRD_ROOT=\"${CODEX_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-${CODEX_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}}}\"; python3 \"$PRD_ROOT/hooks/check_prd_focus.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "codegraph-jifen-soa": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jifen-soa"
+      ]
+    },
+    "codegraph-marketingbeans": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/marketingbeans"
+      ]
+    },
+    "codegraph-pop-bean": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/pop-bean"
+      ]
+    },
+    "codegraph-pop-bean-man": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/pop-bean-man"
+      ]
+    },
+    "codegraph-jingbean-core": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jingbean-core"
+      ]
+    },
+    "codegraph-bean-deduction-rule": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/bean-deduction-rule"
+      ]
+    },
+    "codegraph-jingbean-binlake": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jingbean-binlake"
+      ]
+    },
+    "codegraph-newadmin-jpos": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/newadmin.jpos"
+      ]
+    },
+    "codegraph-jingbean-erp": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jingbean_erp"
+      ]
+    },
+    "codegraph-newsoa-jpos": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/newsoa.jpos"
+      ]
+    },
+    "codegraph-jingbean-databack-worker": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jingbean.dataBack.worker"
+      ]
+    },
+    "codegraph-points-expire": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/points-expire"
+      ]
+    },
+    "codegraph-jbeanAccount": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jbeanAccount"
+      ]
+    },
+    "codegraph-jpos-work": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jpos.work"
+      ]
+    },
+    "codegraph-jingbean-data-work": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jingbean-data-work"
+      ]
+    },
+    "codegraph-jpos-board": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jpos-board"
+      ]
+    },
+    "codegraph-jpos-board-frontend": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jpos-board-frontend"
+      ]
+    },
+    "codegraph-jd-sep": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jd-sep"
+      ]
+    },
+    "codegraph-jposMiddleware": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/jposMiddleware"
+      ]
+    },
+    "codegraph-dispatchsvc": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/dispatchsvc"
+      ]
+    },
+    "codegraph-shoppingbeans": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/admin.shoppingbeans.jd.local"
+      ]
+    },
+    "codegraph-fin-point-mall": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/fin-point-mall"
+      ]
+    },
+    "codegraph-point-shop-sep": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/point-shop-sep"
+      ]
+    },
+    "codegraph-point-shop-sep-score": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp",
+        "--path",
+        "/Users/cuizhaoming1/jd-repos/point-shop-sep-score"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "prd-report-delivery/config/v1",
+  "mode": "auto",
+  "publisher": "joyspace",
+  "destination": {
+    "team_id": "Uoa2cgEPnZCzTiBuL0vzH",
+    "root_folder_id": "tM72FEZp27AngDhOOxnv"
+  },
+  "authorization": {
+    "mode": "standing",
+    "basis": "用户已要求每次报告完成后自动同步到该团队空间，无需逐次补充发布确认；明确仅本地时跳过"
+  }
+}

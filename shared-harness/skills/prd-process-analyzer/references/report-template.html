@@ -1,0 +1,229 @@
+<!--
+  html 报告模板。自包含单文件:所有 CSS 内联,无任何 CDN/外链/远程字体/远程图片,离线可开。
+  **通篇说人话**:正文不出现行号(L\d+)、session号、命令、裸类名/字段名。那些收进 md 版文末「数据来源」注释,html 正文不放。项目黑话首次出现要就地翻译成白话。
+  用法:正文从 report-template.md 填写，再用 scripts/render_html.py 渲染；本文件提供离线 CSS 和视觉骨架，不手拼报告。
+  交付前必须完成四阶段工作区记录:01-collect/ 02-clean/ 03-analyze/ 04-render/。
+  标准章节顺序固定:一句话总结/先讲人话/一、提效事实(八项客观指标)/输入完整度/互动决策路径/提问后方案/纠错补充/真实流程/知识库/耗时消耗明细/hooks与memory/数据边界/下次怎么少走弯路(主体)/过程扣分(文末提效参考)
+  字体只用系统字体栈。
+-->
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>这次{{交付物}}是怎么做出来的 — {{主题}}</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fffefa;--ink:#202b2b;--muted:#606d69;--line:#dce1da;--accent:#11665d;--accent-soft:#eaf3ee;--good:#226e52;--warn:#9a601c;--bad:#a34739;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{max-width:1120px;margin:auto;padding:56px 40px 90px;min-width:0}header.rpt{padding:0 0 32px;border-bottom:3px solid var(--accent);margin:0 0 22px;position:relative}.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent);margin:0 0 22px}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}header.rpt h1{font-size:clamp(28px,3.7vw,44px);line-height:1.3;letter-spacing:-.045em;font-weight:750;margin:0;max-width:980px}.report-subject{display:block;font-size:20px;line-height:1.6;letter-spacing:0;font-weight:500;color:var(--muted);margin-top:12px}.sub{font-size:13px;color:var(--muted);margin:18px 0 0;max-width:88ch}.sub:empty{display:none}.toc{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;margin:0 0 26px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}.toc a{flex:0 0 auto;display:block;padding:6px 13px;text-decoration:none;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.toc a:hover,.toc a:focus-visible{background:var(--accent-soft);color:var(--accent)}.tldr{margin:24px 0 36px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-size:15px}.tldr::before{content:"阅读摘要";display:block;font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.12em;margin-bottom:16px}.tldr>h2{font-size:17px;margin:0 0 14px;border:0;padding:0}.tldr p{margin:8px 0}.tldr ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}.tldr li{margin:0;padding:0;line-height:1.85;font-size:14px}.tldr li>b:first-child{display:block;font-size:13px;font-weight:750;color:var(--accent);margin-bottom:5px}.tldr b{font-weight:700}.report-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:24px 0;min-width:0}.report-section>h2:first-child{margin-top:0}.report-section.metrics-section{padding:28px 0 0;background:none;border:0}.report-section.metrics-section>h2,.report-section.metrics-section>h3{padding-left:0}.report-section.metrics-section>blockquote,.report-section.metrics-section>p{margin-left:0;margin-right:0}h2{font-size:22px;font-weight:750;line-height:1.55;letter-spacing:-.025em;margin:40px 0 22px;padding-bottom:15px;border-bottom:1px solid var(--line);scroll-margin-top:90px}h3{font-size:17px;font-weight:700;line-height:1.65;margin:30px 0 14px;color:var(--ink)}h4{font-size:16px;margin:24px 0 12px}p{margin:12px 0;overflow-wrap:anywhere}b,strong{font-weight:700}ul,ol{padding-left:22px;margin:12px 0}li{margin:8px 0}li::marker{color:var(--accent)}blockquote{background:var(--accent-soft);border-left:3px solid #97bdb0;border-radius:0 9px 9px 0;margin:20px 0;padding:16px 20px;color:#425f56;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.why{color:var(--muted);font-size:14px}.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px;min-width:0;scrollbar-width:thin}table{width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;background:var(--card)}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;overflow-wrap:anywhere}th{font-size:11px;font-weight:700;color:var(--muted);background:#f1f3ee;white-space:nowrap;letter-spacing:.02em}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf7}tbody tr:hover{background:#f0f5ef}td:first-child{font-weight:550}table[data-columns="5"]{min-width:760px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1050px}td.net-big{font-size:23px;font-weight:750;font-variant-numeric:tabular-nums}.metrics-scroll{overflow:visible;border:0;border-radius:0;background:none}.metrics-table{display:block;background:transparent}.metrics-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.metrics-table tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.metrics-table tr.metric{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;gap:12px}.metrics-table tr.metric:nth-child(-n+2),.metrics-table tr.metric.adoption{grid-column:span 2}.metrics-table tr.metric.adoption{background:var(--accent-soft);border-color:#c4d9ce}.metrics-table td{display:block;border:0;padding:0;min-width:0}.metric-label{font-size:12px;color:var(--muted);font-weight:650!important;line-height:1.6}.metric-label::before{content:attr(data-index);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:inline-block;font-size:10px;color:#798c80;margin-right:9px;vertical-align:middle}.metric-value{font-size:30px;font-weight:750;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:23px;line-height:1.6;letter-spacing:-.025em}.metric.adoption .metric-value{font-size:42px;color:var(--accent)}.metric-secondary{display:block;font-size:13px;font-weight:500;line-height:1.8;color:var(--muted);letter-spacing:0;margin-top:5px}.metric-note{font-size:11px;line-height:1.85;color:var(--muted);font-weight:400!important;margin-top:auto;padding-top:10px!important;border-top:1px solid var(--line)!important}.metric.adoption .metric-note{border-color:#c4d9ce!important}.recommendation{position:relative;margin:18px 0;padding:22px 24px;border:1px solid var(--line);border-left:3px solid #89afa0;border-radius:0 12px 12px 0;background:#fbfcf8;line-height:1.95;font-size:14px}.recommendation:first-of-type{border-left-color:var(--accent);background:var(--accent-soft)}.recommendation p:first-child{margin-top:0}.recommendation p:last-child{margin-bottom:0}.recommendation>p>b:only-child{font-size:17px;line-height:1.65;display:block}.recommendation ul{list-style:none;padding:0;margin:14px 0 0}.recommendation li{padding:10px 0;margin:0;border-top:1px solid var(--line)}.recommendation li:first-child{border-top:0}.recommendation li b{color:var(--accent)}.item{padding:20px 24px;margin:16px 0;background:#fbfcf8;border:1px solid var(--line);border-radius:12px}.item h3{margin:0 0 10px}.chip{display:inline-block;font-size:11px;font-weight:650;line-height:1.5;padding:3px 8px;border-radius:5px;vertical-align:middle;margin-left:5px}.c-input,.c-good{background:var(--accent-soft);color:var(--accent)}.c-me{background:#f6eae4;color:var(--bad)}.c-warn{background:#f8efd9;color:var(--warn)}.c-minor{background:#eef0eb;color:var(--muted)}code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:#eef1eb;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:20px 0;background:#f0f3ec;color:#3c5148;padding:24px;border:1px solid var(--line);border-radius:10px;font:12px/1.9 ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC",monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}.fold{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:#fafbf6}.fold summary{cursor:pointer;padding:14px 18px;font-size:12px;font-weight:650;color:var(--muted)}.fold[open] summary{border-bottom:1px solid var(--line)}.fold>ul{padding:8px 24px 14px 38px;font-size:13px}.fold>pre{border:0;margin:0;padding:20px}.fold summary:hover{color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:30px 0}.report-section>hr:last-child{display:none}.hl{color:var(--accent);font-weight:700}.big{display:flex;flex-wrap:wrap;gap:14px}.stat{flex:1;padding:20px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px}.stat .n{font-size:30px;font-weight:750}.stat .lbl{font-size:13px;color:var(--muted)}.toplink{font-size:12px;color:var(--muted);display:block;text-align:right}footer.rpt{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+@media(min-width:1500px){.wrap{transform:translateX(80px)}.toc{position:fixed;left:calc(50% - 740px);top:90px;width:180px;max-height:calc(100vh - 160px);display:flex;flex-direction:column;border:0;padding:0 14px 0 0;margin:0;border-right:1px solid var(--line);background:transparent;overflow-y:auto;overflow-x:hidden}.toc::before{content:"本页导航";font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted);padding:0 13px 14px}.toc a{white-space:normal;flex:none;padding:9px 13px}}
+@media(max-width:760px){.wrap{padding:30px 18px 56px}header.rpt{padding-bottom:24px}.eyebrow{margin-bottom:14px}header.rpt h1{font-size:30px}.report-subject{font-size:16px}.toc{margin-bottom:18px}.tldr{padding:20px}.tldr ul{grid-template-columns:1fr;gap:18px}.report-section{padding:22px 20px;margin:20px 0}h2{font-size:20px}h3{font-size:16px}.metrics-table tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics-table tr.metric:nth-child(-n+2){grid-column:span 2}.metrics-table tr.metric.adoption{grid-column:span 1}.metrics-table tr.metric{padding:17px}.metric-value{font-size:28px}.metric.adoption .metric-value{font-size:34px}.metric-label{font-size:11px}.metric-note{font-size:11px}.recommendation{padding:18px}th,td{padding:11px 12px}table:not(.metrics-table){min-width:540px}table[data-columns="7"],table[data-columns="8"],table[data-columns="9"]{min-width:1000px}pre{padding:16px;font-size:11px}.sub{font-size:12px}footer.rpt{flex-direction:column;gap:3px}}
+@media(max-width:760px){
+table.knowledge-evidence-table:not(.metrics-table){display:block;min-width:0;width:100%}
+.knowledge-evidence-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.knowledge-evidence-table tbody,.knowledge-evidence-table tr,.knowledge-evidence-table td{display:block;width:100%}
+.knowledge-evidence-table tr{padding:12px;border-bottom:1px solid var(--line)}
+.knowledge-evidence-table tr:last-child{border-bottom:0}
+.knowledge-evidence-table td{border:0;padding:2px 0;overflow-wrap:anywhere}
+.knowledge-evidence-table td:last-child{font-size:12px}
+}
+@media(max-width:380px){.metric.adoption .metric-value{font-size:29px}.metrics-table tr.metric{padding:14px}.wrap{padding-left:14px;padding-right:14px}.metric-label::before{margin-right:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;color:#202b2b;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0;transform:none}.toc{display:none}header.rpt{margin-bottom:16px;padding-bottom:18px}header.rpt h1{font-size:25pt}.eyebrow{margin-bottom:10px}.sub{font-size:9pt}.tldr{padding:14px;margin:14px 0;font-size:10pt}.tldr ul{grid-template-columns:1fr 1fr;gap:12px}.tldr li{font-size:9pt}.report-section{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0;margin:18px 0;break-inside:auto}h2{font-size:16pt;break-after:avoid;margin-bottom:12px}h3{font-size:12pt;break-after:avoid}.metrics-table tbody{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metrics-table tr.metric{padding:12px;break-inside:avoid}.metric-value{font-size:22pt}.metric.adoption .metric-value{font-size:28pt}.metric[data-index="01"] .metric-value,.metric[data-index="02"] .metric-value{font-size:14pt}.metric-label,.metric-note{font-size:8pt}.scroll{overflow:visible;break-inside:auto}table,table:not(.metrics-table),table[data-columns]{min-width:0;width:100%;font-size:8pt;table-layout:fixed}th,td{padding:6px;white-space:normal}tr{break-inside:avoid}thead{display:table-header-group}.recommendation{break-inside:auto;padding:14px;font-size:9pt}.fold{break-inside:auto}.fold::details-content{content-visibility:visible;height:auto}.fold:not([open])>*:not(summary){display:block}.fold>ul{display:block}.fold summary{font-size:9pt}pre{font-size:8pt;white-space:pre-wrap;overflow:visible}footer.rpt{font-size:8pt}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="rpt"><div class="eyebrow">PRD · 生成复盘</div>
+<h1>这次{{交付物}}是怎么做出来的</h1>
+<div class="sub">需求：{{一句话大白话需求}}。走了{{St}}步：{{阶段中文名}}。</div>
+</header>
+<div class="tldr">
+    {{一句话总结:先讲活跃时长(日历跨度括注)、token 范围,再讲对话/纠偏/两率与最大返工点。没有对照基线不说“省了几小时”,别把含隔夜的跨度当耗时,不拿评分替代客观事实。用 &lt;b&gt; 高亮关键数}}
+  </div>
+<div class="item">
+<h3>先讲人话</h3>
+<p class="why">{{如果正文会出现项目黑话,先翻译成用户能懂的话。不要直接写“旧矩阵/三层链/L1/L2/L3/两维验证”这类内部短语;改成“旧材料里的两张场景表”“新的选卡顺序”“语言和结构两类检查”等。}}</p>
+</div>
+<section class="report-section metrics-section"><h2>一、提效事实：先看过程数据</h2>
+<div class="scroll metrics-scroll">
+<table class="metrics-table" data-columns="3">
+<thead><tr><th>指标</th><th>数值</th><th>怎么读 / 取数边界</th></tr></thead>
+<tbody>
+<tr class="metric" data-index="01"><td class="metric-label" data-index="01">耗时</td><td class="metric-value">{{活跃时长X(日历跨度Y)}}</td><td class="metric-note">{{活跃=间隔≤30分连块累加,估算;跨度含隔夜,不是耗时}}</td></tr>
+<tr class="metric" data-index="02"><td class="metric-label" data-index="02">token 消耗</td><td class="metric-value">{{未缓存输入X / 输出Y}}</td><td class="metric-note">{{另列缓存读Z/写W;输入处理量合计T,不是费用或全部新增;子助手缺口注明}}</td></tr>
+<tr class="metric" data-index="03"><td class="metric-label" data-index="03">对话次数</td><td class="metric-value">{{N}}</td><td class="metric-note">总=纠错+澄清+其他;{{清洗记录及排除数}};扫描已去重不再扣,分类需复核</td></tr>
+<tr class="metric" data-index="04"><td class="metric-label" data-index="04">纠错次数</td><td class="metric-value">{{C}}</td><td class="metric-note">你纠正 AI 错误的回合数;取纠偏桶</td></tr>
+<tr class="metric" data-index="05"><td class="metric-label" data-index="05">澄清次数</td><td class="metric-value">{{Q}}</td><td class="metric-note">AI 因输入缺/有疑而问、你答(一次问答=1)</td></tr>
+<tr class="metric" data-index="06"><td class="metric-label" data-index="06">其他对话次数</td><td class="metric-value">{{O}}</td><td class="metric-note">放行/拍板/补材料/讨论;本可避免的回合单独解释</td></tr>
+<tr class="metric adoption" data-index="07"><td class="metric-label" data-index="07">文本终版/初版采纳率</td><td class="metric-value">{{T1 或不可算}}</td><td class="metric-note">初版有效单元作分母(剔除{{n}}条),逐字保留作分子;{{版本用途/压缩裁剪说明}}</td></tr>
+<tr class="metric adoption" data-index="08"><td class="metric-label" data-index="08">语义采纳率</td><td class="metric-value">{{T2 或不可算}}</td><td class="metric-note">同一分母,逐字+换说法但原义在;实质改变不计,含模型判断</td></tr>
+</tbody>
+</table>
+</div>
+<p class="why">{{两率来自 adoption-summary.json 的 v2;旧 v1 先重算并复核 changed,注明初终版与跨层裁剪、排除的无业务内容单元数(排版+溯源标注/标记词)。缺独立初版时两率各写不可算。Skill/Agent/命令查证移到流程和耗时明细,不挤入八行。}}</p>
+</section><section class="report-section"><h2>最初需求哪些说清了、哪些没有</h2>
+<p class="why">{{最初那条需求原文引一下(去技术味)}}</p>
+<p><b>说清了（{{Xi}} 个）：</b>{{列}}</p>
+<p><b>没说清、靠后面补的（{{总-Xi}} 个）：</b>{{列,标明是"我问你答"/"我自己拍"/"你纠正才讲清"}}</p>
+<p class="why">{{一句结论:最大的坑是哪个词/哪块没定义清}}</p>
+</section><section class="report-section"><h2>互动决策路径：我为什么问、该不该问、问完方案怎么变</h2>
+<!-- 必须区分 AskUserQuestion、assistant_text 文字追问、human_input_events;零弹窗不等于零互动 -->
+<h3>三桶+总数逐回合明细(先看这个)</h3>
+<div class="scroll">
+<table class="data-table" data-columns="3">
+<thead><tr><th>回合</th><th>桶</th><th>一句话</th></tr></thead>
+<tbody>
+<tr><td>{{2}}</td><td><span class="chip c-me">{{纠偏}}</span></td><td>{{推卡逻辑说反了,你更正;AI 之前把赠金比例排序理解错}}</td></tr>
+<tr><td>{{3}}</td><td><span class="chip c-input">{{澄清}}</span></td><td>{{"可用"定义没给,AI 问了你答;筛选条件落成余额&gt;0}}</td></tr>
+<tr><td>{{4}}</td><td><span class="chip c-minor">{{其他}}</span></td><td>{{"继续"放行,无信息量}}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="why"><b>AI 提问总览：</b>弹窗 {{Na}} 次 / 文字追问 {{T}} 轮 / 合计 {{Qt}} 个问题。{{若弹窗0但文字追问&gt;0,写"0次弹窗,但我用正文问了X个产品口径问题"。}}</p>
+<p class="why"><b>提问价值总览：</b>必问加分 {{P}} 个 / 风险确认 {{Rv}} 个 / 本可避免减分 {{M}} 个 / 漏问负分 {{L}} 个。必须解释必问为什么是输入质量问题导致的好提问,减分为什么本可自决,漏问后来造成了什么差异。本可避免的问题在三桶里归"其他对话次数",两处数字要对得上。</p>
+<p class="why"><b>写法硬规则：</b>不能只写一个简单判断标签。每个问题必须写完整链:输入状态→已查证据→缺口/冲突→自决边界→提问判定→用户回答→方案落点→后续纠错验证。</p>
+<div class="scroll"><table class="data-table" data-columns="9">
+<thead><tr><th>问题批次</th><th>输入状态</th><th>已查证据</th><th>缺口/冲突</th><th>自决边界</th><th>提问判定</th><th>用户回答</th><th>方案落点</th><th>后续纠错验证</th></tr></thead>
+<tbody>
+<tr><td>{{福粒可用按有卡还是余额&gt;0?}}</td><td>{{初始只说筛福粒}}</td><td>{{查到代码能力/历史PRD,但没有产品口径}}</td><td>{{"可用"定义缺失}}</td><td>{{会改变命中范围,必须PM拍板}}</td><td><span class="chip c-good">{{✅ 必问加分}}</span></td><td>{{参考第二个/严口径}}</td><td>{{筛选条件落为余额&gt;0}}</td><td>{{终版是否改宽;若改,归产品结论变化或模型处理}}</td></tr>
+<tr><td>{{返回只要可用性还是顺带余额?}}</td><td>{{初始未定义返回字段}}</td><td>{{接口现状/成本证据}}</td><td>{{展示需要与查询成本冲突}}</td><td>{{AI可建议,但成本风险需确认}}</td><td><span class="chip c-warn">{{⚠️ 风险确认}}</span></td><td>{{能顺带就带}}</td><td>{{余额字段降为可得则返}}</td><td>{{若终版字段变化,映射差异}}</td></tr>
+<tr><td>{{返回逐商品还是购物车整体?}}</td><td>{{场景是商品筛选}}</td><td>{{商品级列表/接口语义}}</td><td>{{粒度未明}}</td><td>{{可基于场景建议逐商品,仍需确认}}</td><td><span class="chip c-me">{{🧭 应自决+确认}}</span></td><td>{{逐个商品}}</td><td>{{返回粒度锁定商品级}}</td><td>{{无后续纠错/或记录差异}}</td></tr>
+</tbody>
+</table></div>
+<p class="why"><b>漏问/多余问题：</b>本可避免减分 {{哪些问题本来答案在BRD/知识库/代码/旧PRD里还问了;没有写0}}；漏问负分 {{哪些本该问没问,后来在过程纠错或PM修订版中暴露;没有写0}}。</p>
+<h3>用户主动补充/流程放行（不是 AI 问题的回答）</h3>
+<div class="scroll"><table class="data-table" data-columns="4">
+<thead><tr><th>类型</th><th>你补了什么</th><th>为什么发生（根因）</th><th>对 PRD 的影响</th></tr></thead>
+<tbody>
+<tr><td>{{补业务材料/截图证据}}</td><td>{{群聊原文+截图}}</td><td>{{外部工具只拿到摘要,缺少逐条上下文和截图里的真实需求}}</td><td>{{需求从一句话变成可提取的业务场景}}</td></tr>
+<tr><td>{{方向决策}}</td><td>{{跑吧/继续交付}}</td><td>{{draft 已收敛到可交付状态,需要用户确认是否进入交付版}}</td><td>{{启动 deliver 裁剪}}</td></tr>
+</tbody>
+</table></div>
+</section><section class="report-section"><h2>提问后方案：问完之后我实际做成了什么</h2>
+<p class="why">{{不要只复述用户回答。要写“回答→规则/字段/流程/待定项”的落点,并说明这套方案后来是否被改。}}</p>
+<div class="scroll"><table class="data-table" data-columns="4">
+<thead><tr><th>用户回答/补充</th><th>被吸收到的方案点</th><th>产物落点</th><th>后续是否被改</th></tr></thead>
+<tbody>
+<tr><td>{{参考第二个/严口径}}</td><td>{{筛选条件=有卡且余额&gt;0}}</td><td>{{PRD 规则/接口字段}}</td><td>{{未改/被终版改成...}}</td></tr>
+<tr><td>{{逐个商品}}</td><td>{{返回粒度=商品级}}</td><td>{{接口出参/流程图}}</td><td>{{未改}}</td></tr>
+</tbody>
+</table></div>
+<p><b>方案摘要：</b>{{提问结束后,AI 形成的核心方案:主流程、关键规则、字段、待定项。}}</p>
+</section><section class="report-section"><h2>纠错/补充盘点（纠偏 {{C}} 轮 + 相关补充）</h2>
+<!-- 每条一个 .item;严格纠错为0但补充>0时,写"纠错0,但补充N条" -->
+<div class="item">
+<h3>① "{{你原话大意}}" <span class="chip c-me">{{我没搞清/我漏画/我搞错了}}</span></h3>
+<p class="why">{{为什么会错,大白话}}</p>
+</div>
+<p style="background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px 20px;">
+<b>看出规律没：</b>{{哪几次其实是同一个坑;没有规律就删掉这段}}
+  </p>
+</section><section class="report-section"><h2>这次实际怎么走的（生成流程）</h2>
+<p style="color:var(--muted);font-size:14px;">{{按本次宿主规则和来源、动作、产物、校验重建实际流程。读取技能说明后执行也是使用技能，空调用序列不是流程偏差。}}</p>
+<div class="scroll"><table class="data-table" data-columns="7">
+<thead><tr><th>步骤</th><th>阶段</th><th>执行形态</th><th>实际来源与动作</th><th>产物/版本</th><th>校验结果</th><th>影响与偏差</th></tr></thead>
+<tbody><tr><td>{{1}}</td><td>{{提取}}</td><td>{{native_tool/read_and_apply/workflow/mixed/unknown}}</td><td>{{所读来源与执行动作}}</td><td>{{提取记录版本}}</td><td>{{实际命令及返回/未验证}}</td><td>{{发生了什么}}</td></tr></tbody>
+</table></div>
+<p class="why"><b>循环与失败恢复：</b>{{逐条解释loop_candidates，区分正常深查、质量闭环与返工；工具成功不抹去内部API失败或兜底。无候选只说明未观测到。}}</p>
+<h3>真实流程图</h3>
+<pre style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap;">{{按来源、决策、版本产物与实际检查画链路；有显式调用才附次数/成功率，不提供该能力时标不适用。}}</pre>
+<div class="item"><h3>与本次要求的偏差</h3><p class="why">{{证据、顺序依赖或校验是否缺失、失败如何恢复；无偏差可写无。不把缺Skill调用、读取说明或客户端品牌当成偏差。}}</p></div>
+<p class="why" style="font-size:13px;">{{规则文件是指令约束；只有实际接入交付入口并留下本次返回证据，才可说程序闸门已执行。}}</p>
+</section><section class="report-section"><h2>查了哪些知识库</h2>
+<p>{{一句总判:查了没、重不重、帮上忙没。每行必须写“查什么问题→怎么找到→查到什么→对方案影响→缺口”,不能只写“推荐域/术语表”。}}</p>
+<div class="scroll">
+<table class="data-table" data-columns="8">
+<thead><tr><th>要回答什么问题</th><th>先查哪个入口/规则</th><th>检索词</th><th>文件全名</th><th>文件内定位</th><th>查到什么</th><th>对方案影响</th><th>缺口</th></tr></thead>
+<tbody>
+<tr><td>{{什么疑问触发}}</td><td>{{哪个skill/模板/索引/Layer入口}}</td><td>{{grep词/命令原文;流程必读写"未留痕(机制=流程必读)"}}</td><td>{{知识库文件全名}}</td><td>{{§节/行号/锚点;整文件读过的写"全文件通读"+理由}}</td><td>{{查到/没查到/过期/和代码矛盾}}</td><td>{{✅采纳 / 部分 / ❌未采纳,为什么}}</td><td>{{无/需补什么}}</td></tr>
+<!-- 按"为解决什么问题而查"聚合逐行,不是泛称罗列 -->
+</tbody>
+</table>
+</div>
+<div class="item" style="border-left:4px solid var(--warn);">
+<h3>⚠️ 知识库健康度</h3>
+<p class="why">{{这次覆盖够不够、哪块缺档;知识库没帮上靠代码兜的如实说,建议补进库}}</p>
+</div>
+</section><section class="report-section"><h2>耗时与消耗</h2>
+<p style="color:var(--muted);font-size:14px;">先说清哪些数<b style="color:var(--good)">准</b>、哪些<b style="color:var(--bad)">不准</b>，不糊弄。</p>
+<div class="item" style="border-left:4px solid var(--good);">
+<h3>✅ 这些是准的（有硬记录）</h3>
+<p class="why">
+      · {{活跃时长 X 小时(N 个工作块,间隔≤30分算同块)、日历跨度 Y 小时;跨度含隔夜/等回话,不是耗时}}<br/>
+      · {{未缓存输入X/缓存读Z/缓存写W/输出Y;输入处理量合计T;计费口径未知不估费用}}<br/>
+      · {{真正干重活的是几个后台小助手,各干什么}}
+    </p>
+</div>
+<div class="item" style="border-left:4px solid var(--bad);">
+<h3>✗ 这些拿不到 / 不准</h3>
+<p class="why">
+      · {{每步单独耗时/token——主流程没分步计量,拿不到,不编}}<br/>
+      · {{后台小助手里几个回传了token、几个只有耗时}}
+    </p>
+</div>
+<div class="item">
+<h3>能给的分步耗时（后台小助手回传的，准）</h3>
+<p class="why">{{逐个列,如 写PRD≈7分钟 · 审完整性≈5.5分钟 …;NaN 的标"无token计量"}}</p>
+</div>
+</section><section class="report-section"><h2>hooks 与 memory 效果</h2>
+<div class="scroll">
+<table class="data-table" data-columns="3">
+<thead><tr><th>项</th><th>扫描结果</th><th>这次怎么解读</th></tr></thead>
+<tbody>
+<tr><td>hooks 生效记录</td><td>{{HN}}</td><td>{{主要是读写/命令/Skill/Agent 前后的常规工具闸,说明环境有记录}}</td></tr>
+<tr><td>结构化真拦截</td><td>{{Xh}}</td><td>{{只按 hook_block/hook_error/deny 计;为0就明确写0,不要把普通提示当拦截}}</td></tr>
+<tr><td>非阻断 hook 错误</td><td>{{Y}}</td><td>{{环境/辅助脚本噪音;不等于流程失败}}</td></tr>
+<tr><td>UserPromptSubmit/Stop</td><td>{{U/S}}</td><td>{{说明注入或收尾检查触发;不能单独证明业务判断由 hook 决定}}</td></tr>
+<tr><td>memory 显式提及</td><td>{{Mr}}</td><td>{{若无,写未见显式使用;不能声称 memory 影响方案}}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="why">{{一句结论:hooks/memory 对这次到底帮了什么、没帮什么。必须写效果,不能只写“数据可得性”。}}</p>
+</section><section class="report-section"><h2>这份报告没算进去的</h2>
+<p style="color:var(--muted);font-size:14px;">跨项目复盘先看这个——哪些是硬信号、哪些是还原/下限。</p>
+<div class="scroll">
+<table class="data-table" data-columns="3">
+<thead><tr><th>数据项</th><th>取得到?</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>提问次数</td><td>{{✅/❌}}</td><td>{{硬信号}}</td></tr>
+<tr><td>token/耗时</td><td>{{✅/❌}}</td><td>{{usage+timestamp}}</td></tr>
+<tr><td>skill/subagent 调用</td><td>{{✅/❌}}</td><td>{{工具调用}}</td></tr>
+<tr><td>hooks 生效</td><td>{{✅/❌}}</td><td>{{hook_success/hook_additional_context;真拦截=hook_blocks;非阻断错误=hook_nonblocking_errors;❌=没配/无痕}}</td></tr>
+<tr><td>memory 显式提及</td><td>{{✅下限/❌}}</td><td>{{MEMORY.md+slug;文本提及≠真实命中}}</td></tr>
+<tr><td>subagent 自报读取清单</td><td>{{✅/❌缺}}</td><td>{{❌=知识库查询只能还原+待确认}}</td></tr>
+<tr><td>知识库文件命中</td><td>{{✅下限/❌}}</td><td>{{正则口径的提及下限,零命中≠没查知识库——先核口径说明/环境变量}}</td></tr>
+<tr><td>返工轨迹(AI 改版留痕)</td><td>{{✅/⚠缺口}}</td><td>{{来自 rework-trace.md:产物有几个版本、行数怎么变、哪版对话里有记录;未匹配/同名歧义/无扫描数据均只列待复核缺口;文件提及不证明写入,未匹配不证明AI改版未留痕}}</td></tr>
+</tbody>
+</table>
+</div>
+<div class="item" style="border-left:4px solid var(--accent);">
+<h3>可选附录：给生产方的改造 prompt</h3>
+<p class="why">{{默认删除本节。只有用户明确要“给生产方改造提示/可复制 prompt”或本次目标就是推动对方改 skill 时才保留;普通报告默认不放长 prompt。若保留,按体检缺口生成,缺哪给哪段,必须可直接复制、具体到改哪个 skill 的哪里。}}</p>
+<pre style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap;">{{【若 subagent 自报清单缺】派 subagent 读知识库/扒代码时,任务 prompt 末尾加:
+[读取清单]
+- 知识库文件:&lt;实际 Read 过的每个 .md 全路径,没读写"无"&gt;
+- 代码文件:&lt;实际查过的每个代码文件名,没读写"无"&gt;
+- 关键判断依据:&lt;每条重要结论一句"基于&lt;哪个文件&gt;得出"&gt;
+[/读取清单]}}</pre>
+</div>
+</section><section class="report-section"><h2>下次怎么少走弯路(报告主体)</h2>
+<p class="why">{{按根因而非固定四条组织;覆盖每次纠偏、实质低采纳内容簇、可避免其他回合、可改善耗时/token、独立查询/流程偏差和数据缺口。正常放行与预期裁剪不要硬说成浪费,无问题写“无,暂不改”。每条有事实、原因、改动点/触发时机/动作、下次验收;不捏造节省比例。}}</p>
+<!-- 按实际独立根因重复 .item,不能把不同问题挤成一条,也不能把同因建议复制四遍 -->
+<article class="recommendation">
+<h3>{{优先级·根因/具体问题}}</h3>
+<p><b>对应事实：</b>{{哪几轮/哪版到哪版/哪簇被删改/哪个阶段耗时或绕路;内部证据留阶段记录}}</p>
+<p class="why"><b>为什么：</b>{{上游是否已有答案;知识库是否缺失;哪个步骤未拦;复发机制}}</p>
+<p><b>怎么改：</b>{{改哪个文件/模板/skill 哪一步,触发条件、动作和必要例外;不以“参考终版”代替检查规则}}</p>
+<p><b>怎么验：</b>{{下次在哪个阶段用什么指标/版本/复审记录验证,缺基线不编预测百分比}}</p>
+<p class="why"><b>负责人/依赖：</b>{{能核实才填,否则待确认}}</p>
+</article>
+</section><section class="report-section"><h2>提效参考：过程扣分</h2>
+<p class="why"><b>参考扣分:{{D}}</b>(不等于实测节约耗时;明细见 process-score.md,可复算。)</p>
+<p style="color:var(--muted);font-size:14px;margin-top:24px;">
+    一句话总结：<span class="hl">{{流程顺不顺、卡壳主因、最该改哪}}</span>
+</p>
+</section><footer class="rpt">复盘 · {{主题}} · {{YYYY-MM}}</footer>
+</main>
+</body>
+</html>

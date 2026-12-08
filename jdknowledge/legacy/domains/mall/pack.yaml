@@ -1,0 +1,49 @@
+# domains/mall 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/mall = 积分商城域（表外 / 京豆下游消费侧）的跨应用领域视角。
+# 本层不含单一应用的真实接口字段名/类名/表名（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 单应用代码真相住在 applications/<repo>/knowledge/。
+# 关系定性：本域全程为京豆核心域（domains/finance）的下游消费者——只消费京豆能力
+# （扣减/回滚/余额与过期查询/抵扣规则查询·编辑），自身不持有京豆余额、账户、有效期与过期分桶等记账真相。
+
+name: mall
+version: 1.0.0
+layer: domains/mall
+description: >-
+  积分商城域（表外 / 京豆下游消费侧）：以京豆等积分为兑换与支付媒介，承载三类能力——
+  商品与权益兑换、事业群与集团积分通兑、店铺积分操作中台。本域全程作为京豆核心域（finance）
+  的消费方，经积分中台京豆能力完成扣减/回滚/余额与过期查询/抵扣规则查询，
+  自身不记账京豆余额、账户、有效期与过期分桶。跨应用的领域职责与边界住在本层；
+  单应用代码真相（接口/事件/数据模型/业务规则正文）住在 applications/<repo>。
+  通用 PRD 方法论在 common；京豆核心领域规则在 domains/finance。
+
+contains:
+  knowledge:
+    - path: knowledge/responsibilities.md
+      desc: 积分商城域职责、3 应用一句话定位、域边界、与京豆核心域（finance）的消费者-提供者关系
+    - path: knowledge/glossary.md
+      desc: 积分商城域代码级黑话表（兑鸥/藏经阁/事业群通兑/se_ware 表族/Saga txId 前缀/ScoreSourceGroup 等，回源码核实）
+
+  # 本域包含的应用（单应用代码真相在 applications/<app>/knowledge/，本层只做领域视角引用，不复制其 BR 正文）
+  applications:
+    - path: applications/fin-point-mall
+      desc: 金融积分商城兑换订单服务——用积分（含京豆）兑换商品/优惠券/券包/各类权益，提交与取消兑换全生命周期；京豆消费方
+    - path: applications/point-shop-sep
+      desc: 积分商城（SEP）积分市场/通兑服务 + 外部积分体系适配防腐层——事业群积分↔集团积分按汇率双向通兑；京豆消费方
+    - path: applications/point-shop-sep-score
+      desc: SEP 店铺积分操作中台——为多业务方提供店铺积分发放/消费/回滚/冻结/风控/限额/流水；京豆只读消费方 + 抵扣规则编辑方
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  domains:
+    - domains/finance/knowledge/bean-types.md        # 豆种区分（普通豆/营销豆）——本域消费京豆时按此区分，不混写
+    - domains/finance/knowledge/reverse-semantics.md # CN5 三条逆向语义闸（回滚/逆向退豆/过期）——本域取消兑换/退款回滚时遵循
+    - domains/finance/knowledge/glossary.md          # 京豆领域术语字典
+    - domains/finance/knowledge/cross-app-rules.md   # 跨应用联动规则（京豆侧）
+  common:
+    - common/knowledge/requirement-type-spines.md    # 需求类型骨架（单一真相源）
+    - common/templates/draft-prd.md                  # 通用 PRD 模板
+  applications:
+    - applications/_overview.md                      # 跨应用总览（系统定位/调用关系/边界）
+    - applications/fin-point-mall/knowledge/         # 兑换订单代码真相
+    - applications/point-shop-sep/knowledge/         # 积分通兑/适配代码真相
+    - applications/point-shop-sep-score/knowledge/   # 店铺积分中台代码真相

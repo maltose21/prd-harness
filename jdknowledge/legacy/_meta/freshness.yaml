@@ -1,0 +1,33 @@
+---
+# 知识保鲜状态机
+
+states:
+  fresh: "在保鲜期内，关联代码未变更"
+  stale: "保鲜期到期 或 关联代码已变更"
+  expired: "stale 超过 30 天未确认"
+  confirmed: "PM 手动确认仍然有效"
+
+transitions:
+  fresh_to_stale:
+    - trigger: "保鲜期到期"
+    - trigger: "关联 git commit 变更"
+  stale_to_fresh:
+    - trigger: "PM 确认仍然有效"
+    - trigger: "/refresh 后 PM 确认"
+  stale_to_expired:
+    - trigger: "stale 状态超过 30 天"
+  expired_to_stale:
+    - trigger: "PM 确认需要更新"
+  confirmed_to_stale:
+    - trigger: "关联代码变更"
+    - trigger: "保鲜期到期"
+
+# 各类型保鲜期
+ttl:
+  app_code_truth: "30d or commit_change"   # applications/<repo>/knowledge 代码真相（responsibilities/api/events/data-model/business-rules）
+  business_rules: "180d_no_reference"
+  constitution: "never"
+  glossary: "never"
+  learned_rules: "180d_no_reference"
+  meetings: "never"
+  product_cognition: "30d"                  # applications/<repo>/knowledge/product-cognition.md 产品验证层

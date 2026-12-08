@@ -1,0 +1,53 @@
+# node-contract · program/distill
+# Contract-only metadata. No prose bodies.
+contract:
+  id: program.distill
+  title: 产品认知蒸馏
+  purpose: 从原始材料提取并结构化 PM 对京豆系统的产品认知，PM 审核后填充产品验证层知识库。
+
+kind: standalone
+entryCommand: /distill
+
+inputs:
+  - name: target
+    desc: 蒸馏目标（模块名/材料路径），或留空交互选择
+    required: false
+  - name: materials
+    desc: PRD / 代码分析 / 会议纪要 / 口述等原始材料
+    required: false
+
+outputs:
+  artifacts:
+    distill.draft:
+      desc: 带 [AI提取] / [待PM补充] 标记的蒸馏草稿（逐字段 PM 审核）
+  knowledgeWrites:
+    allowed:
+      - path: domains/finance/knowledge/         # 产品认知/领域规律（非 code-truth）
+        desc: 全局/领域层产品认知
+      - path: applications/<repo>/knowledge/product-cognition.md
+        desc: 模块产品认知
+    forbidden:
+      - applications/<repo>/knowledge/{responsibilities,api,events,data-model,common-risks,business-rules}.md  # code-truth 只经 sync-core
+
+primarySkill:
+  pack: common
+  name: jdbean-knowledge-distill
+additionalSkills:
+  - pack: common
+    name: jdbean-distill-extractor     # 按模板字段提取
+
+mcp:
+  - name: codegraph
+    tools: [codegraph_explore, codegraph_callers, codegraph_callees, codegraph_impact]
+    desc: 仅在材料需要代码事实辅助判读时只读使用；发现代码事实候选只输出 /sync-core 待同步建议，不写 code-truth。
+
+qualityGates:
+  - id: pm-field-review
+    desc: 逐字段展示，PM 确认/修正/补充（历史决策、已排除方案、why）后才定稿。
+    source: commands/distill.md
+  - id: core-write-ban
+    desc: 蒸馏属产品思维提炼，禁止写/改 applications code-truth；只落产品认知层与领域层。
+    source: CLAUDE.md#知识库使用规则-6
+  - id: log-evolution
+    desc: 写入后更新 _meta/evolution-log.md；必要时更新 _meta/source-registry.yaml，不改写 asset-index.yaml / pack.yaml 架构清单。
+    source: commands/distill.md

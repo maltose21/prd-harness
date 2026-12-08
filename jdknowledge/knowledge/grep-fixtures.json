@@ -1,0 +1,28 @@
+{
+  "probes": [
+    {
+      "query": "admin.shoppingbeans.jd.local:business-rules#业务规则要点",
+      "expected": [
+        "SHOPPINGBEANS-RULE-001"
+      ]
+    },
+    {
+      "query": "jifen-soa:capabilities#TRD-批次3-jifen-soa",
+      "expected": [
+        "FINANCE-INT-017"
+      ]
+    },
+    {
+      "query": "marketingbeans:business-rules#TRD-批次4-marketingbeans",
+      "expected": [
+        "FINANCE-RULE-144"
+      ]
+    },
+    {
+      "query": "pop-bean:responsibilities#TRD-批次4-pop-bean",
+      "expected": [
+        "FINANCE-INT-111"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: jingbean-binlake
+role: 京豆回源与缓存同步应用（bean data binlog sync & cache refresh）
+description: >-
+  京豆/营销豆系统的数据回源与缓存同步专用应用：监听账户/营销豆/交易明细/活动规则等
+  数据库 binlog 变更，把最新余额、营销豆有序集合、单条明细、活动规则、近 N 天到期金额
+  回源刷新到缓存层并转发下游明细/流水 MQ；同时承接交易回滚、订单退款、（宿迁）直播回滚
+  三类逆向业务，按豆池规则计算并经京豆核心服务执行回滚/落逆向退豆。
+  不含京豆核心发放/扣减/过期主逻辑（在 jifen-soa / marketingbeans），只做
+  "DB 变更→缓存/下游消息"的搬运与逆向协调编排。
+sourceOfTruth:
+  - 京豆/营销豆缓存层（回源写入方：余额缓存、营销豆有序集合/单条明细缓存、活动规则缓存、近 N 天到期金额缓存）
+  - 营销豆过期任务表（到期扣豆调度输入，按到期日分表）
+  - 订单退款逆向退豆分配结果（逆向信息表/防重码表，按 pin 分表 200）
+repo: ~/jd-repos/jingbean-binlake
+contains:
+  knowledge:
+    - knowledge/responsibilities.md
+    - knowledge/api.md
+    - knowledge/events.md
+    - knowledge/data-model.md
+    - knowledge/common-risks.md
+    - knowledge/business-rules.md
+    - knowledge/product-cognition.md
+# 分组与 business-rules.md 正文 ## 小节严格对齐（正文实为 01-08、10-44 共 43 条，09 为空号；BR-44 为活动规则专用回源补登）
+businessRules:
+  balanceCache: [BR-BINLAKE-01, BR-BINLAKE-02, BR-BINLAKE-03, BR-BINLAKE-04, BR-BINLAKE-21]
+  marketingBeanCache: [BR-BINLAKE-05, BR-BINLAKE-06]
+  expireTask: [BR-BINLAKE-07, BR-BINLAKE-08]
+  counter: [BR-BINLAKE-10]
+  transactionDetail: [BR-BINLAKE-11, BR-BINLAKE-12]
+  marketingBeanDetail: [BR-BINLAKE-13, BR-BINLAKE-14, BR-BINLAKE-15, BR-BINLAKE-16]
+  activityRule: [BR-BINLAKE-17, BR-BINLAKE-18, BR-BINLAKE-44]
+  expireAmount: [BR-BINLAKE-19, BR-BINLAKE-20]
+  tradeRollback: [BR-BINLAKE-22, BR-BINLAKE-23, BR-BINLAKE-24, BR-BINLAKE-25, BR-BINLAKE-26]
+  refundReverse: [BR-BINLAKE-27, BR-BINLAKE-28, BR-BINLAKE-29, BR-BINLAKE-30, BR-BINLAKE-31, BR-BINLAKE-32, BR-BINLAKE-33, BR-BINLAKE-34, BR-BINLAKE-35, BR-BINLAKE-36, BR-BINLAKE-37]
+  shuqianUnit: [BR-BINLAKE-38, BR-BINLAKE-39, BR-BINLAKE-40, BR-BINLAKE-41, BR-BINLAKE-42]
+  cacheKey: [BR-BINLAKE-43]

@@ -1,0 +1,119 @@
+flowchart TD
+    %% 输入
+    INPUT["业务输入<br/>(BRD/PRD/需求描述/会议纪要)"]
+
+    %% Phase 1: /extract
+    subgraph EXTRACT["Phase 1: /extract — 需求提取"]
+        direction TB
+        E1["SessionStart Hook<br/>知识库就绪+新鲜度告警"]
+        E2["knowledge-loader Agent<br/>加载 global.md + 相关模块"]
+        E3["Phase 0: 职责过滤<br/>global.md 不做什么"]
+        E4["7维度提取<br/>功能/非功能/边界/异常/依赖/变更/风险"]
+        E5["交叉验证<br/>术语表+能力diff+边界复核"]
+        E6["question-router Agent<br/>三方路由"]
+        E7["输出 Extract 文档"]
+
+        E1 --> E2 --> E3 --> E4 --> E5 --> E6 --> E7
+    end
+
+    %% Extract 输出
+    subgraph OUTPUT1["Extract 输出"]
+        direction TB
+        O1["已明确需求点<br/>(带来源标注)"]
+        O2["[产品] 方案问题<br/>(需PM回答)"]
+        O3["[研发] 技术问题<br/>(带入技术评审)"]
+        O4["[业务] 业务问题<br/>(带入产研评审)"]
+    end
+
+    %% 人机交互
+    PM_ANSWER["PM 回答 [产品] 问题<br/>(迭代至问题归零)"]
+
+    %% 判定闸门（extract 末尾，防过度设计）
+    GATE{"判定闸门<br/>改动点定档<br/>(复用/配置/要改底层)"}
+
+    %% Phase 1.5: /design（可选节点）
+    subgraph DESIGN["Phase 1.5: /design — 方案设计（判'要改底层'才走）"]
+        direction TB
+        DS1["五段证据链<br/>现状/gap/改造/影响面/验证"]
+        DS2["证据三态标注<br/>实锤/推测/盲区"]
+        DS3["推理外化<br/>v{n}.md + v{n}.reasoning.md"]
+        DS4["对抗 subagent<br/>干净上下文查代码打穿<br/>(致命/中/小洞)"]
+
+        DS1 --> DS2 --> DS3 --> DS4
+    end
+
+    %% Phase 2: /draft
+    subgraph DRAFT["Phase 2: /draft — 生成 PRD"]
+        direction TB
+        D1["读取 Extract/Design 结果 + PM 回答"]
+        D2["7层知识接地<br/>learned-rules→glossary→constitution→code-truth→product-cognition→codegraph"]
+        D3["Writer-Reviewer Loop<br/>正向构建 + D1-D8 反向验证"]
+        D4["推理外化 + Reviewer 两阶段隔离读<br/>(先读正文钉死→再读 reasoning 对照)"]
+        D5["PreToolUse Hook<br/>硬拦截代码+矛盾检测"]
+
+        D1 --> D2 --> D3 --> D4
+        D4 -.-> D5
+    end
+
+    %% Phase 3: /deliver
+    subgraph DELIVER["Phase 3: /deliver — 交付版"]
+        direction TB
+        V1["读取 Draft PRD"]
+        V2["裁剪为交付版<br/>(移除分析/标注/技术讨论)"]
+        V3["2维验证<br/>language + completeness"]
+        V4["输出 final.md"]
+
+        V1 --> V2 --> V3 --> V4
+    end
+
+    %% 最终输出
+    subgraph FINAL["最终输出"]
+        direction TB
+        F1["产品级 PRD<br/>(deliver/final.md)"]
+        F2["溯源记录"]
+        F3["待确认事项"]
+        F4["待产研讨论"]
+    end
+
+    %% 知识沉淀
+    subgraph SETTLE["知识沉淀"]
+        direction TB
+        S1["Stop Hook<br/>提醒知识沉淀"]
+        S2["/learn<br/>提取规则"]
+        S3["/harvest<br/>终版知识采集<br/>(含codegraph三角验证)"]
+        S4["rule-graduation<br/>规则晋级"]
+
+        S1 --> S2
+        S1 --> S3
+        S2 --> S4
+    end
+
+    %% 连接
+    INPUT --> EXTRACT
+    EXTRACT --> OUTPUT1
+    O2 --> PM_ANSWER
+    PM_ANSWER --> GATE
+    O1 --> GATE
+    GATE -->|"要改底层"| DESIGN
+    GATE -->|"复用/配置"| DRAFT
+    DESIGN --> DRAFT
+    DRAFT --> DELIVER
+    DELIVER --> FINAL
+    FINAL --> SETTLE
+
+    %% Harness 组件
+    subgraph HARNESS["Harness 组件"]
+        direction LR
+        H1["Command x11"]
+        H2["Hook x5"]
+        H3["Rule x4"]
+        H4["Skill: common x16 + finance x8"]
+    end
+
+    %% 样式
+    style INPUT fill:#e1f5fe
+    style PM_ANSWER fill:#fff3e0
+    style GATE fill:#fff3e0
+    style DESIGN fill:#fce4ec
+    style FINAL fill:#e8f5e9
+    style HARNESS fill:#f3e5f5

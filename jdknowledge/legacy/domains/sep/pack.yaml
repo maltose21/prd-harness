@@ -1,0 +1,55 @@
+# domains/sep 层资产清单（pack.yaml）
+# 部门 5 层资产库形态：domains/sep = 商业化积分（SEP）领域规则与跨应用视角。
+# 本层不含单一应用的真实接口字段名/类名/枚举码（层纯度，见 CLAUDE.md「部门 5 层资产库架构」与 asset-index.yaml）；
+# 跨应用/领域视角的职责边界、消费侧与京豆核心（finance）的关系合法地住在 sep。
+# 单应用代码真相在 applications/<repo>/knowledge/。
+
+name: sep
+version: 1.0.0
+layer: domains/sep
+description: >-
+  商业化积分（SEP，Score Exchange Platform）域知识：积分兑换平台（京豆消费方）、
+  积分对外 SOA 门面服务、豆池监控报警与京采豆数据同步。本域是京豆核心（finance 域）的
+  下游消费侧 —— 消费/查询/委托落账京豆，不持有京豆发放/扣减/余额/有效期/过期分桶的核心账务真相。
+  通用 PRD 方法论在 common；京豆财经规则在 domains/finance；应用代码真相在 applications/<repo>。
+
+contains:
+  knowledge:
+    - path: knowledge/responsibilities.md
+      desc: 本域职责边界（跨应用视角）、含 3 应用各自一句话定位、域边界、与 finance（京豆核心）的消费者-提供者关系
+    - path: knowledge/glossary.md
+      desc: 商业化域代码级黑话表（三豆池 JSF 别名/京采豆 points_type=7/trans_type 13码/operate_type/平台场等，回源码核实并纠正多处种子误标）
+  # 本域当前不内置 skills/templates；通用执行能力在 common，财经专项在 domains/finance。
+
+# 本域包含的应用（代码真相在各 applications/<repo>/knowledge/）
+applications:
+  - name: jd-sep
+    path: applications/jd-sep
+    role: 京豆消费方
+    desc: 商业化积分商城主仓（积分兑换平台）；把京豆作为其支持的多种积分渠道之一，完成兑换扣减/积分换豆发放/回滚，并能把"京豆"作为被兑换商品发给用户。
+  - name: jposMiddleware
+    path: applications/jposMiddleware
+    role: 对外门面
+    desc: 积分对外 SOA 中间件门面层；对所有外部调用方统一暴露发/扣/回滚/逆向退豆/退款退豆/余额查询/豆池管理/抵扣规则等能力，校验+风控+多租户适配后委托京豆台账（finance 域）落账。
+  - name: dispatchsvc
+    path: applications/dispatchsvc
+    role: 同步与报警
+    desc: 京采豆（B2B 返利豆）向积分中台迁移的数据同步 worker；实时同步账户/流水/售后到积分中台，并以定时巡检提供豆池阈值预警、活动规则状态流转、一致性对账、行级比对等监控报警。
+
+# 跨层引用说明（review 据此校验链接不悬空）
+references:
+  common:
+    - common/knowledge/requirement-type-spines.md   # 需求类型骨架（单一真相源）
+    - common/knowledge/thinking-factors.md           # 通用 15 类因子
+    - common/templates/draft-prd.md                  # 通用 PRD 模板
+  domains:
+    - domains/finance/knowledge/constitution.md      # 财经域业务宪法（京豆账务硬约束，本域消费时遵守）
+    - domains/finance/knowledge/reverse-semantics.md # CN5 三逆向语义闸（回滚/逆向退豆/过期）——本域逆向退豆调用须按此辨别
+    - domains/finance/knowledge/bean-types.md        # 普通豆/营销豆差异（本域消费/查询时不混写）
+    - domains/finance/knowledge/glossary.md          # 京豆领域术语字典
+    - domains/finance/knowledge/cross-app-rules.md   # 跨应用联动与豆种差异矩阵
+  applications:
+    - applications/_overview.md                       # 跨应用调用关系总览（代码真相）
+    - applications/jd-sep/knowledge/                  # 兑换平台知识（code-truth 六件套 + product-cognition）
+    - applications/jposMiddleware/knowledge/          # 对外门面代码真相
+    - applications/dispatchsvc/knowledge/             # 同步与报警代码真相

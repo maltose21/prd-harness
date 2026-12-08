@@ -1,0 +1,28 @@
+【全局】jdknowledge 已用 LangGraph 引擎化(engine/,书1-6完成),成品参照 ~/Documents/trae_projects/realprd/engine/。这是补丁书7,治书6留的洞:语义 gate 太慢被退回 deterministic,端到端只过了规则层、语义评审没真跑。
+铁律(违反即不合格):①知识库正文一行不改(product-prd-framework/、capability-map/、applications/ 只读),只改 engine/。②asset、asset-shop 永远 BLOCKED。③依赖不进仓,用仓外venv /tmp/jdk-engine-venv。④先读 docs/PROGRESS.md 再动工,跑完追加不删别人的。
+
+════ 任务书 7:语义 gate 后台化 + 端到端验准 ════
+【为什么干】书6端到端跑通了,但语义 gate(claude-self)单次 >2 分钟,太慢被退回 deterministic(只查规则不查语义)。结果:语义 gate 从没真正端到端跑完过,判得准不准未知。这份让它又稳又能跑完,并验证准不准。
+
+【已查明根因(别再重复定位)】claude-self gate 不是崩溃、不是配置错,就是慢:_spawn_claude_gate 起 max-effort claude 子进程,读 _gate_prompt 里 12584 字符产物 + 允许 Read reviewer 文件,单次 >120s。codex 是另一回事(本机 provider 异常),本份不依赖 codex。
+
+【先读】docs/PROGRESS.md;跑 python engine/status.py 确认书1-6 状态。读 engine/nodes.py 的 gate_node、_spawn_claude_gate、_gate_prompt、_route_gate_result 和 run.py、status.py。先写≤10行开工回执再动手。
+
+【干什么】
+1. gate 后台化:gate 内 spawn 语义评审那步改成可长等+可观测,超时拉到 600s。落地二选一(判哪个稳):①spawn 结果落盘缓存(docs/prd/{id}/{phase}/gate-result.json),节点先查缓存没有才 spawn,中断/续跑不重复烧;②spawn 包子线程+轮询。别破坏书3的 interrupt 幂等(spawn 结果先落盘,interrupt 前只读)。
+2. status.py 增强:能看到"某 gate 正在跑/已出结果/耗时",别让人对黑屏干等。
+3. 默认引擎:gate 后台化稳定后,把 DEFAULT_GATE_ENGINE 从 deterministic 提回 claude-self(deterministic 校验器仍先跑做硬拦,claude-self 加语义层)。稳定性仍不足则保留 deterministic 默认,但在 PROGRESS 如实写明为什么。
+4. 端到端验准:用 PRD-2026-008-plus-shop-blacklist-e2e 或另选真实京豆需求,让语义 gate 真跑完 draft+review 两阶段评审,贴出 findings,人判抓得对不对。
+
+【我替领导拍的板】走后台+超时兜底(领导已选),不换小模型、不砍 gate 判断力;600s 超时;deterministic 校验器永远先跑硬拦,claude-self 只加语义层。
+
+【完成条件(全命令,自己跑)】
+1. 语义 gate 真跑完一次:python engine/run.py <PRD_ID>(或单独触发 draft_gate),claude-self 引擎返回真实 findings,不超时、不崩,state 里 gate引擎=claude-self。
+2. 贴出 draft 或 review 阶段 gate 的实际 findings(≥1条语义类,不是规则类),并人工判一句"这条抓得对不对"。
+3. python engine/status.py <PRD_ID> → 能看到 gate 引擎和耗时,不是只有 ✅。
+4. python engine/test_flow.py → 书3的 mock 冒烟仍 7 场景全过(没改坏控制流)。
+5. git status --short product-prd-framework capability-map applications → 无输出(知识库没碰)。
+
+【止损】①gate 后台化别把 interrupt 幂等搞坏(resume 重跑上游=不合格,回头查)。②若 600s 仍跑不完,别硬标完成——如实在 PROGRESS 写"语义 gate 单次耗时 X,600s 内跑不完",这是真结论不是失败。③别为了"能跑通"偷偷把 gate 判断力砍空(如只让它出个 pass=true 空 findings),那等于没有语义 gate。
+【反向验证(防假绿灯)】拿一个故意写差的产物(漏关键规则/需求误解那种语义问题,不是技术泄漏)喂 claude-self gate,确认它抓出来 fail;再拿书6那份好的确认 pass。证明它真在判语义。
+【进度】PROGRESS.md 追加"书7完成",记 gate 后台化方式、语义 gate 单次耗时、默认引擎最终定成啥、gate 判得准不准。
